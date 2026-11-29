@@ -47,6 +47,10 @@
   height: 2px;
   background: var(--color-hud-slate); /* short of the rim */
 }
+/* the name and description in one column (placed by the card), so a two-line name pushes the description down */
+.shop-card-text > * {
+  position: static;
+}
 .shop-card .shop-card-name,
 .shop-card .shop-card-description {
   white-space: normal; /* wraps inside the card (the kit's .hud-text keeps one line) */

@@ -4,7 +4,8 @@
 //   node tools/smoke-team-menu-keys.js
 // Checks: Left from a slot lands on its Level Up; Right from Level Up goes back to the slot; Right from the slot goes to
 // the grid; Left from the grid comes back to a slot; Down from a slot's Level Up stays in the slot column (never the
-// grid); no console or page errors.
+// grid); on the Pokedex tab, a selected species not caught keeps its silhouette (no portrait image) with the selected
+// look; no console or page errors.
 const path = require('path'),
   url = require('url'),
   fs = require('fs');
@@ -19,6 +20,7 @@ const PW_DIRS = [
 const PW = PW_DIRS.find((d) => fs.existsSync(d)) || PW_DIRS[0];
 const { chromium } = require(PW);
 
+const UNCAUGHT_DEX = 150; // the species the Pokedex tab check keeps uncaught
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fail = 0;
 const ok = (c, m) => {
@@ -38,7 +40,7 @@ async function main() {
   });
   await page.goto(url.pathToFileURL(path.join(root, 'dev.html')).href + '?dev', { waitUntil: 'load' });
   await page.waitForFunction(() => window.G && G.MenuTeam && G.DB, null, { timeout: 30000 });
-  await page.evaluate(async () => {
+  await page.evaluate(async (uncaughtDex) => {
     await G.DB.ready();
     if (!G.DB.save) G.DB.playAsGuest();
     const t = document.getElementById('tap-start');
@@ -55,9 +57,10 @@ async function main() {
     ];
     s.partner = 1;
     s.partnerShiny = false;
+    delete s.owned[uncaughtDex]; // the Pokedex tab check needs one species not caught (the guest save has no copy of it)
     G.DB.commit(true);
     G.MenuTeam.open();
-  });
+  }, UNCAUGHT_DEX);
   await sleep(300);
 
   // Where the keys' cursor is: a glitch button marks itself data-cursor-shown; a slot, a cell or a tab draws the
@@ -96,6 +99,28 @@ async function main() {
   ok(
     /^(favorite|lock|upgrade|levelup)-[01]$/.test(down || '') || down === 'slot-1',
     'Down from Level Up stays in the slot column (' + down + ')'
+  );
+
+  // the Pokedex tab: a species not caught keeps its silhouette when selected (no portrait image), with the selected look
+  await page.click('#scr-roster [data-tab="dex"] button');
+  await sleep(300);
+  const uncaughtCell = '#scr-roster .tm-cell[data-cursor-id="dex-' + UNCAUGHT_DEX + '"]';
+  await page.$eval(uncaughtCell, (cell) => cell.scrollIntoView({ block: 'center' }));
+  await sleep(200);
+  await page.click(uncaughtCell);
+  await sleep(300);
+  const uncaught = await page.$eval(uncaughtCell, (cell) => {
+    const portrait = cell.querySelector('.portrait-round');
+    return {
+      image: !!portrait.querySelector('img'),
+      shape: !!portrait.querySelector('canvas'),
+      silhouette: portrait.classList.contains('is-silhouette'),
+      selected: portrait.classList.contains('is-selected'),
+    };
+  });
+  ok(
+    !uncaught.image && uncaught.shape && uncaught.silhouette && uncaught.selected,
+    'a selected species not caught keeps its silhouette and shows the selected look (' + JSON.stringify(uncaught) + ')'
   );
 
   ok(!errs.length, 'no console or page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));

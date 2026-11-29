@@ -226,7 +226,8 @@ G.MenuTeamGrid = (() => {
     shouldComponentUpdate(next) {
       return Object.keys(next).some((key) => next[key] !== this.props[key]);
     }
-    render({ id, dex, shiny, state, cursor, slotNumber, favorite, locked }) {
+    // uncaught: a species not caught draws its silhouette under any state, so selecting it never shows its portrait
+    render({ id, dex, shiny, state, uncaught, cursor, slotNumber, favorite, locked }) {
       return html`<div
         class="tm-cell"
         data-cursor-id=${id}
@@ -237,14 +238,15 @@ G.MenuTeamGrid = (() => {
           size=${GRID.cell}
           stroke=${GRID.stroke}
           rim="var(--color-grey-slate)"
-          src=${state === 'silhouette' ? null : portraitSource(dex, shiny)}
+          src=${uncaught ? null : portraitSource(dex, shiny)}
           dex=${dex}
           onError=${portraitFallback}
           lazy
+          silhouette=${uncaught}
           state=${state}
           className=${cursor ? 'is-cursor' : ''}
         >
-          ${state === 'silhouette' ? html`<${Silhouette} dex=${dex} />` : null}
+          ${uncaught ? html`<${Silhouette} dex=${dex} />` : null}
         </${RoundPortrait}>
         ${slotNumber ? html`<span class="tm-cell-slot">${slotNumber}</span>` : null}
         ${shiny ? html`<${IconCanvas} icon="shiny" size=${MARK_SIZE} className="tm-cell-mark is-shiny" />` : null}
@@ -272,10 +274,11 @@ G.MenuTeamGrid = (() => {
   }
   const idOf = ({ copy, species }) => (copy ? 'copy-' + copy.pokemonUUID : 'dex-' + species.dex);
 
+  /** A portrait's look: picked for sale, selected, or none. A species not caught is the separate uncaught flag. */
   function cellState(menu, { copy, species }) {
     if (copy && menu.sell.isPicked(copy.pokemonUUID)) return 'sale';
     if (menu.isSelected(copy && copy.pokemonUUID, species.dex)) return 'selected';
-    return copy || G.DB.save.owned[species.dex] ? null : 'silhouette';
+    return null;
   }
 
   /** A portrait's name and level, for its tooltip. */
@@ -311,6 +314,7 @@ G.MenuTeamGrid = (() => {
         dex=${species.dex}
         shiny=${!!copy && copy.isShiny}
         state=${cellState(menu, entry)}
+        uncaught=${!copy && !G.DB.save.owned[species.dex]}
         cursor=${byKeys && at === id}
         slotNumber=${slot + 1}
         favorite=${!!copy && copy.isFavorite}

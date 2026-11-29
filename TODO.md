@@ -9,10 +9,10 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #140 (next session starts here): built; Jess feel-tests the Shop's Team Items tab (Evolution Items block, counts on
-   owned squares; "Unremarkable Teacup" overlaps its card text), then close #140 and start #139 8b.
+0. #139 8b (next session starts here): the Evolve button in the Team menu, spending the evolution items #140 added
+   (#140 closed 2026-11-29). Open the slice first: goal, done, test.
    #176 (pre-run held items) is a new idea, needs triage.
-   Branch work: #140, #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
+   Branch work: #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim need slice openings.
    #171 (circling rim for selected portraits) is an idea, needs triage.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
@@ -21,7 +21,7 @@ node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a
 1c. #166 run telemetry (ongoing data collection; feeds the #172 and #131 numbers). Slice opening first.
 2. #139 8b evolve, then grill friendship (docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md, [Open]),
    then 8c. #161 fatigue (stub) rides with it.
-3. Then #140 (items 8b needs), #139 8b, #142, #143, #162. #144 is deferred (cloud).
+3. Then #139 8b, #142, #143, #162. #144 is deferred (cloud).
 4. #163 evolution materials shop tab (new, with #162): needs the type-to-material map and the shop price.
 5. #126 UI unify (#61 first), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.
    Parked: #111, then #122.

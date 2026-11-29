@@ -15,6 +15,16 @@ G.CHANGELOG = [
         "The Shop's Team Items tab now sells evolution items: the Pokemon Box Link for trade evolutions, the held items some trades need (Metal Coat, King's Rock and the rest), and the items other Pokemon evolve with, such as the Sweets, the Apples, the Pots and the Teacups. Buy as many as you like; your Owned panel shows how many you have. They will be used by the Evolve button, coming soon.",
       ],
     ],
+    fix: [
+      [
+        "In the Team menu's Pokedex tab, selecting a Pokemon you have not caught no longer shows its picture; it stays a silhouette.",
+        "In the Team menu's Pokedex tab, selecting a Pokemon you have not caught no longer shows its picture; it stays a silhouette.",
+      ],
+      [
+        'A Shop card whose name takes two lines no longer draws it over its description.',
+        'A Shop card whose name takes two lines no longer draws it over its description.',
+      ],
+    ],
   },
   {
     d: '2026-11-26',

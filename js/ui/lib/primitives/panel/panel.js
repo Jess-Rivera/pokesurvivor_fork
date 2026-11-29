@@ -121,7 +121,9 @@ G.Lib.Panel = (() => {
     html`<${CleanPanel} className=${'panel-shop-card' + (className ? ' ' + className : '')} ...${props} />`;
 
   // ---------- card.vertical: the menu windows' card (149c), 186 x 350 by default ----------
-  // room for a six-line description above the button; the button is the rounded one at 3 px per art pixel. A screen
+  // room for a six-line description above the button; the button is the rounded one at 3 px per art pixel. The name and
+  // description share one column from nameTop: the name holds the room down to descriptionTop, so a name that wraps to a
+  // second line pushes the description down instead of drawing over it (the Unremarkable Teacup, #140). A screen
   // may hand its own sizes (the same keys; the Shop's ball card, #128 S6) and its frame:
   //   thin      panel.thin, the text in the HUD's outlined font at 24 px lines (today's cards)
   //   shopCard  panel.shopCard, the text clean in Michroma at the sizes' nameSize, descriptionSize and lineHeight
@@ -191,26 +193,18 @@ G.Lib.Panel = (() => {
         style=${{ left: px(sizes.textInset), right: px(sizes.textInset), top: px(sizes.dividerTop) }}
       ></div>
       <div
-        class=${textClass + ' shop-card-name'}
-        style=${{
-          left: px(sizes.textInset),
-          right: px(sizes.textInset),
-          top: px(sizes.nameTop),
-          ...textSize(sizes.nameSize),
-        }}
+        class="shop-card-text"
+        style=${{ left: px(sizes.textInset), right: px(sizes.textInset), top: px(sizes.nameTop) }}
       >
-        ${name}
-      </div>
-      <div
-        class=${textClass + ' shop-card-description'}
-        style=${{
-          left: px(sizes.textInset),
-          right: px(sizes.textInset),
-          top: px(sizes.descriptionTop),
-          ...textSize(sizes.descriptionSize),
-        }}
-      >
-        ${description}
+        <div
+          class=${textClass + ' shop-card-name'}
+          style=${{ minHeight: px(sizes.descriptionTop - sizes.nameTop), ...textSize(sizes.nameSize) }}
+        >
+          ${name}
+        </div>
+        <div class=${textClass + ' shop-card-description'} style=${textSize(sizes.descriptionSize)}>
+          ${description}
+        </div>
       </div>
       ${button}
     </${Panel}>`;

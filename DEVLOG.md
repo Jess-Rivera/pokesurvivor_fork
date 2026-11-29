@@ -413,3 +413,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
 - Tests: evo-items-harness green (KNOWN_STALE entry removed); smoke-ui #140 checks green after two test fixes (guest
   saves never reach localStorage; the evo bag is emptied before the older team item checks). smoke-ui stays at its 15 old fails.
 - Stopped at: Jess's feel test of the Team Items tab; "Unremarkable Teacup" overlaps its card text.
+
+## 2026-11-29 (Claude Code, home), #140 closed, two UI fixes
+- Jess feel-tested the Team Items tab; #140 closed. Two fixes, each with a check written red first:
+  a card name that wraps (Unremarkable Teacup) now pushes its description down (VerticalCard puts name and description
+  in one column; smoke-ui check), and a selected uncaught species keeps its silhouette in the Team menu Pokedex tab
+  (RoundPortrait gains a silhouette flag apart from its state; smoke-team-menu-keys check). Changelog fix lines added.
+- Checks: check.js passed; smoke-ui at its 15 old fails (baseline run confirmed); smoke-team-menu-keys and
+  smoke-upgrade-popup green. Stopped at: #139 8b, to open in a new session.

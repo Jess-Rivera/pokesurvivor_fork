@@ -1182,6 +1182,24 @@ async function shopFlow(browser, query, tag) {
     evoAfter.stored && evoAfter.stored[evoId] === evoAfter.counts[evoId],
     tag + ': the saved copy holds the count, so a reload keeps it'
   );
+  // the Teacup fix: on every card the name ends above the description and the description above the button, so a name
+  // that wraps to two lines ("Unremarkable Teacup") pushes its description down instead of drawing over it
+  const textOverlaps = await page.evaluate(() =>
+    [...document.querySelectorAll('#shop-items .shop-card')]
+      .filter((card) => {
+        const name = card.querySelector('.shop-card-name').getBoundingClientRect(),
+          description = card.querySelector('.shop-card-description').getBoundingClientRect(),
+          button = card.querySelector('button').getBoundingClientRect();
+        return name.bottom > description.top || description.bottom > button.top;
+      })
+      .map((card) => card.dataset.item)
+  );
+  ok(
+    textOverlaps.length === 0,
+    tag +
+      ': no Team Items card draws its name over its description or its text over its button' +
+      (textOverlaps.length ? ' (' + textOverlaps.join(', ') + ')' : '')
+  );
   // the arrows reach an owned evolution square: from Exit up to the owned search bar, then into its squares
   await page.mouse.move(5, 5);
   await page.keyboard.press('Shift');

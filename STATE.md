@@ -5,11 +5,12 @@ Last updated: 2026-11-29, home (Claude Code). Branch: feature/138-146-lost-and-f
 No branch rules file.
 
 ## START HERE
-#140 built 2026-11-29 (Parts A to E of docs/AI Outputs/Issue-140/140 - Evolution Items Build Plan.md; its "As built"
-table lists what differs). 39 evolution items in the Shop's Team Items tab at 100,000 each, counted in save.evoItems
-(G.EvoItems, js/systems/evo-items.js). evo-items-harness green and in check.js; smoke-ui's #140 checks pass.
-Next session first: Jess feel-tests the Team Items tab, then close #140 and start #139 8b (the Evolve button spends them).
-Still open on this branch: #139 (8b, 8c), #140 (feel test), #142, #143 (#144 deferred). Merge to main only after #143.
+#140 closed 2026-11-29 after Jess's feel test: 39 evolution items in the Shop's Team Items tab at 100,000 each, counted
+in save.evoItems (G.EvoItems, js/systems/evo-items.js). Two fixes rode along: a two-line card name pushes its
+description down (shared VerticalCard), and a selected uncaught species keeps its silhouette in the Team menu's Pokedex
+tab (the portrait's silhouette is now a flag, not a state).
+Next session first: #139 8b (the Evolve button spends the evolution items).
+Still open on this branch: #139 (8b, 8c), #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch
@@ -24,7 +25,6 @@ Still open on this branch: #139 (8b, 8c), #140 (feel test), #142, #143 (#144 def
 - PokeCoin income per run is estimated from the payout formula only (about 3,500 a full run); #166 replaces it.
 - tools/smoke-ui.js has 15 old failures (run shop 9, catch window height 1, Shop: the "Buy 100k" label parse and 4
   Pokeball checks), no issue yet.
-- "Unremarkable Teacup" wraps on its Shop card and overlaps the description (#140 feel test).
 - Move Review list label fixed (a sign-off now shows on moves with a MOVE-INTENT entry); an error still shows by Save.
 
 ## Open owner decisions
