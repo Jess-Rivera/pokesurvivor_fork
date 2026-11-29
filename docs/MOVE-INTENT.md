@@ -39,7 +39,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### barb-barrage
 - [Approved] Double power on a poisoned or badly poisoned foe, as Hex doubles on any status: its statusBonus, limited to poison. (Jess, 2026-11-27, #141 round R)
-- [Proposed] A poison shot with a 50% poison chance (the batch pattern). Code differs, see TODO: statusBonus has no status filter yet (#141 part D).
+- [Approved] A poison shot with a 50% poison chance (the batch pattern, signed off 2026-11-28). Built #141 D1: statusBonus statuses [poison, toxic]. Scenarios barb-barrage-plain, -power-120, -poisoned, -toxic, -burned.
 
 ### baton-pass
 - [Open] Waits on the open stage-manipulation decision (STATE.md). When ruled, it also clears the swap lock like u-turn. (Jess, 2026-11-01, Kanto import rulings set 2)
@@ -96,7 +96,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### dragon-cheer
 - [Approved] A team-wide crit raise: +1 crit stage, +2 on Dragon types, for whoever is out (team scope, like the team stat raises). (Jess, 2026-11-27, #141 round R)
-- [Open] How a crit stage turns into crit chance and how long it lasts: COMBAT-RULES dropped move crit stages (2026-10-20) and focus-energy brought a crit tracker back (2026-11-01, not built). The two share that tracker.
+- [Approved] A pure team buff on the Gate system, as the other buff moves (COMBAT-RULES SS8: no cooldown, casts when its Gate opens, holds for the Duration): each success adds +1 crit stage, +2 for Dragon allies; a stage is 10% crit chance, capped at stage 3. Built #141 D4 (payload stat crit with typeStages { dragon: 2 }). Scenarios dragon-cheer-climb, dragon-cheer-dragon; stat-stage section 9. (Jess, 2026-11-29)
 
 ### dragon-dance
 - [Approved] No per-move exception: COMBAT-RULES "Stat stages" applies, one tracker each on Attack and Speed, +1 per climb; as a pure buff move it has no cooldown of its own and casts when its Gate opens (SS1, SS8). The 2026-10-28 CP3 exception to 2026-10-28-a-self-buffs-duration-is-never-shorter-than-its-cooldown (raises shorter than the cooldown, maxStacks floor 1) is retired with Q13 and maxStacks. (Jess, 2026-10-30)
@@ -156,6 +156,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### focus-energy
 - [Approved] Raises a crit-rate stage on the user (mainline +2), a new tracker beside the five stat stages. (Jess, 2026-11-01, Kanto import rulings set 3)
+- [Approved] Shares Dragon Cheer's crit tracker: 10% per stage, capped at stage 3. (Jess, 2026-11-29)
 
 ### focus-punch
 - [Approved] A charge before the hit; taking a hit during the charge cancels the cast (the cooldown still runs). (Jess, 2026-11-01, Kanto import rulings set 2)
@@ -203,7 +204,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### hyper-drill
 - [Approved] Its hits go through shields (Substitute and the like) and ignore damage reduction. Mainline's "goes through Protect" is that here. (Jess, 2026-11-27, #141 round R)
-- [Proposed] A heavy swing (the batch pattern). Code differs, see TODO: no shield-breaking hit exists yet (#141 part D).
+- [Approved] A fast single shot (the batch shape, signed off 2026-11-28), knockback 100. Built #141 D2: special breaksGuard; a shield is left as it was. Checks: hit-parity (you -> wild Substitute, leader -> you shield and 50% reduction).
 
 ### ice-beam
 - [Approved] No per-move cap on its foe Speed -1: it climbs -1 per Gate on each enemy it keeps hitting (COMBAT-RULES "Stat stages", SS2 and SS4). Supersedes the 2026-10-28 CP3 cap of 1. (Jess, 2026-10-30)
@@ -247,8 +248,9 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 - Ledger: B4-I14
 
 ### mimic
-- [Approved] Becomes the last move a leader hit you with; against wild foes, a move of the target's type. (Jess, 2026-11-27, #141 round R)
-- [Open] How long the copy lasts, which move of the type it picks, and its own shape and cooldown before it copies.
+- [Superseded 2026-11-29] Becomes the last move a leader hit you with; against wild foes, a move of the target's type. (Jess, 2026-11-27, #141 round R)
+- [Approved] Copies only real moves, the ones a Player-entity host casts (today that means gym leaders); wild foes give it nothing. It waits until such a move hits you, then becomes that move for 60 s; while the copy holds it cannot copy again, and when the 60 s end it is Mimic again. No cooldown of its own (the wait is its gate). (Jess, 2026-11-29, #141 Part D)
+- [Approved] Built #141 D6: special mimic (duration 60, passive, no cooldown). The copy is made where a move-sim hit lands on a Player entity, so a leader with Mimic copies your moves too (the leader principle). The moves list keeps Mimic. Scenario mimic-waits; hit-parity section 9. Replaces the 2026-11-28 placeholder (self, power 1). (Jess, 2026-11-29)
 
 ### minimize
 - [Approved] As double-team, evasion +2 (mainline). (Jess, 2026-11-01, Kanto import rulings set 1)
@@ -336,7 +338,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### rollout
 - [Approved] Ramping casts: each cast in a row doubles its power (x1, x2, x4, x8, x16); it resets after the 5th cast, or when a cast hits nothing. (Jess, 2026-11-27, #141 round R)
-- [Proposed] A plain swing until its shape is reviewed in the Move Review page. Code differs, see TODO: no ramping power exists yet (#141 part D).
+- [Approved] Kept as saved in the Move Review page: the skill pattern, a flight skill as Fly (special handler flight, 4 s, cd 20), so it never autocasts and lands no damage. A placeholder: Rollout becomes a move skill like Quick Attack and Aerial Ace, built when that family leaves holding, and the ramping rule above waits with it. For now it only needs to exist so its evolution can be met. Scenario rollout-pressed. (Jess, 2026-11-29)
 
 ### safeguard
 - [Approved] Team-side field: a timed team buff that blocks new ailments. (Jess, 2026-11-01, Kanto import rulings set 4)
@@ -403,7 +405,8 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### taunt
 - [Approved] Foes it hits rush you and cannot use their ranged or status attacks while taunted; a taunted leader cannot use status moves. (Jess, 2026-11-27, #141 round R)
-- [Open] How long the taunt lasts, its shape (a status shot was the batch placeholder) and its cooldown.
+- [Approved] Lasts 2 s; cooldown 6 s. Both TUNE. (Jess, 2026-11-29, #141 Part D)
+- [Approved] Hits everything around you at short to medium range (the batch's single status shot is replaced). Assumed: the Growl and Leer growing ring, 120 px, TUNE. Built #141 D5 (ailment taunt, duration 2; cd 6 in move-overrides). Scenarios taunt-ring, taunt-cd; status-sliceD2 section 6; gym-leader section 12b. (Jess, 2026-11-29)
 
 ### thrash
 - [Approved] As outrage. (Jess, 2026-11-01, Kanto import rulings set 4)

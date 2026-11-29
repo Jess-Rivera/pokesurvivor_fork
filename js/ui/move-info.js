@@ -75,6 +75,7 @@ G.MoveInfo = (() => {
     spa: 'Sp. Atk',
     spe: 'Speed',
     all: 'all stats',
+    crit: 'crit stage',
   };
   // the five stats a fold must cover, by their labels (STAT has two keys for some)
   const EVERY_STAT = ['Attack', 'Defense', 'Sp. Atk', 'Sp. Def', 'Speed'];
@@ -148,7 +149,8 @@ G.MoveInfo = (() => {
       case 'special': {
         if (fx.handler === 'fixedDamage') return fx.amount + ' fixed damage';
         if (fx.handler === 'levelDamage') return 'damage equal to your level';
-        if (fx.handler === 'statusBonus') return 'x' + fx.multiplier + ' on a statused foe';
+        if (fx.handler === 'statusBonus')
+          return 'x' + fx.multiplier + ' on a ' + (fx.statuses ? fx.statuses.join(' or ') : 'statused') + ' foe';
         if (fx.handler === 'chainDamageFalloff') return 'hops to more foes';
         if (fx.handler === 'setWeather')
           return 'sets ' + fx.weather + (fx.duration ? ' for ' + fx.duration + ' s' : '');

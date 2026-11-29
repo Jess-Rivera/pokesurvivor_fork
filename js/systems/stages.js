@@ -29,7 +29,13 @@ G.Stages = (() => {
     return s >= 0 ? (b + s) / b : b / (b - s);
   }
   const STATS = ['atk', 'def', 'spa', 'spd', 'spe'];
-  const LABEL = { atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed' };
+  // Crit stages (#141 D4, COMBAT-RULES "Crit stages", Jess 2026-11-29): a tracker stat beside the five, never a ladder. Each stage
+  // adds CRIT_STAGE_CHANCE crit chance, capped at CRIT_STAGE_MAX. Its key is not 'crit', the Lansat Berry's timed chance key.
+  const CRIT_STAGE = 'critStage',
+    CRIT_STAGE_MAX = 3,
+    CRIT_STAGE_CHANCE = 0.1;
+  const TRACKED = STATS.concat(CRIT_STAGE); // what a move's tracker may hold
+  const LABEL = { atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed', critStage: 'Crit' };
   const DUR = 6; // seconds one application lasts (stat-drop moves)
   const MAX = 6;
   const UP = '#7fe08a',
@@ -80,8 +86,32 @@ G.Stages = (() => {
     return true;
   }
 
-  /** The stage of `stat` on `h` right now (-6 .. +6). */
+  /** The crit stages on `h` (0 .. CRIT_STAGE_MAX): its own and its team's crit trackers, each scaled by its typeStages entry for
+   *  the holder's types (Dragon Cheer: 2 stages a success on a Dragon type instead of 1). */
+  function critStage(h) {
+    const types = h.types || (h.mon && h.mon.types) || [],
+      teamMap = h.stgTeam ? TEAM_TRK.get(h.stgTeam) : null;
+    let sum = 0;
+    for (const map of [h.trk, teamMap]) {
+      const T = map && map[CRIT_STAGE];
+      if (T) for (const src in T) sum += T[src].n * typeScale(T[src].typeStages, types);
+    }
+    return clamp(sum, 0, CRIT_STAGE_MAX);
+  }
+  /** How many times its stages a tracker counts for a holder of `types`: the largest typeStages entry it matches, else 1. */
+  function typeScale(typeStages, types) {
+    let scale = 1;
+    if (typeStages) for (const type of types) if (typeStages[type] > scale) scale = typeStages[type];
+    return scale;
+  }
+  /** The crit chance the crit stages on `h` add (10% a stage). */
+  function critStageChance(h) {
+    return critStage(h) * CRIT_STAGE_CHANCE;
+  }
+
+  /** The stage of `stat` on `h` right now (-6 .. +6; crit stages 0 .. CRIT_STAGE_MAX). */
   function stage(h, stat) {
+    if (stat === CRIT_STAGE) return critStage(h);
     const L = h.stg && h.stg[stat],
       T = h.stgTeam && h.stgTeam[stat],
       A = h.trk,
@@ -101,14 +131,15 @@ G.Stages = (() => {
   }
 
   /** SS3 to SS6: one success of `n` stages from `src` on tracker map `m` (host `h` shows the text). Returns true when the host's stage changed. */
-  function success(m, h, stat, n, src, gate, dur = DURATION) {
-    // 5b: dur is the caster team's Duration (SS10), dl its full length for the HUD
+  function success(m, h, stat, n, src, gate, dur = DURATION, typeStages = null) {
+    // 5b: dur is the caster team's Duration (SS10), dl its full length for the HUD; typeStages (#141 D4): per type, how many times n counts
     const T = m[stat] || (m[stat] = {}),
       t = T[src],
       cur = stage(h, stat);
-    if (!t)
+    if (!t) {
       T[src] = { n: clamp(n, -MAX, MAX), g: gate, d: dur, dl: dur }; // SS3
-    else {
+      if (typeStages) T[src].typeStages = typeStages;
+    } else {
       t.dl = dur;
       t.d = dur; // SS4: every success resets Duration
       if (t.g > EPS) return false; // Gate closed: refresh only
@@ -120,14 +151,14 @@ G.Stages = (() => {
     return now !== cur;
   }
   /** A success on the host's OWN tracker (a foe drop on an enemy, a self drop, an individual-scope self change). */
-  function trackOwn(h, stat, n, src, gate = GATE, dur = DURATION) {
-    if (!STATS.includes(stat) || !n || h.dead) return false;
-    return success(h.trk || (h.trk = {}), h, stat, n, src, gate, dur);
+  function trackOwn(h, stat, n, src, gate = GATE, dur = DURATION, typeStages = null) {
+    if (!TRACKED.includes(stat) || !n || h.dead) return false;
+    return success(h.trk || (h.trk = {}), h, stat, n, src, gate, dur, typeStages);
   }
   /** A success on the TEAM tracker of `o`'s roster (a team raise). Needs the shared team store. */
-  function trackTeam(o, stat, n, src, gate = GATE, dur = DURATION) {
-    if (!STATS.includes(stat) || !n || !o.stgTeam) return false;
-    return success(teamTrk(o.stgTeam, true), o, stat, n, src, gate, dur);
+  function trackTeam(o, stat, n, src, gate = GATE, dur = DURATION, typeStages = null) {
+    if (!TRACKED.includes(stat) || !n || !o.stgTeam) return false;
+    return success(teamTrk(o.stgTeam, true), o, stat, n, src, gate, dur, typeStages);
   }
   /** The tracker of (src, stat) on `h`: its own, or its team's with `team`. Null when there is none. */
   function tracker(h, stat, src, team) {
@@ -310,6 +341,8 @@ G.Stages = (() => {
     GATE,
     DURATION,
     SELF_DROP_GATE_MUL,
+    CRIT_STAGE,
+    critStageChance,
     gateOf,
     trackOwn,
     trackTeam,

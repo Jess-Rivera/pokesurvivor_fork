@@ -11,6 +11,7 @@
  *                                       Any other host (move schema slice 4a, Jess 2026-10-27): a root, movement x0 for t s (CONTROL.trap.root)
  *   stDaze   { t, a, ta, wt }           daze: the heading is jittered +-35 deg, re-rolled every 0.2 to 0.4 s and eased (a = current, ta = target)
  *   stDrow   { t }                      drowsy: sleep-effect chance x1.5 (capped at 100%), shown as a floating zzz
+ *   stTaunt  { t }                      taunt (#141 D5): no ranged or status attacks, it rushes you; a leader holds its status moves
  *   stWin    { freeze, sleep, trap, hard }  seconds during which that hard CC cannot be applied again (hard: the player's grace after any hard CC)
  *   shakeCd  number                     player only: seconds until the next Shake off tap counts (12 taps/s cap)
  *   stDot    { k, left, tick, n, mul }  player only: burn | poison | toxic
@@ -42,6 +43,8 @@ G.Status = (() => {
     trap: { major: false, dur: 8, immune: ['ghost'], root: 2, color: '#b0743a', label: 'Trapped' }, // player: 8 s swap lock; others: 2 s root
     daze: { major: false, dur: 6, immune: [], jitter: (35 * Math.PI) / 180, color: '#e8b04a', label: 'Dazed' },
     drowsy: { major: false, dur: 8, immune: [], sleepMul: 1.5, color: '#9a8fd8', label: 'Drowsy' },
+    // #141 D5 (MOVE-INTENT taunt): a taunted foe rushes you and holds its ranged and status attacks; a leader holds its status moves
+    taunt: { major: false, dur: 2, immune: [], color: '#e75a4a', label: 'Taunted' },
   };
   const STRONG = { cut: 0.25, window: 10 }; // bosses, elites, gym leaders: hard CC (freeze, sleep, the trap root)
   // Player only (slice E1): Shake off. Each tap takes `per` s off the status with the most time left among the mashable ones,
@@ -169,6 +172,17 @@ G.Status = (() => {
       }
       return was ? 'refresh' : 'ok';
     }
+    if (kind === 'taunt') {
+      // full length on every host (not a hard CC); a new taunt refreshes to the longer of the two
+      const was = !!h.stTaunt,
+        t = dur(h, kind, secs) * durMul;
+      if (was) h.stTaunt.t = Math.max(h.stTaunt.t, t);
+      else {
+        h.stTaunt = { t };
+        text(h, S.label, S.color);
+      }
+      return was ? 'refresh' : 'ok';
+    }
     // trap (player only): a swap lock
     const was = !!h.stTrap,
       t = S.dur * durMul;
@@ -277,6 +291,7 @@ G.Status = (() => {
       Z.a += (Z.ta - Z.a) * Math.min(1, dt * 10); // eased toward the target angle
       if (Z.t <= 0) h.stDaze = null;
     }
+    if (h.stTaunt && (h.stTaunt.t -= dt) <= 0) h.stTaunt = null;
     const R = h.stDrow;
     if (R && (R.t -= dt) <= 0) h.stDrow = null;
     const D = h.stDot;
@@ -316,6 +331,11 @@ G.Status = (() => {
   function stunned(h) {
     const M = h.stMajor;
     return !!M && (M.k === 'freeze' || M.k === 'sleep');
+  }
+
+  /** Taunted (#141 D5): no ranged or status attacks, it rushes you; a leader holds its status-category moves. */
+  function taunted(h) {
+    return !!h.stTaunt;
   }
 
   /** Trap on a non-player host: a root (slice 4a). The player's trap is a swap lock and never roots. */
@@ -432,7 +452,7 @@ G.Status = (() => {
   }
 
   function clear(h) {
-    h.stMajor = h.stCnf = h.stTrap = h.stWin = h.stDot = h.stFl = h.stDaze = h.stDrow = null;
+    h.stMajor = h.stCnf = h.stTrap = h.stWin = h.stDot = h.stFl = h.stDaze = h.stDrow = h.stTaunt = null;
     h.shakeCd = h.autoShakeT = 0;
     if (h.anim) h.anim.frozen = false;
   }
@@ -473,6 +493,8 @@ G.Status = (() => {
     if (sl > 0) out.push({ k: 'slow', label: 'Slowed', color: AIL_COLOR.slow, t: sl, mash: false });
     if (h.stDrow)
       out.push({ k: 'drowsy', label: CONTROL.drowsy.label, color: CONTROL.drowsy.color, t: h.stDrow.t, mash: false });
+    if (h.stTaunt)
+      out.push({ k: 'taunt', label: CONTROL.taunt.label, color: CONTROL.taunt.color, t: h.stTaunt.t, mash: false });
     return out;
   }
 
@@ -499,6 +521,7 @@ G.Status = (() => {
     tick,
     stunned,
     rooted,
+    taunted,
     speedMul,
     jitter,
     sleepChance,

@@ -281,6 +281,10 @@ G.GymLeader.SimPass = {
    *  yours, #47a). Refused by the Body or the gate, it waits your 0.05 s retry, as yours; while a wind-up or dash runs, it is handed
    *  over again next frame (one at a time, the authored tell). */
   due(e, s, d, now) {
+    if (d.category === 'status' && G.Status.taunted(e)) {
+      s.t = G.MoveSim.RETRY; // taunt (#141 D5): a status move waits out the taunt, as a refused cast waits your retry
+      return;
+    }
     const form = G.Gyms.formOf(d);
     if (form === 'buff') return this.buff(e, s, d, now);
     if (form === 'heal') return this.heal(e, s, d, now);

@@ -43,7 +43,7 @@ const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
 // ---- routed moves (every resolved def that is not retired, as G.MoveRoute.routed; slice 7b-2b) and MOVE-INTENT headings (Markdown) ----
 const ROUTED = new Set(Object.keys(D).filter(id => !G.Moves.RETIRED[id]));
 const INTENT = new Set((INTENT_SRC.match(/^### ([a-z0-9-]+)/gm) || []).map(s => s.slice(4)));
-ok(ROUTED.size === 182, 'every resolved move but the retired Hail is routed, Kanto batch 1, Fly, Defense Curl, Roar, Fissure, Future Sight and the 5 #141 imports included (' + ROUTED.size + ')');
+ok(ROUTED.size === 185, 'every resolved move but the retired Hail is routed, Kanto batch 1, Fly, Defense Curl, Roar, Fissure, Future Sight and the 8 #141 imports included (' + ROUTED.size + ')');
 
 // ---- world builders (owner: a REAL Player prototype on a hand-built body, as in move-selfcast-harness.js) ----
 let eid = 0;
@@ -58,6 +58,13 @@ const rngOf = r => r === 'always' ? () => 0 : typeof r === 'number' ? seeded(r) 
 
 /** One scenario at one dt: returns the tape (each event stamped with its time), the enemies, the owner and timed snapshots. */
 function runOne(sc, dt) {
+  // #141 D1: basePower stands in for the move's power for this run only (a baseline such as "as if power 120")
+  // the defs are frozen (move-resolver), so the run casts a copy, through G.MoveDefs with the real def swapped back after
+  if (sc.basePower == null) return runAt(sc, dt);
+  const realDefs = G.MoveDefs; G.MoveDefs = Object.assign({}, realDefs, { [sc.move]: Object.assign({}, realDefs[sc.move], { basePower: sc.basePower }) });
+  try { return runAt(sc, dt); } finally { G.MoveDefs = realDefs; }
+}
+function runAt(sc, dt) {
   eid = 0; enemies = (sc.enemies || []).map(([x, y, o]) => mkE(x, y, o || {}));
   const owner = mkP([sc.move], sc.owner || {}), at = (sc.expect.at || []).slice().sort((a, b) => a.t - b.t), snaps = [];
   Sim.clear(); Sim.setRng(rngOf(sc.rng)); Sim.setView(null); Sim.setFilter(() => true);
@@ -76,7 +83,7 @@ const stagesOf = (h, want) => { const o = {}; for (const k of Object.keys(want |
 const hitsOn = (w, i) => w.tape.filter(e => e.type === 'move:hit' && e.enemyId === w.enemies[i].id);
 
 /** Every check in `expect`, against one run. Each message names the scenario, the dt and the check. */
-function check(sc, w, tag) {
+function check(sc, w, tag, dt) {
   const x = sc.expect, L = sc.id + ' ' + tag + ': ';
   const counts = w.enemies.map((e, i) => hitsOn(w, i).length);
   if (x.hits) ok(JSON.stringify(counts) === JSON.stringify(x.hits), L + 'hits ' + counts + ', want ' + x.hits);
@@ -88,6 +95,10 @@ function check(sc, w, tag) {
     ok(g.length > 0 && g.every(v => v >= a - 1e-9 && v <= b + 1e-9), L + 'gaps between hits on ' + i + ' ' + g.map(v => v.toFixed(3)) + ', want each ' + a + ' to ' + b); }
   if (x.ratios) { const d0 = (hitsOn(w, 0)[0] || {}).dmg;
     for (const [i, r] of Object.entries(x.ratios)) { const d = (hitsOn(w, +i)[0] || {}).dmg; ok(d0 > 0 && near(d / d0, r), L + 'damage ratio on ' + i + ' ' + (d / d0) + ', want ' + r); } }
+  // #141 D1: the first hit's damage against the first hit of another scenario at the same dt (a relation, never a copied number)
+  if (x.dmgVs) { const base = SCENARIOS.scenarios.find(s => s.id === x.dmgVs.of), mine = (w.tape.find(e => e.type === 'move:hit') || {}).dmg;
+    const theirs = base && (runOne(base, dt).tape.find(e => e.type === 'move:hit') || {}).dmg;
+    ok(mine > 0 && theirs > 0 && near(mine / theirs, x.dmgVs.ratio), L + 'damage vs ' + x.dmgVs.of + ' x' + (mine / theirs) + ', want x' + x.dmgVs.ratio); }
   if (x.dmg != null) { const hs = w.tape.filter(e => e.type === 'move:hit'); ok(hs.length > 0 && hs.every(h => near(h.dmg, x.dmg, 1e-9)), L + 'every hit deals ' + x.dmg + ' (' + hs.map(h => h.dmg) + ')'); }
   if (x.crit != null) { const h = w.tape.find(e => e.type === 'move:hit'); ok(h && h.crit === x.crit, L + 'first hit crit ' + (h && h.crit) + ', want ' + x.crit); }
   if (x.enemyStage) for (const [i, want] of Object.entries(x.enemyStage)) { const got = stagesOf(w.enemies[+i], want); ok(JSON.stringify(got) === JSON.stringify(want), L + 'enemy ' + i + ' stages ' + JSON.stringify(got) + ', want ' + JSON.stringify(want)); }
@@ -109,7 +120,7 @@ function check(sc, w, tag) {
 
 // ---- run ----
 const pending = [], blocked = [], ran = [];
-const KNOWN = new Set(['hits', 'hitsMin', 'casts', 'ends', 'firstHit', 'gaps', 'ratios', 'dmg', 'crit', 'enemyStage', 'rooted', 'status', 'ownerStage', 'at', 'ownerHp', 'shield', 'healFraction', 'casterEnd', 'knock', 'dead']);
+const KNOWN = new Set(['hits', 'hitsMin', 'casts', 'ends', 'firstHit', 'gaps', 'ratios', 'dmg', 'crit', 'enemyStage', 'rooted', 'status', 'ownerStage', 'at', 'ownerHp', 'shield', 'healFraction', 'casterEnd', 'knock', 'dead', 'dmgVs']);
 for (const sc of SCENARIOS.scenarios) {
   ok(D[sc.move], sc.id + ': unknown move ' + sc.move);
   ok(sc.source === 'data' || (/^MOVE-INTENT:/.test(sc.source) && INTENT.has(sc.source.slice(12))), sc.id + ': source ' + sc.source + ' is "data" or a real MOVE-INTENT entry');
@@ -118,7 +129,7 @@ for (const sc of SCENARIOS.scenarios) {
   if (sc.blockedBy) { blocked.push(sc.id + ' (' + sc.blockedBy + ')'); continue; }
   if (!ROUTED.has(sc.move) || sc.waitsFor) { pending.push(sc.id + ' (' + (sc.waitsFor || 'not routed') + ')'); continue; }
   const [a, b] = [1 / 60, 1 / 30].map(dt => runOne(sc, dt));
-  const ca = check(sc, a, 'dt 1/60'), cb = check(sc, b, 'dt 1/30');
+  const ca = check(sc, a, 'dt 1/60', 1 / 60), cb = check(sc, b, 'dt 1/30', 1 / 30);
   ok(JSON.stringify(ca) === JSON.stringify(cb), sc.id + ': 1/60 and 1/30 disagree, ' + ca + ' vs ' + cb);
   ran.push(sc.id);
 }

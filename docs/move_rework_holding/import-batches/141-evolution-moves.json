@@ -37,7 +37,7 @@
         "why": "pokeapi has no effect data for this Gen 9 move"
       },
       "status": "signed-off",
-      "note": "Ruled 2026-11-27 (MOVE-INTENT). Heavy swing for now; its hits go through shields once #141 part D builds that.\n\nCan't get more Count.",
+      "note": "Ruled 2026-11-27 (MOVE-INTENT). Its hits go through shields and ignore damage reduction (breaksGuard, #141 D2).\n\nCan't get more Count.",
       "json": {
         "space": {
           "shape": "radial",
@@ -61,7 +61,20 @@
               "offScreen": true
             }
           ]
-        }
+        },
+        "payload": [
+          {
+            "t": "damage"
+          },
+          {
+            "t": "knockback",
+            "distance": 100
+          },
+          {
+            "t": "special",
+            "handler": "breaksGuard"
+          }
+        ]
       }
     },
     "barb-barrage": {
@@ -76,7 +89,29 @@
         "why": "pokeapi has no effect data for this Gen 9 move; values from Scarlet and Violet"
       },
       "status": "signed-off",
-      "note": "Ruled 2026-11-27 (MOVE-INTENT). Poison shot, 50% poison; the double power on a poisoned foe comes with #141 part D."
+      "note": "Ruled 2026-11-27 (MOVE-INTENT). Poison shot, 50% poison; double power on a poisoned or badly poisoned foe (statusBonus limited to poison, #141 D1).",
+      "json": {
+        "payload": [
+          {
+            "t": "damage"
+          },
+          {
+            "t": "ailment",
+            "id": "poison",
+            "chance": 50,
+            "side": "foe"
+          },
+          {
+            "t": "special",
+            "handler": "statusBonus",
+            "multiplier": 2,
+            "statuses": [
+              "poison",
+              "toxic"
+            ]
+          }
+        ]
+      }
     },
     "rollout": {
       "pattern": "skill",
@@ -85,28 +120,63 @@
     },
     "mimic": {
       "pattern": "self",
-      "status": "signed-off",
-      "note": "Ruled 2026-11-27 (MOVE-INTENT). No pattern until #141 part D builds the copy.\nDoes not work against wild enemies. Only copies the last move a leader hit you with and remains that copy until a new Leader move hits you. Cooldown number selected as placeholder. its cooldown will need to be calculated based on its PP. pattern option selected so move could be saved. need corrected based on my ruling.",
-      "options": {
-        "power": 1
-      },
-      "cd": 3.7
+      "status": "proposed",
+      "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): copies only real moves (a leader's today), becomes the move that hit you for 60 s, no copy while one holds, no cooldown (the wait gates it) (#141 D6). Replaces the 2026-11-28 placeholder (self, power 1, cd 3.7).",
+      "json": {
+        "payload": [
+          {
+            "t": "special",
+            "handler": "mimic",
+            "duration": 60
+          }
+        ]
+      }
     },
     "taunt": {
-      "pattern": null,
-      "status": "needs-ruling",
-      "note": "Ruled 2026-11-27 (MOVE-INTENT). No pattern until #141 part D builds the taunt status."
+      "pattern": "ring",
+      "status": "proposed",
+      "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): everything around you (the Growl and Leer ring, 120 px, assumed), taunted 2 s, cd 6 s (#141 D5).",
+      "options": {
+        "r": 120
+      },
+      "cd": 6,
+      "cdWhy": "#141 Part D rulings (Jess 2026-11-29): Taunt cd 6 s",
+      "json": {
+        "payload": [
+          {
+            "t": "ailment",
+            "id": "taunt",
+            "chance": 100,
+            "side": "foe",
+            "duration": 2
+          }
+        ]
+      }
     },
     "dragon-cheer": {
-      "pattern": null,
+      "pattern": "self",
       "facts": {
         "power": null,
         "accuracy": null,
         "effect": "Raises allies' critical-hit ratio by one stage, two stages if they are Dragon type.",
         "why": "pokeapi files it with power 0 and accuracy 0 and no effect data; values from Scarlet and Violet"
       },
-      "status": "needs-ruling",
-      "note": "Ruled 2026-11-27 (MOVE-INTENT). No pattern until #141 part D builds the team crit raise."
+      "status": "proposed",
+      "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): a pure team buff on the Gate system, +1 crit stage a success, +2 on Dragon types; 10% crit chance a stage, cap 3 (#141 D4).",
+      "json": {
+        "payload": [
+          {
+            "t": "stat",
+            "stat": "crit",
+            "stages": 1,
+            "side": "self",
+            "scope": "team",
+            "typeStages": {
+              "dragon": 2
+            }
+          }
+        ]
+      }
     }
   }
 }

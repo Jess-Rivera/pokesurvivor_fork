@@ -48,7 +48,7 @@ const M = [
   ['takeHit drops the crit', PL, 'const mul = (b.mul || 1) * (b.crit ? b.critMul : 1) * (b.itemMul || 1);', 'const mul = (b.mul || 1) * (b.itemMul || 1);'],
   ['the crit folded before your defense', PL, 'const mul = (b.mul || 1) * (b.crit ? b.critMul : 1) * (b.itemMul || 1);\n    return this.hurt(\n      b.A,\n      b.type,\n      false,\n      {\n        factor: b.A,', 'const mul = (b.mul || 1) * (b.itemMul || 1);\n    const cA = b.A * (b.crit ? b.critMul : 1);\n    return this.hurt(\n      cA,\n      b.type,\n      false,\n      {\n        factor: cA,'],
   ['your type chart skipped', PL, 'tk = G.Types.mult(type, this.mon.types);', 'tk = 1;'],
-  ['Substitute bypassed on you', PL, 'if (this.shield) {\n      // move schema slice 4b (Substitute)', 'if (false) {\n      // move schema slice 4b (Substitute)'],
+  ['Substitute bypassed on you', PL, 'if (this.shield && !breaksGuard) {\n      // move schema slice 4b (Substitute)', 'if (false) {\n      // move schema slice 4b (Substitute)'],
   ['i-frames ignored on you', PL, 'if (this.invuln > 0 || this.dead) {', 'if (this.dead) {'],
   ['takeDot dropped on you', PL, '  takeDot(kind, amount, color) {\n    this.statusDot(kind, amount, color);\n  }', '  takeDot() {}'],
   // DoT and the other families (enemy.js, elite.js, status.js)

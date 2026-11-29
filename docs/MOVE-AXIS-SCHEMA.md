@@ -124,6 +124,12 @@ An ordered list of effect records. Payload effects are decoupled from geometry, 
 
 **Normalization rule:** `normalize: true` establishes base per-hit/per-tick damage once during resolution, using source power divided by the base hit/tick count. The result is applied once in the damage formula; it is not recalculated every cast. Damage upgrades and duration/rehit upgrades apply afterward. Therefore, adding ticks increases total damage, with each tick using the normalized base. `normalize: false` gives every hit/tick full power. This policy applies to multihit and any persistent/count-based move explicitly configured to use it.
 
+### #141 Part D additions (2026-11-29)
+
+- `stat` effect: `stat: crit` is a crit stage (10% crit chance each, cap 3; COMBAT-RULES "Crit stages"), kept under the stages.js key `critStage`. Optional `typeStages: { <type>: n }` (2 to 6) counts the stages n times on a holder of that type (Dragon Cheer: `{ dragon: 2 }`); the validator allows it on `stat: crit` only.
+- `ailment` effect: `id: taunt` (G.Status taunt, its `duration` from the move). Ruling: MOVE-INTENT taunt.
+- `special` handlers: `statusBonus` takes optional `statuses` (the major statuses that count; absent, any, as Hex); `breaksGuard` (no parameters: hits skip shields and damage reduction, Hyper Drill); `mimic` (above).
+
 ### Retired stat fields (`maxStacks`, `duration`)
 
 Formerly "maxStacks field rule"; a pointer to that title means this section.
@@ -138,6 +144,7 @@ Some moves change global state rather than creating a hitbox. They use `anchor: 
 
 - Weather: `{ t: special, handler: setWeather, weather: <kind>, duration: N }`. The handler calls the weather system for N seconds. A player-cast weather effect overrides ambient weather for its duration.
 - Movement skills (Jess 2026-11-02): `{ t: special, handler: surfer, speedMul }` (trigger `passive`: always on while in a slot) and `{ t: special, handler: flight, duration, cooldown }` (trigger `press`: fired by its slot key). A skill has `delivery: { anchor: self, targeting: none }`, no space, and no cooldown (the resolver derives none and the resolved-needs-cd rule exempts it); it never autocasts, never becomes the active slot and never bonds. Runtime: player.js (skillFx, takeOff, land), G.World.landing. Rulings: MOVE-INTENT surf and fly.
+- Mimic (#141 D6, Jess 2026-11-29): `{ t: special, handler: mimic, duration }` (trigger `passive`, no cooldown, never autocasts). A move-sim hit on its owner swaps the slot entry for that move for `duration` s (G.MoveEffects mimicCopy and mimicUpkeep). Ruling: MOVE-INTENT mimic.
 - Terrain/field: Electric/Grassy/Misty/Psychic Terrain and effects such as Trick Room use corresponding named handlers when implemented.
 
 The move's cast/activation lifetime and the weather/terrain effect duration are separate. The global state effect persists for its declared duration even if the move's cast has already completed.

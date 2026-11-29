@@ -3,6 +3,7 @@
 // Loads the REAL stats.js, enemies.js, moves.js, status.js, stages.js, enemy.js and combat.js with stubbed engine globals and checks: the flinch
 // data, the proc roll (chance, one roll per 0.5 s), the lost action per unit kind (wild melee, ranged, charger, boss cast), the recoil (half a sprite
 // radius back at 2.0x speed, then 0.2 to 0.3 s still), no immunity and no window, and that frozen / dead / remote units cannot flinch.
+// Section 6 (#141 D5) adds taunt: a taunted foe rushes you and holds its ranged and status attacks.
 // Rendering, input and the live game loop are NOT covered (no browser).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
@@ -70,6 +71,35 @@ const mk = (behavior = 'plain') => { const e = new Enemy({ dex: 1, baseHp: 50, s
   const t = mk(); t.fsp = 0; t.applyFlinch(); const hold = t.stFl.t; run(t, hold - 0.06); if (!(t.stFl && near(t.touchCd, 0.55))) bad('the contact timer must not tick during the freeze: ' + t.touchCd + ' ' + !!t.stFl);
   run(t, 0.2); if (t.stFl) bad('flinch should be over'); if (t.touchCd > 0.55 || t.touchCd < 0.55 - 0.2 - 1e-6) bad('the contact timer starts after the freeze: ' + t.touchCd); run(t, 0.7); if (t.touchCd > 0) bad('the contact timer should finish ticking after the freeze');
   console.log('5 Enemy.update: the recoil runs and ends, a freeze clears it, and the contact timer waits out the flinch'); }
+
+const ok6 = (c, m) => { if (!c) bad(m); };
+// 6. taunt (#141 D5, MOVE-INTENT taunt): a taunted foe rushes you and uses no ranged or status attack for the taunt's length (2 s from
+//    the move); untaunted, the same unit holds its band and shoots (the control). Real Enemy.update on a stubbed camera, world and weather.
+{ G.Camera = { w: 1280, h: 720, sees: () => false, kick() {} }; G.Weather = { speedFor: () => 1, mult: () => 1 };
+  G.World = { collide: () => false, isLiquid: () => false, isFree: () => true, liquidEffect: () => ({}) };
+  const St = G.Status, pl = { level: 5, x: 0, y: 0, hp: 100, r: 10, dead: false, spd: 100 };
+  const run = (e, secs, dt = 0.05) => { for (let i = 0; i < Math.round(secs / dt); i++) e.update(dt, pl); };
+  const shooter = (taunt) => { const e = mk('ranged'); e.x = 300; e.y = 0; e.def.shotCd = 0.3; e.shotCd = 0.1; e.shots = 0; e.special = () => e.shots++;
+    if (taunt) St.apply(e, 'taunt', 1, 1, 2); return e; };
+  const calm = shooter(false), angry = shooter(true);
+  ok6(St.taunted(angry) && !St.taunted(calm), 'the taunt status lands (taunted) and is absent on the control');
+  run(calm, 1); run(angry, 1);
+  ok6(calm.shots > 0, 'control: an untaunted ranged unit shoots inside its band (' + calm.shots + ')');
+  ok6(angry.shots === 0, 'a taunted ranged unit fires no shot (' + angry.shots + ')');
+  ok6(Math.hypot(angry.x, angry.y) < Math.hypot(calm.x, calm.y) - 20, 'a taunted ranged unit rushes you: closer than the control (' + Math.round(Math.hypot(angry.x, angry.y)) + ' vs ' + Math.round(Math.hypot(calm.x, calm.y)) + ')');
+  run(angry, 1.1);
+  ok6(!St.taunted(angry), 'the taunt ends after its 2 s');
+  const before = angry.shots; run(angry, 1.5);
+  ok6(angry.shots > before, 'after the taunt the unit shoots again (' + (angry.shots - before) + ')');
+  const haste = (taunt) => { const e = mk('plain'); e.carrier = 'haste'; e.carrierSec = true; e.pulseT = 0.1; e.pulses = 0; e.hasteNova = () => e.pulses++;
+    if (taunt) St.apply(e, 'taunt', 1, 1, 2); return e; };
+  const h0 = haste(false), h1 = haste(true); h0.x = h1.x = 2000; run(h0, 1); run(h1, 1);
+  ok6(h0.pulses > 0 && h1.pulses === 0, 'a taunted haste carrier sends no status pulse (control ' + h0.pulses + ', taunted ' + h1.pulses + ')');
+  const sh = (taunt) => { const e = mk('shielder'); e.skillCd = 0.1; e.casts = 0; e.castShields = () => e.casts++; e.x = 2000; if (taunt) St.apply(e, 'taunt', 1, 1, 2); return e; };
+  const s0 = sh(false), s1 = sh(true); run(s0, 0.5); run(s1, 0.5);
+  ok6(s0.casts > 0 && s1.casts === 0, 'a taunted shielder casts no shields, a status move (control ' + s0.casts + ', taunted ' + s1.casts + ')');
+  St.clear(angry); ok6(!St.taunted(angry), 'clear() ends a taunt');
+  console.log('6 taunt: a taunted ranged unit rushes you and holds its fire, carriers and shielders hold their status moves, 2 s, then back to normal'); }
 
 console.log(fail ? '\n' + fail + ' FAILED' : '\nALL PASS');
 process.exit(fail ? 1 : 0);

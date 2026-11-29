@@ -8,8 +8,7 @@ move-intent-scenarios.json and fail before the build. Each part is then reviewed
 ```mermaid
 flowchart LR
   D1[D1 Barb Barrage<br/>poison-only bonus] --> D2[D2 Hyper Drill<br/>breaks shields]
-  D2 --> D3[D3 Rollout<br/>ramping casts]
-  D3 --> D4[D4 Dragon Cheer<br/>team crit raise]
+  D2 --> D4[D4 Dragon Cheer<br/>team crit raise]
   D4 --> D5[D5 Taunt<br/>new status]
   D5 --> D6[D6 Mimic<br/>copy a move]
   D6 --> Close[sign-off: batch joins<br/>the learnsets]
@@ -19,13 +18,12 @@ flowchart LR
 |---|---|---|---|---|---|
 | D1 | Double power on a poisoned foe | statusBonus in js/data/move-handler.js and its read in js/systems/move-effects.js (attackTerms) | Hex's statusBonus and G.Status.majorKind | one optional parameter: the statuses that count (absent means any status, so Hex is unchanged) | a few lines |
 | D2 | Hits go through shields and ignore damage reduction | a new special handler in move-handler.js, read where move-effects deals a hit; the shield and damage-reduction step in the hit target's hurt | the special-handler table, the hit path that already counts shield damage (D34) | one handler name, one flag passed to hurt | small, touches player.js hurt |
-| D3 | Each cast in a row doubles power to x16; resets after the 5th or a cast that hits nothing | a new special handler read in attackTerms; the step lives on the move's slot instance (G.Moves.instance) | the termination trigger to see a cast that hit nothing | handler with a factor and a step count (2 and 5 from the ruling) | small |
-| D4 | Team-wide crit raise, +1, +2 on Dragon types | a stat payload with stat crit, side self, scope team | the team tracker store already summed into crit chance (critOf reads G.Stages.teamSum for crit, where Lansat Berry adds 0.2) | crit allowed as a stat in the grammar; the Dragon-type extra stage | small, needs the open number below |
-| D5 | Hit foes rush you and lose ranged and status attacks; a leader loses status moves | a new taunt status in js/systems/status.js; enemy.js behavior and shot timers; the leader planner's move pick | the flinch hooks (a ranged unit's shot timer restart), the carrier statuses' timing | one status kind with a duration | medium, three files |
-| D6 | Becomes the last move a leader hit you with; a wild target's type move otherwise | record the last leader move that hit you where move-effects deals the hit; Mimic's cast swaps its slot to that move for a while | G.Moves type pools, loadSlots-style slot swap, the swap rule's cleanup | the record and the timed swap | medium, its own sub-slice |
+| D4 | Pure team buff on the Gate system: +1 crit stage per success, +2 for Dragon allies; 10% a stage, cap stage 3 | a stat payload with stat crit, side self, scope team | the team tracker store already summed into crit chance (critOf reads G.Stages.teamSum for crit, where Lansat Berry adds 0.2) | crit allowed as a stat in the grammar; the Dragon-type extra stage | small |
+| D5 | Hit foes rush you and lose ranged and status attacks for 2 s; a leader loses status moves; cd 6 s | a new taunt status in js/systems/status.js; enemy.js behavior and shot timers; the leader planner's move pick | the flinch hooks (a ranged unit's shot timer restart), the carrier statuses' timing | one status kind with a duration | medium, three files |
+| D6 | Waits until a real move (a Player-entity host, so a gym leader today) hits you, then becomes it for 60 s; no copy while one holds; wild foes give nothing | record the last leader move that hit you where move-effects deals the hit; Mimic's cast swaps its slot to that move for a while | G.Moves type pools, loadSlots-style slot swap, the swap rule's cleanup | the record and the timed swap | medium, its own sub-slice |
 
 ## Not built
-- Rolling art or a rolling motion for Rollout (it stays a swing; its look is a page review item).
+- D3 Rollout (dropped 2026-11-29): it stays the flight placeholder until the Quick Attack and Aerial Ace move skill family leaves holding; the ramping rule waits with it.
 - A Protect move for anyone (D2 covers shields and damage reduction only).
 - Crit stages for Focus Energy itself (D4 makes the store; focus-energy's own import is a later batch).
 
@@ -36,8 +34,20 @@ flowchart LR
 - D6 swaps a slot's move mid-run: the swap rule (moves in flight end, timers reset) applies, and a save never stores the
   copied move.
 
-## Open numbers (asked together, no defaults)
-1. Dragon Cheer: how much crit chance one stage adds (the team store holds crit as chance; Lansat Berry adds 20%).
-2. Taunt: how long it lasts.
-3. Mimic: how long a copy lasts, and which move of a wild target's type it picks.
-4. Cooldowns for Taunt, Mimic and Dragon Cheer (status moves have no formula cooldown).
+## Answered (Jess, 2026-11-29)
+- Taunt: 2 s, cd 6 s. Mimic: 60 s copy, real moves only, no cooldown (the wait gates it).
+
+- Crit stage 10%, cap stage 3; Dragon Cheer on the Gate system (no cooldown). Taunt hits everything around you, assumed the Growl and Leer ring at 120 px.
+
+Nothing open. Decision 2026-11-29-141-part-d-rulings.
+
+## Built (2026-11-29)
+| Part | Code | Tests |
+|---|---|---|
+| D1 | statusBonus statuses; G.MoveEffects.statusBonusHolds (damage, leader opportunity) | move-intent barb-barrage rows (a power-120 baseline; the harness gains dmgVs and basePower) |
+| D2 | special breaksGuard; Enemy.hurt throughShield; Player hurt skips reduction and shield | hit-parity: you -> wild Substitute, leader -> you shield and 50% reduction |
+| D4 | G.Stages crit stage tracker (key critStage, cap 3, 10% each, typeStages); critOf adds it | stat-stage section 9; move-intent dragon-cheer rows |
+| D5 | G.Status taunt; Enemy update skips band, flank, support, shield cast and haste pulse; GymLeader.due holds status moves | status-sliceD2 section 6; gym-leader section 12b; move-intent taunt rows |
+| D6 | special mimic; copy on a move-sim hit of a Player entity, turned back in MoveEffects.upkeep | hit-parity section 9; move-intent mimic-waits |
+
+Not built: a Taunt look while it lasts (only the landing popup), a crit stage chip on the HUD, Taunt on the old GymBrain bosses (their brain keeps its own moves), a leader's buff value for crit stages (0, as Speed).

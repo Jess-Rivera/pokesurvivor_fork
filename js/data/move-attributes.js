@@ -53,8 +53,9 @@
     'steel',
     'fairy',
   ];
-  const AILMENTS = ['burn', 'paralysis', 'poison', 'freeze', 'trap', 'confusion', 'sleep']; // the ones status.js implements
-  const STATS = ['atk', 'def', 'spAtk', 'spDef', 'spd'];
+  const AILMENTS = ['burn', 'paralysis', 'poison', 'freeze', 'trap', 'confusion', 'sleep', 'taunt']; // the ones status.js implements
+  const MAJOR_STATUSES = ['burn', 'poison', 'toxic', 'paralysis', 'freeze', 'sleep']; // what G.Status.majorKind answers
+  const STATS = ['atk', 'def', 'spAtk', 'spDef', 'spd', 'crit']; // crit: crit stages (#141 D4), 10% crit chance each, cap 3
   const WEATHER = ['sun', 'rain', 'sand', 'snow', 'fog']; // weather.js ids
 
   // ---- axis 1: SPACE ----
@@ -190,7 +191,12 @@
       levelDamage: special({}),
       ohkoWild: special({ koChance: num({ gt: 0, max: 100 }) }, ['koChance']), // Fissure: koChance % one-hit KO on a wild foe only
       setWeather: special({ weather: en(WEATHER), duration: SECS }, ['weather', 'duration']),
-      statusBonus: special({ multiplier: num({ gt: 1 }) }, ['multiplier']),
+      // statuses (#141 D1, Barb Barrage): the major statuses that count (G.Status.majorKind); absent, any major status does (Hex)
+      statusBonus: special({ multiplier: num({ gt: 1 }), statuses: list(en(MAJOR_STATUSES), { min: 1 }) }, [
+        'multiplier',
+      ]),
+      breaksGuard: special({}), // Hyper Drill (#141 D2): through shields, no damage reduction
+      mimic: special({ duration: SECS }, ['duration']), // Mimic (#141 D6): the copy's length in s
       surfer: special({ speedMul: num({ gt: 1 }) }, ['speedMul']), // movement skills (Jess 2026-11-02): no shape, never autocast
       flight: special({ duration: SECS, cooldown: SECS }, ['duration', 'cooldown']),
     },
@@ -219,6 +225,8 @@
           side: SIDE,
           scope: en(['caster', 'individual', 'team']),
           chance: pct,
+          // per type, how many times the stages count on a holder of that type (#141 D4, Dragon Cheer: { dragon: 2 })
+          typeStages: obj(Object.fromEntries(TYPES.map((type) => [type, int({ min: 2, max: 6 })]))),
         },
         ['stat', 'stages', 'side', 'scope'],
         {
@@ -228,6 +236,12 @@
               when: { eq: ['side', 'foe'] },
               then: { not: { eq: ['scope', 'team'] } },
               msg: 'a team scope is a player-side concept; a foe stat effect uses individual (combat-validation-and-handoff:2.4 rule 9)',
+            },
+            {
+              id: 'type-stages-crit-only',
+              when: { has: 'typeStages' },
+              then: { eq: ['stat', 'crit'] },
+              msg: 'typeStages is read by the crit stages only (G.Stages.critStage, #141 D4)',
             },
           ],
         }

@@ -799,9 +799,11 @@ G.PlayerEntity = class PlayerEntity {
       amount *= (stone ? Math.max(1, tk * wk) : tk * wk) * guard;
     }
     const close = this.meleeCushion();
-    const raw = pure ? amount : amount * (1 - this.reduction) * close;
+    const breaksGuard = !!(atk && atk.breaksGuard); // #141 D2 (Hyper Drill): no damage reduction, and the shield is skipped
+    const reduction = pure || breaksGuard ? 0 : this.reduction;
+    const raw = pure ? amount : amount * (1 - reduction) * close;
     let d = Math.max(1, raw);
-    if (this.shield) {
+    if (this.shield && !breaksGuard) {
       // move schema slice 4b (Substitute): the shield takes the final damage first
       const took = this.absorb(d);
       if (took >= d) return; // fully absorbed: a blue number only, no invulnerability, flash, sound or camera kick
@@ -818,7 +820,7 @@ G.PlayerEntity = class PlayerEntity {
         afterDef,
         tk,
         wk,
-        pure ? 0 : this.reduction,
+        reduction,
         pure ? 1 : close,
         d,
         hp0,
@@ -892,6 +894,7 @@ G.PlayerEntity = class PlayerEntity {
         stab: b.stab || 1,
         stone: !!b.stone,
         neutral: !!b.neutral,
+        breaksGuard: !!b.breaksGuard,
         color: b.color,
       },
       b.who

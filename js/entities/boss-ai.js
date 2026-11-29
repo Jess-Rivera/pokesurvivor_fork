@@ -328,7 +328,8 @@ G.Boss = (() => {
       const p = d.payload || [],
         major = G.Status.majorKind(pl);
       let k = 1;
-      if (major && p.some((fx) => fx.t === 'special' && fx.handler === 'statusBonus')) k *= OPP_HEX;
+      if (p.some((fx) => fx.t === 'special' && fx.handler === 'statusBonus' && G.MoveEffects.statusBonusHolds(fx, pl)))
+        k *= OPP_HEX;
       if (major && p.some((fx) => fx.t === 'ailment' && fx.side === 'foe' && MAJOR.has(fx.id))) k *= OPP_BLOCKED;
       const src = G.MoveEffects.srcOf(d, this.e);
       if (

@@ -10,7 +10,7 @@ const M = [
   ['a refresh skips the Duration reset', 'stages', [['t.d = dur; // SS4', '// SS4']]],
   ['a dry window wipes every tracker on the stat', 'stages', [['if ((t.d -= dt) <= 0) delete T[k];\n      }', 'if ((t.d -= dt) <= 0) { for (const j in T) delete T[j]; break; } }']]],
   ['no per-tracker clamp', 'stages', [['t.n = clamp(t.n + n, -MAX, MAX);\n      t.g = gate;', 't.n = t.n + n;\n      t.g = gate;']]],
-  ['self drop on the base Gate', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(false, gm), dur);']]],
+  ['self drop on the base Gate', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(false, gm), dur, typeStages);']]],
   ['self change rolls on every hit', 'fx', [['if (u.get(fx) === use) return false;', '']]],
   ['a rehit step is not a new use', 'fx', [["const use = rehit ? inst.id + ':' + inst.age : 'cast';", "const use = 'cast';"]]],
   ['foe tag without the caster (2 Pokemon share a tracker)', 'fx', [['src = srcOf(inst.spec, o); // S4, foe side too (SS1)', 'src = onFoe ? inst.spec.id : srcOf(inst.spec, o);']]],

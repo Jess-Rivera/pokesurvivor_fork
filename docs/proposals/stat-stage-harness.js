@@ -189,5 +189,24 @@ console.log('7b Leaf Storm swap: the self drop holds after a slot swap, for ever
   ok(S.remaining(e, 'spd', -1) > 6, 'remaining() reports a tracker drop for the HUD status list');
   console.log('8 legacy store, carriers, berries and readers beside the trackers'); }
 
+// 9. crit stages (#141 D4, COMBAT-RULES crit stages, MOVE-INTENT dragon-cheer): 10% crit chance a stage, capped at stage 3; a
+//    typeStages entry (Dragon Cheer: +2 on Dragon types) scales the stages for a holder of that type; the Lansat crit chance stays apart
+{ const p = mkP(), dragon = mkP([[]], { stgTeam: p.stgTeam, mon: { types: ['dragon', 'flying'] } }), CHEER = { dragon: 2 };
+  ok(S.trackTeam(p, 'critStage', 1, 'dc', S.GATE, S.DURATION, CHEER) && S.stage(p, 'critStage') === 1 && S.stage(dragon, 'critStage') === 2, 'one Dragon Cheer success: crit stage 1 on the team, 2 on a Dragon type (' + [S.stage(p, 'critStage'), S.stage(dragon, 'critStage')] + ')');
+  ok(near(S.critStageChance(p), 0.1) && near(S.critStageChance(dragon), 0.2), 'a crit stage is 10% crit chance (' + [S.critStageChance(p), S.critStageChance(dragon)] + ')');
+  S.teamTick(p.stgTeam, S.GATE); S.trackTeam(p, 'critStage', 1, 'dc', S.GATE, S.DURATION, CHEER);
+  ok(S.stage(p, 'critStage') === 2 && S.stage(dragon, 'critStage') === 3, 'a second success with the Gate open climbs: 2, and the Dragon type is capped at 3 (' + [S.stage(p, 'critStage'), S.stage(dragon, 'critStage')] + ')');
+  for (let k = 0; k < 3; k++) { S.teamTick(p.stgTeam, S.GATE); S.trackTeam(p, 'critStage', 1, 'dc', S.GATE, S.DURATION, CHEER); }
+  ok(S.stage(p, 'critStage') === 3 && near(S.critStageChance(p), 0.3), 'crit stages cap at 3 (30%) however often it climbs (' + S.stage(p, 'critStage') + ')');
+  p.stgTeam.crit = [{ n: 0.2, t: 10, dur: 10, src: 'lansat' }];
+  ok(near(S.teamSum(p.stgTeam, 'crit'), 0.2), 'the Lansat crit chance key is not mixed with the crit stage tracker (' + S.teamSum(p.stgTeam, 'crit') + ')');
+  const sw = syn('syn-crit', { payload: [{ t: 'damage' }] }), e = mkE(30, 0);
+  ok(near(FX.attackTerms(D[sw], p, e).critChance, 0.5), 'a hit adds the crit stages to the other crit chances: 20% Lansat + 30% stages (' + FX.attackTerms(D[sw], p, e).critChance + ')');
+  S.teamTick(p.stgTeam, S.DURATION + 0.01);
+  ok(S.stage(p, 'critStage') === 0 && S.critStageChance(p) === 0, 'a Duration with no success ends the crit stages');
+  const solo = mkP(); S.trackOwn(solo, 'critStage', 2, 'fe');
+  ok(S.stage(solo, 'critStage') === 2, 'an own crit stage tracker (Focus Energy, individual scope) counts on its holder');
+  console.log('9 crit stages: 10% a stage, cap 3, the Dragon type stages, apart from Lansat, Duration end'); }
+
 console.log(fail ? '\nstat-stage harness: ' + fail + ' FAILED of ' + n : '\nstat-stage harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

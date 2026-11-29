@@ -159,6 +159,7 @@ for (const p of [
   'js/data/move-overrides.js',
   'js/data/move-handler.js',
   'js/data/move-resolver.js',
+  'js/data/moves.js',
   'js/systems/move-sim.js',
   'js/systems/move-effects.js',
   'js/systems/combat.js',
@@ -407,6 +408,11 @@ const wipeW = () => {
     const d = expWild(you, def, e),
       got = lossOf(e, () => hit(def, e, you));
     ok(near(got, d - 5) && e.shield === 0, 'you -> wild, its Substitute takes 5 first: ' + f3(got) + ' want ' + f3(d - 5));
+    // #141 D2 (MOVE-INTENT hyper-drill): a breaksGuard hit goes through the shield, which stays as it was
+    const drill = mv('normal', 'physical', 40, [{ t: 'damage' }, { t: 'special', handler: 'breaksGuard' }]),
+      eD = mkW(1, { shield: 5 });
+    const gD = lossOf(eD, () => hit(drill, eD, you));
+    ok(near(gD, expWild(you, drill, eD)) && eD.shield === 5, 'you -> wild, Hyper Drill goes through its Substitute: ' + f3(gD) + ' want ' + f3(expWild(you, drill, eD)));
     const e2 = mkW(1, { invuln: 1 });
     ok(lossOf(e2, () => hit(def, e2, you)) === 0, 'you -> wild, its i-frames: the hit misses');
     const weak = mkYou(5, { atkMul: 1e-9 }),
@@ -518,6 +524,16 @@ const wipeW = () => {
     p2.shield = { v: 10, max: 10, regen: 0, t: 30, dur: 30, overflow: false };
     const g2 = lossOf(p2, () => hit(nd, p2, L));
     ok(g2 === 0 && !p2.shield && p2.invuln === 0, 'leader -> you, a shield with overflow off eats the whole hit and breaks, no i-frames');
+  }
+  {
+    // #141 D2 (MOVE-INTENT hyper-drill): a breaksGuard hit goes through your shield (left as it was) and ignores damage reduction
+    const drill = mv('normal', 'physical', 40, [{ t: 'damage' }, { t: 'special', handler: 'breaksGuard' }]);
+    const bare = mkYou(1),
+      want = lossOf(bare, () => hit(drill, bare, L));
+    const guarded = mkYou(1, { dmgReduce: 0.5 });
+    guarded.shield = { v: 10, max: 10, regen: 0, t: 30, dur: 30, overflow: false };
+    const got = lossOf(guarded, () => hit(drill, guarded, L));
+    ok(want > 0 && near(got, want) && guarded.shield && guarded.shield.v === 10, 'leader -> you, Hyper Drill ignores your shield and 50% reduction: ' + f3(got) + ' want ' + f3(want));
   }
   {
     const pl = mkYou(1);
@@ -749,6 +765,42 @@ const wipeW = () => {
   ok(near(S.applyDamage(1000, 50, 50, ph, 20, true), plain * K.STAB) && near(S.applyDamage(1000, 50, 50, ph, 20, K.STAB), plain * K.STAB), 'applyDamage: a stab of true or 1.5 is STAB, after the +2');
   ok(near(S.applyDamage(1000, 50, 50, { cat: 'status' }, 20, K.STAB), (1000 / K.PROP_DEF + 2) * K.WILD_SCALE), 'applyDamage: a status-category hit never takes STAB');
   console.log('8 slice 4a structure: target routing, takeHit and takeDot callers, inheritance, the stab argument');
+}
+
+// 9. Mimic (#141 D6, MOVE-INTENT mimic, Jess 2026-11-29): it waits until a real move hits you (a move-sim cast from a leader), then
+// its slot becomes that move for 60 s; no copy while one holds; at the end it is Mimic again. The moves list keeps Mimic (never saved).
+{
+  const L = mkLeader(3000),
+    you = mkYou(1),
+    mimic = { id: 'mimic', name: 'Mimic', t: 0 },
+    tackle = { id: 'tackle', name: 'Tackle', t: 0 };
+  you.moves = [mimic, tackle];
+  you.slots = [[mimic], [tackle]];
+  const real = (id) => G.MoveDefs[id];
+  const step = (secs) => {
+    for (let i = 0, N = Math.round(secs / 0.05); i < N; i++) FX.upkeep(0.05, you);
+  };
+  ok(real('mimic') && real('mimic').cd == null, 'Mimic has no cooldown of its own (the wait is its gate), so it never autocasts');
+  hit(mv('normal', 'physical', 40), you, L);
+  ok(you.slots[0][0].id === 'mimic', 'a hit by a move with no real def (no move data) gives Mimic nothing');
+  hit(real('water-gun'), you, L);
+  ok(you.slots[0][0].id === 'water-gun' && you.slots[1][0] === tackle, 'a leader hit by Water Gun: the Mimic slot becomes Water Gun, the other slot is untouched');
+  ok(you.moves[0] === mimic, 'the moves list keeps Mimic itself (a save never stores the copy)');
+  hit(real('rock-throw'), you, L);
+  ok(you.slots[0][0].id === 'water-gun', 'a second real hit while the copy holds changes nothing');
+  step(59.9);
+  ok(you.slots[0][0].id === 'water-gun', 'the copy still holds at 59.9 s');
+  step(0.2);
+  ok(you.slots[0][0] === mimic, 'after 60 s the slot is Mimic again (its own instance back)');
+  hit(real('rock-throw'), you, L);
+  ok(you.slots[0][0].id === 'rock-throw', 'Mimic copies again after it turned back: Rock Throw');
+  const self = mkYou(1),
+    own = { id: 'mimic', name: 'Mimic', t: 0 };
+  self.moves = [own];
+  self.slots = [[own]];
+  hit(real('water-gun'), self, self);
+  ok(self.slots[0][0] === own, 'its own move landing on itself is never copied');
+  console.log('9 Mimic: a real hit copies for 60 s, no copy while one holds, back to Mimic after, the moves list untouched');
 }
 
 console.log(fail ? 'hit-parity harness: ' + fail + ' of ' + n + ' checks FAILED' : 'hit-parity harness: ' + n + '/' + n + ' checks passed');

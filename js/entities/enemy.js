@@ -232,8 +232,9 @@
       this.xpMul *= 2;
     }
 
-    /** @param eff  'super' | 'weak' | null (type chart, just to show it) */
-    hurt(amount, color = '#fff', dirX = 0, dirY = 0, knock = 0, eff = null) {
+    /** @param eff  'super' | 'weak' | null (type chart, just to show it)
+     *  @param throughShield  true: the hit skips the shield, which stays as it was (Hyper Drill, #141 D2) */
+    hurt(amount, color = '#fff', dirX = 0, dirY = 0, knock = 0, eff = null, throughShield = false) {
       if (this.dead || !(amount > 0)) return;
       if (this.invuln > 0) return; // i-frames (a gym leader's Quick Attack, Jess 2026-11-02): hits miss, damage over time still lands
       if (this.gym && !this.remote) {
@@ -252,7 +253,7 @@
         return;
       }
       // Escudo: absorbe primero.
-      if (this.shield > 0) {
+      if (this.shield > 0 && !throughShield) {
         const a = Math.min(this.shield, amount);
         this.shield -= a;
         if (a >= amount) {
@@ -622,7 +623,9 @@
       let [dx, dy] = G.U.norm(pl.x - this.x, pl.y - this.y);
       if (this.stCnf) [dx, dy] = G.Status.wander(this, dx, dy); // confusion: the heading drifts
       const dist = G.U.dist(this.x, this.y, pl.x, pl.y);
-      const band = this.bandOf(),
+      // taunt (#141 D5): no band, flank or support movement, so it rushes you and its shots (all fired from those modes) wait
+      const taunted = G.Status.taunted(this),
+        band = taunted ? null : this.bandOf(),
         s = band ? this.screenDist(pl) : 0; // spacing band (slice 1b)
       // Treasure imp: it flees from you (zigzagging) as soon as you approach.
       if (this.behavior === 'thief') {
@@ -674,7 +677,7 @@
         if (this.skillCd <= 0) {
           if (this.behavior === 'shielder') {
             this.skillCd = 6;
-            this.castShields();
+            if (!taunted) this.castShields(); // a status move: held while taunted (#141 D5)
           } else if (dist < 250 && !G.Status.rooted(this)) {
             this.skillCd = G.U.rand(5, 7);
             this.startJump(pl);
@@ -693,10 +696,10 @@
       }
 
       // Path around the obstacles (the ones that do not fly).
-      if (!this.flying && this.phase !== 'dash' && this.sideT <= 0 && !this.fl && !this.isSeeker()) {
+      if (!this.flying && this.phase !== 'dash' && this.sideT <= 0 && (taunted || (!this.fl && !this.isSeeker()))) {
         const pd = G.Path.dirFor(this, pl);
         // Inside its band a unit moves straight (no path-following); bosses keep the old range test.
-        const near = band ? s < band[1] : this.keepsDistance() && dist < (this.def.range || 200) * 0.82;
+        const near = band ? s < band[1] : !taunted && this.keepsDistance() && dist < (this.def.range || 200) * 0.82;
         if (pd && !near) {
           dx = pd[0];
           dy = pd[1];
@@ -709,6 +712,8 @@
 
       if (this.brain) {
         [vx, vy, animBase] = this.brain.step(dt, pl, dist, dx, dy, spd);
+      } else if (taunted && this.behavior !== 'charger') {
+        // taunt (#141 D5): the plain chase heading above; a charger keeps its dash, a melee attack
       } else if (this.fl) {
         [vx, vy, animBase] = this.flankMove(dt, pl, spd, dist);
       } else if (this.isSeeker()) {
@@ -886,7 +891,7 @@
     carrierCheck(dt) {
       if (this.secCd > 0) this.secCd -= dt;
       if (this.carrierSec) {
-        if (this.carrier === 'haste' && !G.Status.stunned(this)) {
+        if (this.carrier === 'haste' && !G.Status.stunned(this) && !G.Status.taunted(this)) {
           this.pulseT -= dt;
           if (this.pulseT <= 0) {
             this.pulseT = G.Enemies.CARRIER.nova.every;

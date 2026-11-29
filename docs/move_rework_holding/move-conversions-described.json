@@ -8564,6 +8564,15 @@
           "id": "poison",
           "chance": 50,
           "side": "foe"
+        },
+        {
+          "t": "special",
+          "handler": "statusBonus",
+          "multiplier": 2,
+          "statuses": [
+            "poison",
+            "toxic"
+          ]
         }
       ],
       "reviewStatus": "proposed"
@@ -8639,6 +8648,10 @@
         {
           "t": "knockback",
           "distance": 100
+        },
+        {
+          "t": "special",
+          "handler": "breaksGuard"
         }
       ],
       "reviewStatus": "proposed"
@@ -8648,10 +8661,10 @@
       "name": "Mimic",
       "kind": "buff",
       "balanceClass": "other",
-      "feel": "#141 evolution moves proposal. Self-cast, no hitbox (like Swords Dance). Shape: None (self-cast). Delivery: Instant on the user. Payload: Damage.",
+      "feel": "#141 evolution moves proposal. Self-cast, no hitbox (like Swords Dance). Shape: None (self-cast). Delivery: Instant on the user. Payload: none.",
       "type": "normal",
       "category": "status",
-      "power": 1,
+      "power": null,
       "pp": 10,
       "accuracy": null,
       "priority": 0,
@@ -8662,7 +8675,86 @@
       },
       "payload": [
         {
-          "t": "damage"
+          "t": "special",
+          "handler": "mimic",
+          "duration": 60
+        }
+      ],
+      "reviewStatus": "proposed"
+    },
+    "dragon-cheer": {
+      "id": "dragon-cheer",
+      "name": "Dragon Cheer",
+      "kind": "buff",
+      "balanceClass": "other",
+      "feel": "#141 evolution moves proposal. Self-cast, no hitbox (like Swords Dance). Shape: None (self-cast). Delivery: Instant on the user. Payload: none.",
+      "type": "dragon",
+      "category": "status",
+      "power": null,
+      "pp": 15,
+      "accuracy": null,
+      "priority": 0,
+      "flavor_text": "The user raises its allies’ morale with a draconic cry so that their future attacks have a heightened chance of landing critical hits. This rouses Dragon types more.",
+      "delivery": {
+        "anchor": "self",
+        "targeting": "self"
+      },
+      "payload": [
+        {
+          "t": "stat",
+          "stat": "crit",
+          "stages": 1,
+          "side": "self",
+          "scope": "team",
+          "typeStages": {
+            "dragon": 2
+          }
+        }
+      ],
+      "reviewStatus": "proposed"
+    },
+    "taunt": {
+      "id": "taunt",
+      "name": "Taunt",
+      "kind": "nova",
+      "balanceClass": "ranged",
+      "feel": "#141 evolution moves proposal. Ring around the user (like Bulldoze) (a sound or look: ring). Shape: Ring growing to 120 px around the user. Delivery: Grows out from the user over 0.4 s. Payload: none.",
+      "type": "dark",
+      "category": "status",
+      "power": null,
+      "pp": 20,
+      "accuracy": 100,
+      "priority": 0,
+      "flavor_text": "The target is taunted into a rage that allows it to use only attack moves for three turns.",
+      "space": {
+        "shape": "radial",
+        "radArc": 6.2832,
+        "radRadius": 1
+      },
+      "delivery": {
+        "anchor": "caster",
+        "targeting": "none",
+        "motion": "static",
+        "grow": {
+          "growSpeed": 300,
+          "dim": "radRadius",
+          "per": "time",
+          "max": 120
+        },
+        "endOn": [
+          {
+            "time": 0.4
+          }
+        ]
+      },
+      "hitPolicy": "oncePerInstance",
+      "payload": [
+        {
+          "t": "ailment",
+          "id": "taunt",
+          "chance": 100,
+          "side": "foe",
+          "duration": 2
         }
       ],
       "reviewStatus": "proposed"

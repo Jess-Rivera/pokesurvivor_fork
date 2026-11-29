@@ -10,14 +10,14 @@ const M = [
   // chains (handoff test 12)
   ['chain excludes all earlier hits instead of only the previous', 'sim', [['return fresh || again;', 'return fresh;']]],
   ['falloff compounding missing', 'fx', [['Math.pow(1 - hopReduction(def), hop)', '(1 - hopReduction(def))']]],
-  ['falloff applied before the other multipliers', 'fx', [['(def.basePower || 0) * (sb &&', '(def.basePower || 0) * hopMul(def, hop) * (sb &&'], ['const dmg = Math.max(1, full * hopMul(def, hop));', 'const dmg = full;']]],
+  ['falloff applied before the other multipliers', 'fx', [['(def.basePower || 0) * (statusBonusHolds(sb, e)', '(def.basePower || 0) * hopMul(def, hop) * (statusBonusHolds(sb, e)'], ['const dmg = Math.max(1, full * hopMul(def, hop));', 'const dmg = full;']]],
   ['rider halving missing', 'fx', [['Math.pow(0.5, hop || 0)', '1']]],
   ['chain exceeds chainHops', 'sim', [['k <= sp.chainHops;', 'k <= sp.chainHops + 1;']]],
   ['every struck enemy starts a chain', 'sim', [['chain(inst, struck.includes(inst.cast.target) ? inst.cast.target : struck[0]);', 'struck.forEach(e => chain(inst, e));']]],
   ['chain starts from the first struck, not the target', 'sim', [['struck.includes(inst.cast.target) ? inst.cast.target : struck[0]', 'struck[struck.length - 1]']]],
   // specials
-  ['Hex doubles final damage', 'fx', [['* (sb && G.Status.majorKind(e) ? sb.multiplier : 1),\n      type', ',\n      type'], ['(b.crit ? b.critMul : 1)); // D11', '(b.crit ? b.critMul : 1) * (specialOf(def, \'statusBonus\') && G.Status.majorKind(e) ? specialOf(def, \'statusBonus\').multiplier : 1)); // D11']]],
-  ['Hex counts confusion', 'fx', [['sb && G.Status.majorKind(e) ?', 'sb && (G.Status.majorKind(e) || e.stCnf) ?']]],
+  ['Hex doubles final damage', 'fx', [['* (statusBonusHolds(sb, e) ? sb.multiplier : 1),\n      type', ',\n      type'], ['(b.crit ? b.critMul : 1)); // D11', '(b.crit ? b.critMul : 1) * (statusBonusHolds(specialOf(def, \'statusBonus\'), e) ? specialOf(def, \'statusBonus\').multiplier : 1)); // D11']]],
+  ['Hex counts confusion', 'fx', [['return !!major && (!sb.statuses', 'return !!(major || h.stCnf) && (!sb.statuses']]],
   ['flat damage takes a multiplier', 'fx', [['const dmg = Math.max(1, amount * hopMul(def, hop));', 'const dmg = Math.max(1, amount * hopMul(def, hop) * G.Weather.mult(def.type));']]],
   ['levelDamage uses a fixed number', 'fx', [['inst.cast.owner.level || 1', '30']]],
   ['setWeather not run on a shapeless cast', 'fx', [["      G.Weather.force(fx.weather, fx.duration);\n", '']]],

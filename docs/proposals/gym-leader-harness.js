@@ -661,5 +661,26 @@ function cycleSlots(e) {
   ok(Object.keys(casts).every((id) => want.includes(id)), 'and nothing else');
 }
 
+// 12b. #141 D5 (MOVE-INTENT taunt): a taunted leader cannot use its status moves. The same Brock, held under a taunt for 40 s: his
+// status move (Defense Curl) never casts, his attacks still do (section 12 above is the control, where all three cast).
+{
+  reset();
+  const brock = G.Gyms.KANTO.find((g) => g.leader === 'Brock'),
+    sig = brock.signatures[0];
+  const e = leader(74, gymOf({ leader: 'Brock', species: 'Geodude', cards: G.Gyms.cardsFor(brock, 1), stance: sig.stance, moves: G.Gyms.movesFor(sig, 0, 1).map((m) => Object.assign({}, m)) }));
+  cycleSlots(e);
+  for (const [secs, hx] of [[20, 30], [20, 200]])
+    for (let i = 0, N = Math.round(secs / DT); i < N; i++) {
+      clock += DT;
+      human.x = hx;
+      human.y = 0;
+      e.x = e.y = 0;
+      e.stTaunt = { t: 1 }; // held taunted every frame
+      e.update(DT, human);
+    }
+  ok(!casts['defense-curl'], 'a taunted leader casts no status move (Defense Curl): ' + JSON.stringify(casts));
+  ok(casts.tackle >= 1 && casts['rock-throw'] >= 1, 'a taunted leader still attacks (Tackle, Rock Throw): ' + JSON.stringify(casts));
+}
+
 console.log(fail ? 'gym-leader-harness: ' + fail + ' of ' + n + ' FAILED' : 'gym-leader-harness: all ' + n + ' passed');
 process.exit(fail ? 1 : 0);

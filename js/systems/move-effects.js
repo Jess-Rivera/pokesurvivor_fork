@@ -52,7 +52,9 @@ G.MoveEffects = (() => {
     const k = G.Types.mult(type, e.types || (e.mon && e.mon.types) || []) * G.Weather.mult(type); // a Player entity's types sit on mon
     return owner.stoneType && owner.stoneType === type ? Math.max(1, k) : k;
   }
-  const critOf = (o) => (o.critChance || 0) + (o.stgTeam ? G.Stages.teamSum(o.stgTeam, 'crit') : 0);
+  // the crit chance before a move's own percent: cards, the Lansat Berry's timed chance, and the crit stages (#141 D4, 10% a stage)
+  const critOf = (o) =>
+    (o.critChance || 0) + (o.stgTeam ? G.Stages.teamSum(o.stgTeam, 'crit') : 0) + G.Stages.critStageChance(o);
   const pct = (v) => v / 100; // I9: the one percent conversion
   const fxOf = (def, t) => (def.payload || []).find((fx) => fx.t === t);
   const specialOf = (def, h) => (def.payload || []).find((fx) => fx.t === 'special' && fx.handler === h);
@@ -82,7 +84,7 @@ G.MoveEffects = (() => {
     return p >= 1 || rng() < p;
   }
 
-  const STAT_KEY = { atk: 'atk', def: 'def', spAtk: 'spa', spDef: 'spd', spd: 'spe' };
+  const STAT_KEY = { atk: 'atk', def: 'def', spAtk: 'spa', spDef: 'spd', spd: 'spe', crit: G.Stages.CRIT_STAGE };
   /** D31: schema stat -> stages.js key. An unknown stat fails loudly. */
   function statKey(stat) {
     const k = STAT_KEY[stat];
@@ -135,6 +137,12 @@ G.MoveEffects = (() => {
       owner: o,
     };
   }
+  /** True when the statusBonus effect `sb` applies to target h: h carries a major status, one of sb.statuses when it names
+   *  them (#141 D1: Barb Barrage counts poison and toxic only; Hex, with none named, counts any). */
+  function statusBonusHolds(sb, h) {
+    const major = sb ? G.Status.majorKind(h) : null;
+    return !!major && (!sb.statuses || sb.statuses.includes(major));
+  }
   /** #109: the attacker's half of the hit contract that owner o's move `def` hands target e, with nothing rolled. A is
    *  the attacker factor at hit time (owner.moveFactor: folded Power, stat cards, stages, held and run items, enrage;
    *  D6), m its G.Stats adapter (D5, with statusBonus on POWER, D13), stab (D8), critChance and critMul (D10), typeMult (type x weather
@@ -144,7 +152,7 @@ G.MoveEffects = (() => {
     const sb = specialOf(def, 'statusBonus'); // D13: a POWER term, checked per hop target
     const m = {
       cat: def.category,
-      dmg: (def.basePower || 0) * (sb && G.Status.majorKind(e) ? sb.multiplier : 1),
+      dmg: (def.basePower || 0) * (statusBonusHolds(sb, e) ? sb.multiplier : 1),
       type: def.type,
     }; // adapter into G.Stats (D5: P = basePower)
     const cfx = fxOf(def, 'crit'),
@@ -176,7 +184,8 @@ G.MoveEffects = (() => {
     const hp0 = e.hp,
       sh0 = e.shield || 0;
     const kn = knockOf(inst, e, kfx);
-    e.hurt(dmg, col, kn[0], kn[1], kn[2], b.crit ? 'crit' : G.Types.label(hit.typeMult)); // D33
+    const throughShield = !!specialOf(def, 'breaksGuard'); // #141 D2: Hyper Drill leaves the shield as it was
+    e.hurt(dmg, col, kn[0], kn[1], kn[2], b.crit ? 'crit' : G.Types.label(hit.typeMult), throughShield); // D33
     o.dmgDealt = (o.dmgDealt || 0) + dmg;
     if (o.onDealt) o.onDealt(dmg, { target: e, typeMult: hit.typeMult, moveId: def.id }); // #91: the run record
     hit.dmg = dmg;
@@ -233,9 +242,11 @@ G.MoveEffects = (() => {
     // slice 5b (COMBAT-RULES:SS10): the CASTER team's Gate and Duration cards, on every change it causes (foe drops, team raises, self drops)
     const gm = gateMulOf(o),
       dur = o.teamCards ? G.TeamCards.durOf(o) : undefined;
-    if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur);
-    else if (teamOf(fx, o)) G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);
-    else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);
+    const typeStages = fx.typeStages || null; // #141 D4: Dragon Cheer's extra stages on a Dragon type, read by G.Stages.critStage
+    if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur, typeStages);
+    else if (teamOf(fx, o))
+      G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);
+    else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);
   }
   /** Slice 7a: a team-scope raise lands on the team tracker only when the owner has a team store; a gym leader's mon has none, so its
    *  Harden raises itself (TODO: whether a gym's mons share raises in loop 2+). */
@@ -310,6 +321,8 @@ G.MoveEffects = (() => {
     ohkoWild, // Fissure: a wild foe that survives the hit rolls koChance % to faint outright (MOVE-INTENT fissure)
     statusBonus: read,
     chainDamageFalloff: read,
+    breaksGuard: read,
+    mimic: read, // passive: mimicCopy and mimicUpkeep do its work
     setWeather: read,
     berrySteal: read,
   };
@@ -368,6 +381,7 @@ G.MoveEffects = (() => {
     b.itemMul = G.Stats.itemDmgMul(b.owner, def.type, typeK(b.owner, def.type, pl)); // slice 5: the attacker's Expert Belt and type items (a leader has none yet)
     b.stone = b.owner.stoneType === def.type; // slice 5: the attacker's Power Stone
     b.color = (G.U && G.U.TYPE_COLOR && G.U.TYPE_COLOR[def.type]) || '#fff';
+    b.breaksGuard = !!specialOf(def, 'breaksGuard'); // #141 D2: through your shield and your damage reduction
     pl.takeHit(b); // slice 4a: the Player entity runs its own defense half
     hit.crit = b.crit;
     hit.dmg = hit.dealt = Math.max(0, hp0 - Math.max(0, pl.hp));
@@ -426,6 +440,7 @@ G.MoveEffects = (() => {
       else if (!LATER.has(fx.t)) throw new Error('MoveEffects: no applier for effect ' + fx.t + ' (' + def.id + ')');
     }
     if (foe(pl)) G.Status.onHit(pl, def.type); // P3: a Fire hit thaws a freeze older than 0.2 s
+    if (foe(pl) && inst.cast.owner !== pl) mimicCopy(pl, def.id); // #141 D6: a real move hit, so a waiting Mimic copies it
     return hit;
   }
 
@@ -515,6 +530,45 @@ G.MoveEffects = (() => {
       }
     }
     hots = hots.filter((h) => h.left > EPS);
+    mimicUpkeep(dt, o);
+  }
+
+  // ---- Mimic (#141 D6, MOVE-INTENT mimic, Jess 2026-11-29) ----
+  // Only a real move copies: one cast through the move sim (a gym leader's today; wild foes never cast one) that hits a Player entity.
+  // The Mimic slot entry is swapped for an instance of that move, which carries the original back (mimicOf) and its time left.
+  // The moves list keeps Mimic, so a save or the results card never stores the copy.
+  /** Each slot entry of `o` with `test(entry)`, handed to fn(group, index, entry); stops when fn returns true. */
+  function eachSlotEntry(o, test, fn) {
+    for (const group of o.slots || [])
+      for (let k = 0; k < group.length; k++) if (test(group[k]) && fn(group, k, group[k])) return;
+  }
+  const isCopy = (entry) => !!entry.mimicOf;
+  /** The mimic effect of move `id`, or null (also for an id with no move data). */
+  const mimicFxOf = (id) => (G.MoveDefs[id] ? specialOf(G.MoveDefs[id], 'mimic') || null : null);
+  /** A real move `moveId` landed on Player entity `pl`: its first Mimic slot becomes that move, unless a copy already holds. */
+  function mimicCopy(pl, moveId) {
+    if (!G.MoveDefs[moveId] || mimicFxOf(moveId)) return;
+    let holding = false;
+    eachSlotEntry(pl, isCopy, () => (holding = true));
+    if (holding) return;
+    eachSlotEntry(
+      pl,
+      (entry) => !!mimicFxOf(entry.id),
+      (group, k, entry) => {
+        const copy = G.Moves.instance(moveId);
+        copy.mimicOf = entry;
+        copy.mimicLeft = mimicFxOf(entry.id).duration;
+        group[k] = copy;
+        return true;
+      }
+    );
+  }
+  /** Runs a held copy's time down; at the end its slot entry is Mimic's own instance again. */
+  function mimicUpkeep(dt, o) {
+    eachSlotEntry(o, isCopy, (group, k, copy) => {
+      copy.mimicLeft -= dt;
+      if (copy.mimicLeft <= EPS) group[k] = copy.mimicOf;
+    });
   }
   /** Swap-out, faint or run end: the owner's heal over time and its shield end (S1, P5). No owner = everything. */
   function endSelf(o) {
@@ -594,5 +648,6 @@ G.MoveEffects = (() => {
     endHeal,
     gateMulOf,
     attackTerms,
+    statusBonusHolds,
   };
 })();
