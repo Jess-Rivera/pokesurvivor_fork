@@ -1,23 +1,24 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-29 (night), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
+Last updated: 2026-11-29 (late night), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 No branch rules file.
 
 ## START HERE
-#139 8b Evolve is BUILT (2026-11-29): evolve-harness and smoke-evolve green, check.js passes. Owed: Jess's feel test.
-Where it differs from the plan: the "Built" table at the end of docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md.
-Next on this branch: friendship grilling, then 8c (#139), #142, #143 (#144 deferred). Merge to main only after #143.
+#139 8b Evolve is DONE: built, Jess's feel test passes (2026-11-29). D9 (ability slot survives evolving, mainline) built.
+Next session: grill friendship (docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md, [Open]), then 8c (#139).
+Then #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch
 - Taunt shows only its landing popup (no look while it lasts); no HUD chip for crit stages; the old GymBrain gyms (3 to
   8) ignore Taunt; a leader values crit stages at 0. All listed in the Part D plan's "Not built".
-- gym-leader-mutate "melee cushion is off for a leader" is stale (pattern not found, older than today). leader-ai-mutate
-  runs past 5 minutes; not run this session.
-- Starting moves are bought and saved but act only with #150. Shedinja's greyed HP card waits on #142.
+- gym-leader-mutate "melee cushion is off for a leader" is stale (pattern not found). pokebox-copies-mutate has 3 STALE
+  obtain mutations (older than today). leader-ai-mutate runs past 5 minutes; not run this session.
+- Starting moves are bought and saved but act only with #150; a starting move override is not checked on evolve yet.
+  Shedinja's greyed HP card waits on #142.
 - Gen 8 and 9 learnsets look thin: the imported moves are all Gen 1 to 6 (89 from Gen 1).
-- tools/smoke-pause-menu.js throws in its EV screen section, and its stat hex check fails with per-copy upgrades (#170).
+- smoke-pause-menu: only "Cards Taken keeps its 400 px box (401)" fails (since the closed #83).
 - The EXP Bag popup covers the bottom right portraits until #158.
 - PokeCoin income per run is estimated from the payout formula only (about 3,500 a full run); #166 replaces it.
 - tools/smoke-ui.js has 15 old failures (run shop 9, catch window height 1, Shop: the "Buy 100k" label parse and 4

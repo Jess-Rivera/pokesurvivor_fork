@@ -9,17 +9,16 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8b is BUILT (2026-11-29, both tests green): Jess feel-tests Evolve in the Team menu (Level Up a Bulbasaur to
-   16, buy a Box Link for a Kadabra, an Applin with two apples). Then the friendship grilling (item 2).
+0. #139 8b is DONE (feel test passed 2026-11-29; D9 ability slot built). Next session: the friendship grilling (item 2).
    Branch work: #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim are ready and need slice openings.
-   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #170 #174 #175. Blocked on an
+   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an
    owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
 1c. #166 run telemetry (ongoing data collection; feeds the #172 and #131 numbers). Slice opening first.
-2. After the 8b build, grill friendship (docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md, [Open]),
+2. Grill friendship (docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md, [Open]),
    then 8c. #161 fatigue (stub) rides with it.
 3. Then #142, #143, #162. #144 is deferred (cloud).
 4. #163 evolution materials shop tab (new, with #162): needs the type-to-material map and the shop price.
@@ -30,8 +29,7 @@ node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a
    #159 #160; #29 in Blocked with no label. Tooltips: Jess to say what is wrong in general (new issue, or #102 and
    #158 under #126).
 7. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
-8. #170 (ready, tools only): smoke-pause-menu throws in its EV screen section; its stat hex check fails with per-copy upgrades.
-   Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
+8. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
    the 15 old tools/smoke-ui.js failures (run shops, catch window height, Shop balls) have no issue.
 9. Ask Jess: smoke-pause-menu "Cards Taken keeps its 400 px box" reads 401 since the closed #83; local branch
