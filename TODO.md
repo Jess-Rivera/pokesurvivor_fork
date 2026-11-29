@@ -9,7 +9,9 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #141 closed 2026-11-29 (all 8 moves signed off and in the learnsets). Next session starts at #140.
+0. #140 (next session starts here): Jess OKs the build plan (docs/AI Outputs/Issue-140/140 - Evolution Items Build
+   Plan.md), then build A to E; the tests are written and red (evo-items-harness, skipped in check.js until built;
+   smoke-ui #140 checks). #176 (pre-run held items) is a new idea, needs triage.
    Branch work: #140, #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim need slice openings.
    #171 (circling rim for selected portraits) is an idea, needs triage.

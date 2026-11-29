@@ -1077,7 +1077,8 @@ async function shopFlow(browser, query, tag) {
         coins: save.coins,
         total: teamItems.length,
         ownedInSave: teamItems.filter((item) => G.Items.unlocked(save, item.id)).length,
-        cards: [...document.querySelectorAll('#shop-items .shop-card')].map((card) => ({
+        // #140: the evolution item cards are their own block (.shop-evo-card); these lists are the team items only
+        cards: [...document.querySelectorAll('#shop-items .shop-card:not(.shop-evo-card)')].map((card) => ({
           id: card.dataset.item,
           name: card.querySelector('.shop-card-name').textContent.trim(),
           label: card.querySelector('button').textContent.trim(),
@@ -1088,8 +1089,9 @@ async function shopFlow(browser, query, tag) {
           opacity: Number(getComputedStyle(card.querySelector('button')).opacity),
         })),
         owned: ownedSquares
-          .filter((square) => square.dataset.cursorId)
+          .filter((square) => (square.dataset.cursorId || '').startsWith('own-'))
           .map((square) => G.Items.BY[square.dataset.cursorId.slice(4)].name),
+        ownedEvo: ownedSquares.filter((square) => square.dataset.evoItem).length,
         dimmed: ownedSquares.filter((square) => square.classList.contains('is-locked')).length,
         squares: ownedSquares.length,
         columns: getComputedStyle(document.querySelector('.shop-owned-grid')).gridTemplateColumns.split(' ').length,
@@ -1108,7 +1110,7 @@ async function shopFlow(browser, query, tag) {
       items.owned.length === items.ownedInSave &&
       items.columns === 4 &&
       items.squares % 4 === 0 &&
-      items.dimmed === items.squares - items.owned.length,
+      items.dimmed === items.squares - items.owned.length - items.ownedEvo,
     tag +
       ': sale cards plus owned items cover every team item; the owned grid is 4 across, empties dimmed to whole rows'
   );
@@ -1123,6 +1125,68 @@ async function shopFlow(browser, query, tag) {
       afterCardBuy.owned.includes(bought.name) &&
       items.coins - afterCardBuy.coins === Number(bought.label.replace(/\D/g, '')),
     tag + ': a card Buy moves the item from the sale grid to the owned grid for the price its label shows'
+  );
+
+  // #140: the evolution items, their own block after the team items. A Buy takes the price and adds one; the card stays
+  // (a count, not an unlock); the owned panel shows the item's square with its count; the stored save holds the count.
+  const evoNow = () =>
+    page.evaluate(() => {
+      const stored = Object.keys(localStorage)
+        .map((key) => {
+          try {
+            return JSON.parse(localStorage.getItem(key));
+          } catch (error) {
+            return null;
+          }
+        })
+        .find((value) => value && typeof value === 'object' && value.evoItems);
+      return {
+        coins: G.DB.save.coins,
+        table: G.EvoItems.LIST.map((item) => item.id),
+        price: G.EvoItems.PRICE,
+        heading: !!document.querySelector('#shop-items .shop-evo-heading'),
+        cards: [...document.querySelectorAll('#shop-items .shop-evo-card')].map((card) => card.dataset.item),
+        counts: Object.fromEntries(G.EvoItems.LIST.map((item) => [item.id, G.EvoItems.count(G.DB.save, item.id)])),
+        squares: Object.fromEntries(
+          [...document.querySelectorAll('.shop-owned-grid [data-evo-item]')].map((square) => [
+            square.dataset.evoItem,
+            (square.querySelector('.shop-owned-count') || { textContent: '' }).textContent.trim(),
+          ])
+        ),
+        stored: stored ? stored.evoItems : null,
+      };
+    });
+  const evoBefore = await evoNow();
+  ok(
+    evoBefore.heading &&
+      evoBefore.cards.length === evoBefore.table.length &&
+      evoBefore.table.every((id) => evoBefore.cards.includes(id)),
+    tag +
+      ': the Team Items tab shows an Evolution Items block with a card for every evolution item (' +
+      evoBefore.cards.length +
+      ' of ' +
+      evoBefore.table.length +
+      ')'
+  );
+  const evoId = evoBefore.table[0];
+  for (let press = 0; press < 2; press++) {
+    await page.click('#shop-items .shop-evo-card[data-item="' + evoId + '"] button');
+    await clickConfirm();
+  }
+  const evoAfter = await evoNow();
+  ok(
+    evoAfter.counts[evoId] === evoBefore.counts[evoId] + 2 &&
+      evoBefore.coins - evoAfter.coins === 2 * evoBefore.price &&
+      evoAfter.cards.includes(evoId),
+    tag + ': two Buys add two of ' + evoId + ' for twice the price, and its card stays for sale'
+  );
+  ok(
+    Number(evoAfter.squares[evoId]) === evoAfter.counts[evoId],
+    tag + ': the owned panel shows ' + evoId + ' with its count (' + evoAfter.squares[evoId] + ')'
+  );
+  ok(
+    evoAfter.stored && evoAfter.stored[evoId] === evoAfter.counts[evoId],
+    tag + ': the stored save holds the count, so a reload keeps it'
   );
 
   // each search bar narrows its own grid by name; clearing it brings every item back

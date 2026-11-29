@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-11-29, #140 evolution items in the Shop: what is sold, sprites, price, used up (Jess)](docs/decisions/2026-11-29-140-evolution-items-shop-rulings.md)
 - [2026-11-29, #140: the Pokemon Box Link replaces the Link Cable for trade evolutions (Jess)](docs/decisions/2026-11-29-140-pokemon-box-link-replaces-link-cable.md)
 - [2026-11-29, #141 Part D rulings: crit stages, Dragon Cheer, Taunt, Mimic, Rollout (Jess)](docs/decisions/2026-11-29-141-part-d-rulings.md)
 - [2026-11-27, #141 round R: rulings for the 8 evolution moves; a batch joins the pools when signed off (Jess)](docs/decisions/2026-11-27-141-round-r-rulings-for-the-evolution-moves.md)

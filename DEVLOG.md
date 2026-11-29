@@ -396,3 +396,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
 - All 8 evolution moves are now in the learnsets (tools/export_learnsets.js rebake: 966 species, 186 moves).
 - Checks: check.js passed, smoke-move-review passed, move_report shows 0 routed moves needing a batch review.
 - Next: #140 (Link Cable, Shed Shell, evolution items), then #139 8b.
+
+## 2026-11-29 (Claude Code, home), Move Review label fix, #140 opening and plan
+- Move Review: sign-offs saved but the list kept saying "MOVE-INTENT entry"; the label now shows the review state first.
+  smoke-move-review checks it on a move with an entry (red before the fix, green after).
+- #140 opened: goal, done, test on the issue. Rulings: Pokemon Box Link replaces the Link Cable; 39 items sold (the spec
+  list plus Pots, Teacups, Peat Block, Metal Alloy, Scrolls, all Sweets); mail sprites stand in for the 10 with none;
+  Team Items tab, own block, counts on owned squares, 100k placeholder, all used up. #176 filed (pre-run held items).
+- Tests written first (red): evo-items-harness (skipped in check.js until built), smoke-ui #140 checks. Grid sheet
+  assets/items/pokesprite-inventory-grid.png. Stopped at: Jess's OK on the build plan; a new session builds.
