@@ -195,9 +195,9 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     requirement            n     rule in this game
     plain level          297     candy only
     stone                 50     classic stones DROP FROM GYMS
-    trade                 26     a LINK CABLE (one-time use, Shop) or a real trade once multiplayer
+    trade                 26     a POKEMON BOX LINK (was Link Cable, 2026-11-29; one-time use, Shop) or a real trade once multiplayer
                                  exists (deferred)
-      trade + held item   17     Link Cable AND the held item (Shop), e.g. Onix > Steelix = Cable + Metal Coat
+      trade + held item   17     Pokemon Box Link AND the held item (Shop), e.g. Onix > Steelix = Box Link + Metal Coat
     friendship            18     the copy's friendship (0 to 255) reaches the mainline threshold (160;
                                  220 Pichu, Chingling, Swadloon); no candy (D8). Run time alive raises it,
                                  time fainted and faints lower it, fatigue scales it. [Open] the
@@ -229,7 +229,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
                run with Bisharp on the team, the run's FIRST elite is a guaranteed Bisharp, using
                Bisharp's own band (T4). Kanto to Sinnoh runs never field it.
     Alcremie   Milcery + Strawberry Sweet (Shop) + flag: the active mon circles for N s. [Open] N (playtest)
-    Accelgor   Karrablast + Link Cable + Shed Shell (Shop). Karrablast + Link Cable alone = Escavalier.
+    Accelgor   Karrablast + Pokemon Box Link + Shed Shell (Shop). Karrablast + Pokemon Box Link alone = Escavalier.
     Gholdengo  a catchable Stage 1 (section 1 exception list).
 
 7. WONDER GUARD (Shedinja, new combat rule)
@@ -278,7 +278,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
 10. SHOP, ACQUISITION STOCK
 ---------------------------
   balls        restock Poke / Great / Ultra; unlock Great; unlock Ultra; belt size +
-  evolution    Link Cable | 17 trade held items | Shed Shell | the 6 newer use-items
+  evolution    Pokemon Box Link | 17 trade held items | Shed Shell | the 6 newer use-items
                (Metal Coat and Razor Claw already exist as items; the other 22 are new)
   not sold     classic evolution stones (gym drops)
   [Open]       which tab (the freed Pokemon tab is a candidate); every price (economy pass);
@@ -288,7 +288,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
 -----------------
   playtest       UberElite time limit (60 s start) | 90% catch ceiling | flee values 5 / 3 / 1 |
                  Alcremie's circling time | friendship minutes per species
-  economy pass   ball, belt and unlock prices | Link Cable and evolution item prices | new-save coins
+  economy pass   ball, belt and unlock prices | Pokemon Box Link and evolution item prices | new-save coins
   held catches   FB4 other run endings | FB5 End Run loses catches | FB6 show them in the run
   build plans    Shop tab | Metal Coat / Razor Claw sources | floater escort (H1, H2) |
                  pause side effects in co-op (deferred) | whether settings live in the save key
@@ -299,6 +299,6 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
   gacha and ticket removal + coin payouts          new save version, backup and notice (db.js)
   rescue event + UberElite + catch phase + belt    Lost Pokemon pool, nature toast, recruit odds
   ball unlocks, restock and belt size in the Shop  starter pick on a new save
-  candy + Team Menu evolve + in-run flags + popup  the 22 new items + Link Cable
+  candy + Team Menu evolve + in-run flags + popup  the 22 new items + Pokemon Box Link
   the 8-move import (described.json, learnsets)    Wonder Guard + Shedinja's fixed 1 HP
   the guaranteed Bisharp elite (elites.js)         day / night cycle (#101) for the 18 time-of-day lines
