@@ -381,3 +381,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
   messages for multi without n/on and for patterns that give no effects (Taunt). smoke-move-review grew to cover them.
 - Jess signed off 6 moves. Found: Rollout saved as skill (that is Fly), Mimic as self with power 1 (no damage lands);
   move-intent and ui-readers harness counts fail on Mimic's addition. Stopped at: Jess's answer on those two.
+
+## 2026-11-29 (Claude Code, home), #141 Part D built
+- Jess kept Rollout (flight placeholder until the Quick Attack and Aerial Ace move skill family) and Mimic; D3 dropped.
+  Rulings: crit stages 10% each, cap 3; Dragon Cheer on the Gate; Taunt 2 s, cd 6, a ring around you; Mimic real moves
+  only, 60 s. Decision 2026-11-29-141-part-d-rulings.
+- Built test first: statusBonus statuses (D1), breaksGuard (D2), crit stage tracker and Dragon Cheer (D4), taunt status
+  on wild foes and leaders (D5), mimic copy and turn-back (D6). Harnesses gained dmgVs and basePower; five mutants retargeted.
+- Stopped at: Jess's feel test and Move Review sign-off of Dragon Cheer, Taunt and Mimic.

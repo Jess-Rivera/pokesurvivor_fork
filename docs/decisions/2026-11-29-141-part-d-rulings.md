@@ -12,5 +12,7 @@ cooldown, casts when its Gate opens): +1 crit stage per success, +2 for Dragon a
 Taunt hits everything around you at short to medium range, lasts 2 s, cooldown 6 s. Mimic copies only real moves (a
 Player-entity host's, gym leaders today) for 60 s, cannot copy again while one holds, and has no cooldown; wild foes give
 it nothing. Rollout stays the flight placeholder until the Quick Attack and Aerial Ace move skill family leaves holding;
-D3 (ramping) leaves Part D. Rollout and Mimic were kept as saved in the Move Review page.
+D3 (ramping) leaves Part D. Rollout and Mimic were kept as saved in the Move Review page. Build calls Jess approved after
+the build: Hyper Drill leaves a shield untouched; a leader with Mimic copies your moves; a copy pauses on the bench; Barb
+Barrage and Hyper Drill stay signed off.
 Canonical: docs/COMBAT-RULES.md crit line; docs/MOVE-INTENT.md dragon-cheer, focus-energy, mimic, rollout, taunt
