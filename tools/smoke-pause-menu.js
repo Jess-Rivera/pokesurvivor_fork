@@ -464,7 +464,8 @@ async function main() {
           ? Math.round(member.maxHp) // HP: the game's number, after HP_SCALAR
           : Math.round(
               G.Stats.statValue(
-                member.mon.stats[i],
+                member.raisedBaseStat(i), // the species base raised by the copy's #97 upgrades
+
                 member.level,
                 member.statIv(i),
                 member.statEv(i),
@@ -1493,7 +1494,8 @@ async function main() {
         cells,
         focus: focused ? focused.textContent.trim() : null,
         ask: G.UI.isOpen('scr-ask'),
-        askText: document.getElementById('ask-msg').textContent,
+        // the dialog is drawn only once an ask opens (#155 155c-4), so before that there is no message
+        askText: document.getElementById('ask-msg')?.textContent || '',
         state: G.Game.state,
       };
     });
@@ -1598,12 +1600,23 @@ async function main() {
       const toast = document.querySelector('.toast');
       if (!toast) return null;
       const style = getComputedStyle(toast);
+      // the Unified tokens the toast is built from (toast.css): resolved on a probe so the check follows the tokens
+      const probe = document.createElement('div');
+      probe.style.cssText =
+        'background: var(--color-grey-panel); border: 1px solid var(--color-teal-base); position: absolute';
+      document.body.appendChild(probe);
+      const tokens = getComputedStyle(probe),
+        expectedBody = tokens.backgroundColor,
+        expectedRim = tokens.borderTopColor;
+      probe.remove();
       return {
         shown: style.display !== 'none',
         text: toast.textContent,
         font: style.fontFamily,
         body: style.backgroundColor,
         rim: style.borderTopColor,
+        expectedBody,
+        expectedRim,
       };
     });
   const learnedAt = Date.now();
@@ -1619,8 +1632,8 @@ async function main() {
     'Learn: the toast says Lessons Learned, Returning Home in Michroma (' + (learnToast && learnToast.text) + ')'
   );
   ok(
-    learnToast && learnToast.body === 'rgb(24, 24, 24)' && learnToast.rim === 'rgb(41, 206, 255)',
-    "the shared toast: the main menu bars' charcoal and teal rim (" +
+    learnToast && learnToast.body === learnToast.expectedBody && learnToast.rim === learnToast.expectedRim,
+    'the shared toast: the grey.panel body and the teal.base rim (' +
       (learnToast && learnToast.body + ', ' + learnToast.rim) +
       ')'
   );
