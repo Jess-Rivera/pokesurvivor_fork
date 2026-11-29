@@ -22,7 +22,7 @@ G.MenuTeam = (() => {
     windowKit = G.MenuWindowKit,
     stage = document.querySelector('#scr-roster .tm-stage'),
     mosaicHost = document.querySelector('#scr-roster .tm-mosaic'),
-    parts = [G.MenuTeamSlots, G.MenuTeamGrid, G.MenuTeamDetail, G.MenuTeamExpBag, G.MenuUpgrades];
+    parts = [G.MenuTeamSlots, G.MenuTeamGrid, G.MenuTeamDetail, G.MenuTeamExpBag, G.MenuUpgrades, G.MenuTeamEvolve];
   if (!overlay || !overlay.ready || !windowKit.ready || !stage || !parts.every((part) => part.ready)) {
     console.warn('[Team] the HUD kit or the UI library did not load: the Team menu cannot open');
     return { init() {}, open() {}, roster: () => [] };
@@ -266,6 +266,19 @@ G.MenuTeam = (() => {
     targetAt: candyTargetAt,
     redraw,
   });
+  // ---------- evolving (#139 8b) ----------
+  const evolve = G.MenuTeamEvolve.create({
+    /** Saved: the roster and the panel follow the copy's new species (Revert too, so it keeps the copy). */
+    evolved(uid, { to }) {
+      for (const roster of [state.draft, state.opened])
+        for (const member of roster.team) if (member && member.uid === uid) member.dex = to;
+      select(to, uid);
+      saved();
+    },
+    revealed: (dex) => playBursts(1, G.DEX_BY[dex].types[0]),
+    redraw,
+  });
+
   /** The copy a candy let go at this point of the window would go to, { element, uid }, or null. */
   function candyTargetAt(x, y) {
     const under = document.elementFromPoint(x, y),
@@ -517,6 +530,8 @@ G.MenuTeam = (() => {
   }
   /** Esc: back one thing, then out. */
   function escape() {
+    if (evolve.isPlaying()) return;
+    if (evolve.isOpen()) return evolve.close();
     if (state.openList) return closeList();
     if (state.upgrade) return closeUpgrades();
     if (state.movesOpen) return closeMoves();
@@ -540,12 +555,14 @@ G.MenuTeam = (() => {
   function detailItems() {
     const { dex, uid } = state.selected;
     if (dex == null || (!uid && !G.DB.save.owned[dex])) return [];
-    return uid ? ['rename', 'detail-favorite', 'detail-lock', 'levelup', 'hex', 'moves'] : ['hex', 'moves'];
+    return uid ? ['rename', 'detail-favorite', 'detail-lock', 'levelup', 'hex', 'moves', 'evolve'] : ['hex', 'moves'];
   }
   function eligibleItems() {
     tick.value; // read again after a change
     if (!G.DB.save) return [];
     if (state.upgrade) return upgradeItems();
+    if (evolve.isPlaying()) return [];
+    if (evolve.isOpen()) return evolve.items();
     if (state.movesOpen) return G.MenuTeamDetail.movesItems(G.DEX_BY[state.selected.dex]);
     if (state.openList) return [state.openList, ...G.MenuTeamGrid.ROWS_OF[state.openList](menu).map((row) => row.id)];
     const places = [...slotIds, ...shownNow().ids, ...G.MenuTeamGrid.tabs().map((tab) => tab.id)];
@@ -558,6 +575,8 @@ G.MenuTeam = (() => {
   /** Enter or Space on the item under the cursor. */
   function press(id) {
     if (state.upgrade) return pressInUpgrades(id);
+    if (evolve.isPlaying()) return;
+    if (evolve.isOpen()) return evolve.pressItem(id);
     if (state.openList) {
       const row = G.MenuTeamGrid.ROWS_OF[state.openList](menu).find((entry) => entry.id === id);
       return row ? row.press() : closeList();
@@ -594,6 +613,7 @@ G.MenuTeam = (() => {
     hex: toggleHex,
     moves: openMoves,
     'moves-close': closeMoves,
+    evolve: () => evolve.press(state.selected.uid),
     sell: pressSell,
     expbag: bag.toggle,
     revert,
@@ -632,6 +652,7 @@ G.MenuTeam = (() => {
     if (!digit || !isOpen() || G.UI.isOpen('scr-ask') || event.target.closest('input, textarea, select')) return;
     if (state.upgrade && !event.shiftKey) return showUpgradeByKey(event, +digit[1] - 1);
     if (state.openList || state.movesOpen || state.upgrade || bag.inHand() || sell.mode()) return;
+    if (evolve.isOpen() || evolve.isPlaying()) return;
     event.preventDefault();
     event.stopImmediatePropagation();
     const held = state.held || { uid: state.selected.uid, fromSlot: null },
@@ -692,6 +713,7 @@ G.MenuTeam = (() => {
     held: watched(() => state.held),
     selected: watched(() => state.selected),
     bag: { ...bag, inHand: watched(bag.inHand), isOpen: watched(bag.isOpen), refusal: watchedRefusal },
+    evolve: { ...evolve, popup: watched(evolve.popup), playing: watched(evolve.playing) },
     filter: watched(() => state.filter),
     openList: watched(() => state.openList),
     movesOpen: watched(() => state.movesOpen),
@@ -877,6 +899,8 @@ G.MenuTeam = (() => {
         <${G.MenuTeamGrid.OpenList} menu=${menu} at=${byKeys} />
         <${G.MenuTeamDetail.MovesPopup} menu=${menu} at=${byKeys} />
         <${G.MenuUpgrades.Popup} menu=${menu} />
+        <${G.MenuTeamEvolve.BranchPopup} menu=${menu} at=${byKeys} />
+        <${G.MenuTeamEvolve.Sequence} menu=${menu} />
       </div>
       <${Ghost} at=${at} />
       <${ExpBag.Ghost} menu=${menu} at=${at} stage=${stage} />

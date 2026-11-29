@@ -552,7 +552,8 @@ G.GachaUI = (() => {
       note: `You will have ${fmt(Math.max(0, G.DB.save.coins - price))} left.`,
     });
     if (!yes) return;
-    const result = G.EvoItems.buy(G.DB.save, id);
+    const readyBefore = G.Evolution.readyUids(G.DB.save), // #139 8b: the toast names a copy the item made ready
+      result = G.EvoItems.buy(G.DB.save, id);
     if (!result.ok) {
       G.Audio.sfx('error');
       G.UI.toast(result.error === 'poor' ? UNAFFORDABLE : 'You cannot buy that');
@@ -561,7 +562,8 @@ G.GachaUI = (() => {
     }
     G.Audio.sfx('confirm');
     G.DB.commit(true);
-    G.UI.toast(`Bought one ${item.name}. You have ${result.count}.`);
+    const newlyReady = [...G.Evolution.readyUids(G.DB.save)].filter((uid) => !readyBefore.has(uid));
+    G.UI.toast(`Bought one ${item.name}. You have ${result.count}.` + G.Evolution.readyText(G.DB.save, newlyReady));
     refresh();
   }
 

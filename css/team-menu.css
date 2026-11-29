@@ -459,3 +459,64 @@
 .tm-start-move .is-short {
   color: var(--color-teal-base);
 }
+
+/* ---------- Evolve (#139 8b, js/ui/menu-team-evolve.js) ---------- */
+/* the ready mark: an up arrow at the portrait's top right, in the Unified green (Positive) */
+.tm-ready-mark {
+  position: absolute;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.tm-ready-mark > svg {
+  display: block;
+}
+.tm-ready-mark path {
+  fill: var(--color-green-base);
+  stroke: var(--color-grey-ink);
+  stroke-width: 0.8;
+}
+.tm-cell > .tm-ready-mark {
+  right: -2px;
+  top: -2px;
+}
+.tm-cell > .tm-cell-mark.is-shiny ~ .tm-ready-mark {
+  right: 16px; /* beside the shiny mark */
+}
+.evo-branch-popup > .evo-branch {
+  position: absolute;
+  cursor: pointer;
+}
+/* the sequence: over the detail panel, holding every click while it plays */
+.evo-sequence {
+  left: 0;
+  top: 0;
+  z-index: 20;
+}
+.evo-sequence > * {
+  position: absolute;
+}
+.evo-stage > * {
+  position: absolute;
+}
+.evo-sprite {
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+}
+.evo-sprite.is-hidden {
+  visibility: hidden;
+}
+.evo-sprite.is-silhouette canvas {
+  filter: brightness(0) invert(1);
+}
+.evo-line {
+  left: 0;
+  right: 0;
+  top: 70%;
+  text-align: center;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--color-yellow-base);
+}

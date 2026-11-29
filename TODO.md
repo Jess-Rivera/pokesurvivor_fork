@@ -9,8 +9,8 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8b BUILD (next session starts here): the plan is approved, build parts A to E of
-   docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md until evolve-harness and smoke-evolve are green.
+0. #139 8b is BUILT (2026-11-29, both tests green): Jess feel-tests Evolve in the Team menu (Level Up a Bulbasaur to
+   16, buy a Box Link for a Kadabra, an Applin with two apples). Then the friendship grilling (item 2).
    Branch work: #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim are ready and need slice openings.
    Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #170 #174 #175. Blocked on an

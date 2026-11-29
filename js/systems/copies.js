@@ -182,6 +182,20 @@ G.Copies = (() => {
     return c.c || 0;
   }
 
+  /** Copy `id` becomes species `dex` (#139 8b: G.Evolution owns when). Everything else it holds stays; only its candy
+   *  XP is cut to the new species' level 100 total, and an ability slot the new species lacks reads as slot 1. False when
+   *  the copy is gone or `dex` has no traits. The caller saves. */
+  function setSpecies(save, id, dex) {
+    if (!isId(id) || !traitsOf(dex)) return false;
+    const u = shortId(id),
+      c = (save.box || []).find((x) => x.u === u);
+    if (!c) return false;
+    c.d = dex;
+    if (c.c) c.c = Math.min(c.c, candyXpCap(dex));
+    if (!traitsOf(dex)[1][c.a - 1]) c.a = 1;
+    return true;
+  }
+
   /** A saved move id as it plays now: a retired move (G.Moves.RETIRED) reads as its replacement. */
   function currentMoveId(id) {
     const retired = G.Moves && G.Moves.RETIRED;
@@ -717,6 +731,7 @@ G.Copies = (() => {
     learnTm,
     setUpgradeLevel,
     addCandyXp,
+    setSpecies,
     linkTeam,
     clean,
     IV_MAX,

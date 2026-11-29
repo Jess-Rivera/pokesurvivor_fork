@@ -1,15 +1,13 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-29 (late), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
+Last updated: 2026-11-29 (night), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 No branch rules file.
 
 ## START HERE
-#139 8b is opened, ruled and planned; the build plan is approved (Jess 2026-11-29). Next session builds it, fresh:
-docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md (parts A to E). Rulings: decision 2026-11-29-139-8b-evolve-rulings.
-Tests written first, both red: docs/proposals/evolve-harness.js (skipped in check.js via KNOWN_STALE until built; remove
-the entry when green) and tools/smoke-evolve.js (headless, its DOM names are in the plan).
-Still open on this branch: #139 (8b build, 8c), #142, #143 (#144 deferred). Merge to main only after #143.
+#139 8b Evolve is BUILT (2026-11-29): evolve-harness and smoke-evolve green, check.js passes. Owed: Jess's feel test.
+Where it differs from the plan: the "Built" table at the end of docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md.
+Next on this branch: friendship grilling, then 8c (#139), #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch

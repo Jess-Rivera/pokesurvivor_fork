@@ -8,8 +8,12 @@
 G.CHANGELOG = [
   {
     d: '2026-11-29',
-    title: ['Evolution items', 'Evolution items'],
+    title: ['Evolution items and Evolve', 'Evolution items and Evolve'],
     new: [
+      [
+        'Pokemon can now evolve from the Team menu. The Evolve button beside Moves lights up when the selected Pokemon is ready; hover it while it is grey to see what is still missing. Most evolve by out-of-run level (Exp Candy), trade evolutions use a Pokemon Box Link (plus a held item for some), and the item evolutions use the items from the Shop. A green arrow marks every Pokemon that is ready, and a Pokemon with two ways to go lets you pick. Evolving keeps everything that Pokemon has: its IVs, EVs, nature, nickname, level and upgrades. Stone, friendship and other special evolutions come later.',
+        'Pokemon can now evolve from the Team menu. The Evolve button beside Moves lights up when the selected Pokemon is ready; hover it while it is grey to see what is still missing. Most evolve by out-of-run level (Exp Candy), trade evolutions use a Pokemon Box Link (plus a held item for some), and the item evolutions use the items from the Shop. A green arrow marks every Pokemon that is ready, and a Pokemon with two ways to go lets you pick. Evolving keeps everything that Pokemon has: its IVs, EVs, nature, nickname, level and upgrades. Stone, friendship and other special evolutions come later.',
+      ],
       [
         "The Shop's Team Items tab now sells evolution items: the Pokemon Box Link for trade evolutions, the held items some trades need (Metal Coat, King's Rock and the rest), and the items other Pokemon evolve with, such as the Sweets, the Apples, the Pots and the Teacups. Buy as many as you like; your Owned panel shows how many you have. They will be used by the Evolve button, coming soon.",
         "The Shop's Team Items tab now sells evolution items: the Pokemon Box Link for trade evolutions, the held items some trades need (Metal Coat, King's Rock and the rest), and the items other Pokemon evolve with, such as the Sweets, the Apples, the Pots and the Teacups. Buy as many as you like; your Owned panel shows how many you have. They will be used by the Evolve button, coming soon.",

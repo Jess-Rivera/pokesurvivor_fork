@@ -17,7 +17,8 @@ G.MenuTeamSlots = (() => {
     SLOT = { left: 16, top: 88, width: 324, height: 100, pitch: 119, padBottom: 14 }, // a short window closes the pitch up
     FACE = { left: 16, top: 18, size: 64, stroke: 2 },
     BUTTON = { top: 12, width: 84, height: 24, gap: 6, right: 16, fontSize: 9 },
-    MARK = { size: 20, gap: 8, right: 18, bottom: 14 };
+    MARK = { size: 20, gap: 8, right: 18, bottom: 14 },
+    READY_MARK = { inset: 16, above: 4 }; // #139 8b: the up arrow overlaps the portrait's top right edge
 
   /** A Pokemon's name (its nickname, else the species) and its gender. */
   function NameText({ copy, species }) {
@@ -92,6 +93,13 @@ G.MenuTeamSlots = (() => {
         onError=${portraitFallback}
         state=${menu.isSelected(member.uid, member.dex) ? 'selected' : null}
       />
+      ${
+        copy && G.Evolution.copyIsReady(G.DB.save, copy)
+          ? html`<${G.MenuTeamEvolve.ReadyMark}
+              style=${{ left: px(FACE.left + FACE.size - READY_MARK.inset), top: px(FACE.top - READY_MARK.above) }}
+            />`
+          : null
+      }
       <div class="tm-silver tm-slot-name"><${NameText} copy=${copy} species=${species} /></div>
       <div class="tm-slot-types">
         ${species.types.map((type) => html`<${lib.Chip.TypeChip} key=${type} type=${type} />`)}

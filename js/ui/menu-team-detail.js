@@ -1,6 +1,6 @@
 /* ============ menu-team-detail.js: the Team menu's detail panel and its Moves popup (G.MenuTeamDetail; #167) ============
  * The pause menu's two-tier panel for one Pokemon: name (a pencil renames), favorite and lock, level, types, the six stat
- * rows or the stat hex, nature, ability, size, starting move, Moves. Space is kept for Evolve beside Moves. Level Up, the
+ * rows or the stat hex, nature, ability, size, starting move, Moves, and Evolve beside it (#139 8b). Level Up, the
  * XP bar, candy dropped on the panel (#139 Part F). js/ui/menu-team.js owns the state and hands it in as `menu`.
  * ShortPanel (#173): the same panel without rename, Level Up, starting move and Moves, for the catch screen and the
  * keep-or-sell list. It takes the copy itself (a wild or held catch is not in the save), the screen's own Hex state and
@@ -34,6 +34,7 @@ G.MenuTeamDetail = (() => {
     STATS = { top: 102, height: 334 },
     HEX = { width: 515, height: 276, radius: 0.33 },
     MOVES_BUTTON = { left: 8, width: 120, height: 44, fontSize: 15 },
+    EVOLVE_GAP = 12, // between Moves and Evolve (#139 8b)
     MOVES = { width: 640, height: 700, rowsTop: 70, pad: 16, close: { width: 150, height: 44 } };
   // #173: the Team panel's width; its height ends below the size rows (infos top 446 + three 36 px rows and two 8 px gaps
   // + 12) plus the deep bar
@@ -315,7 +316,20 @@ G.MenuTeamDetail = (() => {
         onPress=${menu.openMoves}
         area=${AREA}
         style=${{ left: px(MOVES_BUTTON.left), bottom: px((BARS.deep - MOVES_BUTTON.height) / 2) }}
-      />`;
+      />
+      ${
+        copy
+          ? html`<${G.MenuTeamEvolve.EvolveButton}
+              menu=${menu}
+              copy=${copy}
+              area=${AREA}
+              style=${{
+                left: px(MOVES_BUTTON.left + MOVES_BUTTON.width + EVOLVE_GAP),
+                bottom: px((BARS.deep - MOVES_BUTTON.height) / 2),
+              }}
+            />`
+          : null
+      }`;
   }
 
   // ---------- the short panel (#173): the catch screen and the keep-or-sell list ----------

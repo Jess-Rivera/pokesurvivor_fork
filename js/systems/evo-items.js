@@ -1,6 +1,6 @@
 /* ============ evo-items.js, evolution items (G.EvoItems; #140, S9 of #128) ============
  * The items a non-stone item evolution or a trade evolution needs, sold in the Shop's Team Items tab, and the account
- * bag that holds them. Nothing spends them yet: #139 8b's Evolve button does, and every one is used up there.
+ * bag that holds them. #139 8b's Evolve (G.Evolution) spends them, and every one is used up there.
  * An item's id is its pokeapi name without the hyphens, so Metal Coat and Razor Claw keep their run item ids (#176).
  * Rules: decision 2026-11-29-140-evolution-items-shop-rulings and decision 2026-11-29-140-pokemon-box-link-replaces-link-cable;
  * plan docs/AI Outputs/Issue-140/140 - Evolution Items Build Plan.md. Save: save.evoItems = { id: count } (absent is 0).
@@ -85,6 +85,14 @@ G.EvoItems = (() => {
     return { ok: true, count: save.evoItems[id] };
   }
 
+  /** Uses up one of item `id` (#139 8b: an evolution). False, with nothing changed, when none is held. The caller saves. */
+  function spend(save, id) {
+    if (!count(save, id)) return false;
+    save.evoItems[id] = whole(save.evoItems[id]) - 1;
+    if (!save.evoItems[id]) delete save.evoItems[id];
+    return true;
+  }
+
   /** The items the save holds, in Shop order, as { item, count }. */
   function owned(save) {
     return LIST.filter((item) => count(save, item.id)).map((item) => ({ item, count: count(save, item.id) }));
@@ -97,5 +105,5 @@ G.EvoItems = (() => {
     for (const item of LIST) if (whole(stored[item.id])) save.evoItems[item.id] = whole(stored[item.id]);
   }
 
-  return { PRICE, LIST, BY, count, buy, owned, clean };
+  return { PRICE, LIST, BY, count, buy, spend, owned, clean };
 })();

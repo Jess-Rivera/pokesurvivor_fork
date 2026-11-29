@@ -82,13 +82,15 @@ G.MenuTeamExpBag = (() => {
       redraw();
     }
 
-    /** After candy went in either way. */
-    function finish(uid, { level, gained }, note) {
+    /** After candy went in either way. wasReady: the copy could evolve before (#139 8b: the toast says so once). */
+    function finish(uid, { level, gained }, note, wasReady) {
       const copy = G.Copies.get(G.DB.save, uid),
-        name = copy.nickname || G.DEX_BY[copy.speciesID].name;
+        name = copy.nickname || G.DEX_BY[copy.speciesID].name,
+        nowReady = !wasReady && G.Evolution.isReady(G.DB.save, uid);
       G.Audio.sfx(gained ? 'levelup' : 'confirm');
       G.DB.commit(true);
-      G.UI.toast(name + (gained ? ' reached' : ' is at') + ` Lv. ${level}.` + note);
+      const readyNote = nowReady ? G.Evolution.readyText(G.DB.save, [uid]) : '';
+      G.UI.toast(name + (gained ? ' reached' : ' is at') + ` Lv. ${level}.` + note + readyNote);
       given(uid, gained);
     }
     /** Why Level Up is turned down for this copy (the button's refused look), or null. */
@@ -102,19 +104,21 @@ G.MenuTeamExpBag = (() => {
     }
     function levelUp(uid) {
       const levels = modifiers.shift ? LEVELS.shift : LEVELS.press,
+        wasReady = G.Evolution.isReady(G.DB.save, uid),
         result = G.Candy.levelUp(G.DB.save, uid, levels);
       if (!result.ok) return refuse(result.error);
-      finish(uid, result, result.ranOut ? ' The candy bag is empty.' : '');
+      finish(uid, result, result.ranOut ? ' The candy bag is empty.' : '', wasReady);
     }
     /** The candy in hand goes to this copy; what it cannot take stays in the bag. */
     function give(uid) {
       const { size, count } = inHand;
       release();
-      const result = uid ? G.Candy.giveMany(G.DB.save, uid, size, count) : { ok: false, error: 'none' };
+      const wasReady = !!uid && G.Evolution.isReady(G.DB.save, uid),
+        result = uid ? G.Candy.giveMany(G.DB.save, uid, size, count) : { ok: false, error: 'none' };
       gaveAt = performance.now();
       if (!result.ok) return refuse(result.error);
       const left = count - result.given;
-      finish(uid, result, left ? ` ${left} went back in the bag.` : '');
+      finish(uid, result, left ? ` ${left} went back in the bag.` : '', wasReady);
     }
 
     /** Takes candy in hand, added to what is there when it is the same size; never more than the bag holds. */

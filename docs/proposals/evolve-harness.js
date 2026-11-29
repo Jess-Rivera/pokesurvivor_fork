@@ -24,7 +24,7 @@ global.window = global; global.location = { search: '' };
 global.localStorage = { getItem: () => null, setItem() { }, removeItem() { } };
 global.G = new Proxy({}, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
 let fail = 0; const bad = m => { fail++; if (fail < 60) console.log('FAIL', m); };
-for (const p of ['js/data/species-traits.js', 'js/data/pokedex.js', 'js/data/growth-curves.js', 'js/systems/copies.js',
+for (const p of ['js/core/stats.js', 'js/data/species-traits.js', 'js/data/pokedex.js', 'js/data/growth-curves.js', 'js/systems/copies.js',
   'js/systems/candy.js', 'js/data/pokesprite-index.js', 'js/systems/evo-items.js', 'js/data/evolutions.js', 'js/systems/evolution.js'])
   try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); }
 let T = null;
@@ -52,11 +52,13 @@ const idOf = name => name.replace(/-/g, ''); // an item id is its pokeapi name w
 const BOX_LINK = 'pokemonboxlink';
 const LEVEL = '1', TRADE = '2', USE_ITEM = '3';
 // The plain-form rows of each (from, to), newest game first, as spec section 6 "Data" says.
+const has = (r, k) => r[k] !== undefined && r[k] !== '' && r[k] !== '0';
 const routes = {}; // to dex -> rows at the newest version group among its plain-form rows
 for (const r of CSV('pokemon_evolution.csv')) {
   const to = +r.evolved_species_id;
   if (!inDex.has(to) || !species[to].evolves_from_species_id || !inDex.has(+species[to].evolves_from_species_id)) continue;
-  if (r.required_pokemon_form_id && REGIONAL.test(formName[r.required_pokemon_form_id] || '')) continue;
+  // a regional form's row: required or evolved form, or a region-only row (Cubone's newest row is Alolan Marowak's)
+  if ([r.required_pokemon_form_id, r.evolved_pokemon_form_id].some(f => f && REGIONAL.test(formName[f] || '')) || has(r, 'region_id')) continue;
   (routes[to] = routes[to] || []).push(r);
 }
 for (const to in routes) {
@@ -68,7 +70,6 @@ const fromOf = to => +species[to].evolves_from_species_id;
 // of day dropped), a trade (Box Link, optional held item), a non-stone use-item (its time of day dropped).
 const OUT_FIELDS = ['minimum_happiness', 'known_move_id', 'known_move_type_id', 'party_species_id', 'party_type_id',
   'minimum_beauty', 'minimum_affection', 'location_id', 'used_move_id', 'minimum_move_count', 'minimum_steps', 'minimum_damage_taken'];
-const has = (r, k) => r[k] !== undefined && r[k] !== '' && r[k] !== '0';
 function covered(r) {
   if (OUT_FIELDS.some(k => has(r, k)) || has(r, 'needs_overworld_rain') || has(r, 'turn_upside_down')) return false;
   if (r.evolution_trigger_id === LEVEL) return !has(r, 'time_of_day') || has(r, 'held_item_id');
@@ -76,7 +77,8 @@ function covered(r) {
   if (r.evolution_trigger_id === USE_ITEM) return !STONES.has(itemName[r.trigger_item_id]);
   return false;
 }
-const plainLevelOnly = r => r.evolution_trigger_id === LEVEL && has(r, 'minimum_level') &&
+// relative_physical_stats 0 (Hitmontop: Atk equal to Def) is a condition, although has() reads a 0 as absent
+const plainLevelOnly = r => r.evolution_trigger_id === LEVEL && has(r, 'minimum_level') && !r.relative_physical_stats &&
   !Object.keys(r).some(k => !['id', 'evolved_species_id', 'evolution_trigger_id', 'version_group_id', 'is_default', 'minimum_level'].includes(k) && has(r, k));
 
 // ---------- helpers ----------
@@ -104,6 +106,7 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   for (const to in routes) {
     const from = fromOf(+to), rows = routes[to];
     if (from === D('nincada') || from === D('wurmple')) continue; // their own checks below (D7, D6)
+    if (from === D('feebas')) continue; // its newest rows are Beauty only; the Prism Scale trade is checked in E3 (D1 b)
     if (rows.length === 1 && plainLevelOnly(rows[0])) {
       const level = +rows[0].minimum_level, save = fresh();
       if (!G.Candy.xpForLevel(from, level)) continue; // no growth curve for that dex
@@ -219,6 +222,10 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   if (unchosen.ok || unchosen.error !== 'pick' || snapshot(save) !== potSnap) bad('with both Pots nothing evolves until a Pot is chosen');
   EV.evolve(save, sinistea, D('polteageist'), 'crackedpot');
   if (G.Copies.get(save, sinistea).speciesID !== D('polteageist') || save.evoItems.crackedpot || save.evoItems.chippedpot !== 1) bad('the chosen Pot is the one spent');
+  // Feebas + Box Link + Prism Scale: a #140 item line (D1 b), although pokeapi's newest Feebas rows are Beauty only
+  const feebas = make(save, D('feebas'), { level: 1 }); give(save, BOX_LINK); give(save, 'prismscale');
+  const milotic = EV.branches(save, feebas).find(b => b.to === D('milotic') && b.ready);
+  if (!milotic || !milotic.spends.includes('prismscale')) bad('Feebas with a Box Link and a Prism Scale is ready for Milotic');
   // Ursaring + Peat Block (the full moon dropped)
   const ursaring = make(save, D('ursaring'), { level: 1 }); give(save, 'peatblock');
   if (!EV.isReady(save, ursaring)) bad('Ursaring with a Peat Block is ready');

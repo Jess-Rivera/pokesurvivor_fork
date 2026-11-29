@@ -435,3 +435,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
   lines have no route (spec section 1 fixed; section 6 gains the Evolve button block).
 - Tests written first, red: docs/proposals/evolve-harness.js (KNOWN_STALE in check.js) and tools/smoke-evolve.js.
 - Build plan approved. Stopped at: the build, for a fresh session.
+
+## 2026-11-29 (Claude Code, home), #139 8b Evolve built
+- Built parts A to E: tools/evolutions_data.js writes js/data/evolutions.js (423 species); G.Evolution (branches,
+  isReady, evolve) in js/systems/evolution.js; G.Copies.setSpecies, G.EvoItems.spend; js/ui/menu-team-evolve.js (button
+  and tooltip, green up arrow mark, branch popup, confirm, 2.5 s sequence); ready note on Level Up, candy and Shop toasts.
+- Data rule refined: evolved-regional and region-only rows dropped (Cubone kept its level 28), Feebas keeps the Prism
+  Scale trade (D1 b). Tests fixed where they were wrong (stats.js load, Hitmontop's 0, the smoke's XL candy). Both green.
+- Stopped at: Jess's feel test of 8b; then friendship grilling and 8c.

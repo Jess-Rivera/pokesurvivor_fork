@@ -192,7 +192,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     a popup says the mon is ready ("Golbat is ready to evolve!").
     Evolutions added in a later gen are always allowed, in any region (Golbat > Crobat in Kanto).
     Gym rosters are unaffected: they keep ignoring evolution requirements (line-completion rule unchanged).
-    THE EVOLVE BUTTON (#139 8b, decision 2026-11-29-139-8b-evolve-rulings) [Approved], code differs: not built.
+    THE EVOLVE BUTTON (#139 8b, decision 2026-11-29-139-8b-evolve-rulings) [Approved], built 2026-11-29.
       In the detail panel beside Moves. Greyed when the copy cannot evolve yet; its tooltip names the next
       evolution and what is missing. A ready copy gets a mark on its slot and portrait (an up arrow at the top right of the portrait), and
       a toast when an action (Level Up, candy, a Shop buy) makes it ready.
@@ -201,7 +201,8 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
       portrait per branch replaces the plain confirm.
       Evolving changes only the species: uid, IVs, EVs, nature, gender, nickname, candy XP, OOR level and
       per-copy upgrades stay. The evolved species counts as caught.
-      Data: the pokeapi row for the plain form (no required form), newest game first. No-level lines need
+      Data: the pokeapi row for the plain form (no required or evolved regional form, no region-only row), newest
+      game first; Feebas also keeps its Prism Scale trade (its newest rows are Beauty only). No-level lines need
       no OOR level (D8). The time of day on Oval Stone, Razor Claw and Razor Fang is dropped.
       Wurmple: Silcoon or Cascoon is fixed per copy from its uid. Nincada cannot evolve until #142.
 

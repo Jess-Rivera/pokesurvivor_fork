@@ -1,6 +1,6 @@
 # #139 8b: Evolve, build plan (2026-11-29)
 
-Status: [Approved] by Jess 2026-11-29, ready to build (decisions: 1a, 2b; decision 2026-11-29-139-8b-evolve-rulings). Opening, rulings and the end-goal test:
+Status: built 2026-11-29 (evolve-harness and smoke-evolve green; see "Built" at the end). [Approved] by Jess 2026-11-29 (decisions: 1a, 2b; decision 2026-11-29-139-8b-evolve-rulings). Opening, rulings and the end-goal test:
 docs/AI Outputs/Issue-139/139 - 8b Evolve Slice Opening.md, decision 2026-11-29-139-8b-evolve-rulings.
 Tests written first, both red today: docs/proposals/evolve-harness.js (the rules, skipped in check.js until built) and
 tools/smoke-evolve.js (the Team menu, headless). No code in this file.
@@ -90,3 +90,12 @@ flowchart LR
 2. **Either-item lines when you own both** (Sinistea's two Pots, Poltchageist's two Teacups, Kubfu's two Scrolls lead to
    the same species here). Options: a. spend the one you hold more of / b. the branch popup lists each item as its own
    choice / c. always the first in Shop order.
+
+## Built (2026-11-29): where the build differs from the plan
+| Where | Plan | Built, and why |
+|---|---|---|
+| Data rule | plain-form rows, newest game first | also drops rows with an evolved regional form or a region id (Cubone's newest row is Alolan Marowak's, Cyndaquil's is Hisui's); Feebas keeps its Prism Scale trade beside the newest Beauty row, since D1 b says every #140 item line works. The harness got the same two rules. |
+| Toast | menu-team.js hook only | the "can evolve!" note is added to the Level Up / candy toast in menu-team-exp-bag.js (the one toast would otherwise replace it) and to the Shop buy toast in gacha-ui.js. G.Evolution gained readyUids and readyText for it, and copyIsReady for the box grid. |
+| Sequence | over the detail panel's portrait | the detail panel has no portrait, so the sequence covers the whole panel (sprites at 4x, the line under them). |
+| Tests | as written first | evolve-harness now loads js/core/stats.js (Atk vs Def needs it) and reads Hitmontop's "equal" (pokeapi 0) as a condition; smoke-evolve's bag is S candy (with XL, two Level Ups pass Ivysaur's OOR 32, so the "no mark on Ivysaur" check was wrong). |
+| Also | | a shiny copy marks the new species shiny-caught too; a species that never evolves shows the greyed button with "Does not evolve". |

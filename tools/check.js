@@ -53,10 +53,7 @@ info('syntax: ' + (files.length - bad) + '/' + files.length + ' files OK');
 
 // 2. Harnesses: every *harness*.js under docs/ (exit code 0 and no line containing FAIL).
 // Known stale harnesses (skipped, with the reason). Remove an entry when it is fixed.
-const KNOWN_STALE = {
-  'docs/proposals/evolve-harness.js':
-    'written first for #139 8b; red until G.Evolution and js/data/evolutions.js are built',
-};
+const KNOWN_STALE = {};
 const harnesses = walk(path.join(root, 'docs'), (n) => /harness.*\.js$/.test(n)).filter((h) => {
   const why = KNOWN_STALE[rel(h)];
   if (why) console.log('skip ' + rel(h) + '  (stale: ' + why + ')');

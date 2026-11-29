@@ -84,7 +84,7 @@ async function main() {
         null,
       ];
       s.evoItems = { tartapple: 1, sweetapple: 1 };
-      s.candy = { xl: 3 };
+      s.candy = { s: 3 }; // small candy: two Level Ups stay well under Ivysaur's OOR 32 (an XL is about 15 levels)
       window.__toasts = [];
       const toast = G.UI.toast;
       G.UI.toast = (msg, ...rest) => {

@@ -227,7 +227,7 @@ G.MenuTeamGrid = (() => {
       return Object.keys(next).some((key) => next[key] !== this.props[key]);
     }
     // uncaught: a species not caught draws its silhouette under any state, so selecting it never shows its portrait
-    render({ id, dex, shiny, state, uncaught, cursor, slotNumber, favorite, locked }) {
+    render({ id, dex, shiny, state, uncaught, cursor, slotNumber, favorite, locked, ready }) {
       return html`<div
         class="tm-cell"
         data-cursor-id=${id}
@@ -250,6 +250,7 @@ G.MenuTeamGrid = (() => {
         </${RoundPortrait}>
         ${slotNumber ? html`<span class="tm-cell-slot">${slotNumber}</span>` : null}
         ${shiny ? html`<${IconCanvas} icon="shiny" size=${MARK_SIZE} className="tm-cell-mark is-shiny" />` : null}
+        ${ready ? html`<${G.MenuTeamEvolve.ReadyMark} />` : null}
         ${favorite ? html`<${IconCanvas} icon="heart" size=${MARK_SIZE} className="tm-cell-mark is-favorite" />` : null}
         ${locked ? html`<${IconCanvas} icon="lock" size=${MARK_SIZE} className="tm-cell-mark is-locked" />` : null}
       </div>`;
@@ -319,6 +320,7 @@ G.MenuTeamGrid = (() => {
         slotNumber=${slot + 1}
         favorite=${!!copy && copy.isFavorite}
         locked=${!!copy && copy.isLocked}
+        ready=${!!copy && G.Evolution.copyIsReady(G.DB.save, copy)}
       />`;
     });
     return html`<div
