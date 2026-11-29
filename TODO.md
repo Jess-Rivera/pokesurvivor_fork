@@ -9,12 +9,12 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8b (next session starts here): the Evolve button in the Team menu, spending the evolution items #140 added
-   (#140 closed 2026-11-29). Open the slice first: goal, done, test.
-   #176 (pre-run held items) is a new idea, needs triage.
+0. #139 8b (next session starts here): the Evolve button in the Team menu, spending the evolution items now in the
+   Shop's Team Items tab. Open the slice first: goal, done, test.
    Branch work: #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
-   #174 shiny catches and #175 manual aim need slice openings.
-   #171 (circling rim for selected portraits) is an idea, needs triage.
+   #174 shiny catches and #175 manual aim are ready and need slice openings.
+   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #170 #174 #175. Blocked on an
+   owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
@@ -27,10 +27,10 @@ node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a
    Parked: #111, then #122.
 6. Board fixes (Jess, on GitHub): #160 duplicates #159 (close one); #151 #152 #153 and older closed issues still
    carry needs-playtest; #155 closed but labeled ready; no type label on #10 #79 #86 #110 #120 #121 #122 #131
-   #156 #159 #160; #29 in Blocked with no label. Triage: needs-triage on #74 #75 #93 #99 #100 #101 #102 #105 #107
-   #156 #158. Tooltips: Jess to say what is wrong in general (new issue, or #102 and #158 under #126).
+   #159 #160; #29 in Blocked with no label. Tooltips: Jess to say what is wrong in general (new issue, or #102 and
+   #158 under #126).
 7. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
-8. #170: smoke-pause-menu throws in its EV screen section; its stat hex check fails with per-copy upgrades (needs-triage).
+8. #170 (ready, tools only): smoke-pause-menu throws in its EV screen section; its stat hex check fails with per-copy upgrades.
    Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
    the 15 old tools/smoke-ui.js failures (run shops, catch window height, Shop balls) have no issue.

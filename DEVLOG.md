@@ -421,3 +421,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
   (RoundPortrait gains a silhouette flag apart from its state; smoke-team-menu-keys check). Changelog fix lines added.
 - Checks: check.js passed; smoke-ui at its 15 old fails (baseline run confirmed); smoke-team-menu-keys and
   smoke-upgrade-popup green. Stopped at: #139 8b, to open in a new session.
+
+## 2026-11-29 (Claude Code, home), triage pass
+- Triaged all 18 needs-triage issues on GitHub (no code). Ready, on Accepted: #100 #105 #158 #166 #170 #174 #175.
+  Blocked, each with a comment naming the decision or issue it waits on: #74 #75 #93 #99 #101 #102 #107 #156 #165
+  #171 #176. Label fixes: #156 got type feature, #175 kept only area:moves.
+- Stopped at: #139 8b, still the next slice to open.

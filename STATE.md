@@ -5,10 +5,11 @@ Last updated: 2026-11-29, home (Claude Code). Branch: feature/138-146-lost-and-f
 No branch rules file.
 
 ## START HERE
-#140 closed 2026-11-29 after Jess's feel test: 39 evolution items in the Shop's Team Items tab at 100,000 each, counted
-in save.evoItems (G.EvoItems, js/systems/evo-items.js). Two fixes rode along: a two-line card name pushes its
-description down (shared VerticalCard), and a selected uncaught species keeps its silhouette in the Team menu's Pokedex
-tab (the portrait's silhouette is now a flag, not a state).
+Evolution items shipped earlier today: 39 in the Shop's Team Items tab at 100,000 each, counted in save.evoItems
+(G.EvoItems, js/systems/evo-items.js).
+Later the same day, triage only (no code): all 18 needs-triage issues labeled and placed on the board. 7 ready
+(#100 #105 #158 #166 #170 #174 #175), 11 blocked with a comment naming the blocker. #156 got type feature, #175
+kept only area:moves.
 Next session first: #139 8b (the Evolve button spends the evolution items).
 Still open on this branch: #139 (8b, 8c), #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
