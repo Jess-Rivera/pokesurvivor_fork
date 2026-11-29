@@ -122,10 +122,16 @@ G.Copies = (() => {
 
   const scaled = (value, scale) => value * (0.8 + (0.4 * scale) / SCALE_MAX);
 
+  /** The slot whose ability copy `c` shows: its saved slot, or slot 1 when its species has nothing there. The saved slot
+   *  is kept through evolving, so a later stage that has it shows it again (mainline; decision D9 in
+   *  2026-11-29-139-8b-evolve-rulings: a hidden Caterpie is Shed Skin as Metapod, Tinted Lens as Butterfree). */
+  const shownAbilitySlot = (c, traits) => (traits[1][c.a - 1] ? c.a : 1);
+
   /** The full copy from a compact record (a new object: writing to it does not change the save). */
   function read(c, save) {
     const t = traitsOf(c.d),
-      nature = G.SpeciesTraits.NATURES[c.n - 1];
+      nature = G.SpeciesTraits.NATURES[c.n - 1],
+      abilitySlotShown = shownAbilitySlot(c, t);
     return {
       pokemonUUID: longId(c.u),
       speciesID: c.d,
@@ -146,9 +152,9 @@ G.Copies = (() => {
       heightM: scaled(t[2], c.x) / 10,
       weightKg: scaled(t[3], c.y) / 10,
       abilitySlot: c.a,
-      ability: t[1][c.a - 1],
-      abilityName: G.SpeciesTraits.ABILITY_NAMES[t[1][c.a - 1]],
-      abilityHidden: c.a === 3,
+      ability: t[1][abilitySlotShown - 1],
+      abilityName: G.SpeciesTraits.ABILITY_NAMES[t[1][abilitySlotShown - 1]],
+      abilityHidden: abilitySlotShown === 3,
       isShiny: !!c.s,
       ev: c.e ? c.e.slice() : [0, 0, 0, 0, 0, 0],
       evTotal: c.e ? c.e.reduce((a, v) => a + v, 0) : 0,
@@ -183,8 +189,8 @@ G.Copies = (() => {
   }
 
   /** Copy `id` becomes species `dex` (#139 8b: G.Evolution owns when). Everything else it holds stays; only its candy
-   *  XP is cut to the new species' level 100 total, and an ability slot the new species lacks reads as slot 1. False when
-   *  the copy is gone or `dex` has no traits. The caller saves. */
+   *  XP is cut to the new species' level 100 total. The ability slot is kept even when the new species lacks it (it then
+   *  shows slot 1, see shownAbilitySlot). False when the copy is gone or `dex` has no traits. The caller saves. */
   function setSpecies(save, id, dex) {
     if (!isId(id) || !traitsOf(dex)) return false;
     const u = shortId(id),
@@ -192,7 +198,6 @@ G.Copies = (() => {
     if (!c) return false;
     c.d = dex;
     if (c.c) c.c = Math.min(c.c, candyXpCap(dex));
-    if (!traitsOf(dex)[1][c.a - 1]) c.a = 1;
     return true;
   }
 
@@ -654,7 +659,7 @@ G.Copies = (() => {
     else if (c.g !== 0 && c.g !== 1) c.g = 0;
     c.x = wholeUpTo(c.x, SCALE_MAX);
     c.y = wholeUpTo(c.y, SCALE_MAX);
-    if (![1, 2, 3].includes(c.a) || !t[1][c.a - 1]) c.a = 1;
+    if (![1, 2, 3].includes(c.a)) c.a = 1; // a slot the species lacks is kept (D9); it shows slot 1
     if (c.s) c.s = 1;
     else delete c.s;
     if (c.e) {

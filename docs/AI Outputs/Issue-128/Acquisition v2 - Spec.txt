@@ -192,6 +192,9 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     a popup says the mon is ready ("Golbat is ready to evolve!").
     Evolutions added in a later gen are always allowed, in any region (Golbat > Crobat in Kanto).
     Gym rosters are unaffected: they keep ignoring evolution requirements (line-completion rule unchanged).
+    ABILITY ON EVOLVE (mainline) [Approved], built 2026-11-29 (decision 2026-11-29-139-8b-evolve-rulings D9): the copy
+      keeps its ability slot for life; it shows the current species' ability in that slot, or slot 1 when the species
+      has none there (not marked hidden). A hidden Caterpie: Shed Skin as Metapod, Tinted Lens as Butterfree.
     THE EVOLVE BUTTON (#139 8b, decision 2026-11-29-139-8b-evolve-rulings) [Approved], built 2026-11-29.
       In the detail panel beside Moves. Greyed when the copy cannot evolve yet; its tooltip names the next
       evolution and what is missing. A ready copy gets a mark on its slot and portrait (an up arrow at the top right of the portrait), and

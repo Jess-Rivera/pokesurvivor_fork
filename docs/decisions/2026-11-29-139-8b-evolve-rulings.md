@@ -17,4 +17,5 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6"
 - [Approved] D8: all ten regional-form evolutions have no route for now (spec section 1 list grows to ten).
 - [Approved] Build plan 1a: Applin into Dipplin (a growth rate change) keeps its candy XP; the OOR level may read lower.
 - [Approved] Build plan 2b: where either of two items leads to the same species (Pots, Teacups, Scrolls), each item is its own choice in the branch popup.
+- [Approved] D9: abilities on evolve match mainline: the copy keeps its saved ability slot through any stage; a stage with nothing in that slot reads its slot 1 ability (not marked hidden), and a later stage that has the slot reads it again (hidden Caterpie: Shed Skin as Metapod, Tinted Lens as Butterfree). Copies already evolved on this branch are not repaired (nobody plays it). Built 2026-11-29 (G.Copies shownAbilitySlot; evolve-harness D9).
 Options and cases: docs/AI Outputs/Issue-139/139 - 8b Evolve Slice Opening.md. Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6

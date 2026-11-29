@@ -342,5 +342,44 @@ if (T) {
   console.log('E10/E12: ready exactly when a branch is; a branch not ready names its level, item or later slice');
 }
 
+// ---------- D9: the ability slot survives a stage that lacks it (mainline) ----------
+// Expected: the copy shows the current species' ability in its slot, or that species' slot 1 when the slot is empty
+// (then not marked hidden); the saved slot never changes, through evolving or a reload (decision D9).
+{
+  const SLOT_ONE = 1, HIDDEN_SLOT = 3;
+  const abilities = dex => G.SpeciesTraits.SPECIES[dex][1];
+  const shownSlot = (dex, slot) => (abilities(dex)[slot - 1] ? slot : SLOT_ONE);
+  const checkShown = (copy, slot, label) => {
+    const expectedSlot = shownSlot(copy.speciesID, slot);
+    const expectedAbility = abilities(copy.speciesID)[expectedSlot - 1];
+    if (copy.abilitySlot !== slot) bad(label + ': the saved slot stays ' + slot + ' (reads ' + copy.abilitySlot + ')');
+    if (copy.ability !== expectedAbility) bad(label + ': shows ' + copy.ability + ', the species has ' + expectedAbility);
+    if (copy.abilityName !== G.SpeciesTraits.ABILITY_NAMES[expectedAbility]) bad(label + ': the ability name follows the shown ability');
+    if (copy.abilityHidden !== (expectedSlot === HIDDEN_SLOT)) bad(label + ': marked hidden only when the hidden ability shows');
+  };
+  const walk = (line, slot) => {
+    const middle = line[1], last = line[2];
+    if (abilities(middle)[slot - 1] || !abilities(last)[slot - 1]) bad('precondition: only the middle stage of ' + line + ' lacks slot ' + slot);
+    const save = fresh(), uid = make(save, line[0], { level: 60 }); // past every stage here (Tyranitar 55)
+    save.box.find(c => G.Copies.longId(c.u) === uid).a = slot;
+    for (const to of [middle, last]) {
+      const result = EV.evolve(save, uid, to);
+      if (!result.ok) { bad(line + ': evolving into ' + to + ' failed (' + result.error + ')'); return; }
+      checkShown(G.Copies.get(save, uid), slot, 'slot ' + slot + ' ' + line[0] + ' into ' + to);
+      const reloaded = JSON.parse(JSON.stringify(save)); G.Copies.clean(reloaded);
+      checkShown(G.Copies.get(reloaded, uid), slot, 'slot ' + slot + ' ' + line[0] + ' into ' + to + ' after a reload');
+    }
+  };
+  walk([D('caterpie'), D('metapod'), D('butterfree')], HIDDEN_SLOT);
+  walk([D('weedle'), D('kakuna'), D('beedrill')], HIDDEN_SLOT);
+  walk([D('larvitar'), D('pupitar'), D('tyranitar')], HIDDEN_SLOT);
+  walk([D('scatterbug'), D('spewpa'), D('vivillon')], 2);
+  // A slot that is not 1, 2 or 3 is broken data: the load still clamps it to 1
+  const save = fresh(), uid = make(save, D('caterpie'));
+  save.box[0].a = 9; G.Copies.clean(save);
+  if (G.Copies.get(save, uid).abilitySlot !== SLOT_ONE) bad('a slot outside 1 to 3 is clamped to 1 on load');
+  console.log('D9: the ability slot survives a middle stage and a reload; the shown ability falls back to slot 1');
+}
+
 console.log(fail ? 'evolve-harness: ' + fail + ' FAILED' : 'evolve-harness: all passed');
 process.exit(fail ? 1 : 0);
