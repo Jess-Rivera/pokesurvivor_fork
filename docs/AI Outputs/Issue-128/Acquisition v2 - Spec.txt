@@ -29,7 +29,9 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
 
   NO ROUTE (left out for now): the 4 Paradoxes (Iron Leaves, Iron Valiant, Roaring Moon, Walking Wake;
   BST 590, rarity 5), the 21 mythicals (Arceus stays the endgame superboss, never catchable),
-  Perrserker and Clodsire (need regional forms), and every species with no sprites (Shelmet, Gimmighoul).
+  the ten evolutions that need a regional form (Perrserker, Obstagoon, Cursola, Sirfetch'd, Mr. Rime,
+  Runerigus, Sneasler, Overqwil, Basculegion, Clodsire; decision 2026-11-29-139-8b-evolve-rulings), and every
+  species with no sprites (Shelmet, Gimmighoul).
 
 2. RESCUE EVENT (in run)
 ------------------------
@@ -187,9 +189,21 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     Evolving is a CHOICE in the TEAM MENU (permanent, optional), once the OOR level is reached and every
     requirement is met.
     In-run requirements are TRUE / FALSE FLAGS saved on the copy, set during a run. Back at the main menu
-    a popup says the mon is ready ("Runerigus is ready to evolve!").
+    a popup says the mon is ready ("Golbat is ready to evolve!").
     Evolutions added in a later gen are always allowed, in any region (Golbat > Crobat in Kanto).
     Gym rosters are unaffected: they keep ignoring evolution requirements (line-completion rule unchanged).
+    THE EVOLVE BUTTON (#139 8b, decision 2026-11-29-139-8b-evolve-rulings) [Approved], code differs: not built.
+      In the detail panel beside Moves. Greyed when the copy cannot evolve yet; its tooltip names the next
+      evolution and what is missing. A ready copy gets a mark on its slot and portrait (an up arrow at the top right of the portrait), and
+      a toast when an action (Level Up, candy, a Shop buy) makes it ready.
+      Pressing it: a confirm naming the items it spends, the save written, then a short sequence (the two
+      sprites flash as silhouettes, then the new species). With two or more open branches, a popup with one
+      portrait per branch replaces the plain confirm.
+      Evolving changes only the species: uid, IVs, EVs, nature, gender, nickname, candy XP, OOR level and
+      per-copy upgrades stay. The evolved species counts as caught.
+      Data: the pokeapi row for the plain form (no required form), newest game first. No-level lines need
+      no OOR level (D8). The time of day on Oval Stone, Razor Claw and Razor Fang is dropped.
+      Wurmple: Silcoon or Cascoon is fixed per copy from its uid. Nincada cannot evolve until #142.
 
   REQUIREMENTS (each on top of candy; mainline requirement, adapted)
     requirement            n     rule in this game

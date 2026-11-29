@@ -1,17 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-29, home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
+Last updated: 2026-11-29 (late), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 No branch rules file.
 
 ## START HERE
-Evolution items shipped earlier today: 39 in the Shop's Team Items tab at 100,000 each, counted in save.evoItems
-(G.EvoItems, js/systems/evo-items.js).
-Later the same day, triage only (no code): all 18 needs-triage issues labeled and placed on the board. 7 ready
-(#100 #105 #158 #166 #170 #174 #175), 11 blocked with a comment naming the blocker. #156 got type feature, #175
-kept only area:moves.
-Next session first: #139 8b (the Evolve button spends the evolution items).
-Still open on this branch: #139 (8b, 8c), #142, #143 (#144 deferred). Merge to main only after #143.
+#139 8b is opened, ruled and planned; the build plan is approved (Jess 2026-11-29). Next session builds it, fresh:
+docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md (parts A to E). Rulings: decision 2026-11-29-139-8b-evolve-rulings.
+Tests written first, both red: docs/proposals/evolve-harness.js (skipped in check.js via KNOWN_STALE until built; remove
+the entry when green) and tools/smoke-evolve.js (headless, its DOM names are in the plan).
+Still open on this branch: #139 (8b build, 8c), #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch

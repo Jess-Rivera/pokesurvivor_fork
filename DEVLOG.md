@@ -427,3 +427,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
   Blocked, each with a comment naming the decision or issue it waits on: #74 #75 #93 #99 #101 #102 #107 #156 #165
   #171 #176. Label fixes: #156 got type feature, #175 kept only area:moves.
 - Stopped at: #139 8b, still the next slice to open.
+
+## 2026-11-29 (Claude Code, home), #139 8b opened, ruled and planned
+- Opening (goal, done, test E1 to E12) agreed and posted on #139. Rulings D1 to D8 plus build 1a and 2b in decision
+  2026-11-29-139-8b-evolve-rulings: every #140 item line in, greyed Evolve with a tooltip, an up arrow ready mark and a
+  toast, confirm then an evolve sequence, a branch popup, Wurmple by uid, Nincada waits for #142, the ten regional-form
+  lines have no route (spec section 1 fixed; section 6 gains the Evolve button block).
+- Tests written first, red: docs/proposals/evolve-harness.js (KNOWN_STALE in check.js) and tools/smoke-evolve.js.
+- Build plan approved. Stopped at: the build, for a fresh session.
