@@ -314,9 +314,11 @@
       // ---------- list ----------
       const moveOf = (id) => state.moves.find((move) => move.id === id);
       function reviewLabel(move) {
+        // The review state comes first: a move with a MOVE-INTENT entry still shows its sign-off or its ruling request.
         if (!move.plan.pattern) return ['waits', 'waits for ruling'];
-        if (move.intent) return ['intent', 'MOVE-INTENT entry'];
         if (move.signedOff) return ['signed-off', 'signed off'];
+        if (move.plan.status === 'needs-ruling') return ['needs-ruling', 'needs ruling'];
+        if (move.intent) return ['intent', 'MOVE-INTENT entry'];
         return [move.plan.status || 'proposed', (move.plan.status || 'proposed').replace('-', ' ')];
       }
       function renderList() {

@@ -6,7 +6,7 @@
 //   each move with a catalog entry casts in the embedded arena with no page error, and a move with a damage payload hurts the
 //   dummy; a move waiting for its ruling shows no arena;
 //   a shape number changed and saved on the page is the number the arena's resolved def holds after its reload;
-//   Sign off puts the move in batchReviewed and Back to proposed takes it out;
+//   Sign off puts the move in batchReviewed and Back to proposed takes it out, and the list label follows both;
 //   a move with a pattern offers no "none" pattern, and the server refuses a save that clears it;
 //   a field the grammar gives fixed values is a dropdown of exactly those values;
 //   a number typed outside its grammar range is marked and Save refuses it (the batch file stays as it was);
@@ -277,15 +277,35 @@ async function main() {
     );
     ok(live === wanted, `Save: ${target} ${fieldPath} is ${live} in the arena (entered ${wanted})`);
 
-    // 4. sign off and back
+    // 4. sign off and back, on a move with a MOVE-INTENT entry when the batch has one (its list label once hid the
+    // sign-off). It starts from proposed, so the sign-off check cannot pass on a move that was already signed off.
     const reviewed = () =>
       JSON.parse(fs.readFileSync(path.join(copy, 'docs/move_rework_holding/move-intent-scenarios.json'))).batchReviewed;
-    await page.click('#sign-off');
-    await waitFor(async () => reviewed().includes(target), 20000, 'the sign-off');
-    ok(reviewed().includes(target), 'Sign off puts ' + target + ' in batchReviewed');
+    const reviewState = await page.evaluate(
+      (name) => fetch('/api/state?batch=' + name).then((response) => response.json()),
+      BATCH
+    );
+    const withIntent = reviewState.moves.find((move) => move.intent && move.plan.pattern);
+    const signTarget = withIntent ? withIntent.id : target;
+    const listLabel = () => page.textContent(`#moves .move-row[data-id="${signTarget}"] .state`);
+    await page.click(`#moves .move-row[data-id="${signTarget}"]`);
+    await waitFor(
+      async () => (await page.locator(`#moves .move-row.sel[data-id="${signTarget}"]`).count()) === 1,
+      20000,
+      'the sign-off move'
+    );
     await page.click('#to-proposed');
-    await waitFor(async () => !reviewed().includes(target), 20000, 'back to proposed');
-    ok(!reviewed().includes(target), 'Back to proposed takes it out again');
+    await waitFor(async () => !reviewed().includes(signTarget), 20000, 'proposed before the sign-off');
+    await page.click('#sign-off');
+    await waitFor(async () => reviewed().includes(signTarget), 20000, 'the sign-off');
+    ok(reviewed().includes(signTarget), 'Sign off puts ' + signTarget + ' in batchReviewed');
+    await waitFor(async () => (await listLabel()).trim() === 'signed off', 20000, 'the signed off label');
+    ok((await listLabel()).trim() === 'signed off', 'the list shows ' + signTarget + ' as signed off');
+    await page.click('#to-proposed');
+    await waitFor(async () => !reviewed().includes(signTarget), 20000, 'back to proposed');
+    ok(!reviewed().includes(signTarget), 'Back to proposed takes it out again');
+    await waitFor(async () => (await listLabel()).trim() !== 'signed off', 20000, 'the label back to proposed');
+    ok((await listLabel()).trim() !== 'signed off', 'the list no longer shows ' + signTarget + ' as signed off');
 
     ok(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
   } finally {
