@@ -156,7 +156,7 @@ G.Lib.Panel = (() => {
    * A vertical card: picture (drawn in the picture box), name, description, and button (placed by the screen with
    * cardButtonPlace, class shop-card-buy). dimmed: the whole card at the locked look; buttonLit (#137c): with dimmed,
    * everything but the button dims. attrs adds data attributes (the screen's item id, the cursor's whole-card mark).
-   * sizes: CARD by default; frame: a key of CARD_FRAMES.
+   * sizes: CARD by default; frame: a key of CARD_FRAMES; className: the screen's own class for this kind of card.
    */
   function VerticalCard({
     width = CARD.width,
@@ -169,12 +169,17 @@ G.Lib.Panel = (() => {
     dimmed,
     buttonLit,
     attrs,
+    className,
   }) {
     const { Panel, edge, textClass, textSized } = CARD_FRAMES[frame],
       inner = width - 2 * edge,
       textSize = (size) => (textSized ? { fontSize: px(size), lineHeight: px(sizes.lineHeight) } : null);
     return html`<${Panel}
-      className=${'shop-card' + (dimmed ? (buttonLit ? ' is-dimmed-but-button' : ' is-dimmed') : '')}
+      className=${
+        'shop-card' +
+        (dimmed ? (buttonLit ? ' is-dimmed-but-button' : ' is-dimmed') : '') +
+        (className ? ' ' + className : '')
+      }
       style=${{ width: px(width), height: px(sizes.height) }}
       attrs=${attrs}
     >

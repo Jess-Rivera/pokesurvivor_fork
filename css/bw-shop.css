@@ -164,6 +164,30 @@
   line-height: 24px;
   padding: 12px 4px;
 }
+/* #140: a line across the whole sale grid (the Evolution Items heading, the "own every team item" line) */
+.shop-sale-grid .shop-grid-row {
+  grid-column: 1 / -1;
+}
+.shop-evo-heading {
+  font-size: 24px;
+  line-height: 24px;
+  padding: 12px 4px 0;
+}
+/* #140: an owned evolution item's count, bottom right on its square */
+.shop-owned-count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 16px;
+  line-height: 16px;
+  color: #ffffff;
+  pointer-events: none;
+  text-shadow:
+    2px 0 0 #101010,
+    -2px 0 0 #101010,
+    0 2px 0 #101010,
+    0 -2px 0 #101010;
+}
 .shop-owned {
   top: 0;
 }

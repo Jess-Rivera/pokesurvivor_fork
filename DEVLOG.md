@@ -405,3 +405,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
   Team Items tab, own block, counts on owned squares, 100k placeholder, all used up. #176 filed (pre-run held items).
 - Tests written first (red): evo-items-harness (skipped in check.js until built), smoke-ui #140 checks. Grid sheet
   assets/items/pokesprite-inventory-grid.png. Stopped at: Jess's OK on the build plan; a new session builds.
+
+## 2026-11-29 (Claude Code, home), #140 built
+- Jess OK'd the build plan. Built A to E: mail cells in the sprite index; G.EvoItems (39 items, 100k placeholder, buy,
+  count, clean) in js/systems/evo-items.js; save.evoItems on new and migrated saves; the Team Items tab's Evolution Items
+  block with counts on the owned squares; a changelog line. VerticalCard and ItemCard gained an optional className.
+- Tests: evo-items-harness green (KNOWN_STALE entry removed); smoke-ui #140 checks green after two test fixes (guest
+  saves never reach localStorage; the evo bag is emptied before the older team item checks). smoke-ui stays at its 15 old fails.
+- Stopped at: Jess's feel test of the Team Items tab; "Unremarkable Teacup" overlaps its card text.

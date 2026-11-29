@@ -1128,18 +1128,12 @@ async function shopFlow(browser, query, tag) {
   );
 
   // #140: the evolution items, their own block after the team items. A Buy takes the price and adds one; the card stays
-  // (a count, not an unlock); the owned panel shows the item's square with its count; the stored save holds the count.
+  // (a count, not an unlock); the owned panel shows the item's square with its count; the save holds the count. The smoke
+  // plays as a guest, whose save G.DB.commit never writes to localStorage, so the check reads the JSON copy commit
+  // writes for a signed-in player; the harness (docs/proposals/evo-items-harness.js) covers the load.
   const evoNow = () =>
     page.evaluate(() => {
-      const stored = Object.keys(localStorage)
-        .map((key) => {
-          try {
-            return JSON.parse(localStorage.getItem(key));
-          } catch (error) {
-            return null;
-          }
-        })
-        .find((value) => value && typeof value === 'object' && value.evoItems);
+      const stored = JSON.parse(JSON.stringify(G.DB.save));
       return {
         coins: G.DB.save.coins,
         table: G.EvoItems.LIST.map((item) => item.id),
@@ -1186,8 +1180,24 @@ async function shopFlow(browser, query, tag) {
   );
   ok(
     evoAfter.stored && evoAfter.stored[evoId] === evoAfter.counts[evoId],
-    tag + ': the stored save holds the count, so a reload keeps it'
+    tag + ': the saved copy holds the count, so a reload keeps it'
   );
+  // the arrows reach an owned evolution square: from Exit up to the owned search bar, then into its squares
+  await page.mouse.move(5, 5);
+  await page.keyboard.press('Shift');
+  await sleep(100);
+  const evoVisits = [];
+  for (let step = 0; step < 8 && !(await shown()).cursorOn.includes('shop-exit'); step++) await arrowKey('ArrowRight');
+  evoVisits.push(await arrowKey('ArrowUp'), await arrowKey('ArrowDown'));
+  for (let step = 0; step < 4 && !evoVisits[evoVisits.length - 1].startsWith('evo-own-'); step++)
+    evoVisits.push(await arrowKey('ArrowRight'));
+  ok(
+    evoVisits.includes('evo-own-' + evoId),
+    tag + ': the arrows reach the owned ' + evoId + ' square (' + evoVisits.join(' > ') + ')'
+  );
+  // the team item checks below were written for a grid of team items only: empty the evolution bag again
+  await setSaveItems({ evoItems: {} });
+  await sleep(100);
 
   // each search bar narrows its own grid by name; clearing it brings every item back
   const searchRight = async (selector, listOf) => {

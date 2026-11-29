@@ -135,6 +135,7 @@ G.DB = (() => {
       box: [], // every Pokemon owned, as compact copies (only G.Copies reads them)
       boxCount: 2, // boxes this player has
       candy: {}, // #139 8a: the Exp Candy bag, size -> count (G.Candy); an absent size is 0
+      evoItems: {}, // #140: the evolution item bag, id -> count (G.EvoItems); an absent id is 0
       belt: { size: 6, slots: Array(6).fill('poke'), unlocked: [] }, // #136, #137b: the ball belt, slot by slot (G.Catch)
       trainerId: G.Copies ? G.Copies.uuid() : null, // this save's original trainer id, never changes
     };
@@ -181,6 +182,7 @@ G.DB = (() => {
       }
     if (G.Copies) G.Copies.clean(s);
     if (G.Candy) G.Candy.clean(s);
+    if (G.EvoItems) G.EvoItems.clean(s);
     // Shortcuts: 4 slots with a move that exists (or null), no repeats.
     if (s.pbind && typeof s.pbind === 'object') {
       for (const d of Object.keys(s.pbind)) {

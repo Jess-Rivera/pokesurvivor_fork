@@ -1,4 +1,4 @@
-# 140 - Evolution Items Build Plan (S9 of #128, 2026-11-29, PROPOSED)
+# 140 - Evolution Items Build Plan (S9 of #128, 2026-11-29, BUILT 2026-11-29, awaiting Jess's feel test)
 
 Opening agreed 2026-11-29 (goal, done, test on the issue). Rulings: decision
 2026-11-29-140-pokemon-box-link-replaces-link-cable and decision 2026-11-29-140-evolution-items-shop-rulings. No code in
@@ -79,3 +79,15 @@ A new Shop tab or its icon (next Shop rework). Stones as gym drops (#162). Selli
 gacha-ui.js grows from about 640 lines (stays under 1000). One new file (dev.html entry; the built bundle picks it up on
 the next build). Risks: the owned panel's squares and the new Buys must join the cursor's list or keys skip them (the
 smoke clicks; I check arrows in the headless run). 39 cards at 100,000 each make the left grid long; it already scrolls.
+
+## As built (2026-11-29)
+| Differs from the plan | Why |
+|---|---|
+| VerticalCard (panel.js) and ItemCard (menu-window-kit.js) take an optional className | the smoke tells the evolution cards apart by .shop-evo-card; attrs spread after class, so no other hook existed |
+| Evolution Buys and squares have their own cursor ids (evo-sale-, evo-own-) | Metal Coat and Razor Claw share their ids with team items |
+| The confirm and toast say "one Metal Coat", not "a" | no article helper exists ("a Electirizer"); a helper is the "A Adamant Eevee" small issue |
+| The empty line now reads "No item matches."; "You own every team item." shows above the Evolution Items heading | the evolution items are always for sale |
+| smoke-ui's "stored save" check reads the JSON copy commit writes | the smoke plays as a guest, whose save is never written to localStorage; the harness covers the load |
+| smoke-ui empties the evolution bag after its #140 checks, and checks the arrows reach an owned evolution square | the older team item checks assume the first owned square is a team item |
+
+Known: "Unremarkable Teacup" wraps to two lines on its card and overlaps the description (the only name that does).

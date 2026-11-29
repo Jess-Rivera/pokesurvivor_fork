@@ -376,7 +376,8 @@ G.MenuWindowKit = (() => {
    * the whole card at the locked look (a ball not unlocked yet); buttonLit (#137c): with dimmed, everything but the
    * button dims, so a locked ball you can afford shows an Unlock you can press. sizes and frame: the card's (the
    * library's CARD and panel.thin by default; card.vertical); look and intent: its button's (CursorButton's), a glitch
-   * button sized by sizes.buttonWidth, buttonHeight and buttonFontSize.
+   * button sized by sizes.buttonWidth, buttonHeight and buttonFontSize. className: an extra class on the card (the
+   * Shop's evolution item cards, #140).
    */
   function ItemCard({
     cursor,
@@ -395,6 +396,7 @@ G.MenuWindowKit = (() => {
     picture,
     dimmed,
     buttonLit,
+    className,
   }) {
     return html`<${VerticalCard}
       width=${width}
@@ -405,6 +407,7 @@ G.MenuWindowKit = (() => {
       description=${item.desc}
       dimmed=${dimmed}
       buttonLit=${buttonLit}
+      className=${className}
       attrs=${{ 'data-item': item.id, 'data-cursor-whole': '' }}
       button=${html`<${CursorButton}
         cursor=${cursor}
