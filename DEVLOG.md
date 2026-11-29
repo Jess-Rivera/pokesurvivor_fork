@@ -389,3 +389,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-22
 - Built test first: statusBonus statuses (D1), breaksGuard (D2), crit stage tracker and Dragon Cheer (D4), taunt status
   on wild foes and leaders (D5), mimic copy and turn-back (D6). Harnesses gained dmgVs and basePower; five mutants retargeted.
 - Stopped at: Jess's feel test and Move Review sign-off of Dragon Cheer, Taunt and Mimic.
+
+## 2026-11-29 (Claude Code, home), #141 closed: Part D signed off
+- Jess signed off Dragon Cheer, Taunt and Mimic in chat (official sign-off; the page's Sign off clicks had not saved).
+  Recorded straight in the batch file (status signed-off, inPools true) and batchReviewed in move-intent-scenarios.json.
+- All 8 evolution moves are now in the learnsets (tools/export_learnsets.js rebake: 966 species, 186 moves).
+- Checks: check.js passed, smoke-move-review passed, move_report shows 0 routed moves needing a batch review.
+- Next: #140 (Link Cable, Shed Shell, evolution items), then #139 8b.

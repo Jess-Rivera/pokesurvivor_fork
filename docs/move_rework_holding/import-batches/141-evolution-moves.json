@@ -2,7 +2,7 @@
   "about": "#141: the 8 moves move-gated evolutions need. Built by tools/move_import.js, reviewed in tools/move-review.html. Patterns: tools/move-import-patterns.js. Edits come from the review page; facts fill what pokeapi leaves out of Gen 9 rows.",
   "label": "#141 evolution moves",
   "issue": 141,
-  "inPools": false,
+  "inPools": true,
   "moves": {
     "double-hit": {
       "pattern": "multi",
@@ -120,7 +120,7 @@
     },
     "mimic": {
       "pattern": "self",
-      "status": "proposed",
+      "status": "signed-off",
       "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): copies only real moves (a leader's today), becomes the move that hit you for 60 s, no copy while one holds, no cooldown (the wait gates it) (#141 D6). Replaces the 2026-11-28 placeholder (self, power 1, cd 3.7).",
       "json": {
         "payload": [
@@ -134,7 +134,7 @@
     },
     "taunt": {
       "pattern": "ring",
-      "status": "proposed",
+      "status": "signed-off",
       "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): everything around you (the Growl and Leer ring, 120 px, assumed), taunted 2 s, cd 6 s (#141 D5).",
       "options": {
         "r": 120
@@ -161,7 +161,7 @@
         "effect": "Raises allies' critical-hit ratio by one stage, two stages if they are Dragon type.",
         "why": "pokeapi files it with power 0 and accuracy 0 and no effect data; values from Scarlet and Violet"
       },
-      "status": "proposed",
+      "status": "signed-off",
       "note": "Ruled 2026-11-29 (MOVE-INTENT, decision 2026-11-29-141-part-d-rulings): a pure team buff on the Gate system, +1 crit stage a success, +2 on Dragon types; 10% crit chance a stage, cap 3 (#141 D4).",
       "json": {
         "payload": [

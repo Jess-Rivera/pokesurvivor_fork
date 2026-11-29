@@ -5,12 +5,10 @@ Last updated: 2026-11-29, home (Claude Code). Branch: feature/138-146-lost-and-f
 No branch rules file.
 
 ## START HERE
-#141 Part D built (d44e4841): Barb Barrage poison bonus, Hyper Drill through shields, crit stages (10% each, cap 3) and
-Dragon Cheer, Taunt (new status), Mimic (60 s copy). Rollout and Mimic kept; Rollout stays the flight placeholder until
-the Quick Attack and Aerial Ace move skill family. Rulings: decision 2026-11-29-141-part-d-rulings; Jess approved the four
-build calls (shield untouched, leaders can Mimic, the copy pauses on the bench, D1 and D2 stay signed off).
-Next session first: Jess feel-tests and signs off Dragon Cheer, Taunt and Mimic in the Move Review page (status
-proposed); the batch joins the learnsets when all are signed off. Then #141 closes.
+#141 closed 2026-11-29: Jess signed off Dragon Cheer, Taunt and Mimic (in chat, the official sign-off), so all 8
+evolution moves are signed off and in the learnsets. Rulings: decision 2026-11-29-141-part-d-rulings. Rollout stays
+the flight placeholder until the Quick Attack and Aerial Ace move skill family.
+Next session first: #140 (Link Cable, Shed Shell and the 22 evolution items), then #139 8b.
 Still open on this branch: #139 (8b, 8c), #140, #142, #143 (#144 deferred). Merge to main only after #143. #175 manual
 aim and #174 shiny catches need slice openings.
 
