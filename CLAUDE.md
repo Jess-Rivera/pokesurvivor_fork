@@ -10,6 +10,10 @@ Jess works in Amazon Quick (work machine: no node, no gh) and Claude Code (home)
 anything that must survive a switch lives in this repo; commit before switching. Quick sees remote state only through
 the local checkout (catchup-latest.md from `node tools/catchup.js`, or the pulled tree).
 
+## Subagents (Jess, 2026-11-29)
+Standing permission: the main session may spawn any project agent in .claude/agents whose `tools:` list is read-only
+(no Edit, Write or Bash) without asking, and harness-runner (runs checks only). Other agents need Jess to ask.
+
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.
 

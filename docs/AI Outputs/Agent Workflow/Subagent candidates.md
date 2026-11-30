@@ -1,7 +1,7 @@
 # Subagent candidates and the model-split workflow (2026-11-29)
 
-Status: `[Proposed]`. Jess picks which of the easier ones to build next session. Built so far: `mechanical-editor`
-(.claude/agents/, Sonnet). Every agent stays on Sonnet unless noted.
+Status: built 2026-11-29 (.claude/agents/, Sonnet): `mechanical-editor`, `harness-runner`, `spec-oracle`,
+`pokeapi-lookup`, `doc-drift`. Still `[Proposed]`: ui-shot, test-author, plan-checker. Every agent stays on Sonnet unless noted.
 
 ```mermaid
 flowchart LR
@@ -36,8 +36,12 @@ flowchart LR
 - Hooks apply to subagents. The coding-principles gate reads the lead session's transcript, so a subagent passes it
   once the lead loaded the skill. Rule reminders now fire once per subagent (commit 9de09423).
 - Keep each agent lean: a `tools:` list, an explicit read list, and "skip the rituals".
+- Remeasured 2026-11-29 (both on Sonnet, same one-read task, both saw the trimmed CLAUDE.md): general-purpose with
+  every tool 42,055 tokens; mechanical-editor with its 7-tool list 20,444. The cost is mostly tool descriptions
+  (Agent, Artifact, PowerShell, ToolSearch), not CLAUDE.md. A Read, Grep, Glob only agent: 10,310.
 
 ## Model-split rules (decided)
 - Plan with Opus; `/model` to Sonnet only for long builds (caches are per model; pays after about 8 to 10 turns).
 - Session end stays on the current model. No Haiku agents (Jess, 2026-11-29).
-- Open: does Jess ask for each delegation, or give standing permission for the read-only agents?
+- Standing permission for read-only agents (no Edit, Write or Bash); the rest only when Jess asks (Jess, 2026-11-29,
+  docs/decisions/2026-11-29-subagent-standing-permission.md).
