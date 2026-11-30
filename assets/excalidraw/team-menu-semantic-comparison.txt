@@ -1,0 +1,97 @@
+Semantic comparison: team-menu.excalidraw vs team-menu-v2.excalidraw
+=====================================================================
+
+Scope
+-----
+This report compares the diagrams as Excalidraw scene content (elements,
+labels, mockups, and specification notes), rather than as a raw JSON/text
+diff. Excalidraw updates element metadata and version fields broadly, making a
+line-by-line diff unnecessarily noisy.
+
+Scene inventory
+---------------
+team-menu.excalidraw:    116 elements, 2 embedded files
+team-menu-v2.excalidraw: 155 elements, 2 embedded files
+
+Net change: +39 elements.
+
+Element-count changes
+---------------------
+  rectangles:  33 -> 37  (+4)
+  lines:        6 -> 10  (+4)
+  text:        44 -> 49  (+5)
+  arrows:      12 -> 14  (+2)
+  stickynotes: 10 -> 13  (+3)
+  ellipses:     6 -> 26  (+20)
+  diamonds:     1 -> 2   (+1)
+
+The frame and three image elements remain present. The embedded-file count is
+unchanged.
+
+Substantive additions in v2
+---------------------------
+1. Expanded Pokemon-detail panel
+   - Adds placeholders for gender and for Favorite/Locked icons.
+   - Adds an eight-heart friendship display, with filled/empty hearts used as
+     a binary representation of the friendship value.
+   - Adds a fatigue bar, exhausted tick, colors, and tooltip behavior.
+   - Adds Nature and Ability rows.
+   - Adds a starting-move information panel.
+   - Adds a Moves button and a separate Evolve button.
+   - Clarifies that Evolve becomes disabled when no further evolution exists.
+   - Adds an explicit friendship tooltip specification and refines detail-panel
+     typography/color guidance.
+
+2. Detail-panel layout mockup
+   - Adds the visual elements for the new detail-panel content: name/gender,
+     type placeholders, stat-bars area, Nature, Ability, starting move,
+     Level Up, Moves, Evolve, favorite/lock icons, friendship hearts, and
+     fatigue bar.
+   - The 20 added ellipses form a new 4 x 5 item-well grid in the bag popup;
+     they are not 20 unrelated additions.
+
+3. Bags replaces the EXP Bag entry point
+   - The existing visible label "EXP Bag" is changed to "Bags".
+   - A new note specifies that Bags opens available bags, then selecting a bag
+     displays that bag; movable/pinning behavior is deferred for later work.
+
+4. Item Bag hover popup
+   - Adds a popup mockup using panel.pixel and color.pocketItems.*.
+   - Specifies item wells, empty wells to fill the visible grid, and a
+     scrollbar only when necessary.
+   - Replaces the diamond with a pin control for pinning the popup.
+   - Specifies behavior when pinned (movable) plus drag, Ctrl-click,
+     Shift-drag, and Ctrl-Shift-click item-selection quantities.
+
+5. Background implementation note
+   - Adds a note that Excalidraw reports the area below the panels as too
+     complex to fill, while retaining the current pixel-wavelight pattern.
+
+Substantive replacement/removal
+-------------------------------
+- The prior EXP-bag-specific sentence in the large Pokemon-detail note
+  ("EXP Bag uses neutral button and opens EXP Bag Hover Pop-Up") is removed.
+  It is superseded by the more general Bags flow and the new Item Bag popup
+  specification.
+- The large detail-panel specification note is expanded and reformatted to
+  include the friendship, fatigue, favorite/lock, starting-move, and evolution
+  requirements listed above.
+
+What is not a material semantic change
+--------------------------------------
+- Both files contain the same number of embedded files (2) and retain the
+  existing image elements.
+- Existing objects have widespread Excalidraw version/metadata updates. These
+  do not, by themselves, indicate a design or requirement change.
+- Most prior labels and major team-menu/storage-screen content remain present.
+
+Recommended comparison method for future revisions
+--------------------------------------------------
+Use a semantic scene comparison that:
+1. Parses the .excalidraw JSON.
+2. Ignores IDs, version/versionNonce, updated timestamps, and app-state noise.
+3. Compares normalized text content and element type/count.
+4. Groups new shapes by nearby coordinates and connector arrows to identify a
+   feature/mockup rather than reporting each primitive individually.
+5. Reports added, removed, renamed, and materially edited notes separately.
+
