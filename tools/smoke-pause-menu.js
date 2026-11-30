@@ -893,7 +893,7 @@ async function main() {
         scrolls: scroller.scrollHeight > scroller.clientHeight + 1,
         height: Math.round(
           box.getBoundingClientRect().height /
-            (document.querySelector('.pm-detail').getBoundingClientRect().height / 1028)
+            (document.querySelector('.pm-panel-detail').getBoundingClientRect().height / 1028)
         ),
       };
     });
@@ -953,7 +953,8 @@ async function main() {
         member.moves.map((move) => move.id),
         G.Game.roster.length
       );
-      const scale = document.querySelector('.pm-detail').getBoundingClientRect().height / 1028;
+      // the panel's outer box is the authored 1028 px; .pm-detail sits inside panel-flat's 1 px border (1026)
+      const scale = document.querySelector('.pm-panel-detail').getBoundingClientRect().height / 1028;
       return {
         got: rows.map((row) => row.id + ' ' + row.label + ' ' + row.picks).join('|'),
         want: want.map((row) => row.id + ' ' + row.label + ' x' + row.picks).join('|'),

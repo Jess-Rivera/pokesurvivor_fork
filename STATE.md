@@ -17,7 +17,6 @@ Then #142, #143 (#144 deferred). Merge to main only after #143.
 - Starting moves are bought and saved but act only with #150; a starting move override is not checked on evolve yet.
   Shedinja's greyed HP card waits on #142.
 - Gen 8 and 9 learnsets look thin: the imported moves are all Gen 1 to 6 (89 from Gen 1).
-- smoke-pause-menu: only "Cards Taken keeps its 400 px box (401)" fails (since the closed #83).
 - The EXP Bag popup covers the bottom right portraits until #158.
 - PokeCoin income per run is estimated from the payout formula only (about 3,500 a full run); #166 replaces it.
 - tools/smoke-ui.js has 15 old failures (run shop 9, catch window height 1, Shop: the "Buy 100k" label parse and 4

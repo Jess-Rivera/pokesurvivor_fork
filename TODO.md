@@ -36,8 +36,9 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
 8. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
    the 15 old tools/smoke-ui.js failures (run shops, catch window height, Shop balls) have no issue.
-9. Ask Jess: smoke-pause-menu "Cards Taken keeps its 400 px box" reads 401 since the closed #83; local branch
-   refactor/damage-layer; local balance/109 (754477f) differs from origin (a1dc095).
+9. Branch cleanup (Jess, 2026-11-29: one branch at a time, merged branches get deleted): delete the merged local
+   and origin branches, and refactor/damage-layer and balance/109 on the work machine. Ask before dropping
+   feature/128-acquisition (3 dashboard commits not on main or this branch).
 10. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)
