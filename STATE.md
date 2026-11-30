@@ -2,7 +2,6 @@
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-11-29 (late night), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
-No branch rules file.
 
 ## START HERE
 #139 8b Evolve is DONE: built, Jess's feel test passes (2026-11-29). D9 (ability slot survives evolving, mainline) built.

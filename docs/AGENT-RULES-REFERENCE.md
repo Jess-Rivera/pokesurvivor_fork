@@ -1,7 +1,7 @@
 # AGENT-RULES-REFERENCE, the long text behind CLAUDE.md's short sections
 
 CLAUDE.md loads at the start of every session, so its sections for move review, requirement tags, cross-document IDs and
-"which document wins" (and the full git and gh allowlist) are short statements that still bind. This file holds their full text and the lower-use reference
+"which document wins" (and the rules map, the hooks list and the full git and gh allowlist) are short statements that still bind. This file holds their full text and the lower-use reference
 notes. Read the section here when the work touches it (spec writing, a move batch review, citing an ID, a conflict between
 two documents). When this file and CLAUDE.md differ, CLAUDE.md wins and this file gets fixed.
 
@@ -30,6 +30,31 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - DECISIONS-archive is history, not a live citation.
 - docs/proposals/stat-stage-model.md is history and rationale since its approval (2026-10-30); COMBAT-RULES "Stat stages" holds the rules.
 - Stage and trap precedence (trackers and Cap, ladder, QA-10 trap rule over E1): docs/COMBAT-RULES.md.
+
+## Where current rules live (full map)
+- Agent rules: CLAUDE.md (long text of some sections: this file). Session ritual and startup pointers: CONTEXT.md. Current handoff, tracking and the code-gap list: STATE.md. Work queue: the "PokeSwarm" board; TODO.md is the next-session handoff that points at its issue numbers.
+- General combat rules (stats and HP, damage, orthogonal dials, G.Stats, the swap rule, status effects including trap, damage over time, stat stages (the tracker model)): docs/COMBAT-RULES.md.
+- Move data shape (axes, fields, enums, file roles, validator rules): docs/MOVE-AXIS-SCHEMA.md.
+- Move runtime (invariants, data flow, executors, move-path specifics): docs/current feature planning/combat-architecture.md.
+- Test-first practice (say "tdd") and the rule every check follows (relations, not values): docs/TEST-FIRST.md.
+- Leader AI (how a Player-entity leader sees, remembers and is authored): docs/LEADER-AI.md.
+- Per-move intended behavior: docs/MOVE-INTENT.md. Validation scenarios: docs/current feature planning/combat-validation-and-handoff.md.
+- Run progression (level curve, gyms, elites, Elite Four, escalation, badges, region completion and loops): BOSS-REWORK.md. Gym rosters: docs/GYM-ROSTERS.md. Boss authoring template: docs/BOSS-AUTHORING.md.
+- Game concept and summaries (umbrella): GDD.md. Module map, load order, build: ONBOARDING.md. Game language: GLOSSARY.md (fuzzy or conflicting terms get flagged and the entry updated, see its last section). Spanish code names: docs/SPANISH-CODE-REFERENCE.md. Sim and present boundary: docs/SIM-PRESENT-BOUNDARY.md. Tuned values: BALANCE.md.
+- Dated decision history: DECISIONS.md (the index) and one file per decision in docs/decisions/ (a log; each entry's `Canonical:` line names the spec that holds the rule), then docs/DECISIONS-archive.md.
+- Genre design reference (ground design advice in it): docs/survivor-like-design-reference.md. Mainline Pokemon data, the source of truth when translating mechanics: pokeapi-master/.
+
+## Project hooks (.claude/hooks, registered in .claude/settings.json; all fail open)
+Every plan and every game-code or tools edit follows the coding-principles skill; the first such edit of a session is
+blocked until the skill has been loaded. Tests: docs/proposals/hooks-harness.js. Log: .claude/hooks/hook-log.txt
+(shown by tools/catchup.js).
+- inject-rules.js adds the one relevant rule (table in rules.js) the first time a session edits a matching path.
+- style-guard.js blocks a write that adds an em-dash. heavy-read-guard.js blocks a whole-file read of the big files
+  (a range read passes). doc-size.js reports STATE.md over 3 KB.
+- decision-frontmatter-guard.js blocks a new docs/decisions file without front matter (shape and area words in
+  tools/decision-frontmatter.js; the area words are the board's area: labels). check.js fails any file without it.
+- catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up".
+- guard-git.js is the git and gh allowlist below.
 
 ## Third-party skills
 Third-party skills (for example landing-skills/) never override project rules.
