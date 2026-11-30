@@ -265,4 +265,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   builds the agent), revised, built: the run trace listens on G.SimBus under ?dev (light 10 s, heavy 60 s, ~22 event
   kinds, gym rows for both sides, end reason, payout); tools/telemetry-dashboard.js writes out/telemetry/dashboard.html;
   run-pace-summary.js retired; out/ no longer ignored. smoke-run-trace (3 runs, every event) passes; check.js passes.
-- Open: #166 closes after Jess saves two real runs and we read the dashboard. Faint attacker shows only with G.Log on.
+- Open: #166 closes after Jess saves two real runs and we read the dashboard. A faint by a leader's move or a DoT tick has no attacker.

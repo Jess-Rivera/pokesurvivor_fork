@@ -12,7 +12,8 @@ the dashboard together. smoke-run-trace covers every event (3 runs); check.js pa
 #182 builds the plan-checker agent (approved, decision 2026-11-30-plan-checker-approved). #175, #174 need openings.
 
 ## Watch
-- Run trace: a faint's attacker is known only with G.Log on (the dev log's note); the dashboard shows unknown.
+- Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a
+  burn or poison tick leaves it unknown (those paths pass no attacker to hurt).
 - Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
 - Friendship and fatigue changes show on no run-end screen until #181; G.Debug.friendship(slot, f, fatigue%) sets them.
 - The empty heart is an ink outline only (Jess named only the filled look). Marks moved on the short panel too.

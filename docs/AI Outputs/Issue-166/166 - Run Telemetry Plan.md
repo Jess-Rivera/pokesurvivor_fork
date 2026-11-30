@@ -111,8 +111,8 @@ loses it (the team falls). Run 3 ends through the crash path. Checks:
   hook (part A removed both #124 hooks; part H had assumed the old per-frame hook).
 - **Swaps:** one 'team:swap' event from G.Team.swap covers yours and the leader's (the leader's voluntary swap goes
   through it), instead of a separate leader:swap in gym-arena.js.
-- **Faint attacker:** Player.hurt's `who` is the dev log's attacker note, null unless G.Log is on, so the dashboard's
-  "last fainted by" mostly reads unknown. Making it always known means passing the attacker through combat.js.
+- **Faint attacker:** Player.hurt's `who` is the dev log's attacker note (G.Log is on with ?dev). Wild shots, contact
+  and hazards pass it; a leader's move and a burn or poison tick do not, so those faints read unknown.
 - **Payload names:** SimBus merges the payload over `{ type }`, so no payload names a field `type` or `kind` that the
   trace uses (horde: pokemonType; pickup: pickup; shops: shop).
 - **Harnesses:** five Node harnesses now load simbus.js (catch.js, candy.js, shops.js, events.js emit); the
