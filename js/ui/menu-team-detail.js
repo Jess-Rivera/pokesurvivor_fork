@@ -22,7 +22,9 @@ G.MenuTeamDetail = (() => {
     !lib.StatRow ||
     !lib.StatRow.ready ||
     !lib.Bar.ready ||
-    !slots.ready
+    !slots.ready ||
+    !G.MenuTeamEvolve ||
+    !G.MenuTeamEvolve.ready
   )
     return { ready: false };
   const { html, hooks, IconCanvas, ScrollBox, typeColours, tooltipHandlers } = overlay.kit;
@@ -31,16 +33,22 @@ G.MenuTeamDetail = (() => {
 
   // ---------- sizes and places (panel pixels; the panel's own come from the layout) ----------
   // the two bars are the same size: a band, and a deeper end down a 45 degree step (top right, bottom left)
+  // bottomEnd: the short panel's bottom deep end; the Team menu's reaches past Moves and Evolve (TEAM_BOTTOM_END)
   const BARS = { band: 48, deep: 68, step: 20, topEnd: 103, bottomEnd: 136, border: 4 },
     LEVEL_UP = { left: 104, top: 56, width: 104, height: 26, fontSize: 11 },
     STATS = { top: 102, height: 334 },
     HEX = { width: 515, height: 276, radius: 0.33 },
     MOVES_BUTTON = { left: 8, width: 120, height: 44, fontSize: 15 },
     EVOLVE_GAP = 12, // between Moves and Evolve (#139 8b)
+    EVOLVE_LEFT = MOVES_BUTTON.left + MOVES_BUTTON.width + EVOLVE_GAP,
+    // the Team menu's bottom deep end holds Moves and Evolve, with Moves' margin after Evolve (Jess 2026-11-30)
+    TEAM_BOTTOM_END = EVOLVE_LEFT + G.MenuTeamEvolve.BUTTON.width + MOVES_BUTTON.left,
     // #139 8c part 3 (team-menu-v2 mockup): friendship as 8 hearts, one binary digit each, in the top bar's deep end
     // under the marks; the fatigue bar above the bottom bar's band, from right of Evolve to the panel's edge
-    HEARTS = { digits: 8, size: 10, gap: 1, right: 8, top: 50 },
-    FATIGUE = { gapLeft: 12, right: 8, height: 4, hitHeight: 14, tickWidth: 2, tickHeight: 10 },
+    // (Jess 2026-11-30 feel test: the hearts span the deep end's width, the marks shrink to the corner above them)
+    HEARTS = { digits: 8, size: 12, gap: 1, right: 4, top: 51 },
+    MARKS = { size: 20, top: 6, right: 8, gap: 6 },
+    FATIGUE = { gapLeft: 12, right: 8, height: 4, border: 1, hitHeight: 14, tickWidth: 2, tickHeight: 10 },
     MOVES = { width: 640, height: 700, rowsTop: 70, pad: 16, close: { width: 150, height: 44 } };
   // #173: the Team panel's width; its height ends below the size rows (infos top 446 + three 36 px rows and two 8 px gaps
   // + 12) plus the deep bar
@@ -60,10 +68,10 @@ G.MenuTeamDetail = (() => {
     [width - BARS.topEnd - BARS.step, BARS.band],
     [0, BARS.band],
   ];
-  const bottomContact = ({ width, height }) => [
+  const bottomContact = ({ width, height }, bottomEnd) => [
     [0, height - BARS.deep],
-    [BARS.bottomEnd, height - BARS.deep],
-    [BARS.bottomEnd + BARS.step, height - BARS.band],
+    [bottomEnd, height - BARS.deep],
+    [bottomEnd + BARS.step, height - BARS.band],
     [width, height - BARS.band],
   ];
   /** One bar (the board's pause.pokemonDetail.background): its type's base, a border in its dark on the contact side. */
@@ -281,7 +289,8 @@ G.MenuTeamDetail = (() => {
   const PERCENT = 100;
   /** Fatigue as a whole percent, rounded down from its saved hundredths (79.99% reads 79). */
   const wholePercent = (fatigue) => Math.floor(Math.round(fatigue * G.Copies.FATIGUE_UNITS) / PERCENT);
-  /** The fatigue bar: fills to fatigue in the sleep greys over a clear track, a tick where exhausted starts. */
+  /** The fatigue bar: fills to fatigue in the sleep greys over a clear track with an ink border, a tick where exhausted
+   *  starts. */
   function FatigueBar({ fatigue, left }) {
     const tickAt = G.Friendship.TUNE.exhaustedFrom * PERCENT + '%';
     return html`<div
@@ -289,17 +298,22 @@ G.MenuTeamDetail = (() => {
       style=${{ left: px(left), right: px(FATIGUE.right), bottom: px(BARS.band), height: px(FATIGUE.hitHeight) }}
       ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] }, { side: 'above' })}
     >
-      <${lib.Bar.TimerBar}
-        fraction=${fatigue}
-        height=${FATIGUE.height}
-        light="var(--color-statusSleep-fill)"
-        base="var(--color-statusSleep-shade)"
-        style=${{ left: 0, bottom: 0, width: '100%' }}
-      />
       <div
-        class="tm-fatigue-tick"
-        style=${{ left: `calc(${tickAt} - ${FATIGUE.tickWidth / 2}px)`, width: px(FATIGUE.tickWidth), height: px(FATIGUE.tickHeight) }}
-      ></div>
+        class="tm-fatigue-track"
+        style=${{ height: px(FATIGUE.height + 2 * FATIGUE.border), borderWidth: px(FATIGUE.border) }}
+      >
+        <${lib.Bar.TimerBar}
+          fraction=${fatigue}
+          height=${FATIGUE.height}
+          light="var(--color-statusSleep-fill)"
+          base="var(--color-statusSleep-shade)"
+          style=${{ left: 0, top: 0, width: '100%' }}
+        />
+        <div
+          class="tm-fatigue-tick"
+          style=${{ left: `calc(${tickAt} - ${FATIGUE.tickWidth / 2}px)`, width: px(FATIGUE.tickWidth), height: px(FATIGUE.tickHeight) }}
+        ></div>
+      </div>
     </div>`;
   }
 
@@ -321,12 +335,23 @@ G.MenuTeamDetail = (() => {
       </div>`;
   }
 
-  /** The two type bars behind a panel; the ids must differ between panels on one page. */
-  const PanelBars = ({ idPrefix, panel, top, bottom }) =>
+  /** The two type bars behind a panel; the ids must differ between panels on one page. bottomEnd: where the bottom
+   *  bar's deep end steps up. */
+  const PanelBars = ({ idPrefix, panel, top, bottom, bottomEnd = BARS.bottomEnd }) =>
     html`<svg class="tm-detail-bars" width=${panel.width} height=${panel.height}>
       <${TypeBar} id=${idPrefix + '-top'} contact=${topContact(panel)} outerY=${0} colours=${top} />
-      <${TypeBar} id=${idPrefix + '-bottom'} contact=${bottomContact(panel)} outerY=${panel.height} colours=${bottom} />
+      <${TypeBar}
+        id=${idPrefix + '-bottom'}
+        contact=${bottomContact(panel, bottomEnd)}
+        outerY=${panel.height}
+        colours=${bottom}
+      />
     </svg>`;
+  /** Where a favorite or lock mark sits: the panel's top right corner, the lock outermost. */
+  const markPlace = (which) => ({
+    right: px(MARKS.right + (which === 'lock' ? 0 : MARKS.size + MARKS.gap)),
+    top: px(MARKS.top),
+  });
   /** A species' two bar colours: its first type above, its second (or first) below. */
   function typeRims(species) {
     const rims = species.types.map(typeColours);
@@ -336,7 +361,6 @@ G.MenuTeamDetail = (() => {
   function Known({ menu, species, copy, at }) {
     const cursor = { at, hover: menu.cursor.hover, area: AREA },
       hex = { on: menu.showHex(), toggle: menu.toggleHex, id: 'hex' };
-    const evolveLeft = MOVES_BUTTON.left + MOVES_BUTTON.width + EVOLVE_GAP;
     return html`${copy ? html`<${LevelLine} species=${species} copy=${copy} width=${menu.layout().detail.width} />` : null}
       ${copy ? html`<${Hearts} friendship=${copy.friendship} />` : null}
       ${
@@ -381,16 +405,13 @@ G.MenuTeamDetail = (() => {
               menu=${menu}
               copy=${copy}
               area=${AREA}
-              style=${{ left: px(evolveLeft), bottom: px((BARS.deep - MOVES_BUTTON.height) / 2) }}
+              style=${{ left: px(EVOLVE_LEFT), bottom: px((BARS.deep - MOVES_BUTTON.height) / 2) }}
             />`
           : null
       }
       ${
         copy
-          ? html`<${FatigueBar}
-              fatigue=${copy.fatigue}
-              left=${evolveLeft + G.MenuTeamEvolve.BUTTON.width + FATIGUE.gapLeft}
-            />`
+          ? html`<${FatigueBar} fatigue=${copy.fatigue} left=${TEAM_BOTTOM_END + BARS.step + FATIGUE.gapLeft} />`
           : null
       }`;
   }
@@ -405,16 +426,16 @@ G.MenuTeamDetail = (() => {
     const rims = typeRims(species),
       owned = !!(copy && toggleMark),
       marksMenu = owned && { cursor, toggleMark: (uid, which) => toggleMark(which), Bar: cursor.Bar };
-    const mark = (which, on, left) =>
+    const mark = (which, on) =>
       html`<${MarkToggle}
         menu=${marksMenu}
         id=${idPrefix + '-' + which}
         uid=${copy.pokemonUUID}
         which=${which}
         on=${on}
-        size=${28}
+        size=${MARKS.size}
         area=${cursor.area}
-        style=${{ left: px(left), top: px(20) }}
+        style=${markPlace(which)}
       />`;
     return html`<div
       class="panel-clean tm-detail tm-short"
@@ -426,7 +447,7 @@ G.MenuTeamDetail = (() => {
       <div class="tm-silver tm-detail-name"><${NameText} copy=${copy} species=${species} /></div>
       ${
         owned
-          ? html`${mark('favorite', copy.isFavorite, 464)} ${mark('lock', copy.isLocked, 504)}
+          ? html`${mark('favorite', copy.isFavorite)} ${mark('lock', copy.isLocked)}
               <${LevelLine} species=${species} copy=${copy} width=${SHORT_PANEL.width} />`
           : null
       }
@@ -447,16 +468,16 @@ G.MenuTeamDetail = (() => {
       copy = uid ? G.Copies.get(G.DB.save, uid) : null,
       owned = !!copy || !!G.DB.save.owned[dex],
       rims = owned ? typeRims(species) : { top: UNKNOWN, bottom: UNKNOWN };
-    const mark = (which, on, left) =>
+    const mark = (which, on) =>
       html`<${MarkToggle}
         menu=${menu}
         id=${'detail-' + which}
         uid=${uid}
         which=${which}
         on=${on}
-        size=${28}
+        size=${MARKS.size}
         area=${AREA}
-        style=${{ left: px(left), top: px(20) }}
+        style=${markPlace(which)}
       />`;
     return html`<div
       class="panel-clean tm-detail"
@@ -465,9 +486,15 @@ G.MenuTeamDetail = (() => {
       data-uid=${uid || ''}
       onClick=${menu.clickDetail}
     >
-      <${PanelBars} idPrefix="tm-detail" panel=${panel} top=${rims.top} bottom=${rims.bottom} />
+      <${PanelBars}
+        idPrefix="tm-detail"
+        panel=${panel}
+        top=${rims.top}
+        bottom=${rims.bottom}
+        bottomEnd=${TEAM_BOTTOM_END}
+      />
       <${Name} menu=${menu} copy=${copy} species=${species} owned=${owned} />
-      ${copy ? [mark('favorite', copy.isFavorite, 464), mark('lock', copy.isLocked, 504)] : null}
+      ${copy ? [mark('favorite', copy.isFavorite), mark('lock', copy.isLocked)] : null}
       ${
         owned
           ? html`<${Known} menu=${menu} species=${species} copy=${copy} at=${at} />`

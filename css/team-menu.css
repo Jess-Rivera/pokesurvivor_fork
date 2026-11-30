@@ -369,11 +369,21 @@
 }
 .tm-heart > path {
   fill: none;
-  stroke: var(--color-red-base);
-  stroke-width: 1.2;
+  stroke: var(--color-grey-ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke; /* 1 px at any heart size */
 }
 .tm-heart.is-full > path {
-  fill: var(--color-red-base);
+  fill: var(--color-red-dark);
+}
+.tm-fatigue-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border-style: solid; /* its width: FATIGUE.border (menu-team-detail.js) */
+  border-color: var(--color-grey-ink);
 }
 .tm-fatigue-tick {
   position: absolute;
