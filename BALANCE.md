@@ -181,8 +181,9 @@ Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in
 - Items: Moomoo Milk 20%, Lava Cookie 30%, Old Gateau 50% of current fatigue; [Proposed] 1,000 / 2,000 / 4,000
   PokeCoins (approved as the start, decision 2026-11-29-139-8c-opening-rulings D7). Luxury Ball 1.5x gains once
   catchable.
-- Feat flags (decision 2026-11-29-139-8c-feat-lines): Pawmot 3 minutes moving on the field in one run; Alcremie 5 s
-  of circling; Annihilape and Wyrdeer 20 uses in one run.
+- Feat flags (decision 2026-11-29-139-8c-feat-lines; G.EvoFlags TUNE in js/systems/evo-flags.js): Pawmot
+  movingSeconds 180 (moving on the field in one run); Maushold runLevel 25. Annihilape and Wyrdeer 20 uses in one run
+  when #178 lands; Alcremie stubbed (decision 2026-11-30-139-8c-part-4-rulings).
 
 ## Dodge (fix/ui-upgrade, built 2026-11-02; TUNE)
 - 150 px over 0.5 s (300 px/s), 2 charges, 7 s cooldown each (Jess's band 5 to 10 s), 0.2 s gap, body circle 20% for the first 0.3 s. One place: Player.DODGE in js/entities/player.js. Ice glide holds 300 px/s.

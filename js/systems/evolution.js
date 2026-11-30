@@ -5,6 +5,7 @@
  * (js/ui/menu-team-evolve.js); this module never reads the UI.
  * Friendship routes (#139 8c part 1) need the copy's friendship at the route's threshold; no candy (decision
  * 2026-11-21-139-candy-opening-rulings D8). Friendship itself changes at each run end (G.Friendship).
+ * In-run flag routes (#139 8c part 4) need the flag G.EvoFlags saved on the copy for the route's species.
  * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md part B;
  * spec section 6 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt). No save field of its own: the species is the
  * copy's, and stats.evolutions counts each evolve.
@@ -13,8 +14,6 @@ G.Evolution = (() => {
   // Why a route cannot evolve yet (the generated table's `later`); a stone's own name follows "stone:".
   const LATER = Object.freeze({
     time: 'Needs the day and night cycle (comes in a later update)',
-    move: 'Needs to know a certain move (comes in a later update)',
-    party: 'Needs a certain party member (comes in a later update)',
     feat: 'Needs a feat in a run (comes in a later update)',
     nincada: "Nincada's evolution comes in a later update",
     kingambit: 'Kingambit comes in a later update',
@@ -62,6 +61,7 @@ G.Evolution = (() => {
     }
     const level = G.Candy.levelFor(copy.speciesID, copy.candyXp);
     if (route.level && level < route.level) missing.push('Reach OOR level ' + route.level + ' (now ' + level + ')');
+    if (route.needs && !copy.evoFlags.includes(route.to)) missing.push(G.EvoFlags.needText(route.needs));
     if (route.friendship && copy.friendship < route.friendship)
       missing.push(friendshipLine(route.friendship, copy.friendship));
     if (route.gender != null && copy.gender !== GENDER_NAME[route.gender])
@@ -105,12 +105,23 @@ G.Evolution = (() => {
         .map((copy) => copy.pokemonUUID)
     );
 
+  /** The uids ready now that are not in `before` (a readyUids set taken earlier): the run end's ready toasts (F13). */
+  const newlyReady = (save, before) => [...readyUids(save)].filter((uid) => !before.has(uid));
+
+  const nameOf = (copy) => copy.nickname || speciesName(copy.speciesID);
+
   /** The toast's note for copies an action just made ready: " Bulbasaur can evolve!" (" and 2 more"), or '' for none. */
   function readyText(save, uids) {
     const first = uids.length && copyOf(save, uids[0]);
     if (!first) return '';
     const more = uids.length > 1 ? ' and ' + (uids.length - 1) + ' more' : '';
-    return ' ' + (first.nickname || speciesName(first.speciesID)) + more + ' can evolve!';
+    return ' ' + nameOf(first) + more + ' can evolve!';
+  }
+
+  /** One run-end ready toast (decision 2026-11-30-139-8c-part-4-rulings): "Bulbasaur is ready to evolve!", or ''. */
+  function readyNotice(save, uid) {
+    const copy = copyOf(save, uid);
+    return copy ? nameOf(copy) + ' is ready to evolve!' : '';
   }
 
   /** The evolved species counts as caught (E9), shiny too for a shiny copy. */
@@ -156,5 +167,16 @@ G.Evolution = (() => {
     return { ok: true, from: copy.speciesID, to: chosen.to, spent: chosen.spends };
   }
 
-  return { LATER, branches, isReady, copyIsReady, readyUids, readyText, evolve, speciesName };
+  return {
+    LATER,
+    branches,
+    isReady,
+    copyIsReady,
+    readyUids,
+    newlyReady,
+    readyText,
+    readyNotice,
+    evolve,
+    speciesName,
+  };
 })();

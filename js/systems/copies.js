@@ -12,6 +12,7 @@
  *   c Exp Candy XP (#139 8a, G.Candy), at most the species' level 100 total; its out-of-run level comes from it
  *   w fatigue (#139 8c, G.Friendship) in hundredths of a percent, 0 to 10000   q the ball it was caught in (a
  *   G.BALL_CATALOG id; starters and Lost Pokemon a Poke Ball, R6), left out when unknown
+ *   z in-run evolution flags (#139 8c part 4, G.EvoFlags): the species each met flag unlocks, kept for life
  * Stat order everywhere: HP, Atk, Def, SpA, SpD, Spe (the game's stats array and pokeapi).
  */
 G.Copies = (() => {
@@ -172,6 +173,7 @@ G.Copies = (() => {
       candyXp: c.c || 0,
       fatigue: (c.w || 0) / FATIGUE_UNITS, // 0 to 1
       caughtIn: c.q || null,
+      evoFlags: Array.isArray(c.z) ? c.z.slice() : [],
     };
   }
 
@@ -516,6 +518,16 @@ G.Copies = (() => {
     else delete c.q;
   }
 
+  /** Adds the in-run evolution flag for species `dex` to copy `id` (#139 8c part 4), once. Returns true when it is
+   *  set (new or already there), or null when the copy is gone. The caller saves. */
+  function addEvoFlag(save, id, dex) {
+    const c = isId(id) && (save.box || []).find((x) => x.u === shortId(id));
+    if (!c) return null;
+    if (!Array.isArray(c.z)) c.z = [];
+    if (!c.z.includes(dex)) c.z.push(dex);
+    return true;
+  }
+
   // ---------------- lock and favorite (step 3b-1) ----------------
 
   /** Turns a copy's one-letter flag on (1) or off (the key is removed, the compact form's default). False if no such copy. */
@@ -714,6 +726,10 @@ G.Copies = (() => {
     c.w = wholeUpTo(c.w, FATIGUE_UNITS); // #139 8c: fatigue, a non-number is 0
     if (!c.w) delete c.w;
     if (c.q != null) setCaughtIn(c, c.q);
+    // #139 8c part 4: flags are species ids in the dex, each once
+    const flags = Array.isArray(c.z) ? c.z.filter((dex) => Number.isInteger(dex) && G.DEX_BY && G.DEX_BY[dex]) : [];
+    if (flags.length) c.z = [...new Set(flags)];
+    else delete c.z;
     if (c.v != null && (typeof c.v !== 'string' || (G.MoveDefs && !G.MoveDefs[c.v]))) delete c.v;
     cleanUpgrades(c);
     for (const flag of ['f', 'l'])
@@ -785,6 +801,7 @@ G.Copies = (() => {
     setFatigue,
     FATIGUE_UNITS,
     setCaughtIn,
+    addEvoFlag,
     linkTeam,
     clean,
     IV_MAX,

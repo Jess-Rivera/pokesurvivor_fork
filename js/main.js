@@ -36,6 +36,7 @@
     'Candy',
     'EvolutionData',
     'Evolution',
+    'EvoFlags',
     'Friendship',
     'FatigueItems',
     'TeamDraft',

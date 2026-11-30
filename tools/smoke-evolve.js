@@ -19,6 +19,8 @@
 //   F9  (8c part 3) the 8 hearts are friendship's binary digits and their tooltip the value; the fatigue bar fills to
 //       fatigue with the tick at 80% and its tooltip rounds down; the down arrow (.portrait-exhausted) shows on the slot,
 //       grid and lifted portraits exactly from 80%; the Bag button reads "Bags"
+//   F12, F13 (8c part 4) Tangela's greyed tooltip names Ancient Power; a quit run holding it saves the flag, and back at
+//       the menu the toast reads "Tangela is ready to evolve!"
 // The DOM it reads (named in the 8b build plan): [data-action="evolve"] in the detail panel, .tm-ready-mark on a slot
 // or grid portrait, .evo-sequence while the sequence plays, .evo-branch-popup with [data-branch="<dex>"] portraits.
 // Fails on any page error or console error; the known file:// font noise is a note.
@@ -438,6 +440,51 @@ async function main() {
   await page.keyboard.press('Escape');
   await sleep(200);
   if (shotDir) await page.screenshot({ path: path.join(shotDir, 'friendship-fatigue.png') });
+
+  // ---- part 4 (F12, F13): a move flag set in a run, the greyed tooltip names it, the ready toast after a quit ----
+  // The Team menu edits a draft of the team, so the slot is set with the menu left (Main Menu) and the menu reopened.
+  const tangela = await page.evaluate(() => {
+    G.MenuUI.open();
+    const uid = G.Copies.longId(G.Copies.add(G.DB.save, { dex: 114, from: 'debug' }).u);
+    G.DB.save.team[0] = { dex: 114, shiny: false, uid };
+    G.DB.save.partner = 114; // slot 1 is the lead: normalizeTeam puts the partner there
+    G.DB.save.partnerShiny = false;
+    G.DB.commit(true);
+    G.MenuTeam.open();
+    return uid;
+  });
+  await sleep(400);
+  await select(0);
+  await page.hover('[data-action="evolve"]');
+  await sleep(300);
+  tip = await tipText();
+  ok(
+    /Tangrowth/.test(tip) && /Ancient Power in its moveset/.test(tip),
+    'Tangela: the greyed tooltip names Ancient Power (' + tip.slice(0, 90) + ')'
+  );
+  await page.mouse.move(5, 5);
+  await page.evaluate(() => {
+    G.MenuUI.open();
+    G.Game.startRun();
+  });
+  await page.waitForFunction(() => G.Game.player && G.Game.state === 'playing', null, { timeout: 15000 });
+  await page.evaluate(() => G.Game.player.addMove('ancient-power', true));
+  await sleep(500);
+  await page.evaluate(() => {
+    window.__toasts.length = 0;
+    G.Game.quit();
+  });
+  await page.waitForFunction(() => G.EndRun.isOpen(), null, { timeout: 10000 });
+  await page.click('.end-run .pm-button[data-action="home"]'); // a quit has no EVs: Return Home (#103)
+  await sleep(600);
+  ok(
+    await page.evaluate((uid) => (G.Copies.get(G.DB.save, uid).evoFlags || []).includes(465), tangela),
+    'a quit run with Ancient Power saved the Tangrowth flag'
+  );
+  ok(
+    await page.evaluate(() => window.__toasts.includes('Tangela is ready to evolve!')),
+    'back at the menu the toast reads "Tangela is ready to evolve!"'
+  );
 
   ok(!errs.length, 'no console or page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   if (notes.length) console.log('note  known file:// font noise (not a failure): ' + notes.length + ' line(s)');

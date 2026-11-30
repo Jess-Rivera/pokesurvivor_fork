@@ -17,8 +17,10 @@
 // the evolve sequence and the save written before it, the branch popup.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';
-// FRIEND_EVOLUTION points evolution.js at a mutated copy (docs/proposals/friendship-mutate.js)
-const read = p => fs.readFileSync((p === 'js/systems/evolution.js' && process.env.FRIEND_EVOLUTION) || R + '/' + p, 'utf8');
+// FRIEND_<FILE> points a file at a mutated copy (docs/proposals/friendship-mutate.js)
+const MUTATED = { 'js/systems/evolution.js': 'FRIEND_EVOLUTION', 'js/systems/evo-flags.js': 'FRIEND_EVO_FLAGS',
+  'js/systems/copies.js': 'FRIEND_COPIES', 'js/game.js': 'FRIEND_GAME' };
+const read = p => fs.readFileSync((MUTATED[p] && process.env[MUTATED[p]]) || R + '/' + p, 'utf8');
 const load = (p, tweak) => vm.runInThisContext(tweak ? tweak(read(p)) : read(p), { filename: p });
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 global.window = global; global.location = { search: '' };
@@ -118,7 +120,7 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
       const at = make(save, from, { level }); const b = branch(save, at, +to);
       if (!b || !b.ready) bad(species[from].identifier + ' at OOR ' + level + ' is not ready for ' + species[to].identifier);
       levelLines++;
-    } else if (!rows.some(covered)) {
+    } else if (!rows.some(covered) && from !== D('inkay')) { // Inkay: OOR 30 alone since 8c part 4 (F12 below)
       const save = fresh(); giveAll(save);
       const top = make(save, from, { level: 100 });
       const b = branch(save, top, +to);
@@ -430,6 +432,194 @@ if (T) {
     if (after.friendship !== 200 || after.candyXp !== xpBefore) bad('F8 a friendship evolve changed friendship or candy');
   }
   console.log('F8: ' + lines + ' friendship lines ready exactly at their threshold with no candy; time lines and Sylveon wait');
+}
+
+// ---------- F12 (#139 8c part 4): in-run evolution flags ----------
+// Rules: the slice opening's R2 to R4 (docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md), decision
+// 2026-11-29-139-8c-feat-lines and decision 2026-11-30-139-8c-part-4-rulings (a quit keeps flags, Alcremie stubbed,
+// the bench counts). Contract (named in 139 - 8c Build Plan Part 4.md):
+//   a route's `needs`: { move } | { moveType } | { partner: dex } | { partnerType } | { feat: 'rain' | 'moving' |
+//     'runLevel' | 'swapBack' }; Inkay's route has none (OOR 30 alone); Rage Fist, Psyshield Bash, Alcremie, Meltan and
+//     Feebas's Beauty row keep `later`
+//   G.Copies read(...).evoFlags (species ids, [] when missing) and G.Copies.addEvoFlag(save, uid, dex)
+//   G.EvoFlags.create() -> a run's tracker; step(tracker, { raining, runLevel, members: [{ uid, dex, moves: [{ id,
+//     type }], onField, walking }] }, dt); settle(save, tracker) writes each met flag to its copy; needText(needs)
+//   G.Evolution.newlyReady(save, before) -> the uids ready now and not in `before`; readyNotice(save, uid) ->
+//     "<Name> is ready to evolve!"
+{
+  try { load('js/systems/evo-flags.js'); } catch (e) { bad('F12 js/systems/evo-flags.js did not load: ' + e.message); }
+  const Flags = G.EvoFlags && typeof G.EvoFlags.create === 'function' ? G.EvoFlags : null;
+  if (!Flags) bad('F12 G.EvoFlags.create is missing');
+  const moveName = {}; for (const r of CSV('moves.csv')) moveName[r.id] = r.identifier;
+  const typeName = {}; for (const r of CSV('types.csv')) typeName[r.id] = r.identifier;
+  const routeTo = (from, to) => (G.EvolutionData.FROM[from] || []).find(route => route.to === to) || null;
+  const FEATS = { goodra: 'rain', pawmot: 'moving', maushold: 'runLevel', palafin: 'swapBack' };
+  const STUBBED = ['annihilape', 'wyrdeer', 'alcremie', 'melmetal'];
+  const FLAG_COLUMNS = ['known_move_id', 'known_move_type_id', 'party_species_id', 'party_type_id'];
+  // the data: each move, party and built feat line names its condition, read against pokeapi
+  let flagged = 0;
+  for (const to in routes) {
+    const row = routes[to].find(r => FLAG_COLUMNS.some(k => has(r, k)));
+    const name = species[to].identifier, route = routeTo(fromOf(+to), +to);
+    let want = FEATS[name] ? { feat: FEATS[name] } : null;
+    if (row && has(row, 'known_move_id')) want = { move: moveName[row.known_move_id] };
+    else if (row && has(row, 'known_move_type_id')) want = { moveType: typeName[row.known_move_type_id] };
+    else if (row && has(row, 'party_species_id')) want = { partner: +row.party_species_id };
+    else if (row && has(row, 'party_type_id')) want = { partnerType: typeName[row.party_type_id] };
+    if (!want) continue;
+    if (!route) { bad('F12 ' + name + ' has no route'); continue; }
+    if (JSON.stringify(route.needs) !== JSON.stringify(want)) bad('F12 ' + name + ' needs ' + JSON.stringify(route.needs) + ', pokeapi says ' + JSON.stringify(want));
+    if (route.later) bad('F12 ' + name + ' still waits on "' + route.later + '"');
+    flagged++;
+  }
+  if (flagged < 20) bad('F12 too few flag lines: ' + flagged);
+  const malamar = routeTo(D('inkay'), D('malamar'));
+  if (!malamar || malamar.later || malamar.needs || malamar.level !== 30) bad('F12 Inkay is not OOR 30 alone: ' + JSON.stringify(malamar));
+  // the Evolve button: a flag line waits on its flag and names it; with the flag it is ready (route level, friendship met)
+  let checked = 0;
+  for (const from in G.EvolutionData.FROM) for (const route of G.EvolutionData.FROM[from]) {
+    if (!route.needs) continue;
+    const save = fresh(); giveAll(save);
+    const uid = make(save, +from, { level: 100, friendship: 255 });
+    const before = branch(save, uid, route.to);
+    if (!before || before.ready) { bad('F12 ' + species[from].identifier + ' > ' + species[route.to].identifier + ' is ready with no flag'); continue; }
+    if (Flags && !before.missing.includes(Flags.needText(route.needs))) bad('F12 the greyed tooltip of ' + species[route.to].identifier + ' does not name its flag: ' + JSON.stringify(before.missing));
+    if (typeof G.Copies.addEvoFlag !== 'function') { bad('F12 G.Copies.addEvoFlag is missing'); break; }
+    G.Copies.addEvoFlag(save, uid, route.to);
+    const after = branch(save, uid, route.to);
+    if (!after || !after.ready) bad('F12 ' + species[route.to].identifier + ' is not ready with its flag: ' + JSON.stringify(after && after.missing));
+    checked++;
+  }
+  if (checked < 20) bad('F12 too few flag routes checked: ' + checked);
+  // the stubs stay "later" even with a flag
+  for (const name of STUBBED) {
+    const to = D(name), from = fromOf(to);
+    if (!inDex.has(to) || !inDex.has(from)) continue;
+    const save = fresh(); giveAll(save);
+    const uid = make(save, from, { level: 100, friendship: 255 });
+    if (typeof G.Copies.addEvoFlag === 'function') G.Copies.addEvoFlag(save, uid, to);
+    const b = branch(save, uid, to);
+    if (b && b.ready) bad('F12 ' + name + ' is ready, but it stays stubbed');
+  }
+  // tooltip text (decision 2026-11-30-139-8c-part-4-rulings, Q5)
+  if (Flags) for (const [needs, text] of [
+    [{ move: 'ancient-power' }, 'Needs Ancient Power in its moveset during a run'],
+    [{ moveType: 'fairy' }, 'Needs a Fairy-type move in its moveset during a run'],
+    [{ partner: D('remoraid') }, 'Needs a Remoraid on the team during a run'],
+    [{ partnerType: 'dark' }, 'Needs a Dark-type teammate during a run'],
+    [{ feat: 'rain' }, 'Needs to be on the field in the rain during a run'],
+    [{ feat: 'moving' }, 'Needs 3 minutes of moving on the field in one run'],
+    [{ feat: 'runLevel' }, 'Needs to be on the team when the run reaches level 25'],
+    [{ feat: 'swapBack' }, 'Needs to be swapped out and back in during a run']])
+    if (Flags.needText(needs) !== text) bad('F12 needText ' + JSON.stringify(needs) + ' reads "' + Flags.needText(needs) + '"');
+  // the tracker: each condition sets its flag exactly when met, any moment of a run; the bench counts for the team
+  if (Flags && typeof G.Copies.addEvoFlag === 'function') {
+    const member = (uid, dex, set = {}) => Object.assign({ uid, dex, moves: [], onField: false, walking: false }, set);
+    const runOf = (save, frames, dt = 1) => {
+      const tracker = Flags.create();
+      for (const frame of frames) Flags.step(tracker, Object.assign({ raining: false, runLevel: 1 }, frame), dt);
+      Flags.settle(save, tracker);
+    };
+    const flagsOf = (save, uid) => G.Copies.get(save, uid).evoFlags || [];
+    // frames name members as 'self' (the copy under test) or a species name (a teammate copy made once)
+    const expect = (label, from, to, frames, want, dt) => {
+      const save = fresh(), uid = make(save, D(from)), others = {};
+      const resolve = m => {
+        if (m.dex === 'self') return member(uid, D(from), m.set);
+        if (!others[m.dex]) others[m.dex] = make(save, D(m.dex));
+        return member(others[m.dex], D(m.dex), m.set);
+      };
+      runOf(save, frames.map(frame => Object.assign({}, frame, { members: frame.members.map(resolve) })), dt);
+      if (flagsOf(save, uid).includes(D(to)) !== want) bad('F12 ' + label + ': flag ' + (want ? 'not set' : 'set'));
+      return { save, uid };
+    };
+    const self = set => ({ dex: 'self', set });
+    const mate = (dex, set = {}) => ({ dex, set });
+    const AP = { id: 'ancient-power', type: 'rock' };
+    const frames = (n, frame) => Array.from({ length: n }, () => frame);
+    expect('Tangela with Ancient Power for one moment', 'tangela', 'tangrowth', [{ members: [self({ moves: [AP] })] }, { members: [self({})] }], true);
+    expect('Tangela without Ancient Power', 'tangela', 'tangrowth', [{ members: [self({ moves: [{ id: 'tackle', type: 'normal' }] })] }], false);
+    expect('Eevee with a Fairy-type move', 'eevee', 'sylveon', [{ members: [self({ moves: [{ id: 'disarming-voice', type: 'fairy' }] })] }], true);
+    expect('Eevee with no Fairy-type move', 'eevee', 'sylveon', [{ members: [self({ moves: [AP] })] }], false);
+    expect('Mantyke with a Remoraid on the bench', 'mantyke', 'mantine', [{ members: [self({ onField: true }), mate('remoraid')] }], true);
+    expect('Mantyke with no Remoraid', 'mantyke', 'mantine', [{ members: [self({ onField: true }), mate('bulbasaur')] }], false);
+    expect('Pancham with a Dark-type teammate on the bench', 'pancham', 'pangoro', [{ members: [self({ onField: true }), mate('umbreon')] }], true);
+    expect('Pancham with no Dark-type teammate', 'pancham', 'pangoro', [{ members: [self({ onField: true }), mate('bulbasaur')] }], false);
+    expect('Sliggoo on the field in the rain', 'sliggoo', 'goodra', [{ raining: true, members: [self({ onField: true })] }], true);
+    expect('Sliggoo on the bench in the rain', 'sliggoo', 'goodra', [{ raining: true, members: [self({}), mate('bulbasaur', { onField: true })] }], false);
+    expect('Sliggoo on the field, dry', 'sliggoo', 'goodra', [{ members: [self({ onField: true })] }], false);
+    const walking = { members: [self({ onField: true, walking: true })] }, standing = { members: [self({ onField: true })] };
+    expect('Pawmo 179.5 s moving', 'pawmo', 'pawmot', frames(359, walking), false, 0.5);
+    expect('Pawmo 180 s moving', 'pawmo', 'pawmot', frames(360, walking), true, 0.5);
+    expect('Pawmo 180 s moving, split by a rest', 'pawmo', 'pawmot', [...frames(180, walking), standing, ...frames(180, walking)], true, 0.5);
+    expect('Pawmo 180 s on the field standing still', 'pawmo', 'pawmot', frames(360, standing), false, 0.5);
+    expect('Pawmo 180 s walking on the bench', 'pawmo', 'pawmot', frames(360, { members: [self({ walking: true })] }), false, 0.5);
+    expect('Tandemaus on the bench at run level 25', 'tandemaus', 'maushold', [{ runLevel: 25, members: [self({}), mate('bulbasaur', { onField: true })] }], true);
+    expect('Tandemaus at run level 24', 'tandemaus', 'maushold', [{ runLevel: 24, members: [self({ onField: true })] }], false);
+    const onField = { members: [self({ onField: true })] }, benched = { members: [self({})] };
+    expect('Finizen out and back in', 'finizen', 'palafin', [onField, benched, onField], true);
+    expect('Finizen out only', 'finizen', 'palafin', [onField, benched], false);
+    expect('Finizen in from the bench only', 'finizen', 'palafin', [benched, onField], false);
+    // for life: a second run without the condition keeps it; a save round trip keeps it
+    const { save, uid } = expect('Tangela for life', 'tangela', 'tangrowth', [{ members: [self({ moves: [AP] })] }], true);
+    runOf(save, [{ members: [member(uid, D('tangela'))] }]);
+    if (!flagsOf(save, uid).includes(D('tangrowth'))) bad('F12 a second run without Ancient Power dropped the flag');
+    const back = JSON.parse(JSON.stringify(save));
+    if (T) { try { T.sanitize(back); } catch (e) { bad('F12 sanitize threw: ' + e.message); } }
+    if (!flagsOf(back, uid).includes(D('tangrowth'))) bad('F12 a save round trip lost the flag');
+    // after evolving, the flag is kept but matches no route of the new species
+    const tangela = make(save, D('tangela'), { level: 100 });
+    G.Copies.addEvoFlag(save, tangela, D('tangrowth'));
+    if (!EV.evolve(save, tangela, D('tangrowth')).ok) bad('F12 Tangela with its flag did not evolve');
+    else if (EV.branches(save, tangela).some(b => b.ready)) bad('F12 Tangrowth reads ready after evolving');
+    // missing or bad fields
+    const plain = make(save, D('bulbasaur'));
+    if (JSON.stringify(G.Copies.get(save, plain).evoFlags) !== '[]') bad('F12 a copy without flags reads ' + JSON.stringify(G.Copies.get(save, plain).evoFlags));
+    if (T) {
+      const edited = fresh(), junk = make(edited, D('tangela'));
+      edited.box[0].z = ['x', -3, D('tangrowth'), D('tangrowth'), 99999];
+      T.sanitize(edited);
+      const cleaned = JSON.stringify(G.Copies.get(edited, junk).evoFlags);
+      if (cleaned !== '[' + D('tangrowth') + ']') bad('F12 hand-edited flags are not cleaned: ' + cleaned);
+    }
+    if (G.Copies.addEvoFlag(save, 'no-such-copy', D('tangrowth')) != null) bad('F12 addEvoFlag on a missing copy did not return null');
+  }
+  // every run end settles the flags (a quit too: decision 2026-11-30-139-8c-part-4-rulings), before the commit
+  {
+    const source = read('js/game.js').replace(/\r\n/g, '\n');
+    const start = source.indexOf('  function endRun('), end = source.indexOf('\n  }\n', start);
+    const body = source.slice(start, end), at = body.indexOf('G.EvoFlags.settle(');
+    if (at < 0) bad('F12 endRun does not call G.EvoFlags.settle');
+    else {
+      const line = body.slice(body.lastIndexOf('\n', at), at);
+      if (/keepsEvs|\bdead\b/.test(line)) bad('F12 the flags depend on how the run ended: ' + line.trim());
+      const commit = body.indexOf("G.DB.commit('run')");
+      if (commit >= 0 && commit < at) bad('F12 the flags settle after the run-end commit');
+    }
+  }
+  console.log('F12: ' + flagged + ' flag lines named from pokeapi, ' + checked + ' wait on their flag; the tracker sets each exactly when met and for life');
+}
+
+// ---------- F13 (#139 8c part 4): the ready toast names exactly the copies that became ready ----------
+{
+  if (typeof EV.newlyReady !== 'function' || typeof EV.readyNotice !== 'function') bad('F13 G.Evolution.newlyReady / readyNotice are missing');
+  else if (typeof G.Copies.addEvoFlag !== 'function') bad('F13 needs G.Copies.addEvoFlag');
+  else {
+    const save = fresh();
+    const tangela = make(save, D('tangela'), { level: 100 }), golbat = make(save, D('golbat'), { friendship: 159 }),
+      crobatReady = make(save, D('golbat'), { friendship: 200 }), bulbasaur = make(save, D('bulbasaur'));
+    const before = EV.readyUids(save);
+    G.Copies.addEvoFlag(save, tangela, D('tangrowth'));
+    G.Copies.setFriendship(save, golbat, 160);
+    const caught = make(save, D('golbat'), { friendship: 220 }); // a catch this run, ready at once
+    const newly = EV.newlyReady(save, before), want = [tangela, golbat, caught];
+    if (newly.length !== want.length || want.some(uid => !newly.includes(uid))) bad('F13 newly ready lists ' + JSON.stringify(newly) + ', not exactly Tangela, the 160 Golbat and the catch');
+    if (newly.includes(crobatReady) || newly.includes(bulbasaur)) bad('F13 an already-ready or unchanged copy is listed');
+    if (EV.readyNotice(save, tangela) !== 'Tangela is ready to evolve!') bad('F13 the notice reads "' + EV.readyNotice(save, tangela) + '"');
+    G.Copies.setNickname(save, golbat, 'Batty');
+    if (EV.readyNotice(save, golbat) !== 'Batty is ready to evolve!') bad('F13 a nickname is not used: "' + EV.readyNotice(save, golbat) + '"');
+    console.log('F13: the ready list is exactly the copies that became ready; the notice names each');
+  }
 }
 
 console.log(fail ? 'evolve-harness: ' + fail + ' FAILED' : 'evolve-harness: all passed');

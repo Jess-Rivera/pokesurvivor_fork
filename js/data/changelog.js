@@ -11,6 +11,10 @@ G.CHANGELOG = [
     title: ['The Items Bag', 'The Items Bag'],
     new: [
       [
+        "Evolutions that need something in a run now work. Tangela, Yanma, Piloswine, Lickitung, Aipom and the other move evolutions need their move in the run's moveset (Sylveon: any Fairy-type move). Mantyke needs a Remoraid on the team and Pancham a Dark-type teammate (the bench counts). Sliggoo needs the rain, Pawmo 3 minutes of moving, Tandemaus a run at level 25 and Finizen a swap out and back in. Inkay now evolves at level 30. Hover a greyed Evolve to see what is needed. A Pokemon that becomes ready gets a toast when you return to the menu.",
+        "Evolutions that need something in a run now work. Tangela, Yanma, Piloswine, Lickitung, Aipom and the other move evolutions need their move in the run's moveset (Sylveon: any Fairy-type move). Mantyke needs a Remoraid on the team and Pancham a Dark-type teammate (the bench counts). Sliggoo needs the rain, Pawmo 3 minutes of moving, Tandemaus a run at level 25 and Finizen a swap out and back in. Inkay now evolves at level 30. Hover a greyed Evolve to see what is needed. A Pokemon that becomes ready gets a toast when you return to the menu.",
+      ],
+      [
         "The Team menu now shows each Pokemon's friendship and fatigue. Friendship is the row of 8 hearts under the favorite and lock marks (hover it for the number), and fatigue is the grey bar right of Evolve, with a red tick at 80%. A Pokemon at 80% fatigue or more is exhausted, and a small down arrow marks its portrait everywhere it shows. The Bag button is now Bags.",
         "The Team menu now shows each Pokemon's friendship and fatigue. Friendship is the row of 8 hearts under the favorite and lock marks (hover it for the number), and fatigue is the grey bar right of Evolve, with a red tick at 80%. A Pokemon at 80% fatigue or more is exhausted, and a small down arrow marks its portrait everywhere it shows. The Bag button is now Bags.",
       ],

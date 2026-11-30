@@ -8,13 +8,16 @@ Last updated: 2026-11-30, home (Claude Code). Branch: feature/138-146-lost-and-f
 docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 3.md; decision 2026-11-30-139-8c-part-3-display-rulings):
 friendship as 8 binary hearts, the fatigue bar (color.statusSleep) with an 80% tick, tooltips on both, the exhausted
 down arrow on every copy portrait (G.Friendship.isExhausted / copyIsExhausted, RoundPortrait `exhausted`), Bags label.
-Jess's first feel test gave look fixes (hearts, marks, bottom deep end, fatigue border), built in b6c34f98: feel-test
-those next, then the part 4 plan (in-run flags and the ready popup, F12 F13), then part 5 (run-end screen, F14).
+Jess's first feel test gave look fixes (hearts, marks, bottom deep end, fatigue border), built in b6c34f98: feel-tested
+(good for now; top bar colour pass is #180). Part 4, the last 8c part, BUILT 2026-11-30 (Part 4.md; decision
+2026-11-30-139-8c-part-4-rulings): in-run evolution flags (G.EvoFlags, copy key `z`, route `needs`) and one "is
+ready to evolve!" toast per copy after a run. Jess feel-tests it, then 8c and #161 close. F14 moved to #181.
 Then #142, #143 (#144 deferred). Merge to main only after #143.
 #179 (Items Bag 4 x 5 grid) filed. #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch
-- Friendship and fatigue changes show on no run-end screen until part 5; G.Debug.friendship(slot, f, fatigue%) sets them.
+- Still stubbed: Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
+- Friendship and fatigue changes show on no run-end screen until #181; G.Debug.friendship(slot, f, fatigue%) sets them.
 - The empty heart is an ink outline only (Jess named only the filled look). Marks moved on the short panel too.
 - Taunt shows only its landing popup; no HUD chip for crit stages; old GymBrain gyms (3 to 8) ignore Taunt; a leader
   values crit stages at 0 (Part D plan "Not built").

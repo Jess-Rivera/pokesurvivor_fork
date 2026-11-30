@@ -144,6 +144,11 @@ _Avoid_: using "host" for the combat classes
 
 Rule: docs/proposals/host-model-audit.md
 
+**In-run evolution flag**:
+A requirement an evolution needs to happen during a run: a move in the copy's run moveset, a teammate on the team (the bench counts), or a feat (Goodra's rain, Pawmot's moving, Maushold's run level, Palafin's swap out and back in). Once met it is saved on the copy for life and a toast says the copy is ready to evolve. A quit keeps it.
+
+Rule: decision 2026-11-30-139-8c-part-4-rulings; spec section 6 (G.EvoFlags)
+
 **Items Bag**:
 The Team menu's inventory of what was bought in the Shop to use on a Pokemon (fatigue items, then evolution items), opened from the Bags button beside the EXP Bag. A fatigue item dropped on a copy lowers its fatigue; an evolution item starts that copy's Evolve.
 

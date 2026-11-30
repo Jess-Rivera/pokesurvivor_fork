@@ -250,3 +250,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Feel-test fixes: hearts red dark with an ink stroke spanning the deep end, marks shrunk to the corner, bottom deep end
   holds Moves and Evolve, fatigue bar bordered. Rulings: decision 2026-11-30-139-8c-part-3-display-rulings.
   Stopped at: part 3 feel test of the fixes, then the part 4 plan (F12, F13).
+
+## 2026-11-30 (home), #139 8c part 4 built; part 5 split out
+- Changed: G.EvoFlags (js/systems/evo-flags.js) tracks move, party and four feat flags in a run, saved on the copy (`z`);
+  the generator emits `needs`; Inkay is OOR 30 alone; one ready toast per copy after a run. evolve-harness F12 F13,
+  friendship-mutate 61/61, smoke-evolve part 4 block, check.js all pass. Filed #180 and #181 under #126.
+- Decided: a quit keeps flags; the bench counts; Alcremie stubbed; toasts not a popup, after the catch toast; F14 to
+  #181 (decisions 2026-11-30-139-8c-part-4-rulings, -part-5-split).
+- Stopped at: Jess's feel test of part 4, then 8c closes.

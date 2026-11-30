@@ -1,7 +1,7 @@
 # #139 8c: friendship and fatigue, slice opening (draft 2026-11-29)
 
 Status: agreed 2026-11-29. D1 to D8 and R1 to R7 ruled by Jess (decision 2026-11-29-139-8c-opening-rulings), feat
-lines grilled (decision 2026-11-29-139-8c-feat-lines). Goal, done and test (F1 to F14) agreed. Next: the build plan.
+lines grilled (decision 2026-11-29-139-8c-feat-lines). F14 moved to #181 (decision 2026-11-30-139-8c-part-5-split). Goal, done and test (F1 to F14) agreed. Next: the build plan.
 Rules it builds on: decision 2026-11-29-139-8c-friendship-fatigue-model (the formula, fatigue, items, bars), spec
 section 6 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt), decision 2026-11-21-139-candy-opening-rulings D8
 (friendship lines take no candy), decision 2026-11-29-139-8b-evolve-rulings (the Evolve button, tooltip, ready mark).
@@ -15,7 +15,7 @@ flowchart LR
   RS["#91 Run Stats<br/>(field s, fainted s, faints per slot)"] --> C
   C --> L["#177 Luxury Ball<br/>(1.5x gains)"]
   C --> F["#161 fatigue stub<br/>(closes)"]
-  X["in-run flags + ready popup<br/>(in 8c, D3)"] --> C
+  X["in-run flags + ready toast<br/>(in 8c, D3; part 4)"] --> C
   C -.-> T["time lines wait<br/>#101 day and night"]
 ```
 
@@ -30,13 +30,13 @@ flowchart LR
 
 ## Goal (draft, after D3)
 Each copy's friendship and fatigue change at the end of every run by the approved formula, and the run sets the copy's
-in-run evolution flags (move, party, feats). Friendship and flag evolutions open when met, a main-menu popup names
+in-run evolution flags (move, party, feats). Friendship and flag evolutions open when met, a main-menu toast names
 each copy that became ready, and the three fatigue items lower fatigue from the Items Bag.
 
 ## Done when (draft)
 1. The 8c end-goal test passes inside node tools/check.js, mutants killed.
 2. Jess feel-tests: a run moves friendship and fatigue on the bars and the run-end screen shows the change, a box copy
-   recovers, a fatigue item cuts fatigue, a friendship copy and a flag copy evolve, the ready popup shows, the down
+   recovers, a fatigue item cuts fatigue, a friendship copy and a flag copy evolve, the ready toast shows, the down
    arrow follows an exhausted copy across screens.
 3. Updated: #139 comment, #161 closed, spec section 6, BALANCE.md (prices, rates), GLOSSARY if a term lands,
    changelog line.
@@ -56,9 +56,9 @@ each copy that became ready, and the three fatigue items lower fatigue from the 
 | F9 | Display | REVISED 2026-11-30 (team-menu-v2 mockup): friendship shows as 8 binary hearts, no threshold tick; the full row is in 139 - 8c Build Plan Part 3.md. Was: friendship bar fill = friendship / 255 with a tick at the threshold; fatigue bar tick at 80%; the down arrow shows exactly when fatigue is 80% or more, on every portrait of that copy (D8) |
 | F10 | Caught in | a new catch records the ball used; the field survives evolving and save round trips |
 | F11 | Missing fields | a copy without fatigue, flags or caught in loads with safe defaults (D5: no old saves to keep) |
-| F12 | Flags | a flag sets exactly when its condition happens in a run (R2, R3, feats), stays set for life, survives evolving to the next stage only where it applies |
-| F13 | Ready popup | after a run end, the popup names exactly the copies that went from not ready to ready (R5) |
-| F14 | Run-end screen | shows each team Pokemon's friendship and fatigue change, equal to the saved change (D6) |
+| F12 | Flags | a flag sets exactly when its condition happens in a run (R2, R3, feats; the bench counts; a quit keeps it), stays set for life (saved as the species it unlocks), survives evolving to the next stage only where it applies |
+| F13 | Ready toast | REVISED 2026-11-30 (decision 2026-11-30-139-8c-part-4-rulings): after a run end, one toast per copy, one after another, names exactly the copies that went from not ready to ready (R5) |
+| F14 | Run-end screen | MOVED 2026-11-30 to #181 (decision 2026-11-30-139-8c-part-5-split), not checked in 8c. Was: shows each team Pokemon's friendship and fatigue change, equal to the saved change (D6) |
 
 ## Assumptions (say if any is wrong)
 - Minutes come from the run clock Run Stats already uses, so paused time does not count.
@@ -86,7 +86,8 @@ Ruled by Jess 2026-11-29 (same decision file):
 - R2. The move flag sets when the move is in the copy's run moveset at any moment of a run.
 - R3. The party flag sets when both are on the team at any moment of a run.
 - R4. Feat lines grilled 2026-11-29: decision 2026-11-29-139-8c-feat-lines (spec section 6 "in-run feats").
-- R5. One popup lists every newly ready copy.
+- R5. One popup lists every newly ready copy. REVISED 2026-11-30: a toast per copy, one after another (decision
+  2026-11-30-139-8c-part-4-rulings). R3's team includes the bench; Alcremie is stubbed (same decision).
 - R6. Starters and Lost Pokemon are in Poke Balls; rescues keep the ball from their own catch screen.
 - R7. The Items Bag holds every item that can be used on or given to a Pokemon.
 

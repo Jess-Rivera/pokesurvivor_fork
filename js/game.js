@@ -215,6 +215,7 @@ G.Game = (() => {
     pl = runTeam.active;
     runTeam.dpsHistory = G.DpsHistory.create(); // #66: the run's damage per second, for the HUD's DPS-Upgrades panel
     runTeam.runStats = G.RunStats.create(); // #91: the run's other counters (kills, faints, statuses...), for the pause menu
+    runTeam.evoFlags = G.EvoFlags.create(); // #139 8c part 4: the in-run evolution flags met, saved at the run end
     // F3d-2 pre-run loadout (Inventory screen): equip the team items you chose, in slot order, through the same path as a pickup.
     for (const id of G.Items.cleanLoadout(save)) if (id) equipRun(id);
     caught = [];
@@ -280,6 +281,22 @@ G.Game = (() => {
       faintedSeconds: G.RunStats.downTime(runTeam.runStats, slot, time),
       faints: G.RunStats.member(runTeam.runStats, slot).faints,
     }));
+  }
+
+  /** #139 8c part 4: this frame as G.EvoFlags reads it, the whole team (bench included) as plain data. */
+  function evoFlagFrame() {
+    const weather = G.Weather.current;
+    return {
+      raining: !!weather && weather.kind === 'rain',
+      runLevel: pl.level,
+      members: roster.map((f) => ({
+        uid: f.copyUid,
+        dex: f.dex,
+        moves: f.moves,
+        onField: f === pl,
+        walking: f === pl && f.walking,
+      })),
+    };
   }
 
   /** Living (not fainted) team members. */
@@ -547,6 +564,7 @@ G.Game = (() => {
     const coop = !!pl.uid; // only group games give it a uid
     const wasHost = !!pl.coopHost;
     const team = coop ? G.Coop.members.slice() : [];
+    const readyBefore = G.Evolution.readyUids(G.DB.save); // #139 8c part 4: before this run's catches, flags and friendship
     if (G.Coop.active) G.Coop.end();
     if (coop) G.Social.setPlaying(false);
     state = 'over';
@@ -558,6 +576,7 @@ G.Game = (() => {
     G.Audio.sfx(dead ? 'gameover' : 'back');
     const save = G.DB.save;
     // #139 8c: friendship and fatigue change on every solo run end (a fall, a win or a quit); saved by the commit below
+    if (!coop) G.EvoFlags.settle(save, runTeam.evoFlags); // #139 8c part 4: every solo end keeps the run's flags
     if (!coop) G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
     const mul = pl.coinMul;
     const parts = {
@@ -626,16 +645,32 @@ G.Game = (() => {
       () => {
         pl = null;
         G.Flow.afterRun();
-        // #146: catches that did not all fit wait for the keep-or-sell list; otherwise the short notice
-        if (settled.pending.length) G.KeepSellUI.open();
-        else catchNotice(settled);
+        // #146: catches that did not all fit wait for the keep-or-sell list; otherwise the short notice. The ready
+        // toasts follow either (#139 8c part 4).
+        if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore, 0));
+        else readyToasts(readyBefore, catchNotice(settled));
       }
     );
   }
 
-  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list, #146). */
+  const CATCH_TOAST_MS = 5000,
+    READY_TOAST_MS = 3000;
+
+  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list, #146).
+   *  Returns how long its toast shows (0 for none). */
   function catchNotice(settled) {
-    if (settled.placed.length) G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', 5000);
+    if (!settled.placed.length) return 0;
+    G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', CATCH_TOAST_MS);
+    return CATCH_TOAST_MS;
+  }
+
+  /** #139 8c part 4 (F13): one "is ready to evolve!" toast after another, from `delay` ms, for each copy that became
+   *  ready since `readyBefore` (kept catches included, so it is read after the keep-or-sell list). */
+  function readyToasts(readyBefore, delay) {
+    const save = G.DB.save;
+    G.Evolution.newlyReady(save, readyBefore).forEach((uid, index) =>
+      setTimeout(() => G.UI.toast(G.Evolution.readyNotice(save, uid), READY_TOAST_MS), delay + index * READY_TOAST_MS)
+    );
   }
 
   /*
@@ -1211,6 +1246,7 @@ G.Game = (() => {
     G.Events.update(dt, all, time);
     G.Rescue.update(dt, pl, time); // #135: the per-minute rescue roll, and the rescue's clocks
     G.Weather.update(dt, time, pl);
+    if (!coop) G.EvoFlags.step(runTeam.evoFlags, evoFlagFrame(), dt); // #139 8c part 4
     G.FX.update(dt);
 
     G.Audio.music(

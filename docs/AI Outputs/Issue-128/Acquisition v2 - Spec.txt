@@ -188,8 +188,10 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
   WHERE AND HOW
     Evolving is a CHOICE in the TEAM MENU (permanent, optional), once the OOR level is reached and every
     requirement is met.
-    In-run requirements are TRUE / FALSE FLAGS saved on the copy, set during a run. Back at the main menu
-    a popup says the mon is ready ("Golbat is ready to evolve!").
+    In-run requirements are TRUE / FALSE FLAGS saved on the copy for life, set during a run (G.EvoFlags, a
+    route's `needs`; a quit keeps them). Back at the main menu a toast per newly ready copy says so ("Golbat is
+    ready to evolve!"), one after another, after the catch toast or the keep-or-sell list (decision
+    2026-11-30-139-8c-part-4-rulings).
     Evolutions added in a later gen are always allowed, in any region (Golbat > Crobat in Kanto).
     Gym rosters are unaffected: they keep ignoring evolution requirements (line-completion rule unchanged).
     ABILITY ON EVOLVE (mainline) [Approved], built 2026-11-29 (decision 2026-11-29-139-8b-evolve-rulings D9): the copy
@@ -228,20 +230,23 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
                                  2026-11-29-139-8c-friendship-fatigue-model
     time of day           18     flag: it was the ACTIVE Pokemon while it was day (or night); needs the
                                  day / night cycle (#101, parked, run time, random start point)
-    knows a move          14     flag: the move was in that copy's RUN MOVESET
+    knows a move          14     flag: the move was in that copy's RUN MOVESET at any moment (built, 8c part 4;
+                                 Sylveon any Fairy-type move, plus friendship 160)
                                  the 8 moves it needs were imported in #141 (closed): Mimic, Double Hit,
                                  Rollout, Taunt, Barb Barrage, Twin Beam, Hyper Drill, Dragon Cheer
     gender, nature,               the copy's own data (copies.js already rolls gender)
     Atk vs Def
     hold item + level      3     the item (Shop): Oval Stone, Razor Claw, Razor Fang
-    party member           2     flag: ran with a Remoraid (Mantine) / a Dark type (Pangoro)
+    party member           2     flag: on the team (bench counts) with a Remoraid (Mantine) / a Dark-type teammate
+                                 (Pangoro) at the same moment (built, 8c part 4)
     random at evolve       4     rolled when it evolves (Wurmple > Silcoon / Cascoon ...)
     in-run feats                 flag (#91-1 run counters), adapted per line (decision 2026-11-29-139-8c-feat-lines):
                                  Annihilape, Wyrdeer: 20 uses of Rage Fist / Psyshield Bash in one run (stub until
-                                 imported); Malamar OOR 30 only; Goodra OOR 50 + on the field in rain; Pawmot 3 min
-                                 moving on the field in one run (TUNE); Maushold OOR 25 + run level 25; Palafin
-                                 OOR 38 + swapped off and back on in one run. Melmetal (mythical) and Feebas's Beauty
-                                 row stay stubbed. Any condition not built yet is a stub (route stays "later").
+                                 imported, #178); Malamar OOR 30 only; Goodra OOR 50 + on the field in rain; Pawmot 3 min
+                                 moving on the field in one run (TUNE); Maushold OOR 25 + run level 25 (bench counts);
+                                 Palafin OOR 38 + swapped off and back on in one run (the last four built, 8c part 4).
+                                 Melmetal (mythical), Feebas's Beauty row and Alcremie stay stubbed. Any condition not
+                                 built yet is a stub (route stays "later").
     newer use-items        6     SHOP: Black Augurite, Tart / Sweet / Syrupy Apple,
                                  Auspicious / Malicious Armor
 
@@ -256,8 +261,8 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     Kingambit  flag: one Bisharp elite is defeated while Bisharp is on the team. In an Unova-or-later
                run with Bisharp on the team, the run's FIRST elite is a guaranteed Bisharp, using
                Bisharp's own band (T4). Kanto to Sinnoh runs never field it.
-    Alcremie   Milcery + Strawberry Sweet (Shop) + flag: the active Milcery circles (movement turning one way) for 5 s.
-               [Approved] decision 2026-11-29-139-8c-feat-lines (was [Open] N)
+    Alcremie   STUBBED until Jess's inventory work (decision 2026-11-30-139-8c-part-4-rulings). Was: Milcery +
+               Strawberry Sweet (Shop) + flag: the active Milcery circles (movement turning one way) for 5 s.
     Accelgor   Karrablast + Pokemon Box Link + Shed Shell (Shop). Karrablast + Pokemon Box Link alone = Escavalier.
     Gholdengo  a catchable Stage 1 (section 1 exception list).
 
@@ -316,7 +321,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
 11. OPEN, BY PASS
 -----------------
   playtest       UberElite time limit (60 s start) | 90% catch ceiling | flee values 5 / 3 / 1 |
-                 Alcremie's circling time | friendship and fatigue rates (tools/friendship-sim.js)
+                 friendship and fatigue rates (tools/friendship-sim.js)
   economy pass   ball, belt and unlock prices | Pokemon Box Link and evolution item prices | new-save coins
   held catches   FB4 other run endings | FB5 End Run loses catches | FB6 show them in the run
   build plans    Shop tab | Metal Coat / Razor Claw sources | floater escort (H1, H2) |
@@ -328,6 +333,6 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
   gacha and ticket removal + coin payouts          new save version, backup and notice (db.js)
   rescue event + UberElite + catch phase + belt    Lost Pokemon pool, nature toast, recruit odds
   ball unlocks, restock and belt size in the Shop  starter pick on a new save
-  candy + Team Menu evolve + in-run flags + popup  the 22 new items + Pokemon Box Link
+  candy + Team Menu evolve + in-run flags + toast  the 22 new items + Pokemon Box Link
   the 8-move import (described.json, learnsets)    Wonder Guard + Shedinja's fixed 1 HP
   the guaranteed Bisharp elite (elites.js)         day / night cycle (#101) for the 18 time-of-day lines

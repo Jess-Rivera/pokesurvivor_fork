@@ -80,7 +80,7 @@ Not given the arrow (no saved copy, or one that cannot be tired): the catch scre
 | Hearts | tooltipHandlers, the type chips' row | the 8 glyphs from friendship's binary digits | menu-team-detail.js |
 | Down arrow | RoundPortrait's children slot pattern, ReadyMark's svg shape (mirrored) | the `exhausted` prop: every portrait site gets it with one attribute | portrait.js (library primitive) |
 
-- Not built: the Items Bag grid (#179); pinning (#158); the run-end screen's changes (part 5, F14); hearts and fatigue on
+- Not built: the Items Bag grid (#179); pinning (#158); the run-end screen's changes (F14, now #181); hearts and fatigue on
   the short panel (catch screen, keep-or-sell: new catches are always 0% and base friendship).
 - Touched-code cleanups: none planned.
 - Size: no file crosses 1000 lines.

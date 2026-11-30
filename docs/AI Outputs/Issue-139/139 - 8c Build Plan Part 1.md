@@ -23,8 +23,8 @@ and 2026-11-29-139-8c-opening-rulings. Closes #161 when 8c closes.
 | 1 (this) | Friendship and fatigue change at every run end, the caught-in field, friendship evolutions open | F1 to F6, F8, F10, F11 |
 | 2 | Fatigue items, the bag menu and the Items Bag, Shop rows | F7 |
 | 3 | Bars on the detail panel, the down arrow on every portrait | F9 |
-| 4 | In-run flags (move, party, feats) and the ready popup | F12, F13 |
-| 5 | Run-end screen shows the changes | F14 |
+| 4 | In-run flags (move, party, feats) and the ready toast | F12, F13 |
+| 5 | Run-end screen shows the changes (moved to #181, decision 2026-11-30-139-8c-part-5-split) | F14 |
 
 ## Flow at the run end
 

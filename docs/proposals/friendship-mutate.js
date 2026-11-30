@@ -1,4 +1,4 @@
-// Mutation check for #139 8c parts 1 and 2, friendship and fatigue at the run end and the fatigue items (Node only;
+// Mutation check for #139 8c parts 1 to 4, friendship and fatigue at the run end and the fatigue items (Node only;
 // not a harness, so tools/check.js does not run it). Usage from the repo root:  node docs/proposals/friendship-mutate.js
 // Each mutation breaks one file in one deliberate way and runs friendship-harness.js and evolve-harness.js against the
 // copy (FRIEND_<FILE> points at it). Either harness failing catches it; a miss is a gap.
@@ -10,7 +10,8 @@ const FRIENDSHIP = 'js/systems/friendship.js',
   GAME = 'js/game.js',
   EVOLUTION = 'js/systems/evolution.js',
   ITEMS = 'js/systems/fatigue-items.js',
-  DB = 'js/core/db.js';
+  DB = 'js/core/db.js',
+  FLAGS = 'js/systems/evo-flags.js';
 const ENV = {
   [FRIENDSHIP]: 'FRIEND_FRIENDSHIP',
   [COPIES]: 'FRIEND_COPIES',
@@ -19,6 +20,7 @@ const ENV = {
   [EVOLUTION]: 'FRIEND_EVOLUTION',
   [ITEMS]: 'FRIEND_FATIGUE_ITEMS',
   [DB]: 'FRIEND_DB',
+  [FLAGS]: 'FRIEND_EVO_FLAGS',
 };
 const M = [
   ['field gain 0.75 becomes 0.8', FRIENDSHIP, 'gainPerFieldMinute: 0.75,', 'gainPerFieldMinute: 0.8,'],
@@ -83,6 +85,18 @@ const M = [
   ['buying is free', ITEMS, 'save.coins -= BY[id].price;', ''],
   ['too poor still buys', ITEMS, "if (!(save.coins >= BY[id].price)) return { ok: false, error: 'poor' };", ''],
   ['clean keeps junk', ITEMS, 'if (whole(stored[item.id])) save.fatigueItems[item.id] = whole(stored[item.id]);', 'save.fatigueItems = stored;'],
+  // part 4: the in-run evolution flags (F12) and the ready toast (F13)
+  ['moving needs 179 s', FLAGS, 'movingSeconds: 180,', 'movingSeconds: 179,'],
+  ['run level 24 is enough', FLAGS, 'runLevel: 25,', 'runLevel: 24,'],
+  ['the bench is left out', FLAGS, 'frame.members.filter((other) => other !== member);', 'frame.members.filter((other) => other !== member && other.onField);'],
+  ['rain counts on the bench', FLAGS, "if (needs.feat === 'rain') return member.onField && frame.raining;", "if (needs.feat === 'rain') return frame.raining;"],
+  ['any field entry is a swap back', FLAGS, 'return member.onField && tracker.leftField.has(member.uid);', 'return member.onField;'],
+  ['a move type never counts', FLAGS, 'member.moves.some((move) => move.type === needs.moveType);', 'false;'],
+  ['the flags are not saved', FLAGS, 'for (const [uid, species] of tracker.met) for (const dex of species) G.Copies.addEvoFlag(save, uid, dex);', ''],
+  ['only a fall keeps the flags', GAME, 'if (!coop) G.EvoFlags.settle(save, runTeam.evoFlags);', 'if (!coop && keepsEvs) G.EvoFlags.settle(save, runTeam.evoFlags);'],
+  ['flags are never needed', EVOLUTION, 'if (route.needs && !copy.evoFlags.includes(route.to))', 'if (false)'],
+  ['every ready copy toasts', EVOLUTION, '.filter((uid) => !before.has(uid));', ';'],
+  ['a hand-edited flag list is kept as is', COPIES, 'if (flags.length) c.z = [...new Set(flags)];', 'if (flags.length) c.z = c.z;'],
   ['a new save has no bag', DB, '      fatigueItems: {}, // #139 8c: the fatigue item bag, id -> count (G.FatigueItems); an absent id is 0', ''],
 ];
 
