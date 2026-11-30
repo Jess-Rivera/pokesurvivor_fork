@@ -8,11 +8,12 @@ Last updated: 2026-11-30, home (Claude Code). Branch: feature/138-146-lost-and-f
 (in-run evolution flags G.EvoFlags, copy key `z`, the ready toast; decision 2026-11-30-139-8c-part-4-rulings).
 Follow-ups filed: #181 run-end screen friendship and fatigue (was part 5, F14), #180 top bar colour pass, both under
 #126; #177 Luxury Ball and #178 Rage Fist / Psyshield Bash are now unblocked; #179 Items Bag grid.
-Next on this branch: #142 (Shedinja), then #143 (Kingambit); #144 deferred. Merge to main only after #143.
-#175 manual aim and #174 shiny catches need slice openings.
+Jess 2026-11-30: this branch merges to main now. #142, #143, #177 and #178 drop back in the queue (a later
+evolution branch); Nincada and Kingambit stay stubbed ("later update"). Next branch is a break from evolution: Jess
+picks (suggested #166 telemetry). #144 deferred. #175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch
-- Still stubbed: Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
+- Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
 - Friendship and fatigue changes show on no run-end screen until #181; G.Debug.friendship(slot, f, fatigue%) sets them.
 - The empty heart is an ink outline only (Jess named only the filled look). Marks moved on the short panel too.
 - Taunt shows only its landing popup; no HUD chip for crit stages; old GymBrain gyms (3 to 8) ignore Taunt; a leader
