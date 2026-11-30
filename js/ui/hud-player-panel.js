@@ -113,7 +113,7 @@ G.HudPlayerPanel = (() => {
 
   // ---------- components ----------
   function Portrait() {
-    const { dex, shiny } = portrait.value;
+    const { dex, shiny, exhausted } = portrait.value;
     return html`<${RoundPortrait}
       className="hud-portrait"
       ringClass="hud-exp-ring"
@@ -125,6 +125,7 @@ G.HudPlayerPanel = (() => {
       src=${dex ? portraitSource(dex, shiny) : null}
       dex=${dex}
       onError=${portraitFallback}
+      exhausted=${exhausted}
     />`;
   }
 
@@ -455,10 +456,11 @@ G.HudPlayerPanel = (() => {
       lifeBar.reset();
       return;
     }
-    const portraitKey = player.dex + ':' + !!player.shiny;
+    const exhausted = G.Friendship.isExhausted(G.DB.save, player.copyUid), // fixed for the run (#139 8c part 3)
+      portraitKey = player.dex + ':' + !!player.shiny + ':' + exhausted;
     if (portraitKey !== lastPortraitKey) {
       lastPortraitKey = portraitKey;
-      portrait.value = { dex: player.dex, shiny: !!player.shiny };
+      portrait.value = { dex: player.dex, shiny: !!player.shiny, exhausted };
     }
     const expFraction = player.xpNext > 0 ? Math.max(0, Math.min(1, player.xp / player.xpNext)) : 0;
     expAngle.value = Math.round(expFraction * 360);

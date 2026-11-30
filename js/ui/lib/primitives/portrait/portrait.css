@@ -91,3 +91,24 @@
 .portrait-round.is-silhouette canvas {
   display: block;
 }
+
+/* ---------- exhausted (#139 8c part 3, D8): a down arrow inside the circle's lower left, over the fainted dim ---------- */
+.portrait-exhausted {
+  position: absolute;
+  z-index: 2;
+  left: 14%;
+  bottom: 10%;
+  width: clamp(10px, 34%, 24px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.portrait-exhausted > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.portrait-exhausted path {
+  fill: var(--color-grey-ink);
+  stroke: var(--color-grey-white); /* a thin light edge: the ink arrow on the portrait's ink background */
+  stroke-width: 0.8;
+}

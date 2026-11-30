@@ -7,6 +7,7 @@
  *                   silhouette (a species not owned; a flag of its own, so it holds under any state, selected
  *                   included): no picture, the screen draws its shape as a child, since a portrait's own background is
  *                   solid
+ *                   exhausted (#139 8c part 3): a down arrow inside the face's lower left, over every state
  * Props only, never game state: the screen passes the image's address (the kit's portraitSource knows which shinies
  * have no face of their own), its fallback, the size and the colours. Each screen keeps its own states on top (the
  * boss circles' active rim and flicker, the pause menu's shimmer, the TMs tab's chosen and hover rims).
@@ -23,6 +24,12 @@ G.Lib.Portrait = (() => {
   const RING = { outline: 2, band: 12 };
   const FULL_TURN = 360; // degrees
 
+  /** The exhausted mark (#139 8c part 3, decision 2026-11-29-139-8c-opening-rulings D8): a down arrow, lower left. */
+  const ExhaustedMark = () =>
+    html`<span class="portrait-exhausted" title="Exhausted">
+      <svg viewBox="0 0 10 10"><path d="M5 9.5 L9.5 4.5 H6.5 V0.5 H3.5 V4.5 H0.5 Z" /></svg>
+    </span>`;
+
   /** The face: the circle, its stroke and the picture (src null draws an empty circle). */
   function Face(props) {
     const {
@@ -35,6 +42,7 @@ G.Lib.Portrait = (() => {
       lazy,
       fainted,
       silhouette,
+      exhausted,
       state,
       className,
       style,
@@ -48,13 +56,14 @@ G.Lib.Portrait = (() => {
     const classes = ['portrait-round', fainted && 'is-fainted', silhouette && 'is-silhouette', state && 'is-' + state];
     return html`<div class=${[...classes, className].filter(Boolean).join(' ')} style=${faceStyle} ...${attrs || {}}>
       ${src ? html`<img src=${src} data-dex=${dex} alt="" onError=${onError} loading=${lazy ? 'lazy' : null} />` : null}
-      ${children}
+      ${children} ${exhausted ? html`<${ExhaustedMark} />` : null}
     </div>`;
   }
 
   /**
    * portrait.round. size: px across (none: the screen's CSS sizes it); stroke: px; rim: the stroke's colour (the
    * outline by default); src, dex, onError, lazy: the picture; fainted: dimmed; silhouette: a species not owned (above);
+   * exhausted: the down arrow at the face's lower left (the screen asks G.Friendship.isExhausted);
    * state: one of the states above, or none. ring: { fraction (0 to 1), fill,
    * track } draws the band around the face (size is then the whole, ring included); ringClass and faceClass add the
    * ring's and the face's classes, className the outer one's. style places it; attrs adds attributes; children are

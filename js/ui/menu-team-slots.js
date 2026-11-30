@@ -92,6 +92,7 @@ G.MenuTeamSlots = (() => {
         dex=${member.dex}
         onError=${portraitFallback}
         state=${menu.isSelected(member.uid, member.dex) ? 'selected' : null}
+        exhausted=${G.Friendship.isExhausted(G.DB.save, member.uid)}
       />
       ${
         copy && G.Evolution.copyIsReady(G.DB.save, copy)

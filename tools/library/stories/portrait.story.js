@@ -36,6 +36,11 @@ G.Lib.PortraitStories = (() => {
         props: { ...PIKACHU, rim: G.Tokens.color('color.type.electric.base') },
       },
       { id: 'fainted', title: 'Fainted (darkly dimmed)', props: { ...PIKACHU, fainted: true } },
+      {
+        id: 'exhausted',
+        title: 'Exhausted: 80% fatigue or more (the down arrow, lower left)',
+        props: { ...PIKACHU, exhausted: true },
+      },
     ],
     props: [
       { name: 'size', values: 'px across', does: "Its size: 116 with the ring, 48, 44; or the screen's CSS sizes it" },
@@ -60,6 +65,11 @@ G.Lib.PortraitStories = (() => {
         does: "Which face (a shiny is a different address); the kit's fallback; load it lazily",
       },
       { name: 'fainted', values: 'true or false', does: 'Shows the fainted state (above)' },
+      {
+        name: 'exhausted',
+        values: 'true or false',
+        does: 'The down arrow of a copy at 80% fatigue or more (the screen asks G.Friendship)',
+      },
       {
         name: 'className, faceClass, ringClass, style, attrs, children',
         values: 'classes, place, attributes, content',

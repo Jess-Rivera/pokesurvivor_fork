@@ -53,7 +53,7 @@ each copy that became ready, and the three fatigue items lower fatigue from the 
 | F6 | Fatigue off the team | every owned copy not on the run's team drops 0.4% per run minute, floored at 0 |
 | F7 | Items | each cuts its share of current fatigue (20, 30, 50%), spends one, never reaches 0 from above 0 |
 | F8 | Friendship evolve | Evolve is offered exactly when friendship reaches the route's threshold (160; 220 Pichu, Swadloon), with no candy; the greyed tooltip names friendship and the points missing; the D1 time lines and Sylveon stay "later" on friendship alone |
-| F9 | Display | friendship bar fill = friendship / 255 with a tick at the threshold; fatigue bar tick at 80%; the down arrow shows exactly when fatigue is 80% or more, on every portrait of that copy (D8) |
+| F9 | Display | REVISED 2026-11-30 (team-menu-v2 mockup): friendship shows as 8 binary hearts, no threshold tick; the full row is in 139 - 8c Build Plan Part 3.md. Was: friendship bar fill = friendship / 255 with a tick at the threshold; fatigue bar tick at 80%; the down arrow shows exactly when fatigue is 80% or more, on every portrait of that copy (D8) |
 | F10 | Caught in | a new catch records the ball used; the field survives evolving and save round trips |
 | F11 | Missing fields | a copy without fatigue, flags or caught in loads with safe defaults (D5: no old saves to keep) |
 | F12 | Flags | a flag sets exactly when its condition happens in a run (R2, R3, feats), stays set for life, survives evolving to the next stage only where it applies |

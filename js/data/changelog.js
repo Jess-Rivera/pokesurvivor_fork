@@ -11,6 +11,10 @@ G.CHANGELOG = [
     title: ['The Items Bag', 'The Items Bag'],
     new: [
       [
+        "The Team menu now shows each Pokemon's friendship and fatigue. Friendship is the row of 8 hearts under the favorite and lock marks (hover it for the number), and fatigue is the grey bar right of Evolve, with a red tick at 80%. A Pokemon at 80% fatigue or more is exhausted, and a small down arrow marks its portrait everywhere it shows. The Bag button is now Bags.",
+        "The Team menu now shows each Pokemon's friendship and fatigue. Friendship is the row of 8 hearts under the favorite and lock marks (hover it for the number), and fatigue is the grey bar right of Evolve, with a red tick at 80%. A Pokemon at 80% fatigue or more is exhausted, and a small down arrow marks its portrait everywhere it shows. The Bag button is now Bags.",
+      ],
+      [
         "The Team menu's EXP Bag button is now Bag: it opens the EXP Bag or the new Items Bag. The Items Bag holds what you buy in the Shop to use on a Pokemon. New fatigue items (Moomoo Milk, Lava Cookie and Old Gateau) sell in the Team Items tab and take 20, 30 or 50% off a Pokemon's fatigue: drag one onto a Pokemon (Shift: up to 10). Drop an evolution item on a Pokemon to evolve it with that item.",
         "The Team menu's EXP Bag button is now Bag: it opens the EXP Bag or the new Items Bag. The Items Bag holds what you buy in the Shop to use on a Pokemon. New fatigue items (Moomoo Milk, Lava Cookie and Old Gateau) sell in the Team Items tab and take 20, 30 or 50% off a Pokemon's fatigue: drag one onto a Pokemon (Shift: up to 10). Drop an evolution item on a Pokemon to evolve it with that item.",
       ],

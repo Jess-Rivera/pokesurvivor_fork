@@ -71,12 +71,12 @@ A copy may start a run with one of its species' egg moves once you have ever own
 Rule: decision 2026-11-21-139-oor-level-candy-sources-friendship-model
 
 **Fatigue**:
-A copy's tiredness, 0 to 100%: +0.4% per field minute and +0.2% per bench minute of a run, -0.4% per minute of a run it sits out. It cuts friendship gains and raises losses; from 80% the copy is exhausted and gains drop to 0.5x down to 0.1x. Moomoo Milk, Lava Cookie and Old Gateau remove 20, 30 and 50% of it.
+A copy's tiredness, 0 to 100%: +0.4% per field minute and +0.2% per bench minute of a run, -0.4% per minute of a run it sits out. It cuts friendship gains and raises losses; from 80% the copy is exhausted and gains drop to 0.5x down to 0.1x. Moomoo Milk, Lava Cookie and Old Gateau remove 20, 30 and 50% of it. Shown as the grey bar right of Evolve in the Team menu (a red tick at 80%); an exhausted copy wears a down arrow on every portrait.
 
 Rule: decisions 2026-11-21-139-oor-level-candy-sources-friendship-model, 2026-11-29-139-8c-friendship-fatigue-model
 
 **Friendship**:
-A copy's bond, 0 to 255, starting at its species' base. It changes once at each run end: time alive raises it (a bench minute counts half), time fainted and each faint lower it, and fatigue scales both. Friendship evolutions need 160 (220 for Pichu, Chingling, Swadloon).
+A copy's bond, 0 to 255, starting at its species' base. It changes once at each run end: time alive raises it (a bench minute counts half), time fainted and each faint lower it, and fatigue scales both. Friendship evolutions need 160 (220 for Pichu, Chingling, Swadloon). Shown in the Team menu as 8 hearts, its binary digits (a filled heart is a 1); the tooltip gives the number.
 
 _Avoid_: friendship minutes, happiness
 
@@ -145,7 +145,7 @@ _Avoid_: using "host" for the combat classes
 Rule: docs/proposals/host-model-audit.md
 
 **Items Bag**:
-The Team menu's inventory of what was bought in the Shop to use on a Pokemon (fatigue items, then evolution items), opened from the Bag button beside the EXP Bag. A fatigue item dropped on a copy lowers its fatigue; an evolution item starts that copy's Evolve.
+The Team menu's inventory of what was bought in the Shop to use on a Pokemon (fatigue items, then evolution items), opened from the Bags button beside the EXP Bag. A fatigue item dropped on a copy lowers its fatigue; an evolution item starts that copy's Evolve.
 
 Rule: decision 2026-11-29-139-8c-opening-rulings (D4, R7)
 

@@ -1,7 +1,9 @@
 /* ============ menu-team-detail.js: the Team menu's detail panel and its Moves popup (G.MenuTeamDetail; #167) ============
  * The pause menu's two-tier panel for one Pokemon: name (a pencil renames), favorite and lock, level, types, the six stat
  * rows or the stat hex, nature, ability, size, starting move, Moves, and Evolve beside it (#139 8b). Level Up, the
- * XP bar, candy dropped on the panel (#139 Part F). js/ui/menu-team.js owns the state and hands it in as `menu`.
+ * XP bar, candy dropped on the panel (#139 Part F). Friendship as 8 binary hearts and the fatigue bar with its
+ * exhausted tick, each with a hover tooltip (#139 8c part 3; assets/excalidraw/team-menu-v2.excalidraw).
+ * js/ui/menu-team.js owns the state and hands it in as `menu`.
  * ShortPanel (#173): the same panel without rename, Level Up, starting move and Moves, for the catch screen and the
  * keep-or-sell list. It takes the copy itself (a wild or held catch is not in the save), the screen's own Hex state and
  * cursor, and (an owned copy only) toggleMark, which adds the level, the EXP bar and the favorite and lock marks.
@@ -23,7 +25,7 @@ G.MenuTeamDetail = (() => {
     !slots.ready
   )
     return { ready: false };
-  const { html, hooks, IconCanvas, ScrollBox, typeColours } = overlay.kit;
+  const { html, hooks, IconCanvas, ScrollBox, typeColours, tooltipHandlers } = overlay.kit;
   const { px, CursorButton } = windowKit;
   const { MarkToggle, NameText } = slots;
 
@@ -35,6 +37,10 @@ G.MenuTeamDetail = (() => {
     HEX = { width: 515, height: 276, radius: 0.33 },
     MOVES_BUTTON = { left: 8, width: 120, height: 44, fontSize: 15 },
     EVOLVE_GAP = 12, // between Moves and Evolve (#139 8b)
+    // #139 8c part 3 (team-menu-v2 mockup): friendship as 8 hearts, one binary digit each, in the top bar's deep end
+    // under the marks; the fatigue bar above the bottom bar's band, from right of Evolve to the panel's edge
+    HEARTS = { digits: 8, size: 10, gap: 1, right: 8, top: 50 },
+    FATIGUE = { gapLeft: 12, right: 8, height: 4, hitHeight: 14, tickWidth: 2, tickHeight: 10 },
     MOVES = { width: 640, height: 700, rowsTop: 70, pad: 16, close: { width: 150, height: 44 } };
   // #173: the Team panel's width; its height ends below the size rows (infos top 446 + three 36 px rows and two 8 px gaps
   // + 12) plus the deep bar
@@ -247,6 +253,56 @@ G.MenuTeamDetail = (() => {
       <div class="tm-level">${'Lv. ' + G.Candy.levelFor(species.dex, copy.candyXp)}</div>`;
   }
 
+  // ---------- friendship and fatigue (#139 8c part 3) ----------
+  const HEART_PATH = 'M5 8.5 L1.2 4.6 A2.2 2.2 0 0 1 5 1.9 A2.2 2.2 0 0 1 8.8 4.6 Z';
+  /** Friendship (0 to 255) as 8 hearts, its binary digits with the highest on the left: a filled heart is a 1. */
+  function Hearts({ friendship }) {
+    const digits = friendship.toString(2).padStart(HEARTS.digits, '0');
+    return html`<div
+      class="tm-hearts"
+      style=${{ right: px(HEARTS.right), top: px(HEARTS.top), gap: px(HEARTS.gap) }}
+      ...${tooltipHandlers({ name: 'Friendship', lines: [String(friendship)] }, { side: 'above' })}
+    >
+      ${[...digits].map(
+        (digit, index) =>
+          html`<svg
+            key=${index}
+            class=${'tm-heart' + (digit === '1' ? ' is-full' : '')}
+            width=${HEARTS.size}
+            height=${HEARTS.size}
+            viewBox="0 0 10 10"
+          >
+            <path d=${HEART_PATH} />
+          </svg>`
+      )}
+    </div>`;
+  }
+
+  const PERCENT = 100;
+  /** Fatigue as a whole percent, rounded down from its saved hundredths (79.99% reads 79). */
+  const wholePercent = (fatigue) => Math.floor(Math.round(fatigue * G.Copies.FATIGUE_UNITS) / PERCENT);
+  /** The fatigue bar: fills to fatigue in the sleep greys over a clear track, a tick where exhausted starts. */
+  function FatigueBar({ fatigue, left }) {
+    const tickAt = G.Friendship.TUNE.exhaustedFrom * PERCENT + '%';
+    return html`<div
+      class="tm-fatigue"
+      style=${{ left: px(left), right: px(FATIGUE.right), bottom: px(BARS.band), height: px(FATIGUE.hitHeight) }}
+      ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] }, { side: 'above' })}
+    >
+      <${lib.Bar.TimerBar}
+        fraction=${fatigue}
+        height=${FATIGUE.height}
+        light="var(--color-statusSleep-fill)"
+        base="var(--color-statusSleep-shade)"
+        style=${{ left: 0, bottom: 0, width: '100%' }}
+      />
+      <div
+        class="tm-fatigue-tick"
+        style=${{ left: `calc(${tickAt} - ${FATIGUE.tickWidth / 2}px)`, width: px(FATIGUE.tickWidth), height: px(FATIGUE.tickHeight) }}
+      ></div>
+    </div>`;
+  }
+
   /** The types, the stats and the rows under them; infoExtras go last in the rows (the Team menu's starting move). */
   function PanelContent({ species, copy, hex, cursor, infoExtras = null }) {
     const info = infoOf(copy, species.dex);
@@ -280,7 +336,9 @@ G.MenuTeamDetail = (() => {
   function Known({ menu, species, copy, at }) {
     const cursor = { at, hover: menu.cursor.hover, area: AREA },
       hex = { on: menu.showHex(), toggle: menu.toggleHex, id: 'hex' };
+    const evolveLeft = MOVES_BUTTON.left + MOVES_BUTTON.width + EVOLVE_GAP;
     return html`${copy ? html`<${LevelLine} species=${species} copy=${copy} width=${menu.layout().detail.width} />` : null}
+      ${copy ? html`<${Hearts} friendship=${copy.friendship} />` : null}
       ${
         copy
           ? html`<${CursorButton}
@@ -323,10 +381,15 @@ G.MenuTeamDetail = (() => {
               menu=${menu}
               copy=${copy}
               area=${AREA}
-              style=${{
-                left: px(MOVES_BUTTON.left + MOVES_BUTTON.width + EVOLVE_GAP),
-                bottom: px((BARS.deep - MOVES_BUTTON.height) / 2),
-              }}
+              style=${{ left: px(evolveLeft), bottom: px((BARS.deep - MOVES_BUTTON.height) / 2) }}
+            />`
+          : null
+      }
+      ${
+        copy
+          ? html`<${FatigueBar}
+              fatigue=${copy.fatigue}
+              left=${evolveLeft + G.MenuTeamEvolve.BUTTON.width + FATIGUE.gapLeft}
             />`
           : null
       }`;

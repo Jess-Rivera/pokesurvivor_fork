@@ -380,7 +380,7 @@ G.ShopTmsPane = (() => {
 
     /** A round portrait face (the catch screen's look, the library's portrait.round), filling its cell less the
      *  cursor's room. */
-    const Face = ({ dex, shiny }) =>
+    const Face = ({ dex, shiny, exhausted = false }) =>
       html`<${RoundPortrait}
         className="shop-tms-face"
         stroke=${FACE.stroke}
@@ -389,6 +389,7 @@ G.ShopTmsPane = (() => {
         dex=${dex}
         onError=${portraitFallback}
         lazy
+        exhausted=${exhausted}
       />`;
 
     /** A Pokemon the cursor can choose: a team slot or a Pokebox cell. place: its left and top in the panel (team slots). */
@@ -403,7 +404,7 @@ G.ShopTmsPane = (() => {
         onMouseLeave=${() => cursor.hover(null)}
         onClick=${() => choose(uid)}
       >
-        <${Face} dex=${dex} shiny=${shiny} />
+        <${Face} dex=${dex} shiny=${shiny} exhausted=${G.Friendship.isExhausted(G.DB.save, uid)} />
         ${cursor.cornersIf(at === id)}
       </div>`;
     }
@@ -421,7 +422,11 @@ G.ShopTmsPane = (() => {
           class="shop-tms-chosen"
           style=${{ left: px(PANEL.inset), top: px(CHOSEN.top), width: px(CHOSEN.size), height: px(CHOSEN.size) }}
         >
-          <${Face} dex=${copy && copy.speciesID} shiny=${copy && copy.isShiny} />
+          <${Face}
+            dex=${copy && copy.speciesID}
+            shiny=${copy && copy.isShiny}
+            exhausted=${G.Friendship.copyIsExhausted(copy)}
+          />
         </div>
         ${teamSlots().map((slot, index) => {
           const place = {

@@ -1,4 +1,4 @@
-// Friendship and fatigue offline checks (#139 8c parts 1 and 2; Node only), the end-goal test F1 to F7, F10, F11. Usage from
+// Friendship and fatigue offline checks (#139 8c parts 1 to 3; Node only), the end-goal test F1 to F7, F9 to F11. Usage from
 // the repo root:  node docs/proposals/friendship-harness.js .
 // Written first, before the build (red until js/systems/friendship.js exists). It loads the real data files, copies.js,
 // db.js (a guest save, never stored), catch.js and friendship.js. Expected outcomes are hand derived from decision
@@ -424,6 +424,27 @@ function runOne(save, uid, minutes) {
       if (JSON.stringify(edited.fatigueItems) !== '{"oldgateau":2}') bad('F7 a hand-edited bag cleans to ' + JSON.stringify(edited.fatigueItems));
     }
     console.log('F7: fatigue items cut their share, spend one, never reach 0, stop when spent, sell at their prices');
+  }
+}
+
+// ---------- F9 the exhausted line (part 3): 80% or more, the one rule every portrait's down arrow reads ----------
+// Rules: decision 2026-11-29-139-8c-opening-rulings (D8) and part 3's plan (docs/AI Outputs/Issue-139/139 - 8c Build
+// Plan Part 3.md). Contract: G.Friendship.isExhausted(save, uid) -> true from 8000 hundredths of a percent; a missing
+// copy is false. The hearts, the bar and the arrows on screen are checked headless in tools/smoke-evolve.js.
+{
+  if (typeof G.Friendship.isExhausted !== 'function') bad('F9 G.Friendship.isExhausted is missing');
+  else {
+    const save = freshSave();
+    for (const [units, want] of [[0, false], [7999, false], [8000, true], [8001, true], [10000, true]]) {
+      const uid = newCopy(save, { fatigue: units / 10000 });
+      if (G.Friendship.isExhausted(save, uid) !== want) bad('F9 a copy at ' + units + ' units reads exhausted ' + !want);
+      if (G.Friendship.copyIsExhausted(Copies.get(save, uid)) !== want)
+        bad('F9 the read copy at ' + units + ' units reads exhausted ' + !want);
+    }
+    if (G.Friendship.copyIsExhausted(null) !== false) bad('F9 no copy is not false');
+    if (G.Friendship.isExhausted(save, 'no-such-copy') !== false) bad('F9 a missing copy is not false');
+    if (G.Friendship.isExhausted(save, null) !== false) bad('F9 a null uid is not false');
+    console.log('F9: exhausted exactly from 80% fatigue; a missing copy is not exhausted');
   }
 }
 

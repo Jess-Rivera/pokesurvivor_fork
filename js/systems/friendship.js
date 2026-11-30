@@ -101,5 +101,14 @@ G.Friendship = (() => {
     return changes;
   }
 
-  return { TUNE, settleRun };
+  /** Whether a read copy (G.Copies.get) is exhausted: fatigue at TUNE.exhaustedFrom or more (every portrait's down
+   *  arrow, part 3). No copy is not. */
+  function copyIsExhausted(copy) {
+    return !!copy && copy.fatigue >= TUNE.exhaustedFrom;
+  }
+
+  /** Whether copy `uid` is exhausted; a missing copy or no uid is not. */
+  const isExhausted = (save, uid) => copyIsExhausted(uid ? G.Copies.get(save, uid) : null);
+
+  return { TUNE, settleRun, isExhausted, copyIsExhausted };
 })();

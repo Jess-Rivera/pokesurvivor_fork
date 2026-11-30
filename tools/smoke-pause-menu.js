@@ -38,6 +38,8 @@
 //   #104c Learn: the shared toast "Lessons Learned, Returning Home" (Michroma, the main menu bars' charcoal and teal
 //   rim) with the EVs already saved and the screen up but deaf, then home after about 2 s; the bad tone's red rim;
 //   the toast stays centred while it pops in (it used to show right of centre, then snap).
+//   #139 8c part 3 (F9): a team copy at 85% fatigue shows the down arrow on the HUD's active portrait and roster row,
+//   the pause menu's team card and detail portrait; no other portrait does.
 // Fails on any page error, console error or failed local request (file:// font noise is a note, as in smoke-gym.js).
 const path = require('path'),
   url = require('url'),
@@ -91,6 +93,7 @@ async function main() {
     const upgraded = G.Copies.add(s, { dex: 7, from: 'debug' });
     s.team[0].uid = G.Copies.longId(upgraded.u);
     for (const upgrade of G.Upgrades.LIST) G.Copies.setUpgradeLevel(s, s.team[0].uid, upgrade.id, upgrade.levels);
+    G.Copies.setFatigue(s, s.team[0].uid, 0.85); // #139 8c part 3: an exhausted copy, for the down arrow checks
     s.partner = 7;
     s.partnerShiny = false;
   });
@@ -104,6 +107,21 @@ async function main() {
       if (pl && !pl.dead) pl.hp = pl.maxHp; // nothing ends the run mid-check
     }, 50);
   });
+
+  // #139 8c part 3 (F9): the HUD's active portrait and roster row show the exhausted copy's down arrow, and only its
+  await sleep(300);
+  const hudArrows = await page.evaluate(() => ({
+    active: !!document.querySelector('.hud-portrait .portrait-exhausted'),
+    roster: [...document.querySelectorAll('.hud-roster .hud-roster-face')].map(
+      (face) => !!face.querySelector('.portrait-exhausted')
+    ),
+  }));
+  ok(
+    hudArrows.active && hudArrows.roster.filter(Boolean).length === 1 && hudArrows.roster[0],
+    'the HUD: the exhausted copy has the down arrow on the active portrait and its roster row only (' +
+      hudArrows.roster.join(',') +
+      ')'
+  );
 
   const key = async (name, wait = 0) => {
     await page.keyboard.down(name);
@@ -436,6 +454,17 @@ async function main() {
     G.Game.roster.map((member) => member.teamSlot).sort((first, second) => first - second)
   );
   let p = await panel();
+  // #139 8c part 3 (F9): slot 1's copy is at 85% fatigue (set before the run); its portraits show the down arrow
+  const pauseArrows = await page.evaluate(() => ({
+    cards: [...document.querySelectorAll('.pm-team-card')].map((card) => !!card.querySelector('.portrait-exhausted')),
+    detail: !!document.querySelector('.pm-detail-portrait .portrait-exhausted'),
+  }));
+  ok(
+    pauseArrows.cards[0] === true && pauseArrows.cards.slice(1).every((arrow) => !arrow) && pauseArrows.detail,
+    'the pause menu: the exhausted copy has the down arrow on its team card and detail portrait, no other card does (' +
+      pauseArrows.cards.join(',') +
+      ')'
+  );
   ok(p.slot === p.activeSlot, 'the detail panel opens on the Pokemon on the field (slot ' + p.slot + ')');
   ok(p.name === p.expected.name && p.level === p.expected.level, 'name and level: ' + p.name + ', Lv ' + p.level);
   ok(p.hpText === p.expected.hp, 'HP numbers: ' + p.hpText);

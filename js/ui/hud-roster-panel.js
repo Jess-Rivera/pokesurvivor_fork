@@ -71,6 +71,7 @@ G.HudRosterPanel = (() => {
         shiny=${row.shiny}
         name=${row.name}
         fainted=${row.fainted}
+        exhausted=${row.exhausted}
         style=${{ left: ROW.left + 'px', bottom: bottom + 'px' }}
       >
         ${
@@ -155,6 +156,7 @@ G.HudRosterPanel = (() => {
       rimKey: fainted ? 'fainted' : type + (secondType ? '/' + secondType : ''),
       active: isActive && !fainted,
       fainted,
+      exhausted: G.Friendship.isExhausted(G.DB.save, member.copyUid), // fatigue is fixed for the run (#139 8c part 3)
       fill: rosterFill(member.hp > 0 ? fraction : 0, fainted, ROW.artWidth),
       band: hpBand(fraction),
       cooldown: !isActive && !fainted ? swapShade : 0,
@@ -180,6 +182,7 @@ G.HudRosterPanel = (() => {
           row.dex,
           +row.shiny,
           row.rimKey,
+          +row.exhausted,
           +row.active,
           row.fill,
           row.band,

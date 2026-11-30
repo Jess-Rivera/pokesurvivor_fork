@@ -363,6 +363,23 @@
   left: 0;
   pointer-events: none;
 }
+/* #139 8c part 3: friendship as 8 hearts (Unified red), the fatigue bar (statusSleep over a clear track) and its tick */
+.tm-hearts {
+  display: flex;
+}
+.tm-heart > path {
+  fill: none;
+  stroke: var(--color-red-base);
+  stroke-width: 1.2;
+}
+.tm-heart.is-full > path {
+  fill: var(--color-red-base);
+}
+.tm-fatigue-tick {
+  position: absolute;
+  bottom: 0;
+  background: var(--color-red-base);
+}
 .tm-level {
   left: 18px;
   top: 58px;

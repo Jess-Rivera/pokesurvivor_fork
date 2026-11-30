@@ -574,6 +574,7 @@ G.PausePokemon = (() => {
         src=${portraitSource(member.dex, member.shiny)}
         dex=${member.dex}
         onError=${portraitFallback}
+        exhausted=${G.Friendship.isExhausted(G.DB.save, member.copyUid)}
       />
       <div
         class="pm-detail-held"
@@ -629,6 +630,7 @@ G.PausePokemon = (() => {
       shiny=${!!member.shiny}
       name=${html`<${FitText} text=${member.mon.name} room=${TEAM_NAME_ROOM} />`}
       fainted=${fainted}
+      exhausted=${G.Friendship.isExhausted(G.DB.save, member.copyUid)}
       className=${'pm-team-card' + (shown ? ' is-shown' : '')}
       faceClass=${shown ? 'pm-face-shown' : ''}
       style=${style}

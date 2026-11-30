@@ -36,6 +36,8 @@ const M = [
   ['the loss multiplier ignores fatigue', FRIENDSHIP, 'const lossMultiplier = (fatigue) => 1 + TUNE.lossBoost * fatigue;', 'const lossMultiplier = (fatigue) => 1;'],
   ['fainted time builds fatigue', FRIENDSHIP, '(minutes.field + TUNE.benchShare * minutes.bench);', '(minutes.field + TUNE.benchShare * minutes.bench + minutes.fainted);'],
   ['bench may go negative', FRIENDSHIP, 'bench = Math.max(0, runSeconds - field - fainted);', 'bench = runSeconds - field - fainted;'],
+  ['exhausted only above 80%', FRIENDSHIP, 'return !!copy && copy.fatigue >= TUNE.exhaustedFrom;', 'return !!copy && copy.fatigue > TUNE.exhaustedFrom;'],
+  ['exhausted reads a fixed 90%', FRIENDSHIP, 'return !!copy && copy.fatigue >= TUNE.exhaustedFrom;', 'return !!copy && copy.fatigue >= 0.9;'],
   ['bench ignores fainted time', FRIENDSHIP, 'bench = Math.max(0, runSeconds - field - fainted);', 'bench = Math.max(0, runSeconds - field);'],
   ['the team recovers too', FRIENDSHIP, 'if (copy.fatigue > 0 && !teamUids.has(copy.pokemonUUID))', 'if (copy.fatigue > 0)'],
   [

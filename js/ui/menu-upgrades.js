@@ -339,6 +339,7 @@ G.MenuUpgrades = (() => {
             src=${portraitSource(copy.speciesID, copy.isShiny)}
             dex=${copy.speciesID}
             onError=${portraitFallback}
+            exhausted=${G.Friendship.copyIsExhausted(copy)}
           />
         </div>
         ${menu.canSwitchUpgrade() ? html`<${SwitchArrows} menu=${menu} />` : null}

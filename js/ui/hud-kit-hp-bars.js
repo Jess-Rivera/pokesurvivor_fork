@@ -85,7 +85,8 @@ G.HudKitHpBars = (() => {
    * portrait in its circle and the name. Extra pieces (chips, the cooldown shade, the key, the cursor) come as children.
    * faceClass adds a class to the portrait circle (the pause menu's selected card). rimRight: a two-type Pokemon's
    * second ramp, its rim taking it on the right, dithered across the middle (decision
-   * 2026-11-20-155-two-type-team-slot-rim-dithered-middle-band; the run HUD roster, #128 catch.window).
+   * 2026-11-20-155-two-type-team-slot-rim-dithered-middle-band; the run HUD roster, #128 catch.window). exhausted: the
+   * portrait's down arrow (#139 8c part 3).
    */
   function RosterCard({
     artWidth,
@@ -97,6 +98,7 @@ G.HudKitHpBars = (() => {
     shiny,
     name,
     fainted,
+    exhausted = false,
     className,
     style,
     faceClass,
@@ -144,6 +146,7 @@ G.HudKitHpBars = (() => {
         size=${ROSTER_FACE.size}
         stroke=${ROSTER_FACE.stroke}
         fainted=${fainted}
+        exhausted=${exhausted}
         src=${portraitSource(dex, shiny)}
         dex=${dex}
         onError=${portraitFallback}

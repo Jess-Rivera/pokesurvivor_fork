@@ -16,6 +16,9 @@
 //       tired copy cuts its share and spends one, on a rested copy it is refused and kept
 //   Q5  (8c part 2) an evolution item dropped on a Pokemon opens its Evolve ask, or is refused naming the item; the item
 //       dropped decides between two routes to one species (either Pot)
+//   F9  (8c part 3) the 8 hearts are friendship's binary digits and their tooltip the value; the fatigue bar fills to
+//       fatigue with the tick at 80% and its tooltip rounds down; the down arrow (.portrait-exhausted) shows on the slot,
+//       grid and lifted portraits exactly from 80%; the Bag button reads "Bags"
 // The DOM it reads (named in the 8b build plan): [data-action="evolve"] in the detail panel, .tm-ready-mark on a slot
 // or grid portrait, .evo-sequence while the sequence plays, .evo-branch-popup with [data-branch="<dex>"] portraits.
 // Fails on any page error or console error; the known file:// font noise is a note.
@@ -331,6 +334,110 @@ async function main() {
   const pots = await page.evaluate(() => G.DB.save.evoItems);
   ok((await speciesOf(uids.sinistea)) === DEX.polteageist, 'Sinistea evolved into Polteageist');
   ok(!pots.chippedpot && pots.crackedpot === 1, 'the Chipped Pot was spent, the Cracked Pot kept');
+
+  // ---- part 3 (F9): the hearts, the fatigue bar and the exhausted arrow ----
+  ok(
+    (await page.evaluate(() => (document.querySelector('[data-cursor-id="bag"]') || {}).textContent || '')).trim() ===
+      'Bags',
+    'the Bag button reads "Bags"'
+  );
+  /** Sets Kadabra's friendship and fatigue, then shows it again in the detail panel (another slot, then slot 1). */
+  const setKadabra = async (friendship, fatigue) => {
+    await page.evaluate(
+      ([id, f, w]) => {
+        G.Copies.setFriendship(G.DB.save, id, f);
+        G.Copies.setFatigue(G.DB.save, id, w);
+        G.DB.commit(true); // the menu follows a committed save (its grid entries are made once per change)
+      },
+      [uids.kadabra, friendship, fatigue]
+    );
+    await select(0);
+    await select(1);
+  };
+  const hearts = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.tm-hearts .tm-heart')]
+        .map((heart) => (heart.classList.contains('is-full') ? 1 : 0))
+        .join('')
+    );
+  const hoverTip = async (selector) => {
+    await page.mouse.move(5, 5);
+    await sleep(150);
+    await page.hover(selector);
+    await sleep(300);
+    return tipText();
+  };
+  for (const friendship of [0, 1, 127, 128, 160, 244, 255]) {
+    await setKadabra(friendship, 0.5);
+    const want = friendship.toString(2).padStart(8, '0');
+    ok(
+      (await hearts()) === want,
+      'friendship ' + friendship + ' shows the hearts ' + want + ' (' + (await hearts()) + ')'
+    );
+  }
+  await setKadabra(127, 0.5);
+  const friendTip = await hoverTip('.tm-hearts');
+  ok(
+    /Friendship/.test(friendTip) && /127/.test(friendTip),
+    'the hearts tooltip reads Friendship 127 (' + friendTip + ')'
+  );
+  const fatigueBar = () =>
+    page.evaluate(() => {
+      const bar = document.querySelector('.tm-fatigue'),
+        fill = bar && bar.querySelector('.bar-timer'),
+        tick = bar && bar.querySelector('.tm-fatigue-tick');
+      if (!bar || !fill || !tick) return null;
+      const box = bar.getBoundingClientRect(),
+        tickBox = tick.getBoundingClientRect(),
+        fillBox = fill.getBoundingClientRect();
+      return {
+        fill: (fillBox.right - box.left) / box.width,
+        tick: (tickBox.left + tickBox.width / 2 - box.left) / box.width,
+      };
+    });
+  let bar = await fatigueBar();
+  ok(!!bar && Math.abs(bar.fill - 0.5) < 0.02, 'fatigue 50% fills half the bar (' + (bar && bar.fill.toFixed(3)) + ')');
+  ok(
+    !!bar && Math.abs(bar.tick - 0.8) < 0.02,
+    'the exhausted tick sits at 80% of the bar (' + (bar && bar.tick.toFixed(3)) + ')'
+  );
+  let fatigueTip = await hoverTip('.tm-fatigue');
+  ok(
+    /Fatigue/.test(fatigueTip) && /50%\/100%/.test(fatigueTip),
+    'its tooltip reads Fatigue 50%/100% (' + fatigueTip + ')'
+  );
+  const arrows = () =>
+    page.evaluate((id) => {
+      const slot = document.querySelector('.tm-slot[data-cursor-id="slot-1"]'),
+        cell = document.querySelector(`[data-cursor-id="copy-${id}"]`);
+      return {
+        slot: !!(slot && slot.querySelector('.portrait-exhausted')),
+        grid: cell ? !!cell.querySelector('.portrait-exhausted') : null,
+        others: document.querySelectorAll('.portrait-exhausted').length,
+      };
+    }, uids.kadabra);
+  await setKadabra(127, 0.7999);
+  fatigueTip = await hoverTip('.tm-fatigue');
+  ok(/79%\/100%/.test(fatigueTip), 'fatigue 79.99% reads 79%/100%, rounded down (' + fatigueTip + ')');
+  let marked = await arrows();
+  ok(!marked.slot && !marked.grid && marked.others === 0, 'at 79.99% no portrait shows the down arrow');
+  await setKadabra(127, 0.8);
+  marked = await arrows();
+  ok(marked.slot, 'at 80% the slot portrait shows the down arrow');
+  ok(marked.grid === true, 'and so does its grid portrait');
+  bar = await fatigueBar();
+  ok(!!bar && Math.abs(bar.fill - 0.8) < 0.02, 'fatigue 80% fills to the tick');
+  await page.mouse.move(5, 5);
+  await page.hover('.tm-slot[data-cursor-id="slot-1"]');
+  await page.keyboard.press('Enter');
+  await sleep(250);
+  ok(
+    await page.evaluate(() => !!document.querySelector('.tm-ghost:not(.is-hidden) .portrait-exhausted')),
+    'the lifted portrait shows the down arrow'
+  );
+  await page.keyboard.press('Escape');
+  await sleep(200);
+  if (shotDir) await page.screenshot({ path: path.join(shotDir, 'friendship-fatigue.png') });
 
   ok(!errs.length, 'no console or page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   if (notes.length) console.log('note  known file:// font noise (not a failure): ' + notes.length + ' line(s)');

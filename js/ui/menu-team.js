@@ -9,7 +9,7 @@
  *   leaving to the Main Menu, or to whoever opened it with onLeave (the keep-or-sell list's Make Room, #146)
  *   layout  the bars are a fixed size in real pixels; the team column is on the left, the detail panel on the right, and
  *           the grid takes the room between them. A window too small for that scales the panels down, never the bars
- *   bag     Level Up (Shift: +10); the Bag button's EXP Bag (candy) and Items Bag (fatigue and evolution items, #139 8c),
+ *   bag     Level Up (Shift: +10); the Bags button's EXP Bag (candy) and Items Bag (fatigue and evolution items, #139 8c),
  *           what they hold put on a slot, a portrait or the detail panel (#139 Part F)
  *   upgrade a slot's Upgrade opens the Upgrade popup for that copy (#97, js/ui/menu-upgrades.js); inside it, the arrows,
  *           Q and E, and 1 to 6 switch to another caught team member
@@ -841,6 +841,7 @@ G.MenuTeam = (() => {
               dex=${held.dex}
               onError=${portraitFallback}
               state="cursor"
+              exhausted=${G.Friendship.isExhausted(G.DB.save, held.uid)}
             />`
           : null
       }
@@ -897,7 +898,7 @@ G.MenuTeam = (() => {
         <${G.MenuTeamGrid.Tabs} menu=${menu} />
         <${FrameButton}
           id="bag"
-          label="Bag"
+          label="Bags"
           width=${row.bagWidth}
           height=${ROW.height}
           fontSize=${ROW.bagFont}

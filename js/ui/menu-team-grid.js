@@ -227,7 +227,7 @@ G.MenuTeamGrid = (() => {
       return Object.keys(next).some((key) => next[key] !== this.props[key]);
     }
     // uncaught: a species not caught draws its silhouette under any state, so selecting it never shows its portrait
-    render({ id, dex, shiny, state, uncaught, cursor, slotNumber, favorite, locked, ready }) {
+    render({ id, dex, shiny, state, uncaught, cursor, slotNumber, favorite, locked, ready, exhausted }) {
       return html`<div
         class="tm-cell"
         data-cursor-id=${id}
@@ -244,6 +244,7 @@ G.MenuTeamGrid = (() => {
           lazy
           silhouette=${uncaught}
           state=${state}
+          exhausted=${exhausted}
           className=${cursor ? 'is-cursor' : ''}
         >
           ${uncaught ? html`<${Silhouette} dex=${dex} />` : null}
@@ -321,6 +322,7 @@ G.MenuTeamGrid = (() => {
         favorite=${!!copy && copy.isFavorite}
         locked=${!!copy && copy.isLocked}
         ready=${!!copy && G.Evolution.copyIsReady(G.DB.save, copy)}
+        exhausted=${G.Friendship.copyIsExhausted(copy)}
       />`;
     });
     return html`<div

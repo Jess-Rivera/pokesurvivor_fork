@@ -137,6 +137,16 @@ G.Tokens = (() => {
       ],
     },
     {
+      id: 'statusSleep',
+      title: 'Sleep status',
+      job: "The SLP chip's greys (the Scarlet/Violet sleep icon is grey); the Team menu's fatigue bar (#139 8c part 3)",
+      source: 'tools/library/colours-canon.js (grey.mid and grey.slate, Unified; no new colours)',
+      colours: [
+        ['fill', 'color.grey.mid', 'Sleep, fill: the fatigue bar top'],
+        ['shade', 'color.grey.slate', 'Sleep, shade: the fatigue bar bottom'],
+      ],
+    },
+    {
       id: 'scroll',
       title: 'Scroll bars',
       job: 'The scroll bar of the menu windows (the teal of the mockups)',
