@@ -1,13 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-29 (late night), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
+Last updated: 2026-11-29 (night, 8c opening), home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 
 ## START HERE
-#139 8b Evolve is DONE: built, Jess's feel test passes (2026-11-29). D9 (ability slot survives evolving, mainline) built.
-Next session: the 8c slice opening (#139; friendship and fatigue ruled 2026-11-29, decision 2026-11-29-139-8c-friendship-fatigue-model).
+#139 8c slice opening is AGREED (2026-11-29): goal, done, test F1 to F14 on #139; decisions
+2026-11-29-139-8c-opening-rulings and 2026-11-29-139-8c-feat-lines; record docs/AI Outputs/Issue-139/139 - 8c
+Friendship Slice Opening.md. Next session: the 8c build plan (prose, in parts, for Jess's OK), then tests first.
 Then #142, #143 (#144 deferred). Merge to main only after #143.
-#175 manual aim and #174 shiny catches need slice openings.
+#175 manual aim and #174 shiny catches need slice openings. #178 (Rage Fist, Psyshield Bash) filed.
 
 ## Watch
 - Taunt shows only its landing popup (no look while it lasts); no HUD chip for crit stages; the old GymBrain gyms (3 to
@@ -25,7 +26,7 @@ Then #142, #143 (#144 deferred). Merge to main only after #143.
 
 ## Open owner decisions
 - #174 shiny catches. #166 slice opening (goal, done, test). #164 sidegrades (own grilling); #165 open items.
-  Type-to-material map and shop price (#163), fatigue item prices (proposed, TUNE), "last Elite Four beaten" wording.
+  Type-to-material map and shop price (#163), "last Elite Four beaten" wording.
 - #131 (Silver bonuses, shops 2 to 4 check), #49, #107, #86, #99, #93, #60. Tooltip pin and close icons; #156 close or keep.
 
 Rules: CLAUDE.md.

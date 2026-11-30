@@ -214,3 +214,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   Built in G.Copies (shownAbilitySlot); evolve-harness D9 written first. Spec section 6 gains the rule. No repair.
 - #170 closed: smoke-pause-menu runs to the end (null-safe ask read, raised base stats, toast rim read from tokens).
 - DEVLOG rotated (2026-11-16 to 2026-11-21 to the archive). Stopped at: the friendship grilling, a new session.
+
+## 2026-11-29 (home, Claude Code, night): #139 8c slice opening agreed
+- Changed: wrote the 8c opening doc, decisions 2026-11-29-139-8c-opening-rulings and 2026-11-29-139-8c-feat-lines,
+  spec section 6 (in-run feats, Alcremie 5 s, the #141 move line fixed), BALANCE (prices, feat numbers). Filed #178.
+- Decided: time lines wait for #101; in-run flags and one ready popup join 8c; bag menu with an Items Bag; run-end
+  screen shows the change; a black down arrow marks exhausted copies everywhere; one adapted rule per feat line.
+- Broke: nothing. No game code touched. #178 still needs linking as a sub-issue of #128 (hook blocks gh api writes).
+- Stopped at: the 8c build plan, next session.
