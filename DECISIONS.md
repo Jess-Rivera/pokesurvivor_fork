@@ -6,6 +6,8 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-11-30, plan-checker subagent approved after its trial on the #166 plan (Jess)](docs/decisions/2026-11-30-plan-checker-approved.md)
+- [2026-11-30, #166 run telemetry: committed traces in out/telemetry/, 10 s and 60 s rows, SimBus channel, both sides' gym swaps and dodges, every event tested (Jess)](docs/decisions/2026-11-30-166-telemetry-rulings.md)
 - [2026-11-30, #139 8c part 4: a quit keeps flags, Alcremie stubbed, a ready toast per copy instead of a popup, the bench counts, tooltip lines approved (Jess)](docs/decisions/2026-11-30-139-8c-part-4-rulings.md)
 - [2026-11-30, #139 8c part 5 (run-end screen, F14) moves to #181 under #126; part 3 accepted, top bar colour pass #180 (Jess)](docs/decisions/2026-11-30-139-8c-part-5-split.md)
 - [2026-11-30, #139 8c part 3: friendship as 8 binary hearts, the fatigue bar in the sleep greys, shared tooltips, Items Bag grid split to #179, feel-test look fixes (Jess)](docs/decisions/2026-11-30-139-8c-part-3-display-rulings.md)
