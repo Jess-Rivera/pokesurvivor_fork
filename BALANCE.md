@@ -170,6 +170,14 @@ Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in
 - The old Magnet, Fortune, Card Reroll and Veto levels are not read (pickup radius 120 px flat, x1 coins, 0 bought
   rerolls) until Character Upgrades.
 
+## Friendship and fatigue (#139 8c, ruled 2026-11-29, not built; TUNE, sim: tools/friendship-sim.js)
+- Friendship per run end: +0.75 a field minute, a bench minute half that; -0.375 a fainted minute, -10 a faint; no
+  caps. Common line (base 70 to 160): 120 field minutes, about 2 back-to-back 120 minute runs on a team of 3.
+- Fatigue: +0.4% a field minute, +0.2% a bench minute, -0.4% a minute of a run sat out. Gains x (1 - 0.5 x fatigue),
+  from 80% x 0.5 down to x 0.1; losses x (1 + 0.5 x fatigue). Team of 3, 60 minute runs: +16% a run.
+- Items: Moomoo Milk 20%, Lava Cookie 30%, Old Gateau 50% of current fatigue; [Proposed] 1,000 / 2,000 / 4,000
+  PokeCoins. Luxury Ball 1.5x gains once catchable.
+
 ## Dodge (fix/ui-upgrade, built 2026-11-02; TUNE)
 - 150 px over 0.5 s (300 px/s), 2 charges, 7 s cooldown each (Jess's band 5 to 10 s), 0.2 s gap, body circle 20% for the first 0.3 s. One place: Player.DODGE in js/entities/player.js. Ice glide holds 300 px/s.
 

@@ -5,7 +5,7 @@ Last updated: 2026-11-29 (late night), home (Claude Code). Branch: feature/138-1
 
 ## START HERE
 #139 8b Evolve is DONE: built, Jess's feel test passes (2026-11-29). D9 (ability slot survives evolving, mainline) built.
-Next session: grill friendship (docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md, [Open]), then 8c (#139).
+Next session: the 8c slice opening (#139; friendship and fatigue ruled 2026-11-29, decision 2026-11-29-139-8c-friendship-fatigue-model).
 Then #142, #143 (#144 deferred). Merge to main only after #143.
 #175 manual aim and #174 shiny catches need slice openings.
 
@@ -25,7 +25,7 @@ Then #142, #143 (#144 deferred). Merge to main only after #143.
 
 ## Open owner decisions
 - #174 shiny catches. #166 slice opening (goal, done, test). #164 sidegrades (own grilling); #165 open items.
-  Type-to-material map and shop price (#163), friendship calculation, fatigue numbers, "last Elite Four beaten" wording.
+  Type-to-material map and shop price (#163), fatigue item prices (proposed, TUNE), "last Elite Four beaten" wording.
 - #131 (Silver bonuses, shops 2 to 4 check), #49, #107, #86, #99, #93, #60. Tooltip pin and close icons; #156 close or keep.
 
 Rules: CLAUDE.md.

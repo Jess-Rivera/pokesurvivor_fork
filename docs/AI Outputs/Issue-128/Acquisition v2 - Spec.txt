@@ -217,9 +217,15 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
                                  exists (deferred)
       trade + held item   17     Pokemon Box Link AND the held item (Shop), e.g. Onix > Steelix = Box Link + Metal Coat
     friendship            18     the copy's friendship (0 to 255) reaches the mainline threshold (160;
-                                 220 Pichu, Chingling, Swadloon); no candy (D8). Run time alive raises it,
-                                 time fainted and faints lower it, fatigue scales it. [Open] the
-                                 calculation. Decision 2026-11-21-139-oor-level-candy-sources-friendship-model
+                                 220 Pichu, Chingling, Swadloon); no candy (D8). Once per run end:
+                                 + 0.75 x (field min + 0.5 x bench min) x gain mult
+                                 - (0.375 x fainted min + 10 per faint) x loss mult. Fatigue (0 to 100%):
+                                 + 0.4%/field min, + 0.2%/bench min, - 0.4%/min of a run sat out; gain
+                                 mult 1 - 0.5 x fatigue (from 80%: 0.5 down to 0.1), loss mult
+                                 1 + 0.5 x fatigue. Moomoo Milk, Lava Cookie, Old Gateau cut 20, 30, 50%
+                                 of it. Luxury Ball 1.5x gains (when catchable). Decisions
+                                 2026-11-21-139-oor-level-candy-sources-friendship-model,
+                                 2026-11-29-139-8c-friendship-fatigue-model
     time of day           18     flag: it was the ACTIVE Pokemon while it was day (or night); needs the
                                  day / night cycle (#101, parked, run time, random start point)
     knows a move          14     flag: the move was in that copy's RUN MOVESET
@@ -305,7 +311,7 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
 11. OPEN, BY PASS
 -----------------
   playtest       UberElite time limit (60 s start) | 90% catch ceiling | flee values 5 / 3 / 1 |
-                 Alcremie's circling time | friendship minutes per species
+                 Alcremie's circling time | friendship and fatigue rates (tools/friendship-sim.js)
   economy pass   ball, belt and unlock prices | Pokemon Box Link and evolution item prices | new-save coins
   held catches   FB4 other run endings | FB5 End Run loses catches | FB6 show them in the run
   build plans    Shop tab | Metal Coat / Razor Claw sources | floater escort (H1, H2) |

@@ -23,8 +23,8 @@ canonical: "docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md
 - [Approved] Friendship: the copy's 0 to 255 field, mainline thresholds (160; 220 Pichu, Chingling, Swadloon),
   tracked on every copy for later features. Alive time up; fainted time and faints down; start-of-run fatigue
   scales gains down and losses up; at 80%+ an exhausted mult also cuts gains. Applied at run end, every end.
-  [Open] the calculation (own grilling, blocks 8c). Supersedes F0 and F1 (friendship minutes).
+  The calculation: 2026-11-29-139-8c-friendship-fatigue-model. Supersedes F0 and F1 (friendship minutes).
 - [Approved] Fatigue 0 to 100%: builds on runs, recovers only in runs sat out, Shop items cut it with diminishing
-  returns, never to 0. Stubbed; [Open] numbers.
+  returns, never to 0. Numbers: 2026-11-29-139-8c-friendship-fatigue-model.
 
 Canonical: docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md, then spec section 6 once built.

@@ -71,9 +71,16 @@ A copy may start a run with one of its species' egg moves once you have ever own
 Rule: decision 2026-11-21-139-oor-level-candy-sources-friendship-model
 
 **Fatigue**:
-A copy's tiredness, 0 to 100%, built up by runs and recovered only in runs it sits out. It scales friendship changes. Stubbed, numbers open.
+A copy's tiredness, 0 to 100%: +0.4% per field minute and +0.2% per bench minute of a run, -0.4% per minute of a run it sits out. It cuts friendship gains and raises losses; from 80% the copy is exhausted and gains drop to 0.5x down to 0.1x. Moomoo Milk, Lava Cookie and Old Gateau remove 20, 30 and 50% of it.
 
-Rule: decision 2026-11-21-139-oor-level-candy-sources-friendship-model
+Rule: decisions 2026-11-21-139-oor-level-candy-sources-friendship-model, 2026-11-29-139-8c-friendship-fatigue-model
+
+**Friendship**:
+A copy's bond, 0 to 255, starting at its species' base. It changes once at each run end: time alive raises it (a bench minute counts half), time fainted and each faint lower it, and fatigue scales both. Friendship evolutions need 160 (220 for Pichu, Chingling, Swadloon).
+
+_Avoid_: friendship minutes, happiness
+
+Rule: decision 2026-11-29-139-8c-friendship-fatigue-model
 
 **Gym**:
 A fight at a gate on the map: a type-matched arena against a leader's signature Pokemon with hand-authored moves, at the run-time level + 4. Replaced the rifts.
