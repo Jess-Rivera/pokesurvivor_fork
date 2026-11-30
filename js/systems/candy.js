@@ -30,6 +30,7 @@ G.Candy = (() => {
     if (!SIZES[size] || !save) return false;
     save.candy = save.candy && typeof save.candy === 'object' ? save.candy : {};
     save.candy[size] = whole(save.candy[size]) + 1;
+    G.SimBus.emit('candy', { size }); // #166: the run trace
     return true;
   }
 

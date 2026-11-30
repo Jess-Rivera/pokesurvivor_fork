@@ -104,3 +104,16 @@ loses it (the team falls). Run 3 ends through the crash path. Checks:
 - **The crash path in a headless test** may need a dev command to trigger; if none exists, the smoke calls the same
   quit function with the crash flag.
 - **Old traces:** format 1 traces were dropped; the dashboard reads format 2 only.
+
+## Built (2026-11-30): where the code differs from this plan
+
+- **Run clock:** the trace reads the run clock in its own dev-only animation frame loop, so the game loop keeps no
+  hook (part A removed both #124 hooks; part H had assumed the old per-frame hook).
+- **Swaps:** one 'team:swap' event from G.Team.swap covers yours and the leader's (the leader's voluntary swap goes
+  through it), instead of a separate leader:swap in gym-arena.js.
+- **Faint attacker:** Player.hurt's `who` is the dev log's attacker note, null unless G.Log is on, so the dashboard's
+  "last fainted by" mostly reads unknown. Making it always known means passing the attacker through combat.js.
+- **Payload names:** SimBus merges the payload over `{ type }`, so no payload names a field `type` or `kind` that the
+  trace uses (horde: pokemonType; pickup: pickup; shops: shop).
+- **Harnesses:** five Node harnesses now load simbus.js (catch.js, candy.js, shops.js, events.js emit); the
+  shop-screens wiring regex and one shops mutation follow the new lines.

@@ -91,6 +91,7 @@ G.Events = (() => {
       const defs = G.Enemies.hordeDefs(type, time);
       G.Sprites.preload(defs.map((d) => d.dex));
       cur = { id, t: 0, dur: DUR, type, defs };
+      G.SimBus.emit('horde:start', { pokemonType: type }); // #166: the run trace ('type' is the event's own field)
       G.Spawner.burst(Math.round(6 * G.Coop.scaleRate(players.length)));
     } else if (id === 'gold') {
       cur = { id, t: 0, dur: DUR };

@@ -10,6 +10,7 @@ const R = process.argv[2] || '.';
 const load = (p) => vm.runInThisContext(fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });
 global.window = global;
 global.G = { Audio: { sfx() {} }, Coop: { active: false } };
+load('js/core/simbus.js'); // #166: catch.js and candy.js emit run-trace events
 load('js/data/pokedex.js');
 load('js/data/sprites-meta.js');
 load('js/data/species-traits.js');

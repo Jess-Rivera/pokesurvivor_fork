@@ -25,7 +25,7 @@ global.G = {
   UberElite: class { constructor(def, x, y) { this.def = def; this.x = x; this.y = y; this.dead = false; this.leaving = false; } },
   Game: { player: { x: 0, y: 0, dead: false }, st: { time: 100 }, openCatch: () => false },
 };
-load('js/data/pokedex.js'); load('js/data/sprites-meta.js'); load('js/data/species-traits.js'); load('js/data/stage-one.js');
+load('js/core/simbus.js'); load('js/data/pokedex.js'); load('js/data/sprites-meta.js'); load('js/data/species-traits.js'); load('js/data/stage-one.js');
 load('js/data/balls.js'); load('js/systems/copies.js'); load('js/core/db.js'); load('js/systems/catch.js');
 load('js/systems/rescue.js');
 G.DB.playAsGuest(); // a fresh save in memory: the belt and the box the catch writes to

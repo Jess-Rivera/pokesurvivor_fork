@@ -856,6 +856,13 @@ G.PlayerEntity = class PlayerEntity {
       this.reviveT = 0;
       this.shield = null; // slice 4b: a faint ends the shield
       this.clearEffects(); // slice E2b: fainting wipes every status and own stage drop
+      G.SimBus.emit('member:faint', {
+        slot: this.teamSlot != null ? this.teamSlot : null,
+        dex: this.dex,
+        rival: !!this.isRival,
+        byName: who && who.e && who.e.name ? who.e.name : null,
+        byKind: who && who.kind ? who.kind : null,
+      }); // #166: the run trace (dev only) hears it; `who` (the dev log's attacker note) is null unless G.Log is on
       this.onFaint();
     }
   }
@@ -1117,6 +1124,7 @@ G.PlayerEntity = class PlayerEntity {
     // #91: a run team member's down clock stops (badge revive, Re-Do)
     const stats = this.dead && this.team && this.team.runStats;
     if (stats) G.RunStats.revive(stats, this, G.Game.st.time);
+    if (this.dead) G.SimBus.emit('member:revive', { slot: this.teamSlot, dex: this.dex, rival: !!this.isRival }); // #166
     this.clearEffects(); // slice E2b: a revive starts clean
     this.dead = false;
     this.hp = Math.max(1, this.maxHp * frac);

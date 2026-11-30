@@ -60,6 +60,7 @@ G.PlayerEntity.SimPass = {
       v = D.dist / D.dur;
     e.dodges.cd[dodge.charge] = D.cd;
     e.dodgeT = D.dur;
+    G.SimBus.emit('dodge', { slot: e.teamSlot != null ? e.teamSlot : null, rival: !!e.isRival }); // #166: the run trace
     e.dodgeEl = 0;
     e.dodgeVx = dodge.nx * v;
     e.dodgeVy = dodge.ny * v;

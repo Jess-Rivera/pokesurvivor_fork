@@ -951,11 +951,15 @@ G.MoveSim = (() => {
         continue;
       } // props emit no 'move:hit' (enemy-only event)
       if (e.dead) continue;
+      const hpBefore = e.hp;
       const r = G.MoveEffects.applyHit(inst, e, 0, rng); // always a result: a riders-only hit still counts (4a, P4)
       G.SimBus.emit('move:hit', {
         moveId: inst.spec.id,
         instId: inst.id,
         enemyId: o.foes ? null : e.id,
+        ownerSlot: o.teamSlot != null ? o.teamSlot : null, // #166: which of your members, for the run trace
+        rival: !!o.isRival,
+        killed: hpBefore > 0 && e.hp <= 0, // #166: this hit took the target down
         dmg: r.dmg,
         crit: r.crit,
         typeMult: r.typeMult,
@@ -1007,11 +1011,16 @@ G.MoveSim = (() => {
       // bounded by chainHops, so no chain can run away
       const next = hopFrom(inst.cast.owner, prev, sp.hopRange, seen); // an enemy owner hops only between its foes (one player: no hop)
       if (!next) return;
+      const hpBefore = next.hp,
+        owner = inst.cast.owner;
       const r = G.MoveEffects.applyHit(inst, next, k, rng);
       G.SimBus.emit('move:hit', {
         moveId: inst.spec.id,
         instId: inst.id,
-        enemyId: inst.cast.owner.foes ? null : next.id,
+        enemyId: owner.foes ? null : next.id,
+        ownerSlot: owner.teamSlot != null ? owner.teamSlot : null, // #166
+        rival: !!owner.isRival,
+        killed: hpBefore > 0 && next.hp <= 0, // #166
         dmg: r.dmg,
         crit: r.crit,
         typeMult: r.typeMult,

@@ -258,3 +258,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided: a quit keeps flags; the bench counts; Alcremie stubbed; toasts not a popup, after the catch toast; F14 to
   #181 (decisions 2026-11-30-139-8c-part-4-rulings, -part-5-split).
 - Stopped at: Jess feel-tested part 4 and closed #139 and #161. Next: the #142 slice opening.
+
+## 2026-11-30 (home), merge to main; #166 run telemetry built
+- Merged feature/138-146 to main (Jess); #142, #143, #177, #178 dropped back to a later evolution branch. New branch
+  feature/166-run-telemetry. Slice opened, plan written, checked by a trial plan-checker (18 findings, all real; #182
+  builds the agent), revised, built: the run trace listens on G.SimBus under ?dev (light 10 s, heavy 60 s, ~22 event
+  kinds, gym rows for both sides, end reason, payout); tools/telemetry-dashboard.js writes out/telemetry/dashboard.html;
+  run-pace-summary.js retired; out/ no longer ignored. smoke-run-trace (3 runs, every event) passes; check.js passes.
+- Open: #166 closes after Jess saves two real runs and we read the dashboard. Faint attacker shows only with G.Log on.
