@@ -1,0 +1,43 @@
+# Subagent candidates and the model-split workflow (2026-11-29)
+
+Status: `[Proposed]`. Jess picks which of the easier ones to build next session. Built so far: `mechanical-editor`
+(.claude/agents/, Sonnet). Every agent stays on Sonnet unless noted.
+
+```mermaid
+flowchart LR
+  A[Catch-up<br/>Opus] --> B[Design and grilling<br/>Opus]
+  B --> C[Red end-goal test<br/>Opus or test-author]
+  C --> D[Build<br/>/model Sonnet on long builds]
+  D --> E[Slice close<br/>doc-drift]
+  E --> F[Session end<br/>current model]
+  D -. noisy runs .-> H[harness-runner]
+  B -. spec questions .-> S[spec-oracle]
+  B -. mainline facts .-> P[pokeapi-lookup]
+  B -. before Jess reads .-> K[plan-checker]
+  D -. fully specified edits .-> M[mechanical-editor]
+  D -. screens .-> U[ui-shot]
+```
+
+## Candidates
+
+| Agent | Job | Why | Model | Ease |
+|---|---|---|---|---|
+| harness-runner | Runs check.js and the named harnesses and smokes; returns only failures with key lines | Test output is long; likely the biggest context saver on builds | Sonnet | Easy, read-only plus Bash |
+| spec-oracle | Answers "what do MOVE-INTENT and COMBAT-RULES say about X" with quote and file:section, applying "which document wins" | Big specs stay out of the lead context | Sonnet | Easy, read-only |
+| pokeapi-lookup | Mainline facts from pokeapi-master (move effects, evolution methods, abilities) | Huge folder, heavy-read blocked; pure lookup | Sonnet | Easy, read-only |
+| doc-drift | At slice close, greps the identifiers and rules the slice changed; lists docs that now disagree | Serves "a slice closes by updating every doc it touched" | Sonnet | Easy, read-only |
+| ui-shot | Headless Chromium over http, screenshots a screen, checks text fit and layout | Screenshots are heavy in context; knows the http-fonts and GPU-flag gotchas | Sonnet | Medium |
+| test-author | Writes the red end-goal test from the MOVE-INTENT entry and done-condition only, never seeing the build plan | Enforces relations-not-values by construction | Opus | Harder, judgment |
+| plan-checker | Checks a plan against coding-principles, CLAUDE.md and the owning spec before Jess reads it | Fresh eyes on the plan; structural-review covers code after | Opus | Harder, judgment |
+
+## Facts measured this session
+- A subagent gets CLAUDE.md (the copy from session start), the memory index, the skill list and every tool by default.
+  It does not run the session ritual. Each test call cost about 45K to 50K tokens for 2 to 4 tool calls.
+- Hooks apply to subagents. The coding-principles gate reads the lead session's transcript, so a subagent passes it
+  once the lead loaded the skill. Rule reminders now fire once per subagent (commit 9de09423).
+- Keep each agent lean: a `tools:` list, an explicit read list, and "skip the rituals".
+
+## Model-split rules (decided)
+- Plan with Opus; `/model` to Sonnet only for long builds (caches are per model; pays after about 8 to 10 turns).
+- Session end stays on the current model. No Haiku agents (Jess, 2026-11-29).
+- Open: does Jess ask for each delegation, or give standing permission for the read-only agents?

@@ -8,6 +8,10 @@ the issue holds the detail, this file never copies it. Live backlog: `gh issue l
 Run `node tools/catchup.js` (prints the briefing and the exact sync commands, writes catchup-latest.md). Quick cannot run
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
+## Workflow (Jess 2026-11-29)
+Pick which subagents to build (start with the easy read-only ones) and whether delegation needs an ask each time or
+standing permission: docs/AI Outputs/Agent Workflow/Subagent candidates.md.
+
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
 0. #139 8b is DONE (feel test passed 2026-11-29; D9 ability slot built). Next session: the friendship grilling (item 2).
    Branch work: #139 8b and 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
