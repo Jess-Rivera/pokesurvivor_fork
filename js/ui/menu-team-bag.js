@@ -398,7 +398,10 @@ G.MenuTeamBag = (() => {
                 left: px(PANEL.padX),
                 top: px(PANEL.padY),
                 width: px(innerWidth),
-                lineHeight: px(ROW.height),
+                height: px(ROW.height),
+                display: 'flex',
+                alignItems: 'center',
+                whiteSpace: 'normal', // two short lines fit the one-row panel; one line of row height would not
               }}
             >
               ${ITEMS_EMPTY}
