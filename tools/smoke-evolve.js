@@ -12,6 +12,10 @@
 //   E11 after Confirm the evolved copy is in the save and the save was committed while the sequence still plays;
 //       when the sequence ends the panel shows the new species and the mark is gone
 //   D5  with two ready branches Evolve opens a popup with one portrait per ready branch; the one clicked is the species
+//   F7  (8c part 2) Bag opens EXP Bag and Items Bag; the Items Bag lists what was bought; a fatigue item dragged on a
+//       tired copy cuts its share and spends one, on a rested copy it is refused and kept
+//   Q5  (8c part 2) an evolution item dropped on a Pokemon opens its Evolve ask, or is refused naming the item; the item
+//       dropped decides between two routes to one species (either Pot)
 // The DOM it reads (named in the 8b build plan): [data-action="evolve"] in the detail panel, .tm-ready-mark on a slot
 // or grid portrait, .evo-sequence while the sequence plays, .evo-branch-popup with [data-branch="<dex>"] portraits.
 // Fails on any page error or console error; the known file:// font noise is a note.
@@ -36,7 +40,19 @@ const ok = (c, m) => {
   console.log((c ? 'ok    ' : 'FAIL  ') + m);
   if (!c) fail++;
 };
-const DEX = { bulbasaur: 1, ivysaur: 2, kadabra: 64, alakazam: 65, applin: 840, flapple: 841, appletun: 842 };
+const DEX = {
+  bulbasaur: 1,
+  ivysaur: 2,
+  kadabra: 64,
+  alakazam: 65,
+  onix: 95,
+  steelix: 208,
+  applin: 840,
+  flapple: 841,
+  appletun: 842,
+  sinistea: 854,
+  polteageist: 855,
+};
 const SEQUENCE_WAIT_MS = 6000; // longer than any evolve sequence the rulings allow (about 2 to 3 s)
 
 async function main() {
@@ -66,7 +82,7 @@ async function main() {
       const t = document.getElementById('tap-start');
       if (t && !t.classList.contains('hidden')) t.click();
       const s = G.DB.save;
-      const ours = [dex.bulbasaur, dex.kadabra, dex.applin];
+      const ours = [dex.bulbasaur, dex.kadabra, dex.applin, dex.onix, dex.sinistea];
       s.box = (s.box || []).filter((c) => !ours.includes(c.d));
       const make = (d, level) => {
         const rec = G.Copies.add(s, { dex: d, from: 'debug' });
@@ -74,13 +90,20 @@ async function main() {
         if (xp) rec.c = xp;
         return G.Copies.longId(rec.u);
       };
-      const ids = { bulbasaur: make(dex.bulbasaur, 15), kadabra: make(dex.kadabra, 30), applin: make(dex.applin, 1) };
+      const ids = {
+        bulbasaur: make(dex.bulbasaur, 15),
+        kadabra: make(dex.kadabra, 30),
+        applin: make(dex.applin, 1),
+        onix: make(dex.onix, 10),
+        sinistea: make(dex.sinistea, 10),
+      };
+      G.Copies.setFatigue(s, ids.kadabra, 0.5); // part 2: a tired copy for the Items Bag
       s.team = [
         { dex: dex.bulbasaur, shiny: false, uid: ids.bulbasaur },
         { dex: dex.kadabra, shiny: false, uid: ids.kadabra },
         { dex: dex.applin, shiny: false, uid: ids.applin },
-        null,
-        null,
+        { dex: dex.onix, shiny: false, uid: ids.onix },
+        { dex: dex.sinistea, shiny: false, uid: ids.sinistea },
         null,
       ];
       s.evoItems = { tartapple: 1, sweetapple: 1 };
@@ -218,6 +241,96 @@ async function main() {
   ok((await speciesOf(uids.applin)) === DEX.appletun, 'the portrait clicked is the species');
   const apples = await page.evaluate(() => G.DB.save.evoItems);
   ok(!apples.sweetapple && apples.tartapple === 1, 'only the Sweet Apple was spent');
+
+  // ---- part 2 (F7, Q5): the bag menu and the Items Bag, an inventory of what was bought ----
+  await page.evaluate(() => {
+    const s = G.DB.save;
+    s.fatigueItems = { moomoomilk: 2 };
+    s.evoItems = { metalcoat: 1, pokemonboxlink: 1, chippedpot: 1, crackedpot: 1, lovesweet: 1 };
+    window.__toasts.length = 0;
+  });
+  await page.click('[data-cursor-id="bag"]');
+  await sleep(250);
+  const bagRows = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-cursor-id^="bag-"]')].map((row) => row.dataset.cursorId)
+  );
+  ok(
+    bagRows.includes('bag-exp') && bagRows.includes('bag-items'),
+    'Bag opens a list with EXP Bag and Items Bag (' + bagRows.join(',') + ')'
+  );
+  await page.click('[data-cursor-id="bag-items"]');
+  await sleep(250);
+  const itemRows = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('[data-cursor-id^="bagitem-"]')].map((row) => ({
+        id: row.dataset.cursorId.slice('bagitem-'.length),
+        count: +(row.querySelector('.tm-candy-count') || {}).textContent,
+      }))
+    );
+  const rows = await itemRows();
+  const countOf = (list, id) => (list.find((row) => row.id === id) || { count: null }).count;
+  ok(
+    rows.map((row) => row.id).join(',') === 'moomoomilk,pokemonboxlink,metalcoat,lovesweet,chippedpot,crackedpot',
+    'the Items Bag lists what was bought, fatigue items first, then the Shop order (' +
+      rows.map((row) => row.id).join(',') +
+      ')'
+  );
+  ok(countOf(rows, 'moomoomilk') === 2 && countOf(rows, 'metalcoat') === 1, 'each row shows its count');
+  if (shotDir) await page.screenshot({ path: path.join(shotDir, 'items-bag.png') });
+  const fatigueOf = (uid) => page.evaluate((id) => G.Copies.get(G.DB.save, id).fatigue, uid);
+  // a drag from the row onto Kadabra's slot
+  const from = await page.locator('[data-cursor-id="bagitem-moomoomilk"]').boundingBox(),
+    to = await page.locator('.tm-slot[data-cursor-id="slot-1"]').boundingBox();
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + from.width / 2 + 20, from.y + from.height / 2, { steps: 4 });
+  await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await sleep(300);
+  ok(Math.abs((await fatigueOf(uids.kadabra)) - 0.4) < 0.0001, 'Moomoo Milk dragged onto Kadabra at 50%: fatigue 40%');
+  ok((await page.evaluate(() => G.DB.save.fatigueItems.moomoomilk)) === 1, 'one Moomoo Milk was spent');
+  const give = async (item, slot) => {
+    await page.click(`[data-cursor-id="bagitem-${item}"]`, { modifiers: ['Control'] });
+    await sleep(150);
+    await page.click(`.tm-slot[data-cursor-id="slot-${slot}"]`);
+    await sleep(300);
+  };
+  await page.evaluate(() => (window.__toasts.length = 0));
+  await give('moomoomilk', 0);
+  ok(
+    (await page.evaluate(() => window.__toasts.some((t) => /not tired/.test(t)))) &&
+      (await page.evaluate(() => G.DB.save.fatigueItems.moomoomilk)) === 1,
+    'a Moomoo Milk on Ivysaur at 0% is refused and kept'
+  );
+  // Q5: an evolution item dropped on a Pokemon
+  await give('metalcoat', 3);
+  ok(await askOpen(), 'the Metal Coat on Onix opens the Evolve ask');
+  const onixAsk = await askText();
+  ok(
+    /Steelix/.test(onixAsk) && /Metal Coat/.test(onixAsk) && /Box Link/.test(onixAsk),
+    'the ask names Steelix and both items'
+  );
+  await page.click('#ask-no');
+  await sleep(300);
+  ok(
+    (await speciesOf(uids.onix)) === DEX.onix &&
+      (await page.evaluate(() => G.DB.save.evoItems.metalcoat === 1 && G.DB.save.evoItems.pokemonboxlink === 1)),
+    'Cancel spends nothing'
+  );
+  await page.evaluate(() => (window.__toasts.length = 0));
+  await give('lovesweet', 3);
+  ok(
+    await page.evaluate(() => window.__toasts.some((t) => /does not evolve with a Love Sweet/.test(t))),
+    'a Love Sweet on Onix is refused, naming the item'
+  );
+  ok(!(await page.evaluate(() => G.UI.isOpen('scr-ask'))), 'and asks nothing');
+  await give('chippedpot', 4);
+  ok(await askOpen(), 'the Chipped Pot on Sinistea opens the Evolve ask');
+  await page.click('#ask-ok');
+  await sleep(SEQUENCE_WAIT_MS);
+  const pots = await page.evaluate(() => G.DB.save.evoItems);
+  ok((await speciesOf(uids.sinistea)) === DEX.polteageist, 'Sinistea evolved into Polteageist');
+  ok(!pots.chippedpot && pots.crackedpot === 1, 'the Chipped Pot was spent, the Cracked Pot kept');
 
   ok(!errs.length, 'no console or page errors' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   if (notes.length) console.log('note  known file:// font noise (not a failure): ' + notes.length + ' line(s)');

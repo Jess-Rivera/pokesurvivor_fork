@@ -127,6 +127,13 @@ G.Tokens = (() => {
         ['keyItems.light', '#B788E6', 'The EXP Bag (the Key Items pocket colours), highlight'],
         ['keyItems.base', '#9048D8', 'The EXP Bag (the Key Items pocket colours)'],
         ['keyItems.dark', '#5E2F8C', 'The EXP Bag (the Key Items pocket colours), shade'],
+        [
+          'pocketItems.light',
+          '#D89DB7',
+          'The Team Items Pocket and the Items Bag (the Items pocket colours), highlight',
+        ],
+        ['pocketItems.base', '#C86890', 'The Team Items Pocket and the Items Bag (the Items pocket colours)'],
+        ['pocketItems.dark', '#82445E', 'The Team Items Pocket and the Items Bag (the Items pocket colours), shade'],
       ],
     },
     {

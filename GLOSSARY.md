@@ -144,6 +144,11 @@ _Avoid_: using "host" for the combat classes
 
 Rule: docs/proposals/host-model-audit.md
 
+**Items Bag**:
+The Team menu's inventory of what was bought in the Shop to use on a Pokemon (fatigue items, then evolution items), opened from the Bag button beside the EXP Bag. A fatigue item dropped on a copy lowers its fatigue; an evolution item starts that copy's Evolve.
+
+Rule: decision 2026-11-29-139-8c-opening-rulings (D4, R7)
+
 **Leader principle**:
 A leader is treated as just another player's team, controlled by AI. Anything a player can have, a leader can have, and every difference is hand authored per gym, never a hidden built-in rule.
 

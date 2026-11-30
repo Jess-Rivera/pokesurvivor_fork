@@ -95,7 +95,7 @@ G.GachaUI = (() => {
   POCKET.buyWidth = POCKET.buyArtWidth * BUTTON.artPixel; // 228
   // the pockets' colours (docs/UI-PALETTES.md "Berries pocket" and "Items pocket" ramps; the mockup's #303030 body)
   const BERRY_POCKET_RIM = { light: '#6ec188', base: '#20a048', dark: '#15682f' },
-    TEAM_ITEM_POCKET_RIM = { light: '#d89db7', base: '#c86890', dark: '#82445e' },
+    TEAM_ITEM_POCKET_RIM = G.Tokens.ramp('color.rim.pocketItems'),
     POCKET_BODY = '#303030';
   // the Team Items pane (149c), in pane pixels: the sale side (the kit's item cards) on the left, the owned panel on the
   // right. This pane reaches 86 px lower than the others (css/bw-shop.css .shop-pane-fixed), to the bottom of Inventory
@@ -133,10 +133,36 @@ G.GachaUI = (() => {
     POCKET_FULL = 'All belt slots are full.';
   const SALE_ID = 'sale-', // cursor ids: a card's Buy, an owned square, the two search bars
     OWNED_ID = 'own-',
-    EVO_SALE_ID = 'evo-sale-', // #140: an evolution item's Buy and owned square (Metal Coat is a team item too)
-    EVO_OWNED_ID = 'evo-own-',
     SALE_SEARCH = 'search-sale',
     OWNED_SEARCH = 'search-owned';
+  // The items bought by count (#140 evolution items, #139 8c fatigue items), each kind under its own heading after the
+  // team items, always for sale. saleId and ownedId start the cursor ids of a Buy and an owned square (Metal Coat is a
+  // team item too, so the kinds keep their own).
+  const COUNTED = Object.freeze([
+    {
+      key: 'evo',
+      store: G.EvoItems,
+      heading: 'Evolution Items',
+      title: 'Buy evolution item',
+      priceOf: () => G.EvoItems.PRICE,
+      saleId: 'evo-sale-',
+      ownedId: 'evo-own-',
+    },
+    {
+      key: 'fatigue',
+      store: G.FatigueItems,
+      heading: 'Fatigue Items',
+      title: 'Buy fatigue item',
+      priceOf: (item) => item.price,
+      saleId: 'fatigue-sale-',
+      ownedId: 'fatigue-own-',
+    },
+  ]);
+  /** The counted kind and item id a cursor id names, through the kind's `prefix` ('saleId' or 'ownedId'), or null. */
+  function countedAt(cursorId, prefix) {
+    const kind = COUNTED.find((entry) => cursorId.startsWith(entry[prefix]));
+    return kind ? { kind, id: cursorId.slice(kind[prefix].length) } : null;
+  }
 
   // ---------- state ----------
   const tab = signal(OPENING_TAB);
@@ -154,12 +180,11 @@ G.GachaUI = (() => {
     press,
     escape: () => (tab.value === 'tms' && tmsPane.escape()) || (tab.value === 'balls' && ballsPane.escape()) || close(),
     keys: { q: () => stepTab(-1), e: () => stepTab(1) },
-    tipFor: (id) =>
-      id.startsWith(OWNED_ID)
-        ? itemTip(G.Items.BY[id.slice(OWNED_ID.length)])
-        : id.startsWith(EVO_OWNED_ID)
-          ? itemTip(evoCardItem(G.EvoItems.BY[id.slice(EVO_OWNED_ID.length)]))
-          : null,
+    tipFor: (id) => {
+      if (id.startsWith(OWNED_ID)) return itemTip(G.Items.BY[id.slice(OWNED_ID.length)]);
+      const counted = countedAt(id, 'ownedId');
+      return counted ? itemTip(countedCardItem(counted.kind.store.BY[counted.id])) : null;
+    },
     tipPlace: OWNED_TIP_PLACE,
   });
   // the TMs tab (149f) keeps its own state and draws itself; it reaches the cursor and redraws the Shop through these
@@ -178,10 +203,10 @@ G.GachaUI = (() => {
       return [
         SALE_SEARCH,
         ...view.forSale.map((item) => SALE_ID + item.id),
-        ...view.evoForSale.map((item) => EVO_SALE_ID + item.id),
+        ...view.counted.flatMap(({ kind, forSale }) => forSale.map((item) => kind.saleId + item.id)),
         OWNED_SEARCH,
         ...view.owned.map((item) => OWNED_ID + item.id),
-        ...view.evoOwned.map(({ item }) => EVO_OWNED_ID + item.id),
+        ...view.counted.flatMap(({ kind, owned }) => owned.map(({ item }) => kind.ownedId + item.id)),
         'inventory',
         'exit',
       ];
@@ -246,7 +271,8 @@ G.GachaUI = (() => {
     if (tab.value === 'tms' && tmsPane.press(at)) return;
     if (at === SALE_SEARCH || at === OWNED_SEARCH) return cursor.elementOf(at).querySelector('input').focus(); // type; Enter or Esc gives the keys back
     if (at.startsWith(SALE_ID)) return buyItem(at.slice(SALE_ID.length));
-    if (at.startsWith(EVO_SALE_ID)) return buyEvoItem(at.slice(EVO_SALE_ID.length));
+    const counted = countedAt(at, 'saleId');
+    if (counted) return buyCountedItem(counted.kind, counted.id);
     const pocket = pockets().find((entry) => entry.id === at);
     if (pocket) pocket.buy(); // a refusing Buy never gets here: the cursor's Enter refuses it (the kit)
   }
@@ -335,19 +361,18 @@ G.GachaUI = (() => {
   function itemTip(item) {
     return { name: item.name, lines: [item.desc], variant: 'item' };
   }
-  /** An evolution item (G.EvoItems) in the card's and tooltip's shape: its line is the description. */
-  function evoCardItem(item) {
+  /** A counted item (G.EvoItems, G.FatigueItems) in the card's and tooltip's shape: its line is the description. */
+  function countedCardItem(item) {
     return { id: item.id, name: item.name, icon: item.icon, desc: item.line };
   }
   /**
-   * What the pane shows now: the team items for sale and owned, then the evolution items (#140: always for sale, owned
-   * as { item, count }), each list narrowed by its search bar; the two prices.
+   * What the pane shows now: the team items for sale and owned, then each counted kind (always for sale, owned as
+   * { item, count }), each list narrowed by its search bar; the team item price.
    */
   function teamItemsView() {
     const save = G.DB.save,
-      price = G.Items.TEAM_ITEM_PRICE,
-      evoPrice = G.EvoItems.PRICE;
-    if (!save) return { anyForSale: false, forSale: [], owned: [], evoForSale: [], evoOwned: [], price, evoPrice };
+      price = G.Items.TEAM_ITEM_PRICE;
+    if (!save) return { anyForSale: false, forSale: [], owned: [], counted: [], price };
     const teamItems = G.Items.LIST.filter((item) => item.tier === 'run');
     const notOwned = teamItems.filter((item) => !G.Items.unlocked(save, item.id));
     const ownedQueryHas = nameHas(ownedQuery.value);
@@ -355,29 +380,33 @@ G.GachaUI = (() => {
       anyForSale: notOwned.length > 0,
       forSale: notOwned.filter(nameHas(saleQuery.value)),
       owned: teamItems.filter((item) => G.Items.unlocked(save, item.id)).filter(ownedQueryHas),
-      evoForSale: G.EvoItems.LIST.filter(nameHas(saleQuery.value)),
-      evoOwned: G.EvoItems.owned(save).filter(({ item }) => ownedQueryHas(item)),
+      counted: COUNTED.map((kind) => ({
+        kind,
+        forSale: kind.store.LIST.filter(nameHas(saleQuery.value)),
+        owned: kind.store.owned(save).filter(({ item }) => ownedQueryHas(item)),
+      })),
       price,
       canAfford: save.coins >= price,
-      evoPrice,
-      canAffordEvo: save.coins >= evoPrice,
     };
   }
 
   /**
-   * The owned panel's squares: owned team items four across, then owned evolution items with their counts (#140), then
-   * dimmed empties filling out at least the visible rows.
+   * The owned panel's squares: owned team items four across, then each counted kind's owned items with their counts,
+   * then dimmed empties filling out at least the visible rows.
    */
-  function ownedSlots(owned, evoOwned, at) {
+  function ownedSlots(owned, counted, at) {
     const entries = [
       ...owned.map((item) => ({ cursorId: OWNED_ID + item.id, key: item.id, tipItem: item })),
-      ...evoOwned.map(({ item, count }) => ({
-        cursorId: EVO_OWNED_ID + item.id,
-        key: EVO_OWNED_ID + item.id,
-        tipItem: evoCardItem(item),
-        evoId: item.id,
-        count,
-      })),
+      ...counted.flatMap(({ kind, owned: countedOwned }) =>
+        countedOwned.map(({ item, count }) => ({
+          cursorId: kind.ownedId + item.id,
+          key: kind.ownedId + item.id,
+          tipItem: countedCardItem(item),
+          kindKey: kind.key,
+          itemId: item.id,
+          count,
+        }))
+      ),
     ];
     const rows = Math.max(OWNED.visibleRows, Math.ceil(entries.length / OWNED.columns));
     return Array.from({ length: rows * OWNED.columns }, (_, index) => {
@@ -385,8 +414,8 @@ G.GachaUI = (() => {
       return entry ? ownedSlot(entry, at) : { key: 'empty-' + index, icon: null, locked: true };
     });
   }
-  /** One owned square: its icon, the cursor's id and hover, its tooltip, and an evolution item's count. */
-  function ownedSlot({ cursorId, key, tipItem, evoId, count }, at) {
+  /** One owned square: its icon, the cursor's id and hover, its tooltip, and a counted item's count. */
+  function ownedSlot({ cursorId, key, tipItem, kindKey, itemId, count }, at) {
     const tip = tooltipHandlers(itemTip(tipItem), OWNED_TIP_PLACE);
     return {
       key,
@@ -395,7 +424,7 @@ G.GachaUI = (() => {
       attrs: {
         'data-cursor-id': cursorId,
         'data-cursor-area': 'owned',
-        ...(evoId ? { 'data-evo-item': evoId } : {}),
+        ...(kindKey ? { [`data-${kindKey}-item`]: itemId } : {}),
         onMouseEnter: (event) => {
           cursor.hover(cursorId);
           tip.onMouseEnter(event);
@@ -412,13 +441,35 @@ G.GachaUI = (() => {
     };
   }
 
+  /** One counted kind's heading and cards on the sale side (none while the search matches none of them). */
+  function countedCards(kind, forSale) {
+    if (!forSale.length) return null;
+    const coins = G.DB.save.coins;
+    return html`<div class="hud-text shop-evo-heading shop-grid-row">${kind.heading}</div>
+      ${forSale.map(
+        (item) =>
+          html`<${ItemCard}
+            key=${kind.saleId + item.id}
+            cursor=${cursor}
+            item=${countedCardItem(item)}
+            className="shop-evo-card"
+            buttonId=${kind.saleId + item.id}
+            buttonLabel=${'Buy ' + shortPrice(kind.priceOf(item))}
+            refusal=${coins >= kind.priceOf(item) ? null : UNAFFORDABLE}
+            onPress=${() => buyCountedItem(kind, item.id)}
+            area="sale"
+          />`
+      )}`;
+  }
+
   function TeamItemsPane() {
     saveTick.value; // redraw after a purchase or a coin change
     if (!G.DB.save) return null;
     const view = teamItemsView(),
       at = cursor.cursorOn();
-    // the evolution items are always for sale (#140), so the line shows only when the search matches nothing
-    const emptyLine = view.forSale.length || view.evoForSale.length ? null : 'No item matches.';
+    // the counted items are always for sale, so the line shows only when the search matches nothing
+    const emptyLine =
+      view.forSale.length || view.counted.some(({ forSale }) => forSale.length) ? null : 'No item matches.';
     const teamItemsLine = !view.anyForSale && !saleQuery.value.trim() ? 'You own every team item.' : null;
     return html`<div class="shop-items-pane">
       <div class="shop-sale" style=${{ left: px(CURSOR_ROOM), top: px(CURSOR_ROOM), width: px(SALE.width) }}>
@@ -459,25 +510,7 @@ G.GachaUI = (() => {
                 />`
             )}
             ${teamItemsLine ? html`<div class="hud-text shop-empty shop-grid-row">${teamItemsLine}</div>` : null}
-            ${
-              view.evoForSale.length
-                ? html`<div class="hud-text shop-evo-heading shop-grid-row">Evolution Items</div>`
-                : null
-            }
-            ${view.evoForSale.map(
-              (item) =>
-                html`<${ItemCard}
-                  key=${EVO_SALE_ID + item.id}
-                  cursor=${cursor}
-                  item=${evoCardItem(item)}
-                  className="shop-evo-card"
-                  buttonId=${EVO_SALE_ID + item.id}
-                  buttonLabel=${'Buy ' + shortPrice(view.evoPrice)}
-                  refusal=${view.canAffordEvo ? null : UNAFFORDABLE}
-                  onPress=${() => buyEvoItem(item.id)}
-                  area="sale"
-                />`
-            )}
+            ${view.counted.map(({ kind, forSale }) => countedCards(kind, forSale))}
           </div>
           ${emptyLine ? html`<div class="hud-text shop-empty">${emptyLine}</div>` : null}
         </${ScrollBox}>
@@ -505,7 +538,7 @@ G.GachaUI = (() => {
         >
           <div class="shop-owned-room" style=${{ padding: px(CURSOR_ROOM) }}>
             <${ItemGrid}
-              slots=${ownedSlots(view.owned, view.evoOwned, at)}
+              slots=${ownedSlots(view.owned, view.counted, at)}
             artSize=${OWNED.artSize}
             columns=${OWNED.columns}
             tipPlace=${OWNED_TIP_PLACE}
@@ -541,19 +574,19 @@ G.GachaUI = (() => {
     refresh();
   }
 
-  /** Buy one evolution item (#140): asks first, then saves and redraws; its card stays for sale (a count). */
-  async function buyEvoItem(id) {
-    const item = G.EvoItems.BY[id],
-      price = G.EvoItems.PRICE;
+  /** Buy one counted item (an evolution or fatigue item): asks first, then saves and redraws; its card stays for sale. */
+  async function buyCountedItem(kind, id) {
+    const item = kind.store.BY[id],
+      price = kind.priceOf(item);
     const yes = await G.UI.ask(`Spend ${fmt(price)} PokéCoins on one ${item.name}?`, {
-      title: 'Buy evolution item',
+      title: kind.title,
       ok: 'Buy',
       intent: 'positive', // a purchase: it opens on Buy, as a team item's does
       note: `You will have ${fmt(Math.max(0, G.DB.save.coins - price))} left.`,
     });
     if (!yes) return;
     const readyBefore = G.Evolution.readyUids(G.DB.save), // #139 8b: the toast names a copy the item made ready
-      result = G.EvoItems.buy(G.DB.save, id);
+      result = kind.store.buy(G.DB.save, id);
     if (!result.ok) {
       G.Audio.sfx('error');
       G.UI.toast(result.error === 'poor' ? UNAFFORDABLE : 'You cannot buy that');

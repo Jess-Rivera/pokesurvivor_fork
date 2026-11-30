@@ -783,6 +783,7 @@ G.Copies = (() => {
     setSpecies,
     setFriendship,
     setFatigue,
+    FATIGUE_UNITS,
     setCaughtIn,
     linkTeam,
     clean,

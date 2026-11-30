@@ -230,3 +230,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Tests: friendship-harness F1 to F6, F10, F11; evolve-harness F8; friendship-mutate 32/32; keep-sell check 12 updated.
 - Decided: clamping lives only in the G.Copies setters (mutation run showed the duplicates were dead weight).
 - Broke: nothing; check.js passes, four smokes pass, Jess feel-tested. Stopped at: the part 2 plan.
+
+## 2026-11-30 (home, Claude Code): #139 8c part 2 built (fatigue items, Bag menu, Items Bag)
+- Changed: G.FatigueItems (Moomoo Milk, Lava Cookie, Old Gateau; save.fatigueItems); the Bag button opens EXP Bag or
+  Items Bag (menu-team-bag.js, two pockets on one input engine); the Items Bag is an inventory of fatigue and evolution
+  items; an evolution item dropped on a Pokemon runs its Evolve (pressWithItem); Shop Fatigue Items heading; token
+  color.rim.pocketItems replaces the Shop's hard-coded Items pocket rim.
+- Decided (Jess): inventory bag, Shift takes 10 like candy, Items pocket rim, own Shop heading, evolution items usable.
+- Tests: friendship-harness F7, friendship-mutate 48/48, smoke-evolve bag block. Broke: nothing; check.js passes.
+- Stopped at: Jess's feel-test of part 2, then the part 3 plan.

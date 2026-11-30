@@ -9,7 +9,8 @@
  *   leaving to the Main Menu, or to whoever opened it with onLeave (the keep-or-sell list's Make Room, #146)
  *   layout  the bars are a fixed size in real pixels; the team column is on the left, the detail panel on the right, and
  *           the grid takes the room between them. A window too small for that scales the panels down, never the bars
- *   candy   Level Up (Shift: +10) and the EXP Bag's candy, put on a slot, a portrait or the detail panel (#139 Part F)
+ *   bag     Level Up (Shift: +10); the Bag button's EXP Bag (candy) and Items Bag (fatigue and evolution items, #139 8c),
+ *           what they hold put on a slot, a portrait or the detail panel (#139 Part F)
  *   upgrade a slot's Upgrade opens the Upgrade popup for that copy (#97, js/ui/menu-upgrades.js); inside it, the arrows,
  *           Q and E, and 1 to 6 switch to another caught team member
  *   mouse   click selects; double-click puts the Pokemon in the highlighted slot; drag onto a slot, the grid or a box tab;
@@ -22,7 +23,7 @@ G.MenuTeam = (() => {
     windowKit = G.MenuWindowKit,
     stage = document.querySelector('#scr-roster .tm-stage'),
     mosaicHost = document.querySelector('#scr-roster .tm-mosaic'),
-    parts = [G.MenuTeamSlots, G.MenuTeamGrid, G.MenuTeamDetail, G.MenuTeamExpBag, G.MenuUpgrades, G.MenuTeamEvolve];
+    parts = [G.MenuTeamSlots, G.MenuTeamGrid, G.MenuTeamDetail, G.MenuTeamBag, G.MenuUpgrades, G.MenuTeamEvolve];
   if (!overlay || !overlay.ready || !windowKit.ready || !stage || !parts.every((part) => part.ready)) {
     console.warn('[Team] the HUD kit or the UI library did not load: the Team menu cannot open');
     return { init() {}, open() {}, roster: () => [] };
@@ -33,7 +34,7 @@ G.MenuTeam = (() => {
   const { CursorBar, useRingTravel } = G.Lib.Cursor;
   const Draft = G.TeamDraft,
     List = G.TeamList,
-    ExpBag = G.MenuTeamExpBag,
+    Bag = G.MenuTeamBag,
     { coinText } = G.MenuTeamSell;
 
   // ---------- sizes and places (stage pixels) ----------
@@ -45,9 +46,9 @@ G.MenuTeam = (() => {
     COLUMN_LEAST = 762, // the six slots at their closest
     DETAIL = { width: 549, right: 20, gap: 8, leastHeight: 856 },
     BOX = { left: 404, gapRight: 16, finderGap: 24, finderHeight: 57, leastWidth: 810, fullWidth: 931 },
-    ROW = { height: 44, above: 11, below: 12, tabWidth: 88, sellFont: 12, expBagFont: 12 },
-    ROW_LEAST = { sell: 150, sellGap: 8, tabGap: 2, expBag: 104 }, // at the least grid width
-    ROW_FULL = { sell: 174, sellGap: 16, tabGap: 6, expBag: 170 }, // from the full grid width on
+    ROW = { height: 44, above: 11, below: 12, tabWidth: 88, sellFont: 12, bagFont: 12 },
+    ROW_LEAST = { sell: 150, sellGap: 8, tabGap: 2, bag: 104 }, // at the least grid width
+    ROW_FULL = { sell: 174, sellGap: 16, tabGap: 6, bag: 170 }, // from the full grid width on
     GHOST = { size: 56 };
   const SLOT_ID = 'slot-',
     COPY_ID = 'copy-',
@@ -100,8 +101,8 @@ G.MenuTeam = (() => {
         tabsLeft: BOX.left + sized('sell') + sized('sellGap'),
         tabWidth: ROW.tabWidth,
         tabGap: sized('tabGap'),
-        expBagLeft: BOX.left + boxWidth - sized('expBag'),
-        expBagWidth: sized('expBag'),
+        bagLeft: BOX.left + boxWidth - sized('bag'),
+        bagWidth: sized('bag'),
       },
       slopeLeft: detailLeft * scale,
       slopeRight: detailLeft * scale + STEP_WIDTH,
@@ -249,7 +250,7 @@ G.MenuTeam = (() => {
   const uidOfCell = (id) => (id.startsWith(COPY_ID) ? id.slice(COPY_ID.length) : null);
 
   // ---------- candy (#139 Part F) ----------
-  const bag = ExpBag.create({
+  const bag = Bag.create({
     isLifting: () => !!state.held,
     isRenaming: () => state.renaming,
     sell: () => sell,
@@ -262,7 +263,9 @@ G.MenuTeam = (() => {
       playBursts(levels, species.types[0]);
       saved();
     },
-    closed: () => cursor.moveTo('expbag'),
+    /** An evolution item from the Items Bag (#139 8c part 2): that copy's Evolve, over the evolutions it is for. */
+    evolveWith: (uid, itemId) => evolve.pressWithItem(uid, itemId),
+    closed: () => cursor.moveTo('bag'),
     targetAt: candyTargetAt,
     redraw,
   });
@@ -565,11 +568,12 @@ G.MenuTeam = (() => {
     if (evolve.isOpen()) return evolve.items();
     if (state.movesOpen) return G.MenuTeamDetail.movesItems(G.DEX_BY[state.selected.dex]);
     if (state.openList) return [state.openList, ...G.MenuTeamGrid.ROWS_OF[state.openList](menu).map((row) => row.id)];
+    if (bag.listOpen()) return [...bag.items(), 'bag'];
     const places = [...slotIds, ...shownNow().ids, ...G.MenuTeamGrid.tabs().map((tab) => tab.id)];
     if (state.held) return places;
-    const rows = bag.isOpen() ? ExpBag.items() : [];
+    const rows = bag.items();
     if (bag.inHand()) return [...places, ...rows];
-    const bottom = ['sell', 'expbag', 'revert', 'back'];
+    const bottom = ['sell', 'bag', 'revert', 'back'];
     return ['search', 'filter', 'sort', ...places, ...rows, ...memberItems(), ...detailItems(), ...bottom];
   }
   /** Enter or Space on the item under the cursor. */
@@ -585,7 +589,7 @@ G.MenuTeam = (() => {
     if (id.startsWith(COPY_ID) || id.startsWith(DEX_ID)) return pressCell(id);
     const tab = G.MenuTeamGrid.tabs().find((entry) => entry.id === id);
     if (tab) return pressTab(tab);
-    if (ExpBag.sizeOf(id)) return bag.press(ExpBag.sizeOf(id));
+    if (bag.owns(id)) return bag.press(id);
     if (id.startsWith(LEVEL_UP_ID)) return bag.levelUp(state.draft.team[+id.slice(LEVEL_UP_ID.length)].uid);
     const mark = MARK_ID.exec(id);
     if (mark) return toggleMark(state.draft.team[+mark[2]].uid, mark[1]);
@@ -615,7 +619,7 @@ G.MenuTeam = (() => {
     'moves-close': closeMoves,
     evolve: () => evolve.press(state.selected.uid),
     sell: pressSell,
-    expbag: bag.toggle,
+    bag: bag.toggle,
     revert,
     back,
   };
@@ -680,7 +684,7 @@ G.MenuTeam = (() => {
   const hasBar = (id) =>
     !!id &&
     (id.startsWith(SLOT_ID) ||
-      !!ExpBag.sizeOf(id) ||
+      Bag.isRowId(id) ||
       MARK_ID.test(id) ||
       ['rename', 'detail-favorite', 'detail-lock'].includes(id));
   function BarTravel({ at }) {
@@ -712,7 +716,14 @@ G.MenuTeam = (() => {
     tab: watched(() => state.tab),
     held: watched(() => state.held),
     selected: watched(() => state.selected),
-    bag: { ...bag, inHand: watched(bag.inHand), isOpen: watched(bag.isOpen), refusal: watchedRefusal },
+    bag: {
+      ...bag,
+      inHand: watched(bag.inHand),
+      isOpen: watched(bag.isOpen),
+      listOpen: watched(bag.listOpen),
+      pocket: watched(bag.pocket),
+      refusal: watchedRefusal,
+    },
     evolve: { ...evolve, popup: watched(evolve.popup), playing: watched(evolve.playing) },
     filter: watched(() => state.filter),
     openList: watched(() => state.openList),
@@ -885,17 +896,17 @@ G.MenuTeam = (() => {
         />
         <${G.MenuTeamGrid.Tabs} menu=${menu} />
         <${FrameButton}
-          id="expbag"
-          label="EXP Bag"
-          width=${row.expBagWidth}
+          id="bag"
+          label="Bag"
+          width=${row.bagWidth}
           height=${ROW.height}
-          fontSize=${ROW.expBagFont}
+          fontSize=${ROW.bagFont}
           held=${bag.isOpen()}
           onPress=${bag.toggle}
-          style=${{ left: px(row.expBagLeft), top: px(row.top) }}
+          style=${{ left: px(row.bagLeft), top: px(row.top) }}
         />
         <${G.MenuTeamDetail.Detail} menu=${menu} at=${byKeys} />
-        <${ExpBag.Popup} menu=${menu} />
+        <${Bag.Popup} menu=${menu} at=${byKeys} />
         <${G.MenuTeamGrid.OpenList} menu=${menu} at=${byKeys} />
         <${G.MenuTeamDetail.MovesPopup} menu=${menu} at=${byKeys} />
         <${G.MenuUpgrades.Popup} menu=${menu} />
@@ -903,7 +914,7 @@ G.MenuTeam = (() => {
         <${G.MenuTeamEvolve.Sequence} menu=${menu} />
       </div>
       <${Ghost} at=${at} />
-      <${ExpBag.Ghost} menu=${menu} at=${at} stage=${stage} />
+      <${Bag.Ghost} menu=${menu} at=${at} stage=${stage} />
       <${cursor.CursorTip} />`;
   }
 

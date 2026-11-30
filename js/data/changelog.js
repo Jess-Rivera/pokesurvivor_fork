@@ -7,6 +7,16 @@
  */
 G.CHANGELOG = [
   {
+    d: '2026-11-30',
+    title: ['The Items Bag', 'The Items Bag'],
+    new: [
+      [
+        "The Team menu's EXP Bag button is now Bag: it opens the EXP Bag or the new Items Bag. The Items Bag holds what you buy in the Shop to use on a Pokemon. New fatigue items (Moomoo Milk, Lava Cookie and Old Gateau) sell in the Team Items tab and take 20, 30 or 50% off a Pokemon's fatigue: drag one onto a Pokemon (Shift: up to 10). Drop an evolution item on a Pokemon to evolve it with that item.",
+        "The Team menu's EXP Bag button is now Bag: it opens the EXP Bag or the new Items Bag. The Items Bag holds what you buy in the Shop to use on a Pokemon. New fatigue items (Moomoo Milk, Lava Cookie and Old Gateau) sell in the Team Items tab and take 20, 30 or 50% off a Pokemon's fatigue: drag one onto a Pokemon (Shift: up to 10). Drop an evolution item on a Pokemon to evolve it with that item.",
+      ],
+    ],
+  },
+  {
     d: '2026-11-29',
     title: ['Evolution items and Evolve', 'Evolution items and Evolve'],
     new: [

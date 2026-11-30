@@ -1,4 +1,4 @@
-// Friendship and fatigue offline checks (#139 8c part 1; Node only), the end-goal test F1 to F6, F10 and F11. Usage from
+// Friendship and fatigue offline checks (#139 8c parts 1 and 2; Node only), the end-goal test F1 to F7, F10, F11. Usage from
 // the repo root:  node docs/proposals/friendship-harness.js .
 // Written first, before the build (red until js/systems/friendship.js exists). It loads the real data files, copies.js,
 // db.js (a guest save, never stored), catch.js and friendship.js. Expected outcomes are hand derived from decision
@@ -20,6 +20,7 @@ const SRC = {
   'js/systems/catch.js': 'FRIEND_CATCH',
   'js/core/db.js': 'FRIEND_DB',
   'js/game.js': 'FRIEND_GAME',
+  'js/systems/fatigue-items.js': 'FRIEND_FATIGUE_ITEMS',
 };
 const read = (p) => fs.readFileSync((SRC[p] && process.env[SRC[p]]) || R + '/' + p, 'utf8');
 const load = (p) => vm.runInThisContext(read(p), { filename: p });
@@ -315,6 +316,115 @@ function runOne(save, uid, minutes) {
   if (copy(edited, low).fatigue !== 0 || copy(edited, junk).fatigue !== 0) bad('F11 a negative or non-number fatigue is not 0');
   if (copy(edited, junk).caughtIn !== null || copy(edited, unknown).caughtIn !== null) bad('F11 a bad ball id is kept');
   console.log('F11: missing or hand-edited fatigue and ball fields read as safe defaults');
+}
+
+// ---------- F7 fatigue items (part 2): each cuts its share of current fatigue, spends one, never reaches 0 ----------
+// Rules: decision 2026-11-29-139-8c-friendship-fatigue-model (Moomoo Milk 20%, Lava Cookie 30%, Old Gateau 50% of
+// current fatigue, never 0; prices 1,000 / 2,000 / 4,000) and part 2's plan (Shift uses up to 10, one at a time, and
+// stops at the first that would not lower fatigue). Fatigue is saved in hundredths of a percent (part 1).
+// Contract: G.FatigueItems.use(save, uid, id, howMany = 1) -> { ok: true, used, before, after } or
+//   { ok: false, error: 'unknown' | 'none' | 'empty' | 'rested' }; count, buy (-> { ok, count } or error 'poor'),
+//   clean, LIST, BY, as G.EvoItems.
+{
+  try {
+    load('js/systems/fatigue-items.js');
+  } catch (e) {
+    bad('F7 js/systems/fatigue-items.js did not load: ' + e.message);
+  }
+  const Items = G.FatigueItems;
+  if (!Items || typeof Items.use !== 'function') bad('F7 G.FatigueItems.use is missing');
+  else {
+    const UNITS = 10000;
+    const SHARE = { moomoomilk: 0.2, lavacookie: 0.3, oldgateau: 0.5 };
+    const PRICE = { moomoomilk: 1000, lavacookie: 2000, oldgateau: 4000 };
+    /** One item on `units` hundredths of a percent: the share off, rounded, never below 1 from above 0. */
+    const cut = (units, share) => Math.max(1, Math.round(units * (1 - share)));
+    const unitsOf = (save, uid) => Math.round(copy(save, uid).fatigue * UNITS);
+    for (const id of Object.keys(SHARE)) {
+      if (!Items.BY[id]) {
+        bad('F7 ' + id + ' is not a fatigue item');
+        continue;
+      }
+      for (const units of [5000, 3700, 10000, 7, 3]) {
+        const save = freshSave(),
+          uid = newCopy(save, { fatigue: units / UNITS });
+        save.fatigueItems = { [id]: 1 };
+        const result = Items.use(save, uid, id),
+          want = cut(units, SHARE[id]),
+          after = unitsOf(save, uid);
+        const lowers = want < units;
+        if (lowers && (!result || !result.ok)) bad('F7 ' + id + ' at ' + units + ' was refused: ' + JSON.stringify(result));
+        if (after !== (lowers ? want : units)) bad('F7 ' + id + ' at ' + units + ' left ' + after + ', the rule gives ' + want);
+        if (Items.count(save, id) !== (lowers ? 0 : 1)) bad('F7 ' + id + ' at ' + units + ' left ' + Items.count(save, id) + ' in the bag');
+        if (lowers && result && (!near(result.before, units / UNITS) || !near(result.after, want / UNITS)))
+          bad('F7 ' + id + ' at ' + units + ': the result says ' + result.before + ' > ' + result.after);
+      }
+    }
+    // never 0 from above 0, refused at 0 and at the floor, none held, unknown id, missing copy
+    {
+      const save = freshSave(),
+        floor = newCopy(save, { fatigue: 1 / UNITS }),
+        rested = newCopy(save, { fatigue: 0 });
+      save.fatigueItems = { oldgateau: 3 };
+      const atFloor = Items.use(save, floor, 'oldgateau'),
+        atZero = Items.use(save, rested, 'oldgateau');
+      if (unitsOf(save, floor) !== 1) bad('F7 an Old Gateau took a copy at 0.01% to ' + unitsOf(save, floor));
+      if (atFloor.ok || atFloor.error !== 'rested') bad('F7 an item at the 0.01% floor is not refused as rested');
+      if (atZero.ok || atZero.error !== 'rested' || unitsOf(save, rested) !== 0) bad('F7 an item at 0% is not refused');
+      if (Items.count(save, 'oldgateau') !== 3) bad('F7 a refused item was spent');
+      const tired = newCopy(save, { fatigue: 0.5 });
+      const empty = Items.use(save, tired, 'lavacookie');
+      if (empty.ok || empty.error !== 'empty' || unitsOf(save, tired) !== 5000) bad('F7 an item not held is not refused');
+      const unknown = Items.use(save, tired, 'rarecandy');
+      if (unknown.ok || unknown.error !== 'unknown') bad('F7 an unknown item id is not refused');
+      const gone = Items.use(save, 'no-such-copy', 'oldgateau');
+      if (gone.ok || gone.error !== 'none') bad('F7 a missing copy is not refused');
+      if (Items.count(save, 'oldgateau') !== 3) bad('F7 a refused use spent an item');
+    }
+    // Shift: up to 10, one at a time, stopping at the first that would not lower fatigue
+    for (const [id, units, held] of [['oldgateau', 5, 10], ['moomoomilk', 9000, 10], ['lavacookie', 6000, 2]]) {
+      const save = freshSave(),
+        uid = newCopy(save, { fatigue: units / UNITS });
+      save.fatigueItems = { [id]: held };
+      let want = units,
+        used = 0;
+      while (used < Math.min(10, held) && cut(want, SHARE[id]) < want) {
+        want = cut(want, SHARE[id]);
+        used++;
+      }
+      const result = Items.use(save, uid, id, 10);
+      if (!result.ok || result.used !== used) bad('F7 ten ' + id + ' at ' + units + ' used ' + (result && result.used) + ', the rule uses ' + used);
+      if (unitsOf(save, uid) !== want) bad('F7 ten ' + id + ' at ' + units + ' left ' + unitsOf(save, uid) + ', the rule gives ' + want);
+      if (Items.count(save, id) !== held - used) bad('F7 ten ' + id + ' spent ' + (held - Items.count(save, id)) + ', not ' + used);
+    }
+    // the Shop: each price, too poor changes nothing
+    for (const id of Object.keys(PRICE)) {
+      const save = freshSave();
+      save.coins = PRICE[id];
+      const bought = Items.buy(save, id);
+      if (!bought.ok || save.coins !== 0 || Items.count(save, id) !== 1) bad('F7 ' + id + ' does not cost ' + PRICE[id]);
+      const poor = Items.buy(save, id);
+      if (poor.ok || poor.error !== 'poor' || Items.count(save, id) !== 1) bad('F7 buying ' + id + ' with 0 coins is not refused');
+    }
+    // the save: a new save has an empty bag, counts survive a round trip, a missing or hand-edited bag cleans up
+    {
+      if (!G.DB.save.fatigueItems || Object.keys(G.DB.save.fatigueItems).length) bad('F7 a new save has no empty fatigueItems');
+      const save = freshSave();
+      save.fatigueItems = { moomoomilk: 2, oldgateau: 1 };
+      const roundTrip = JSON.parse(JSON.stringify(save));
+      Items.clean(roundTrip);
+      if (Items.count(roundTrip, 'moomoomilk') !== 2 || Items.count(roundTrip, 'oldgateau') !== 1) bad('F7 a round trip lost item counts');
+      const missing = freshSave();
+      delete missing.fatigueItems;
+      Items.clean(missing);
+      if (!missing.fatigueItems || Items.count(missing, 'moomoomilk') !== 0) bad('F7 a save with no bag does not clean to an empty one');
+      const edited = freshSave();
+      edited.fatigueItems = { moomoomilk: -2, lavacookie: 'many', oldgateau: 2.7, rarecandy: 5 };
+      Items.clean(edited);
+      if (JSON.stringify(edited.fatigueItems) !== '{"oldgateau":2}') bad('F7 a hand-edited bag cleans to ' + JSON.stringify(edited.fatigueItems));
+    }
+    console.log('F7: fatigue items cut their share, spend one, never reach 0, stop when spent, sell at their prices');
+  }
 }
 
 if (fail) {

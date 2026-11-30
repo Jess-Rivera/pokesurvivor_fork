@@ -124,6 +124,27 @@ G.MenuTeamEvolve = (() => {
       popup = { uid, choices: ready };
       redraw();
     }
+    /**
+     * An evolution item put on copy `uid` from the Items Bag (#139 8c part 2): Evolve pressed over only the evolutions
+     * that spend that item. None spends it, or none of those is ready: refused with the reason.
+     */
+    function pressWithItem(uid, itemId) {
+      if (playing) return;
+      const copy = G.Copies.get(G.DB.save, uid),
+        using = G.Evolution.branches(G.DB.save, uid).filter((branch) => branch.spends.includes(itemId)),
+        ready = using.filter((branch) => branch.ready);
+      const refuse = (text) => {
+        G.Audio.sfx('error');
+        G.UI.toast(text);
+      };
+      if (!using.length)
+        return refuse(`${copy ? nameOf(copy) : 'That Pokemon'} does not evolve with ${withArticle(itemName(itemId))}.`);
+      if (!ready.length) return refuse(using[0].missing[0]);
+      G.Audio.sfx('click');
+      if (ready.length === 1) return confirm(uid, ready[0]);
+      popup = { uid, choices: ready };
+      redraw();
+    }
     function close() {
       popup = null;
       redraw();
@@ -142,6 +163,7 @@ G.MenuTeamEvolve = (() => {
     }
     return {
       press,
+      pressWithItem,
       close,
       choose,
       items,

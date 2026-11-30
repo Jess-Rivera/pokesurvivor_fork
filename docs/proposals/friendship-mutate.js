@@ -1,5 +1,5 @@
-// Mutation check for #139 8c part 1, friendship and fatigue at the run end (Node only; not a harness, so tools/check.js
-// does not run it). Usage from the repo root:  node docs/proposals/friendship-mutate.js
+// Mutation check for #139 8c parts 1 and 2, friendship and fatigue at the run end and the fatigue items (Node only;
+// not a harness, so tools/check.js does not run it). Usage from the repo root:  node docs/proposals/friendship-mutate.js
 // Each mutation breaks one file in one deliberate way and runs friendship-harness.js and evolve-harness.js against the
 // copy (FRIEND_<FILE> points at it). Either harness failing catches it; a miss is a gap.
 const path = require('path');
@@ -8,13 +8,17 @@ const FRIENDSHIP = 'js/systems/friendship.js',
   COPIES = 'js/systems/copies.js',
   CATCH = 'js/systems/catch.js',
   GAME = 'js/game.js',
-  EVOLUTION = 'js/systems/evolution.js';
+  EVOLUTION = 'js/systems/evolution.js',
+  ITEMS = 'js/systems/fatigue-items.js',
+  DB = 'js/core/db.js';
 const ENV = {
   [FRIENDSHIP]: 'FRIEND_FRIENDSHIP',
   [COPIES]: 'FRIEND_COPIES',
   [CATCH]: 'FRIEND_CATCH',
   [GAME]: 'FRIEND_GAME',
   [EVOLUTION]: 'FRIEND_EVOLUTION',
+  [ITEMS]: 'FRIEND_FATIGUE_ITEMS',
+  [DB]: 'FRIEND_DB',
 };
 const M = [
   ['field gain 0.75 becomes 0.8', FRIENDSHIP, 'gainPerFieldMinute: 0.75,', 'gainPerFieldMinute: 0.8,'],
@@ -59,6 +63,25 @@ const M = [
   ],
   ['friendship is never needed', EVOLUTION, 'if (route.friendship && copy.friendship < route.friendship)', 'if (false)'],
   ['friendship one short is enough', EVOLUTION, 'if (route.friendship && copy.friendship < route.friendship)', 'if (route.friendship && copy.friendship < route.friendship - 1)'],
+  // part 2: the fatigue items (F7)
+  ['Moomoo Milk takes 25%', ITEMS, "'medicine.moomoo-milk', 0.2, 1000]", "'medicine.moomoo-milk', 0.25, 1000]"],
+  ['Lava Cookie takes 20%', ITEMS, "'medicine.lava-cookie', 0.3, 2000]", "'medicine.lava-cookie', 0.2, 2000]"],
+  ['Old Gateau takes 60%', ITEMS, "'medicine.old-gateau', 0.5, 4000]", "'medicine.old-gateau', 0.6, 4000]"],
+  ['Moomoo Milk costs 2,000', ITEMS, "'medicine.moomoo-milk', 0.2, 1000]", "'medicine.moomoo-milk', 0.2, 2000]"],
+  ['Lava Cookie costs 1,000', ITEMS, "'medicine.lava-cookie', 0.3, 2000]", "'medicine.lava-cookie', 0.3, 1000]"],
+  ['Old Gateau costs 2,000', ITEMS, "'medicine.old-gateau', 0.5, 4000]", "'medicine.old-gateau', 0.5, 2000]"],
+  // No mutant on FLOOR_UNITS: with every share at 50% or less, rounding alone keeps 0.01% from reaching 0, so the
+  // floor only bites if a share over 50% is added. It guards the rule, and a mutant on it cannot be caught.
+  ['items round down', ITEMS, 'Math.round(units * (1 - share))', 'Math.floor(units * (1 - share))'],
+  ['a use never stops early', ITEMS, 'while (used < most && afterOne(now, BY[id].share) < now) {', 'while (used < most) {'],
+  ['Shift takes one', ITEMS, 'most = Math.min(whole(howMany), count(save, id));', 'most = Math.min(1, count(save, id));'],
+  ['more than held may be used', ITEMS, 'most = Math.min(whole(howMany), count(save, id));', 'most = whole(howMany);'],
+  ['a rested copy is not refused', ITEMS, "if (!used) return { ok: false, error: 'rested' };", ''],
+  ['only one is spent', ITEMS, 'for (let spent = 0; spent < used; spent++) spend(save, id);', 'spend(save, id);'],
+  ['buying is free', ITEMS, 'save.coins -= BY[id].price;', ''],
+  ['too poor still buys', ITEMS, "if (!(save.coins >= BY[id].price)) return { ok: false, error: 'poor' };", ''],
+  ['clean keeps junk', ITEMS, 'if (whole(stored[item.id])) save.fatigueItems[item.id] = whole(stored[item.id]);', 'save.fatigueItems = stored;'],
+  ['a new save has no bag', DB, '      fatigueItems: {}, // #139 8c: the fatigue item bag, id -> count (G.FatigueItems); an absent id is 0', ''],
 ];
 
 require('../../tools/mutate-runner.js')({
