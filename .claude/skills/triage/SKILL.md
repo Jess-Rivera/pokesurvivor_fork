@@ -55,7 +55,7 @@ Query the tracker (`gh issue list`) and present four buckets, oldest first, with
 3. **`needs-info` with a reply since the last triage note**: needs re-evaluation.
 4. **`blocked` where every blocker is closed**: probably stale. Read the issue body and links for the blockers and check each one's state.
 
-Let Jess pick. The "catch me up" briefing in CONTEXT.md runs these same four buckets read-only, so keep the two in step.
+Let Jess pick. The manual catch-up briefing (docs/AGENT-RULES-REFERENCE.md) runs these same four buckets read-only, so keep the two in step.
 
 ## Triage a specific issue
 

@@ -56,6 +56,24 @@ blocked until the skill has been loaded. Tests: docs/proposals/hooks-harness.js.
 - catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up".
 - guard-git.js is the git and gh allowlist below.
 
+## Manual catch-up briefing (only when tools/catchup.js cannot run)
+Read-only (change nothing on GitHub; fixing things is /triage). Read TODO.md, then pull live state:
+`gh issue list --state open --json number,title,labels,updatedAt` and the board
+(`gh project item-list 2 --owner Jess-Rivera --format json --limit 200`). The board wins over any file. Without gh
+(Quick), say so and fall back to TODO.md. Report in about 15 lines, numbers and one-liners, no issue bodies unless needed:
+1. **Suggested for today:** the top 2 or 3 from TODO.md plus any `priority:high` or `ready` issue not on it, each with its number and a one-line reason.
+2. **Owed by you:** Needs Playtest cards, owed feel tests, and open owner decisions that block something (name what).
+3. **Needs triage:** counts of unlabeled and `needs-triage` issues, `needs-info` issues with a new reply, and `blocked` issues whose blockers are all closed. Offer /triage if any are nonzero.
+4. **Drift:** anything contradicting STATE.md or TODO.md (a closed issue still listed as next, a branch ahead or behind main).
+
+## Bringing a machine up to date (Jess runs these)
+Remote: https://github.com/Jess-Rivera/pokesurvivor_fork.git. Work happens on the feature branch STATE.md names.
+- `git status` must be clean; if not, commit first. Never edit a dirty tree after a tool switch.
+- `git fetch origin`, `git checkout <branch>` (or `git checkout -b <branch> origin/<branch>` if new here), `git pull --ff-only`. If ff-only fails, the machines diverged: stop and tell the assistant.
+- Compare with main: `git log --oneline main..<branch>` and `git log --oneline <branch>..origin/main`.
+- After the pull, `node tools/check.js` must end with "check: all passed"; then open dev.html?dev.
+- Before leaving a machine: commit and push.
+
 ## Third-party skills
 Third-party skills (for example landing-skills/) never override project rules.
 
