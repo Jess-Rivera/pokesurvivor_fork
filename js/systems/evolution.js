@@ -3,6 +3,8 @@
  * pokeapi by tools/evolutions_data.js); this module checks them against the copy and the save. Evolving changes only the
  * copy's species and spends the route's items; the evolved species counts as caught. The Team menu draws it
  * (js/ui/menu-team-evolve.js); this module never reads the UI.
+ * Friendship routes (#139 8c part 1) need the copy's friendship at the route's threshold; no candy (decision
+ * 2026-11-21-139-candy-opening-rulings D8). Friendship itself changes at each run end (G.Friendship).
  * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md part B;
  * spec section 6 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt). No save field of its own: the species is the
  * copy's, and stats.evolutions counts each evolve.
@@ -10,7 +12,6 @@
 G.Evolution = (() => {
   // Why a route cannot evolve yet (the generated table's `later`); a stone's own name follows "stone:".
   const LATER = Object.freeze({
-    friendship: 'Needs high friendship (comes in a later update)',
     time: 'Needs the day and night cycle (comes in a later update)',
     move: 'Needs to know a certain move (comes in a later update)',
     party: 'Needs a certain party member (comes in a later update)',
@@ -48,6 +49,10 @@ G.Evolution = (() => {
     return stat(ATTACK, G.Stats.attack) - stat(DEFENSE, G.Stats.defense);
   }
 
+  /** #139 8c F8: the friendship a route needs, the copy's now and the points to go. */
+  const friendshipLine = (needed, now) =>
+    'Needs friendship ' + needed + ' (now ' + now + ', ' + (needed - now) + ' to go)';
+
   /** What the copy still lacks for `route`, as English lines (empty: it is ready). */
   function missingFor(save, copy, route) {
     const missing = [];
@@ -57,6 +62,8 @@ G.Evolution = (() => {
     }
     const level = G.Candy.levelFor(copy.speciesID, copy.candyXp);
     if (route.level && level < route.level) missing.push('Reach OOR level ' + route.level + ' (now ' + level + ')');
+    if (route.friendship && copy.friendship < route.friendship)
+      missing.push(friendshipLine(route.friendship, copy.friendship));
     if (route.gender != null && copy.gender !== GENDER_NAME[route.gender])
       missing.push('Only a ' + GENDER_NAME[route.gender] + ' ' + speciesName(copy.speciesID) + ' evolves this way');
     if (route.physical != null) {

@@ -255,7 +255,9 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
     const rolled = { ...session.copy };
     const result = C.throwBall('poke', () => 0); // every roll passes
     const held = C.held.find((h) => h.copy && h.copy.u === rolled.u);
-    if (result !== 'caught' || !held || !same(held.copy, rolled)) bad('12 the caught catch holds the copy rolled at open');
+    // the throw adds only the ball it was caught in (#139 8c, key q)
+    if (result !== 'caught' || !held || !same(held.copy, { ...rolled, q: 'poke' }))
+      bad('12 the caught catch holds the copy rolled at open, plus the ball thrown');
   }
   C.begin(rescue, () => 0.5);
   C.letGo();

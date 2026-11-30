@@ -15,6 +15,9 @@
  *   G.Debug.evset(slot, hp, atk, def, spa, spd, spe)  set the copy in team slot `slot` (0 to 5) to these EVs (save
  *                      order), whole, 252 a stat and 510 in all (later stats cut first), to test the EV screen's
  *                      greyed + (#104). Saved; flags the run as tampered.
+ *   G.Debug.friendship(slot, friendship, fatiguePercent)  set the copy in team slot `slot` (0 to 5) to this friendship
+ *                      (0 to 255) and fatigue (0 to 100) to feel-test friendship evolutions and fatigue (#139 8c);
+ *                      leave one out to keep it, no values to log both. Saved; flags the run as tampered.
  *   G.Debug.runinfo(preset)  fill THIS run's Run Info counters so every row shows (#91-2, map 91c): 'full' (every
  *                      section, tall enough to scroll), 'empty' (a fresh run), 'tie' ('full', two Pokemon tied on Most
  *                      faints); no arg logs the panel's rows. Flags the run. Pause to look.
@@ -107,6 +110,30 @@
     G.Game.debugMaxed();
     console.log('[Debug] slot ' + slot + ' EVs (HP Atk Def SpA SpD Spe): ' + evs.join(' '));
     return evs;
+  }
+
+  /** #139 8c: the copy in team slot `slot` gets this friendship and fatigue (a percent) through the G.Copies setters,
+   *  clamped there. Either left out (or null) keeps its value. Saved. */
+  function friendship(slot = 0, friendshipValue = null, fatiguePercent = null) {
+    if (!on || !G.DB.save) return false;
+    const save = G.DB.save,
+      member = save.team && save.team[slot],
+      uid = member && member.uid;
+    if (!uid || !G.Copies.get(save, uid)) {
+      console.warn('[Debug] team slot ' + slot + ' has no copy.');
+      return false;
+    }
+    if (friendshipValue != null) G.Copies.setFriendship(save, uid, friendshipValue);
+    if (fatiguePercent != null) G.Copies.setFatigue(save, uid, fatiguePercent / 100);
+    if (friendshipValue != null || fatiguePercent != null) {
+      G.DB.commit(true);
+      G.Game.debugMaxed();
+    }
+    const copy = G.Copies.get(save, uid);
+    console.log(
+      '[Debug] slot ' + slot + ': friendship ' + copy.friendship + ', fatigue ' + (copy.fatigue * 100).toFixed(2) + '%'
+    );
+    return { friendship: copy.friendship, fatigue: copy.fatigue };
   }
 
   // ---------- #91-2: the pause menu's Run Info panel and Region Best (map 91c "Debug tools", T1, T2) ----------
@@ -312,6 +339,7 @@
     hudNameSize,
     evbank,
     evset,
+    friendship,
     runinfo,
     regionbest,
     recordcheck,

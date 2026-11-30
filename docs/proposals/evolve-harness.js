@@ -17,7 +17,8 @@
 // the evolve sequence and the save written before it, the branch popup.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';
-const read = p => fs.readFileSync(R + '/' + p, 'utf8');
+// FRIEND_EVOLUTION points evolution.js at a mutated copy (docs/proposals/friendship-mutate.js)
+const read = p => fs.readFileSync((p === 'js/systems/evolution.js' && process.env.FRIEND_EVOLUTION) || R + '/' + p, 'utf8');
 const load = (p, tweak) => vm.runInThisContext(tweak ? tweak(read(p)) : read(p), { filename: p });
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 global.window = global; global.location = { search: '' };
@@ -90,6 +91,7 @@ const make = (save, dex, set = {}) => {
   if (set.gender != null) rec.g = set.gender; // 0 male, 1 female, 2 none
   if (set.iv) rec.i = set.iv.map(v => IV_CHARS[v]).join('');
   if (set.nature) rec.n = set.nature;
+  if (set.friendship != null) rec.h = set.friendship; // #139 8c F8
   return G.Copies.longId(rec.u);
 };
 const give = (save, id, n = 1) => { save.evoItems[id] = (save.evoItems[id] || 0) + n; };
@@ -128,10 +130,10 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   if (outLines < 40) bad('too few lines outside 8b swept: ' + outLines);
   console.log('E1/E7 sweep: ' + levelLines + ' plain level lines ready at their level and not before; ' + outLines + ' lines outside 8b never ready');
 }
-// named cases outside 8b (E7): stones, friendship, flags, Nincada (D7), Kingambit, Alcremie, Hydrapple
+// named cases outside 8b (E7): stones, flags, Nincada (D7), Kingambit, Alcremie, Hydrapple (friendship: F8 below)
 {
   const save = fresh(); giveAll(save);
-  const cases = [['eevee', null], ['pikachu', 'raichu'], ['golbat', 'crobat'], ['nincada', 'ninjask'], ['nincada', 'shedinja'],
+  const cases = [['eevee', null], ['pikachu', 'raichu'], ['nincada', 'ninjask'], ['nincada', 'shedinja'],
     ['bisharp', 'kingambit'], ['milcery', 'alcremie'], ['dipplin', 'hydrapple'], ['kirlia', 'gallade']];
   for (const [from, to] of cases) {
     if (!inDex.has(D(from))) continue;
@@ -140,7 +142,7 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
     if (list.length) bad(from + (to ? ' > ' + to : '') + ' offers Evolve, but it waits on a later slice');
   }
   if (inDex.has(D('nincada')) && EV.isReady(save, make(save, D('nincada'), { level: 100 }))) bad('Nincada is ready, but it waits for #142 (D7)');
-  console.log('E7: stones, friendship, flags, Nincada, Kingambit, Alcremie and Hydrapple never offer Evolve');
+  console.log('E7: stones, flags, Nincada, Kingambit, Alcremie and Hydrapple never offer Evolve');
 }
 // D8: a regional-form line has no route at all
 {
@@ -379,6 +381,55 @@ if (T) {
   save.box[0].a = 9; G.Copies.clean(save);
   if (G.Copies.get(save, uid).abilitySlot !== SLOT_ONE) bad('a slot outside 1 to 3 is clamped to 1 on load');
   console.log('D9: the ability slot survives a middle stage and a reload; the shown ability falls back to slot 1');
+}
+
+// ---------- F8 (#139 8c part 1): friendship routes open at the pokeapi threshold, with no candy ----------
+// A friendship-only route (no time of day, no known move) is ready exactly at its row's minimum_happiness; one point
+// below it names friendship, the threshold and the points missing. The time lines (D1) and Sylveon (D2) stay "later"
+// even at 255. Evolving on friendship spends nothing.
+{
+  let lines = 0;
+  for (const to in routes) {
+    const from = fromOf(+to), rows = routes[to];
+    const row = rows.length === 1 ? rows[0] : null;
+    if (!row || !has(row, 'minimum_happiness') || has(row, 'time_of_day') || has(row, 'known_move_type_id')) continue;
+    const others = OUT_FIELDS.filter(k => k !== 'minimum_happiness').some(k => has(row, k));
+    if (others || row.evolution_trigger_id !== LEVEL) continue;
+    const threshold = +row.minimum_happiness, save = fresh();
+    const below = branch(save, make(save, from, { friendship: threshold - 1 }), +to);
+    if (!below || below.ready) bad('F8 ' + species[from].identifier + ' at friendship ' + (threshold - 1) + ' is ready for ' + species[to].identifier);
+    else if (!below.missing.some(t => /friendship/i.test(t) && t.includes(String(threshold)) && /\b1\b/.test(t.replace(String(threshold - 1), ''))))
+      bad('F8 ' + species[from].identifier + ' one point short does not name friendship, ' + threshold + ' and 1 point missing: ' + JSON.stringify(below.missing));
+    const at = branch(save, make(save, from, { friendship: threshold }), +to);
+    if (!at || !at.ready) bad('F8 ' + species[from].identifier + ' at friendship ' + threshold + ' is not ready for ' + species[to].identifier + ': ' + JSON.stringify(at && at.missing));
+    else if (at.spends.length) bad('F8 a friendship evolve spends items: ' + at.spends.join(', '));
+    lines++;
+  }
+  if (lines < 8) bad('F8 too few friendship lines swept: ' + lines);
+  // named thresholds from the spec: 160, and 220 for Pichu and Swadloon
+  const save = fresh();
+  for (const [from, to, threshold] of [['golbat', 'crobat', 160], ['pichu', 'pikachu', 220], ['swadloon', 'leavanny', 220]]) {
+    if (!inDex.has(D(from))) continue;
+    if (EV.isReady(save, make(save, D(from), { friendship: threshold - 1 }))) bad('F8 ' + from + ' ready below ' + threshold);
+    if (!readyTo(save, make(save, D(from), { friendship: threshold })).includes(D(to))) bad('F8 ' + from + ' not ready for ' + to + ' at ' + threshold);
+  }
+  // the D1 time lines and Sylveon wait, even at 255
+  for (const [from, to] of [['eevee', 'espeon'], ['eevee', 'umbreon'], ['eevee', 'sylveon'], ['budew', 'roselia'],
+    ['chingling', 'chimecho'], ['riolu', 'lucario'], ['snom', 'frosmoth']]) {
+    if (!inDex.has(D(from)) || !inDex.has(D(to))) continue;
+    const b = branch(save, make(save, D(from), { friendship: 255, level: 100 }), D(to));
+    if (!b) bad('F8 ' + from + ' lists no branch to ' + to);
+    else if (b.ready) bad('F8 ' + from + ' > ' + to + ' is ready, but it waits (D1 time, D2 Sylveon)');
+  }
+  // evolving on friendship spends no candy and keeps the friendship
+  const golbat = make(save, D('golbat'), { friendship: 200, level: 30 }), xpBefore = G.Copies.get(save, golbat).candyXp;
+  const done = EV.evolve(save, golbat, D('crobat'));
+  if (!done.ok) bad('F8 Golbat at 200 friendship did not evolve: ' + JSON.stringify(done));
+  else {
+    const after = G.Copies.get(save, golbat);
+    if (after.friendship !== 200 || after.candyXp !== xpBefore) bad('F8 a friendship evolve changed friendship or candy');
+  }
+  console.log('F8: ' + lines + ' friendship lines ready exactly at their threshold with no candy; time lines and Sylveon wait');
 }
 
 console.log(fail ? 'evolve-harness: ' + fail + ' FAILED' : 'evolve-harness: all passed');

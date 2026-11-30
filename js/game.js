@@ -271,6 +271,17 @@ G.Game = (() => {
     return out;
   }
 
+  /** The run's team copies with the minutes G.Friendship reads (#139 8c): field from the DPS record, time down and
+   *  faints from Run Stats, one entry per copy as evTeam gives them. */
+  function friendshipTeam() {
+    return evTeam().map(({ uid, slot }) => ({
+      uid,
+      fieldSeconds: G.DpsHistory.fieldSeconds(runTeam.dpsHistory, slot),
+      faintedSeconds: G.RunStats.downTime(runTeam.runStats, slot, time),
+      faints: G.RunStats.member(runTeam.runStats, slot).faints,
+    }));
+  }
+
   /** Living (not fainted) team members. */
   function livingRoster() {
     return roster.filter((f) => !f.dead);
@@ -546,6 +557,8 @@ G.Game = (() => {
     G.Audio.music(null);
     G.Audio.sfx(dead ? 'gameover' : 'back');
     const save = G.DB.save;
+    // #139 8c: friendship and fatigue change on every solo run end (a fall, a win or a quit); saved by the commit below
+    if (!coop) G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
     const mul = pl.coinMul;
     const parts = {
       tiempo: Math.floor(time / 5),

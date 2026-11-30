@@ -10,6 +10,8 @@
  *   b box, counted from 0, left out for the first box
  *   j TMs learned for good (#149 149f): move ids, bought in the Main Menu Shop; in a run they join its Move Trainer pool
  *   c Exp Candy XP (#139 8a, G.Candy), at most the species' level 100 total; its out-of-run level comes from it
+ *   w fatigue (#139 8c, G.Friendship) in hundredths of a percent, 0 to 10000   q the ball it was caught in (a
+ *   G.BALL_CATALOG id; starters and Lost Pokemon a Poke Ball, R6), left out when unknown
  * Stat order everywhere: HP, Atk, Def, SpA, SpD, Spe (the game's stats array and pokeapi).
  */
 G.Copies = (() => {
@@ -19,6 +21,7 @@ G.Copies = (() => {
     SCALE_MAX = 255,
     NICK_MAX = 16, // pokebox 3b-2 E1 (was 12)
     FRIEND_MAX = 255,
+    FATIGUE_UNITS = 10000, // fatigue is saved in hundredths of a percent: 10000 is 100%
     BOX_SIZE = 500,
     BOX_START = 2,
     BOX_MAX = 5;
@@ -47,6 +50,7 @@ G.Copies = (() => {
   const GENDERS = ['male', 'female', 'none'];
   const titled = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   const METHODS = { starter: 's', wild: 'w', rescue: 'r', debug: 'd', other: 'o' };
+  const METHOD_BALL = { starter: 'poke' }; // #139 8c R6: the ball a method's copies are in when no throw names one
   const METHOD_NAME = {};
   for (const name in METHODS) METHOD_NAME[METHODS[name]] = name;
 
@@ -100,7 +104,7 @@ G.Copies = (() => {
     return a[1] && rnd() < 0.5 ? 2 : 1;
   }
 
-  /** A fresh compact copy. @param o { dex, shiny, at (ms), from (method name) } */
+  /** A fresh compact copy. @param o { dex, shiny, at (ms), from (method name), ball (G.BALL_CATALOG id; optional) } */
   function roll(o, rnd = Math.random) {
     const c = {
       u: shortId(uuid()),
@@ -115,6 +119,7 @@ G.Copies = (() => {
       a: rollAbility(o.dex, rnd),
     };
     if (o.shiny) c.s = 1;
+    setCaughtIn(c, o.ball || METHOD_BALL[o.from]);
     return c;
   }
 
@@ -165,6 +170,8 @@ G.Copies = (() => {
       isLocked: !!c.l,
       tmsLearned: Array.isArray(c.j) ? c.j.map(currentMoveId) : [],
       candyXp: c.c || 0,
+      fatigue: (c.w || 0) / FATIGUE_UNITS, // 0 to 1
+      caughtIn: c.q || null,
     };
   }
 
@@ -475,6 +482,40 @@ G.Copies = (() => {
     return { ok: true, coins, last: !save.box.some((x) => x.d === c.d) };
   }
 
+  // ---------------- friendship, fatigue and the caught-in ball (#139 8c) ----------------
+
+  /** Sets copy `id`'s friendship: whole, 0 to 255; its species' base is the default, so that value is left out.
+   *  Returns the friendship saved, or null when the copy is gone. The caller saves. */
+  function setFriendship(save, id, friendship) {
+    const c = isId(id) && (save.box || []).find((x) => x.u === shortId(id));
+    if (!c) return null;
+    const value = wholeUpTo(Math.round(+friendship), FRIEND_MAX);
+    if (value === traitsOf(c.d)[4]) delete c.h;
+    else c.h = value;
+    return value;
+  }
+
+  /** Sets copy `id`'s fatigue as a share from 0 to 1, saved in hundredths of a percent (0 is left out). Returns the
+   *  share saved, or null when the copy is gone. The caller saves. */
+  function setFatigue(save, id, share) {
+    const c = isId(id) && (save.box || []).find((x) => x.u === shortId(id));
+    if (!c) return null;
+    const units = wholeUpTo(Math.round(+share * FATIGUE_UNITS), FATIGUE_UNITS);
+    if (units) c.w = units;
+    else delete c.w;
+    return units / FATIGUE_UNITS;
+  }
+
+  const isBall = (ball) =>
+    typeof ball === 'string' && !!ball && (!G.BALL_CATALOG || G.BALL_CATALOG.some((entry) => entry.id === ball));
+
+  /** The ball compact copy `c` was caught in (a held catch's copy is rolled before the throw, #173); an unknown id
+   *  leaves it out. */
+  function setCaughtIn(c, ball) {
+    if (isBall(ball)) c.q = ball;
+    else delete c.q;
+  }
+
   // ---------------- lock and favorite (step 3b-1) ----------------
 
   /** Turns a copy's one-letter flag on (1) or off (the key is removed, the compact form's default). False if no such copy. */
@@ -670,6 +711,9 @@ G.Copies = (() => {
     if (nick) c.k = nick;
     else delete c.k;
     if (c.h != null) c.h = wholeUpTo(c.h, FRIEND_MAX);
+    c.w = wholeUpTo(c.w, FATIGUE_UNITS); // #139 8c: fatigue, a non-number is 0
+    if (!c.w) delete c.w;
+    if (c.q != null) setCaughtIn(c, c.q);
     if (c.v != null && (typeof c.v !== 'string' || (G.MoveDefs && !G.MoveDefs[c.v]))) delete c.v;
     cleanUpgrades(c);
     for (const flag of ['f', 'l'])
@@ -737,6 +781,9 @@ G.Copies = (() => {
     setUpgradeLevel,
     addCandyXp,
     setSpecies,
+    setFriendship,
+    setFatigue,
+    setCaughtIn,
     linkTeam,
     clean,
     IV_MAX,

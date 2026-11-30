@@ -36,6 +36,7 @@
     'Candy',
     'EvolutionData',
     'Evolution',
+    'Friendship',
     'TeamDraft',
     'TeamList',
     'TMs',

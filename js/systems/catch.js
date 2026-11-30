@@ -374,7 +374,7 @@ G.Catch = (() => {
     layout[slot] = null;
     lastThrow = rollThrow(c, ballId, rnd);
     if (lastThrow.caught) {
-      hold(c);
+      hold(c, ballId);
       session = null;
       return 'caught';
     }
@@ -390,9 +390,11 @@ G.Catch = (() => {
   const rollCopy = (mon, rnd = Math.random) => G.Copies.roll({ dex: mon.dex, from: 'rescue', nature: mon.nature }, rnd);
 
   /** Holds one Pokemon for the run (a catch, or a recruited Lost Pokemon, #138); it is placed when the run settles. A
-   *  catch brings the copy its window rolled; a Lost recruit has none, so it rolls now. */
-  function hold(mon) {
+   *  catch brings the copy its window rolled; a Lost recruit has none, so it rolls now. `ball` is the one it was caught
+   *  in (#139 8c): the throw's, or a Poke Ball for a Lost recruit (R6). */
+  function hold(mon, ball = 'poke') {
     const copy = mon.copy || rollCopy(mon);
+    G.Copies.setCaughtIn(copy, ball);
     held.push({ dex: mon.dex, name: mon.name, nature: mon.nature, natureName: mon.natureName, copy });
   }
 

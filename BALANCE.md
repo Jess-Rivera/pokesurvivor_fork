@@ -170,7 +170,9 @@ Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in
 - The old Magnet, Fortune, Card Reroll and Veto levels are not read (pickup radius 120 px flat, x1 coins, 0 bought
   rerolls) until Character Upgrades.
 
-## Friendship and fatigue (#139 8c, ruled 2026-11-29, not built; TUNE, sim: tools/friendship-sim.js)
+## Friendship and fatigue (#139 8c, ruled 2026-11-29; TUNE, sim: tools/friendship-sim.js)
+- Built 2026-11-30 (part 1): the run-end change and recovery, G.Friendship.TUNE in js/systems/friendship.js. Items not
+  built yet (part 2).
 - Friendship per run end: +0.75 a field minute, a bench minute half that; -0.375 a fainted minute, -10 a faint; no
   caps. Common line (base 70 to 160): 120 field minutes, about 2 back-to-back 120 minute runs on a team of 3.
 - Fatigue: +0.4% a field minute, +0.2% a bench minute, -0.4% a minute of a run sat out. Gains x (1 - 0.5 x fatigue),
