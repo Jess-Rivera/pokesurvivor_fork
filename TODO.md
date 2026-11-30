@@ -36,9 +36,8 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
 8. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
    the 15 old tools/smoke-ui.js failures (run shops, catch window height, Shop balls) have no issue.
-9. Branch cleanup (Jess, 2026-11-29: one branch at a time, merged branches get deleted): delete the merged local
-   and origin branches, and refactor/damage-layer and balance/109 on the work machine. Ask before dropping
-   feature/128-acquisition (3 dashboard commits not on main or this branch).
+9. Old branches are kept and harmless (Jess works one branch at a time). Only open point: feature/128-acquisition
+   has 3 dashboard commits (13d7dbf8, 06aeb68b, c43afafc) on neither main nor this branch; keep or bring over.
 10. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)
