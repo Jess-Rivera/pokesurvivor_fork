@@ -1,6 +1,7 @@
 # CLAUDE.md, working rules for AI assistants on this fork
 
-START WITH CONTEXT.md (session start and end rituals, pointers). These rules bind every AI tool on this English fork
+Main session: START WITH CONTEXT.md (session start and end rituals). Subagents: skip the rituals and read only what
+your task names. These rules bind every AI tool on this English fork
 (Claude Code at home, the PokeSurvivor agent in Amazon Quick). Sections ending "Full text" have their long text in
 docs/AGENT-RULES-REFERENCE.md. Original owner's publish/servers rules: docs/ORIGINAL-OWNER-RULES.md (cloud phase only).
 

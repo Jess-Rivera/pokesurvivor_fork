@@ -53,6 +53,9 @@ const newSession = () => 'session-' + ++sessionCounter;
   if (second.out.trim() !== '') bad('the same rules are not injected twice in one session');
   const other = run('inject-rules.js', editInput('js/ui/pause-menu.js', session, transcriptWithSkill));
   if (other.out.trim() !== '') bad('a second UI file in the same session adds nothing new');
+  const subagentEdit = { ...editInput('js/ui/menu.js', session, transcriptWithSkill), agent_id: 'agent-1' };
+  const subagent = run('inject-rules.js', subagentEdit);
+  if (subagent.code !== 0 || !subagent.out.includes('[rule:game-code]')) bad('a subagent gets its own first-edit rules, passing the gate on the lead session skill load');
 }
 {
   const blocked = run('inject-rules.js', editInput('js/systems/spawner.js', newSession(), transcriptWithoutSkill));

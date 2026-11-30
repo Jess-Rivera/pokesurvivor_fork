@@ -2,7 +2,8 @@
 // PreToolUse hook (Edit, Write): the first time in a session an edit touches a path covered by a rule in rules.js,
 // the rule's short reminder is added to the assistant's context. Rules marked gate also block the first edit until the
 // coding-principles skill has been loaded this session (the gate cannot see a plan written in chat; it catches the skip
-// at the first edit). Exit 2 blocks, exit 0 allows; any unexpected error fails open.
+// at the first edit). The transcript is always the lead session's, so a subagent passes the gate once the lead loaded
+// the skill (the lead's plan applied it). Exit 2 blocks, exit 0 allows; any unexpected error fails open.
 const { readInput, relativePath, logEvent, firstTimeThisSession, addContext, blockWith, skillWasLoaded } = require('./lib');
 const { matchRules } = require('./rules');
 
@@ -20,7 +21,9 @@ try {
           '. Then repeat the edit. If the plan did not apply it, revise the plan first.',
       );
     }
-    const fresh = matched.filter((rule) => firstTimeThisSession(input.session_id, 'rule-' + rule.id));
+    // A subagent starts without the lead's context, so it gets its own first-edit reminders.
+    const reminderScope = input.agent_id ? input.session_id + '_' + input.agent_id : input.session_id;
+    const fresh = matched.filter((rule) => firstTimeThisSession(reminderScope, 'rule-' + rule.id));
     if (fresh.length) {
       logEvent('inject-rules', 'fired', fresh.map((rule) => rule.id).join(',') + ' <- ' + rel);
       addContext('PreToolUse', fresh.map((rule) => rule.text).join('\n'));
