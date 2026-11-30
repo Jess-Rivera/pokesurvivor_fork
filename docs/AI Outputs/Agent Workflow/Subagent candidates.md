@@ -40,6 +40,14 @@ flowchart LR
   every tool 42,055 tokens; mechanical-editor with its 7-tool list 20,444. The cost is mostly tool descriptions
   (Agent, Artifact, PowerShell, ToolSearch), not CLAUDE.md. A Read, Grep, Glob only agent: 10,310.
 
+## plan-checker trial (2026-11-30, #166)
+- A fresh Opus session played the agent (read-only list, one report file) on the #166 Run Telemetry plan:
+  docs/AI Outputs/Issue-166/166 - Plan Check (trial).md. 18 findings (1 blocker, 11 should-fix, 6 nits); the lead
+  verified the key ones against the code and all 18 held, 0 false. It caught two false claims in the plan and a
+  blocker (leader swaps and dodges read from the wrong side).
+- Cost: $1.61, about 4 minutes, about 30 tool calls (cost file beside the report).
+- Jess 2026-11-30: worth building. Opus, read-only (Read, Grep, Glob, plus gh issue view), one report file.
+
 ## Model-split rules (decided)
 - Plan with Opus; `/model` to Sonnet only for long builds (caches are per model; pays after about 8 to 10 turns).
 - Session end stays on the current model. No Haiku agents (Jess, 2026-11-29).
