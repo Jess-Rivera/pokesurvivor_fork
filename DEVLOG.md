@@ -222,3 +222,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   screen shows the change; a black down arrow marks exhausted copies everywhere; one adapted rule per feat line.
 - Broke: nothing. No game code touched. #178 still needs linking as a sub-issue of #128 (hook blocks gh api writes).
 - Stopped at: the 8c build plan, next session.
+
+## 2026-11-30 (home, Claude Code): #139 8c part 1 built (friendship and fatigue)
+- Changed: G.Friendship (js/systems/friendship.js) settles friendship and fatigue at every solo run end, off-team copies
+  recover; copies save w (fatigue) and q (caught-in ball: the throw's, Poke Ball for starters and Lost); evolutions.js
+  regenerated with friendship thresholds; Evolve tooltip names the points to go; G.Debug.friendship for feel-tests.
+- Tests: friendship-harness F1 to F6, F10, F11; evolve-harness F8; friendship-mutate 32/32; keep-sell check 12 updated.
+- Decided: clamping lives only in the G.Copies setters (mutation run showed the duplicates were dead weight).
+- Broke: nothing; check.js passes, four smokes pass, Jess feel-tested. Stopped at: the part 2 plan.

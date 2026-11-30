@@ -13,7 +13,7 @@ Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; s
 agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8c opening agreed 2026-11-29 (comment on #139). Next session: the 8c build plan (item 2).
+0. #139 8c part 1 built and feel-tested 2026-11-30. Next session: the part 2 plan (item 2).
    Branch work: #139 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim are ready and need slice openings.
    Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an
@@ -22,9 +22,10 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
 1c. #166 run telemetry (ongoing data collection; feeds the #172 and #131 numbers). Slice opening first.
-2. 8c build plan, in parts (prose, Jess's OK), then tests first and the build: friendship and fatigue (closes #161),
-   in-run flags and the ready popup, bag menu and Items Bag, bars, the down arrow, the run-end screen. Record:
-   docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md. #177 Luxury Ball and #178 wait on it.
+2. 8c in parts (prose plan, Jess's OK, tests first, build): part 1 friendship and fatigue DONE (plan file
+   docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 1.md); part 2 fatigue items, bag menu and Items Bag, Shop rows
+   (F7); part 3 bars and the down arrow (F9); part 4 in-run flags and the ready popup (F12, F13); part 5 run-end
+   screen (F14). #161 closes when 8c closes. Opening: docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md. #177 Luxury Ball and #178 wait on it.
    Jess: make #178 a sub-issue of #128 (the hook blocks gh api writes).
 3. Then #142, #143, #162. #144 is deferred (cloud).
 4. #163 evolution materials shop tab (new, with #162): needs the type-to-material map and the shop price.
