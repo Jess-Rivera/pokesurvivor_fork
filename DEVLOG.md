@@ -240,3 +240,13 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Tests: friendship-harness F7, friendship-mutate 48/48, smoke-evolve bag block. Broke: nothing; check.js passes.
 - Feel-test: all good but the empty Items Bag's line clipped when wrapped (a row's line height); fixed.
   Rulings filed: decision 2026-11-30-139-8c-items-bag-rulings. Stopped at: the part 3 plan (bars, arrow, F9).
+
+## 2026-11-30 (home, Claude Code): #139 8c part 3 built (hearts, fatigue bar, exhausted arrow)
+- Changed: from the team-menu-v2 mockup, friendship as 8 binary hearts and the fatigue bar (new token color.statusSleep)
+  with an 80% tick, both with tooltips; G.Friendship.isExhausted / copyIsExhausted; the round portrait's `exhausted`
+  option puts the down arrow on every copy portrait (Team menu, Upgrade popup, TMs shop, HUD, pause menu); Bag reads Bags.
+- Decided (Jess): binary hearts replace F9's threshold tick; shared tooltip look; Items Bag grid split to #179.
+- Tests: friendship-harness F9, friendship-mutate 50/50, smoke-evolve and smoke-pause-menu blocks. Broke: nothing.
+- Feel-test fixes: hearts red dark with an ink stroke spanning the deep end, marks shrunk to the corner, bottom deep end
+  holds Moves and Evolve, fatigue bar bordered. Rulings: decision 2026-11-30-139-8c-part-3-display-rulings.
+  Stopped at: part 3 feel test of the fixes, then the part 4 plan (F12, F13).

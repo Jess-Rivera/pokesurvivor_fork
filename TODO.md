@@ -13,9 +13,10 @@ Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; s
 agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8c part 1 feel-tested, part 2 built and feel-tested 2026-11-30. Next session: the part 3 plan (item 2).
+0. #139 8c parts 1 and 2 feel-tested; part 3 built 2026-11-30 with the first feel test's look fixes. Next session:
+   Jess feel-tests the fixes, then the part 4 plan (item 2).
    Branch work: #139 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
-   #174 shiny catches and #175 manual aim are ready and need slice openings.
+   #174 shiny catches and #175 manual aim are ready and need slice openings. #179 Items Bag grid filed (ready).
    Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an
    owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
@@ -24,7 +25,8 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
 1c. #166 run telemetry (ongoing data collection; feeds the #172 and #131 numbers). Slice opening first.
 2. 8c in parts (prose plan, Jess's OK, tests first, build): part 1 friendship and fatigue DONE (plan file
    docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 1.md); part 2 fatigue items, bag menu and Items Bag, Shop rows
-   (F7) BUILT 2026-11-30 (Part 2.md); part 3 bars and the down arrow (F9); part 4 in-run flags and the ready popup (F12, F13); part 5 run-end
+   (F7) BUILT 2026-11-30 (Part 2.md); part 3 hearts, fatigue bar and the down arrow (F9 revised) BUILT 2026-11-30
+   (Part 3.md); part 4 in-run flags and the ready popup (F12, F13); part 5 run-end
    screen (F14). #161 closes when 8c closes. Opening: docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md. #177 Luxury Ball and #178 wait on it.
    Jess: make #178 a sub-issue of #128 (the hook blocks gh api writes).
 3. Then #142, #143, #162. #144 is deferred (cloud).
