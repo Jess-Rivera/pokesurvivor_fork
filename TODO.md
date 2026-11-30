@@ -13,9 +13,8 @@ Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; s
 agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8c parts 1 to 3 feel-tested; part 4 (in-run flags, ready toast) BUILT 2026-11-30. Next session: Jess
-   feel-tests part 4 (a Tangela with Ancient Power, Mantyke with a benched Remoraid, the toast), then 8c and #161 close.
-   Branch work: #139 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
+0. #139 and #161 CLOSED 2026-11-30 (8c feel-tested). Next session: the #142 slice opening (Shedinja), then #143.
+   #144 is deferred. Merge to main after #143. #177 and #178 are unblocked; #180 and #181 sit under #126.
    #174 shiny catches and #175 manual aim are ready and need slice openings. #179 Items Bag grid filed (ready).
    Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an
    owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
@@ -23,12 +22,8 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
 1c. #166 run telemetry (ongoing data collection; feeds the #172 and #131 numbers). Slice opening first.
-2. 8c in parts (prose plan, Jess's OK, tests first, build): part 1 friendship and fatigue DONE (plan file
-   docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 1.md); part 2 fatigue items, bag menu and Items Bag, Shop rows
-   (F7) BUILT 2026-11-30 (Part 2.md); part 3 hearts, fatigue bar and the down arrow (F9 revised) BUILT 2026-11-30
-   (Part 3.md); part 4 in-run flags and the ready toast (F12, F13) BUILT 2026-11-30
-   (Part 4.md); the last 8c part. F14 (run-end screen) moved to #181 under #126. #161 closes when 8c closes. Opening: docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md. #177 Luxury Ball and #178 wait on it.
-   Jess: make #178 a sub-issue of #128 (the hook blocks gh api writes).
+2. #177 Luxury Ball (1.5x friendship gains) and #178 Rage Fist / Psyshield Bash imports (then Annihilape and
+   Wyrdeer flags), now that 8c is done. Jess: make #178 a sub-issue of #128 (the hook blocks gh api writes).
 3. Then #142, #143, #162. #144 is deferred (cloud).
 4. #163 evolution materials shop tab (new, with #162): needs the type-to-material map and the shop price.
 5. #126 UI unify (#61 first), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.

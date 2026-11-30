@@ -257,4 +257,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   friendship-mutate 61/61, smoke-evolve part 4 block, check.js all pass. Filed #180 and #181 under #126.
 - Decided: a quit keeps flags; the bench counts; Alcremie stubbed; toasts not a popup, after the catch toast; F14 to
   #181 (decisions 2026-11-30-139-8c-part-4-rulings, -part-5-split).
-- Stopped at: Jess's feel test of part 4, then 8c closes.
+- Stopped at: Jess feel-tested part 4 and closed #139 and #161. Next: the #142 slice opening.

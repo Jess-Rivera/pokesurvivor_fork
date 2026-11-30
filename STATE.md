@@ -4,16 +4,12 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-11-30, home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 
 ## START HERE
-#139 8c parts 1 and 2 feel-tested. Part 3 BUILT 2026-11-30 from assets/excalidraw/team-menu-v2.excalidraw (plan:
-docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 3.md; decision 2026-11-30-139-8c-part-3-display-rulings):
-friendship as 8 binary hearts, the fatigue bar (color.statusSleep) with an 80% tick, tooltips on both, the exhausted
-down arrow on every copy portrait (G.Friendship.isExhausted / copyIsExhausted, RoundPortrait `exhausted`), Bags label.
-Jess's first feel test gave look fixes (hearts, marks, bottom deep end, fatigue border), built in b6c34f98: feel-tested
-(good for now; top bar colour pass is #180). Part 4, the last 8c part, BUILT 2026-11-30 (Part 4.md; decision
-2026-11-30-139-8c-part-4-rulings): in-run evolution flags (G.EvoFlags, copy key `z`, route `needs`) and one "is
-ready to evolve!" toast per copy after a run. Jess feel-tests it, then 8c and #161 close. F14 moved to #181.
-Then #142, #143 (#144 deferred). Merge to main only after #143.
-#179 (Items Bag 4 x 5 grid) filed. #175 manual aim and #174 shiny catches need slice openings.
+#139 (S8: candy, Evolve, friendship and fatigue) is DONE and closed 2026-11-30 with #161; Jess feel-tested 8c part 4
+(in-run evolution flags G.EvoFlags, copy key `z`, the ready toast; decision 2026-11-30-139-8c-part-4-rulings).
+Follow-ups filed: #181 run-end screen friendship and fatigue (was part 5, F14), #180 top bar colour pass, both under
+#126; #177 Luxury Ball and #178 Rage Fist / Psyshield Bash are now unblocked; #179 Items Bag grid.
+Next on this branch: #142 (Shedinja), then #143 (Kingambit); #144 deferred. Merge to main only after #143.
+#175 manual aim and #174 shiny catches need slice openings.
 
 ## Watch
 - Still stubbed: Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
