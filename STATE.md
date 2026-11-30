@@ -1,7 +1,8 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-30, home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
+Last updated: 2026-11-30, home (Claude Code). Branch: feature/166-run-telemetry (main has #138 to #146 merged).
+#166 slice opened 2026-11-30 (goal, done, test in the issue body); next: the prose plan, then the test, then the build.
 
 ## START HERE
 #139 (S8: candy, Evolve, friendship and fatigue) is DONE and closed 2026-11-30 with #161; Jess feel-tested 8c part 4
