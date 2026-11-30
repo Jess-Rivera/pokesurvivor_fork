@@ -229,15 +229,19 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     time of day           18     flag: it was the ACTIVE Pokemon while it was day (or night); needs the
                                  day / night cycle (#101, parked, run time, random start point)
     knows a move          14     flag: the move was in that copy's RUN MOVESET
-                                 8 moves are not in the game yet and get imported: Mimic, Double Hit,
+                                 the 8 moves it needs were imported in #141 (closed): Mimic, Double Hit,
                                  Rollout, Taunt, Barb Barrage, Twin Beam, Hyper Drill, Dragon Cheer
     gender, nature,               the copy's own data (copies.js already rolls gender)
     Atk vs Def
     hold item + level      3     the item (Shop): Oval Stone, Razor Claw, Razor Fang
     party member           2     flag: ran with a Remoraid (Mantine) / a Dark type (Pangoro)
     random at evolve       4     rolled when it evolves (Wurmple > Silcoon / Cascoon ...)
-    in-run feats           6     flag (#91-1 run counters): take damage, recoil, use a move N times,
-                                 walk N steps, level up in battle
+    in-run feats                 flag (#91-1 run counters), adapted per line (decision 2026-11-29-139-8c-feat-lines):
+                                 Annihilape, Wyrdeer: 20 uses of Rage Fist / Psyshield Bash in one run (stub until
+                                 imported); Malamar OOR 30 only; Goodra OOR 50 + on the field in rain; Pawmot 3 min
+                                 moving on the field in one run (TUNE); Maushold OOR 25 + run level 25; Palafin
+                                 OOR 38 + swapped off and back on in one run. Melmetal (mythical) and Feebas's Beauty
+                                 row stay stubbed. Any condition not built yet is a stub (route stays "later").
     newer use-items        6     SHOP: Black Augurite, Tart / Sweet / Syrupy Apple,
                                  Auspicious / Malicious Armor
 
@@ -252,7 +256,8 @@ Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeap
     Kingambit  flag: one Bisharp elite is defeated while Bisharp is on the team. In an Unova-or-later
                run with Bisharp on the team, the run's FIRST elite is a guaranteed Bisharp, using
                Bisharp's own band (T4). Kanto to Sinnoh runs never field it.
-    Alcremie   Milcery + Strawberry Sweet (Shop) + flag: the active mon circles for N s. [Open] N (playtest)
+    Alcremie   Milcery + Strawberry Sweet (Shop) + flag: the active Milcery circles (movement turning one way) for 5 s.
+               [Approved] decision 2026-11-29-139-8c-feat-lines (was [Open] N)
     Accelgor   Karrablast + Pokemon Box Link + Shed Shell (Shop). Karrablast + Pokemon Box Link alone = Escavalier.
     Gholdengo  a catchable Stage 1 (section 1 exception list).
 

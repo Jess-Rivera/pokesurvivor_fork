@@ -6,6 +6,8 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-11-29, #139 8c feat lines: an adapted rule for each in-run feat evolution (Jess)](docs/decisions/2026-11-29-139-8c-feat-lines.md)
+- [2026-11-29, #139 8c opening rulings: time and Sylveon lines wait, in-run flags and ready popup in 8c, bag menu, run-end changes shown, prices, exhausted down arrow (Jess)](docs/decisions/2026-11-29-139-8c-opening-rulings.md)
 - [2026-11-29, #139 8c friendship and fatigue: run-end formula, fatigue build and recovery, three fatigue items, Luxury Ball field, two bars (Jess)](docs/decisions/2026-11-29-139-8c-friendship-fatigue-model.md)
 - [2026-11-29, Standing permission for read-only subagents; tool lists measured (Jess)](docs/decisions/2026-11-29-subagent-standing-permission.md)
 - [2026-11-29, #139 8b Evolve rulings: item lines in, greyed button with tooltip, ready mark and toast, evolve sequence, branch popup, Wurmple by uid, Nincada waits, regional forms out (Jess)](docs/decisions/2026-11-29-139-8b-evolve-rulings.md)

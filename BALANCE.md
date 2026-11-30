@@ -176,7 +176,10 @@ Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in
 - Fatigue: +0.4% a field minute, +0.2% a bench minute, -0.4% a minute of a run sat out. Gains x (1 - 0.5 x fatigue),
   from 80% x 0.5 down to x 0.1; losses x (1 + 0.5 x fatigue). Team of 3, 60 minute runs: +16% a run.
 - Items: Moomoo Milk 20%, Lava Cookie 30%, Old Gateau 50% of current fatigue; [Proposed] 1,000 / 2,000 / 4,000
-  PokeCoins. Luxury Ball 1.5x gains once catchable.
+  PokeCoins (approved as the start, decision 2026-11-29-139-8c-opening-rulings D7). Luxury Ball 1.5x gains once
+  catchable.
+- Feat flags (decision 2026-11-29-139-8c-feat-lines): Pawmot 3 minutes moving on the field in one run; Alcremie 5 s
+  of circling; Annihilape and Wyrdeer 20 uses in one run.
 
 ## Dodge (fix/ui-upgrade, built 2026-11-02; TUNE)
 - 150 px over 0.5 s (300 px/s), 2 charges, 7 s cooldown each (Jess's band 5 to 10 s), 0.2 s gap, body circle 20% for the first 0.3 s. One place: Player.DODGE in js/entities/player.js. Ice glide holds 300 px/s.
