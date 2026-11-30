@@ -13,7 +13,7 @@ Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; s
 agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
 
 ## Next (branch feature/138-146-lost-and-full-box covers #138 to #146; Jess 2026-11-21)
-0. #139 8c part 1 feel-tested, part 2 built 2026-11-30 (Jess to feel-test). Next session: the part 3 plan (item 2).
+0. #139 8c part 1 feel-tested, part 2 built and feel-tested 2026-11-30. Next session: the part 3 plan (item 2).
    Branch work: #139 8c, #142, #143 (order in item 3); #144 is deferred. Merge to main after #143.
    #174 shiny catches and #175 manual aim are ready and need slice openings.
    Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an

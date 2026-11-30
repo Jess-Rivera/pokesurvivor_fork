@@ -238,4 +238,5 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   color.rim.pocketItems replaces the Shop's hard-coded Items pocket rim.
 - Decided (Jess): inventory bag, Shift takes 10 like candy, Items pocket rim, own Shop heading, evolution items usable.
 - Tests: friendship-harness F7, friendship-mutate 48/48, smoke-evolve bag block. Broke: nothing; check.js passes.
-- Stopped at: Jess's feel-test of part 2, then the part 3 plan.
+- Feel-test: all good but the empty Items Bag's line clipped when wrapped (a row's line height); fixed.
+  Rulings filed: decision 2026-11-30-139-8c-items-bag-rulings. Stopped at: the part 3 plan (bars, arrow, F9).

@@ -4,8 +4,8 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-11-30, home (Claude Code). Branch: feature/138-146-lost-and-full-box (covers #138 to #146).
 
 ## START HERE
-#139 8c part 1 (friendship and fatigue at run end, G.Friendship) feel-tested; part 2 BUILT 2026-11-30, Jess to
-feel-test: G.FatigueItems (js/systems/fatigue-items.js, save.fatigueItems), the Team menu's Bag button opens EXP Bag or
+#139 8c part 1 (friendship and fatigue at run end, G.Friendship) feel-tested; part 2 BUILT and feel-tested 2026-11-30
+(decision 2026-11-30-139-8c-items-bag-rulings): G.FatigueItems (js/systems/fatigue-items.js, save.fatigueItems), the Team menu's Bag button opens EXP Bag or
 Items Bag (js/ui/menu-team-bag.js, renamed from menu-team-exp-bag.js), fatigue items cut 20/30/50% (Shift up to 10),
 an evolution item dropped on a Pokemon starts its Evolve, Shop Fatigue Items heading. Plan: docs/AI Outputs/Issue-139/
 139 - 8c Build Plan Part 2.md. Next: part 3 plan (bars and the down arrow, F9), then parts 4 (flags and ready popup
