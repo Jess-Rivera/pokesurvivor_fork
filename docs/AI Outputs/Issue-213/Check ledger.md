@@ -8,7 +8,7 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 |---|---|---|---|
 | `smoke-berry-slots.js` | 173 | 15 | done: 7 kept, 4 rewritten, 2 folded, 2 deleted |
 | `smoke-catch-detail.js` | 199 | 19 | done: 16 kept, 2 rewritten, 1 folded, 0 deleted |
-| `smoke-evolve.js` | 500 | 52 | not started |
+| `smoke-evolve.js` | 500 | 52 | done: 45 kept, 5 rewritten, 2 folded, 0 deleted |
 | `smoke-gym.js` | 238 | 15 | done: 9 kept, 3 rewritten, 3 folded, 0 deleted |
 | `smoke-hud-overlay.js` | 1471 | 156 | not started |
 | `smoke-keep-sell.js` | 335 | 42 | done: 38 kept, 1 rewritten, 3 folded, 0 deleted |
@@ -172,58 +172,60 @@ The [shot folder] option is dropped; a look test can replace it if Jess wants on
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 78 | G.Evolution is loaded (written first: red until 8b is built) | | |
-| 2 | 164 | Bulbasaur at OOR 15: Evolve is shown greyed | | |
-| 3 | 166 | its tooltip names Ivysaur and OOR level 16 ([x]) | | |
-| 4 | 169 | Kadabra: the tooltip names Alakazam and the Box Link | | |
-| 5 | 170 | the greyed Evolve tooltip passes the shared checks ([x][data-action="evolve"][x], ) | | |
-| 6 | 177 | the ready mark is on Applin only ([x],) | | |
-| 7 | 187 | the mark sits at the top right of the portrait | | |
-| 8 | 192 | Level Up that makes Bulbasaur ready toasts once | | |
-| 9 | 194 | Bulbasaur now has the ready mark | | |
-| 10 | 197 | a second Level Up on a copy already ready does not toast again | | |
-| 11 | 202 | Bulbasaur ready: Evolve is live | | |
-| 12 | 205 | Evolve asks first | | |
-| 13 | 206 | the ask names Ivysaur | | |
-| 14 | 209 | Cancel leaves Bulbasaur as it was | | |
-| 15 | 221 | the evolve sequence plays after Confirm | | |
-| 16 | 222 | the evolved copy is saved before the sequence ends | | |
-| 17 | 228 | the sequence ends on its own | | |
-| 18 | 230 | Ivysaur at OOR 16+ carries no ready mark (its next evolution is at 32) | | |
-| 19 | 241 | Applin with two apples: the popup shows Flapple and Appletun ([x],) | | |
-| 20 | 250 | the portrait clicked is the species | | |
-| 21 | 252 | only the Sweet Apple was spent | | |
-| 22 | 266 | Bag opens a list with EXP Bag and Items Bag ([x],) | | |
-| 23 | 281 | the Items Bag lists what was bought, fatigue items first, then the Shop order ([x],) | | |
-| 24 | 287 | each row shows its count | | |
-| 25 | 299 | Moomoo Milk dragged onto Kadabra at 50%: fatigue 40% | | |
-| 26 | 300 | one Moomoo Milk was spent | | |
-| 27 | 309 | a Moomoo Milk on Ivysaur at 0% is refused and kept | | |
-| 28 | 316 | the Metal Coat on Onix opens the Evolve ask | | |
-| 29 | 318 | the ask names Steelix and both items | | |
-| 30 | 324 | Cancel spends nothing | | |
-| 31 | 331 | a Love Sweet on Onix is refused, naming the item | | |
-| 32 | 335 | and asks nothing | | |
-| 33 | 337 | the Chipped Pot on Sinistea opens the Evolve ask | | |
-| 34 | 341 | Sinistea evolved into Polteageist | | |
-| 35 | 342 | the Chipped Pot was spent, the Cracked Pot kept | | |
-| 36 | 345 | the Bag button reads "Bags" | | |
-| 37 | 372 | friendship [x] shows the hearts [x] ([x]) | | |
-| 38 | 379 | the hearts tooltip reads Friendship 127 ([x]) | | |
-| 39 | 398 | fatigue 50% fills half the bar ([x]) | | |
-| 40 | 399 | the exhausted tick sits at 80% of the bar ([x]) | | |
-| 41 | 404 | its tooltip reads Fatigue 50%/100% ([x]) | | |
-| 42 | 408 | the Friendship and Fatigue tooltips pass the shared checks ([x].tm-hearts[x].tm-fatigue[x], ) | | |
-| 43 | 426 | fatigue 79.99% reads 79%/100%, rounded down ([x]) | | |
-| 44 | 428 | at 79.99% no portrait shows the down arrow | | |
-| 45 | 431 | at 80% the slot portrait shows the down arrow | | |
-| 46 | 432 | and so does its grid portrait | | |
-| 47 | 434 | fatigue 80% fills to the tick | | |
-| 48 | 439 | the lifted portrait shows the down arrow | | |
-| 49 | 462 | Tangela: the greyed tooltip names Ancient Power ([x]) | | |
-| 50 | 481 | a quit run with Ancient Power saved the Tangrowth flag | | |
-| 51 | 485 | back at the menu the toast reads "Tangela is ready to evolve!" | | |
-| 52 | 490 | no console or page errors[x]: [x] / [x] | | |
+| 1 | 78 | G.Evolution is loaded (written first: red until 8b is built) | fold | every evolve test fails without G.Evolution: the button, mark, ask and popup are all missing |
+| 2 | 164 | Bulbasaur at OOR 15: Evolve is shown greyed | keep | evolve/greyed-tooltip-names-need |
+| 3 | 166 | its tooltip names Ivysaur and OOR level 16 ([x]) | keep | evolve/greyed-tooltip-names-need |
+| 4 | 169 | Kadabra: the tooltip names Alakazam and the Box Link | keep | evolve/greyed-tooltip-names-need |
+| 5 | 170 | the greyed Evolve tooltip passes the shared checks ([x][data-action="evolve"][x], ) | keep | evolve/greyed-tooltip-names-need (both tooltips, was the last one read) |
+| 6 | 177 | the ready mark is on Applin only ([x],) | keep | evolve/ready-mark-on-ready-only |
+| 7 | 187 | the mark sits at the top right of the portrait | keep | evolve/ready-mark-on-ready-only |
+| 8 | 192 | Level Up that makes Bulbasaur ready toasts once | keep | evolve/level-up-toasts-once |
+| 9 | 194 | Bulbasaur now has the ready mark | keep | evolve/level-up-toasts-once |
+| 10 | 197 | a second Level Up on a copy already ready does not toast again | keep | evolve/level-up-toasts-once |
+| 11 | 202 | Bulbasaur ready: Evolve is live | keep | evolve/ask-cancel-keeps |
+| 12 | 205 | Evolve asks first | keep | evolve/ask-cancel-keeps |
+| 13 | 206 | the ask names Ivysaur | keep | evolve/ask-cancel-keeps |
+| 14 | 209 | Cancel leaves Bulbasaur as it was | keep | evolve/ask-cancel-keeps |
+| 15 | 221 | the evolve sequence plays after Confirm | keep | evolve/confirm-saves-during-sequence |
+| 16 | 222 | the evolved copy is saved before the sequence ends | keep | evolve/confirm-saves-during-sequence |
+| 17 | 228 | the sequence ends on its own | keep | evolve/confirm-saves-during-sequence (waits for the end within 6 s, was a fixed 6 s sleep) |
+| 18 | 230 | Ivysaur at OOR 16+ carries no ready mark (its next evolution is at 32) | keep | evolve/confirm-saves-during-sequence |
+| 19 | 241 | Applin with two apples: the popup shows Flapple and Appletun ([x],) | keep | evolve/branch-popup-choice |
+| 20 | 250 | the portrait clicked is the species | rewrite | evolve/branch-popup-choice: the pick must ask, naming Appletun (was Confirm only if an ask happened to open) |
+| 21 | 252 | only the Sweet Apple was spent | rewrite | evolve/branch-popup-choice: the whole item store compared (a spent item leaves the save) |
+| 22 | 266 | Bag opens a list with EXP Bag and Items Bag ([x],) | keep | team-menu/items-bag-lists-bought (exactly the two rows) |
+| 23 | 281 | the Items Bag lists what was bought, fatigue items first, then the Shop order ([x],) | keep | team-menu/items-bag-lists-bought |
+| 24 | 287 | each row shows its count | rewrite | team-menu/items-bag-lists-bought: every row's count compared (was two) |
+| 25 | 299 | Moomoo Milk dragged onto Kadabra at 50%: fatigue 40% | keep | team-menu/fatigue-item-on-tired |
+| 26 | 300 | one Moomoo Milk was spent | keep | team-menu/fatigue-item-on-tired |
+| 27 | 309 | a Moomoo Milk on Ivysaur at 0% is refused and kept | keep | team-menu/fatigue-item-refused-rested |
+| 28 | 316 | the Metal Coat on Onix opens the Evolve ask | keep | evolve/item-drop-opens-ask |
+| 29 | 318 | the ask names Steelix and both items | keep | evolve/item-drop-opens-ask |
+| 30 | 324 | Cancel spends nothing | keep | evolve/item-drop-opens-ask |
+| 31 | 331 | a Love Sweet on Onix is refused, naming the item | keep | evolve/item-drop-refused (also checks the Love Sweet is kept) |
+| 32 | 335 | and asks nothing | keep | evolve/item-drop-refused |
+| 33 | 337 | the Chipped Pot on Sinistea opens the Evolve ask | keep | evolve/pot-chooses-route |
+| 34 | 341 | Sinistea evolved into Polteageist | keep | evolve/pot-chooses-route |
+| 35 | 342 | the Chipped Pot was spent, the Cracked Pot kept | rewrite | evolve/pot-chooses-route: the whole item store compared |
+| 36 | 345 | the Bag button reads "Bags" | keep | team-menu/items-bag-lists-bought |
+| 37 | 372 | friendship [x] shows the hearts [x] ([x]) | rewrite | team-menu/friendship-hearts: one value per team slot (0, 1, 127, 128, 160, 255), read by selecting each; 244 dropped since 160 already mixes the digits |
+| 38 | 379 | the hearts tooltip reads Friendship 127 ([x]) | keep | team-menu/friendship-hearts |
+| 39 | 398 | fatigue 50% fills half the bar ([x]) | keep | team-menu/fatigue-bar |
+| 40 | 399 | the exhausted tick sits at 80% of the bar ([x]) | keep | team-menu/fatigue-bar |
+| 41 | 404 | its tooltip reads Fatigue 50%/100% ([x]) | keep | team-menu/fatigue-bar |
+| 42 | 408 | the Friendship and Fatigue tooltips pass the shared checks ([x].tm-hearts[x].tm-fatigue[x], ) | keep | team-menu/friendship-hearts and team-menu/fatigue-bar (each its own tooltip) |
+| 43 | 426 | fatigue 79.99% reads 79%/100%, rounded down ([x]) | keep | team-menu/fatigue-bar |
+| 44 | 428 | at 79.99% no portrait shows the down arrow | keep | team-menu/exhausted-arrow (a 79.99% and an 80% copy side by side: exactly two arrows) |
+| 45 | 431 | at 80% the slot portrait shows the down arrow | keep | team-menu/exhausted-arrow |
+| 46 | 432 | and so does its grid portrait | keep | team-menu/exhausted-arrow |
+| 47 | 434 | fatigue 80% fills to the tick | keep | team-menu/fatigue-bar |
+| 48 | 439 | the lifted portrait shows the down arrow | keep | team-menu/exhausted-arrow |
+| 49 | 462 | Tangela: the greyed tooltip names Ancient Power ([x]) | keep | evolve/move-need-tooltip |
+| 50 | 481 | a quit run with Ancient Power saved the Tangrowth flag | keep | evolve/move-flag-saved-on-quit |
+| 51 | 485 | back at the menu the toast reads "Tangela is ready to evolve!" | keep | evolve/move-flag-saved-on-quit |
+| 52 | 490 | no console or page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
+
+One chained run became 16 tests: 11 in evolve/, and 5 in team-menu/ for the Bags, hearts and fatigue checks (they test the Team menu, not evolving). setTeam in lib/team-menu.js now takes a level, fatigue and friendship per member and returns the uids; lib/evolve.js holds the evolve and Items Bag steps.
 
 ## smoke-gym.js
 

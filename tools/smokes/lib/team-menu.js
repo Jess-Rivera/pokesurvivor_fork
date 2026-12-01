@@ -2,20 +2,26 @@
 'use strict';
 const { waitUntil, pollUntil } = require('./setup.js');
 
-/** Gives the guest save a team of real copies (one per dex number, first one leads) and saves it. */
-function setTeam(page, dexNumbers) {
-  return page.evaluate((dexList) => {
+/** Gives the guest save a team of fresh copies (first one leads) and saves it; returns their uids in slot order. Each
+ *  member is a dex number or { dex, level, fatigue, friendship } (unset ones stay a fresh copy's). */
+function setTeam(page, members) {
+  return page.evaluate((memberList) => {
     const save = G.DB.save;
-    const slots = dexList.map((dex) => ({
-      dex,
-      shiny: false,
-      uid: G.Copies.longId(G.Copies.add(save, { dex, from: 'debug' }).u),
-    }));
+    const slots = memberList.map((member) => {
+      const { dex, level, fatigue, friendship } = typeof member === 'number' ? { dex: member } : member;
+      const record = G.Copies.add(save, { dex, from: 'debug' });
+      if (level) record.c = G.Candy.xpForLevel(dex, level);
+      const uid = G.Copies.longId(record.u);
+      if (fatigue != null) G.Copies.setFatigue(save, uid, fatigue);
+      if (friendship != null) G.Copies.setFriendship(save, uid, friendship);
+      return { dex, shiny: false, uid };
+    });
     save.team = [...slots, ...Array(6 - slots.length).fill(null)];
-    save.partner = dexList[0];
+    save.partner = slots[0].dex;
     save.partnerShiny = false;
     G.DB.commit(true);
-  }, dexNumbers);
+    return slots.map((slot) => slot.uid);
+  }, members);
 }
 
 /** Opens the Team menu and waits until it shows with its keys' cursor placed. */

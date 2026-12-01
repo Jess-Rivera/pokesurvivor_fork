@@ -13,7 +13,7 @@
 //   G.Evolution.isReady(save, uid) -> bool, true when some branch is ready
 //   G.Evolution.evolve(save, uid, to, item) -> { ok: true, from, to, spent } | { ok: false, error: 'none' | 'not-ready' |
 //     'pick' }; item names the alternative when two ready branches share a species
-// Not covered here (tools/smoke-evolve.js): the Evolve button, its tooltip text, the ready mark, the toast, the confirm,
+// Not covered here (tools/smokes/evolve/): the Evolve button, its tooltip text, the ready mark, the toast, the confirm,
 // the evolve sequence and the save written before it, the branch popup.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';

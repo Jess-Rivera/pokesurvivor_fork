@@ -4,14 +4,15 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
 
 ## START HERE
-#213 smoke rebuild, mid-slice. New runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 82 tests,
-all green in about 32 s. 12 old smokes migrated, newcombat and move-review deleted; left: evolve, hud-overlay,
-pause-menu, ui (its 16 known failures). A test exporting devTools: false boots without ?dev. Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (with
+#213 smoke rebuild, mid-slice. New runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 99 tests,
+all green in about 37 s. 13 old smokes migrated, newcombat and move-review deleted; left: hud-overlay, pause-menu,
+ui (its 16 known failures). A test exporting devTools: false boots without ?dev. Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (with
 fill-ledger.js there), write tests under tools/smokes/<area>/, shared steps in tools/smokes/lib/, run green, delete the
 old file and its run-old-smokes.js group entry. Rules: decision 2026-12-01-213-smoke-tests-four-rules. Old smokes
 still run by `node tools/run-old-smokes.js <name>`. Then #209 toasts. Untriaged: #183 #184 #185 #203.
 
 ## Watch
+- status-fx/enemy-status-places failed once in four full runs (freeze and trap drawn off their spot, sheets loaded).
 - Deletions waiting for Jess's review at the #213 close: the ledger's delete rows (leader overlay frame count and quiet
   pause, Brock's gym run, two berry rules, all of smoke-move-review, 41 run-trace checks).
 - Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again.

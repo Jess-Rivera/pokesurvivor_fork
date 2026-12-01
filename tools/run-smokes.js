@@ -93,7 +93,10 @@ function watchForPageProblems(page) {
     problems.push('console error: ' + message.text().slice(0, 200));
   });
   page.on('requestfailed', (request) => {
-    if (isGameUrl(request.url())) problems.push('request failed: ' + request.url());
+    const errorText = (request.failure() && request.failure().errorText) || '';
+    // the page cancelled it (an image swapped out mid-load); a missing file is the 404 below
+    if (errorText === 'net::ERR_ABORTED') return;
+    if (isGameUrl(request.url())) problems.push('request failed (' + errorText + '): ' + request.url());
   });
   page.on('response', (response) => {
     if (response.status() >= 400 && isGameUrl(response.url()))

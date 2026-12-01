@@ -358,3 +358,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided (Jess): run-trace keeps only the shipped-game checks (boost off by default, no trace and no boost switch
   without ?dev); the trace, the dashboard and the boost switch are dev tooling, 41 checks deleted for review.
 - Broke: nothing. Stopped at: evolve.
+
+## 2026-12-01 (home, Claude Code): #213 evolve migrated
+- Changed: smoke-evolve became 16 tests: 11 in tools/smokes/evolve/ (lib/evolve.js), 5 Bags, hearts and fatigue ones
+  in team-menu/. setTeam takes level, fatigue and friendship and returns uids. Ledger: 45 kept, 5 rewritten, 2 folded.
+- Fixed: the Tangela test waits for evo:ready before quitting (flags settle on a frame); the runner ignores requests
+  the page cancels (net::ERR_ABORTED, a false team/faint-swap failure). 99 tests green in 37 s.
+- Seen once in four full runs: status-fx/enemy-status-places drew freeze and trap off their spot. Stopped at: hud-overlay.

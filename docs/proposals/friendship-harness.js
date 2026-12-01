@@ -430,7 +430,7 @@ function runOne(save, uid, minutes) {
 // ---------- F9 the exhausted line (part 3): 80% or more, the one rule every portrait's down arrow reads ----------
 // Rules: decision 2026-11-29-139-8c-opening-rulings (D8) and part 3's plan (docs/AI Outputs/Issue-139/139 - 8c Build
 // Plan Part 3.md). Contract: G.Friendship.isExhausted(save, uid) -> true from 8000 hundredths of a percent; a missing
-// copy is false. The hearts, the bar and the arrows on screen are checked headless in tools/smoke-evolve.js.
+// copy is false. The hearts, the bar and the arrows on screen are checked headless in tools/smokes/team-menu/.
 {
   if (typeof G.Friendship.isExhausted !== 'function') bad('F9 G.Friendship.isExhausted is missing');
   else {
