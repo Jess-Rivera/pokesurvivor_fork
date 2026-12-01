@@ -304,3 +304,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   stale baseline entries reported, logs in the OS temp folder, exit 1 on NEW or crash); tools/smoke-known-failures.json
   holds smoke-ui's 16. harness-runner now diagnoses only.
 - Found: smokes run beside check.js fail with ERR_NO_BUFFER_SPACE (two NEW console-error lines); alone they pass.
+
+## 2026-12-01 (home, Claude Code): session end
+- Closed: #186 (Jess's feel test passed), #205. #182 stays open for plan-checker's first real run (next #126 plan).
+- Decided: a branch per slice merged back with --no-ff, "Merge #N: title" (CLAUDE.md Git; decision
+  2026-12-01-branch-per-slice-no-ff-merge). Jess set merge.ff false and pull.ff only here.
+- Stopped at: next #126 slice not opened; it starts on its own branch.

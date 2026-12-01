@@ -4,12 +4,12 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
 
 ## START HERE
-#186 (126a) closed (feel test passed): js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the
-old homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Smokes now run by `node tools/run-smokes.js
-<names or menus>` (#205; baseline tools/smoke-known-failures.json; harness-runner only to diagnose; never run smokes
-beside check.js, the server runs out of sockets). #182 stays open: plan-checker has not
-had its real run yet, so run it on the next plan. Then the next #126 slice: the tooltip piece (#102, #158) or another
-screen's cursor onto MenuCursor.
+#186 (126a) and #205 closed. js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the old
+homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Next: open the next #126 slice (the tooltip piece
+#102 #158, or another screen's cursor onto MenuCursor) on its OWN branch off feature/126-ui-work-2 (new rule, decision
+2026-12-01-branch-per-slice-no-ff-merge: give Jess the checkout -b at opening, the --no-ff merge at close; Jess set
+merge.ff false and pull.ff only on the home machine, the work machine still needs them). Its plan gets plan-checker's
+first real run, then #182 closes. Smokes: `node tools/run-smokes.js <names or menus>` alone, never beside check.js.
 #129 run 1 filed #187 to #204 (grill each at pickup). Still untriaged: #183 #184 #185 #203.
 
 ## Watch
