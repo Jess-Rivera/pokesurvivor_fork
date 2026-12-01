@@ -181,8 +181,10 @@ G.Team = (() => {
 
     /** Manual swap: takes the field and locks swapping. Check canSwap first. */
     swap(i) {
-      const next = this.takeField(i);
+      const fromSlot = this.active ? this.active.teamSlot : null,
+        next = this.takeField(i);
       this.lock = SWAP_LOCK;
+      G.SimBus.emit('team:swap', { fromSlot, toSlot: next.teamSlot, rival: !!next.isRival }); // #166: yours or a leader's
       return next;
     }
 

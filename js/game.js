@@ -235,7 +235,8 @@ G.Game = (() => {
     deathT = 0;
 
     state = 'playing';
-    if (G.Game.runRecorder) G.Game.runRecorder('start', time); // #124: the run pace trace, dev only (js/core/debug-run-trace.js)
+    evoReadySeen = new Set();
+    G.SimBus.emit('run:start', { t: time }); // #166: the run trace (js/core/debug-run-trace.js) hears it under ?dev
   }
 
   /** Ends the run without a fall. keepsEvs: a quit by choice (End Run, signing out) gives no EVs (#103, Jess
@@ -297,6 +298,18 @@ G.Game = (() => {
         walking: f === pl && f.walking,
       })),
     };
+  }
+
+  /** #166: after each EvoFlags step, one 'evo:ready' event per flag first met this run (G.EvoFlags stays pure). */
+  let evoReadySeen = new Set(); // "uid>to" keys already announced, reset each run
+  function announceNewEvoFlags(tracker) {
+    for (const [uid, targets] of tracker.met)
+      for (const to of targets) {
+        const key = uid + '>' + to;
+        if (evoReadySeen.has(key)) continue;
+        evoReadySeen.add(key);
+        G.SimBus.emit('evo:ready', { uid, to });
+      }
   }
 
   /** Living (not fainted) team members. */
@@ -568,7 +581,9 @@ G.Game = (() => {
     if (G.Coop.active) G.Coop.end();
     if (coop) G.Social.setPlaying(false);
     state = 'over';
-    if (G.Game.runRecorder) G.Game.runRecorder('end', time, dead); // #124: the run pace trace, dev only
+    // #166: the run trace hears a gym fight the run ended inside, then how the run ended (crash: the crash save keeps EVs)
+    if (G.Gym.fightStartedAt != null) G.Gym.fightLost();
+    G.SimBus.emit('run:end', { t: time, reason: dead ? 'fall' : keepsEvs ? 'crash' : 'quit' });
     G.LeaderMemory.end(); // Leader AI slice 4: what the leaders remembered of you dies with the run, never saved
     // #136: the run's catches become copies when the run keeps its EVs (a fall, a crash), all lost on a quit; saved by the commit below
     const settled = G.Catch.settle(keepsEvs && !coop, G.DB.save);
@@ -577,7 +592,7 @@ G.Game = (() => {
     const save = G.DB.save;
     // #139 8c: friendship and fatigue change on every solo run end (a fall, a win or a quit); saved by the commit below
     if (!coop) G.EvoFlags.settle(save, runTeam.evoFlags); // #139 8c part 4: every solo end keeps the run's flags
-    if (!coop) G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
+    const friendship = coop ? [] : G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
     const mul = pl.coinMul;
     const parts = {
       tiempo: Math.floor(time / 5),
@@ -586,6 +601,12 @@ G.Game = (() => {
       recogidas: pl.coins,
     };
     const coins = Math.round((parts.tiempo + parts.derrotados + parts.jefes + parts.recogidas) * mul);
+    G.SimBus.emit('run:payout', {
+      parts: { time: parts.tiempo, kills: parts.derrotados, bosses: parts.jefes, pickups: parts.recogidas },
+      multiplier: mul,
+      total: coins,
+      friendship,
+    }); // #166: the run trace's payout row
     const record = time > save.stats.bestTime;
 
     save.coins += coins;
@@ -721,9 +742,11 @@ G.Game = (() => {
     if (!cards.length) return;
     state = 'levelup';
     G.Audio.sfx('levelup');
+    G.SimBus.emit('card:offer', { level: pl.level, options: cards.map((card) => card.key || card.title) }); // #166
     G.RunUI.showLevelUp(pl.level, cards, (card) => {
       G.Audio.sfx('confirm');
       card.apply(pl);
+      G.SimBus.emit('card:pick', { level: pl.level, key: card.key || card.title, choice: card.choice || null }); // #166
       state = 'playing';
     });
     // confetti from the popup's top corners; it fades out over 1 s once the screen closes (js/ui/confetti.js)
@@ -962,9 +985,13 @@ G.Game = (() => {
       // Keep benched teammates' level/maxHp in sync with the shared run level, so a
       // swap-in isn't carrying a stale level-1 maxHp (the active fighter already
       // recomputed inside gainXp). Preserves each teammate's current-hp fraction.
-      if (pl.level !== before) for (const f of roster) if (f !== pl) f.syncLevel(pl.level);
+      if (pl.level !== before) {
+        for (const f of roster) if (f !== pl) f.syncLevel(pl.level);
+        G.SimBus.emit('run:level', { level: pl.level }); // #166: the run trace
+      }
       return;
     }
+    if (mine) G.SimBus.emit('pickup', { pickup: p.kind, value: p.value }); // #166: coins, items, berries... (never XP orbs)
     if (p.kind === 'coin') {
       pl.coins += p.value;
       G.FX.dmgText(who.x, who.y - who.bodyH - 6, '+' + p.value, '#ffd23f');
@@ -1241,12 +1268,14 @@ G.Game = (() => {
     G.Interact.update(dt, pl);
     G.GymArena.update(dt, pl, time);
     G.Shops.update(dt, pl, time); // Move Shop step 3: the buildings on the map
-    if (G.Game.runRecorder) G.Game.runRecorder('tick', time); // #124: the run pace trace, dev only
     if (!coop || G.Coop.isHost) G.Gym.update(dt, pl, time);
     G.Events.update(dt, all, time);
     G.Rescue.update(dt, pl, time); // #135: the per-minute rescue roll, and the rescue's clocks
     G.Weather.update(dt, time, pl);
-    if (!coop) G.EvoFlags.step(runTeam.evoFlags, evoFlagFrame(), dt); // #139 8c part 4
+    if (!coop) {
+      G.EvoFlags.step(runTeam.evoFlags, evoFlagFrame(), dt); // #139 8c part 4
+      announceNewEvoFlags(runTeam.evoFlags);
+    }
     G.FX.update(dt);
 
     G.Audio.music(
@@ -1472,8 +1501,6 @@ G.Game = (() => {
   })();
 
   return {
-    /** #124: the run pace trace's recorder (js/core/debug-run-trace.js attaches it under ?dev); null otherwise. */
-    runRecorder: null,
     init,
     startRun,
     everyone,
@@ -1499,7 +1526,9 @@ G.Game = (() => {
       for (let i = 0; i < n; i++) {
         const before = pl.level;
         pendingLevels += pl.gainXp((pl.xpNext - pl.xp + 0.001) / (pl.xpMul || 1));
-        if (pl.level !== before) for (const f of roster) if (f !== pl) f.syncLevel(pl.level);
+        if (pl.level === before) continue;
+        for (const f of roster) if (f !== pl) f.syncLevel(pl.level);
+        G.SimBus.emit('run:level', { level: pl.level }); // #166: the run trace
       }
     },
     /** Badge package: a run-long +pct on a stat for EVERY team member, benched ones included. */
@@ -1555,6 +1584,10 @@ G.Game = (() => {
     /** #91: this run's counters (G.RunStats), or the last run's after it ends; null before the first run. */
     get runStats() {
       return runTeam ? runTeam.runStats : null;
+    },
+    /** #166: the run's damage record (G.DpsHistory), for the run trace; null outside a run. */
+    get dpsHistory() {
+      return runTeam ? runTeam.dpsHistory : null;
     },
     /** #91-2: this region's Region Best entry, or null. */
     get regionBest() {

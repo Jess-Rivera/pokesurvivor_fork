@@ -396,6 +396,7 @@ G.Catch = (() => {
     const copy = mon.copy || rollCopy(mon);
     G.Copies.setCaughtIn(copy, ball);
     held.push({ dex: mon.dex, name: mon.name, nature: mon.nature, natureName: mon.natureName, copy });
+    G.SimBus.emit('catch', { dex: mon.dex, name: mon.name, ball, lostRecruit: !mon.copy }); // #166 (a recruit has no copy)
   }
 
   /** Letting it go (the screen's Let it go, after asking): it runs off, the belt keeps its balls. */
@@ -412,6 +413,11 @@ G.Catch = (() => {
     const list = held;
     held = [];
     session = null;
+    G.SimBus.emit('catch:settle', {
+      placed: keep && s && list.length <= G.Copies.freePlaces(s) ? list.length : 0,
+      pending: keep && s && list.length > G.Copies.freePlaces(s) ? list.length : 0,
+      lost: keep ? 0 : list.length,
+    }); // #166: the run trace (a quit loses every held catch; a full box leaves them pending)
     if (!keep || !s || !list.length) return out;
     if (list.length > G.Copies.freePlaces(s)) {
       s.heldCatches = list.map((h) => ({ ...h }));

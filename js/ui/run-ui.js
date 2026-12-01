@@ -35,7 +35,10 @@ G.RunUI = (() => {
     const p = G.Game.player;
     p.rerolls = (p.rerolls || 0) + 1;
     G.Audio.sfx('select');
-    renderCards(G.LevelUp.offer(p, 3, G.Game.roster));
+    const cards = G.LevelUp.offer(p, 3, G.Game.roster);
+    // #166: the new hand is an offer too, so the run trace's pick rate never counts a pick it never saw offered
+    G.SimBus.emit('card:offer', { level: p.level, options: cards.map((card) => card.key || card.title), reroll: true });
+    renderCards(cards);
   }
 
   /** One row of the level-up screen (card, Pokemon or move). */

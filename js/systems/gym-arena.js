@@ -203,6 +203,7 @@ G.GymArena = (() => {
   /** On each computer: trip to the arena. */
   function begin(cfg) {
     const pl = G.Game.player;
+    G.SimBus.emit('gym:start', { leader: cfg.gym ? cfg.gym.leader : null }); // #166: the run trace's gym row opens
     const ts = TS();
     arena = Object.assign({}, cfg, {
       x: cfg.tx * ts + ts / 2,

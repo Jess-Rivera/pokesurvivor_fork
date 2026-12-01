@@ -203,11 +203,26 @@ G.Gym = (() => {
     return Math.max(0, G.Gyms.ENRAGE_AFTER - (now() - x.engagedAt));
   }
 
+  /** #166: the fight readout as a 'gym:end' event for the run trace (a win here, a loss from the run's end). The readout
+   *  stays set, so Region Best still reads fightStartedAt after a loss. */
+  function fightEnded(result, leader = null) {
+    if (!fight) return;
+    G.SimBus.emit('gym:end', {
+      result,
+      leader,
+      startedAt: fight.t0,
+      seconds: now() - fight.t0,
+      hpTaken: fight.taken,
+      lowestHp: fight.minFrac,
+    });
+  }
+
   /** Badge package on a win: level, team revive, the run-long team boost. The item and the Bond come from the leader drop / arena win (GymArena.won). */
   function onWin(g) {
     badges.push(g.badge);
     splits.push(now());
     report('won');
+    fightEnded('won', g.leader);
     fight = null;
     G.Game.grantLevels(1); // guaranteed level (no XP is dropped; the leader pays a level, not orbs)
     G.Game.reviveTeam(); // full team revive, fainted members included
@@ -249,6 +264,8 @@ G.Gym = (() => {
     reset,
     update,
     noteCast,
+    /** #166: the run ended inside a fight (game.js endRun): its readout goes out as a lost fight. */
+    fightLost: () => fightEnded('lost'),
     report,
     makeDef,
     enrageMul,

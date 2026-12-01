@@ -33,6 +33,7 @@ global.G = {
   Game: { player: null, st: { time: 0 }, openShop: (sh) => { opened.push(sh.kind); return openOK; } },
 };
 vm.runInThisContext(fs.readFileSync(R + '/js/data/shop-contact.js', 'utf8'), { filename: 'shop-contact.js' });
+vm.runInThisContext(read('js/core/simbus.js'), { filename: 'simbus.js' }); // #166: shops.js emits run-trace events
 vm.runInThisContext(read('js/systems/shops.js'), { filename: 'shops.js' });
 const S = G.Shops;
 // a seeded random, so placement runs are repeatable

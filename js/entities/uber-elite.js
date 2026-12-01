@@ -11,6 +11,10 @@ G.UberElite = class UberElite extends G.Elite {
     this.atkFactor = this.atkFactor0 * def.elite.pow; // fixed: the elite enrage ramp is not applied to it
   }
 
+  get foeClass() {
+    return 'uber elite';
+  }
+
   /** The first damage starts the fight clock (G.Rescue). */
   onDamaged() {
     G.Rescue.onUberHit(this);

@@ -161,6 +161,7 @@ G.Spawner = (() => {
     for (let i = 0; i < 6 && !pt; i++) pt = freePoint(pl, Math.random() * 6.2832, isFlyer(def));
     if (!pt) pt = ringPoint(pl, Math.random() * 6.2832);
     const e = new G.Elite(def, pt[0], pt[1], G.Enemies.scale(t));
+    G.SimBus.emit('elite:spawn', { dex: def.dex }); // #166: the run trace
     if (rollShiny(def.dex)) {
       e.makeShiny();
       shinySeen();

@@ -56,7 +56,7 @@ global.G = {
   },
   Game: { player, st: { time: 300 }, everyone: () => [player] },
 };
-load('js/data/pokedex.js'); load('js/data/sprites-meta.js'); load('js/data/species-traits.js');
+load('js/core/simbus.js'); load('js/data/pokedex.js'); load('js/data/sprites-meta.js'); load('js/data/species-traits.js');
 load('js/data/stage-one.js'); load('js/data/evolvable.js'); load('js/data/balls.js');
 // the hover flag read straight from the sprite data, as js/core/sprites.js does
 const floats = (dex) => !!(G.SPRITE_META[dex] && G.SPRITE_META[dex].hv);

@@ -26,7 +26,7 @@ const read = (p) => fs.readFileSync((SRC[p] && process.env[SRC[p]]) || R + '/' +
 const load = (p) => vm.runInThisContext(read(p), { filename: p });
 global.window = global;
 global.G = { Audio: { sfx() {} }, Coop: { active: false } };
-for (const p of ['js/data/pokedex.js', 'js/data/sprites-meta.js', 'js/data/species-traits.js', 'js/data/balls.js',
+for (const p of ['js/core/simbus.js', 'js/data/pokedex.js', 'js/data/sprites-meta.js', 'js/data/species-traits.js', 'js/data/balls.js',
   'js/systems/copies.js', 'js/core/db.js', 'js/systems/catch.js'])
   load(p);
 try {

@@ -193,6 +193,11 @@
       return G.Enemies.enemyHp(def.baseHp != null ? def.baseHp : 50, sc.t || 0, wildBump);
     }
 
+    /** What kind of foe this is, for the run trace's faint rows (#166); subclasses name their own. */
+    get foeClass() {
+      return this.gym ? 'gym leader' : 'wild';
+    }
+
     /** Runs on every hit that lands (a subclass hook). */
     onDamaged() {}
 
