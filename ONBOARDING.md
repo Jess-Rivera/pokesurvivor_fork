@@ -89,9 +89,11 @@ inside longer text. Player-entered text (nicknames) is marked `translate="no"`.
 Language is chosen by: saved setting (`ps.lang` in localStorage) > `/en/` in the URL
 path > browser language (Spanish if the browser is Spanish, English otherwise).
 
-**Implication for you:** inherited Spanish string literals in the code are i18n KEYS,
-so leave them in Spanish. New fork-authored user-facing strings are written directly
-in English. Do not add those new English strings to `lang-en.js`.
+**Implication for you:** inherited Spanish string literals in the code are i18n KEYS.
+The goal is zero Spanish (decision 2026-12-01-spanish-goes-as-we-touch-it): when your
+change touches one, replace it with its `lang-en.js` English and drop the entry once
+nothing else uses it. Leave untouched ones alone. New user-facing strings are written
+directly in English, with no `lang-en.js` entry.
 
 ## 5. Module map
 
@@ -211,8 +213,8 @@ propose or implement cloud or multiplayer work during the local-first phase.
   icons in `js/ui/icons.js`. Remember to add it to the `NEED` list in `js/main.js`.
 - **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/BOSS-AUTHORING.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
   terrain in `js/world/`.
-- **Anything with new on-screen text:** author it directly in English. Leave inherited
-  Spanish literals unchanged because they are translation keys.
+- **Anything with new on-screen text:** author it directly in English. Inherited Spanish
+  literals you touch become their English (see section 4).
 
 Always add new scripts to BOTH the `dev.html` script block and the `NEED` array in
 `js/main.js`, then rebuild with `node tools/build.js` before publishing.
