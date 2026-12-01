@@ -2986,6 +2986,41 @@ async function askFlow(browser, query, tag) {
       JSON.stringify({ byMouse, revealed, pressed }) +
       ')'
   );
+  // an ask opened while the mouse is in use (#186): an arrow reveals the focus and moves it, the mouse hides it again
+  await page.mouse.move(300, 300);
+  await page.mouse.move(400, 380, { steps: 6 });
+  await openAsk(QUESTION);
+  await page.waitForSelector('#scr-ask:not(.hidden)');
+  const openedByMouse = await askNow();
+  await page.keyboard.press('ArrowLeft');
+  await sleep(100);
+  const arrowRevealed = await askNow();
+  await page.mouse.move(300, 300);
+  await page.mouse.move(400, 380, { steps: 6 });
+  await sleep(100);
+  const hiddenAgain = await askNow();
+  await page.keyboard.press('Escape');
+  await sleep(100);
+  ok(
+    !openedByMouse.focused.length &&
+      arrowRevealed.focused.join() === 'ask-ok' &&
+      !hiddenAgain.focused.length &&
+      hiddenAgain.open,
+    tag +
+      ': an ask opened by mouse shows no focus, an arrow reveals and moves it, the mouse hides it again (' +
+      JSON.stringify({ openedByMouse, arrowRevealed, hiddenAgain }) +
+      ')'
+  );
+  // the behavior layer (#186): the kit passes on G.Lib.Input's own signal; the cursor and dialog pieces are ready
+  const behavior = await page.evaluate(() => ({
+    sameInput: G.HudKit.inputMode === G.Lib.Input.inputMode,
+    menuCursor: G.Lib.MenuCursor.ready,
+    dialog: G.Lib.Dialog.ready,
+  }));
+  ok(
+    behavior.sameInput && behavior.menuCursor && behavior.dialog,
+    tag + ': the input mode, menu cursor and dialog come from js/ui/lib/behavior (' + JSON.stringify(behavior) + ')'
+  );
   await page.keyboard.press('Shift');
   await page.evaluate(() => {
     window.firstAnswer = 'open';

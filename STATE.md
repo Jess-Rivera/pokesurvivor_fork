@@ -1,16 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/129-architecture-review (off 126-ui-work-2).
+Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
 
 ## START HERE
-#129 run 1 (combat loop) done: report in docs/AI Outputs/Issue-129/, 18 issues #187 to #204 (grill each at pickup);
-#28 closed. Merge this branch back into feature/126-ui-work-2, then #186 (126a) is next: move Input, MenuCursor and Dialog into js/ui/lib/behavior/ with no behavior change. Plan
-docs/AI Outputs/Issue-126/126a - Behavior Layer Move Plan.md is revised after its check (126a ... Plan Check.md,
-14 findings, all verified and folded in) and waits for Jess's go to build. #126 is now a standing UI tracker (open
-until ship); the UI library is the reference and HUD-STYLE.md retires slice by slice. #61 closed. tools/ui-library.html
-deleted. plan-checker agent built (.claude/agents, Opus, writes its one Check report; #182 open until its first real
-run). Still untriaged: #183 #184 #185.
+#186 (126a) built, in Needs Playtest: js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the
+old homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Jess feel-tests the four menu cursors (Shop,
+Inventory, Keep or Sell, Team menu) and any confirm dialog, then closes #186. #182 (plan-checker) had its first real
+run on 126a: close on Jess's word. Next #126 slice: the tooltip piece (#102, #158) or another screen's cursor onto
+MenuCursor. Proposed: tools/run-smokes.js with a known-failures baseline instead of spawning harness-runner per run.
+#129 run 1 filed #187 to #204 (grill each at pickup). Still untriaged: #183 #184 #185 #203.
 
 ## Watch
 - Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a

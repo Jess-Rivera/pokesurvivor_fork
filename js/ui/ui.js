@@ -98,7 +98,6 @@ G.UI = (() => {
    * It is NOT one of the SCREENS, so it opens on top of the current screen and leaves it as it was. A second call cancels the first.
    */
   const ASK_PART_IDS = { title: 'ask-title', message: 'ask-msg', note: 'ask-note' }, // the smokes read these
-    ASK_STEPS = { ArrowLeft: -1, ArrowRight: 1 },
     ASK_OPENS_ON_CONFIRM = { positive: true, negative: false };
   let askDone = null,
     askFit = null; // the stage's fit to the window (the HUD kit's fitToStage), made the first time an ask opens
@@ -107,76 +106,46 @@ G.UI = (() => {
       if (askDone) askDone(false);
       const scr = $('scr-ask'),
         stage = $('ask-stage'),
-        html = window.htm.bind(window.preact.h),
-        inputMode = G.HudKit.inputMode;
+        html = window.htm.bind(window.preact.h);
       const notice = !!o.noCancel,
         intent = notice ? 'neutral' : o.intent || 'negative';
       const buttons = [{ key: 'ok', elementId: 'ask-ok', label: o.ok || 'Confirm', intent }];
       if (!notice) buttons.push({ key: 'no', elementId: 'ask-no', label: o.cancel || 'Cancel', intent: 'neutral' });
-      let focus = notice || ASK_OPENS_ON_CONFIRM[intent] ? 0 : 1, // the button Enter presses
-        focusShown = inputMode.value === 'keys';
-      const clampFocus = (index) => Math.max(0, Math.min(buttons.length - 1, index));
+      // the keys and the focus: G.Lib.Dialog (js/ui/lib/behavior/dialog.js, #186)
+      const dialog = G.Lib.Dialog.open({
+        count: buttons.length,
+        opening: notice || ASK_OPENS_ON_CONFIRM[intent] ? 0 : 1, // the button Enter presses
+        redraw: draw,
+        answer: (confirmed) => done(confirmed),
+      });
       function draw() {
+        const focusShown = dialog.focusShown();
         window.preact.render(
           html`<${G.Lib.Modal.ModalDialog}
             title=${o.title || 'Are you sure?'}
             message=${msg}
             note=${o.note}
             buttons=${buttons}
-            focus=${focusShown ? focus : -1}
+            focus=${focusShown ? dialog.focus() : -1}
             byKeys=${focusShown}
-            onPress=${press}
-            onHover=${moveTo}
+            onPress=${dialog.press}
+            onHover=${dialog.moveTo}
             partIds=${ASK_PART_IDS}
           />`,
           stage
         );
       }
-      function moveTo(index) {
-        if (index === focus) return;
-        focus = index;
-        if (focusShown) G.Audio.sfx('hover');
-        draw();
-      }
-      function press(index) {
-        G.Audio.sfx(index === 0 ? 'confirm' : 'click');
-        done(index === 0);
-      }
-      // the mouse took over: the focus hides until a key shows it again
-      const stopWatchingMouse = window.preactSignals.effect(() => {
-        if (inputMode.value !== 'mouse' || !focusShown) return;
-        focusShown = false;
-        window.preactSignals.untracked(draw); // the redraw reads no signal this effect should follow
-      });
-      const onKey = (e) => {
-        const step = ASK_STEPS[e.key],
-          pressKey = e.key === 'Enter' || e.key === ' ';
-        if (e.key === 'Escape') done(false);
-        else if (!focusShown && (step || pressKey)) {
-          // after the mouse the first key only shows the focus (an arrow moves it too), so no key presses unseen
-          focus = clampFocus(focus + (step || 0));
-          focusShown = true;
-          G.Audio.sfx('hover');
-          draw();
-        } else if (step) moveTo(clampFocus(focus + step));
-        else if (pressKey) press(focus);
-        else return;
-        e.preventDefault();
-        e.stopPropagation(); // the game must not also read this key
-      };
       const done = (v) => {
         if (askDone !== done) return;
         askDone = null;
-        stopWatchingMouse();
+        dialog.stop();
         scr.classList.add('hidden');
-        removeEventListener('keydown', onKey, true);
         resolve(v);
       };
       askDone = done;
       if (askFit) askFit();
       else askFit = G.HudKit.fitToStage(stage);
       draw();
-      addEventListener('keydown', onKey, true);
       scr.classList.remove('hidden');
     });
   }

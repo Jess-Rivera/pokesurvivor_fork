@@ -123,6 +123,40 @@ for (const name of decisionFiles) {
   }
 }
 info('decision front matter: ' + decisionFiles.length + ' file(s) checked');
+// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as
+// library_doc_colours.js matches, no G.Tokens read) and no markup (no html tagged template); and the moved code's
+// old homes only pass it on (no direction reader or nearest-item step in the window kit, no jitter rule in the HUD
+// kit, no keydown listener in ui.js's ask).
+const behaviorDir = path.join(root, 'js', 'ui', 'lib', 'behavior');
+const BEHAVIOR_BANS = [
+  [/#[0-9a-f]{6}\b/i, 'a six-digit hex colour'],
+  [/G\.Tokens\b/, 'a G.Tokens read'],
+  [/\bhtml`/, 'an html tagged template'],
+];
+for (const name of fs.existsSync(behaviorDir) ? fs.readdirSync(behaviorDir) : []) {
+  const lines = fs.readFileSync(path.join(behaviorDir, name), 'utf8').split('\n');
+  for (const [pattern, what] of BEHAVIOR_BANS) {
+    const hit = lines.findIndex((line) => pattern.test(line));
+    if (hit < 0) continue;
+    kbad++;
+    console.log('BEHAVIOR GUARD FAIL js/ui/lib/behavior/' + name + ':' + (hit + 1) + '  ' + what + ' (looks stay out)');
+  }
+}
+const askSource = fs.readFileSync(path.join(root, 'js', 'ui', 'ui.js'), 'utf8');
+const askBody = askSource.slice(askSource.indexOf('function ask('), askSource.indexOf('function toast('));
+for (const [file, pattern, what] of [
+  ['js/ui/menu-window-kit.js', /function (directionOf|stepFocus)\b/, 'the direction reader or nearest-item step'],
+  ['js/ui/hud-kit.js', /MOUSE_JITTER_PX/, 'the jitter rule'],
+]) {
+  if (!pattern.test(fs.readFileSync(path.join(root, file), 'utf8'))) continue;
+  kbad++;
+  console.log('BEHAVIOR GUARD FAIL ' + file + '  still defines ' + what + ' (G.Lib keeps it now)');
+}
+if (/addEventListener\('keydown'/.test(askBody)) {
+  kbad++;
+  console.log("BEHAVIOR GUARD FAIL js/ui/ui.js  ask adds its own keydown listener (G.Lib.Dialog's job)");
+}
+info('behavior guard: ok unless listed above');
 // 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar, and the resolver self-test and parity run must not crash;
 // the gym contact mask must match its PNG, and docs/ITEMS.md must match the item and drop data.
 let mbad = 0;

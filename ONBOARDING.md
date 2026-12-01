@@ -162,6 +162,11 @@ in English. Do not add those new English strings to `lang-en.js`.
   `hud-kit-chips.js` (status and effect chips), each reading only `G.HudKit`; then `hud-overlay.js` (`G.HudOverlay`:
   mounts the layer, joins the four into `G.HudOverlay.kit`, the per-frame read), then the `hud-*-panel.js` panels and
   the pause, End Run and EV screens, which read only `G.HudOverlay.kit` (docs/HUD-STYLE.md).
+- The UI library's behavior layer, `js/ui/lib/behavior/` (#186, decision 2026-11-30-126-ui-behaviour-layer): no looks,
+  no markup (check.js guards it). `input.js` (`G.Lib.Input`: the page-wide keys or mouse mode; `hud-kit.js` passes it
+  on as `inputMode`), `menu-cursor.js` (`G.Lib.MenuCursor`: one screen's selection cursor; `menu-window-kit.js`'s
+  `createMenuCursor` wraps it with the corners), `dialog.js` (`G.Lib.Dialog`: the keys and focus of `G.UI.ask`). They
+  load after the primitives and before js/core, so they read G.Input, G.Settings, G.Audio and G.UI only when called.
 
 ### Top level
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).

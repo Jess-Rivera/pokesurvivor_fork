@@ -14,9 +14,10 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (branch feature/126-ui-work-2; Jess 2026-11-30)
-0. #186 (126a): build on Jess's go. Plan and its check in docs/AI Outputs/Issue-126/. Then the next #126 slice: the
-   tooltip piece (#102, #158) or moving another screen's cursor copy onto MenuCursor. After 126a's first real
-   plan-checker run, close #182. Triage #183 #184 #185; run 3's Silver pile feeds #131.
+0. #186 (126a) built, Needs Playtest: Jess feel-tests the menu cursors and a confirm dialog, then closes it; #182
+   closes on Jess's word (126a was its first real run). Decide on tools/run-smokes.js (known-failures baseline, the
+   smokes run by script, harness-runner only to diagnose). Then the next #126 slice: the tooltip piece (#102, #158)
+   or another screen's cursor copy onto MenuCursor. Triage #183 #184 #185 #203; run 3's Silver pile feeds #131.
    #174 shiny catches and #175 manual aim need slice openings. #179 Items Bag grid (ready).
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164

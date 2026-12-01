@@ -290,3 +290,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided (Jess): one area per run, Leader AI its own run, presentation out; grilling waits for pickup; candidates are
   own issues (#187 to #202, ready), O and P a comment on #46; #203 suspected HUD bug, #204 cleanup. #28 closed.
 - Stopped: branch feature/129-architecture-review, to merge back into feature/126-ui-work-2 before #186.
+
+## 2026-12-01 (home, Claude Code): #186 (126a) behavior layer move built
+- Changed: js/ui/lib/behavior/ (input.js, menu-cursor.js, dialog.js; G.Lib.Input, MenuCursor, Dialog); hud-kit.js,
+  menu-window-kit.js and G.UI.ask only pass them on (the kit wraps create with CURSOR_ROOM, tooltip and cornersIf).
+- Tests: check.js behavior guard (no looks in the folder, the moved code gone from its old homes; bites on HEAD~);
+  smoke-ui askFlow adds the mouse-mode ask and the identity check. Six smokes pass; smoke-ui only its 16 known.
+- Raised: a script smoke runner with a known-failures baseline would replace most harness-runner spawns (~19k tokens).
+- Stopped at: #186 in Needs Playtest; #182 waits on Jess's word.
