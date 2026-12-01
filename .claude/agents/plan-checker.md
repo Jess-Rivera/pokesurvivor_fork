@@ -1,6 +1,6 @@
 ---
 name: plan-checker
-description: Checks a build plan against the real code, coding-principles, CLAUDE.md and the owning spec before Jess reads it, and writes one report beside the plan ("<plan name> Check.md"). Use after writing any game-code or tools plan, before handing it to Jess. The lead passes the plan path and the issue text. Writes only its report; never edits anything else.
+description: Checks a build plan against the real code, coding-principles, CLAUDE.md and the owning spec before Jess reads it, and writes one report beside the plan ("<plan name> Check.md"). Use after writing any game-code or tools plan, before handing it to Jess. The lead passes the plan path, the issue number and the issue body verbatim (from gh, never a summary), with no hints of its own. Writes only its report; never edits anything else.
 model: opus
 tools: Read, Grep, Glob, Write
 ---

@@ -310,3 +310,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided: a branch per slice merged back with --no-ff, "Merge #N: title" (CLAUDE.md Git; decision
   2026-12-01-branch-per-slice-no-ff-merge). Jess set merge.ff false and pull.ff only here.
 - Stopped at: next #126 slice not opened; it starts on its own branch.
+
+## 2026-12-01 (home, Claude Code): #206 opened, session end
+- Opened #206 (126b, Main Menu rows and region picker onto Preact and MenuCursor) on feature/206-main-menu-preact;
+  plan checked by plan-checker (first real run; a steered run was stopped, the neutral one found 14 points, folded in).
+- Decided: Main Menu keys match the other menus (no wrap, mouse rule, WASD in the picker); Spanish goes as we touch it
+  (strings, comments, unclear names), Spanish retired as a language (#207); GEN_NAMES later (#208). #182 closed.
+- plan-checker now gets the plan path, issue number and verbatim issue body, no hints. Stopped at: the #206 build.
