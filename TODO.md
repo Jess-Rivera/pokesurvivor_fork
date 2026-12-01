@@ -14,7 +14,7 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. Merge feature/102-tooltips into feature/126-ui-work-2 (--no-ff, #102 done). Then #213: split tools/smoke-ui.js,
+0. #213: split tools/smoke-ui.js,
    first a flow filter so one flow runs alone (the smokes are far too slow). Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.

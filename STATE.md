@@ -1,12 +1,10 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/102-tooltips (off feature/126-ui-work-2).
+Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
 
 ## START HERE
-#102 (tooltips) built, feel-tested by Jess and closed: G.Lib.TooltipLayer (js/ui/lib/behavior/tooltip-layer.js, Base UI
-placement and timing, Esc, data-tip) and G.Lib.Tooltip (the board look). Next: merge feature/102-tooltips into
-feature/126-ui-work-2 (--no-ff), then #213 (split smoke-ui.js; first a flow filter so one flow runs alone: the smokes
+Tooltips (G.Lib.TooltipLayer, G.Lib.Tooltip) are merged into feature/126-ui-work-2. Next: #213 (split smoke-ui.js; first a flow filter so one flow runs alone: the smokes
 are far too slow, Jess 2026-12-01), then #209 toasts. Smokes: `node tools/run-smokes.js <names>` alone, never beside
 check.js. Untriaged: #183 #184 #185 #203.
 
