@@ -1,14 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/206-main-menu-preact (merging into feature/126-ui-work-2).
+Last updated: 2026-12-01, home (Claude Code). Branch: feature/102-tooltips (off feature/126-ui-work-2).
 
 ## START HERE
-#206 (126b) is built, feel-tested and closed: the Main Menu rows and region picker run on Preact and G.Lib.MenuCursor
-(same look; Left and Right do nothing on the rows). Next: Jess merges feature/206-main-menu-preact into
-feature/126-ui-work-2 with --no-ff, then the next #126 slice opens on its own branch (tooltips #102 #158, or another
-screen's cursor). Spanish goes as we touch it (decision 2026-12-01-spanish-goes-as-we-touch-it); #207, #208 later.
-Smokes: `node tools/run-smokes.js <names or menus>` alone, never beside check.js. Untriaged: #183 #184 #185 #203.
+#102 (tooltips) plan APPROVED, not built: docs/AI Outputs/Issue-102/102 - Tooltips on Base UI Plan.md (its Check
+report beside it, all findings folded in; Jess's six answers in its Decisions table). Next session: write the tests
+first (Test table), then build. Look and numbers are the approved board (tools/library, Tooltip page, Placement tab);
+ruling 2026-12-01-102-tooltips-modelled-on-base-ui. Then #209 (toasts, Base UI as reference). Touch and mobile are
+not supported (2026-12-01-no-touch-or-mobile-support; code removal #212, later). Smokes: `node tools/run-smokes.js
+<names or menus>` alone, never beside check.js. Untriaged: #183 #184 #185 #203.
 
 ## Watch
 - Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a
@@ -22,7 +23,7 @@ Smokes: `node tools/run-smokes.js <names or menus>` alone, never beside check.js
   leader-ai-mutate runs past 5 minutes; not run this session.
 - Starting moves act only with #150; a starting move override is not checked on evolve. Shedinja's card waits on #142.
 - Gen 8 and 9 learnsets look thin (imported moves are Gen 1 to 6).
-- The EXP Bag popup covers the bottom right portraits until #158.
+- The EXP Bag popup covers the bottom right portraits until #158 (pin and nested tooltips, after #102).
 - Run 3 (52 min, 8 gyms): 12,407 PokeCoins (239/min); Silver piles up (6,810 by shop pair 9, feeds #131); fire moves
   did 88% of damage; knockback, heal, ailment, delay cards almost never picked.
 - tools/smoke-ui.js has 16 old failures (run shop 9, catch window height 1, Shop 6: labels, Evolution Items 42 of 39, well ring, ball belt keys, mouse, Sell), no issue; same on the pre-#166 commit.

@@ -324,3 +324,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Found in the build: by centre Left jumped to Play (its wider left margin). Jess: Left and Right do nothing, as before;
   rows carry data-cursor-anchor="right" (plan updated). Jess's feel test passed; #206 closed.
 - Decided: the lead session plans and builds on Opus (memory). Stopped at: the --no-ff merge into feature/126-ui-work-2.
+
+## 2026-12-01 (home, Claude Code): #102 tooltips opened, board built, plan approved
+- Changed: GitHub cleanup (#160 closed as a duplicate, stale status labels off 70 closed issues, type labels, #29 to
+  Accepted). Board: Tooltip page gets a live Placement tab (Base UI placement and timing, tunable) and the move badge.
+  Plan for #102 written, checked (16 findings folded in) and approved. Filed #209 to #212.
+- Decided: tooltips modelled on Base UI (top, flip, across, slide; 400 ms delay as a 0 to 2 s slider; 600 ms warm
+  window; arrow; animation; the box takes the pointer; one component that grows into #158); look approved; touch and
+  mobile not supported (#72 closed).
+- Broke: nothing; no game code touched. Stopped at: #102 build, next session.
