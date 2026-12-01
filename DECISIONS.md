@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-01, a branch per slice, merged back with --no-ff and "Merge #N: title" so each slice shows as a lane (Jess)](docs/decisions/2026-12-01-branch-per-slice-no-ff-merge.md)
 - [2026-11-30, plan-checker built: writes its own Check report, standing permission for that one file (Jess)](docs/decisions/2026-11-30-plan-checker-built.md)
 - [2026-11-30, #126 a shared UI behavior layer beside the library's looks: split by reach, our cursor leads browser focus, ARIA on menus, controller later (Jess)](docs/decisions/2026-11-30-126-ui-behaviour-layer.md)
 - [2026-11-30, #126 HUD-STYLE.md retires slice by slice; the UI library is the reference; #126 is a standing tracker (Jess)](docs/decisions/2026-11-30-126-hud-style-retires-slice-by-slice.md)

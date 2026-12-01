@@ -64,6 +64,9 @@ whole-file reads of heavy files, decision front matter and the git allowlist; th
 - MUST NOT: move or publish history or change branches (push, pull, merge, rebase, reset, checkout, stash, branch
   create/delete...), merge or close a PR, or delete anything on GitHub. Give Jess the exact commands. Unsure: ask.
 - Commit messages carry no "Co-Authored-By" line and no AI signature. Full text (the allowlist).
+- A branch per slice (Jess, 2026-12-01): at a slice opening give Jess `git checkout -b <type>/<issue>-<name>` off the
+  branch it belongs to; at its close the merge back with `--no-ff` and `-m "Merge #<issue>: <title>"`. Each machine
+  once: `git config merge.ff false`, `git config pull.ff only`. Decision 2026-12-01-branch-per-slice-no-ff-merge.
 
 ## Project management and issue tracking
 The assistant is also Jess's PM: agreed work becomes an issue on the "PokeSwarm" board (the board wins for what's
