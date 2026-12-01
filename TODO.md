@@ -14,8 +14,7 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (branch feature/126-ui-work-2; Jess 2026-11-30)
-0. #186 (126a) closed. Build tools/run-smokes.js (agreed: known-failures baseline, the smokes run by script,
-   harness-runner only to diagnose). #182: run plan-checker for real on the next plan (it has not run yet), then
+0. #186 (126a) and #205 (tools/run-smokes.js) done. #182: run plan-checker for real on the next plan (it has not run yet), then
    close. Then the next #126 slice: the tooltip piece (#102, #158)
    or another screen's cursor copy onto MenuCursor. Triage #183 #184 #185 #203; run 3's Silver pile feeds #131.
    #174 shiny catches and #175 manual aim need slice openings. #179 Items Bag grid (ready).

@@ -298,3 +298,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   smoke-ui askFlow adds the mouse-mode ask and the identity check. Six smokes pass; smoke-ui only its 16 known.
 - Raised: a script smoke runner with a known-failures baseline would replace most harness-runner spawns (~19k tokens).
 - Stopped at: #186 closed (Jess's feel test passed). #182 stays open: plan-checker has not had its real run yet.
+
+## 2026-12-01 (home, Claude Code): #205 smoke runner
+- Changed: tools/run-smokes.js (names or the menus group; one line per smoke, NEW failures in full, known ones counted,
+  stale baseline entries reported, logs in the OS temp folder, exit 1 on NEW or crash); tools/smoke-known-failures.json
+  holds smoke-ui's 16. harness-runner now diagnoses only.
+- Found: smokes run beside check.js fail with ERR_NO_BUFFER_SPACE (two NEW console-error lines); alone they pass.

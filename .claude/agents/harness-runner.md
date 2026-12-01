@@ -11,13 +11,13 @@ file, never run `npm run format` (it rewrites files), never run git commands tha
 What to run:
 - Default (no list given): `node tools/check.js` from the repo root. It syntax-checks the game JS and runs every
   docs/proposals/*-harness.js; it exits 1 on any failure.
-- A named harness: `node docs/proposals/<name>-harness.js`. A named smoke: `node tools/smoke-<name>.js` (Playwright,
-  loads dev.html over file://; pass no screenshot folder unless asked).
+- A named harness: `node docs/proposals/<name>-harness.js`. Smokes: `node tools/run-smokes.js <names or groups>`
+  (#205; it marks each failure known or NEW and prints its log path). Read a smoke's log only to diagnose a NEW
+  failure or a crash, which is what you are usually spawned for now (the lead runs the script itself otherwise).
 - Never run tools/smoke-newcombat.js (flaky and slow) unless the task names it. Never run *-mutate.js unless asked
   (slow, and meaningless while any harness is red).
 
-Known failures (report as "known", not new): tools/smoke-ui.js has about 15 old failures (run shops, catch window
-height, Shop balls); tools/smoke-pause-menu.js "Cards Taken keeps its 400 px box" reads 401.
+Known failures: tools/smoke-known-failures.json (run-smokes.js reads it); never guess them from memory.
 
 Report, briefly:
 - One line per command: passed, or failed with the count.

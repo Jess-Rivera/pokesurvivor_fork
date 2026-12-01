@@ -1,0 +1,21 @@
+{
+  "_about": "Known failures per smoke for tools/run-smokes.js (#205). Each entry is the start of a FAIL line (the check name, before its detail in brackets). Remove an entry once its check passes again; the runner reports entries that no longer fail.",
+  "ui": [
+    "ui: Cancel on the dialog buys nothing",
+    "ui: Reroll gives new offers and greys the button with none left",
+    "ui: Buy fills a free slot and keeps the active slot",
+    "ui: with 4 slots full a purchase goes to the forget step",
+    "ui: Cancel on the forget confirm returns to the forget list",
+    "ui: picking a slot and Buy replaces that move",
+    "ui: Leave closes the shop and the run goes on",
+    "ui: G.Debug.mart() opens the TM Mart, and it closes again",
+    "ui: the held bond opens right after Leave",
+    "catch: the window is panel.clean and a belt tall",
+    "shop: a card Buy moves the item from the sale grid to the owned grid for the price its label shows",
+    "shop: the Team Items tab shows an Evolution Items block with a card for every evolution item",
+    "shop: by keys a well shows cursor.ring and a button its own focus",
+    "shop: by keys a ball moves to an empty slot, swaps with a ball, crosses belts",
+    "shop: by mouse a click then a click moves a ball, a drag swaps two, a click outside puts it back",
+    "shop: Sell refuses with nothing held"
+  ]
+}
