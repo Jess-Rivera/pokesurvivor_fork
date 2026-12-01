@@ -10,7 +10,7 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 | `smoke-catch-detail.js` | 199 | 19 | done: 16 kept, 2 rewritten, 1 folded, 0 deleted |
 | `smoke-evolve.js` | 500 | 52 | done: 45 kept, 5 rewritten, 2 folded, 0 deleted |
 | `smoke-gym.js` | 238 | 15 | done: 9 kept, 3 rewritten, 3 folded, 0 deleted |
-| `smoke-hud-overlay.js` | 1471 | 156 | not started |
+| `smoke-hud-overlay.js` | 1471 | 156 | done: 138 kept, 6 rewritten, 4 folded, 8 deleted |
 | `smoke-keep-sell.js` | 335 | 42 | done: 38 kept, 1 rewritten, 3 folded, 0 deleted |
 | `smoke-leader-overlay.js` | 140 | 8 | done: 1 kept, 3 rewritten, 2 folded, 2 deleted |
 | `smoke-move-review.js` | 326 | 23 | done: 0 kept, 0 rewritten, 0 folded, 23 deleted |
@@ -253,162 +253,164 @@ Deleted: the whole Brock (gym 1) run. Rule 4: Brock is a G.GymLeader like Misty,
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 148 | Brock: loop 2 fields 2 Pokemon | | |
-| 2 | 151 | Brock: the overlay shows the name bar in the arena | | |
-| 3 | 153 | Brock: name line reads "[x]" | | |
-| 4 | 154 | Brock: level reads "[x]" on the right | | |
-| 5 | 155 | Brock: the name line starts at y [x] (got [x]) | | |
-| 6 | 156 | Brock: the bar is [x] px wide and centred (got [x] at x [x]) | | |
-| 7 | 160 | Brock: one circle per team member | | |
-| 8 | 161 | Brock: circles are 48 px, 54 px apart, the first on the bar's left edge | | |
-| 9 | 167 | Brock: the active circle is solid Rock colour ([x]) | | |
-| 10 | 171 | Brock: the benched circle has a black stroke | | |
-| 11 | 175 | Brock: the circle shows the portrait [x] | | |
-| 12 | 187 | Brock: a hit cuts one piece off the bar | | |
-| 13 | 189 | Brock: the piece is still there at 0.9 s (the 1 s hold) | | |
-| 14 | 191 | Brock: the piece is gone by 1.8 s (held 1 s, fell 0.4 s, removed) | | |
-| 15 | 200 | Brock: a heal grows the fill and cuts no piece | | |
-| 16 | 206 | Brock: after a swap the outgoing ring is black | | |
-| 17 | 210 | Brock: the incoming ring pulses | | |
-| 18 | 211 | Brock: the bar names the new Pokemon, no piece | | |
-| 19 | 217 | Brock: the ring holds solid once the 0.5 s i-frames end | | |
-| 20 | 225 | Brock: a fainted circle is dimmed | | |
-| 21 | 230 | G.Debug.hudOverlay(false) hides the overlay | | |
-| 22 | 233 | G.Debug.hudOverlay(true) brings it back | | |
-| 23 | 247 | Lt. Surge: still the old one-Pokemon body | | |
-| 24 | 248 | Lt. Surge: name line reads "[x]" | | |
-| 25 | 252 | Lt. Surge: one active circle in Electric colour | | |
-| 26 | 416 | player: the character info panel shows in a run | | |
-| 27 | 419 | player: the life meter is [x] px at ([x], [x]) (got [x], ) | | |
-| 28 | 431 | player: "[x]" at the end of the life meter | | |
-| 29 | 435 | player: the portrait ring is [x] px at ([x], [x]) | | |
-| 30 | 447 | player: the portrait shows [x] | | |
-| 31 | 448 | player: half the EXP fills half the ring ([x]) | | |
-| 32 | 450 | player: all four move slots show ([x], moves per slot) | | |
-| 33 | 451 | player: slots are 210 x 48 in a 2x2 grid at their 1080p places | | |
-| 34 | 461 | player: every slot has four 36 px wells | | |
-| 35 | 465 | player: one icon per move, a bond fills one well per move ([x],) | | |
-| 36 | 471 | player: the bonded slot has the bond pink rim | | |
-| 37 | 472 | player: slot bodies are the larger B2 grid | | |
-| 38 | 480 | player: a well is its type colour with the white type glyph ([x], [x]) | | |
-| 39 | 489 | player: every move shows its family badge ([x],) | | |
-| 40 | 493 | player: the cooldown is a clock wipe ([x] ) | | |
-| 41 | 497 | player: the empty slot is the dark disabled button | | |
-| 42 | 501 | player: only the active slot has the four cursor corners | | |
-| 43 | 505 | player: every slot shows its key ([x] ) | | |
-| 44 | 510 | player: the held item square is 40 px, right of the slots at x [x] | | |
-| 45 | 517 | player: the held item name reads "[x]" | | |
-| 46 | 518 | player: the Silver coin is 32 px (2x), right edge at x [x] | | |
-| 47 | 525 | player: Silver shows whole coins ([x]) | | |
-| 48 | 526 | player: Lv [x] left of the portrait, right edge at x [x] | | |
-| 49 | 530 | player: the run timer "[x]" is centred under the slots | | |
-| 50 | 534 | player: no status, no chips and no Shake Off prompt | | |
-| 51 | 544 | player: paralysis and burn show as chips ([x] ) | | |
-| 52 | 548 | player: the PAR chip is 70 x 24 at its place, in the PAR fill, with cut corners and a timer bar | | |
-| 53 | 559 | player: the Shake Off prompt "[x]" is centred over the life meter | | |
-| 54 | 577 | player: the Shake Off bar is white and full when the status lands ([x]) | | |
-| 55 | 583 | player: the Shake Off bar drains ([x] to [x]) | | |
-| 56 | 600 | player: four Shake Off taps drop the bar ([x] to [x]) | | |
-| 57 | 618 | player: bad poison is the PSN chip with the dark shade ([x]) | | |
-| 58 | 622 | player: nothing to shake off, no prompt | | |
-| 59 | 639 | effect chips: the worst bad band is 10 chips, statuses then drops ([x]) | | |
-| 60 | 643 | effect chips: the bad band fills its lower line (6 chips) first, then the line above | | |
-| 61 | 651 | effect chips: Shake Off sits above the four chip lines (top [x]) | | |
-| 62 | 662 | effect chips: Shake Off stays below your Pokemon (prompt top [x], feet at [x]) | | |
-| 63 | 670 | effect chips: nothing in the good band while only bad effects are live | | |
-| 64 | 687 | effect chips: 13 good effects fit as 11 and a "+2" ([x]) | | |
-| 65 | 691 | effect chips: the good band sits at its fixed lines even with the bad band empty | | |
-| 66 | 695 | effect chips: ATK is solid in the Attack stat colour, with a timer ([x]) | | |
-| 67 | 701 | effect chips: the Occa guard is in the Fire type colour ([x]) | | |
-| 68 | 705 | effect chips: buffs alone bring no Shake Off prompt | | |
-| 69 | 716 | effect chips: Speed +2 and -3 is one SPE drop chip; the Fury altar power is FRY ([x]) | | |
-| 70 | 734 | effect chips: the canvas buff stack stays off while the character panel is up | | |
-| 71 | 743 | player: no rattle before a level-up | | |
-| 72 | 746 | player: a level-up rattles the Lv number | | |
-| 73 | 748 | player: the rattle ends after about 0.6 s | | |
-| 74 | 758 | level-up: the Lv number rattles at once | | |
-| 75 | 765 | level-up: at 0.5 s no cards yet and the game keeps playing ([x], [x] s run) | | |
-| 76 | 775 | level-up: the cards are open by 1.5 s and pause the game | | |
-| 77 | 776 | level-up: confetti bursts with the cards ([x] pieces) | | |
-| 78 | 781 | level-up: the confetti keeps falling while the game is paused | | |
-| 79 | 796 | level-up: a pick resumes play and the confetti starts fading ([x], open: [x] ) | | |
-| 80 | 805 | level-up: the confetti is gone within 1 s of the pick | | |
-| 81 | 814 | player: G.Debug.hudOverlay(false) hides the panel | | |
-| 82 | 817 | player: G.Debug.hudOverlay(true) brings it back | | |
-| 83 | 867 | roster: one row per filled slot, in slot order, keeping their keys ([x] ) | | |
-| 84 | 875 | roster: rows are 278 x 64 at x 16 ([x], ) | | |
-| 85 | 879 | roster: the lowest row sits 42 px above the bottom | | |
-| 86 | 905 | roster: a two-type row rims first type left, second type right, a one-type row its own type, no gradient ([x]) | | |
-| 87 | 911 | roster: rows are 68 px apart | | |
-| 88 | 915 | roster: a 48 px held item square 8 px right of each row | | |
-| 89 | 919 | roster: the active row (slot 1) wears the selection cursor, the others do not | | |
-| 90 | 923 | roster: no swap cooldown shade before a swap | | |
-| 91 | 932 | roster: after a swap to slot 2 the cursor is on its row | | |
-| 92 | 936 | roster: the swap cooldown shades the benched rows, not the active one | | |
-| 93 | 948 | roster: a benched burn shows a BRN chip in its row; the active row shows none ([x] / [x] ) | | |
-| 94 | 965 | roster: a fainted row is dimmed, with no cooldown shade | | |
-| 95 | 971 | roster: 3 berry slots for 3 purchased; the stored Cheri Berry fills one ([x], [x]) | | |
-| 96 | 984 | run items: 2 boxes for 2 unlocked slots; Amulet Coin shows its name and icon ([x], [x],) | | |
-| 97 | 993 | run items: slot 1 is the lowest box, 280 px wide, 24 px from the right and 42 px from the bottom | | |
-| 98 | 1008 | run items: the name is inside its card, above the icon ([x]) | | |
-| 99 | 1018 | roster: a team of one shows no rows, the berry bag stays | | |
-| 100 | 1074 | map: panel 24 px in from the top right corner | | |
-| 101 | 1075 | map: World Level number over its label ([x] / ) | | |
-| 102 | 1079 | map: the Map line names the biome in English ([x]) | | |
-| 103 | 1083 | kills: "123 Kills" outside an arena ([x]) | | |
-| 104 | 1084 | kills: centred at the top | | |
-| 105 | 1085 | weather: no card with no weather | | |
-| 106 | 1091 | weather: rain slides in with its icon and a timer ([x]) | | |
-| 107 | 1098 | weather: the card runs to the screen edge once it lands ([x]) | | |
-| 108 | 1102 | weather: the name is in the weather type Light colour | | |
-| 109 | 1103 | weather: the timer is Light over Base | | |
-| 110 | 1107 | weather: the icon is under the stripe layer | | |
-| 111 | 1113 | weather: on a change the old card slides off first | | |
-| 112 | 1116 | weather: then the new weather slides in (not Clear Sky) | | |
-| 113 | 1125 | weather: on its end the card slides off | | |
-| 114 | 1128 | weather: Clear Sky slides in after it, with no timer | | |
-| 115 | 1138 | weather: Clear Sky still holds just under 2.6 s after it arrived | | |
-| 116 | 1141 | weather: then Clear Sky fades (its only exit that is not a slide) | | |
-| 117 | 1143 | weather: and is gone after the fade | | |
-| 118 | 1154 | kills: hidden during an arena fight | | |
-| 119 | 1155 | map: the panel stays in the arena | | |
-| 120 | 1214 | dps: the panel shows in a run | | |
-| 121 | 1217 | dps: 16 px in from the top left, 320 px wide | | |
-| 122 | 1218 | dps: the header names the active Pokemon ([x]) | | |
-| 123 | 1219 | dps: 0 DPS before any hit ([x]) | | |
-| 124 | 1220 | dps: no divider and no list before a card is picked | | |
-| 125 | 1222 | dps: name, number and unit use Michroma ([x] ) | | |
-| 126 | 1248 | dps: 600 damage reads [x] DPS after [x] s ([x]) | | |
-| 127 | 1253 | dps: Squirtle's stretch is Water Base ([x] ) | | |
-| 128 | 1270 | dps: the header follows the swap ([x]) | | |
-| 129 | 1271 | dps: one continuous line, Water then Fire ([x] ) | | |
-| 130 | 1275 | dps: a swap tick marks the change ([x] columns) | | |
-| 131 | 1284 | dps: the divider shows once a card is picked | | |
-| 132 | 1285 | dps: the list names the run cards ([x] / ) | | |
-| 133 | 1289 | dps: each row shows its pick count, not a total ([x] ) | | |
-| 134 | 1296 | dps: the whole panel is at 60% by default ([x]) | | |
-| 135 | 1302 | dps: the slider value applies at once ([x]) | | |
-| 136 | 1305 | dps: never below 20% ([x]) | | |
-| 137 | 1309 | dps: the setting defaults to on | | |
-| 138 | 1315 | dps: the setting off hides the panel | | |
-| 139 | 1316 | dps: the record keeps running while the panel is hidden | | |
-| 140 | 1322 | dps: the setting on brings it back | | |
-| 141 | 1332 | elite: no enemy name bar before an elite | | |
-| 142 | 1337 | elite: the dev spawner placed one | | |
-| 143 | 1339 | elite: the spawn message is English in code ([x]) | | |
-| 144 | 1345 | elite: the enemy name bar shows | | |
-| 145 | 1347 | elite: the name line reads "Elite <species>" ([x]) | | |
-| 146 | 1348 | elite: the level is its level for run time, rounded down like the World Level ([x]) | | |
-| 147 | 1352 | elite: no portrait circles ([x]) | | |
-| 148 | 1358 | species: stored in English ([x]) | | |
-| 149 | 1364 | elite: the bar hides once the elite is down | | |
-| 150 | 1414 | kit: the four kit files are ready and all [x] names the readers take are on G.HudOverlay.kit[x]: missing [x], [x] | | |
-| 151 | 1421 | kit: no two kit files hold the same name[x]: [x], [x] | | |
-| 152 | 1441 | built index.html: Preact, hooks, htm and Signals load from the bundle | | |
-| 153 | 1442 | built index.html: the overlay layer is mounted | | |
-| 154 | 1451 | built index.html: missing, run node tools/build.js first | | |
-| 155 | 1456 | [x]: no page errors[x] ([x] / )[x] | | |
-| 156 | 1464 | [x]: threw [x] | | |
+| 1 | 148 | Brock: loop 2 fields 2 Pokemon | keep | hud/boss/brock-name-bar |
+| 2 | 151 | Brock: the overlay shows the name bar in the arena | keep | hud/boss/brock-name-bar |
+| 3 | 153 | Brock: name line reads "[x]" | keep | hud/boss/brock-name-bar |
+| 4 | 154 | Brock: level reads "[x]" on the right | keep | hud/boss/brock-name-bar |
+| 5 | 155 | Brock: the name line starts at y [x] (got [x]) | keep | hud/boss/brock-name-bar |
+| 6 | 156 | Brock: the bar is [x] px wide and centred (got [x] at x [x]) | keep | hud/boss/brock-name-bar |
+| 7 | 160 | Brock: one circle per team member | keep | hud/boss/brock-name-bar |
+| 8 | 161 | Brock: circles are 48 px, 54 px apart, the first on the bar's left edge | keep | hud/boss/brock-name-bar |
+| 9 | 167 | Brock: the active circle is solid Rock colour ([x]) | keep | hud/boss/brock-name-bar |
+| 10 | 171 | Brock: the benched circle has a black stroke | keep | hud/boss/brock-name-bar |
+| 11 | 175 | Brock: the circle shows the portrait [x] | keep | hud/boss/brock-name-bar |
+| 12 | 187 | Brock: a hit cuts one piece off the bar | keep | hud/boss/hit-cuts-piece (serial; times from the moment the piece appears, was from the hit) |
+| 13 | 189 | Brock: the piece is still there at 0.9 s (the 1 s hold) | keep | hud/boss/hit-cuts-piece (serial; times from the moment the piece appears, was from the hit) |
+| 14 | 191 | Brock: the piece is gone by 1.8 s (held 1 s, fell 0.4 s, removed) | keep | hud/boss/hit-cuts-piece (serial; times from the moment the piece appears, was from the hit) |
+| 15 | 200 | Brock: a heal grows the fill and cuts no piece | rewrite | hud/boss/heal-grows-fill: the leader is set to half HP first, so the heal always has room (was after the hit test's cut) |
+| 16 | 206 | Brock: after a swap the outgoing ring is black | keep | hud/boss/swap-rings |
+| 17 | 210 | Brock: the incoming ring pulses | keep | hud/boss/swap-rings |
+| 18 | 211 | Brock: the bar names the new Pokemon, no piece | keep | hud/boss/swap-rings |
+| 19 | 217 | Brock: the ring holds solid once the 0.5 s i-frames end | rewrite | hud/boss/swap-rings: waits for the incoming Pokemon's i-frames to end, then for the pulse to stop (was a fixed 0.6 s) |
+| 20 | 225 | Brock: a fainted circle is dimmed | keep | hud/boss/swap-rings |
+| 21 | 230 | G.Debug.hudOverlay(false) hides the overlay | delete | G.Debug.hudOverlay is a dev toggle (js/core/debug-run-screens.js): dev tooling gets no smoke |
+| 22 | 233 | G.Debug.hudOverlay(true) brings it back | delete | G.Debug.hudOverlay is a dev toggle (js/core/debug-run-screens.js): dev tooling gets no smoke |
+| 23 | 247 | Lt. Surge: still the old one-Pokemon body | keep | hud/boss/surge-one-circle (the leader is not yet a Player entity: drop with host-model slice 12) |
+| 24 | 248 | Lt. Surge: name line reads "[x]" | keep | hud/boss/surge-one-circle |
+| 25 | 252 | Lt. Surge: one active circle in Electric colour | keep | hud/boss/surge-one-circle |
+| 26 | 416 | player: the character info panel shows in a run | keep | hud/player/panel-layout |
+| 27 | 419 | player: the life meter is [x] px at ([x], [x]) (got [x], ) | keep | hud/player/panel-layout |
+| 28 | 431 | player: "[x]" at the end of the life meter | keep | hud/player/panel-layout |
+| 29 | 435 | player: the portrait ring is [x] px at ([x], [x]) | keep | hud/player/panel-layout |
+| 30 | 447 | player: the portrait shows [x] | keep | hud/player/panel-layout |
+| 31 | 448 | player: half the EXP fills half the ring ([x]) | keep | hud/player/panel-layout |
+| 32 | 450 | player: all four move slots show ([x], moves per slot) | keep | hud/player/move-slots |
+| 33 | 451 | player: slots are 210 x 48 in a 2x2 grid at their 1080p places | keep | hud/player/move-slots |
+| 34 | 461 | player: every slot has four 36 px wells | keep | hud/player/move-slots |
+| 35 | 465 | player: one icon per move, a bond fills one well per move ([x],) | keep | hud/player/move-slots |
+| 36 | 471 | player: the bonded slot has the bond pink rim | keep | hud/player/move-slots |
+| 37 | 472 | player: slot bodies are the larger B2 grid | keep | hud/player/move-slots |
+| 38 | 480 | player: a well is its type colour with the white type glyph ([x], [x]) | keep | hud/player/move-slots |
+| 39 | 489 | player: every move shows its family badge ([x],) | keep | hud/player/move-slots |
+| 40 | 493 | player: the cooldown is a clock wipe ([x] ) | keep | hud/player/move-slots |
+| 41 | 497 | player: the empty slot is the dark disabled button | keep | hud/player/move-slots |
+| 42 | 501 | player: only the active slot has the four cursor corners | keep | hud/player/move-slots |
+| 43 | 505 | player: every slot shows its key ([x] ) | keep | hud/player/move-slots |
+| 44 | 510 | player: the held item square is 40 px, right of the slots at x [x] | keep | hud/player/panel-layout |
+| 45 | 517 | player: the held item name reads "[x]" | keep | hud/player/panel-layout |
+| 46 | 518 | player: the Silver coin is 32 px (2x), right edge at x [x] | keep | hud/player/panel-layout |
+| 47 | 525 | player: Silver shows whole coins ([x]) | keep | hud/player/panel-layout |
+| 48 | 526 | player: Lv [x] left of the portrait, right edge at x [x] | keep | hud/player/panel-layout |
+| 49 | 530 | player: the run timer "[x]" is centred under the slots | keep | hud/player/panel-layout |
+| 50 | 534 | player: no status, no chips and no Shake Off prompt | keep | hud/player/panel-layout |
+| 51 | 544 | player: paralysis and burn show as chips ([x] ) | keep | hud/player/status-chips-and-prompt |
+| 52 | 548 | player: the PAR chip is 70 x 24 at its place, in the PAR fill, with cut corners and a timer bar | keep | hud/player/status-chips-and-prompt |
+| 53 | 559 | player: the Shake Off prompt "[x]" is centred over the life meter | keep | hud/player/status-chips-and-prompt |
+| 54 | 577 | player: the Shake Off bar is white and full when the status lands ([x]) | keep | hud/player/shake-off-bar |
+| 55 | 583 | player: the Shake Off bar drains ([x] to [x]) | keep | hud/player/shake-off-bar |
+| 56 | 600 | player: four Shake Off taps drop the bar ([x] to [x]) | keep | hud/player/shake-off-bar |
+| 57 | 618 | player: bad poison is the PSN chip with the dark shade ([x]) | keep | hud/player/bad-poison-chip |
+| 58 | 622 | player: nothing to shake off, no prompt | keep | hud/player/bad-poison-chip |
+| 59 | 639 | effect chips: the worst bad band is 10 chips, statuses then drops ([x]) | keep | hud/player/bad-band |
+| 60 | 643 | effect chips: the bad band fills its lower line (6 chips) first, then the line above | keep | hud/player/bad-band |
+| 61 | 651 | effect chips: Shake Off sits above the four chip lines (top [x]) | keep | hud/player/bad-band |
+| 62 | 662 | effect chips: Shake Off stays below your Pokemon (prompt top [x], feet at [x]) | keep | hud/player/bad-band |
+| 63 | 670 | effect chips: nothing in the good band while only bad effects are live | keep | hud/player/bad-band |
+| 64 | 687 | effect chips: 13 good effects fit as 11 and a "+2" ([x]) | keep | hud/player/good-band |
+| 65 | 691 | effect chips: the good band sits at its fixed lines even with the bad band empty | keep | hud/player/good-band |
+| 66 | 695 | effect chips: ATK is solid in the Attack stat colour, with a timer ([x]) | keep | hud/player/good-band |
+| 67 | 701 | effect chips: the Occa guard is in the Fire type colour ([x]) | keep | hud/player/good-band |
+| 68 | 705 | effect chips: buffs alone bring no Shake Off prompt | keep | hud/player/good-band |
+| 69 | 716 | effect chips: Speed +2 and -3 is one SPE drop chip; the Fury altar power is FRY ([x]) | rewrite | hud/player/net-stage-and-altar: sets the Fury power itself (was left over from the good band step) |
+| 70 | 734 | effect chips: the canvas buff stack stays off while the character panel is up | keep | hud/player/net-stage-and-altar |
+| 71 | 743 | player: no rattle before a level-up | keep | hud/player/level-rattle (the end is a 0.9 s limit from the start, was a fixed 0.8 s wait) |
+| 72 | 746 | player: a level-up rattles the Lv number | keep | hud/player/level-rattle (the end is a 0.9 s limit from the start, was a fixed 0.8 s wait) |
+| 73 | 748 | player: the rattle ends after about 0.6 s | keep | hud/player/level-rattle (the end is a 0.9 s limit from the start, was a fixed 0.8 s wait) |
+| 74 | 758 | level-up: the Lv number rattles at once | keep | hud/player/level-up-cards-confetti (serial) |
+| 75 | 765 | level-up: at 0.5 s no cards yet and the game keeps playing ([x], [x] s run) | keep | hud/player/level-up-cards-confetti (serial) |
+| 76 | 775 | level-up: the cards are open by 1.5 s and pause the game | keep | hud/player/level-up-cards-confetti (serial) |
+| 77 | 776 | level-up: confetti bursts with the cards ([x] pieces) | keep | hud/player/level-up-cards-confetti (serial) |
+| 78 | 781 | level-up: the confetti keeps falling while the game is paused | keep | hud/player/level-up-cards-confetti (serial) |
+| 79 | 796 | level-up: a pick resumes play and the confetti starts fading ([x], open: [x] ) | rewrite | hud/player/level-up-cards-confetti: waits up to 0.3 s for the fade to start (was a fixed 0.15 s) |
+| 80 | 805 | level-up: the confetti is gone within 1 s of the pick | keep | hud/player/level-up-cards-confetti |
+| 81 | 814 | player: G.Debug.hudOverlay(false) hides the panel | delete | G.Debug.hudOverlay is a dev toggle (as rows 21 and 22) |
+| 82 | 817 | player: G.Debug.hudOverlay(true) brings it back | delete | G.Debug.hudOverlay is a dev toggle (as rows 21 and 22) |
+| 83 | 867 | roster: one row per filled slot, in slot order, keeping their keys ([x] ) | keep | hud/roster/rows-layout |
+| 84 | 875 | roster: rows are 278 x 64 at x 16 ([x], ) | keep | hud/roster/rows-layout |
+| 85 | 879 | roster: the lowest row sits 42 px above the bottom | keep | hud/roster/rows-layout |
+| 86 | 905 | roster: a two-type row rims first type left, second type right, a one-type row its own type, no gradient ([x]) | keep | hud/roster/two-type-rim |
+| 87 | 911 | roster: rows are 68 px apart | keep | hud/roster/rows-layout |
+| 88 | 915 | roster: a 48 px held item square 8 px right of each row | keep | hud/roster/rows-layout |
+| 89 | 919 | roster: the active row (slot 1) wears the selection cursor, the others do not | keep | hud/roster/rows-layout |
+| 90 | 923 | roster: no swap cooldown shade before a swap | keep | hud/roster/rows-layout |
+| 91 | 932 | roster: after a swap to slot 2 the cursor is on its row | keep | hud/roster/swap-cursor-cooldown |
+| 92 | 936 | roster: the swap cooldown shades the benched rows, not the active one | keep | hud/roster/swap-cursor-cooldown |
+| 93 | 948 | roster: a benched burn shows a BRN chip in its row; the active row shows none ([x] / [x] ) | keep | hud/roster/benched-status-and-faint |
+| 94 | 965 | roster: a fainted row is dimmed, with no cooldown shade | keep | hud/roster/benched-status-and-faint |
+| 95 | 971 | roster: 3 berry slots for 3 purchased; the stored Cheri Berry fills one ([x], [x]) | keep | hud/roster/berry-bag-and-run-items |
+| 96 | 984 | run items: 2 boxes for 2 unlocked slots; Amulet Coin shows its name and icon ([x], [x],) | keep | hud/roster/berry-bag-and-run-items |
+| 97 | 993 | run items: slot 1 is the lowest box, 280 px wide, 24 px from the right and 42 px from the bottom | keep | hud/roster/berry-bag-and-run-items |
+| 98 | 1008 | run items: the name is inside its card, above the icon ([x]) | keep | hud/roster/berry-bag-and-run-items |
+| 99 | 1018 | roster: a team of one shows no rows, the berry bag stays | rewrite | hud/roster/team-of-one: its own run from the start (was a second run in the same page) |
+| 100 | 1074 | map: panel 24 px in from the top right corner | keep | hud/map/map-and-kills |
+| 101 | 1075 | map: World Level number over its label ([x] / ) | keep | hud/map/map-and-kills |
+| 102 | 1079 | map: the Map line names the biome in English ([x]) | keep | hud/map/map-and-kills |
+| 103 | 1083 | kills: "123 Kills" outside an arena ([x]) | keep | hud/map/map-and-kills |
+| 104 | 1084 | kills: centred at the top | keep | hud/map/map-and-kills |
+| 105 | 1085 | weather: no card with no weather | keep | hud/map/map-and-kills |
+| 106 | 1091 | weather: rain slides in with its icon and a timer ([x]) | keep | hud/map/weather-card |
+| 107 | 1098 | weather: the card runs to the screen edge once it lands ([x]) | keep | hud/map/weather-card |
+| 108 | 1102 | weather: the name is in the weather type Light colour | keep | hud/map/weather-card |
+| 109 | 1103 | weather: the timer is Light over Base | keep | hud/map/weather-card |
+| 110 | 1107 | weather: the icon is under the stripe layer | keep | hud/map/weather-card |
+| 111 | 1113 | weather: on a change the old card slides off first | keep | hud/map/weather-change |
+| 112 | 1116 | weather: then the new weather slides in (not Clear Sky) | keep | hud/map/weather-change |
+| 113 | 1125 | weather: on its end the card slides off | keep | hud/map/weather-end-clear-sky (serial; the hold and fade are timed from Clear Sky's arrival) |
+| 114 | 1128 | weather: Clear Sky slides in after it, with no timer | keep | hud/map/weather-end-clear-sky (serial; the hold and fade are timed from Clear Sky's arrival) |
+| 115 | 1138 | weather: Clear Sky still holds just under 2.6 s after it arrived | keep | hud/map/weather-end-clear-sky (serial; the hold and fade are timed from Clear Sky's arrival) |
+| 116 | 1141 | weather: then Clear Sky fades (its only exit that is not a slide) | keep | hud/map/weather-end-clear-sky (serial; the hold and fade are timed from Clear Sky's arrival) |
+| 117 | 1143 | weather: and is gone after the fade | keep | hud/map/weather-end-clear-sky (serial; the hold and fade are timed from Clear Sky's arrival) |
+| 118 | 1154 | kills: hidden during an arena fight | keep | hud/map/arena-hides-kills |
+| 119 | 1155 | map: the panel stays in the arena | keep | hud/map/arena-hides-kills |
+| 120 | 1214 | dps: the panel shows in a run | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 121 | 1217 | dps: 16 px in from the top left, 320 px wide | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 122 | 1218 | dps: the header names the active Pokemon ([x]) | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 123 | 1219 | dps: 0 DPS before any hit ([x]) | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 124 | 1220 | dps: no divider and no list before a card is picked | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 125 | 1222 | dps: name, number and unit use Michroma ([x] ) | keep | hud/dps/panel-start (also the old unlisted check that HudModule is the Michroma file) |
+| 126 | 1248 | dps: 600 damage reads [x] DPS after [x] s ([x]) | rewrite | hud/dps/hit-number-and-colour: the number and the finished seconds read in one go (the number moves each second) |
+| 127 | 1253 | dps: Squirtle's stretch is Water Base ([x] ) | keep | hud/dps/hit-number-and-colour |
+| 128 | 1270 | dps: the header follows the swap ([x]) | keep | hud/dps/swap-line |
+| 129 | 1271 | dps: one continuous line, Water then Fire ([x] ) | keep | hud/dps/swap-line |
+| 130 | 1275 | dps: a swap tick marks the change ([x] columns) | keep | hud/dps/swap-line |
+| 131 | 1284 | dps: the divider shows once a card is picked | keep | hud/dps/card-list |
+| 132 | 1285 | dps: the list names the run cards ([x] / ) | keep | hud/dps/card-list |
+| 133 | 1289 | dps: each row shows its pick count, not a total ([x] ) | keep | hud/dps/card-list |
+| 134 | 1296 | dps: the whole panel is at 60% by default ([x]) | keep | hud/dps/opacity-setting |
+| 135 | 1302 | dps: the slider value applies at once ([x]) | keep | hud/dps/opacity-setting |
+| 136 | 1305 | dps: never below 20% ([x]) | keep | hud/dps/opacity-setting |
+| 137 | 1309 | dps: the setting defaults to on | keep | hud/dps/show-setting |
+| 138 | 1315 | dps: the setting off hides the panel | keep | hud/dps/show-setting |
+| 139 | 1316 | dps: the record keeps running while the panel is hidden | keep | hud/dps/show-setting |
+| 140 | 1322 | dps: the setting on brings it back | keep | hud/dps/show-setting |
+| 141 | 1332 | elite: no enemy name bar before an elite | keep | hud/elite/elite-name-bar |
+| 142 | 1337 | elite: the dev spawner placed one | keep | hud/elite/elite-name-bar |
+| 143 | 1339 | elite: the spawn message is English in code ([x]) | keep | hud/elite/elite-name-bar |
+| 144 | 1345 | elite: the enemy name bar shows | keep | hud/elite/elite-name-bar |
+| 145 | 1347 | elite: the name line reads "Elite <species>" ([x]) | keep | hud/elite/elite-name-bar |
+| 146 | 1348 | elite: the level is its level for run time, rounded down like the World Level ([x]) | keep | hud/elite/elite-name-bar |
+| 147 | 1352 | elite: no portrait circles ([x]) | keep | hud/elite/elite-name-bar |
+| 148 | 1358 | species: stored in English ([x]) | fold | tools/species_names.js in check.js checks every species name is the English one |
+| 149 | 1364 | elite: the bar hides once the elite is down | keep | hud/elite/elite-name-bar |
+| 150 | 1414 | kit: the four kit files are ready and all [x] names the readers take are on G.HudOverlay.kit[x]: missing [x], [x] | fold | every HUD test renders its panel: a name missing from the kit throws a page error, which fails it |
+| 151 | 1421 | kit: no two kit files hold the same name[x]: [x], [x] | delete | code layout (no name in two kit files), not game functionality |
+| 152 | 1441 | built index.html: Preact, hooks, htm and Signals load from the bundle | delete | opt-in only (--built), never in a normal run, and index.html is gitignored; proposed home: a post-build check in tools/build.js |
+| 153 | 1442 | built index.html: the overlay layer is mounted | delete | opt-in only (--built), never in a normal run, and index.html is gitignored; proposed home: a post-build check in tools/build.js |
+| 154 | 1451 | built index.html: missing, run node tools/build.js first | delete | the --built message for a missing index.html (as rows 152 and 153) |
+| 155 | 1456 | [x]: no page errors[x] ([x] / )[x] | fold | the runner fails every test on any page or console error |
+| 156 | 1464 | [x]: threw [x] | fold | the runner fails a test that throws |
+
+One file of 8 chained runs became 33 tests in tools/smokes/hud/ (boss, player, roster, map, dps, elite), shared steps in lib/hud.js. They run at 1920 x 1080 (viewport: HUD_VIEWPORT), where HUD-STYLE measures the HUD's fixed pixel sizes; the runner now takes a viewport per test. Three timed tests run serial.
 
 ## smoke-keep-sell.js
 

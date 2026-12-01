@@ -365,3 +365,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Fixed: the Tangela test waits for evo:ready before quitting (flags settle on a frame); the runner ignores requests
   the page cancels (net::ERR_ABORTED, a false team/faint-swap failure). 99 tests green in 37 s.
 - Seen once in four full runs: status-fx/enemy-status-places drew freeze and trap off their spot. Stopped at: hud-overlay.
+
+## 2026-12-01 (home, Claude Code): #213 hud-overlay migrated
+- Changed: smoke-hud-overlay became 33 tests in tools/smokes/hud/ (boss, player, roster, map, dps, elite; lib/hud.js).
+  The runner takes a viewport per test: the HUD tests run at 1920 x 1080, where HUD-STYLE measures its fixed sizes.
+  Ledger: 138 kept, 6 rewritten, 4 folded, 8 deleted. 132 tests green in about 53 s.
+- Deleted for review: the G.Debug.hudOverlay toggle (dev tool), the kit-file overlap check, and the opt-in --built
+  index.html checks (proposed as a post-build check in tools/build.js). Broke: nothing. Stopped at: pause-menu.

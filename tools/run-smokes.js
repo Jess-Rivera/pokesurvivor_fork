@@ -9,10 +9,11 @@
 //         node tools/run-smokes.js --update-looks ...   look tests write new approved images and a contact sheet
 //         node tools/run-smokes.js --tests-dir <dir>    another tests folder (the runner's self-test fixtures)
 //
-// A test is one file exporting { run(page), serial, origin, devTools }. run gets a page already booted to the game's
-// known start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after the
-// parallel batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin.
-// devTools: false loads it without ?dev (the shipped game's behavior). A test also
+// A test is one file exporting { run(page), serial, origin, devTools, viewport }. run gets a page already booted to
+// the game's known start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after
+// the parallel batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin.
+// devTools: false loads it without ?dev (the shipped game's behavior). viewport: { width, height } replaces the
+// default window (the HUD tests use 1920 x 1080, where HUD-STYLE measures its fixed pixel sizes). A test also
 // fails on a time limit, any page error, any console error and any failed request of the game's own files.
 // Failures print one line each; full errors go to the OS temp folder. The failed names go to tools/cache/ for --failed.
 'use strict';
@@ -121,7 +122,7 @@ async function runTest(browser, readCached, testsDir, name) {
   try {
     const test = require(path.join(testsDir, name + '.js'));
     if (typeof test.run !== 'function') throw new Error('the test file exports no run(page)');
-    context = await browser.newContext({ viewport: RUN.viewport, deviceScaleFactor: 1 });
+    context = await browser.newContext({ viewport: test.viewport || RUN.viewport, deviceScaleFactor: 1 });
     if (test.origin !== 'file') await serveRepo(context, readCached);
     const page = await context.newPage();
     const problems = watchForPageProblems(page);
