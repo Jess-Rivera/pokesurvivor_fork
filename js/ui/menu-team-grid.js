@@ -10,7 +10,7 @@ G.MenuTeamGrid = (() => {
   if (!overlay || !overlay.ready || !windowKit.ready || !lib.Field || !lib.Field.ready || !lib.Well || !lib.Well.ready)
     return { ready: false };
   const { html, hooks, preact, IconCanvas, RoundPortrait, portraitSource, portraitFallback, ScrollBox } = overlay.kit;
-  const { showTooltip, hideTooltip } = overlay.kit;
+  const { showTooltip, hideTooltip, leaveTooltip } = overlay.kit;
   const { px, CursorButton, SHORT_PRICE_FROM } = windowKit;
   const { TextField, DropdownBox, DropdownRows } = lib.Field;
 
@@ -288,9 +288,9 @@ G.MenuTeamGrid = (() => {
     const entry = menu.entries().find((candidate) => idOf(candidate) === id);
     if (!entry) return null;
     const { copy, species } = entry;
-    if (!copy) return { name: G.DB.save.owned[species.dex] ? species.name : '???', lines: [], variant: 'plain' };
+    if (!copy) return { name: G.DB.save.owned[species.dex] ? species.name : '???', lines: [] };
     const level = 'Lv. ' + G.Candy.levelFor(copy.speciesID, copy.candyXp);
-    return { name: copy.nickname || species.name, lines: [level], variant: 'plain' };
+    return { name: copy.nickname || species.name, lines: [level] };
   }
 
   function Grid({ menu, at }) {
@@ -350,9 +350,9 @@ G.MenuTeamGrid = (() => {
             if (id) showTooltip(event.target.closest('[data-cursor-id]'), tipOf(menu, id));
             else hideTooltip();
           }}
-          onMouseLeave=${() => {
+          onMouseLeave=${(event) => {
             menu.cursor.hover(null);
-            hideTooltip();
+            leaveTooltip(event.relatedTarget); // closes unless the pointer went onto the tooltip (#102)
           }}
           onClick=${(event) => idUnder(event) && menu.clickCell(idUnder(event))}
           onDblClick=${(event) => idUnder(event) && menu.doubleClickCell(idUnder(event))}

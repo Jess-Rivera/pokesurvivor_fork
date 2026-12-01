@@ -6,6 +6,8 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-01, touch and mobile are not supported; new work builds no touch path (Jess)](docs/decisions/2026-12-01-no-touch-or-mobile-support.md)
+- [2026-12-01, #102 tooltips behave like Base UI's (placement, delay, arrow, animation), full move details allowed (Jess)](docs/decisions/2026-12-01-102-tooltips-modelled-on-base-ui.md)
 - [2026-12-01, Spanish text becomes English whenever a slice touches it, toward zero Spanish in the game files (Jess)](docs/decisions/2026-12-01-spanish-goes-as-we-touch-it.md)
 - [2026-12-01, #206 Main Menu rows and region picker take MenuCursor's rules: no wrap, no cursor with the mouse, WASD in the picker (Jess)](docs/decisions/2026-12-01-206-main-menu-keys-match-the-other-menus.md)
 - [2026-12-01, a branch per slice, merged back with --no-ff and "Merge #N: title" so each slice shows as a lane (Jess)](docs/decisions/2026-12-01-branch-per-slice-no-ff-merge.md)

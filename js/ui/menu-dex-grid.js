@@ -130,7 +130,7 @@ G.MenuDexGrid = (() => {
       if (v.compact) {
         b.classList.add('icon');
         b.innerHTML = typeIcon(t);
-        b.title = G.U.TYPE_NAME[t];
+        b.dataset.tip = G.T(G.U.TYPE_NAME[t]); // a Spanish data table until #211
       } else b.textContent = G.U.TYPE_NAME[t];
       b.onclick = () => {
         toggle(c.types, t);
@@ -147,7 +147,7 @@ G.MenuDexGrid = (() => {
       if (v.compact) {
         b.classList.add('icon');
         b.innerHTML = G.Icons.rarity(r, ICON_PX);
-        b.title = G.Copies.RARITY_NAME[r];
+        b.dataset.tip = G.T(G.Copies.RARITY_NAME[r]); // a Spanish data table until #211
       } else b.innerHTML = G.Icons.rarity(r, 12) + ' ' + G.Copies.RARITY_NAME[r];
       b.onclick = () => {
         toggle(c.rarity, r);
@@ -163,7 +163,7 @@ G.MenuDexGrid = (() => {
       b.className = 'chip bst-chip' + (c.bst.includes(band.k) ? ' on' : '');
       if (v.compact) b.classList.add('icon');
       b.innerHTML = v.compact ? bstTierGrid(band.stars) : bstTierStars(band.stars);
-      b.title = 'BST ' + band.label;
+      b.dataset.tip = 'BST ' + band.label;
       b.onclick = () => {
         toggle(c.bst, band.k);
         again();
@@ -254,17 +254,17 @@ G.MenuDexGrid = (() => {
     if (ts === 0)
       cell.insertAdjacentHTML(
         'beforeend',
-        `<span class="badge-r" title="Lead (slot 1)">${G.Icons.html('crown', 14)}</span>`
+        `<span class="badge-r" data-tip="Lead (slot 1)">${G.Icons.html('crown', 14)}</span>`
       );
     else if (ts > 0)
       cell.insertAdjacentHTML(
         'beforeend',
-        `<span class="badge-r badge-slot" title="Roster slot ${ts + 1}">${ts + 1}</span>`
+        `<span class="badge-r badge-slot" data-tip="Roster slot ${ts + 1}">${ts + 1}</span>`
       );
     else if (sh)
       cell.insertAdjacentHTML(
         'beforeend',
-        `<span class="badge-r" title="Tienes su shiny">${G.Icons.html('shiny', 12)}</span>`
+        `<span class="badge-r" data-tip="You own its shiny">${G.Icons.html('shiny', 12)}</span>`
       );
     const useShiny = sh && ts >= 0 && !!team[ts].shiny;
     cell.appendChild(G.UI.spriteCanvas(p.dex, 92, 80, { scale: 2, silhouette: !own, shadow: own, shiny: useShiny }));

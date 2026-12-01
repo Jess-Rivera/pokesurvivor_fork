@@ -104,6 +104,7 @@ G.HudOverlay = (() => {
     'SearchBar',
     'showTooltip',
     'hideTooltip',
+    'leaveTooltip',
     'tooltipHandlers',
     'Cursor',
     'inputMode',

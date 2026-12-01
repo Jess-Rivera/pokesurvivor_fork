@@ -76,9 +76,9 @@ G.MenuPokedex = (() => {
         ${bar('Velocidad', p.spd, max.spd, p.spd)}
         ${p.stats ? '<div id="dex-hex" class="hex-wrap"></div>' : ''}
         <p style="font-size:14px;margin:10px 0 4px">Empieza con <b class="gold">${G.MoveInfo.name(G.startMoveOf(dex))}</b></p>
-        <p class="move-icons" title="Movimientos que puede aprender">
+        <p class="move-icons" data-tip="Moves it can learn">
           ${G.Moves.poolFor(p)
-            .map((id) => `<span title="${G.MoveInfo.name(id)}">${G.Icons.html('move:' + id, 16)}</span>`)
+            .map((id) => `<span data-tip="${G.MoveInfo.name(id)}">${G.Icons.html('move:' + id, 16)}</span>`)
             .join('')}</p>
         ${slotOf >= 0 ? `<p class="roster-note">On your roster · Slot ${slotOf + 1}${slotOf === 0 ? ' (lead)' : ''}</p>` : ''}
       `

@@ -1,0 +1,124 @@
+/* tooltip.css: the tooltip's look (G.Lib.Tooltip; #102) and the page's one tooltip layer (G.Lib.TooltipLayer). The
+   approved board look: tools/library, Tooltip page (decision 2026-12-01-102-tooltips-modelled-on-base-ui). Moved from
+   css/hud-overlay.css .hud-tip. */
+
+/* the page's one layer: fixed over the whole window, the body's last child, z 1000 (nothing else reaches it), never
+   catching the pointer itself (decision 2026-11-16-one-universal-tooltip-layer) */
+.hud-tip-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+/* where the tooltip sits: window pixels, scaled to its screen's size from its top left (the layer sets left, top and
+   the scale, and hides it until placed) */
+.hud-tip-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+/* ---------- the tooltip: panel.clean with the yellow edge, Michroma (decision 2026-11-20-155-every-tooltip-is-michroma) ---------- */
+.hud-tip.panel-clean {
+  position: relative;
+  display: block;
+  width: max-content;
+  padding: 8px 12px 10px 12px;
+  border-color: var(--color-yellow-base);
+  font-family: 'HudModule', sans-serif;
+  font-synthesis: none;
+  font-size: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+  pointer-events: auto; /* the pointer may rest on the box (Base UI's default) */
+}
+.hud-tip-name {
+  color: var(--color-yellow-base);
+}
+/* a pixel badge beside the name: a move's damage class, 28 x 14 art at 2x (#145) */
+.hud-tip-name-icon {
+  width: 56px;
+  height: 28px;
+  margin-left: 10px;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}
+/* the text: white at 12 on 16 px lines, as wide as its words up to --tip-text-max (300 px, narrower in a small window) */
+.hud-tip-line {
+  max-width: var(--tip-text-max, 300px);
+  color: var(--color-grey-white);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: normal;
+}
+.hud-tip-name + .hud-tip-line,
+.hud-tip-line + .hud-tip-line {
+  margin-top: 6px;
+}
+
+/* ---------- the arrow: body fill and edge stroke, outside the edge facing the anchor (placed by the layer) ---------- */
+.hud-tip-arrow {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+.hud-tip-arrow-body {
+  fill: var(--color-grey-panel);
+}
+.hud-tip-arrow-edge {
+  fill: none;
+  stroke: var(--color-yellow-base);
+}
+
+/* ---------- a bridge over the gap, so the pointer can cross from the anchor onto the box ---------- */
+.hud-tip.panel-clean::before {
+  content: '';
+  position: absolute;
+}
+.hud-tip-place[data-side='top'] .hud-tip::before {
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--tip-gap);
+}
+.hud-tip-place[data-side='bottom'] .hud-tip::before {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--tip-gap);
+}
+.hud-tip-place[data-side='left'] .hud-tip::before {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--tip-gap);
+}
+.hud-tip-place[data-side='right'] .hud-tip::before {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--tip-gap);
+}
+
+/* ---------- open and close: grow and fade from the arrow's point (150 and 100 ms, from 0.9; TOOLTIP in the layer) ---------- */
+.hud-tip.is-opening {
+  animation: hud-tip-open var(--tip-open-ms) ease-out;
+}
+.hud-tip.is-closing {
+  animation: hud-tip-close var(--tip-close-ms) ease-in forwards;
+  pointer-events: none;
+}
+@keyframes hud-tip-open {
+  from {
+    opacity: 0;
+    transform: scale(var(--tip-from-scale));
+  }
+}
+@keyframes hud-tip-close {
+  to {
+    opacity: 0;
+    transform: scale(var(--tip-from-scale));
+  }
+}

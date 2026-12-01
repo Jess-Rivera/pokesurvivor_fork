@@ -142,8 +142,8 @@ const FONT_FOLDS = [
   },
   {
     place: 'Item tooltips',
-    where: 'hud-overlay.css .hud-tip',
-    today: ['font.game'],
+    where: 'tooltip.css .hud-tip',
+    today: ['font.michroma'],
     size: '20',
     to: 'font.michroma',
     toSize: '20 name, 12 text',
@@ -278,8 +278,8 @@ const FONT_FOLDS = [
   },
   {
     place: 'Move and stat tooltips',
-    where: 'hud-overlay.css .hud-tip',
-    today: ['font.game'],
+    where: 'tooltip.css .hud-tip',
+    today: ['font.michroma'],
     size: '20',
     to: 'font.michroma',
     toSize: '20 name, 12 text',

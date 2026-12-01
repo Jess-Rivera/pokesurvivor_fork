@@ -40,7 +40,7 @@ G.MenuTeamEvolve = (() => {
   /** The tooltip over the button: one block per branch, each naming what is missing. */
   function tipFor(copy) {
     const list = G.Evolution.branches(G.DB.save, copy.pokemonUUID);
-    if (!list.length) return { name: nameOf(copy), lines: ['Does not evolve'], variant: 'plain' };
+    if (!list.length) return { name: nameOf(copy), lines: ['Does not evolve'] };
     const linesOf = (branch) => (branch.ready ? ['Ready to evolve'] : branch.missing);
     if (list.length === 1) return { name: G.Evolution.speciesName(list[0].to), lines: linesOf(list[0]) };
     return {
@@ -55,7 +55,7 @@ G.MenuTeamEvolve = (() => {
     return html`<div
       class="tm-evolve"
       style=${{ ...style, width: px(BUTTON.width), height: px(BUTTON.height) }}
-      ...${tooltipHandlers(() => tipFor(copy), { side: 'above' })}
+      ...${tooltipHandlers(() => tipFor(copy))}
     >
       <${CursorButton}
         cursor=${menu.cursor}
@@ -76,7 +76,7 @@ G.MenuTeamEvolve = (() => {
 
   /** The ready mark: a small up arrow in the Unified green, at a portrait's top right. */
   const ReadyMark = ({ style }) =>
-    html`<span class="tm-ready-mark" style=${style} title="Ready to evolve">
+    html`<span class="tm-ready-mark" style=${style} data-tip="Ready to evolve">
       <svg width=${MARK.size} height=${MARK.size} viewBox="0 0 10 10">
         <path d="M5 0.5 L9.5 5.5 H6.5 V9.5 H3.5 V5.5 H0.5 Z" />
       </svg>

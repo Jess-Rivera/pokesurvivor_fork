@@ -5,7 +5,7 @@
  *   create  keys, mouse, arrows to the nearest item, areas, search stops, scrolling into view, refusals, the delayed
  *           cursor tooltip
  *   refuse  a press a button turns down: the error sound and its toast
- * Reads G.Input, G.Settings, G.Audio and G.UI only when called (this file loads before js/core).
+ * Reads G.Input, G.Audio and G.UI only when called (this file loads before js/core).
  */
 G.Lib = G.Lib || {};
 G.Lib.MenuCursor = (() => {
@@ -48,9 +48,9 @@ G.Lib.MenuCursor = (() => {
    *   escape()      Esc
    *   keys          more keys: { lower-case key: () => {} } (the Shop's Q and E)
    *   tipFor(id)    the tooltip for an item the cursor rests on by keys, or null (shown after the Tooltip Delay)
-   *   tipPlace      where that tooltip opens
    *   scrollMargin  px kept between a scrolled-to item and its scroll box's edge (room for the corners)
-   *   showTooltip(element, tip, place), hideTooltip()  the tooltip that tipFor's text shows in
+   *   showTooltip(element, tip), hideTooltip(element)  the tooltip that tipFor's text shows in (G.Lib.TooltipLayer, which
+   *                 applies the Tooltip Delay and the warm window)
    *
    * The cursor follows the device in use (decision 2026-11-16-selection-cursor-follows-the-device-in-use): focus is the
    * last item it was on; hovered is the eligible item under the mouse, or null. Using the keys (inputMode 'keys') it
@@ -66,7 +66,6 @@ G.Lib.MenuCursor = (() => {
     escape,
     keys = {},
     tipFor,
-    tipPlace,
     scrollMargin,
     showTooltip,
     hideTooltip,
@@ -214,28 +213,19 @@ G.Lib.MenuCursor = (() => {
     }
 
     /**
-     * By keys, the cursor resting on an item with a tooltip shows it after the Tooltip Delay setting (Jess 2026-11-17:
-     * keyboard and, later, controller players see tooltips too). The mouse shows them at once (ItemGrid). Drawn once by
-     * the screen.
+     * By keys, the cursor resting on an item with a tooltip asks the layer for it, which shows it after the Tooltip
+     * Delay setting as it does for the mouse (Jess 2026-11-17: keyboard and, later, controller players see tooltips
+     * too; #102: one delay and warm window for both). Drawn once by the screen.
      */
     function CursorTip() {
       const at = cursorOn(),
         byKeys = inputMode.value === 'keys';
       preactHooks.useEffect(() => {
-        const tip = byKeys && at && tipFor ? tipFor(at) : null;
-        if (!tip) return undefined;
-        let shown = false;
-        const delaySeconds = +G.Settings.get('cursorTooltipDelay') || 1;
-        const timer = setTimeout(() => {
-          const element = elementOf(at);
-          if (!element) return;
-          showTooltip(element, tip, tipPlace);
-          shown = true;
-        }, delaySeconds * 1000);
-        return () => {
-          clearTimeout(timer);
-          if (shown) hideTooltip();
-        };
+        const tip = byKeys && at && tipFor ? tipFor(at) : null,
+          element = tip && elementOf(at);
+        if (!element) return undefined;
+        showTooltip(element, tip);
+        return () => hideTooltip(element); // only its own: a mouse hover may be waiting by now
       }, [at, byKeys]);
       return null;
     }

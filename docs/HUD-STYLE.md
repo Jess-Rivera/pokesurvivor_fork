@@ -143,18 +143,29 @@ The wireframe's fonts and colours are Excalidraw limitations, not choices.
   between steps and blur. The outline is one font pixel (2 px, or 3 px at 40.7143). HudText, for comparison, is 10
   font pixels per em, hence its 20, 30 and 40 px. The rest of #99 stays open.
 
-- `[Approved]` **Tooltips use the game's UI font** (Jess, 2026-11-11, #90): GameFont (`var(--font)`, Silver-game) at
-  20 px, more readable than Truth And Ideals for sentences. Every pause menu tooltip (items, the stat hex corners, the
-  move rows) shares one look: `#181818` body, a 2 px `#f3b200` frame, the name in `#ffd23f`, white text with the hard
-  outline. A hovered tooltip is always on top of its neighbours.
+- `[Approved]` **Every tooltip is the library's tooltip, in Michroma** (Jess, 2026-11-20 and 2026-12-01, decisions
+  2026-11-20-155-every-tooltip-is-michroma, 2026-11-20-155-tooltip-is-panel-clean-yellow-frame-three-states; #102
+  shipped it): `G.Lib.Tooltip` (js/ui/lib/primitives/tooltip/): panel.clean with a 1 px yellow.base edge, the name in
+  yellow.base at 20 px with an optional pixel badge, white text at 12 px on 16 px lines, padding 8 12 10 12, 6 px under
+  the name, an arrow facing the anchor. One shape for every kind, as wide as its words up to 300 px of text. Replaces
+  2026-11-11's GameFont look with the `#f3b200` frame.
 - `[Approved]` **Every hover tooltip is in the page's one tooltip layer, on top of everything** (Jess, 2026-11-16,
-  decision 2026-11-16-one-universal-tooltip-layer; replaces "the topmost layer of its screen", 2026-11-12). The HUD kit
-  puts one layer on the page (js/ui/hud-kit-items.js): fixed over the whole window, the body's last child, z-index
-  1000, never catching the pointer. Screens do not mount their own. Nothing else on the page may reach z-index 1000. A
-  tooltip is drawn at its screen's scale, follows its anchor each frame and hides when the anchor goes away. New
-  tooltips use `tooltipHandlers` or `showTooltip`, never a hidden child shown on `:hover`. The smokes check each one is
-  the top element across its whole box. Nested tooltips (Path of Exile style) are planned on this layer, not built.
-  `[Legacy behavior]` The old team sheet's move tooltips and the browser `title` tips do not use it yet: #102.
+  decision 2026-11-16-one-universal-tooltip-layer; replaces "the topmost layer of its screen", 2026-11-12).
+  `G.Lib.TooltipLayer` (js/ui/lib/behavior/tooltip-layer.js, #102; the HUD kit passes it on) puts one layer on the
+  page: fixed over the whole window, the body's last child, z-index 1000, click-through; only the tooltip box takes the
+  pointer, so it can be rested on (decision 2026-12-01-102-tooltips-modelled-on-base-ui). Screens do not mount their
+  own. Nothing else on the page may reach z-index 1000. A tooltip is drawn at its screen's scale, follows its anchor
+  each frame and hides when the anchor goes away. New tooltips use `tooltipHandlers`, `showTooltip` or a `data-tip`
+  attribute (one white line), never a hidden child shown on `:hover` and never a browser `title`. The smokes check each
+  one with tools/smoke-tooltip-checks.js. Pinned and nested tooltips (Path of Exile style) are #158. `[Legacy behavior]`
+  the online screens keep browser `title` tips: #210.
+- `[Approved]` **Tooltips are placed and timed like Base UI's** (Jess, 2026-12-01, decision
+  2026-12-01-102-tooltips-modelled-on-base-ui; the numbers live in the layer's TOOLTIP table): top and centre of its
+  own anchor, 8 px gap; with no room, flip to bottom, then right, then left; slid inside 5 px from the window edge; with
+  room nowhere it slides over its anchor and hides its arrow. Mouse and keys wait the same Tooltip Delay (0.4 s by
+  default, a slider from 0 to 2 s); within 600 ms of the last closing the next opens at once. It grows from the arrow in
+  150 ms and closes in 100 ms. Leaving the anchor closes it unless the pointer went onto the box. Esc with a tooltip
+  open closes only the tooltip.
 
 - `[Approved]` **No PokeBW in the HUD.** It has only 81 characters (no plus, minus, accented capitals, female or male
   signs).

@@ -443,7 +443,8 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   ok(by('damage').tip === null && by('damage').label === 'All Damage Up' && by('damage').picks === 2, 'takenBy: a move card has no tip (its moves show it)');
   ok(TC.takenBy(TC.store(), ['c83-fire'], 2).length === 0 && TC.takenBy(null, ['c83-fire'], 2).length === 0, 'takenBy: no rows with no cards');
   const pp = fs.readFileSync(R + '/js/ui/pause-pokemon.js', 'utf8'), sh2 = fs.readFileSync(R + '/js/ui/sheet.js', 'utf8');
-  ok(pp.includes('G.TeamCards.takenBy(member.teamCards, moveIds, team().length)') && pp.includes('lines.cards'), 'pause menu: Cards Taken reads takenBy, the move tooltip shows the cards line');
+  // #102: the move tooltip's content is G.Sheet.moveTipOf, shared with the old sheet, and carries the cards line
+  ok(pp.includes('G.TeamCards.takenBy(member.teamCards, moveIds, team().length)') && pp.includes('G.Sheet.moveTipOf(member, move)') && sh2.includes('detail.cards]'), 'pause menu: Cards Taken reads takenBy, the move tooltip shows the cards line');
   ok(sh2.includes('G.TeamCards.changes(pl, m.id)') && sh2.includes("'Cards: '"), 'sheet: detailOf builds the cards line from G.TeamCards.changes');
   console.log('10 #83 changes and Cards Taken'); }
 

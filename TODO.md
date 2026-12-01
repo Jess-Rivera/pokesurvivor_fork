@@ -13,10 +13,13 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path, the issue number and
 the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (after the #206 merge; Jess 2026-12-01)
-0. Merge #206 (built, feel-tested, closed) into feature/126-ui-work-2 with --no-ff, "Merge #206: ...". Then the
-   next #126 slice on its own branch (tooltips #102 #158, or another screen's cursor). Work machine: `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184 #185 #203;
-   run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later: #207, #208.
+## Next (Jess 2026-12-01)
+0. Merge feature/102-tooltips into feature/126-ui-work-2 (--no-ff, #102 done). Then #213: split tools/smoke-ui.js,
+   first a flow filter so one flow runs alone (the smokes are far too slow). Then #209 toasts (look at Base UI's toast
+   first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
+   English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
+   Triage #183 #184 #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid
+   (ready). Later: #207, #208.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
@@ -27,10 +30,8 @@ the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui
 3. Later evolution branch: #177 Luxury Ball (1.5x friendship gains), #178 Rage Fist / Psyshield Bash imports (then
    Annihilape and Wyrdeer flags), #142 Shedinja, #143 Kingambit, #162 gym stones, #163 evolution materials shop tab
    (needs the type-to-material map and the shop price). #144 is deferred (cloud).
-4. Board fixes (Jess, on GitHub): #160 duplicates #159 (close one); #151 #152 #153 and older closed issues still
-   carry needs-playtest; #155 closed but labeled ready; no type label on #10 #79 #86 #110 #120 #121 #122 #131
-   #159 #160; #29 in Blocked with no label. Tooltips: Jess to say what is wrong in general (new issue, or #102 and
-   #158 under #126).
+4. Board cleanup done 2026-12-01 (#160 closed as a #159 duplicate, stale status labels off closed issues, type
+   labels, #29 to Accepted, #72 closed: no touch).
 5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
 6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes;  js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist; the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.

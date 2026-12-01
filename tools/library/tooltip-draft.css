@@ -36,3 +36,110 @@
   align-items: flex-start;
   gap: 24px;
 }
+
+/* ---------- Placement: the live tooltip (tooltip-draft.js tooltipPlacementSection) ---------- */
+.lib-tip-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.lib-tip-input input[type='number'] {
+  width: 64px;
+  margin-left: 4px;
+}
+.lib-tip-readout {
+  min-height: 1.4em;
+}
+/* the stand-in game window; resize: both lets Jess drag it smaller */
+.lib-tip-stage {
+  position: relative;
+  width: min(100%, 1280px);
+  aspect-ratio: 16 / 9;
+  min-width: 240px;
+  min-height: 160px;
+  resize: both;
+  overflow: hidden;
+}
+.lib-tip-anchor {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  cursor: default;
+}
+.lib-tip-anchor:focus-visible {
+  outline: 2px solid #ffffff;
+}
+.lib-tip-live {
+  position: absolute;
+  z-index: 10;
+}
+.lib-tip-live[hidden] {
+  display: none;
+}
+.lib-tip-live > .lib-tip {
+  display: block;
+  width: max-content;
+}
+/* a bridge over the gap so the pointer can reach a tooltip it may rest on */
+.lib-tip-live::before {
+  content: '';
+  position: absolute;
+}
+.lib-tip-live[data-side='bottom']::before {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--tip-gap);
+}
+.lib-tip-live[data-side='top']::before {
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--tip-gap);
+}
+.lib-tip-live[data-side='right']::before {
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--tip-gap);
+}
+.lib-tip-live[data-side='left']::before {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: var(--tip-gap);
+}
+.lib-tip-arrow {
+  position: absolute;
+  z-index: 2;
+  display: block;
+}
+.lib-tip-live.is-opening {
+  animation: lib-tip-open var(--tip-open-ms) ease-out;
+}
+.lib-tip-live.is-closing {
+  animation: lib-tip-close var(--tip-close-ms) ease-in forwards;
+  pointer-events: none !important;
+}
+@keyframes lib-tip-open {
+  from {
+    opacity: 0;
+    transform: scale(var(--tip-from-scale));
+  }
+}
+@keyframes lib-tip-close {
+  to {
+    opacity: 0;
+    transform: scale(var(--tip-from-scale));
+  }
+}
+
+/* a move's damage class badge beside its name: 28 x 14 art at 2x, as the game's .hud-tip-name-icon (#145) */
+.lib-tip-name-icon {
+  width: 56px;
+  height: 28px;
+  margin-left: 10px;
+  vertical-align: middle;
+  image-rendering: pixelated;
+}

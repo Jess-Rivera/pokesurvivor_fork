@@ -1,17 +1,20 @@
-/* ============ hud-kit-items.js: the HUD kit's tooltip layer, scroll box and item pieces (G.HudKitItems) ============
+/* ============ hud-kit-items.js: the HUD kit's scroll box and item pieces (G.HudKitItems) ============
  * Part of the HUD kit (js/ui/hud-kit.js has the overview); it reads G.HudKit and the UI library (the item squares and
  * the run item box are its square.item, grid.item and card.horizontal, 155c-2: this file draws their icons and wires
  * their tooltips). Panels and screens take these from G.HudOverlay.kit. Split out of js/ui/hud-overlay.js on
- * 2026-11-14 (structural review F1).
+ * 2026-11-14 (structural review F1). The tooltip layer moved to G.Lib.TooltipLayer (#102); this file passes its
+ * showTooltip, hideTooltip, leaveTooltip and tooltipHandlers on.
  */
 G.HudKitItems = (() => {
   const coreKit = G.HudKit,
     square = G.Lib && G.Lib.Square, // the item squares are the UI library's square.item and grid.item (155c-2)
     panel = G.Lib && G.Lib.Panel, // the run item box is its card.horizontal; the ball belt its panel.pixel
-    pixels = G.Lib && G.Lib.Pixels; // the ball belt's body is its Unified slot grid
-  if (!coreKit.ready || !square || !square.ready || !panel || !panel.ready || !pixels || !pixels.ready)
+    pixels = G.Lib && G.Lib.Pixels, // the ball belt's body is its Unified slot grid
+    tooltipLayer = G.Lib && G.Lib.TooltipLayer; // every tooltip (#102)
+  if (!coreKit.ready || ![square, panel, pixels, tooltipLayer].every((piece) => piece && piece.ready))
     return { ready: false };
-  const { html, signal, hooks: preactHooks } = coreKit;
+  const { html, hooks: preactHooks } = coreKit;
+  const { showTooltip, hideTooltip, leaveTooltip, tooltipHandlers } = tooltipLayer;
 
   /**
    * An item icon (Pokesprite cell or app icon, through G.Icons.draw) painted on a small canvas at 1x. It paints on a change,
@@ -53,10 +56,9 @@ G.HudKitItems = (() => {
    * slots: [{ key, icon, locked, tip: { name, desc }, className, attrs, overlay }]: icon null = empty; locked = dimmed
    * (not bought); tip = the hover tooltip (none on the run screen), drawn in the page's tooltip layer; attrs = extra
    * attributes for the slot's element (data-*, handlers); overlay = drawn over the square (a selection cursor).
-   * tipPlace: where the tooltip opens (showTooltip's place; above by default). columns: squares per row (2 by default;
-   * the Main Menu Shop's owned items use 4, #149c).
+   * columns: squares per row (2 by default; the Main Menu Shop's owned items use 4, #149c).
    */
-  function ItemGrid({ slots, artSize, columns, className, tipPlace }) {
+  function ItemGrid({ slots, artSize, columns, className }) {
     const librarySlots = slots.map((slot) => ({
       key: slot.key,
       filled: !!slot.icon,
@@ -64,7 +66,7 @@ G.HudKitItems = (() => {
       locked: slot.locked,
       className: slot.className,
       overlay: slot.overlay,
-      attrs: { ...(slot.tip && slot.icon ? itemTipHandlers(slot.tip, tipPlace) : {}), ...(slot.attrs || {}) },
+      attrs: { ...(slot.tip && slot.icon ? itemTipHandlers(slot.tip) : {}), ...(slot.attrs || {}) },
     }));
     return html`<${square.ItemGrid}
       slots=${librarySlots}
@@ -73,144 +75,7 @@ G.HudKitItems = (() => {
       className=${className}
     />`;
   }
-  const itemTipHandlers = (tip, place) =>
-    tooltipHandlers({ name: tip.name, lines: tip.desc ? [tip.desc] : [], variant: 'item' }, place);
-
-  // ---------- the tooltip layer: one for the whole page, always on top (Jess, 2026-11-16, decision 2026-11-16-one-universal-tooltip-layer) ----------
-  /**
-   * One tooltip at a time, drawn in ONE layer the kit puts on the page itself: fixed over the whole window, the body's
-   * last child, z-index 1000 (nothing else on the page may reach it), never catching the pointer. Screens do not mount
-   * a layer of their own. Before 2026-11-16 each screen mounted one and the kit remembered only the last, so closing the
-   * catch screen left the pause menu's tooltips with nowhere to draw. Nested tooltips (Path of Exile style) are not built;
-   * when they are, tooltipState becomes a stack and nothing else here changes shape.
-   * showTooltip(anchor, content, place): content { name, lines, variant } (variant 'item': name and a 300 px
-   *   description; 'detail': the detail panel's 558 px box; 'plain': one line, no name); nothing to show hides it.
-   *   place { side: 'above' (default) | 'below' | 'leftOf' | 'rightOf', align: 'centre' (default) | 'start' | 'end', gap
-   *   (px at the screen's own size, default 8), beside: for 'leftOf' / 'rightOf', the element or a selector (closest to
-   *   the anchor) whose left / right edge it is off; level with the anchor's top }.
-   * The tooltip is drawn at the hovered screen's scale (a menu stage fitted to the window draws its tooltips fitted too).
-   * While one shows, the layer re-places it every frame from its anchor (a sliding panel carries it along) and hides it
-   * when the anchor is removed or hidden, so a closing screen can never leave one behind.
-   * hideTooltip(): gone (a scroll, a redraw, a pick-up, the menu closing).
-   * tooltipHandlers(content, place): an anchor's hover handlers; content may be a function read on each show. A
-   *   pointer move re-shows it after a redraw under a still pointer (an item put down, the next Pokemon by key).
-   */
-  const tooltipState = signal(null); // { anchor, name, lines, variant, place }
-  const tooltipPlace = signal(null); // { x, y, shift, scale } in window pixels, from the anchor this frame
-  function hideTooltip() {
-    if (tooltipState.value) tooltipState.value = null;
-    tooltipPlace.value = null;
-  }
-  /** The scale the anchor's screen is drawn at: a menu stage is scaled to fit the window (--pm-scale); 1 elsewhere. */
-  function anchorScale(anchor) {
-    const stage = anchor.closest('.pm-stage');
-    if (!stage || !stage.offsetWidth) return 1;
-    return stage.getBoundingClientRect().width / stage.offsetWidth;
-  }
-  /** Where the tooltip goes for its anchor now, or null when the anchor is gone or hidden. */
-  function placeFor(anchor, place) {
-    if (!anchor.isConnected || !anchor.getClientRects().length || getComputedStyle(anchor).visibility === 'hidden')
-      return null;
-    const anchorBox = anchor.getBoundingClientRect(),
-      scale = anchorScale(anchor);
-    const side = place.side || 'above',
-      align = place.align || 'centre',
-      gap = (place.gap != null ? place.gap : 8) * scale;
-    if (side === 'leftOf' || side === 'rightOf') {
-      const beside = (typeof place.beside === 'string' ? anchor.closest(place.beside) : place.beside) || anchor,
-        besideBox = beside.getBoundingClientRect();
-      return {
-        x: side === 'leftOf' ? besideBox.left - gap : besideBox.right + gap,
-        y: anchorBox.top,
-        shift: side === 'leftOf' ? 'translate(-100%, 0)' : 'none',
-        scale,
-      };
-    }
-    const edge =
-      align === 'start' ? anchorBox.left : align === 'end' ? anchorBox.right : (anchorBox.left + anchorBox.right) / 2;
-    const shiftX = align === 'start' ? '0' : align === 'end' ? '-100%' : '-50%';
-    return {
-      x: edge,
-      y: side === 'below' ? anchorBox.bottom + gap : anchorBox.top - gap,
-      shift: 'translate(' + shiftX + ', ' + (side === 'below' ? '0' : '-100%') + ')',
-      scale,
-    };
-  }
-  const samePlace = (a, b) => a && b && a.x === b.x && a.y === b.y && a.shift === b.shift && a.scale === b.scale;
-  let following = false; // the per-frame follow runs only while a tooltip shows
-  function follow() {
-    const shown = tooltipState.value;
-    if (!shown) {
-      following = false;
-      return;
-    }
-    const next = placeFor(shown.anchor, shown.place);
-    if (!next) {
-      following = false;
-      return hideTooltip();
-    }
-    if (!samePlace(next, tooltipPlace.value)) tooltipPlace.value = next;
-    requestAnimationFrame(follow);
-  }
-  function showTooltip(anchor, content, place = {}) {
-    const lines = (content && content.lines ? content.lines : []).filter(Boolean);
-    if (!anchor || !content || !(content.name || lines.length)) return hideTooltip();
-    const at = placeFor(anchor, place);
-    if (!at) return hideTooltip();
-    if (layerElement !== document.body.lastElementChild) document.body.appendChild(layerElement); // stay the body's last child
-    tooltipState.value = {
-      anchor,
-      name: content.name || '',
-      nameIcon: content.nameIcon || '', // an optional pixel badge beside the name (a move's damage class, #145)
-      lines,
-      variant: content.variant || 'item',
-      place,
-    };
-    tooltipPlace.value = at;
-    if (!following) {
-      following = true;
-      requestAnimationFrame(follow);
-    }
-  }
-  function tooltipHandlers(content, place) {
-    const contentNow = () => (typeof content === 'function' ? content() : content);
-    const show = (event) => showTooltip(event.currentTarget, contentNow(), place);
-    return {
-      onMouseEnter: show,
-      onMouseMove: (event) => {
-        const shown = tooltipState.value;
-        if (!shown || shown.anchor !== event.currentTarget) show(event);
-      },
-      onMouseLeave: (event) => {
-        const shown = tooltipState.value;
-        if (shown && shown.anchor === event.currentTarget) hideTooltip();
-      },
-    };
-  }
-  /** The page's one layer: the tooltip at its anchor's place, drawn at its screen's scale from the anchor point. */
-  function TooltipLayer() {
-    const shown = tooltipState.value,
-      at = tooltipPlace.value;
-    if (!shown || !at) return null;
-    return html`<div
-      class=${'hud-tip is-' + shown.variant}
-      style=${{ left: at.x + 'px', top: at.y + 'px', transform: 'scale(' + at.scale + ') ' + at.shift }}
-    >
-      ${
-        shown.name
-          ? html`<div class="hud-text hud-tip-name">
-              ${shown.name}${shown.nameIcon ? html`<img class="hud-tip-name-icon" src=${shown.nameIcon} alt="" />` : null}
-            </div>`
-          : null
-      }
-      ${shown.lines.map((line, index) => html`<div key=${index} class="hud-text hud-tip-line">${line}</div>`)}
-    </div>`;
-  }
-  const layerElement = document.createElement('div');
-  layerElement.className = 'hud-tip-layer';
-  layerElement.setAttribute('translate', 'no'); // English-only text
-  document.body.appendChild(layerElement);
-  coreKit.preact.render(html`<${TooltipLayer} />`, layerElement);
+  const itemTipHandlers = (tip) => tooltipHandlers({ name: tip.name, lines: tip.desc ? [tip.desc] : [] });
 
   /**
    * A scrolling box with the pause menu's thin scroll bar (dex-buttons AF2-AF20). Made for the move list in #89,
@@ -444,6 +309,7 @@ G.HudKitItems = (() => {
     SearchBar,
     showTooltip,
     hideTooltip,
+    leaveTooltip,
     tooltipHandlers,
   };
 })();

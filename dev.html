@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- dev.html: página fuente. Aquí se edita; index.html lo genera tools/build.js. -->
+<!-- dev.html: the source page. Edit here; tools/build.js generates index.html. -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
@@ -15,7 +15,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0a1430" />
     <meta name="color-scheme" content="dark" />
-    <!-- Compartir en redes (WhatsApp, Discord, Twitter/X...) -->
+    <!-- Sharing on social networks (WhatsApp, Discord, Twitter/X...) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PokéSurvivor" />
     <meta property="og:locale" content="es_ES" />
@@ -38,7 +38,7 @@
     <meta name="twitter:image" content="https://pokesurvivor.com/assets/og-image.jpg" />
     <!-- seo:end -->
     <link rel="manifest" href="manifest.webmanifest" />
-    <!-- Google sólo enseña en los resultados iconos de 48 px o múltiplos -->
+    <!-- Google only shows icons of 48 px or multiples in its results -->
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="assets/icons/icon-96.png" />
@@ -51,7 +51,7 @@
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
     <link rel="preload" href="assets/fonts/Silver-game.ttf" as="font" type="font/ttf" crossorigin />
     <!-- seo:begin -->
-    <!-- Datos estructurados para Google (tipo de página: videojuego gratuito) -->
+    <!-- Structured data for Google (page type: a free video game) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -106,6 +106,7 @@
     <link rel="stylesheet" href="js/ui/lib/primitives/chip/chip.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/statrow/statrow.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/mosaic/mosaic.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/tooltip/tooltip.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/bw-menu.css" />
     <link rel="stylesheet" href="css/bw-team.css" />
@@ -121,7 +122,7 @@
   </head>
   <body>
     <canvas id="game"></canvas>
-    <!-- En móvil se juega en horizontal -->
+    <!-- On a phone the game is played in landscape -->
     <div id="rotate" class="hidden">
       <div class="box center">
         <div id="rotate-ico"></div>
@@ -169,7 +170,7 @@
       </div>
     </section>
 
-    <!-- ====== Test de personalidad ====== -->
+    <!-- ====== Personality test ====== -->
     <section id="scr-test" class="scr dim hidden">
       <div class="box test-box">
         <div class="progress"><i id="test-bar"></i></div>
@@ -179,7 +180,7 @@
       </div>
     </section>
 
-    <!-- ====== Resultado del test ====== -->
+    <!-- ====== Test result ====== -->
     <section id="scr-result" class="scr dim hidden">
       <div class="box result">
         <p class="sub">Tu personalidad es…</p>
@@ -194,7 +195,7 @@
       </div>
     </section>
 
-    <!-- ====== Elegir compañero ====== -->
+    <!-- ====== Choose a partner ====== -->
     <section id="scr-starters" class="scr dim hidden">
       <div class="box wide">
         <h2 translate="no">Choose your starters</h2>
@@ -225,11 +226,11 @@
       <span id="guest-note" class="guest-note hidden">Guest mode: progress is not saved</span>
       <div class="pill"><span class="coin"></span><span id="coins">0</span></div>
       <div class="pill" id="user-pill"></div>
-      <button id="btn-news" class="btn small ghost news-btn" title="Novedades"></button>
-      <button id="btn-support" class="btn small gold hidden" title="Apoyar el proyecto"></button>
-      <button id="btn-sound" class="btn small ghost" title="Sonido"></button>
-      <button id="btn-full" class="btn small ghost hidden" title="Pantalla completa"></button>
-      <button id="btn-settings" class="btn small ghost" title="Ajustes"></button>
+      <button id="btn-news" class="btn small ghost news-btn" data-tip="What's new"></button>
+      <button id="btn-support" class="btn small gold hidden" data-tip="Support the project"></button>
+      <button id="btn-sound" class="btn small ghost" data-tip="Sound"></button>
+      <button id="btn-full" class="btn small ghost hidden" data-tip="Fullscreen"></button>
+      <button id="btn-settings" class="btn small ghost" data-tip="Settings"></button>
       <button id="btn-logout" class="btn small ghost">Salir</button>
     </div>
     <div id="botbar" class="botbar hidden"><span id="menu-stats"></span></div>
@@ -239,7 +240,7 @@
       FREAK · <a href="#" class="legal-link" data-legal>Aviso legal</a>
     </div>
 
-    <!-- ====== Novedades (cambios del juego) ====== -->
+    <!-- ====== What's new (the game's changes) ====== -->
     <section id="scr-news" class="scr dim hidden">
       <div class="box news-box">
         <div class="row between">
@@ -250,7 +251,7 @@
       </div>
     </section>
 
-    <!-- ====== Vincular Gmail para recuperar la cuenta (js/ui/login.js, offerRecovery) ====== -->
+    <!-- ====== Link Gmail to recover the account (js/ui/login.js, offerRecovery) ====== -->
     <section id="scr-recover" class="scr dim hidden">
       <div class="box" style="width: min(440px, 100%)">
         <h2>¿Te da miedo perder tu cuenta?</h2>
@@ -267,7 +268,7 @@
       </div>
     </section>
 
-    <!-- ====== Apoyar el proyecto (donaciones) ====== -->
+    <!-- ====== Support the project (donations) ====== -->
     <section id="scr-support" class="scr dim hidden">
       <div class="box support">
         <div class="row between">
@@ -300,7 +301,7 @@
       </div>
     </section>
 
-    <!-- ====== Aviso legal y privacidad ====== -->
+    <!-- ====== Legal notice and privacy ====== -->
     <section id="scr-legal" class="scr dim hidden">
       <div class="box legal" style="width: min(640px, 100%)">
         <div class="row between">
@@ -417,7 +418,7 @@
       </div>
     </noscript>
 
-    <!-- ====== Apodo (para amigos y ranking) ====== -->
+    <!-- ====== Nickname (for friends and the leaderboard) ====== -->
     <section id="scr-nick" class="scr dim hidden">
       <div class="box" style="width: min(440px, 100%)">
         <h2>Elige tu apodo</h2>
@@ -456,7 +457,7 @@
       </div>
     </section>
 
-    <!-- ====== Sala (partida en grupo) ====== -->
+    <!-- ====== Room (a group game) ====== -->
     <section id="scr-lobby" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -506,7 +507,7 @@
       </div>
     </section>
 
-    <!-- ====== Moderación del ranking (sólo la cuenta de admin, ver js/ui/mod-ui.js) ====== -->
+    <!-- ====== Leaderboard moderation (the admin account only, see js/ui/mod-ui.js) ====== -->
     <section id="scr-mod" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -524,7 +525,7 @@
       </div>
     </section>
 
-    <!-- ====== Misiones, logros y perfil ====== -->
+    <!-- ====== Missions, achievements and profile ====== -->
     <section id="scr-goals" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -540,7 +541,7 @@
       </div>
     </section>
 
-    <!-- ====== Perfil público de un jugador ====== -->
+    <!-- ====== A player's public profile ====== -->
     <section id="scr-profile" class="scr dim hidden">
       <div class="box profile-box">
         <div class="row end"><button class="btn small ghost" id="prof-close">Cerrar</button></div>
@@ -548,7 +549,7 @@
       </div>
     </section>
 
-    <!-- ====== Invitación recibida ====== -->
+    <!-- ====== Invitation received ====== -->
     <div id="invite-pop" class="box invite-pop hidden">
       <div id="inv-text"></div>
       <div class="row" style="margin-top: 10px">
@@ -557,7 +558,7 @@
       </div>
     </div>
 
-    <!-- ====== Colección ====== -->
+    <!-- ====== Collection ====== -->
     <section id="scr-dex" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -573,11 +574,11 @@
               placeholder="Search name, move or #"
               translate="no"
             />
-            <select id="dex-region" class="field dex-sel" title="Region"></select>
-            <select id="dex-own" class="field dex-sel" title="Ownership"></select>
-            <select id="dex-sort" class="field dex-sel" title="Sort by"></select>
-            <button id="dex-dir" class="btn ghost small dex-dir" title="Sort direction">↓</button>
-            <button id="dex-clear" class="btn ghost small" title="Clear all filters">Clear</button>
+            <select id="dex-region" class="field dex-sel" data-tip="Region"></select>
+            <select id="dex-own" class="field dex-sel" data-tip="Ownership"></select>
+            <select id="dex-sort" class="field dex-sel" data-tip="Sort by"></select>
+            <button id="dex-dir" class="btn ghost small dex-dir" data-tip="Sort direction">↓</button>
+            <button id="dex-clear" class="btn ghost small" data-tip="Clear all filters">Clear</button>
           </div>
           <div class="dex-chipset" id="dex-types"></div>
           <div class="row dex-filter-rows">
@@ -646,7 +647,7 @@
       </div>
     </section>
 
-    <!-- ====== Durante la run ====== -->
+    <!-- ====== During the run ====== -->
     <section id="scr-levelup" class="scr dim hidden">
       <div class="box center">
         <h2>Level <span id="lvl-num">2</span>!</h2>
@@ -763,7 +764,7 @@
       </div>
     </section>
 
-    <!-- datos generados -->
+    <!-- generated data -->
     <!-- scripts:begin -->
     <!-- design tokens (#155): first, since util.js reads the type colours from them -->
     <script defer src="js/ui/lib/tokens/tokens.js"></script>
@@ -789,9 +790,11 @@
     <script defer src="js/ui/lib/primitives/chip/chip.js"></script>
     <script defer src="js/ui/lib/primitives/statrow/statrow.js"></script>
     <script defer src="js/ui/lib/primitives/mosaic/mosaic.js"></script>
+    <script defer src="js/ui/lib/primitives/tooltip/tooltip.js"></script>
     <script defer src="js/ui/lib/behavior/input.js"></script>
     <script defer src="js/ui/lib/behavior/menu-cursor.js"></script>
     <script defer src="js/ui/lib/behavior/dialog.js"></script>
+    <script defer src="js/ui/lib/behavior/tooltip-layer.js"></script>
     <script defer src="js/core/stats.js"></script>
     <script defer src="js/core/simbus.js"></script>
     <script defer src="js/systems/log.js"></script>
@@ -802,7 +805,7 @@
     <script defer src="js/data/pokedex.js"></script>
     <script defer src="js/data/sprites-meta.js"></script>
     <script defer src="js/data/status-anims.js"></script>
-    <!-- núcleo -->
+    <!-- core -->
     <script defer src="js/core/firebase-config.js"></script>
     <script defer src="js/core/db.js"></script>
     <script defer src="js/core/audio.js"></script>
@@ -810,7 +813,7 @@
     <script defer src="js/core/touch.js"></script>
     <script defer src="js/core/sprites.js"></script>
     <script defer src="js/core/camera.js"></script>
-    <!-- datos de juego -->
+    <!-- game data -->
     <script defer src="js/data/learnsets.js"></script>
     <script defer src="js/data/moves.js"></script>
     <script defer src="js/data/types.js"></script>
@@ -902,7 +905,7 @@
     <script defer src="js/systems/move-effects.js"></script>
     <script defer src="js/systems/move-route.js"></script>
     <script defer src="js/systems/move-render.js"></script>
-    <!-- red: amigos, salas, cooperativo y ranking -->
+    <!-- network: friends, rooms, co-op and the leaderboard -->
     <script defer src="js/net/social.js"></script>
     <script defer src="js/net/signups.js"></script>
     <script defer src="js/net/net.js"></script>

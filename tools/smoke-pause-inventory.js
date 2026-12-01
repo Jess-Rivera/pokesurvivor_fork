@@ -30,6 +30,7 @@ const { chromium } = require(PW);
 const shotDir = process.argv[2] || null;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { TOOLTIP_CHECK, tooltipDelayMs, readTooltip, tooltipProblems } = require('./smoke-tooltip-checks');
 let fail = 0;
 const ok = (condition, message) => {
   console.log((condition ? 'ok    ' : 'FAIL  ') + message);
@@ -163,34 +164,15 @@ async function main() {
   ok(now.open && now.game === 'paused', 'the menu is open');
   await shot('inventory-open.png');
 
-  // The shown tooltip, from the menu's shared tooltip layer (Jess, 2026-11-12: every hover tooltip is the topmost
-  // layer): its text, font, whether the layer is the page's one layer, and the sample points across its box that
-  // something else covers (0 = on top everywhere).
-  const tipNow = () =>
-    page.evaluate(() => {
-      const tip = document.querySelector('.hud-tip-layer .hud-tip');
-      if (!tip) return null;
-      const box = tip.getBoundingClientRect();
-      tip.style.pointerEvents = 'auto'; // elementFromPoint skips pointer-events: none
-      let covered = 0,
-        sampled = 0;
-      for (let x = box.left + 4; x < box.right - 4; x += 20)
-        for (let y = box.top + 4; y < box.bottom - 4; y += 12) {
-          if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
-          sampled++;
-          if (!tip.contains(document.elementFromPoint(x, y))) covered++;
-        }
-      tip.style.pointerEvents = '';
-      return {
-        text: tip.textContent,
-        font: getComputedStyle(tip).fontFamily,
-        // the page's one tooltip layer (decision 2026-11-16-one-universal-tooltip-layer): the body's last child, z 1000
-        last:
-          document.body.lastElementChild === tip.parentElement && getComputedStyle(tip.parentElement).zIndex === '1000',
-        covered,
-        sampled,
-      };
-    });
+  // The shown tooltip, read from the page's one tooltip layer by the shared checks (tools/smoke-tooltip-checks.js, #102):
+  // its text, font, whether the layer is the page's one layer, and the sample points across its box that something
+  // else covers (0 = on top everywhere). hoverTip rests the mouse on an anchor past the Tooltip Delay, then reads it.
+  const tipNow = (anchor) => readTooltip(page, anchor);
+  const hoverTip = async (selector) => {
+    await page.hover(selector);
+    await sleep((await tooltipDelayMs(page)) + TOOLTIP_CHECK.settleMs);
+    return tipNow(selector);
+  };
   const onTop = (tip) => !!tip && tip.last && tip.sampled > 0 && tip.covered === 0;
 
   // ---- the inventory: three grids, no frame, no labels, locked slots dimmed ----
@@ -239,16 +221,20 @@ async function main() {
   );
 
   // tooltips
-  await page.hover('.pm-inv-berries .hud-grid-slot.is-filled');
-  await sleep(60);
-  const berryTip = await tipNow();
+  const berryTip = await hoverTip('.pm-inv-berries .hud-grid-slot.is-filled');
   ok(!!berryTip && berryTip.text.includes('Cheri Berry'), 'berry tooltip shows its name on hover');
   ok(onTop(berryTip), 'the berry tooltip is on top (' + (berryTip && berryTip.covered) + ' points covered)');
-  await page.hover('.pm-inv-run-items .hud-grid-slot.is-filled');
-  await sleep(60);
-  const runTip = await tipNow();
+  ok(
+    !tooltipProblems(berryTip).length,
+    'the berry tooltip passes the shared checks (' + tooltipProblems(berryTip).join(', ') + ')'
+  );
+  const runTip = await hoverTip('.pm-inv-run-items .hud-grid-slot.is-filled');
   ok(!!runTip && runTip.text.includes('Amulet Coin'), 'run item tooltip shows its name');
   ok(onTop(runTip), 'the run item tooltip is on top');
+  ok(
+    !tooltipProblems(runTip).length,
+    'the run item tooltip passes the shared checks (' + tooltipProblems(runTip).join(', ') + ')'
+  );
   await page.mouse.move(5, 5);
   await sleep(60);
   ok((await tipNow()) === null, 'leaving a square hides its tooltip');
@@ -260,11 +246,13 @@ async function main() {
     buttons: document.querySelectorAll('.pm-detail-held button').length,
   }));
   ok(held.filled && held.names === 0 && held.buttons === 0, 'held slot: the square only, no name, no buttons');
-  await page.hover('.pm-detail-held .hud-grid-slot');
-  await sleep(60);
-  const heldTip = await tipNow();
+  const heldTip = await hoverTip('.pm-detail-held .hud-grid-slot');
   ok(!!heldTip && heldTip.text.includes('Choice Band'), 'held item tooltip shows its name');
   ok(onTop(heldTip), 'the held item tooltip is on top');
+  ok(
+    !tooltipProblems(heldTip).length,
+    'the held item tooltip passes the shared checks (' + tooltipProblems(heldTip).join(', ') + ')'
+  );
 
   // ---- drag the held item into the pocket: it comes off ----
   await drag('.pm-detail-held .hud-grid-slot', '.pm-inv-pocket .hud-grid-slot:nth-child(1)');
@@ -325,12 +313,10 @@ async function main() {
   await shot('inventory-prompt.png');
 
   // while it asks, a pocket item's tooltip is the top element across its whole box (Jess, 2026-11-11: it was under
-  // the next slot), and every tooltip uses the game's UI font
-  await page.hover('.pm-inv-pocket .hud-grid-slot.is-filled');
-  await sleep(80);
-  const tipOnTop = (await tipNow()) || { covered: -1, font: '' };
+  // the next slot), and every tooltip uses Michroma (HudModule, decision 2026-11-20-155-every-tooltip-is-michroma)
+  const tipOnTop = (await hoverTip('.pm-inv-pocket .hud-grid-slot.is-filled')) || { covered: -1, font: '' };
   ok(onTop(tipOnTop), 'the pocket tooltip is on top while the prompt asks (' + tipOnTop.covered + ' points covered)');
-  ok(/GameFont/.test(tipOnTop.font), 'tooltips use the game UI font (' + tipOnTop.font + ')');
+  ok(/HudModule/.test(tipOnTop.font), 'tooltips use Michroma (' + tipOnTop.font + ')');
   await page.mouse.move(5, 5);
 
   // No brings the buttons back

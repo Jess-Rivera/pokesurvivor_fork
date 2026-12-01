@@ -1,4 +1,4 @@
-/* ============ goals-ui.js — misiones, logros y perfil ============
+/* ============ goals-ui.js: missions, achievements and profile ============
  * A screen with three tabs:
  *   Missions  3 daily + 2 weekly, with a bar, prize and a claim button
  *   Achievements  medals by category
@@ -11,7 +11,7 @@
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const fmt = (t) => (t >= 3600 ? Math.floor(t / 3600) + ':' + G.U.mmss(t % 3600).padStart(5, '0') : G.U.mmss(t));
 
-  // ======================= PANTALLA =======================
+  // ======================= SCREEN =======================
 
   G.GoalsUI = (() => {
     let tab = 'missions',
@@ -43,7 +43,7 @@
       else profile(box);
     }
 
-    // ---------------- misiones ----------------
+    // ---------------- missions ----------------
 
     function untilText(kind) {
       const now = new Date();
@@ -98,7 +98,7 @@
           } else if (!weekly && !M.rerolled) {
             btn.className = 'btn small ghost';
             btn.textContent = 'Cambiar';
-            btn.title = 'Cambia esta misión por otra (una vez al día)';
+            btn.dataset.tip = 'Swap this mission for another (once a day)';
             btn.onclick = () => {
               if (G.Progress.reroll(i)) render();
             };
@@ -115,7 +115,7 @@
       section('Semanales', M.weekly, true);
     }
 
-    // ---------------- logros ----------------
+    // ---------------- achievements ----------------
 
     function achievements(box) {
       const s = G.DB.save;
@@ -161,7 +161,7 @@
       return el;
     }
 
-    // ---------------- perfil (editar) ----------------
+    // ---------------- profile (editing) ----------------
 
     function profile(box) {
       const s = G.DB.save;

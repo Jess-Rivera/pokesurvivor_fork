@@ -160,15 +160,17 @@ directly in English, with no `lang-en.js` entry.
   `layout-ui.js`, `mod-ui.js`, `news-ui.js`, `slots.js` (gacha slot machine),
   `support-ui.js`.
 - The HTML HUD: the kit `hud-kit.js` (`G.HudKit`: library check, palette, shapes, buttons, cursor, portraits),
-  `hud-kit-items.js` (tooltip layer, scroll box, item pieces), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
+  `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
   `hud-kit-chips.js` (status and effect chips), each reading only `G.HudKit`; then `hud-overlay.js` (`G.HudOverlay`:
   mounts the layer, joins the four into `G.HudOverlay.kit`, the per-frame read), then the `hud-*-panel.js` panels and
   the pause, End Run and EV screens, which read only `G.HudOverlay.kit` (docs/HUD-STYLE.md).
 - The UI library's behavior layer, `js/ui/lib/behavior/` (#186, decision 2026-11-30-126-ui-behaviour-layer): no looks,
   no markup (check.js guards it). `input.js` (`G.Lib.Input`: the page-wide keys or mouse mode; `hud-kit.js` passes it
   on as `inputMode`), `menu-cursor.js` (`G.Lib.MenuCursor`: one screen's selection cursor; `menu-window-kit.js`'s
-  `createMenuCursor` wraps it with the corners), `dialog.js` (`G.Lib.Dialog`: the keys and focus of `G.UI.ask`). They
-  load after the primitives and before js/core, so they read G.Input, G.Settings, G.Audio and G.UI only when called.
+  `createMenuCursor` wraps it with the corners), `dialog.js` (`G.Lib.Dialog`: the keys and focus of `G.UI.ask`), `tooltip-layer.js` (`G.Lib.TooltipLayer`: the
+  page's one tooltip layer, its Base UI placement and timing, Esc and `data-tip`; #102; its look is the primitive
+  `G.Lib.Tooltip`). They load after the primitives and before js/core, so they read G.Input, G.Settings, G.Audio and
+  G.UI only when called.
 
 ### Top level
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).
