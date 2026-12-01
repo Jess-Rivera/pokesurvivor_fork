@@ -1,0 +1,1192 @@
+# #213 check ledger
+
+Every check in the old smokes, the harnesses and check.js, judged against the four rules (#213 body). Verdicts: **keep** (moved as it is), **rewrite** (moved, reshaped), **fold** (covered by another test or by the runner, named), **delete** (reason against the rules). Filled per area as it migrates; Jess reviews the deletes at the close. `[x]` marks a value the message builds at run time. Generated from the code on 2026-12-01, then filled by hand.
+
+## Progress
+
+| Smoke | Lines | Checks | Status |
+|---|---|---|---|
+| `smoke-berry-slots.js` | 173 | 15 | not started |
+| `smoke-catch-detail.js` | 199 | 19 | not started |
+| `smoke-evolve.js` | 500 | 52 | not started |
+| `smoke-gym.js` | 238 | 15 | not started |
+| `smoke-hud-overlay.js` | 1471 | 156 | not started |
+| `smoke-keep-sell.js` | 335 | 42 | not started |
+| `smoke-leader-overlay.js` | 140 | 8 | not started |
+| `smoke-move-review.js` | 326 | 23 | not started |
+| `smoke-newcombat.js` | 661 | 44 | deleted whole (Jess, 2026-12-01) |
+| `smoke-pause-inventory.js` | 486 | 57 | not started |
+| `smoke-pause-menu.js` | 1754 | 205 | not started |
+| `smoke-pause.js` | 123 | 13 | done: 3 kept, 8 rewritten, 2 folded, 0 deleted |
+| `smoke-run-trace.js` | 470 | 46 | not started |
+| `smoke-status-fx.js` | 291 | 18 | not started |
+| `smoke-team-menu-keys.js` | 135 | 8 | not started |
+| `smoke-team.js` | 334 | 35 | not started |
+| `smoke-ui.js` | 3431 | 186 | not started |
+| `smoke-upgrade-popup.js` | 316 | 34 | not started |
+| **Total** | | **976** | |
+
+## Harnesses (stay in docs/, run by check.js)
+
+Reviewed whole per file against the four rules; any check cut is named in the notes.
+
+| Harness | Lines | Verdict | Notes |
+|---|---|---|---|
+| `docs/proposals/ball-sprites-harness.js` | 62 | | |
+| `docs/proposals/boss-owner-harness.js` | 583 | | |
+| `docs/proposals/boss-split-harness.js` | 95 | | |
+| `docs/proposals/candy-harness.js` | 204 | | |
+| `docs/proposals/catchup-harness.js` | 62 | | |
+| `docs/proposals/debug-movechecker-harness.js` | 168 | | |
+| `docs/proposals/debug-registry-harness.js` | 105 | | |
+| `docs/proposals/dps-history-harness.js` | 118 | | |
+| `docs/proposals/drops-harness.js` | 168 | | |
+| `docs/proposals/elite-class-harness.js` | 170 | | |
+| `docs/proposals/elites-harness.js` | 105 | | |
+| `docs/proposals/evo-items-harness.js` | 120 | | |
+| `docs/proposals/evolve-harness.js` | 627 | | |
+| `docs/proposals/friendship-harness.js` | 456 | | |
+| `docs/proposals/ground-items-harness.js` | 123 | | |
+| `docs/proposals/gym-harness.js` | 324 | | |
+| `docs/proposals/gym-leader-harness.js` | 687 | | |
+| `docs/proposals/gym-reward-harness.js` | 67 | | |
+| `docs/proposals/gyms-only-harness.js` | 170 | | |
+| `docs/proposals/hit-parity-harness.js` | 808 | | |
+| `docs/proposals/hooks-harness.js` | 188 | | |
+| `docs/proposals/input-keys-harness.js` | 46 | | |
+| `docs/proposals/item-batch1-harness.js` | 123 | | |
+| `docs/proposals/items-f1-harness.js` | 155 | | |
+| `docs/proposals/items-f3d2-harness.js` | 136 | | |
+| `docs/proposals/items-f3d3-harness.js` | 60 | | |
+| `docs/proposals/keep-sell-harness.js` | 287 | | |
+| `docs/proposals/leader-ai-harness.js` | 3228 | | |
+| `docs/proposals/leader-cast-gate-harness.js` | 273 | | |
+| `docs/proposals/leader-items-harness.js` | 254 | | |
+| `docs/proposals/leader-slots-harness.js` | 328 | | |
+| `docs/proposals/leader-stats-harness.js` | 525 | | |
+| `docs/proposals/leader-team-harness.js` | 245 | | |
+| `docs/proposals/learnset-harness.js` | 67 | | |
+| `docs/proposals/lost-pokemon-harness.js` | 209 | | |
+| `docs/proposals/mosaic-harness.js` | 98 | | |
+| `docs/proposals/move-emit-harness.js` | 288 | | |
+| `docs/proposals/move-geom-harness.js` | 105 | | |
+| `docs/proposals/move-intent-harness.js` | 142 | | |
+| `docs/proposals/move-motion-harness.js` | 276 | | |
+| `docs/proposals/move-persist-harness.js` | 231 | | |
+| `docs/proposals/move-plain-harness.js` | 214 | | |
+| `docs/proposals/move-riders-harness.js` | 215 | | |
+| `docs/proposals/move-selfcast-harness.js` | 314 | | |
+| `docs/proposals/move-sim-harness.js` | 309 | | |
+| `docs/proposals/move-travel-harness.js` | 355 | | |
+| `docs/proposals/pixel-dither-harness.js` | 115 | | |
+| `docs/proposals/player-entity-harness.js` | 357 | | |
+| `docs/proposals/player-move-trace-harness.js` | 498 | | |
+| `docs/proposals/pokebox-copies-harness.js` | 477 | | |
+| `docs/proposals/pokebox-evs-harness.js` | 176 | | |
+| `docs/proposals/pokebox-stats-harness.js` | 157 | | |
+| `docs/proposals/rescue-harness.js` | 372 | | |
+| `docs/proposals/run-info-harness.js` | 281 | | |
+| `docs/proposals/run-stats-harness.js` | 468 | | |
+| `docs/proposals/shop-screens-harness.js` | 264 | | |
+| `docs/proposals/shops-harness.js` | 183 | | |
+| `docs/proposals/silver-harness.js` | 107 | | |
+| `docs/proposals/speed-band-harness.js` | 107 | | |
+| `docs/proposals/starter-regions-harness.js` | 36 | | |
+| `docs/proposals/stat-stage-harness.js` | 213 | | |
+| `docs/proposals/status-sliceA-harness.js` | 88 | | |
+| `docs/proposals/status-sliceC-harness.js` | 134 | | |
+| `docs/proposals/status-sliceD1-harness.js` | 65 | | |
+| `docs/proposals/status-sliceD2-harness.js` | 106 | | |
+| `docs/proposals/status-sliceE1-harness.js` | 120 | | |
+| `docs/proposals/status-sliceE2b-harness.js` | 73 | | |
+| `docs/proposals/team-cards-harness.js` | 453 | | |
+| `docs/proposals/team-harness.js` | 286 | | |
+| `docs/proposals/team-menu-harness.js` | 166 | | |
+| `docs/proposals/tokens-harness.js` | 78 | | |
+| `docs/proposals/type-chart-harness.js` | 550 | | |
+| `docs/proposals/ui-readers-harness.js` | 170 | | |
+| `docs/proposals/upgrades-harness.js` | 186 | | |
+
+## tools/check.js steps
+
+| Line | Step | Verdict | Notes |
+|---|---|---|---|
+| 38 | 1. Syntax check (node --check): game code, tools, the service worker. | | |
+| 54 | 2. Harnesses: every *harness*.js under docs/ (exit code 0 and no line containing FAIL). | | |
+| 85 | 2b. Invariant I1 guard: the new combat files (js/systems/move-*.js) must never mention the legacy move `kind`, comments included. | | |
+| 99 | 2c. Legacy move guard (slice 7a, final in 7b-2b): no legacy move-table read (G.Moves.BY_ID, G.Kinds, a move's kind) in any game file (tools/kind-guard.js). | | |
+| 114 | 2d. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js). | | |
+| 126 | 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as | | |
+| 160 | 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar, and the resolver self-test and parity run must not crash; | | |
+| 203 | 4. Lint (ESLint, warn-only for now: the count is printed, it never fails the run). Skipped if dev dependencies are not installed. | | |
+| 223 | 5. Format drift (Prettier, report only: the count is printed, it never fails the run). | | |
+| 239 | 6. Dashboard (tools/dashboard.js): its code map must list exactly the non-vendor scripts dev.html loads, and its | | |
+
+## smoke-berry-slots.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 55 | old save without berrySlots reads as 1 slot | | |
+| 2 | 77 | the Berry Pocket lights 1 of its 4 squares | | |
+| 3 | 78 | its Buy offers slot 2 at its price ([x]) | | |
+| 4 | 86 | confirm names the 9,000 price | | |
+| 5 | 88 | cancel spends nothing and keeps 1 slot | | |
+| 6 | 103 | buying slot 2 spends 9,000 and saves 2 slots | | |
+| 7 | 108 | the Berry Pocket lights 2 squares | | |
+| 8 | 109 | slot 3 is next at its price but unaffordable (refuses) at 1,000 ([x]) | | |
+| 9 | 132 | too few coins refuses | | |
+| 10 | 133 | slot 3 costs 23,000 | | |
+| 11 | 134 | slot 4 costs 60,000 and comes only after slot 3 | | |
+| 12 | 135 | nothing past 4 slots | | |
+| 13 | 136 | berry slot prices are the team item slot prices | | |
+| 14 | 161 | a 3-slot run holds 3 berries and refuses a 4th | | |
+| 15 | 163 | no page errors[x]: [x] / [x] | | |
+
+## smoke-catch-detail.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 71 | the catch screen opens | | |
+| 2 | 104 | no side panel before anything is hovered | | |
+| 3 | 105 | one face per owned Eevee | | |
+| 4 | 111 | hovering a face previews its panel on the right | | |
+| 5 | 113 | no tooltip shows on a face, even past the Tooltip Delay | | |
+| 6 | 118 | leaving the face takes the preview away | | |
+| 7 | 125 | a click pins the face: its panel stays | | |
+| 8 | 129 | hovering another face previews it over the pin | | |
+| 9 | 133 | leaving it brings the pinned panel back | | |
+| 10 | 135 | the owned panel names its nature and ability | | |
+| 11 | 145 | the lock mark switches the copy in the save | | |
+| 12 | 151 | Hex flips catchHex only | | |
+| 13 | 160 | Esc unpins the face | | |
+| 14 | 161 | that Esc does not ask to let go | | |
+| 15 | 168 | Detail is remembered on this device | | |
+| 16 | 169 | Detail shows the wild copy: its own nature and ability | | |
+| 17 | 173 | the wild copy is not one of the owned ones | | |
+| 18 | 188 | Left from the belts reaches Detail and the wild panel | | |
+| 19 | 190 | no page errors[x]: [x] / [x] | | |
+
+## smoke-evolve.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 78 | G.Evolution is loaded (written first: red until 8b is built) | | |
+| 2 | 164 | Bulbasaur at OOR 15: Evolve is shown greyed | | |
+| 3 | 166 | its tooltip names Ivysaur and OOR level 16 ([x]) | | |
+| 4 | 169 | Kadabra: the tooltip names Alakazam and the Box Link | | |
+| 5 | 170 | the greyed Evolve tooltip passes the shared checks ([x][data-action="evolve"][x], ) | | |
+| 6 | 177 | the ready mark is on Applin only ([x],) | | |
+| 7 | 187 | the mark sits at the top right of the portrait | | |
+| 8 | 192 | Level Up that makes Bulbasaur ready toasts once | | |
+| 9 | 194 | Bulbasaur now has the ready mark | | |
+| 10 | 197 | a second Level Up on a copy already ready does not toast again | | |
+| 11 | 202 | Bulbasaur ready: Evolve is live | | |
+| 12 | 205 | Evolve asks first | | |
+| 13 | 206 | the ask names Ivysaur | | |
+| 14 | 209 | Cancel leaves Bulbasaur as it was | | |
+| 15 | 221 | the evolve sequence plays after Confirm | | |
+| 16 | 222 | the evolved copy is saved before the sequence ends | | |
+| 17 | 228 | the sequence ends on its own | | |
+| 18 | 230 | Ivysaur at OOR 16+ carries no ready mark (its next evolution is at 32) | | |
+| 19 | 241 | Applin with two apples: the popup shows Flapple and Appletun ([x],) | | |
+| 20 | 250 | the portrait clicked is the species | | |
+| 21 | 252 | only the Sweet Apple was spent | | |
+| 22 | 266 | Bag opens a list with EXP Bag and Items Bag ([x],) | | |
+| 23 | 281 | the Items Bag lists what was bought, fatigue items first, then the Shop order ([x],) | | |
+| 24 | 287 | each row shows its count | | |
+| 25 | 299 | Moomoo Milk dragged onto Kadabra at 50%: fatigue 40% | | |
+| 26 | 300 | one Moomoo Milk was spent | | |
+| 27 | 309 | a Moomoo Milk on Ivysaur at 0% is refused and kept | | |
+| 28 | 316 | the Metal Coat on Onix opens the Evolve ask | | |
+| 29 | 318 | the ask names Steelix and both items | | |
+| 30 | 324 | Cancel spends nothing | | |
+| 31 | 331 | a Love Sweet on Onix is refused, naming the item | | |
+| 32 | 335 | and asks nothing | | |
+| 33 | 337 | the Chipped Pot on Sinistea opens the Evolve ask | | |
+| 34 | 341 | Sinistea evolved into Polteageist | | |
+| 35 | 342 | the Chipped Pot was spent, the Cracked Pot kept | | |
+| 36 | 345 | the Bag button reads "Bags" | | |
+| 37 | 372 | friendship [x] shows the hearts [x] ([x]) | | |
+| 38 | 379 | the hearts tooltip reads Friendship 127 ([x]) | | |
+| 39 | 398 | fatigue 50% fills half the bar ([x]) | | |
+| 40 | 399 | the exhausted tick sits at 80% of the bar ([x]) | | |
+| 41 | 404 | its tooltip reads Fatigue 50%/100% ([x]) | | |
+| 42 | 408 | the Friendship and Fatigue tooltips pass the shared checks ([x].tm-hearts[x].tm-fatigue[x], ) | | |
+| 43 | 426 | fatigue 79.99% reads 79%/100%, rounded down ([x]) | | |
+| 44 | 428 | at 79.99% no portrait shows the down arrow | | |
+| 45 | 431 | at 80% the slot portrait shows the down arrow | | |
+| 46 | 432 | and so does its grid portrait | | |
+| 47 | 434 | fatigue 80% fills to the tick | | |
+| 48 | 439 | the lifted portrait shows the down arrow | | |
+| 49 | 462 | Tangela: the greyed tooltip names Ancient Power ([x]) | | |
+| 50 | 481 | a quit run with Ancient Power saved the Tangrowth flag | | |
+| 51 | 485 | back at the menu the toast reads "Tangela is ready to evolve!" | | |
+| 52 | 490 | no console or page errors[x]: [x] / [x] | | |
+
+## smoke-gym.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 79 | [x]: G.Debug.gym([x]) opens this gym, level [x] | | |
+| 2 | 115 | [x]: [x] is in the arena, [x] HP | | |
+| 3 | 120 | [x]: body is [x]a Player entity[x]the old wild body | | |
+| 4 | 136 | [x]: the leader casts and your own moves hurt it | | |
+| 5 | 142 | [x]: the first hit starts the enrage clock ([x] s)[x]: the first hit engages it, and it never enrages (none authored) | | |
+| 6 | 185 | [x]: the arena is won and no leader is left | | |
+| 7 | 186 | [x]: one badge, [x] | | |
+| 8 | 187 | [x]: one link | | |
+| 9 | 188 | [x]: the badge pays one level | | |
+| 10 | 197 | [x]: one kill and one boss on your record | | |
+| 11 | 201 | [x]: the leader paid its EVs | | |
+| 12 | 202 | [x]: the win banks one Exp Candy (loop 1, one roll) | | |
+| 13 | 213 | [x]: back on the map, gym counted beaten ([x]) | | |
+| 14 | 217 | [x]: no console or page errors[x] [x] [x] | | |
+| 15 | 232 | threw: [x] | | |
+
+## smoke-hud-overlay.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 148 | Brock: loop 2 fields 2 Pokemon | | |
+| 2 | 151 | Brock: the overlay shows the name bar in the arena | | |
+| 3 | 153 | Brock: name line reads "[x]" | | |
+| 4 | 154 | Brock: level reads "[x]" on the right | | |
+| 5 | 155 | Brock: the name line starts at y [x] (got [x]) | | |
+| 6 | 156 | Brock: the bar is [x] px wide and centred (got [x] at x [x]) | | |
+| 7 | 160 | Brock: one circle per team member | | |
+| 8 | 161 | Brock: circles are 48 px, 54 px apart, the first on the bar's left edge | | |
+| 9 | 167 | Brock: the active circle is solid Rock colour ([x]) | | |
+| 10 | 171 | Brock: the benched circle has a black stroke | | |
+| 11 | 175 | Brock: the circle shows the portrait [x] | | |
+| 12 | 187 | Brock: a hit cuts one piece off the bar | | |
+| 13 | 189 | Brock: the piece is still there at 0.9 s (the 1 s hold) | | |
+| 14 | 191 | Brock: the piece is gone by 1.8 s (held 1 s, fell 0.4 s, removed) | | |
+| 15 | 200 | Brock: a heal grows the fill and cuts no piece | | |
+| 16 | 206 | Brock: after a swap the outgoing ring is black | | |
+| 17 | 210 | Brock: the incoming ring pulses | | |
+| 18 | 211 | Brock: the bar names the new Pokemon, no piece | | |
+| 19 | 217 | Brock: the ring holds solid once the 0.5 s i-frames end | | |
+| 20 | 225 | Brock: a fainted circle is dimmed | | |
+| 21 | 230 | G.Debug.hudOverlay(false) hides the overlay | | |
+| 22 | 233 | G.Debug.hudOverlay(true) brings it back | | |
+| 23 | 247 | Lt. Surge: still the old one-Pokemon body | | |
+| 24 | 248 | Lt. Surge: name line reads "[x]" | | |
+| 25 | 252 | Lt. Surge: one active circle in Electric colour | | |
+| 26 | 416 | player: the character info panel shows in a run | | |
+| 27 | 419 | player: the life meter is [x] px at ([x], [x]) (got [x], ) | | |
+| 28 | 431 | player: "[x]" at the end of the life meter | | |
+| 29 | 435 | player: the portrait ring is [x] px at ([x], [x]) | | |
+| 30 | 447 | player: the portrait shows [x] | | |
+| 31 | 448 | player: half the EXP fills half the ring ([x]) | | |
+| 32 | 450 | player: all four move slots show ([x], moves per slot) | | |
+| 33 | 451 | player: slots are 210 x 48 in a 2x2 grid at their 1080p places | | |
+| 34 | 461 | player: every slot has four 36 px wells | | |
+| 35 | 465 | player: one icon per move, a bond fills one well per move ([x],) | | |
+| 36 | 471 | player: the bonded slot has the bond pink rim | | |
+| 37 | 472 | player: slot bodies are the larger B2 grid | | |
+| 38 | 480 | player: a well is its type colour with the white type glyph ([x], [x]) | | |
+| 39 | 489 | player: every move shows its family badge ([x],) | | |
+| 40 | 493 | player: the cooldown is a clock wipe ([x] ) | | |
+| 41 | 497 | player: the empty slot is the dark disabled button | | |
+| 42 | 501 | player: only the active slot has the four cursor corners | | |
+| 43 | 505 | player: every slot shows its key ([x] ) | | |
+| 44 | 510 | player: the held item square is 40 px, right of the slots at x [x] | | |
+| 45 | 517 | player: the held item name reads "[x]" | | |
+| 46 | 518 | player: the Silver coin is 32 px (2x), right edge at x [x] | | |
+| 47 | 525 | player: Silver shows whole coins ([x]) | | |
+| 48 | 526 | player: Lv [x] left of the portrait, right edge at x [x] | | |
+| 49 | 530 | player: the run timer "[x]" is centred under the slots | | |
+| 50 | 534 | player: no status, no chips and no Shake Off prompt | | |
+| 51 | 544 | player: paralysis and burn show as chips ([x] ) | | |
+| 52 | 548 | player: the PAR chip is 70 x 24 at its place, in the PAR fill, with cut corners and a timer bar | | |
+| 53 | 559 | player: the Shake Off prompt "[x]" is centred over the life meter | | |
+| 54 | 577 | player: the Shake Off bar is white and full when the status lands ([x]) | | |
+| 55 | 583 | player: the Shake Off bar drains ([x] to [x]) | | |
+| 56 | 600 | player: four Shake Off taps drop the bar ([x] to [x]) | | |
+| 57 | 618 | player: bad poison is the PSN chip with the dark shade ([x]) | | |
+| 58 | 622 | player: nothing to shake off, no prompt | | |
+| 59 | 639 | effect chips: the worst bad band is 10 chips, statuses then drops ([x]) | | |
+| 60 | 643 | effect chips: the bad band fills its lower line (6 chips) first, then the line above | | |
+| 61 | 651 | effect chips: Shake Off sits above the four chip lines (top [x]) | | |
+| 62 | 662 | effect chips: Shake Off stays below your Pokemon (prompt top [x], feet at [x]) | | |
+| 63 | 670 | effect chips: nothing in the good band while only bad effects are live | | |
+| 64 | 687 | effect chips: 13 good effects fit as 11 and a "+2" ([x]) | | |
+| 65 | 691 | effect chips: the good band sits at its fixed lines even with the bad band empty | | |
+| 66 | 695 | effect chips: ATK is solid in the Attack stat colour, with a timer ([x]) | | |
+| 67 | 701 | effect chips: the Occa guard is in the Fire type colour ([x]) | | |
+| 68 | 705 | effect chips: buffs alone bring no Shake Off prompt | | |
+| 69 | 716 | effect chips: Speed +2 and -3 is one SPE drop chip; the Fury altar power is FRY ([x]) | | |
+| 70 | 734 | effect chips: the canvas buff stack stays off while the character panel is up | | |
+| 71 | 743 | player: no rattle before a level-up | | |
+| 72 | 746 | player: a level-up rattles the Lv number | | |
+| 73 | 748 | player: the rattle ends after about 0.6 s | | |
+| 74 | 758 | level-up: the Lv number rattles at once | | |
+| 75 | 765 | level-up: at 0.5 s no cards yet and the game keeps playing ([x], [x] s run) | | |
+| 76 | 775 | level-up: the cards are open by 1.5 s and pause the game | | |
+| 77 | 776 | level-up: confetti bursts with the cards ([x] pieces) | | |
+| 78 | 781 | level-up: the confetti keeps falling while the game is paused | | |
+| 79 | 796 | level-up: a pick resumes play and the confetti starts fading ([x], open: [x] ) | | |
+| 80 | 805 | level-up: the confetti is gone within 1 s of the pick | | |
+| 81 | 814 | player: G.Debug.hudOverlay(false) hides the panel | | |
+| 82 | 817 | player: G.Debug.hudOverlay(true) brings it back | | |
+| 83 | 867 | roster: one row per filled slot, in slot order, keeping their keys ([x] ) | | |
+| 84 | 875 | roster: rows are 278 x 64 at x 16 ([x], ) | | |
+| 85 | 879 | roster: the lowest row sits 42 px above the bottom | | |
+| 86 | 905 | roster: a two-type row rims first type left, second type right, a one-type row its own type, no gradient ([x]) | | |
+| 87 | 911 | roster: rows are 68 px apart | | |
+| 88 | 915 | roster: a 48 px held item square 8 px right of each row | | |
+| 89 | 919 | roster: the active row (slot 1) wears the selection cursor, the others do not | | |
+| 90 | 923 | roster: no swap cooldown shade before a swap | | |
+| 91 | 932 | roster: after a swap to slot 2 the cursor is on its row | | |
+| 92 | 936 | roster: the swap cooldown shades the benched rows, not the active one | | |
+| 93 | 948 | roster: a benched burn shows a BRN chip in its row; the active row shows none ([x] / [x] ) | | |
+| 94 | 965 | roster: a fainted row is dimmed, with no cooldown shade | | |
+| 95 | 971 | roster: 3 berry slots for 3 purchased; the stored Cheri Berry fills one ([x], [x]) | | |
+| 96 | 984 | run items: 2 boxes for 2 unlocked slots; Amulet Coin shows its name and icon ([x], [x],) | | |
+| 97 | 993 | run items: slot 1 is the lowest box, 280 px wide, 24 px from the right and 42 px from the bottom | | |
+| 98 | 1008 | run items: the name is inside its card, above the icon ([x]) | | |
+| 99 | 1018 | roster: a team of one shows no rows, the berry bag stays | | |
+| 100 | 1074 | map: panel 24 px in from the top right corner | | |
+| 101 | 1075 | map: World Level number over its label ([x] / ) | | |
+| 102 | 1079 | map: the Map line names the biome in English ([x]) | | |
+| 103 | 1083 | kills: "123 Kills" outside an arena ([x]) | | |
+| 104 | 1084 | kills: centred at the top | | |
+| 105 | 1085 | weather: no card with no weather | | |
+| 106 | 1091 | weather: rain slides in with its icon and a timer ([x]) | | |
+| 107 | 1098 | weather: the card runs to the screen edge once it lands ([x]) | | |
+| 108 | 1102 | weather: the name is in the weather type Light colour | | |
+| 109 | 1103 | weather: the timer is Light over Base | | |
+| 110 | 1107 | weather: the icon is under the stripe layer | | |
+| 111 | 1113 | weather: on a change the old card slides off first | | |
+| 112 | 1116 | weather: then the new weather slides in (not Clear Sky) | | |
+| 113 | 1125 | weather: on its end the card slides off | | |
+| 114 | 1128 | weather: Clear Sky slides in after it, with no timer | | |
+| 115 | 1138 | weather: Clear Sky still holds just under 2.6 s after it arrived | | |
+| 116 | 1141 | weather: then Clear Sky fades (its only exit that is not a slide) | | |
+| 117 | 1143 | weather: and is gone after the fade | | |
+| 118 | 1154 | kills: hidden during an arena fight | | |
+| 119 | 1155 | map: the panel stays in the arena | | |
+| 120 | 1214 | dps: the panel shows in a run | | |
+| 121 | 1217 | dps: 16 px in from the top left, 320 px wide | | |
+| 122 | 1218 | dps: the header names the active Pokemon ([x]) | | |
+| 123 | 1219 | dps: 0 DPS before any hit ([x]) | | |
+| 124 | 1220 | dps: no divider and no list before a card is picked | | |
+| 125 | 1222 | dps: name, number and unit use Michroma ([x] ) | | |
+| 126 | 1248 | dps: 600 damage reads [x] DPS after [x] s ([x]) | | |
+| 127 | 1253 | dps: Squirtle's stretch is Water Base ([x] ) | | |
+| 128 | 1270 | dps: the header follows the swap ([x]) | | |
+| 129 | 1271 | dps: one continuous line, Water then Fire ([x] ) | | |
+| 130 | 1275 | dps: a swap tick marks the change ([x] columns) | | |
+| 131 | 1284 | dps: the divider shows once a card is picked | | |
+| 132 | 1285 | dps: the list names the run cards ([x] / ) | | |
+| 133 | 1289 | dps: each row shows its pick count, not a total ([x] ) | | |
+| 134 | 1296 | dps: the whole panel is at 60% by default ([x]) | | |
+| 135 | 1302 | dps: the slider value applies at once ([x]) | | |
+| 136 | 1305 | dps: never below 20% ([x]) | | |
+| 137 | 1309 | dps: the setting defaults to on | | |
+| 138 | 1315 | dps: the setting off hides the panel | | |
+| 139 | 1316 | dps: the record keeps running while the panel is hidden | | |
+| 140 | 1322 | dps: the setting on brings it back | | |
+| 141 | 1332 | elite: no enemy name bar before an elite | | |
+| 142 | 1337 | elite: the dev spawner placed one | | |
+| 143 | 1339 | elite: the spawn message is English in code ([x]) | | |
+| 144 | 1345 | elite: the enemy name bar shows | | |
+| 145 | 1347 | elite: the name line reads "Elite <species>" ([x]) | | |
+| 146 | 1348 | elite: the level is its level for run time, rounded down like the World Level ([x]) | | |
+| 147 | 1352 | elite: no portrait circles ([x]) | | |
+| 148 | 1358 | species: stored in English ([x]) | | |
+| 149 | 1364 | elite: the bar hides once the elite is down | | |
+| 150 | 1414 | kit: the four kit files are ready and all [x] names the readers take are on G.HudOverlay.kit[x]: missing [x], [x] | | |
+| 151 | 1421 | kit: no two kit files hold the same name[x]: [x], [x] | | |
+| 152 | 1441 | built index.html: Preact, hooks, htm and Signals load from the bundle | | |
+| 153 | 1442 | built index.html: the overlay layer is mounted | | |
+| 154 | 1451 | built index.html: missing, run node tools/build.js first | | |
+| 155 | 1456 | [x]: no page errors[x] ([x] / )[x] | | |
+| 156 | 1464 | [x]: threw [x] | | |
+
+## smoke-keep-sell.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 69 | the boxes leave three free places ([x]) | | |
+| 2 | 79 | a fall with no EVs offers Return Home | | |
+| 3 | 102 | the list opens after the results | | |
+| 4 | 103 | one row per held catch ([x]) | | |
+| 5 | 104 | the first three that fit start as Keep ([x]) | | |
+| 6 | 105 | nothing is placed before the answer; the save holds them | | |
+| 7 | 120 | the arrow keys reach the last row | | |
+| 8 | 124 | a fourth Keep with three free places is refused | | |
+| 9 | 125 | the refusal says why | | |
+| 10 | 131 | Make Room opens the Team menu | | |
+| 11 | 140 | leaving the Team menu returns to the list | | |
+| 12 | 141 | the counter shows the freed place ([x]) | | |
+| 13 | 142 | the marks are kept ([x]) | | |
+| 14 | 148 | Pidgey can be kept with the freed place ([x]) | | |
+| 15 | 156 | Esc confirms and closes the list | | |
+| 16 | 157 | the box grows by the four Keeps ([x]) | | |
+| 17 | 158 | coins rise by exactly the sold Oddish price | | |
+| 18 | 159 | the save no longer holds the catches | | |
+| 19 | 160 | one notice with the totals: [x] | | |
+| 20 | 176 | on the next load the list does not come back | | |
+| 21 | 177 | the load sold every held catch at its price | | |
+| 22 | 178 | the load says what happened: [x] | | |
+| 23 | 208 | every held catch carries its own copy | | |
+| 24 | 235 | the list opens for the held Eevee and Growlithe | | |
+| 25 | 236 | the owned box shows every owned Eevee, the team one too ([x]) | | |
+| 26 | 240 | the owned box follows the selection to Growlithe | | |
+| 27 | 249 | Detail is remembered on this device | | |
+| 28 | 250 | Detail shows the selected row: the held Growlithe copy | | |
+| 29 | 254 | the held panel follows the row to Eevee | | |
+| 30 | 256 | the held panel names the catch nature and ability | | |
+| 31 | 276 | hovering a face previews its panel | | |
+| 32 | 282 | Enter on the face pins its panel | | |
+| 33 | 283 | the owned panel has Sell | | |
+| 34 | 297 | a locked copy is refused: [x] | | |
+| 35 | 299 | a team copy is refused: [x] | | |
+| 36 | 303 | Sell asks first | | |
+| 37 | 307 | Esc in the dialog closes only the dialog | | |
+| 38 | 308 | nothing was sold | | |
+| 39 | 315 | Sell sold the copy | | |
+| 40 | 316 | the sale frees a place for the Keeps ([x]) | | |
+| 41 | 323 | the owned box drops the sold copy | | |
+| 42 | 326 | no page errors[x]: [x] / [x] | | |
+
+## smoke-leader-overlay.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 63 | G.Debug.gym(2) opens Misty | | |
+| 2 | 105 | the hitbox overlay is on | | |
+| 3 | 106 | she runs a plan: [x] | | |
+| 4 | 108 | the plan lines: [x] / | | |
+| 5 | 109 | a window bar per revealed move of yours ([x], ): [x] | | |
+| 6 | 113 | frames keep drawing with the overlay on: [x] in 6 s | | |
+| 7 | 124 | Escape freezes it with the overlay up (state [x]) | | |
+| 8 | 130 | no page or console errors[x]: [x] / [x] | | |
+
+## smoke-move-review.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 119 | every batch move is listed ([x]) | | |
+| 2 | 123 | every move shows a review state | | |
+| 3 | 134 | [x]: waits for its ruling, no arena ([x]) | | |
+| 4 | 151 | [x]: casts in the arena with no error [x] | | |
+| 5 | 152 | [x]: its damage lands on the dummy ([x]) | | |
+| 6 | 168 | [x]: its pattern dropdown offers no "none" | | |
+| 7 | 181 | the server refuses to clear a pattern ([x]) | | |
+| 8 | 190 | the shape field is a dropdown of the grammar values ([x], ) | | |
+| 9 | 203 | radArc past its max is marked invalid | | |
+| 10 | 204 | Save refuses it and the batch file stays as it was | | |
+| 11 | 209 | [x] has no radArc field to range-check | | |
+| 12 | 218 | preview: [x] is [x] in the arena before any Save, batch file untouched | | |
+| 13 | 233 | pattern [x] to [x]: the shape fields and the proposal follow it, marked not saved | | |
+| 14 | 239 | the arena plays the new pattern and the batch file stays as it was | | |
+| 15 | 250 | picking the saved pattern again shows its fields | | |
+| 16 | 260 | Copy batch as JSON puts the batch file on the clipboard ([x] characters) | | |
+| 17 | 278 | Save: [x] [x] is [x] in the arena (entered [x]) | | |
+| 18 | 301 | Sign off puts [x] in batchReviewed | | |
+| 19 | 303 | the list shows [x] as signed off | | |
+| 20 | 306 | Back to proposed takes it out again | | |
+| 21 | 308 | the list no longer shows [x] as signed off | | |
+| 22 | 310 | no page errors[x]: [x] / [x] | | |
+| 23 | 317 | the repo's own move files are unchanged | | |
+
+## smoke-newcombat.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 106 | plain run: the move path is the only path (no flag since 7b), the player is alive | | |
+| 2 | 112 | plain run: no console or page errors[x] [x] [x] | | |
+| 3 | 133 | newcombat() placed 24 dummies ([x]) | | |
+| 4 | 164 | [x]: cast [x]x, simCd [x], HUD flash stamped | | |
+| 5 | 168 | [x]: timer falls one frame per frame (largest drop [x] s) | | |
+| 6 | 171 | hits landed on the dummies ([x]) with the overlay on | | |
+| 7 | 189 | Life Orb costs HP on routed casts ([x] -> [x]) | | |
+| 8 | 190 | every slot of the quick test is routed | | |
+| 9 | 206 | quick test: no console or page errors[x] [x] [x] | | |
+| 10 | 237 | newcombat('riders') placed 24 awake dummies ([x]) | | |
+| 11 | 267 | String Shot target held still [x] s, moved [x] px, Speed [x](no hit) | | |
+| 12 | 278 | the root ended and the target walks again (moved [x] px) | | |
+| 13 | 290 | Body Slam / Bite knocked a dummy (impulse [x]) | | |
+| 14 | 291 | Bulldoze / Ice Beam left a Speed drop on [x] dummies | | |
+| 15 | 292 | a major status (paralysis or freeze) was seen on hit dummies ([x] hits) | | |
+| 16 | 301 | Giga Drain healed the player ([x] HP) | | |
+| 17 | 306 | rider mode: no console or page errors[x] [x] [x] | | |
+| 18 | 328 | newcombat('selfcasts') placed 24 awake dummies ([x]) | | |
+| 19 | 339 | Swords Dance: Attack +2 ([x]) | | |
+| 20 | 346 | Dragon Dance: Attack +1 more and Speed +1 ([x], [x]) | | |
+| 21 | 363 | Substitute: HP [x] -> [x], shield [x]/[x], [x] s left[x]none | | |
+| 22 | 384 | Aqua Ring healed [x] HP in about 4 s (6.25% of [x] every 2 s, two ticks) | | |
+| 23 | 388 | self-casts: no console or page errors[x] [x] [x] | | |
+| 24 | 415 | newcombat('specials') placed 14 slow dummies ([x]) | | |
+| 25 | 434 | Thunderbolt chain hops reached [x] different dummies | | |
+| 26 | 438 | Dragon Rage hits are 40 flat ([x], ) | | |
+| 27 | 442 | Hex landed [x] hits | | |
+| 28 | 443 | Flamethrower: caster Speed -2 and two commitments while it fires ([x], [x]) | | |
+| 29 | 447 | specials: no console or page errors[x] [x] [x] | | |
+| 30 | 469 | newcombat('[x]') placed 24 slow dummies ([x]) | | |
+| 31 | 506 | [x]: cast [x]x | | |
+| 32 | 507 | [x]: timer falls one frame per frame (largest drop [x] s) | | |
+| 33 | 509 | [x]: stage rose (Speed [x], Defense [x]) | | |
+| 34 | 513 | [x]: landed [x] hits | | |
+| 35 | 515 | [x]: every slot is routed | | |
+| 36 | 523 | [x]: no console or page errors[x] [x] [x] | | |
+| 37 | 564 | newcombat('[x]') placed 16 awake dummies ([x]) | | |
+| 38 | 593 | [x]: cast [x]x | | |
+| 39 | 594 | [x]: timer falls one frame per frame (largest drop [x] s) | | |
+| 40 | 595 | [x]: landed [x] hits | | |
+| 41 | 624 | Rock Slide: telegraph seen on [x] frames, [x] landings | | |
+| 42 | 625 | Flamethrower: the cone swung up to [x] rad from its cast heading | | |
+| 43 | 627 | [x]: every slot is routed | | |
+| 44 | 646 | [x]: no console or page errors[x] [x] [x] | | |
+
+## smoke-pause-inventory.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 60 | the inventory module is ready | | |
+| 2 | 106 | run screen berry bag is the tight grid, 20 px gaps (got [x]) | | |
+| 3 | 107 | only the 2 bought slots, no names ([x], [x]) | | |
+| 4 | 164 | the menu is open | | |
+| 5 | 199 | three grids of 4 slots | | |
+| 6 | 203 | no panel frame ([x], [x]) | | |
+| 7 | 207 | no labels, and no tooltip until a hover | | |
+| 8 | 208 | berries: one stored, slots 3 and 4 dimmed (2 bought) | | |
+| 9 | 213 | run items: one carried, slots 3 and 4 dimmed (2 bought) | | |
+| 10 | 218 | pocket: 4 open slots, empty | | |
+| 11 | 225 | berry tooltip shows its name on hover | | |
+| 12 | 226 | the berry tooltip is on top ([x] points covered) | | |
+| 13 | 227 | the berry tooltip passes the shared checks ([x], ) | | |
+| 14 | 232 | run item tooltip shows its name | | |
+| 15 | 233 | the run item tooltip is on top | | |
+| 16 | 234 | the run item tooltip passes the shared checks ([x], ) | | |
+| 17 | 240 | leaving a square hides its tooltip | | |
+| 18 | 248 | held slot: the square only, no name, no buttons | | |
+| 19 | 250 | held item tooltip shows its name | | |
+| 20 | 251 | the held item tooltip is on top | | |
+| 21 | 252 | the held item tooltip passes the shared checks ([x], ) | | |
+| 22 | 260 | drag held to pocket: the item is in the pocket and its effect is off | | |
+| 23 | 264 | the held slot shows empty | | |
+| 24 | 272 | a drop on nothing returns the item | | |
+| 25 | 277 | Esc with items in the pocket asks; the menu stays | | |
+| 26 | 305 | the header chases into the ball | | |
+| 27 | 306 | Destroy and No are in the ball | | |
+| 28 | 307 | all three buttons slid out | | |
+| 29 | 308 | No has the focus first ([x]) | | |
+| 30 | 309 | only the filled pocket slots pulse ([x], [x]) | | |
+| 31 | 318 | the pocket tooltip is on top while the prompt asks ([x] points covered) | | |
+| 32 | 319 | tooltips use Michroma ([x]) | | |
+| 33 | 327 | No brings the buttons back, the pulse stops | | |
+| 34 | 333 | Resume with items in the pocket asks | | |
+| 35 | 336 | Esc answers No | | |
+| 36 | 341 | a click picks the item up | | |
+| 37 | 342 | the ghost follows the pointer | | |
+| 38 | 345 | a second click on a teammate gives it; its old item takes the pocket slot | | |
+| 39 | 349 | the swap keeps the effects exact (Choice Band on, Quick Claw off) | | |
+| 40 | 358 | Esc while carrying returns the item, no prompt | | |
+| 41 | 366 | drag pocket to held slot gives it | | |
+| 42 | 372 | a drag between pocket slots moves it | | |
+| 43 | 379 | setup: Amulet Coin is on for every member | | |
+| 44 | 382 | drag a berry into the pocket: the bag gives it up | | |
+| 45 | 387 | a berry never goes on a Pokemon, the held slot or the run items | | |
+| 46 | 396 | drag it back to a bought berry slot: the bag holds it again | | |
+| 47 | 399 | a held item never goes into the berry bag | | |
+| 48 | 402 | a locked berry slot takes nothing | | |
+| 49 | 407 | click a run item into the pocket: it leaves the run items and its effect ends for every member | | |
+| 50 | 413 | a run item never goes into the berry bag | | |
+| 51 | 416 | drag it back to a run slot: carried again, its effect back on exactly | | |
+| 52 | 425 | berry, held item and run item share the pocket | | |
+| 53 | 434 | Destroy empties the pocket (berry, held and run item gone, effects off) and resumes ([x]) | | |
+| 54 | 448 | with an empty pocket Esc resumes as before | | |
+| 55 | 469 | a second Stone cannot go into an empty run slot while one is carried | | |
+| 56 | 470 | dropped onto the carried Stone, the two swap | | |
+| 57 | 476 | no page or console errors[x]: [x] / [x] | | |
+
+## smoke-pause-menu.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 85 | the pause menu module is ready | | |
+| 2 | 120 | the HUD: the exhausted copy has the down arrow on the active portrait and its roster row only ([x],) | | |
+| 3 | 143 | [x] fits the window: [x] at 1280 x 720, [x] at 1920 x 1080 | | |
+| 4 | 219 | Escape pauses and shows the Poke Ball menu, not the old sheet | | |
+| 5 | 220 | mid-opening: step 1 (dim, closed ball) plays first ([x],) | | |
+| 6 | 221 | the top cap carries the white centre button | | |
+| 7 | 226 | opening takes about 0.23 s ([x] ms, key press included) | | |
+| 8 | 228 | fully open after the opening (steps [x],) | | |
+| 9 | 229 | the run clock is stopped while paused | | |
+| 10 | 230 | the circle and ball are shown | | |
+| 11 | 231 | buttons: [x], | | |
+| 12 | 232 | all four panels slid in: [x], | | |
+| 13 | 236 | the run HUD steps aside (opacity [x]) | | |
+| 14 | 261 | fully open: no world redraw, no HUD read ([x]) | | |
+| 15 | 262 | fully open: the run HUD is hidden, not only see-through | | |
+| 16 | 268 | fully open: the shared grid patterns stay visible ([x]) | | |
+| 17 | 273 | a resize while open redraws the world ([x]), no HUD read | | |
+| 18 | 275 | the pause menu stage fits 1600 x 900 ([x]) | | |
+| 19 | 277 | then the world is held still again ([x]) | | |
+| 20 | 280 | the pause menu stage is back to 1 at 1920 x 1080 | | |
+| 21 | 289 | a setting changed while open redraws the world ([x]) | | |
+| 22 | 291 | Resume has the focus first | | |
+| 23 | 292 | move slot shaped buttons: focus rim green, others white | | |
+| 24 | 300 | Down moves the focus to End Run | | |
+| 25 | 303 | Down wraps around to Resume | | |
+| 26 | 305 | Up wraps to Settings | | |
+| 27 | 308 | hover moves the focus | | |
+| 28 | 314 | Escape starts the closing, the game still paused | | |
+| 29 | 318 | closing takes about 0.16 s, about twice as fast as opening ([x] ms, key press included) | | |
+| 30 | 322 | the run clock stayed stopped during the closing | | |
+| 31 | 324 | once the menu is gone, play resumes | | |
+| 32 | 325 | the run clock runs again | | |
+| 33 | 326 | the run HUD is back | | |
+| 34 | 328 | after closing: the world draws and the HUD reads again ([x]) | | |
+| 35 | 332 | after closing: the run HUD is visible | | |
+| 36 | 336 | reopened, then closing again | | |
+| 37 | 339 | Escape mid-close turns it around: open again, still paused | | |
+| 38 | 344 | Resume closes the menu and play resumes | | |
+| 39 | 351 | Settings opens over the menu | | |
+| 40 | 354 | Escape closes Settings and the menu stays open | | |
+| 41 | 366 | after the Settings click, Settings has the green focus | | |
+| 42 | 368 | main Enter on Resume (after a click) resumes, not the clicked button | | |
+| 43 | 372 | number pad Enter on End Run asks once (it stays asking) | | |
+| 44 | 382 | main Enter on End Run after a Settings click asks once, Settings stays shut | | |
+| 45 | 387 | no menu button holds the page focus | | |
+| 46 | 437 | the pause menu: the exhausted copy has the down arrow on its team card and detail portrait, no other card does ([x],) | | |
+| 47 | 443 | the detail panel opens on the Pokemon on the field (slot [x]) | | |
+| 48 | 444 | name and level: [x], Lv [x] | | |
+| 49 | 445 | HP numbers: [x] | | |
+| 50 | 446 | HP bar fill matches current / max ([x] vs [x]) | | |
+| 51 | 450 | bars in the type colours (top [x], bottom [x]) | | |
+| 52 | 454 | stat hex: the level 1 shape and the white growth band | | |
+| 53 | 455 | stat hex (#95, #97): a copy with every upgrade has no yellow band at run start | | |
+| 54 | 459 | stat hex: six labels clockwise from HP | | |
+| 55 | 514 | stat hex corners show the final stats (HP the game number): [x], | | |
+| 56 | 531 | each corner hover reads [x] | | |
+| 57 | 535 | every corner tooltip is on top ([x], ) | | |
+| 58 | 544 | every corner tooltip passes the shared checks ([x]: [x], [x]; ) | | |
+| 59 | 555 | leaving a corner hides its tooltip | | |
+| 60 | 574 | after a catch screen opens and closes, a menu tooltip still shows on top | | |
+| 61 | 592 | with 9999 HP and +100% on Atk and SpA every hex label stays inside its box | | |
+| 62 | 617 | side corners: the +X% sits under the number ([x]) | | |
+| 63 | 622 | HP (9999, a run bonus) keeps its +X% beside the name ([x]) | | |
+| 64 | 633 | at level 1 the hex edge is 300 ([x]) | | |
+| 65 | 634 | the edge number sits in a break of the outer line, midway between HP and Atk | | |
+| 66 | 641 | a tiny level 1 stat is drawn at 10% of the radius ([x]) | | |
+| 67 | 645 | the level 1 shape is in the first type colour | | |
+| 68 | 656 | move list: every move ([x]) | | |
+| 69 | 657 | team panel: [x] cards, [x] empty frames | | |
+| 70 | 665 | team panel: no frame behind the cards ([x]) | | |
+| 71 | 669 | the shown card has the green portrait stroke | | |
+| 72 | 678 | a card bonus adds the yellow layer | | |
+| 73 | 679 | Atk shows the yellow +25% | | |
+| 74 | 711 | a mainline HP of [x]: edge [x], drawn at [x] of the radius | | |
+| 75 | 731 | next arrow shows the next Pokemon ([x]) | | |
+| 76 | 732 | its HP bar and numbers follow | | |
+| 77 | 739 | previous arrow goes back | | |
+| 78 | 742 | Move_Right shows the next Pokemon | | |
+| 79 | 745 | Move_Left shows the previous one, wrapping | | |
+| 80 | 750 | clicking a team card shows that Pokemon (slot [x]) | | |
+| 81 | 753 | clicking an empty frame changes nothing | | |
+| 82 | 754 | the menu stays open, the focus untouched ([x] then [x]) | | |
+| 83 | 803 | Run Info shows, headed by the run name ([x]) | | |
+| 84 | 804 | Run Info sections in the 91c order ([x], ) | | |
+| 85 | 808 | runinfo('empty'): Faints 0, its two lines hidden | | |
+| 86 | 809 | runinfo('empty'): Statuses inflicted reads None yet | | |
+| 87 | 810 | no record: No record yet, no Next or Pace | | |
+| 88 | 815 | runinfo('full'): Biggest hit names its move ([x]Biggest hit[x]) | | |
+| 89 | 820 | runinfo('full'): every status kind shows | | |
+| 90 | 824 | Most faints and Time fainted show | | |
+| 91 | 828 | the full panel overflows, shows its bar and opens at the top | | |
+| 92 | 839 | dragging the bar scrolls the body (DD1); the header stays put | | |
+| 93 | 845 | it reopens at the top | | |
+| 94 | 850 | the wheel scrolls the body; the header stays put | | |
+| 95 | 854 | runinfo('tie'): Most faints shows the lower slot ([x]Most faints[x]) | | |
+| 96 | 862 | regionbest({..}): Best reads [x] | | |
+| 97 | 863 | Next: [x] | | |
+| 98 | 864 | [x]s EVs must not carry in G.Copies.setEvs(save, member.copyUid, evsBySlot[member.teamSlot] // [0, 0, 0, 0, 0, 0]); uids[member.teamSlot] = member.copyUid; } G.Game.evBank = bank.map((value) => value * G.Copies.EV_UNIT); return uids; }, { bank, evsBySlot } ); const evSaved = (uids) => page.evaluate((uids) => { const out = {}; for (const slot of Object.keys(uids)) { const copy = G.Copies.get(G.DB.save, uids[slot]); out[slot] = copy ? copy.ev.join() : null; } return out; }, uids); // to give: 5 HP, 3 Attack, 2 Special Attack (save order HP Atk Def SpA SpD Spe) const teamUids = await evSeedTeam([5, 3, 0, 2, 0, 0], { 0: [250, 0, 0, 0, 0, 0], 1: [0, 252, 0, 0, 0, 0], 3: [252, 252, 0, 0, 0, 6], }); ok( Object.keys(teamUids).join() === [x], [x] + Object.keys(teamUids).join() + ); await page.evaluate(() => { clearInterval(window.__keep); for (const member of G.Game.roster) { member.hp = 0; member.dead = true; } }); await page.waitForFunction(() => G.EndRun.isOpen(), null, { timeout: 8000 }); await sleep(250); ending = await endRunNow(); await shot([x]); ok( ending.buttons.join([x]) === [x], [x] + ending.buttons.join([x]) + ); await page.click([x]learn[x]); await sleep(200); // ---- #104 the EV screen (docs/PAUSE-MENU.md section 7) ---- const evNow = () => page.evaluate(() => { const layer = document.querySelector([x]); const focused = layer.querySelector([x]); const cell = (stat, column) => { const box = layer.querySelector(`.ev-row[data-stat="[x]"] .ev-cell[data-column="[x]"]`); if (!box // !box.querySelector([x])) return null; const [minus, plus] = box.querySelectorAll([x]); return { now: box.querySelector([x]).textContent.trim(), add: box.querySelector([x]).textContent.trim(), minus: !minus.disabled, plus: !plus.disabled, }; }; const cells = {}; for (const row of layer.querySelectorAll([x])) for (let column = 0; column < 6; column++) cells[row.dataset.stat + [x] + column] = cell(row.dataset.stat, column); return { open: G.EvScreen.isOpen(), endRun: G.EndRun.isOpen(), oldScreen: !!document.getElementById([x]), circles: layer.querySelectorAll([x]).length, empty: layer.querySelectorAll([x]).length, totals: [...layer.querySelectorAll([x])].map((total) => total.textContent.trim()), rows: [...layer.querySelectorAll([x])].map((name) => name.textContent.trim()), left: [...layer.querySelectorAll([x])].map((left) => +left.textContent), cells, focus: focused ? focused.textContent.trim() : null, ask: G.UI.isOpen([x]), // the dialog is drawn only once an ask opens (#155 155c-4), so before that there is no message askText: document.getElementById([x])?.textContent // , state: G.Game.state, }; }); const evCell = (screen, stat, column) => screen.cells[stat + [x] + column]; const evStep = (stat, column, direction) => `.ev-screen .ev-row[data-stat="[x]"] .ev-cell[data-column="[x]"] .ev-step[data-step="[x]"]`; const evPress = async (selector, options) => { await page.click(selector, options); await sleep(60); return evNow(); }; let evState = await evNow(); await shot([x]); ok( evState.open && !evState.endRun && !evState.oldScreen, [x] ); await checkStageScale([x], [x]); ok(evState.circles === 6 && evState.empty === 3, [x] + evState.empty + [x]); ok( evState.totals[0] === [x] && evState.totals[1] === [x] && evState.totals[3] === [x], [x] + evState.totals.join([x]) + ); ok( evState.rows.join([x]) === [x], [x] + evState.rows.join([x]) + ); ok( evState.left.join() === [x], [x] + evState.left.join() + ); const firstHp = evCell(evState, 0, 0); ok( firstHp.now === [x] && firstHp.add === && firstHp.plus && !firstHp.minus, [x] ); ok( !evCell(evState, 1, 1).plus && evCell(evState, 0, 1).plus, [x] ); ok( [0, 1, 2, 5, 4, 3].every((stat) => !evCell(evState, stat, 3).plus), [x] ); ok( [0, 1, 3].every((column) => !evCell(evState, 2, column).plus), [x] ); ok(evCell(evState, 0, 2) === null, [x]); evState = await evPress(evStep(0, 0, 1)); ok( evCell(evState, 0, 0).now === [x] && evCell(evState, 0, 0).add === [x] && evState.left[0] === 4, [x] ); ok(evState.totals[0] === [x] && evCell(evState, 0, 0).minus, [x]); evState = await evPress(evStep(0, 0, 1)); ok(evCell(evState, 0, 0).add === [x] && !evCell(evState, 0, 0).plus, [x]); evState = await evPress(evStep(0, 1, 1), { modifiers: [[x]] }); ok( evCell(evState, 0, 1).add === [x] && evState.left[0] === 0, [x] + evCell(evState, 0, 1).add + ); ok( [0, 1].every((column) => !evCell(evState, 0, column).plus), [x] ); await page.hover(evStep(1, 0, 1)); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(60); evState = await evNow(); ok( evCell(evState, 1, 0).add === [x] && evState.left[1] === 0, [x] + evCell(evState, 1, 0).add + ); evState = await evPress(evStep(0, 1, -1)); ok(evCell(evState, 0, 1).add === [x] && evState.left[0] === 1, [x]); ok(evState.focus === [x], [x]); await key([x], 100); ok((await evNow()).open, [x]); await key([x], 100); ok((await evNow()).focus === [x], [x]); await key([x], 100); ok((await evNow()).focus === [x], [x]); await page.click([x]learn[x]); await sleep(200); evState = await evNow(); ok( evState.ask && evState.open && /^3 EVs/.test(evState.askText), [x] + evState.askText + ); await page.click([x]); await sleep(250); evState = await evNow(); ok(!evState.ask && evState.open && evCell(evState, 0, 0).add === [x], [x]); await page.click([x]learn[x]); await sleep(200); // #104c: the shared toast (G.UI.toast), the screen up but taking no input, then home after about 2 s const toastNow = () => page.evaluate(() => { const toast = document.querySelector([x]); if (!toast) return null; const style = getComputedStyle(toast); // the Unified tokens the toast is built from (toast.css): resolved on a probe so the check follows the tokens const probe = document.createElement([x]); probe.style.cssText = [x]; document.body.appendChild(probe); const tokens = getComputedStyle(probe), expectedBody = tokens.backgroundColor, expectedRim = tokens.borderTopColor; probe.remove(); return { shown: style.display !== [x], text: toast.textContent, font: style.fontFamily, body: style.backgroundColor, rim: style.borderTopColor, expectedBody, expectedRim, }; }); const learnedAt = Date.now(); await page.click([x]); await sleep(150); const learnToast = await toastNow(); evState = await evNow(); ok( learnToast && learnToast.shown && learnToast.text === [x] && /HudModule/Michroma/.test(learnToast.font), [x] + (learnToast && learnToast.text) + ); ok( learnToast && learnToast.body === learnToast.expectedBody && learnToast.rim === learnToast.expectedRim, [x] + (learnToast && learnToast.body + [x] + learnToast.rim) + ); ok(evState.open && !evState.ask, [x]); let evsAfter = await evSaved(teamUids); ok( evsAfter[0] === [x] && evsAfter[1] === [x] && evsAfter[3] === [x], [x] + JSON.stringify(evsAfter) + ); const deaf = await page.evaluate( async (plusSelector) => { const plus = document.querySelector(plusSelector); plus.dispatchEvent(new PointerEvent([x], { bubbles: true, button: 0 })); document.querySelector([x]gohome[x]).click(); await new Promise((resolve) => setTimeout(resolve, 60)); return { plusEnabled: !plus.disabled, added: plus.parentElement.querySelector([x]).textContent.trim(), ask: G.UI.isOpen([x]), }; }, evStep(3, 0, 1) ); ok( deaf.plusEnabled && deaf.added === && !deaf.ask, [x] + JSON.stringify(deaf) + ); await page.waitForFunction(() => !G.EvScreen.isOpen(), null, { timeout: 5000 }); const learnTook = Date.now() - learnedAt; evState = await evNow(); ok( evState.state === [x] && learnTook >= 1900 && learnTook < 3500, [x] + learnTook + [x] + evState.state + ); // the bad tone[x]Smoke check[x]bad[x]span[x]var(--color-red-base)[x].toast[x]the shared toast's bad tone keeps the shape with the red edge ([x])[x]Smoke check, a longer line so the toast is wide[x].toast[x]the toast is centred while it pops in ([x] px off)[x]playing[x].end-run .pm-button[data-action="learn"][x]+1[x]the third run gives 1 HP on the EV screen[x].ev-screen .pm-button[data-action="gohome"][x]Discard all EVs and return?[x]Go Home always asks ([x])[x]#ask-no[x]Go Home: Cancel stays[x].ev-screen .pm-button[data-action="gohome"][x]#ask-ok[x]ui[x]Go Home: Yes goes home (state [x])[x]0 0 0 0 0 0[x]Go Home saved nothing ([x])[x]no page or console errors[x]: [x] / [x]note known file:// font noise (not a failure): [x] line(s)[x]smoke-pause-menu: [x] FAILED[x]smoke-pause-menu: all passed[x] | | |
+| 99 | 872 | regionbest('[x]'): No record yet | | |
+| 100 | 878 | recordcheck(): a new best, nothing written | | |
+| 101 | 883 | recordcheck('write'): this run is the record now | | |
+| 102 | 886 | the written record shows | | |
+| 103 | 923 | Run Stats box: twelve rows in the 91d order | | |
+| 104 | 927 | Run Stats Kills is the shown Pokemon's ([x]) | | |
+| 105 | 928 | a five digit Damage reads compact ([x]) | | |
+| 106 | 929 | no Run Stats row overflows the 200 px column | | |
+| 107 | 930 | the box keeps its 200 px and scrolls its rows (Jess, 2026-11-12) | | |
+| 108 | 934 | Move_Right: the box shows the next Pokemon's run | | |
+| 109 | 941 | a team card click: the box shows that Pokemon's run | | |
+| 110 | 948 | hovering Statuses lists the kinds ([x]: [x] / ) | | |
+| 111 | 952 | the Statuses tooltip is on top ([x] points covered) | | |
+| 112 | 985 | Cards Taken keeps its 400 px box ([x]) | | |
+| 113 | 986 | Cards Taken: rows, or "No cards yet." with none | | |
+| 114 | 1001 | Cards Taken lists takenBy's rows ([x]) | | |
+| 115 | 1002 | Cards Taken: Vitamins by the vitamin's name, with its pick count | | |
+| 116 | 1003 | no Cards Taken row overflows the column (long names wrap) | | |
+| 117 | 1004 | the cards change at least one of the shown Pokemon's moves | | |
+| 118 | 1013 | the move tooltip's cards line shows every change ([x]) | | |
+| 119 | 1038 | the [x] tooltip in Cards Taken is on top | | |
+| 120 | 1039 | the [x] tooltip passes the shared checks ([x], ) | | |
+| 121 | 1043 | hovering [x] in Cards Taken shows its real number ([x]) | | |
+| 122 | 1071 | the last move's tooltip shows ([x]) | | |
+| 123 | 1075 | the last move's tooltip is on top, the team cards under it ([x] covered) | | |
+| 124 | 1079 | the last move's tooltip passes the shared checks ([x], ) | | |
+| 125 | 1090 | scrolling the move list hides its tooltip | | |
+| 126 | 1110 | every move tooltip shows its class icon, loaded ([x], [x] moves) | | |
+| 127 | 1147 | Physical, Special and Status each get their own class icon ([x] [x], ) | | |
+| 128 | 1153 | the old Team sheet shows the class icon on every move ([x] / [x]) | | |
+| 129 | 1208 | [x]: End Run asks | | |
+| 130 | 1209 | [x]: Resume and Settings left by opposite sides (Settings to [x]the right[x]the left) | | |
+| 131 | 1219 | [x]: End and No sit side by side in Settings' row, inside the ball | | |
+| 132 | 1223 | [x]: No has the focus | | |
+| 133 | 1229 | [x]: Resume and Settings are back | | |
+| 134 | 1230 | [x]: End and No went back out the side they came in by | | |
+| 135 | 1234 | [x]: End Run has the focus | | |
+| 136 | 1236 | [x]: still paused, the menu still open | | |
+| 137 | 1240 | End: red rim, plain body | | |
+| 138 | 1241 | No focused: still a white rim, body the dark shade of white | | |
+| 139 | 1248 | Move_Left moves the focus to End | | |
+| 140 | 1249 | End focused: still a red rim, body the dark red | | |
+| 141 | 1253 | No unfocused: white rim, plain body | | |
+| 142 | 1255 | Up does nothing while asking | | |
+| 143 | 1257 | Move_Right moves the focus back to No | | |
+| 144 | 1277 | the side is picked at random (both seen) | | |
+| 145 | 1287 | the run holds 5 whole HP EVs and a copy to give them to | | |
+| 146 | 1292 | End ends the run, the menu is gone (state [x]) | | |
+| 147 | 1296 | no popup was used | | |
+| 148 | 1318 | End Run: "EXPEDITION OVER" in Michroma | | |
+| 149 | 1322 | a quit offers Run Review and Return Home, no EVs ([x], ) | | |
+| 150 | 1326 | End Run: Run Review has the focus first | | |
+| 151 | 1327 | End Run: the old results card stays hidden, the run HUD hides | | |
+| 152 | 1330 | End Run: Esc does nothing | | |
+| 153 | 1332 | End Run: Move_Right moves the focus | | |
+| 154 | 1334 | End Run: Move_Left moves it back | | |
+| 155 | 1352 | [x]: Run Review opens over the hidden results | | |
+| 156 | 1356 | [x]: the ball holds one button, Back ([x], ) | | |
+| 157 | 1364 | Run Review: no Run Inventory | | |
+| 158 | 1365 | Run Review: Run Info shows the run ([x] rows) | | |
+| 159 | 1366 | Run Review: the detail and team panels ([x] cards) | | |
+| 160 | 1370 | Run Review: nothing accepts an item ([x] places) | | |
+| 161 | 1372 | Run Review: a move tooltip shows in the shared layer ([x]) | | |
+| 162 | 1376 | Run Review: Move_Right shows the next Pokemon | | |
+| 163 | 1383 | [x] goes back to the End Run screen | | |
+| 164 | 1394 | End Run comes back as it was ([x], ) | | |
+| 165 | 1401 | Return Home (Enter) goes back to the menu (state [x]) | | |
+| 166 | 1415 | the next run's pause menu is the full one ([x], , [x] places) | | |
+| 167 | 1456 | the second run has copies in team slots 0, 1 and 3 ([x] ) | | |
+| 168 | 1471 | a fall with EVs offers Learn from the Loss ([x], ) | | |
+| 169 | 1525 | Learn from the Loss opens the EV screen; the old one is gone | | |
+| 170 | 1530 | EV screen: six circles, three empty ([x] empty) | | |
+| 171 | 1531 | EV screen: x / 510 under each copy ([x], ) | | |
+| 172 | 1535 | EV screen: all six rows in the hex order ([x], ) | | |
+| 173 | 1539 | EV screen: the left column is the bank ([x] ) | | |
+| 174 | 1544 | EV screen: white 250, no yellow yet, - grey with nothing added | | |
+| 175 | 1548 | EV screen: + greys at 252 in a stat, not in the others | | |
+| 176 | 1552 | EV screen: every + greys on a copy at 510 | | |
+| 177 | 1556 | EV screen: + greys in a stat with nothing left | | |
+| 178 | 1560 | EV screen: an empty slot has no buttons | | |
+| 179 | 1562 | EV screen: + keeps the white 250, shows a yellow +1 and takes 1 from what is left | | |
+| 180 | 1566 | EV screen: x / 510 counts the add; - wakes up | | |
+| 181 | 1568 | EV screen: + greys once the cell reaches 252 | | |
+| 182 | 1570 | EV screen: Shift-click gives 10, cut to the 3 left ([x]) | | |
+| 183 | 1574 | EV screen: nothing left in HP greys every HP + | | |
+| 184 | 1584 | EV screen: holding + repeats until Attack runs out ([x]) | | |
+| 185 | 1589 | EV screen: - takes one back | | |
+| 186 | 1590 | EV screen: Learn has the focus first | | |
+| 187 | 1592 | EV screen: Esc does nothing | | |
+| 188 | 1594 | EV screen: Move_Right moves the focus | | |
+| 189 | 1596 | EV screen: Move_Left moves it back | | |
+| 190 | 1600 | Learn with 3 EVs left asks first ([x]) | | |
+| 191 | 1607 | Learn: Cancel stays, with what was given | | |
+| 192 | 1640 | Learn: the toast says Lessons Learned, Returning Home in Michroma ([x]) | | |
+| 193 | 1647 | the shared toast: the grey.panel body and the teal.base rim ([x], [x]) | | |
+| 194 | 1653 | Learn: the EV screen stays up during the toast | | |
+| 195 | 1655 | Learn saved exactly the adds, before the toast ends ([x]) | | |
+| 196 | 1673 | during the toast a + press and a Go Home click do nothing ([x]) | | |
+| 197 | 1680 | Learn: home after about 2 s ([x] ms, state [x]) | | |
+| 198 | 1694 | the shared toast's bad tone keeps the shape with the red edge ([x]) | | |
+| 199 | 1705 | the toast is centred while it pops in ([x] px off) | | |
+| 200 | 1723 | the third run gives 1 HP on the EV screen | | |
+| 201 | 1727 | Go Home always asks ([x]) | | |
+| 202 | 1730 | Go Home: Cancel stays | | |
+| 203 | 1736 | Go Home: Yes goes home (state [x]) | | |
+| 204 | 1738 | Go Home saved nothing ([x]) | | |
+| 205 | 1744 | no page or console errors[x]: [x] / [x] | | |
+
+## smoke-pause.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 85 | off by default | fold | pause/quiet-pause-escape: quietPause() returning true proves it was off |
+| 2 | 88 | off: Escape pauses and opens the pause menu (state [x]) | rewrite | pause/escape-toggles-pause-menu (one expected state after Escape) |
+| 3 | 89 | off: the run clock is stopped while paused | rewrite | pause/escape-toggles-pause-menu |
+| 4 | 92 | off: Escape again closes the menu and resumes (state [x]) | rewrite | pause/escape-toggles-pause-menu (one expected state after Escape again) |
+| 5 | 93 | off: the run clock runs again | rewrite | pause/escape-toggles-pause-menu |
+| 6 | 96 | quietPause() with no argument turns it on | keep | pause/quiet-pause-escape |
+| 7 | 99 | on: Escape pauses with no screen open (state [x]) | rewrite | pause/quiet-pause-escape (one expected state) |
+| 8 | 100 | on: the run clock is stopped while paused | rewrite | pause/quiet-pause-escape |
+| 9 | 103 | on: Escape again resumes, still no screen (state [x]) | rewrite | pause/quiet-pause-escape |
+| 10 | 104 | on: the run clock runs again | rewrite | pause/quiet-pause-escape |
+| 11 | 107 | quietPause(false) turns it off | keep | pause/quiet-pause-escape |
+| 12 | 110 | off again: Escape opens the pause menu | keep | pause/quiet-pause-escape |
+| 13 | 113 | no page or console errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
+
+
+Added: `pause/pause-menu-look` (the open pause menu against its approved image) and `boot/boots-on-file` (dev.html on file:// boots clean; it found the font preload bug, fixed 2026-12-01).
+
+## smoke-run-trace.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 125 | run 1 opens with a format 2 start row | | |
+| 2 | 126 | the start row lists the team (species, moves, upgrades) and the region | | |
+| 3 | 130 | Mantyke beside Remoraid meets an evolution flag: an evo:ready row | | |
+| 4 | 234 | light rows every 10 s of run clock ([x]) | | |
+| 5 | 238 | heavy rows every 60 s ([x]) | | |
+| 6 | 239 | light rows carry each member, enemies alive and PokeCoins picked up | | |
+| 7 | 259 | an event row: [x] | | |
+| 8 | 261 | the faint row names the attacker and its class ([x]) | | |
+| 9 | 265 | a reroll records its new hand as an offer | | |
+| 10 | 272 | every picked card was in an offer row | | |
+| 11 | 277 | the card offer lists its options ([x]) | | |
+| 12 | 278 | the item pickup is a row; the coin shows in coinsPicked | | |
+| 13 | 283 | a gym row: won against Brock | | |
+| 14 | 284 | the gym row counts a swap and a dodge for each side ([x]) | | |
+| 15 | 288 | the gym row carries the fight readout | | |
+| 16 | 289 | a shop pair row and a visit row | | |
+| 17 | 291 | the purchase counts on the visit with its item id | | |
+| 18 | 295 | run 1 ends with reason quit | | |
+| 19 | 296 | the payout row closes the run | | |
+| 20 | 299 | the PokeCoin parts times the multiplier equal the total ([x]) | | |
+| 21 | 303 | the held catch is lost on the quit | | |
+| 22 | 304 | friendship and fatigue for both members | | |
+| 23 | 305 | the run candy total (the gym win pays one) | | |
+| 24 | 309 | per member, per-move damage plus "other" equals the damage record | | |
+| 25 | 318 | most damage is credited to a move ([x]%) | | |
+| 26 | 322 | casts and hits are counted per move | | |
+| 27 | 356 | run 2: the lost gym fight has its row (result lost) | | |
+| 28 | 357 | run 2 ends with reason fall | | |
+| 29 | 378 | run 3 ends through the crash path with reason crash | | |
+| 30 | 392 | the dashboard reads the three traces | | |
+| 31 | 393 | 1 PokeCoins: one row per run | | |
+| 32 | 394 | 2 Shop pairs: arrival and Silver | | |
+| 33 | 395 | 3 Moves: damage by move | | |
+| 34 | 396 | 4 Run ends: quit, fall, crash ([x]) | | |
+| 35 | 400 | 5 Upgrades: offers and picks | | |
+| 36 | 414 | the XP boost is off by default | | |
+| 37 | 418 | the start row records the XP boost as off by default | | |
+| 38 | 419 | G.Debug.xpBoost(true) turns it on | | |
+| 39 | 429 | switched on: a kill before 3:00 gets x2 (x[x] at [x] s) | | |
+| 40 | 433 | the next run is traced with the boost on | | |
+| 41 | 434 | the "XP boost" banner shows when it is on | | |
+| 42 | 435 | switched back off: no boost before 3:00 again | | |
+| 43 | 450 | no ?dev: runTrace refuses | | |
+| 44 | 451 | no ?dev: nothing is traced while a run plays | | |
+| 45 | 452 | no ?dev: xpBoost refuses and the boost stays off | | |
+| 46 | 460 | no page or console errors[x]: [x] / [x] | | |
+
+## smoke-status-fx.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 157 | burn sits on the feet (bottom centre of the flame on the ground point) | | |
+| 2 | 158 | confusion floats above the head | | |
+| 3 | 159 | freeze is centred on the body (halfway between feet and head) | | |
+| 4 | 160 | trap is centred on the body | | |
+| 5 | 165 | on a shared spot the major draws on top of the minor (trap then freeze, every frame) | | |
+| 6 | 174 | three raised stats: Attack, Defense and Speed streaks, evenly round a 3 px circle on the body | | |
+| 7 | 178 | no ring for stages a Pokemon already had | | |
+| 8 | 190 | a gained stage plays the blue ring at the feet | | |
+| 9 | 191 | the ring is drawn before (under) the sprite | | |
+| 10 | 194 | the ring plays once (gone after its 1.5 s) | | |
+| 11 | 201 | your confusion floats above your head | | |
+| 12 | 208 | above the head, bottom to top: drowsy, daze, confusion | | |
+| 13 | 209 | no 3-letter status pills drawn on the canvas | | |
+| 14 | 219 | character panel chips: the major first, then the minors ([x],) | | |
+| 15 | 223 | a minor chip is hollow: its text takes the rim colour | | |
+| 16 | 224 | the major chip keeps its white text | | |
+| 17 | 281 | statuses on a dense wave cost no visible frame rate | | |
+| 18 | 283 | no page errors[x]: [x] / [x] | | |
+
+## smoke-team-menu-keys.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 87 | the keys start on slot 1 ([x]) | | |
+| 2 | 89 | Left from slot 1 lands on its Level Up ([x]) | | |
+| 3 | 91 | Right from Level Up goes back to slot 1 ([x]) | | |
+| 4 | 93 | Right from slot 1 goes into the grid ([x]) | | |
+| 5 | 95 | Left from the grid comes back to a slot ([x]) | | |
+| 6 | 99 | Down from Level Up stays in the slot column ([x]) | | |
+| 7 | 121 | a selected species not caught keeps its silhouette and shows the selected look ([x]) | | |
+| 8 | 126 | no console or page errors[x]: [x] / [x] | | |
+
+## smoke-team.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 122 | start: a team of 3 in slots 1 to 3 ([x]) | | |
+| 2 | 123 | start: stages, cards, run items, dodges and berries are one shared object[x] (not: [x] )[x] | | |
+| 3 | 128 | start: slot 1 leads, lock 0, player is roster[activeIndex] | | |
+| 4 | 129 | refused: swapping to the slot already on the field | | |
+| 5 | 130 | refused: swapping to a fainted member | | |
+| 6 | 131 | refused: swapping in the air (Fly) | | |
+| 7 | 132 | refused: swapping while trapped | | |
+| 8 | 133 | refusals leave the field and the lock alone | | |
+| 9 | 157 | manual swap: slot 2 takes the field, player is roster[activeIndex] | | |
+| 10 | 158 | manual swap: kills, bosses, coins, XP and level carry ([x]) | | |
+| 11 | 159 | manual swap: unspent links carry ([x]) | | |
+| 12 | 160 | manual swap: position and aim carry | | |
+| 13 | 161 | manual swap: 0.5 s i-frames on the incoming member ([x]) | | |
+| 14 | 162 | manual swap: 5 s lock, the HUD reads [x] / [x] | | |
+| 15 | 163 | manual swap: the dodge charges are the same object, not refilled | | |
+| 16 | 172 | lock: about 4 s left after 1 s, a swap is refused ([x]) | | |
+| 17 | 180 | keys: the slot 3 key swaps to slot 3 and locks ([x], [x]) | | |
+| 18 | 203 | faint: the LOWEST living slot (1) comes in, not the next one ([x]) | | |
+| 19 | 204 | faint: the swap lock clears ([x]) | | |
+| 20 | 205 | faint: i-frames on the incoming member ([x]) | | |
+| 21 | 206 | faint: unspent links and run progress carry ([x], [x]) | | |
+| 22 | 207 | faint: slot 3 stays fainted, the run goes on | | |
+| 23 | 213 | keys: the previous key skips the fainted slot 3 and swaps to slot 2 ([x]) | | |
+| 24 | 247 | bond: the screen offers the link to a benched member | | |
+| 25 | 248 | bond: the benched member gets the bond group | | |
+| 26 | 249 | bond: one link spent of two, never two ([x]) | | |
+| 27 | 250 | bond: the game holds for the choice, then plays on | | |
+| 28 | 271 | bench: poison faints a benched member ([x]) | | |
+| 29 | 272 | bench: the "fainted on the bench" toast shows | | |
+| 30 | 273 | bench: the member on the field is untouched | | |
+| 31 | 289 | Re-Do: the whole team is back at full HP | | |
+| 32 | 290 | Re-Do: resumes on the last to faint (slot 2), not slot 1 ([x]) | | |
+| 33 | 291 | Re-Do: lock cleared, i-frames, run progress kept | | |
+| 34 | 306 | wipe: the run ends (Re-Do is not used twice) | | |
+| 35 | 308 | no console or page errors[x] [x] [x] | | |
+
+## smoke-ui.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 95 | [x]: every move icon is drawn ([x]) | | |
+| 2 | 100 | [x]: the family badge shows exactly when MoveInfo gives one[x] ([x] )[x] | | |
+| 3 | 154 | [x]: Team screen move names match MoveInfo over [x] Pokemon[x] ([x], )[x] | | |
+| 4 | 162 | [x]: the menus showed every move in a level-up and egg pool ([x]/[x]; missing [x] [x]) | | |
+| 5 | 172 | [x]: no retired or TM-only move in the menus[x] ([x] )[x] | | |
+| 6 | 176 | [x]: the Team screen lists its moves with names and icons (up to [x] rows) | | |
+| 7 | 183 | [x]: a run starts with 0 Silver, a few kills at most ([x]) | | |
+| 8 | 189 | [x]: G.Debug.shops() places a Move Trainer and a TM Mart ([x]) | | |
+| 9 | 265 | [x]: a Move Trainer offer for every move but the held one ([x]) | | |
+| 10 | 266 | [x]: level-ups offer no New Move card (moves come from the shops) | | |
+| 11 | 267 | [x]: every move on the pause sheet ([x]) | | |
+| 12 | 268 | [x]: the pause sheet keeps no title= tip ([x]) | | |
+| 13 | 269 | [x]: shop offers and sheet rows read right[x] [x] [x] | | |
+| 14 | 275 | [x]: routed sheet rows show the folded numbers ([x] moves with numbers) | | |
+| 15 | 361 | [x]: G.Debug.trainer() opens the Move Trainer and pauses the run | | |
+| 16 | 362 | [x]: picking an offer opens the confirm dialog and buys nothing yet | | |
+| 17 | 363 | [x]: picks under the open dialog do nothing | | |
+| 18 | 364 | [x]: Cancel on the dialog buys nothing | | |
+| 19 | 365 | [x]: a reroll under the open dialog does nothing | | |
+| 20 | 366 | [x]: Reroll gives new offers and greys the button with none left | | |
+| 21 | 367 | [x]: Buy fills a free slot and keeps the active slot | | |
+| 22 | 368 | [x]: with 4 slots full a purchase goes to the forget step | | |
+| 23 | 369 | [x]: Cancel on the forget step changes nothing | | |
+| 24 | 370 | [x]: Cancel on the forget confirm returns to the forget list | | |
+| 25 | 371 | [x]: picking a slot and Buy replaces that move | | |
+| 26 | 372 | [x]: Leave closes the shop and the run goes on | | |
+| 27 | 373 | [x]: G.Debug.mart() opens the TM Mart, and it closes again | | |
+| 28 | 374 | [x]: an open shop holds back the bond screen | | |
+| 29 | 375 | [x]: the held bond opens right after Leave | | |
+| 30 | 377 | [x]: no console or page errors[x] [x] [x] | | |
+| 31 | 432 | [x]: the movement keys move the Main Menu cursor as the arrows do ([x] > ) | | |
+| 32 | 444 | [x]: the Main Menu rows stop at the edges (Up from Play: [x], Down from Settings: [x]) | | |
+| 33 | 457 | [x]: Left and Right leave the Main Menu row cursor where it is ([x]) | | |
+| 34 | 466 | [x]: the Main Menu rows read in English ([x], ) | | |
+| 35 | 483 | [x]: Space and Enter each select the Main Menu row, Play opens the picker ([x]) | | |
+| 36 | 503 | [x]: with the mouse only the row under the pointer is lit (on: [x], off: [x]) | | |
+| 37 | 529 | [x]: the picker keeps a movement key (keys that passed it: [x]) | | |
+| 38 | 537 | [x]: Enter on the region card starts the run | | |
+| 39 | 543 | [x]: picking a region closes the picker | | |
+| 40 | 549 | [x]: Space in a run does not start a new run | | |
+| 41 | 550 | [x]: Space in a run dodges | | |
+| 42 | 553 | [x]: Enter in a run does not start a new run | | |
+| 43 | 564 | [x]: the picker reopens after a run and Esc closes it | | |
+| 44 | 569 | [x]: a second run starts from the picker | | |
+| 45 | 570 | [x]: no console or page errors[x] [x] [x] | | |
+| 46 | 617 | [x]: the PokeSwarm title fits inside the login box | | |
+| 47 | 618 | [x]: the login screen shows on a first launch | | |
+| 48 | 619 | [x]: the login title reads PokeSwarm ([x]) | | |
+| 49 | 620 | [x]: the login title uses the menu title font, Michroma ([x]) | | |
+| 50 | 621 | [x]: the Michroma face is loaded (#37) | | |
+| 51 | 622 | [x]: no stylesheet names Korataki (#37, personal-use licence) | | |
+| 52 | 623 | [x]: no PokeSurvivor name, subtitle or official-site line | | |
+| 53 | 628 | [x]: Space types and ArrowLeft moves the cursor in the name field | | |
+| 54 | 633 | [x]: Tab moves from the name to the password | | |
+| 55 | 637 | [x]: no console or page errors[x] [x] [x] | | |
+| 56 | 746 | [x]: touching the won Stage 1 opens the catch screen and pauses the run[x] ([x]) | | |
+| 57 | 753 | [x]: it shows "Nature Name", the portrait and a catch band ([x], [x]) | | |
+| 58 | 757 | [x]: the band is 2 x bandAccuracy wide and holds the true chance ([x]% in [x]) | | |
+| 59 | 761 | [x]: belt 1 holds every ball and shows 1 to 6, belts 2 and 3 are locked ([x] balls, keys [x]/) | | |
+| 60 | 770 | [x]: Pokemon owned shows every copy of the species in the box ([x]) | | |
+| 61 | 796 | [x]: the window is panel.clean and a belt tall; the two-type rim holds both types (dithered, no gradient); three belts of six wells; the selected ball's well is selected ([x]) | | |
+| 62 | 821 | [x]: the arrow keys walk the cursor belt, owned grid (with its side panel), Throw, Let It Go ([x], ) | | |
+| 63 | 828 | [x]: by keys the cursor is cursor.ring on wells and faces, a button shows its own focus, no corners anywhere | | |
+| 64 | 839 | [x]: Esc asks before letting it go, and the ask opens on Keep trying (neutral), Let it go red ([x]) | | |
+| 65 | 848 | [x]: Enter on the opened ask keeps trying: the catch stays open | | |
+| 66 | 873 | [x]: the flee ring waits for the throw to end ([x] mid-throw, 1 miss counted) | | |
+| 67 | 901 | [x]: a miss shows the bad-news toast with the red edge; the panel has no result line ([x]) | | |
+| 68 | 921 | [x]: G.Debug.catchMath() prints the last throw ([x] rows, "[x]") | | |
+| 69 | 930 | [x]: Enter on Throw throws the selected ball and leaves its slot empty (a miss) | | |
+| 70 | 934 | [x]: the flee ring fills misses / allowed ([x] at [x]/[x]) | | |
+| 71 | 949 | [x]: a click selects the ball and keeps the same slot element | | |
+| 72 | 958 | [x]: a catch shows the news toast with the teal edge ([x]) | | |
+| 73 | 969 | [x]: a double click throws one ball, the catch is held (not boxed) and the run plays on | | |
+| 74 | 984 | [x]: a thrown ball only ever shows frames its strip has ([x] frame changes over two throws[x]; outside the strip: [x], [x]) | | |
+| 75 | 995 | [x]: a quit loses the held catch | | |
+| 76 | 1002 | [x]: with two belts bought, belt 1 holds six, belt 2 the other [x] and only belt 3 is locked | | |
+| 77 | 1019 | [x]: number key 2 throws the ball in belt 1 slot 2 and empties that slot in the save ([x]) | | |
+| 78 | 1031 | [x]: a team fall places the held catch in the Pokebox | | |
+| 79 | 1032 | [x]: no console or page errors[x] [x] [x] | | |
+| 80 | 1112 | [x]: the Shop opens over the Main Menu, which stays shown | | |
+| 81 | 1113 | [x]: the rail has four tabs ([x], ) | | |
+| 82 | 1121 | [x]: each tab shows its own pane, alone, and is the one selected tab | | |
+| 83 | 1148 | [x]: with the mouse no cursor shows, only the green rim of the button under it; a key brings the cursor back | | |
+| 84 | 1192 | [x]: sale cards plus owned items cover every team item; the owned grid is 4 across, empties dimmed to whole rows | | |
+| 85 | 1207 | [x]: a card Buy moves the item from the sale grid to the owned grid for the price its label shows | | |
+| 86 | 1238 | [x]: the Team Items tab shows an Evolution Items block with a card for every evolution item ([x] of [x]) | | |
+| 87 | 1255 | [x]: two Buys add two of [x] for twice the price, and its card stays for sale | | |
+| 88 | 1261 | [x]: the owned panel shows [x] with its count ([x]) | | |
+| 89 | 1265 | [x]: the saved copy holds the count, so a reload keeps it | | |
+| 90 | 1281 | [x]: no Team Items card draws its name over its description or its text over its button[x] ([x], )[x] | | |
+| 91 | 1296 | [x]: the arrows reach the owned [x] square ([x] > ) | | |
+| 92 | 1325 | [x]: each search bar narrows its own grid by name, and clearing it restores it | | |
+| 93 | 1365 | [x]: the mouse over an owned square shows its tooltip after the Tooltip Delay ([x] s), naming the item | | |
+| 94 | 1373 | [x]: the owned square tooltip passes the shared checks ([x], ) | | |
+| 95 | 1386 | [x]: moving straight to the next owned square shows its tooltip at once ([x]) | | |
+| 96 | 1403 | [x]: Esc with a tooltip open closes only the tooltip; the next Esc leaves the Shop | | |
+| 97 | 1413 | [x]: at Tooltip Delay 0 a hovered tooltip shows at once | | |
+| 98 | 1440 | [x]: unaffordable card Buys keep their price and rim, grey their label, and the arrows reach them ([x] > ) | | |
+| 99 | 1466 | [x]: by keys an owned square shows its tooltip only after the Tooltip Delay ([x] s) | | |
+| 100 | 1486 | [x]: the cursor on an owned square shows all four corners inside its scroll box | | |
+| 101 | 1509 | [x]: Enter or a click on an unaffordable card Buy toasts "Unable to Afford", asks nothing and spends nothing ([x] / ) | | |
+| 102 | 1549 | [x]: the movement keys move the cursor as the arrows do ([x] > ) | | |
+| 103 | 1574 | [x]: moving down the cards by key shows each whole card; the pane never scrolls (search bars and owned panel unclipped) | | |
+| 104 | 1588 | [x]: the sale grid and its bar end level with the bottom of Inventory and Exit ([x]) | | |
+| 105 | 1613 | [x]: the last card shows whole at the end of the scroll; the owned panel sits inside the pane | | |
+| 106 | 1651 | [x]: Up goes row by row ([x] > ), the search bar only from the top row | | |
+| 107 | 1666 | [x]: Up from the owned grid's top row goes to its search bar, Down comes back ([x] > ) | | |
+| 108 | 1673 | [x]: Up from the top cards goes to the sale search bar (its green rim, no corners), Down comes back, Enter there starts typing | | |
+| 109 | 1750 | [x]: each pocket grid lights one square per slot owned, dimmed up to the cap | | |
+| 110 | 1769 | [x]: a pocket Buy adds one slot and one lit square for the price its label shows | | |
+| 111 | 1778 | [x]: the arrows step Berry Buy, Team Items Buy and Exit ([x] > ) | | |
+| 112 | 1790 | [x]: Enter on a Buy asks first; No spends nothing | | |
+| 113 | 1802 | [x]: a full pocket reads Full, takes the cursor, and Enter toasts "All belt slots are full." and buys nothing | | |
+| 114 | 1825 | [x]: an unaffordable Buy keeps its price and rim with a greyed label, takes the cursor, and Enter toasts "Unable to Afford" and spends nothing | | |
+| 115 | 1915 | [x]: one card per catalog ball in order; an unlocked tier lit with its Buy price, a locked Great or Ultra dimmed with its unlock price, the rest dimmed Unlock; a dimmed card keeps its button, with no coins each one refuses | | |
+| 116 | 1922 | [x]: three belts of six wells; the bought ones hold the save's balls; one Buy, at the next belt's price ([x] balls, [x] locked) | | |
+| 117 | 1972 | [x]: belts packed right ([x] px pad) and numbered [x]; the belt Buy on Exit row, Sell above Exit, labels fit, the scroll bar clear of the cards and the belt Buy ([x], [x], [x], [x], [x]) | | |
+| 118 | 2077 | [x]: each card button sits centred inside its card with its label inside it; every ball is centred on its picture or well by its filled pixels ([x] measured[x]; [x], [x]) | | |
+| 119 | 2143 | [x]: the arrows reach every ball card, the belt Buy, Sell and Exit[x] (missed [x], )[x] | | |
+| 120 | 2185 | [x]: by keys a well shows cursor.ring and a button its own focus, neither with corners, the focused bar one colour; with the mouse no ring ([x]) | | |
+| 121 | 2216 | [x]: refusing buttons toast why, ask nothing and change nothing ([x] (not reached): [x] / ) | | |
+| 122 | 2236 | [x]: Enter on Buy adds one ball, in the first empty slot (nothing moves), for the price its card shows, with no question ([x]) | | |
+| 123 | 2261 | [x]: Shift+Enter buys 10, drawn across both bought belts ([x] bought, [x] on belt 2) | | |
+| 124 | 2294 | [x]: on a dimmed card the button stays at full strength: an affordable Unlock lit, a ball with no use refused ([x]) | | |
+| 125 | 2318 | [x]: Unlock asks nothing, pays the price it showed, and the card turns to Buy at the ball price ([x]) | | |
+| 126 | 2338 | [x]: a belt Buy asks nothing, adds six slots for its price, and the next belt is for sale ([x]) | | |
+| 127 | 2377 | [x]: by keys a ball moves to an empty slot, swaps with a ball, crosses belts, and Esc puts it back with the Shop open ([x] / ) | | |
+| 128 | 2427 | [x]: by mouse a click then a click moves a ball, a drag swaps two, a click outside puts it back ([x] / ) | | |
+| 129 | 2479 | [x]: Sell refuses with nothing held ([x]); by keys, by click and by drag it sells the held ball for its share ([x] [x] / ) | | |
+| 130 | 2550 | [x]: six team slots in their own places show the team in order; every portrait is round; the Pokebox grid is four across ([x]) | | |
+| 131 | 2569 | [x]: by keys the selection cursor sits on a portrait (its corners) and the arrows move it along the grid | | |
+| 132 | 2604 | [x]: the TM cards scroll bar is clear of the cards and of the Pokemon panel ([x] cards; [x], [x]) | | |
+| 133 | 2615 | [x]: Able to Learn shows exactly the TMs the chosen Pokemon can use ([x] of [x]) | | |
+| 134 | 2629 | [x]: with Able to Learn off every TM shows, dimmed exactly where it cannot learn it | | |
+| 135 | 2649 | [x]: Buy asks first; a shift-click skips it, spends exactly the card price ([x]), and the copy learns it for good | | |
+| 136 | 2670 | [x]: a learned TM refuses a second buy ("[x]") and spends nothing | | |
+| 137 | 2686 | [x]: choosing another Pokemon redraws the cards for it ([x] TMs) | | |
+| 138 | 2715 | [x]: the filter takes two types at once and shows Pokemon of either; Esc closes the list, not the Shop | | |
+| 139 | 2736 | [x]: Q and E switch to the tab above and below | | |
+| 140 | 2737 | [x]: no tab takes the cursor; it sits on Exit, and Enter there leaves | | |
+| 141 | 2743 | [x]: Esc leaves the Shop for the Main Menu | | |
+| 142 | 2759 | [x]: Inventory, by Enter or a click, leaves the Shop for the Inventory screen | | |
+| 143 | 2763 | [x]: no console or page errors[x] [x] [x] | | |
+| 144 | 2834 | [x]: the Inventory opens over the Main Menu with one card per unlocked team item | | |
+| 145 | 2838 | [x]: the slot panels: one lit per bought slot, dimmed up to the cap | | |
+| 146 | 2849 | [x]: Equip fills the lowest empty slot (slot 1 under a filled slot 2), the save holds it, its card reads Unequip | | |
+| 147 | 2860 | [x]: Unequip empties only that slot | | |
+| 148 | 2867 | [x]: pressing a filled slot unequips its item | | |
+| 149 | 2878 | [x]: with every bought slot full the other cards read Swap, are pressable, and the cursor reaches them | | |
+| 150 | 2892 | [x]: Swap by keys shows "Select a slot to swap.", the cursor starts on slot 1, Enter on a slot swaps the two items | | |
+| 151 | 2916 | [x]: Space starts a swap as Enter does, and the movement keys walk the slots ([x]) | | |
+| 152 | 2927 | [x]: Esc cancels a swap: the loadout is unchanged and the cursor returns to the Swap | | |
+| 153 | 2944 | [x]: with the mouse a click elsewhere cancels a swap, and a click on a slot swaps | | |
+| 154 | 2956 | [x]: with one slot bought, Swap swaps with it at once (no slot pick) | | |
+| 155 | 2966 | [x]: a second Stone takes the first Stone\'s slot, no slot pick, and toasts "Can only have One Stone equipped." | | |
+| 156 | 2983 | [x]: the search bar narrows the cards by name, and clearing it restores them | | |
+| 157 | 3021 | [x]: no frame inside the window; cards, slots and Shop sit in it; Exit sits where the Shop's does ([x] / [x]) | | |
+| 158 | 3033 | [x]: Shop, by Enter, leaves the Inventory for the Shop on Team Items, over the Main Menu | | |
+| 159 | 3042 | [x]: Esc with no swap open leaves the Inventory for the Main Menu | | |
+| 160 | 3048 | [x]: Exit returns to the Main Menu | | |
+| 161 | 3049 | [x]: no console or page errors[x] [x] [x] | | |
+| 162 | 3099 | [x]: a negative ask (the default) is clean, opens on its neutral back-out, its confirm red; Enter and Space press the focus, Left then Enter confirms, Esc cancels ([x]) | | |
+| 163 | 3118 | [x]: a positive ask opens on its confirm (green), Right then Enter backs out ([x]) | | |
+| 164 | 3138 | [x]: with the mouse no focus shows; the first Enter only reveals it, the second presses it ([x]) | | |
+| 165 | 3164 | [x]: an ask opened by mouse shows no focus, an arrow reveals and moves it, the mouse hides it again ([x]) | | |
+| 166 | 3180 | [x]: the input mode, menu cursor and dialog come from js/ui/lib/behavior ([x]) | | |
+| 167 | 3195 | [x]: a second ask cancels the first and shows itself ([x]) | | |
+| 168 | 3211 | [x]: a notice has one neutral button, and the ask ids sit on the dialog ([x]) | | |
+| 169 | 3215 | [x]: no console or page errors[x] [x] [x] | | |
+| 170 | 3259 | [x]: [x] tooltip passes the shared checks ([x], ) | | |
+| 171 | 3265 | [x]: no local screen keeps a title= tip ([x] / ) | | |
+| 172 | 3290 | [x]: Tooltip Delay is a 0 to 2 s slider in 0.05 s steps at 0.4 s, its value shown ([x] / [x]) | | |
+| 173 | 3299 | [x]: no page errors ([x] / ) | | |
+| 174 | 3316 | [x]: a saved 1 s loads as 0.4 s once, a 1 s chosen later stays ([x], [x]) | | |
+| 175 | 3352 | [x]: a new guest lands on the starter pick, not the quiz | | |
+| 176 | 3353 | [x]: 9 region cards in order ([x]) | | |
+| 177 | 3357 | [x]: each card shows 3 sprites | | |
+| 178 | 3358 | [x]: Choose is disabled until a region is picked | | |
+| 179 | 3365 | [x]: picking Johto enables "[x]" | | |
+| 180 | 3366 | [x]: the info line names the three | | |
+| 181 | 3382 | [x]: team is Chikorita, Cyndaquil, Totodile ([x]) | | |
+| 182 | 3383 | [x]: each of the three slots is linked to its own copy | | |
+| 183 | 3384 | [x]: Chikorita leads (partner and starter) | | |
+| 184 | 3385 | [x]: the main menu opens | | |
+| 185 | 3394 | [x]: a save with a partner skips the starter pick | | |
+| 186 | 3398 | [x]: no console or page errors[x] [x] [x] | | |
+
+## smoke-upgrade-popup.js
+
+| # | Line | Check | Verdict | New test or reason |
+|---|---|---|---|---|
+| 1 | 94 | a team slot with no copy does not open the popup | | |
+| 2 | 100 | a slot's Upgrade opens the popup | | |
+| 3 | 104 | eleven cards: six base stats, three power, two starting move ([x]) | | |
+| 4 | 105 | the popup names the copy | | |
+| 5 | 112 | HP++ at Lv 1: a positive button with the 3-star price ([x]) | | |
+| 6 | 116 | HP++ pips: two open at band 1, eight locked | | |
+| 7 | 117 | Critical Hit++ opens one level at band 1 | | |
+| 8 | 119 | Second Starting Move is locked until the first is bought | | |
+| 9 | 127 | hovering HP++ shows the HP row in preview ([x]) | | |
+| 10 | 136 | after the buy the HP row equals the preview ([x] [x]) | | |
+| 11 | 140 | the buy raised HP++ to level 1 | | |
+| 12 | 141 | the buy took its price ([x]) | | |
+| 13 | 150 | Critical Hit++: the preview equals the row after the buy ([x]) | | |
+| 14 | 159 | HP++ above band 1: disabled "Lv 10" ([x]) | | |
+| 15 | 160 | Critical Hit++ above band 1: "Lv 10" | | |
+| 16 | 169 | Atk++ with 10 coins: the refused look, price kept | | |
+| 17 | 172 | a refused buy changes nothing | | |
+| 18 | 183 | Starting Move Choice bought: no button, no shine | | |
+| 19 | 184 | then Second Starting Move offers its price | | |
+| 20 | 201 | everything bought: eleven bought cards, no buy button and no shine | | |
+| 21 | 224 | Enter buys one level of the card under the cursor ([x]) | | |
+| 22 | 242 | Enter buys the last level of [x] | | |
+| 23 | 249 | then the cursor moved on: the next Enter buys another card ([x]) | | |
+| 24 | 255 | Esc closes the popup back to the Team menu | | |
+| 25 | 265 | one caught team member: no arrows | | |
+| 26 | 278 | two caught team members: the arrows show | | |
+| 27 | 281 | the next arrow shows the second member ([x]) | | |
+| 28 | 284 | the next arrow wraps to the first member | | |
+| 29 | 287 | Q wraps back to the last member | | |
+| 30 | 290 | E shows the next member | | |
+| 31 | 293 | the 2 key shows team slot 2 | | |
+| 32 | 297 | a buy after switching goes to the member shown | | |
+| 33 | 303 | an empty slot key refuses and keeps the popup | | |
+| 34 | 306 | no console or page errors[x]: [x] / [x] | | |

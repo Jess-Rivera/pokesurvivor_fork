@@ -1,84 +1,207 @@
-// tools/run-smokes.js: run headless smokes by name and print only what matters (#205).
-// Usage: node tools/run-smokes.js ui keep-sell      (smoke names without the smoke- prefix)
-//        node tools/run-smokes.js menus             (a group, see SMOKE_GROUPS)
-//        node tools/run-smokes.js -v menus          (also list the known failures)
-// Each smoke runs alone, one after another. A FAIL line is known when it starts with an entry in
-// tools/smoke-known-failures.json, else NEW. Full logs go to the OS temp folder, never the repo.
-// Exit code 1 on any NEW failure or crash. Use the harness-runner agent only to diagnose a failure.
+// tools/run-smokes.js: the smoke runner (#213). One headless Chromium, one fresh context per test, tests in
+// parallel lanes, every file served from memory (no local server), no known-failures list.
+//
+// Usage:  node tools/run-smokes.js                      the full suite
+//         node tools/run-smokes.js pause                every test in tools/smokes/pause/
+//         node tools/run-smokes.js pause/quiet-pause    one test (its path under tools/smokes/, no .js)
+//         node tools/run-smokes.js --failed             only the tests that failed in the last run
+//         node tools/run-smokes.js --lanes 8 ...        tests at once (default RUN.lanesDefault)
+//         node tools/run-smokes.js --update-looks ...   look tests write new approved images and a contact sheet
+//         node tools/run-smokes.js --tests-dir <dir>    another tests folder (the runner's self-test fixtures)
+//
+// A test is one file exporting { run(page), serial, origin }. run gets a page already booted to the game's known
+// start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after the parallel
+// batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin. A test also
+// fails on a time limit, any page error, any console error and any failed request of the game's own files.
+// Failures print one line each; full errors go to the OS temp folder. The failed names go to tools/cache/ for --failed.
+'use strict';
 const fs = require('fs'),
   os = require('os'),
-  path = require('path'),
-  childProcess = require('child_process');
+  path = require('path');
+const { launchBrowser } = require('./smokes/lib/playwright.js');
+const { GAME_ORIGIN, createFileCache, serveRepo } = require('./smokes/lib/serve.js');
+const { bootGame } = require('./smokes/lib/boot.js');
+const { writeContactSheet } = require('./smokes/lib/looks.js');
 
-const SMOKE_GROUPS = {
-  // the screens the menu cursor and the confirm dialog touch (#186)
-  menus: ['ui', 'team-menu-keys', 'keep-sell', 'berry-slots', 'evolve', 'catch-detail', 'pause-menu'],
-};
-const SMOKE_TIMEOUT_MS = 10 * 60 * 1000;
-const CRASH_TAIL_LINES = 8;
-const FAIL_PREFIX = 'FAIL  ';
+const repoRoot = path.resolve(__dirname, '..');
+const RUN = Object.freeze({
+  lanesDefault: 6, // measured 2026-12-01, 48 tests: 1 lane 53 s, 4 lanes 19 s, 6 lanes 16 s, 8 and 12 lanes 15 s
+  testTimeLimitMs: 10000, // a test's own steps, after boot (issue target: any single test under 10 s)
+  viewport: { width: 1280, height: 720 },
+  notTestFolders: ['lib', 'looks', 'selftest'],
+});
 
-const verbose = process.argv.includes('-v');
-const requested = process.argv.slice(2).filter((argument) => argument !== '-v');
-const smokeNames = [...new Set(requested.flatMap((name) => SMOKE_GROUPS[name] || [name]))];
-if (!smokeNames.length) {
-  console.log('usage: node tools/run-smokes.js [-v] <smoke names or groups: ' + Object.keys(SMOKE_GROUPS) + '>');
-  process.exit(1);
-}
-const smokePath = (name) => path.join(__dirname, 'smoke-' + name + '.js');
-const missing = smokeNames.filter((name) => !fs.existsSync(smokePath(name)));
-if (missing.length) {
-  console.log('no such smoke: ' + missing.map((name) => 'tools/smoke-' + name + '.js').join(', '));
-  process.exit(1);
-}
-
-const knownFailures = JSON.parse(fs.readFileSync(path.join(__dirname, 'smoke-known-failures.json'), 'utf8'));
-const logFolder = path.join(os.tmpdir(), 'pokeswarm-smoke-logs');
-fs.mkdirSync(logFolder, { recursive: true });
-
-/** Runs one smoke; returns its FAIL lines, its exit code and its log path. */
-function runSmoke(name) {
-  const result = childProcess.spawnSync(process.execPath, [smokePath(name)], {
-    cwd: path.join(__dirname, '..'),
-    encoding: 'utf8',
-    timeout: SMOKE_TIMEOUT_MS,
-    maxBuffer: 1 << 26,
-  });
-  const output = (result.stdout || '') + (result.stderr || '');
-  const logPath = path.join(logFolder, 'smoke-' + name + '.log');
-  fs.writeFileSync(logPath, output);
-  const lines = output.split(/\r?\n/);
-  const failLines = lines.filter((line) => line.startsWith(FAIL_PREFIX)).map((line) => line.slice(FAIL_PREFIX.length));
-  return { failLines, lines, exitCode: result.status, timedOut: !!result.error, logPath };
-}
-
-/** Prints one smoke's report; returns whether it counts as a failure (a NEW failure or a crash). */
-function reportSmoke(name, { failLines, lines, exitCode, timedOut, logPath }) {
-  const knownStarts = knownFailures[name] || [];
-  const isKnown = (line) => knownStarts.some((start) => line.startsWith(start));
-  const newFails = failLines.filter((line) => !isKnown(line)),
-    knownFails = failLines.filter(isKnown),
-    noLongerFailing = knownStarts.filter((start) => !failLines.some((line) => line.startsWith(start)));
-  const crashed = timedOut || (exitCode !== 0 && !failLines.length);
-  if (crashed) {
-    console.log('CRASH smoke-' + name + (timedOut ? ' (timed out)' : ' (exit ' + exitCode + ')') + '  log: ' + logPath);
-    for (const line of lines.filter(Boolean).slice(-CRASH_TAIL_LINES)) console.log('   ' + line);
-  } else if (!failLines.length) console.log('ok    smoke-' + name);
-  else {
-    const counts = knownFails.length + ' known, ' + newFails.length + ' NEW';
-    console.log((newFails.length ? 'FAIL  ' : 'ok    ') + 'smoke-' + name + ' (' + counts + ')  log: ' + logPath);
+// ---- command line ----
+function readCommandLine(argumentList) {
+  const options = { lanes: RUN.lanesDefault, failedOnly: false, testsDir: path.join(__dirname, 'smokes'), names: [] };
+  for (let index = 0; index < argumentList.length; index++) {
+    const argument = argumentList[index];
+    if (argument === '--failed') options.failedOnly = true;
+    else if (argument === '--update-looks')
+      process.env.SMOKES_UPDATE_LOOKS = '1'; // read by tools/smokes/lib/looks.js
+    else if (argument === '--lanes') options.lanes = Math.max(1, parseInt(argumentList[++index], 10) || 1);
+    else if (argument === '--tests-dir') options.testsDir = path.resolve(argumentList[++index]);
+    else options.names.push(argument.replace(/\\/g, '/').replace(/\.js$/, ''));
   }
-  for (const line of newFails) console.log('   NEW    ' + line);
-  if (verbose) for (const line of knownFails) console.log('   known  ' + line);
-  for (const start of noLongerFailing) console.log('   baseline entry no longer fails, remove it: ' + start);
-  return crashed || newFails.length > 0;
+  return options;
 }
 
-let badSmokes = 0;
-for (const name of smokeNames) if (reportSmoke(name, runSmoke(name))) badSmokes++;
-console.log(
-  badSmokes
-    ? 'run-smokes: ' + badSmokes + ' of ' + smokeNames.length + ' smoke(s) with NEW failures or crashes'
-    : 'run-smokes: no new failures (' + smokeNames.length + ' smoke(s))'
-);
-process.exit(badSmokes ? 1 : 0);
+// ---- finding tests ----
+function listTestNames(testsDir, folder = '') {
+  const names = [];
+  for (const entry of fs.readdirSync(path.join(testsDir, folder), { withFileTypes: true })) {
+    const relative = folder ? folder + '/' + entry.name : entry.name;
+    if (entry.isDirectory() && !RUN.notTestFolders.includes(relative)) names.push(...listTestNames(testsDir, relative));
+    else if (entry.isFile() && entry.name.endsWith('.js')) names.push(relative.slice(0, -3));
+  }
+  return names.sort();
+}
+
+const lastRunPath = (testsDir) => path.join(repoRoot, 'tools', 'cache', path.basename(testsDir) + '-last-run.json');
+
+/** The test names to run, or an error message. */
+function chooseTests(options) {
+  const allNames = listTestNames(options.testsDir);
+  if (options.failedOnly) {
+    const lastRun = fs.existsSync(lastRunPath(options.testsDir))
+      ? JSON.parse(fs.readFileSync(lastRunPath(options.testsDir), 'utf8'))
+      : { failed: [] };
+    return { names: lastRun.failed.filter((name) => allNames.includes(name)) };
+  }
+  if (!options.names.length) return { names: allNames };
+  const chosen = new Set();
+  for (const requested of options.names) {
+    const matches = allNames.filter((name) => name === requested || name.startsWith(requested + '/'));
+    if (!matches.length) return { error: 'no test or folder named ' + requested + ' under ' + options.testsDir };
+    matches.forEach((name) => chosen.add(name));
+  }
+  return { names: [...chosen] };
+}
+
+// ---- running one test ----
+const isGameUrl = (address) => address.startsWith(GAME_ORIGIN) || address.startsWith('file:');
+
+/** Collects everything the page reports that counts as a failure. */
+function watchForPageProblems(page) {
+  const problems = [];
+  page.on('pageerror', (error) => problems.push('page error: ' + error.message));
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return;
+    const source = (message.location() && message.location().url) || '';
+    if (source && !isGameUrl(source)) return; // an aborted request to another origin
+    problems.push('console error: ' + message.text().slice(0, 200));
+  });
+  page.on('requestfailed', (request) => {
+    if (isGameUrl(request.url())) problems.push('request failed: ' + request.url());
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400 && isGameUrl(response.url()))
+      problems.push('HTTP ' + response.status() + ': ' + response.url());
+  });
+  return problems;
+}
+
+function withTimeLimit(promise, limitMs, what) {
+  let timer;
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(what + ' timed out after ' + limitMs / 1000 + ' s')), limitMs);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
+/** Runs one test in its own context; resolves to { name, passed, reason, detail, seconds }. */
+async function runTest(browser, readCached, testsDir, name) {
+  const startedAt = Date.now();
+  const result = { name, passed: false, reason: '', detail: '' };
+  let context;
+  try {
+    const test = require(path.join(testsDir, name + '.js'));
+    if (typeof test.run !== 'function') throw new Error('the test file exports no run(page)');
+    context = await browser.newContext({ viewport: RUN.viewport, deviceScaleFactor: 1 });
+    if (test.origin !== 'file') await serveRepo(context, readCached);
+    const page = await context.newPage();
+    const problems = watchForPageProblems(page);
+    await bootGame(page, test.origin, repoRoot);
+    await withTimeLimit(test.run(page), RUN.testTimeLimitMs, 'the test');
+    if (problems.length) throw new Error(problems.join('\n'));
+    result.passed = true;
+  } catch (error) {
+    result.reason = String((error && error.message) || error).split('\n')[0];
+    result.detail = String((error && error.stack) || error);
+  }
+  if (context) await context.close().catch(() => {});
+  result.seconds = (Date.now() - startedAt) / 1000;
+  return result;
+}
+
+/** Runs the names through the given number of lanes; results in the names' order. */
+async function runInLanes(names, laneCount, runOne) {
+  const results = new Array(names.length);
+  let nextIndex = 0;
+  const lane = async () => {
+    while (nextIndex < names.length) {
+      const index = nextIndex++;
+      results[index] = await runOne(names[index]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(laneCount, names.length) }, lane));
+  return results;
+}
+
+// ---- report ----
+function report(results, testsDir, seconds) {
+  const failed = results.filter((result) => !result.passed);
+  for (const result of failed) console.log('FAIL  ' + result.name + '  ' + result.reason);
+  const slowest = results.reduce((top, result) => (result.seconds > top.seconds ? result : top), { seconds: 0 });
+  console.log(
+    'passed ' +
+      (results.length - failed.length) +
+      ' / ' +
+      results.length +
+      ' in ' +
+      seconds.toFixed(1) +
+      ' s' +
+      (slowest.name ? ' (slowest ' + slowest.name + ' ' + slowest.seconds.toFixed(1) + ' s)' : '')
+  );
+  fs.mkdirSync(path.dirname(lastRunPath(testsDir)), { recursive: true });
+  fs.writeFileSync(lastRunPath(testsDir), JSON.stringify({ failed: failed.map((result) => result.name) }, null, 1));
+  if (!failed.length) return;
+  const logPath = path.join(os.tmpdir(), 'pokeswarm-smoke-logs', 'last-run-failures.txt');
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.writeFileSync(logPath, failed.map((result) => '== ' + result.name + '\n' + result.detail + '\n').join('\n'));
+  console.log('full errors: ' + logPath);
+}
+
+async function main() {
+  const options = readCommandLine(process.argv.slice(2));
+  const chosen = chooseTests(options);
+  if (chosen.error) {
+    console.log(chosen.error);
+    process.exit(1);
+  }
+  if (!chosen.names.length) {
+    console.log(options.failedOnly ? 'no failures recorded in the last run' : 'no tests found');
+    return;
+  }
+  const isSerial = (name) => require(path.join(options.testsDir, name + '.js')).serial === true;
+  const parallelNames = chosen.names.filter((name) => !isSerial(name));
+  const serialNames = chosen.names.filter(isSerial);
+  const startedAt = Date.now();
+  const browser = await launchBrowser();
+  const readCached = createFileCache(repoRoot);
+  const runOne = (name) => runTest(browser, readCached, options.testsDir, name);
+  const results = [
+    ...(await runInLanes(parallelNames, options.lanes, runOne)),
+    ...(await runInLanes(serialNames, 1, runOne)),
+  ];
+  await browser.close();
+  report(results, options.testsDir, (Date.now() - startedAt) / 1000);
+  const contactSheetPath = writeContactSheet();
+  if (contactSheetPath) console.log('looks to approve: ' + contactSheetPath);
+  process.exitCode = results.every((result) => result.passed) ? 0 : 1;
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
