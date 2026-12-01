@@ -297,4 +297,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Tests: check.js behavior guard (no looks in the folder, the moved code gone from its old homes; bites on HEAD~);
   smoke-ui askFlow adds the mouse-mode ask and the identity check. Six smokes pass; smoke-ui only its 16 known.
 - Raised: a script smoke runner with a known-failures baseline would replace most harness-runner spawns (~19k tokens).
-- Stopped at: #186 in Needs Playtest; #182 waits on Jess's word.
+- Stopped at: #186 closed (Jess's feel test passed). #182 stays open: plan-checker has not had its real run yet.

@@ -4,11 +4,11 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
 
 ## START HERE
-#186 (126a) built, in Needs Playtest: js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the
-old homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Jess feel-tests the four menu cursors (Shop,
-Inventory, Keep or Sell, Team menu) and any confirm dialog, then closes #186. #182 (plan-checker) had its first real
-run on 126a: close on Jess's word. Next #126 slice: the tooltip piece (#102, #158) or another screen's cursor onto
-MenuCursor. Proposed: tools/run-smokes.js with a known-failures baseline instead of spawning harness-runner per run.
+#186 (126a) closed (feel test passed): js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the
+old homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Next: tools/run-smokes.js (known-failures
+baseline; smokes run by script, harness-runner only to diagnose; Jess agreed). #182 stays open: plan-checker has not
+had its real run yet, so run it on the next plan. Then the next #126 slice: the tooltip piece (#102, #158) or another
+screen's cursor onto MenuCursor.
 #129 run 1 filed #187 to #204 (grill each at pickup). Still untriaged: #183 #184 #185 #203.
 
 ## Watch
