@@ -117,3 +117,6 @@ loses it (the team falls). Run 3 ends through the crash path. Checks:
   trace uses (horde: pokemonType; pickup: pickup; shops: shop).
 - **Harnesses:** five Node harnesses now load simbus.js (catch.js, candy.js, shops.js, events.js emit); the
   shop-screens wiring regex and one shops mutation follow the new lines.
+- **After the read (2026-11-30):** member:faint carries byClass (wild, elite, uber elite, gym leader; each enemy class's
+  foeClass getter; old gym bodies read gym leader). A reroll emits card:offer with reroll: true from run-ui.js (the
+  reroll lives there). The damage-by-minute table holds an ended run at its end-of-run totals and counts runs still going.

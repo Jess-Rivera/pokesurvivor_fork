@@ -266,3 +266,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   kinds, gym rows for both sides, end reason, payout); tools/telemetry-dashboard.js writes out/telemetry/dashboard.html;
   run-pace-summary.js retired; out/ no longer ignored. smoke-run-trace (3 runs, every event) passes; check.js passes.
 - Open: #166 closes after Jess saves two real runs and we read the dashboard. A faint by a leader's move or a DoT tick has no attacker.
+
+## 2026-11-30 (home, Claude Code, late): #166 read and closed
+- Changed: faint rows carry byClass (a foeClass getter on WildEntity, Elite, UberElite, GymLeader; old gym bodies read
+  gym leader); dashboard shows "Name (class)"; damage-by-minute holds an ended run at its end-of-run totals with a
+  running column; a reroll emits card:offer (reroll: true). smoke-run-trace and elite-class-harness updated; pass.
+- Read: run 3 (52 min, 8 gyms, fell to a wild Gengar): 239 PokeCoins/min, Silver piles up late, fire 88% of damage.
+- Filed: #183 (keep both held items), #184 (dodge at Speed +6), #185 (HP at run level 100+, balance).
+- Stopped at: #166 closed; the branch waits for Jess's merge.
+

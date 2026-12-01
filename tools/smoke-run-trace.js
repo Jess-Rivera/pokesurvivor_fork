@@ -81,7 +81,14 @@ async function startRun(page) {
     window.__keep = setInterval(() => {
       const pl = G.Game.player;
       if (pl && !pl.dead && !window.__noHeal) pl.hp = pl.maxHp;
-      const card = G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
+      const cardsOpen = G.UI.isOpen('scr-levelup');
+      // one reroll first when the step asks for it (its new hand must be an offer row too)
+      if (cardsOpen && window.__rerollOnce) {
+        window.__rerollOnce = false;
+        document.getElementById('lvl-reroll').click();
+        return;
+      }
+      const card = cardsOpen && document.querySelector('#cards .card');
       if (card) card.click();
     }, 30);
   });
@@ -139,8 +146,11 @@ async function runOne(page) {
     window.__noHeal = false;
   });
 
-  // a level and its cards (the keep loop takes the first card)
-  await page.evaluate(() => G.Game.grantLevels(1));
+  // a level and its cards: one reroll, then the keep loop takes the first card
+  await page.evaluate(() => {
+    window.__rerollOnce = true;
+    G.Game.grantLevels(1);
+  });
   await page.waitForFunction(() => G.Debug.runTrace.runs.slice(-1)[0].rows.some((r) => r.kind === 'card:pick'), null, {
     timeout: 8000,
   });
@@ -251,6 +261,17 @@ async function runOne(page) {
   ok(
     faint && faint.byName === 'Onix' && faint.byClass === 'elite',
     'the faint row names the attacker and its class (' + JSON.stringify(faint && [faint.byName, faint.byClass]) + ')'
+  );
+  ok(
+    events(rows, 'card:offer').some((r) => r.reroll),
+    'a reroll records its new hand as an offer'
+  );
+  const offered = new Map();
+  for (const r of events(rows, 'card:offer'))
+    for (const key of r.options) offered.set(key, (offered.get(key) || 0) + 1);
+  ok(
+    events(rows, 'card:pick').every((r) => (offered.get(r.key) || 0) >= 1),
+    'every picked card was in an offer row'
   );
   const offer = events(rows, 'card:offer')[0];
   ok(offer && offer.options.length >= 1, 'the card offer lists its options (' + (offer && offer.options.length) + ')');

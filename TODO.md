@@ -13,11 +13,10 @@ Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; s
 agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
 
 ## Next (branch feature/166-run-telemetry; Jess 2026-11-30)
-0. #166 BUILT: Jess plays two real runs on dev.html?dev, saves each (G.Debug.runTrace('save')) into out/telemetry/,
-   runs node tools/telemetry-dashboard.js, commits; we read the dashboard together, then #166 closes and the branch
-   merges. #182 (plan-checker agent) is ready. #142, #143, #177, #178 wait for a later evolution branch (item 3).
+0. #166 closed 2026-11-30: Jess merges feature/166-run-telemetry into main. Triage the new #183 (keep both held
+   items), #184 (dodge at Speed +6), #185 (HP at run level 100+); run 3's Silver pile feeds #131. #182 (plan-checker agent) is ready. #142, #143, #177, #178 wait for a later evolution branch (item 3).
    #174 shiny catches and #175 manual aim are ready and need slice openings. #179 Items Bag grid filed (ready).
-   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #166 #174 #175. Blocked on an
+   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #174 #175. Blocked on an
    owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
