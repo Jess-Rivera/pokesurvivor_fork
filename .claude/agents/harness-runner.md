@@ -14,7 +14,7 @@ What to run:
 - A named harness: `node docs/proposals/<name>-harness.js`. Smokes: `node tools/run-smokes.js <names or groups>`
   (#205; it marks each failure known or NEW and prints its log path). Read a smoke's log only to diagnose a NEW
   failure or a crash, which is what you are usually spawned for now (the lead runs the script itself otherwise).
-- Never run tools/smoke-newcombat.js (flaky and slow) unless the task names it. Never run *-mutate.js unless asked
+- Never run *-mutate.js unless asked
   (slow, and meaningless while any harness is red).
 
 Known failures: tools/smoke-known-failures.json (run-smokes.js reads it); never guess them from memory.

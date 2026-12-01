@@ -6,31 +6,50 @@ const SETUP = Object.freeze({
   testPokemonDex: 7, // Squirtle: a plain one-Pokemon team
   frameCountForClock: 10, // frames to watch when asking whether the run clock moves
   waitLimitMs: 5000,
+  pollMs: 16, // about one frame
 });
 
-/** Starts a run with a one-Pokemon team, no wild spawns, and a player that cannot faint. */
-async function startTestRun(page) {
-  await page.evaluate((dex) => {
+/** Starts a run with no wild spawns. Options: team (dex numbers, slot 1 first; default one Squirtle) and keepAlive
+ *  (default true: the player on the field cannot faint; false for tests that faint it). */
+async function startTestRun(page, { team = [SETUP.testPokemonDex], keepAlive = true } = {}) {
+  await page.evaluate((dexList) => {
     const save = G.DB.save;
-    save.team = [{ dex, shiny: false }, null, null, null, null, null];
-    save.partner = dex;
+    save.team = [...dexList.map((dex) => ({ dex, shiny: false })), ...Array(6 - dexList.length).fill(null)];
+    save.partner = dexList[0]; // slot 1 mirrors the partner (db.js normalizeTeam)
     save.partnerShiny = false;
     G.Game.startRun();
-  }, SETUP.testPokemonDex);
+  }, team);
   await page.waitForFunction(() => G.Game.player && G.Game.state === 'playing', null, { timeout: SETUP.waitLimitMs });
-  await page.evaluate(() => {
+  await page.evaluate((keepPlayerAlive) => {
     G.Spawner.update = () => {}; // this page only: no wild spawns
     G.EnemyMgr.clear();
+    if (!keepPlayerAlive) return;
     setInterval(() => {
       const player = G.Game.player;
       if (player && !player.dead) player.hp = player.maxHp; // nothing ends the run mid-test
     }, 50);
+  }, keepAlive);
+}
+
+/** Waits until a function evaluated in the page returns true; on timeout the reason quotes the condition. */
+function waitUntil(page, condition, argument, limitMs = SETUP.waitLimitMs) {
+  return page.waitForFunction(condition, argument, { timeout: limitMs }).catch(() => {
+    throw new Error('waited ' + limitMs / 1000 + ' s for: ' + condition.toString().replace(/\s+/g, ' '));
   });
 }
 
-/** Waits until a function evaluated in the page returns true. */
-function waitUntil(page, condition, argument) {
-  return page.waitForFunction(condition, argument, { timeout: SETUP.waitLimitMs });
+/** Reads a value from Node about once a frame until isDone(value) holds; returns that value. On timeout the reason
+ *  names what was awaited and the last value read. For values that need several page reads or Node-side logic. */
+async function pollUntil(page, read, isDone, what, limitMs = SETUP.waitLimitMs) {
+  const giveUpAt = Date.now() + limitMs;
+  let value = await read();
+  while (!isDone(value)) {
+    if (Date.now() > giveUpAt)
+      throw new Error('waited ' + limitMs / 1000 + ' s for ' + what + ', last read ' + JSON.stringify(value));
+    await page.waitForTimeout(SETUP.pollMs);
+    value = await read();
+  }
+  return value;
 }
 
 /** Whether the run clock (G.Log.t) moves over the next few frames. */
@@ -51,4 +70,4 @@ function readPauseView(page) {
   }));
 }
 
-module.exports = { startTestRun, waitUntil, runClockMoves, readPauseView };
+module.exports = { startTestRun, waitUntil, pollUntil, runClockMoves, readPauseView };

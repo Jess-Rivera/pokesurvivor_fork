@@ -342,3 +342,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Beyond the plan: hideTooltip(anchor) closes only that anchor's (the cursor cancelled a waiting mouse tooltip).
 - Found: most smoke failures were the tests, not the game; smoke-ui is 3,430 lines and far too slow: #213 filed,
   #102's own checks trimmed (one tooltipFlow, no small-window reruns). Jess's feel test passed; #102 closed.
+
+## 2026-12-01 (home, Claude Code): #213 smoke rebuild opened, runner built, 10 smokes migrated
+- Changed: #213 widened to the whole smoke system. tools/run-smokes.js is the new runner (one Chromium, a fresh context
+  per test, 6 lanes, files served from memory, --failed, look tests with a contact sheet) with its self-test; the old
+  runner is tools/run-old-smokes.js. 62 tests replace 10 old smokes (27 s); berry slot buying moved to items-f3d3-harness.
+- Decided: the four rules, tests only test game functionality, no known failures (decision 2026-12-01-213-smoke-tests-
+  four-rules); smoke-newcombat and smoke-move-review deleted; no plan-checker on small or tools-only plans.
+- Fixed: dev.html preloads the game font over http only (the file:// CORS error on every boot). Stopped at: run-trace.

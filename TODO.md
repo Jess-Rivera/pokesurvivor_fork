@@ -10,12 +10,13 @@ node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a
 
 ## Workflow (Jess 2026-11-30)
 Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker, architecture-scout
-(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path, the issue number and
-the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
+(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
+2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. #213: split tools/smoke-ui.js,
-   first a flow filter so one flow runs alone (the smokes are far too slow). Then #209 toasts (look at Base UI's toast
+0. #213 smoke rebuild (mid-slice, STATE.md START HERE): migrate run-trace, pause-inventory, evolve, hud-overlay,
+   pause-menu, then ui; review the harnesses and check.js; delete the old runner; mutation pass; Jess reviews the
+   ledger deletes. Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
    Triage #183 #184 #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid
@@ -34,7 +35,7 @@ the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui
    labels, #29 to Accepted, #72 closed: no touch).
 5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
 6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
-   PARKED; Kanto T6 rolls no hordes;  js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist; the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
+   PARKED; Kanto T6 rolls no hordes;  js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist (#213 fixes it in passing).
 7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)

@@ -12,7 +12,7 @@ const fs = require('fs'),
 
 const SMOKE_GROUPS = {
   // the screens the menu cursor and the confirm dialog touch (#186)
-  menus: ['ui', 'team-menu-keys', 'keep-sell', 'berry-slots', 'evolve', 'catch-detail', 'pause-menu'],
+  menus: ['ui', 'evolve', 'pause-menu'],
 };
 const SMOKE_TIMEOUT_MS = 10 * 60 * 1000;
 const CRASH_TAIL_LINES = 8;

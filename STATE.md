@@ -1,19 +1,21 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
+Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
 
 ## START HERE
-Tooltips (G.Lib.TooltipLayer, G.Lib.Tooltip) are merged into feature/126-ui-work-2. Next: #213 (split smoke-ui.js; first a flow filter so one flow runs alone: the smokes
-are far too slow, Jess 2026-12-01), then #209 toasts. Smokes: `node tools/run-smokes.js <names>` alone, never beside
-check.js. Untriaged: #183 #184 #185 #203.
+#213 smoke rebuild, mid-slice. New runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 62 tests,
+all green in about 27 s. 10 old smokes migrated, newcombat and move-review deleted; left: run-trace, pause-inventory, evolve, hud-overlay, pause-menu,
+ui (its 16 known failures). Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (with
+fill-ledger.js there), write tests under tools/smokes/<area>/, shared steps in tools/smokes/lib/, run green, delete the
+old file and its run-old-smokes.js group entry. Rules: decision 2026-12-01-213-smoke-tests-four-rules. Old smokes
+still run by `node tools/run-old-smokes.js <name>`. Then #209 toasts. Untriaged: #183 #184 #185 #203.
 
 ## Watch
-- Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again
-  (CursorTip's cleanup on the mode switch). Not seen in Jess's feel test; smoke dropped it.
+- Deletions waiting for Jess's review at the #213 close: the ledger's delete rows (leader overlay frame count and quiet
+  pause, Brock's gym run, two berry rules, all of smoke-move-review).
+- Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again.
 - The top bar's data-tip buttons are all hidden by css/bw-menu.css ("live in Settings").
-- smoke-known-failures.json: smoke-ui's runs print "baseline entry no longer fails" for several shop entries; some
-  look flaky (the local server drops requests: ERR_NO_BUFFER_SPACE). #213 sorts them.
 - Run trace: a faint's attacker is unknown for a leader's move or a burn or poison tick (no attacker passed to hurt).
 - Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal,
   Feebas Beauty; time lines (#101).

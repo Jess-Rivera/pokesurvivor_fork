@@ -6,24 +6,24 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 
 | Smoke | Lines | Checks | Status |
 |---|---|---|---|
-| `smoke-berry-slots.js` | 173 | 15 | not started |
-| `smoke-catch-detail.js` | 199 | 19 | not started |
+| `smoke-berry-slots.js` | 173 | 15 | done: 7 kept, 4 rewritten, 2 folded, 2 deleted |
+| `smoke-catch-detail.js` | 199 | 19 | done: 16 kept, 2 rewritten, 1 folded, 0 deleted |
 | `smoke-evolve.js` | 500 | 52 | not started |
-| `smoke-gym.js` | 238 | 15 | not started |
+| `smoke-gym.js` | 238 | 15 | done: 9 kept, 3 rewritten, 3 folded, 0 deleted |
 | `smoke-hud-overlay.js` | 1471 | 156 | not started |
-| `smoke-keep-sell.js` | 335 | 42 | not started |
-| `smoke-leader-overlay.js` | 140 | 8 | not started |
-| `smoke-move-review.js` | 326 | 23 | not started |
+| `smoke-keep-sell.js` | 335 | 42 | done: 38 kept, 1 rewritten, 3 folded, 0 deleted |
+| `smoke-leader-overlay.js` | 140 | 8 | done: 1 kept, 3 rewritten, 2 folded, 2 deleted |
+| `smoke-move-review.js` | 326 | 23 | done: 0 kept, 0 rewritten, 0 folded, 23 deleted |
 | `smoke-newcombat.js` | 661 | 44 | deleted whole (Jess, 2026-12-01) |
 | `smoke-pause-inventory.js` | 486 | 57 | not started |
 | `smoke-pause-menu.js` | 1754 | 205 | not started |
 | `smoke-pause.js` | 123 | 13 | done: 3 kept, 8 rewritten, 2 folded, 0 deleted |
 | `smoke-run-trace.js` | 470 | 46 | not started |
-| `smoke-status-fx.js` | 291 | 18 | not started |
-| `smoke-team-menu-keys.js` | 135 | 8 | not started |
-| `smoke-team.js` | 334 | 35 | not started |
+| `smoke-status-fx.js` | 291 | 18 | done: 15 kept, 2 rewritten, 1 folded, 0 deleted |
+| `smoke-team-menu-keys.js` | 135 | 8 | done: 3 kept, 4 rewritten, 1 folded, 0 deleted |
+| `smoke-team.js` | 334 | 35 | done: 32 kept, 2 rewritten, 1 folded, 0 deleted |
 | `smoke-ui.js` | 3431 | 186 | not started |
-| `smoke-upgrade-popup.js` | 316 | 34 | not started |
+| `smoke-upgrade-popup.js` | 316 | 34 | done: 28 kept, 5 rewritten, 1 folded, 0 deleted |
 | **Total** | | **976** | |
 
 ## Harnesses (stay in docs/, run by check.js)
@@ -126,45 +126,47 @@ Reviewed whole per file against the four rules; any check cut is named in the no
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 55 | old save without berrySlots reads as 1 slot | | |
-| 2 | 77 | the Berry Pocket lights 1 of its 4 squares | | |
-| 3 | 78 | its Buy offers slot 2 at its price ([x]) | | |
-| 4 | 86 | confirm names the 9,000 price | | |
-| 5 | 88 | cancel spends nothing and keeps 1 slot | | |
-| 6 | 103 | buying slot 2 spends 9,000 and saves 2 slots | | |
-| 7 | 108 | the Berry Pocket lights 2 squares | | |
-| 8 | 109 | slot 3 is next at its price but unaffordable (refuses) at 1,000 ([x]) | | |
-| 9 | 132 | too few coins refuses | | |
-| 10 | 133 | slot 3 costs 23,000 | | |
-| 11 | 134 | slot 4 costs 60,000 and comes only after slot 3 | | |
-| 12 | 135 | nothing past 4 slots | | |
-| 13 | 136 | berry slot prices are the team item slot prices | | |
-| 14 | 161 | a 3-slot run holds 3 berries and refuses a 4th | | |
-| 15 | 163 | no page errors[x]: [x] / [x] | | |
+| 1 | 55 | old save without berrySlots reads as 1 slot | fold | shop/berry-pocket-buy starts from an old save (1 square lit); ground-items-harness section 7 checks berrySlots({}) is 1 |
+| 2 | 77 | the Berry Pocket lights 1 of its 4 squares | keep | shop/berry-pocket-buy |
+| 3 | 78 | its Buy offers slot 2 at its price ([x]) | keep | shop/berry-pocket-buy |
+| 4 | 86 | confirm names the 9,000 price | keep | shop/berry-pocket-buy |
+| 5 | 88 | cancel spends nothing and keeps 1 slot | keep | shop/berry-pocket-cancel |
+| 6 | 103 | buying slot 2 spends 9,000 and saves 2 slots | keep | shop/berry-pocket-buy (exact coins 1000 and berrySlots 2) |
+| 7 | 108 | the Berry Pocket lights 2 squares | keep | shop/berry-pocket-buy |
+| 8 | 109 | slot 3 is next at its price but unaffordable (refuses) at 1,000 ([x]) | keep | shop/berry-pocket-buy |
+| 9 | 132 | too few coins refuses | rewrite | moved to items-f3d3-harness section 4 (pure rule, no browser needed) |
+| 10 | 133 | slot 3 costs 23,000 | rewrite | moved to items-f3d3-harness section 4 |
+| 11 | 134 | slot 4 costs 60,000 and comes only after slot 3 | rewrite | moved to items-f3d3-harness section 4 |
+| 12 | 135 | nothing past 4 slots | rewrite | moved to items-f3d3-harness section 4 |
+| 13 | 136 | berry slot prices are the team item slot prices | delete | rule 1: berrySlotPrice is defined as G.Items.slotPrice, so the check cannot fail; the exact prices are checked in section 4 |
+| 14 | 161 | a 3-slot run holds 3 berries and refuses a 4th | delete | rule 4: duplicate of ground-items-harness section 7 (canTake refuses a full bag and a duplicate, reading save.berrySlots) |
+| 15 | 163 | no page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
 
 ## smoke-catch-detail.js
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 71 | the catch screen opens | | |
-| 2 | 104 | no side panel before anything is hovered | | |
-| 3 | 105 | one face per owned Eevee | | |
-| 4 | 111 | hovering a face previews its panel on the right | | |
-| 5 | 113 | no tooltip shows on a face, even past the Tooltip Delay | | |
-| 6 | 118 | leaving the face takes the preview away | | |
-| 7 | 125 | a click pins the face: its panel stays | | |
-| 8 | 129 | hovering another face previews it over the pin | | |
-| 9 | 133 | leaving it brings the pinned panel back | | |
-| 10 | 135 | the owned panel names its nature and ability | | |
-| 11 | 145 | the lock mark switches the copy in the save | | |
-| 12 | 151 | Hex flips catchHex only | | |
-| 13 | 160 | Esc unpins the face | | |
-| 14 | 161 | that Esc does not ask to let go | | |
-| 15 | 168 | Detail is remembered on this device | | |
-| 16 | 169 | Detail shows the wild copy: its own nature and ability | | |
-| 17 | 173 | the wild copy is not one of the owned ones | | |
-| 18 | 188 | Left from the belts reaches Detail and the wild panel | | |
-| 19 | 190 | no page errors[x]: [x] / [x] | | |
+| 1 | 71 | the catch screen opens | keep | catch/opens-with-owned-faces |
+| 2 | 104 | no side panel before anything is hovered | keep | catch/opens-with-owned-faces (exact: both panels null) |
+| 3 | 105 | one face per owned Eevee | keep | catch/opens-with-owned-faces |
+| 4 | 111 | hovering a face previews its panel on the right | keep | catch/hover-previews-face |
+| 5 | 113 | no tooltip shows on a face, even past the Tooltip Delay | keep | catch/hover-previews-face |
+| 6 | 118 | leaving the face takes the preview away | keep | catch/hover-previews-face |
+| 7 | 125 | a click pins the face: its panel stays | keep | catch/click-pins-face (lib/catch.js pinFirstFace) |
+| 8 | 129 | hovering another face previews it over the pin | keep | catch/click-pins-face |
+| 9 | 133 | leaving it brings the pinned panel back | keep | catch/click-pins-face |
+| 10 | 135 | the owned panel names its nature and ability | keep | catch/click-pins-face |
+| 11 | 145 | the lock mark switches the copy in the save | keep | catch/lock-mark-saves |
+| 12 | 151 | Hex flips catchHex only | keep | catch/hex-flips-own-setting |
+| 13 | 160 | Esc unpins the face | keep | catch/escape-unpins-first |
+| 14 | 161 | that Esc does not ask to let go | rewrite | catch/escape-unpins-first: reads scr-ask only (the old check also matched two selectors that no longer exist) |
+| 15 | 168 | Detail is remembered on this device | keep | catch/detail-shows-wild-copy |
+| 16 | 169 | Detail shows the wild copy: its own nature and ability | keep | catch/detail-shows-wild-copy |
+| 17 | 173 | the wild copy is not one of the owned ones | keep | catch/detail-shows-wild-copy |
+| 18 | 188 | Left from the belts reaches Detail and the wild panel | rewrite | catch/keys-left-to-detail: exact path, Left from the belts lands on detail, Enter turns it on, Left goes on to catch-wild-hex (was any toggle with the cursor, after four blind presses) |
+| 19 | 190 | no page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error (the old check let font and net errors through) |
+
+The [shot folder] option is dropped; a look test can replace it if Jess wants one.
 
 ## smoke-evolve.js
 
@@ -227,21 +229,23 @@ Reviewed whole per file against the four rules; any check cut is named in the no
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 79 | [x]: G.Debug.gym([x]) opens this gym, level [x] | | |
-| 2 | 115 | [x]: [x] is in the arena, [x] HP | | |
-| 3 | 120 | [x]: body is [x]a Player entity[x]the old wild body | | |
-| 4 | 136 | [x]: the leader casts and your own moves hurt it | | |
-| 5 | 142 | [x]: the first hit starts the enrage clock ([x] s)[x]: the first hit engages it, and it never enrages (none authored) | | |
-| 6 | 185 | [x]: the arena is won and no leader is left | | |
-| 7 | 186 | [x]: one badge, [x] | | |
-| 8 | 187 | [x]: one link | | |
-| 9 | 188 | [x]: the badge pays one level | | |
-| 10 | 197 | [x]: one kill and one boss on your record | | |
-| 11 | 201 | [x]: the leader paid its EVs | | |
-| 12 | 202 | [x]: the win banks one Exp Candy (loop 1, one roll) | | |
-| 13 | 213 | [x]: back on the map, gym counted beaten ([x]) | | |
-| 14 | 217 | [x]: no console or page errors[x] [x] [x] | | |
-| 15 | 232 | threw: [x] | | |
+| 1 | 79 | [x]: G.Debug.gym([x]) opens this gym, level [x] | fold | lib/gym.js openGym (exact leader and badge for gyms 2 and 3) |
+| 2 | 115 | [x]: [x] is in the arena, [x] HP | rewrite | gym/misty-fight, gym/surge-fight: exact view (has its gym, boss bar shows) |
+| 3 | 120 | [x]: body is [x]a Player entity[x]the old wild body | keep | gym/misty-fight (Player entity), gym/surge-fight (old wild body) |
+| 4 | 136 | [x]: the leader casts and your own moves hurt it | keep | gym/misty-fight, gym/surge-fight |
+| 5 | 142 | [x]: the first hit starts the enrage clock ([x] s)[x]: the first hit engages it, and it never enrages (none authored) | rewrite | gym/misty-fight, gym/surge-fight: exact engaged, enrages and clock state (none or running) |
+| 6 | 185 | [x]: the arena is won and no leader is left | keep | gym/misty-win, gym/surge-win |
+| 7 | 186 | [x]: one badge, [x] | keep | gym/misty-win, gym/surge-win (exact badge list) |
+| 8 | 187 | [x]: one link | keep | gym/misty-win, gym/surge-win |
+| 9 | 188 | [x]: the badge pays one level | keep | gym/misty-win, gym/surge-win |
+| 10 | 197 | [x]: one kill and one boss on your record | keep | gym/misty-win, gym/surge-win |
+| 11 | 201 | [x]: the leader paid its EVs | rewrite | gym/misty-win, gym/surge-win: exact, the bank grows by G.Copies.killEvs(leader) per stat (was any increase) |
+| 12 | 202 | [x]: the win banks one Exp Candy (loop 1, one roll) | keep | gym/misty-win, gym/surge-win |
+| 13 | 213 | [x]: back on the map, gym counted beaten ([x]) | keep | gym/misty-win, gym/surge-win |
+| 14 | 217 | [x]: no console or page errors[x] [x] [x] | fold | the runner fails every test on any page or console error |
+| 15 | 232 | threw: [x] | fold | the runner fails a test that throws, with its reason |
+
+Deleted: the whole Brock (gym 1) run. Rule 4: Brock is a G.GymLeader like Misty, so his fight and win walk the same code path; only his data differs, which gyms.js validate() and the gym harnesses cover. Rows 1 to 14 counted once for the three leaders.
 
 ## smoke-hud-overlay.js
 
@@ -408,89 +412,91 @@ Reviewed whole per file against the four rules; any check cut is named in the no
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 69 | the boxes leave three free places ([x]) | | |
-| 2 | 79 | a fall with no EVs offers Return Home | | |
-| 3 | 102 | the list opens after the results | | |
-| 4 | 103 | one row per held catch ([x]) | | |
-| 5 | 104 | the first three that fit start as Keep ([x]) | | |
-| 6 | 105 | nothing is placed before the answer; the save holds them | | |
-| 7 | 120 | the arrow keys reach the last row | | |
-| 8 | 124 | a fourth Keep with three free places is refused | | |
-| 9 | 125 | the refusal says why | | |
-| 10 | 131 | Make Room opens the Team menu | | |
-| 11 | 140 | leaving the Team menu returns to the list | | |
-| 12 | 141 | the counter shows the freed place ([x]) | | |
-| 13 | 142 | the marks are kept ([x]) | | |
-| 14 | 148 | Pidgey can be kept with the freed place ([x]) | | |
-| 15 | 156 | Esc confirms and closes the list | | |
-| 16 | 157 | the box grows by the four Keeps ([x]) | | |
-| 17 | 158 | coins rise by exactly the sold Oddish price | | |
-| 18 | 159 | the save no longer holds the catches | | |
-| 19 | 160 | one notice with the totals: [x] | | |
-| 20 | 176 | on the next load the list does not come back | | |
-| 21 | 177 | the load sold every held catch at its price | | |
-| 22 | 178 | the load says what happened: [x] | | |
-| 23 | 208 | every held catch carries its own copy | | |
-| 24 | 235 | the list opens for the held Eevee and Growlithe | | |
-| 25 | 236 | the owned box shows every owned Eevee, the team one too ([x]) | | |
-| 26 | 240 | the owned box follows the selection to Growlithe | | |
-| 27 | 249 | Detail is remembered on this device | | |
-| 28 | 250 | Detail shows the selected row: the held Growlithe copy | | |
-| 29 | 254 | the held panel follows the row to Eevee | | |
-| 30 | 256 | the held panel names the catch nature and ability | | |
-| 31 | 276 | hovering a face previews its panel | | |
-| 32 | 282 | Enter on the face pins its panel | | |
-| 33 | 283 | the owned panel has Sell | | |
-| 34 | 297 | a locked copy is refused: [x] | | |
-| 35 | 299 | a team copy is refused: [x] | | |
-| 36 | 303 | Sell asks first | | |
-| 37 | 307 | Esc in the dialog closes only the dialog | | |
-| 38 | 308 | nothing was sold | | |
-| 39 | 315 | Sell sold the copy | | |
-| 40 | 316 | the sale frees a place for the Keeps ([x]) | | |
-| 41 | 323 | the owned box drops the sold copy | | |
-| 42 | 326 | no page errors[x]: [x] / [x] | | |
+| 1 | 69 | the boxes leave three free places ([x]) | fold | lib/keep-sell.js openListAfterFall fails unless the boxes leave the free places asked for |
+| 2 | 79 | a fall with no EVs offers Return Home | fold | lib/keep-sell.js openListAfterFall waits for Return Home on the results and clicks it |
+| 3 | 102 | the list opens after the results | keep | keep-sell/fall-opens-list |
+| 4 | 103 | one row per held catch ([x]) | keep | keep-sell/fall-opens-list |
+| 5 | 104 | the first three that fit start as Keep ([x]) | keep | keep-sell/fall-opens-list |
+| 6 | 105 | nothing is placed before the answer; the save holds them | keep | keep-sell/fall-opens-list |
+| 7 | 120 | the arrow keys reach the last row | keep | keep-sell/keep-past-free-refused |
+| 8 | 124 | a fourth Keep with three free places is refused | keep | keep-sell/keep-past-free-refused |
+| 9 | 125 | the refusal says why | keep | keep-sell/keep-past-free-refused |
+| 10 | 131 | Make Room opens the Team menu | keep | keep-sell/make-room-round-trip |
+| 11 | 140 | leaving the Team menu returns to the list | keep | keep-sell/make-room-round-trip |
+| 12 | 141 | the counter shows the freed place ([x]) | keep | keep-sell/make-room-round-trip |
+| 13 | 142 | the marks are kept ([x]) | keep | keep-sell/make-room-round-trip |
+| 14 | 148 | Pidgey can be kept with the freed place ([x]) | keep | keep-sell/make-room-round-trip |
+| 15 | 156 | Esc confirms and closes the list | keep | keep-sell/escape-confirms (own setup with four free places, so Pidgey is the one sold) |
+| 16 | 157 | the box grows by the four Keeps ([x]) | keep | keep-sell/escape-confirms (own setup with four free places, so Pidgey is the one sold) |
+| 17 | 158 | coins rise by exactly the sold Oddish price | rewrite | keep-sell/escape-confirms: the sold catch is Pidgey with four free places from the start (was Oddish after Make Room) |
+| 18 | 159 | the save no longer holds the catches | keep | keep-sell/escape-confirms (own setup with four free places, so Pidgey is the one sold) |
+| 19 | 160 | one notice with the totals: [x] | keep | keep-sell/escape-confirms (own setup with four free places, so Pidgey is the one sold) |
+| 20 | 176 | on the next load the list does not come back | keep | keep-sell/unanswered-sold-on-load |
+| 21 | 177 | the load sold every held catch at its price | keep | keep-sell/unanswered-sold-on-load |
+| 22 | 178 | the load says what happened: [x] | keep | keep-sell/unanswered-sold-on-load |
+| 23 | 208 | every held catch carries its own copy | keep | keep-sell/owned-box-follows-row |
+| 24 | 235 | the list opens for the held Eevee and Growlithe | keep | keep-sell/owned-box-follows-row |
+| 25 | 236 | the owned box shows every owned Eevee, the team one too ([x]) | keep | keep-sell/owned-box-follows-row |
+| 26 | 240 | the owned box follows the selection to Growlithe | keep | keep-sell/owned-box-follows-row |
+| 27 | 249 | Detail is remembered on this device | keep | keep-sell/detail-follows-row |
+| 28 | 250 | Detail shows the selected row: the held Growlithe copy | keep | keep-sell/detail-follows-row |
+| 29 | 254 | the held panel follows the row to Eevee | keep | keep-sell/detail-follows-row |
+| 30 | 256 | the held panel names the catch nature and ability | keep | keep-sell/detail-follows-row |
+| 31 | 276 | hovering a face previews its panel | keep | keep-sell/owned-face-pins |
+| 32 | 282 | Enter on the face pins its panel | keep | keep-sell/owned-face-pins |
+| 33 | 283 | the owned panel has Sell | keep | keep-sell/owned-face-pins |
+| 34 | 297 | a locked copy is refused: [x] | keep | keep-sell/sell-refusals |
+| 35 | 299 | a team copy is refused: [x] | keep | keep-sell/sell-refusals |
+| 36 | 303 | Sell asks first | keep | keep-sell/owned-sell |
+| 37 | 307 | Esc in the dialog closes only the dialog | keep | keep-sell/owned-sell |
+| 38 | 308 | nothing was sold | keep | keep-sell/owned-sell |
+| 39 | 315 | Sell sold the copy | keep | keep-sell/owned-sell |
+| 40 | 316 | the sale frees a place for the Keeps ([x]) | keep | keep-sell/owned-sell |
+| 41 | 323 | the owned box drops the sold copy | keep | keep-sell/owned-sell |
+| 42 | 326 | no page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error (the old check let font and net errors through) |
+
+The shot folder option is dropped. A wait for a refusal now waits for the toast text to change, so an earlier toast cannot satisfy it.
 
 ## smoke-leader-overlay.js
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 63 | G.Debug.gym(2) opens Misty | | |
-| 2 | 105 | the hitbox overlay is on | | |
-| 3 | 106 | she runs a plan: [x] | | |
-| 4 | 108 | the plan lines: [x] / | | |
-| 5 | 109 | a window bar per revealed move of yours ([x], ): [x] | | |
-| 6 | 113 | frames keep drawing with the overlay on: [x] in 6 s | | |
-| 7 | 124 | Escape freezes it with the overlay up (state [x]) | | |
-| 8 | 130 | no page or console errors[x]: [x] / [x] | | |
+| 1 | 63 | G.Debug.gym(2) opens Misty | fold | lib/gym.js openGym: every gym test fails unless G.Debug.gym(N) opens the expected leader and badge |
+| 2 | 105 | the hitbox overlay is on | keep | gym/leader-planner-overlay |
+| 3 | 106 | she runs a plan: [x] | rewrite | gym/leader-planner-overlay: exact, one plan line per plan step (was at least one step) |
+| 4 | 108 | the plan lines: [x] / | rewrite | gym/leader-planner-overlay: the status line names the plan's goal (was a format regex) |
+| 5 | 109 | a window bar per revealed move of yours ([x], ): [x] | rewrite | gym/leader-planner-overlay: exact bar list equals the revealed moves, and it waits for a reveal (the old check passed vacuously with none) |
+| 6 | 113 | frames keep drawing with the overlay on: [x] in 6 s | delete | rule 2: 120 frames in 6 s is a frame-rate floor with no exact answer; a frame-rate collapse is a feel problem Jess sees, and the GPU-flag perf checks own it |
+| 7 | 124 | Escape freezes it with the overlay up (state [x]) | delete | rule 4: duplicate of pause/quiet-pause-escape (the quiet pause freezes the clock); the overlay staying on is one flag nothing turns off |
+| 8 | 130 | no page or console errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
 
 ## smoke-move-review.js
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 119 | every batch move is listed ([x]) | | |
-| 2 | 123 | every move shows a review state | | |
-| 3 | 134 | [x]: waits for its ruling, no arena ([x]) | | |
-| 4 | 151 | [x]: casts in the arena with no error [x] | | |
-| 5 | 152 | [x]: its damage lands on the dummy ([x]) | | |
-| 6 | 168 | [x]: its pattern dropdown offers no "none" | | |
-| 7 | 181 | the server refuses to clear a pattern ([x]) | | |
-| 8 | 190 | the shape field is a dropdown of the grammar values ([x], ) | | |
-| 9 | 203 | radArc past its max is marked invalid | | |
-| 10 | 204 | Save refuses it and the batch file stays as it was | | |
-| 11 | 209 | [x] has no radArc field to range-check | | |
-| 12 | 218 | preview: [x] is [x] in the arena before any Save, batch file untouched | | |
-| 13 | 233 | pattern [x] to [x]: the shape fields and the proposal follow it, marked not saved | | |
-| 14 | 239 | the arena plays the new pattern and the batch file stays as it was | | |
-| 15 | 250 | picking the saved pattern again shows its fields | | |
-| 16 | 260 | Copy batch as JSON puts the batch file on the clipboard ([x] characters) | | |
-| 17 | 278 | Save: [x] [x] is [x] in the arena (entered [x]) | | |
-| 18 | 301 | Sign off puts [x] in batchReviewed | | |
-| 19 | 303 | the list shows [x] as signed off | | |
-| 20 | 306 | Back to proposed takes it out again | | |
-| 21 | 308 | the list no longer shows [x] as signed off | | |
-| 22 | 310 | no page errors[x]: [x] / [x] | | |
-| 23 | 317 | the repo's own move files are unchanged | | |
+| 1 | 119 | every batch move is listed ([x]) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 2 | 123 | every move shows a review state | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 3 | 134 | [x]: waits for its ruling, no arena ([x]) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 4 | 151 | [x]: casts in the arena with no error [x] | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 5 | 152 | [x]: its damage lands on the dummy ([x]) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 6 | 168 | [x]: its pattern dropdown offers no "none" | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 7 | 181 | the server refuses to clear a pattern ([x]) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 8 | 190 | the shape field is a dropdown of the grammar values ([x], ) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 9 | 203 | radArc past its max is marked invalid | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 10 | 204 | Save refuses it and the batch file stays as it was | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 11 | 209 | [x] has no radArc field to range-check | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 12 | 218 | preview: [x] is [x] in the arena before any Save, batch file untouched | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 13 | 233 | pattern [x] to [x]: the shape fields and the proposal follow it, marked not saved | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 14 | 239 | the arena plays the new pattern and the batch file stays as it was | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 15 | 250 | picking the saved pattern again shows its fields | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 16 | 260 | Copy batch as JSON puts the batch file on the clipboard ([x] characters) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 17 | 278 | Save: [x] [x] is [x] in the arena (entered [x]) | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 18 | 301 | Sign off puts [x] in batchReviewed | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 19 | 303 | the list shows [x] as signed off | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 20 | 306 | Back to proposed takes it out again | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 21 | 308 | the list no longer shows [x] as signed off | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 22 | 310 | no page errors[x]: [x] / [x] | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
+| 23 | 317 | the repo's own move files are unchanged | delete | rule 3: tests the Move Review dev tool, not the game (Jess, 2026-12-01: tests only test game functionality) |
 
 ## smoke-newcombat.js
 
@@ -889,77 +895,81 @@ Added: `pause/pause-menu-look` (the open pause menu against its approved image) 
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 157 | burn sits on the feet (bottom centre of the flame on the ground point) | | |
-| 2 | 158 | confusion floats above the head | | |
-| 3 | 159 | freeze is centred on the body (halfway between feet and head) | | |
-| 4 | 160 | trap is centred on the body | | |
-| 5 | 165 | on a shared spot the major draws on top of the minor (trap then freeze, every frame) | | |
-| 6 | 174 | three raised stats: Attack, Defense and Speed streaks, evenly round a 3 px circle on the body | | |
-| 7 | 178 | no ring for stages a Pokemon already had | | |
-| 8 | 190 | a gained stage plays the blue ring at the feet | | |
-| 9 | 191 | the ring is drawn before (under) the sprite | | |
-| 10 | 194 | the ring plays once (gone after its 1.5 s) | | |
-| 11 | 201 | your confusion floats above your head | | |
-| 12 | 208 | above the head, bottom to top: drowsy, daze, confusion | | |
-| 13 | 209 | no 3-letter status pills drawn on the canvas | | |
-| 14 | 219 | character panel chips: the major first, then the minors ([x],) | | |
-| 15 | 223 | a minor chip is hollow: its text takes the rim colour | | |
-| 16 | 224 | the major chip keeps its white text | | |
-| 17 | 281 | statuses on a dense wave cost no visible frame rate | | |
-| 18 | 283 | no page errors[x]: [x] / [x] | | |
+| 1 | 157 | burn sits on the feet (bottom centre of the flame on the ground point) | keep | status-fx/enemy-status-places |
+| 2 | 158 | confusion floats above the head | keep | status-fx/enemy-status-places |
+| 3 | 159 | freeze is centred on the body (halfway between feet and head) | keep | status-fx/enemy-status-places |
+| 4 | 160 | trap is centred on the body | keep | status-fx/enemy-status-places |
+| 5 | 165 | on a shared spot the major draws on top of the minor (trap then freeze, every frame) | rewrite | status-fx/major-draws-over-minor: exact alternating list, and at least one frame drawn |
+| 6 | 174 | three raised stats: Attack, Defense and Speed streaks, evenly round a 3 px circle on the body | keep | status-fx/stat-streaks |
+| 7 | 178 | no ring for stages a Pokemon already had | keep | status-fx/stat-streaks |
+| 8 | 190 | a gained stage plays the blue ring at the feet | keep | status-fx/stage-ring |
+| 9 | 191 | the ring is drawn before (under) the sprite | keep | status-fx/stage-ring |
+| 10 | 194 | the ring plays once (gone after its 1.5 s) | keep | status-fx/stage-ring |
+| 11 | 201 | your confusion floats above your head | keep | status-fx/player-head-stack |
+| 12 | 208 | above the head, bottom to top: drowsy, daze, confusion | keep | status-fx/player-head-stack |
+| 13 | 209 | no 3-letter status pills drawn on the canvas | keep | status-fx/player-head-stack |
+| 14 | 219 | character panel chips: the major first, then the minors ([x],) | keep | status-fx/status-chips |
+| 15 | 223 | a minor chip is hollow: its text takes the rim colour | rewrite | status-fx/status-chips: every minor's exact rim colour (was only the first minor's) |
+| 16 | 224 | the major chip keeps its white text | keep | status-fx/status-chips |
+| 17 | 281 | statuses on a dense wave cost no visible frame rate | keep | status-fx/dense-wave-frame-rate, tagged serial (a timing test runs alone) |
+| 18 | 283 | no page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error (the old check only watched page errors and status sheet requests) |
+
+The sheets-loaded wait is now a real condition (every scene sheet drawn) instead of a 600 ms sleep. The --shots option (screenshots to a folder) is dropped; a look test can replace it if Jess wants one.
 
 ## smoke-team-menu-keys.js
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 87 | the keys start on slot 1 ([x]) | | |
-| 2 | 89 | Left from slot 1 lands on its Level Up ([x]) | | |
-| 3 | 91 | Right from Level Up goes back to slot 1 ([x]) | | |
-| 4 | 93 | Right from slot 1 goes into the grid ([x]) | | |
-| 5 | 95 | Left from the grid comes back to a slot ([x]) | | |
-| 6 | 99 | Down from Level Up stays in the slot column ([x]) | | |
-| 7 | 121 | a selected species not caught keeps its silhouette and shows the selected look ([x]) | | |
-| 8 | 126 | no console or page errors[x]: [x] / [x] | | |
+| 1 | 87 | the keys start on slot 1 ([x]) | rewrite | team-menu/arrows-left-right (start of the exact path; the old wake-up press is not needed, the menu opens on slot-0) |
+| 2 | 89 | Left from slot 1 lands on its Level Up ([x]) | keep | team-menu/arrows-left-right |
+| 3 | 91 | Right from Level Up goes back to slot 1 ([x]) | keep | team-menu/arrows-left-right |
+| 4 | 93 | Right from slot 1 goes into the grid ([x]) | rewrite | team-menu/arrows-left-right: exact, the grid's first cell (was any copy or dex cell) |
+| 5 | 95 | Left from the grid comes back to a slot ([x]) | rewrite | team-menu/arrows-left-right: exact, slot-0 (was any slot) |
+| 6 | 99 | Down from Level Up stays in the slot column ([x]) | rewrite | team-menu/arrow-down-slot-column: exact path favorite-0 then levelup-1 (was any of four) |
+| 7 | 121 | a selected species not caught keeps its silhouette and shows the selected look ([x]) | keep | team-menu/pokedex-uncaught-silhouette |
+| 8 | 126 | no console or page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
 
 ## smoke-team.js
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 122 | start: a team of 3 in slots 1 to 3 ([x]) | | |
-| 2 | 123 | start: stages, cards, run items, dodges and berries are one shared object[x] (not: [x] )[x] | | |
-| 3 | 128 | start: slot 1 leads, lock 0, player is roster[activeIndex] | | |
-| 4 | 129 | refused: swapping to the slot already on the field | | |
-| 5 | 130 | refused: swapping to a fainted member | | |
-| 6 | 131 | refused: swapping in the air (Fly) | | |
-| 7 | 132 | refused: swapping while trapped | | |
-| 8 | 133 | refusals leave the field and the lock alone | | |
-| 9 | 157 | manual swap: slot 2 takes the field, player is roster[activeIndex] | | |
-| 10 | 158 | manual swap: kills, bosses, coins, XP and level carry ([x]) | | |
-| 11 | 159 | manual swap: unspent links carry ([x]) | | |
-| 12 | 160 | manual swap: position and aim carry | | |
-| 13 | 161 | manual swap: 0.5 s i-frames on the incoming member ([x]) | | |
-| 14 | 162 | manual swap: 5 s lock, the HUD reads [x] / [x] | | |
-| 15 | 163 | manual swap: the dodge charges are the same object, not refilled | | |
-| 16 | 172 | lock: about 4 s left after 1 s, a swap is refused ([x]) | | |
-| 17 | 180 | keys: the slot 3 key swaps to slot 3 and locks ([x], [x]) | | |
-| 18 | 203 | faint: the LOWEST living slot (1) comes in, not the next one ([x]) | | |
-| 19 | 204 | faint: the swap lock clears ([x]) | | |
-| 20 | 205 | faint: i-frames on the incoming member ([x]) | | |
-| 21 | 206 | faint: unspent links and run progress carry ([x], [x]) | | |
-| 22 | 207 | faint: slot 3 stays fainted, the run goes on | | |
-| 23 | 213 | keys: the previous key skips the fainted slot 3 and swaps to slot 2 ([x]) | | |
-| 24 | 247 | bond: the screen offers the link to a benched member | | |
-| 25 | 248 | bond: the benched member gets the bond group | | |
-| 26 | 249 | bond: one link spent of two, never two ([x]) | | |
-| 27 | 250 | bond: the game holds for the choice, then plays on | | |
-| 28 | 271 | bench: poison faints a benched member ([x]) | | |
-| 29 | 272 | bench: the "fainted on the bench" toast shows | | |
-| 30 | 273 | bench: the member on the field is untouched | | |
-| 31 | 289 | Re-Do: the whole team is back at full HP | | |
-| 32 | 290 | Re-Do: resumes on the last to faint (slot 2), not slot 1 ([x]) | | |
-| 33 | 291 | Re-Do: lock cleared, i-frames, run progress kept | | |
-| 34 | 306 | wipe: the run ends (Re-Do is not used twice) | | |
-| 35 | 308 | no console or page errors[x] [x] [x] | | |
+| 1 | 122 | start: a team of 3 in slots 1 to 3 ([x]) | keep | team/start-shared-stores |
+| 2 | 123 | start: stages, cards, run items, dodges and berries are one shared object[x] (not: [x] )[x] | keep | team/start-shared-stores |
+| 3 | 128 | start: slot 1 leads, lock 0, player is roster[activeIndex] | keep | team/start-shared-stores |
+| 4 | 129 | refused: swapping to the slot already on the field | keep | team/swap-refusals |
+| 5 | 130 | refused: swapping to a fainted member | keep | team/swap-refusals |
+| 6 | 131 | refused: swapping in the air (Fly) | keep | team/swap-refusals |
+| 7 | 132 | refused: swapping while trapped | keep | team/swap-refusals |
+| 8 | 133 | refusals leave the field and the lock alone | keep | team/swap-refusals |
+| 9 | 157 | manual swap: slot 2 takes the field, player is roster[activeIndex] | keep | team/manual-swap-carries |
+| 10 | 158 | manual swap: kills, bosses, coins, XP and level carry ([x]) | keep | team/manual-swap-carries |
+| 11 | 159 | manual swap: unspent links carry ([x]) | keep | team/manual-swap-carries |
+| 12 | 160 | manual swap: position and aim carry | keep | team/manual-swap-carries |
+| 13 | 161 | manual swap: 0.5 s i-frames on the incoming member ([x]) | rewrite | team/manual-swap-carries: exact 0.5 (read in the swap tick; was at least 0.5) |
+| 14 | 162 | manual swap: 5 s lock, the HUD reads [x] / [x] | keep | team/manual-swap-carries |
+| 15 | 163 | manual swap: the dodge charges are the same object, not refilled | keep | team/manual-swap-carries |
+| 16 | 172 | lock: about 4 s left after 1 s, a swap is refused ([x]) | keep | team/swap-lock-refuses, tagged serial (real-time countdown) |
+| 17 | 180 | keys: the slot 3 key swaps to slot 3 and locks ([x], [x]) | rewrite | team/slot-key-swaps: from a fresh start, no 5 s wait for the earlier lock to run out |
+| 18 | 203 | faint: the LOWEST living slot (1) comes in, not the next one ([x]) | keep | team/faint-swap |
+| 19 | 204 | faint: the swap lock clears ([x]) | keep | team/faint-swap |
+| 20 | 205 | faint: i-frames on the incoming member ([x]) | keep | team/faint-swap |
+| 21 | 206 | faint: unspent links and run progress carry ([x], [x]) | keep | team/faint-swap |
+| 22 | 207 | faint: slot 3 stays fainted, the run goes on | keep | team/faint-swap |
+| 23 | 213 | keys: the previous key skips the fainted slot 3 and swaps to slot 2 ([x]) | keep | team/previous-key-skips-fainted (own setup: slot 3 marked fainted) |
+| 24 | 247 | bond: the screen offers the link to a benched member | keep | team/bond-on-bench |
+| 25 | 248 | bond: the benched member gets the bond group | keep | team/bond-on-bench |
+| 26 | 249 | bond: one link spent of two, never two ([x]) | keep | team/bond-on-bench |
+| 27 | 250 | bond: the game holds for the choice, then plays on | keep | team/bond-on-bench |
+| 28 | 271 | bench: poison faints a benched member ([x]) | keep | team/bench-poison-faints |
+| 29 | 272 | bench: the "fainted on the bench" toast shows | keep | team/bench-poison-faints |
+| 30 | 273 | bench: the member on the field is untouched | keep | team/bench-poison-faints |
+| 31 | 289 | Re-Do: the whole team is back at full HP | keep | team/redo-revives-once |
+| 32 | 290 | Re-Do: resumes on the last to faint (slot 2), not slot 1 ([x]) | keep | team/redo-revives-once |
+| 33 | 291 | Re-Do: lock cleared, i-frames, run progress kept | keep | team/redo-revives-once |
+| 34 | 306 | wipe: the run ends (Re-Do is not used twice) | keep | team/redo-revives-once (the second wipe ends the run) |
+| 35 | 308 | no console or page errors[x] [x] [x] | fold | the runner fails every test on any page or console error |
+
+One chained run became ten tests, each with its own short setup (the old steps depended on the ones before).
 
 ## smoke-ui.js
 
@@ -1156,37 +1166,39 @@ Added: `pause/pause-menu-look` (the open pause menu against its approved image) 
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 94 | a team slot with no copy does not open the popup | | |
-| 2 | 100 | a slot's Upgrade opens the popup | | |
-| 3 | 104 | eleven cards: six base stats, three power, two starting move ([x]) | | |
-| 4 | 105 | the popup names the copy | | |
-| 5 | 112 | HP++ at Lv 1: a positive button with the 3-star price ([x]) | | |
-| 6 | 116 | HP++ pips: two open at band 1, eight locked | | |
-| 7 | 117 | Critical Hit++ opens one level at band 1 | | |
-| 8 | 119 | Second Starting Move is locked until the first is bought | | |
-| 9 | 127 | hovering HP++ shows the HP row in preview ([x]) | | |
-| 10 | 136 | after the buy the HP row equals the preview ([x] [x]) | | |
-| 11 | 140 | the buy raised HP++ to level 1 | | |
-| 12 | 141 | the buy took its price ([x]) | | |
-| 13 | 150 | Critical Hit++: the preview equals the row after the buy ([x]) | | |
-| 14 | 159 | HP++ above band 1: disabled "Lv 10" ([x]) | | |
-| 15 | 160 | Critical Hit++ above band 1: "Lv 10" | | |
-| 16 | 169 | Atk++ with 10 coins: the refused look, price kept | | |
-| 17 | 172 | a refused buy changes nothing | | |
-| 18 | 183 | Starting Move Choice bought: no button, no shine | | |
-| 19 | 184 | then Second Starting Move offers its price | | |
-| 20 | 201 | everything bought: eleven bought cards, no buy button and no shine | | |
-| 21 | 224 | Enter buys one level of the card under the cursor ([x]) | | |
-| 22 | 242 | Enter buys the last level of [x] | | |
-| 23 | 249 | then the cursor moved on: the next Enter buys another card ([x]) | | |
-| 24 | 255 | Esc closes the popup back to the Team menu | | |
-| 25 | 265 | one caught team member: no arrows | | |
-| 26 | 278 | two caught team members: the arrows show | | |
-| 27 | 281 | the next arrow shows the second member ([x]) | | |
-| 28 | 284 | the next arrow wraps to the first member | | |
-| 29 | 287 | Q wraps back to the last member | | |
-| 30 | 290 | E shows the next member | | |
-| 31 | 293 | the 2 key shows team slot 2 | | |
-| 32 | 297 | a buy after switching goes to the member shown | | |
-| 33 | 303 | an empty slot key refuses and keeps the popup | | |
-| 34 | 306 | no console or page errors[x]: [x] / [x] | | |
+| 1 | 94 | a team slot with no copy does not open the popup | rewrite | upgrade/no-copy-slot-refuses: asserts slot 2 has no copy first (the old check skipped itself silently when it did) |
+| 2 | 100 | a slot's Upgrade opens the popup | keep | upgrade/opens-for-copy |
+| 3 | 104 | eleven cards: six base stats, three power, two starting move ([x]) | keep | upgrade/opens-for-copy |
+| 4 | 105 | the popup names the copy | keep | upgrade/opens-for-copy |
+| 5 | 112 | HP++ at Lv 1: a positive button with the 3-star price ([x]) | keep | upgrade/card-states-at-level-1 |
+| 6 | 116 | HP++ pips: two open at band 1, eight locked | keep | upgrade/card-states-at-level-1 |
+| 7 | 117 | Critical Hit++ opens one level at band 1 | keep | upgrade/card-states-at-level-1 |
+| 8 | 119 | Second Starting Move is locked until the first is bought | keep | upgrade/card-states-at-level-1 |
+| 9 | 127 | hovering HP++ shows the HP row in preview ([x]) | keep | upgrade/hover-preview-equals-buy |
+| 10 | 136 | after the buy the HP row equals the preview ([x] [x]) | keep | upgrade/hover-preview-equals-buy |
+| 11 | 140 | the buy raised HP++ to level 1 | keep | upgrade/hover-preview-equals-buy |
+| 12 | 141 | the buy took its price ([x]) | keep | upgrade/hover-preview-equals-buy (exact 50) |
+| 13 | 150 | Critical Hit++: the preview equals the row after the buy ([x]) | keep | upgrade/hover-preview-equals-buy |
+| 14 | 159 | HP++ above band 1: disabled "Lv 10" ([x]) | rewrite | upgrade/band-cap: levels set directly (HP++ 2, Crit++ 1) instead of bought in a chain |
+| 15 | 160 | Critical Hit++ above band 1: "Lv 10" | rewrite | upgrade/band-cap: also checks it is disabled |
+| 16 | 169 | Atk++ with 10 coins: the refused look, price kept | keep | upgrade/refused-when-poor |
+| 17 | 172 | a refused buy changes nothing | keep | upgrade/refused-when-poor |
+| 18 | 183 | Starting Move Choice bought: no button, no shine | keep | upgrade/starting-move-cards |
+| 19 | 184 | then Second Starting Move offers its price | keep | upgrade/starting-move-cards |
+| 20 | 201 | everything bought: eleven bought cards, no buy button and no shine | keep | upgrade/all-bought |
+| 21 | 224 | Enter buys one level of the card under the cursor ([x]) | rewrite | upgrade/enter-buys-under-cursor: exact, one card gains exactly one level |
+| 22 | 242 | Enter buys the last level of [x] | keep | upgrade/buying-out-keeps-cursor |
+| 23 | 249 | then the cursor moved on: the next Enter buys another card ([x]) | keep | upgrade/buying-out-keeps-cursor |
+| 24 | 255 | Esc closes the popup back to the Team menu | keep | upgrade/escape-closes |
+| 25 | 265 | one caught team member: no arrows | keep | upgrade/switch-members |
+| 26 | 278 | two caught team members: the arrows show | keep | upgrade/switch-members |
+| 27 | 281 | the next arrow shows the second member ([x]) | keep | upgrade/switch-members |
+| 28 | 284 | the next arrow wraps to the first member | keep | upgrade/switch-members |
+| 29 | 287 | Q wraps back to the last member | keep | upgrade/switch-members |
+| 30 | 290 | E shows the next member | keep | upgrade/switch-members |
+| 31 | 293 | the 2 key shows team slot 2 | keep | upgrade/switch-members |
+| 32 | 297 | a buy after switching goes to the member shown | rewrite | upgrade/buy-after-switch: also checks the first member's copy did not gain it |
+| 33 | 303 | an empty slot key refuses and keeps the popup | keep | upgrade/switch-members |
+| 34 | 306 | no console or page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
+
+The screenshot folder option is dropped; a look test can replace it if Jess wants one. Negative checks (nothing opens, nothing is bought) wait a fixed 200 to 300 ms, since there is no state to wait for when nothing should happen.

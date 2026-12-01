@@ -144,6 +144,15 @@ without migrating (Jess, 2026-12-01).
   @font-face). `boot/boots-on-file` is red until it is fixed.
 - `package.json` format scripts now include `tools/smokes/**/*.js` (they covered `tools/*.js` only).
 
+## Progress at the 2026-12-01 session end
+- Migrated (old file deleted): pause, team-menu-keys, leader-overlay, gym, berry-slots, status-fx, catch-detail,
+  upgrade-popup, team, keep-sell. Deleted whole: newcombat, move-review (Jess: tests only test game functionality).
+- New suite: 62 tests, all green, about 27 s at 6 lanes. Shared steps in tools/smokes/lib/ (setup, expect, looks,
+  team-menu, gym, shop, status-fx, catch, upgrade, team, keep-sell). Serial: status-fx/dense-wave-frame-rate,
+  team/swap-lock-refuses.
+- Left: run-trace, pause-inventory, evolve, hud-overlay, pause-menu, ui; then the harness and check.js review,
+  the old runner and known-failures file deleted, the mutation pass, docs.
+
 ## Risks
 - **Real-time waits.** Many smokes sleep for animations (0.7 to 0.9 s). Under load they can be too short, and they
   are the main cost. Mitigation: wait on a game state instead of a clock where one exists, the clock-control test in

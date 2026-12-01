@@ -1,6 +1,7 @@
 // Item rework F3d-3 offline checks (Node only). Usage from the repo root:  node docs/proposals/items-f3d3-harness.js .
 // Real js/data/items.js Shop logic: the price constants, buyTeamItem (afford / owned / unknown / tier checks, exact charge, unlock) and
-// buySlot (in order 2 -> 3 -> 4, exact charges, max, cannot afford leaves the save untouched, coins never negative, the loadout cap follows).
+// buySlot (in order 2 -> 3 -> 4, exact charges, max, cannot afford leaves the save untouched, coins never negative, the loadout cap follows),
+// and buyBerrySlot (js/data/ground-items.js, the same prices and order for the berry pocket).
 // The Shop screen itself (tabs, confirm dialog, buttons) is NOT covered here (browser).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
@@ -53,6 +54,22 @@ console.log('1 prices: items 100000, slots 9000 / 23000 / 60000');
   s = { coins: 1e6, runSlots: 4 }; if (I.buySlot(s).error !== 'max') bad('already at max');
   s = { coins: 1e6, runSlots: 99 }; if (I.runSlots(s) !== 4 || I.buySlot(s).ok) bad('a hand-edited runSlots must clamp to 4');
   console.log('3 buySlot: 2 -> 3 -> 4 in order, exact charges, max, poor leaves the save untouched, loadout cap follows');
+}
+
+// 4. buyBerrySlot (#96, js/data/ground-items.js): the berry pocket's slots are bought in order at the team item slot
+// prices (moved here from tools/smoke-berry-slots.js by #213)
+vm.runInThisContext(fs.readFileSync(R + '/js/data/ground-items.js', 'utf8'), { filename: 'js/data/ground-items.js' });
+{
+  const Gr = G.Grounds;
+  let s = { coins: 1000000 };
+  const seq = [];
+  for (let i = 0; i < 4; i++) { const before = s.coins, r = Gr.buyBerrySlot(s); seq.push(r.ok ? [r.slots, before - s.coins] : r.error); }
+  if (JSON.stringify(seq) !== JSON.stringify([[2, 9000], [3, 23000], [4, 60000], 'max'])) bad('berry slot sequence ' + JSON.stringify(seq));
+  if (s.berrySlots !== 4) bad('berry slots after buying all ' + s.berrySlots);
+  s = { coins: 100, berrySlots: 2 }; const r = Gr.buyBerrySlot(s);
+  if (r.ok || r.error !== 'poor' || s.coins !== 100 || s.berrySlots !== 2) bad('poor berry slot purchase must change nothing');
+  s = { coins: 9000 }; if (!Gr.buyBerrySlot(s).ok || s.coins !== 0 || s.berrySlots !== 2) bad('an old save (no berrySlots) buys slot 2 at 9000');
+  console.log('4 buyBerrySlot: 2 -> 3 -> 4 in order at 9000 / 23000 / 60000, max, poor leaves the save untouched');
 }
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASS');
