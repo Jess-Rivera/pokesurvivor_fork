@@ -15,10 +15,10 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 | `smoke-leader-overlay.js` | 140 | 8 | done: 1 kept, 3 rewritten, 2 folded, 2 deleted |
 | `smoke-move-review.js` | 326 | 23 | done: 0 kept, 0 rewritten, 0 folded, 23 deleted |
 | `smoke-newcombat.js` | 661 | 44 | deleted whole (Jess, 2026-12-01) |
-| `smoke-pause-inventory.js` | 486 | 57 | not started |
+| `smoke-pause-inventory.js` | 486 | 57 | done: 45 kept, 5 rewritten, 7 folded, 0 deleted |
 | `smoke-pause-menu.js` | 1754 | 205 | not started |
 | `smoke-pause.js` | 123 | 13 | done: 3 kept, 8 rewritten, 2 folded, 0 deleted |
-| `smoke-run-trace.js` | 470 | 46 | not started |
+| `smoke-run-trace.js` | 470 | 46 | done: 3 kept, 1 rewritten, 1 folded, 41 deleted |
 | `smoke-status-fx.js` | 291 | 18 | done: 15 kept, 2 rewritten, 1 folded, 0 deleted |
 | `smoke-team-menu-keys.js` | 135 | 8 | done: 3 kept, 4 rewritten, 1 folded, 0 deleted |
 | `smoke-team.js` | 334 | 35 | done: 32 kept, 2 rewritten, 1 folded, 0 deleted |
@@ -551,63 +551,65 @@ The shot folder option is dropped. A wait for a refusal now waits for the toast 
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 60 | the inventory module is ready | | |
-| 2 | 106 | run screen berry bag is the tight grid, 20 px gaps (got [x]) | | |
-| 3 | 107 | only the 2 bought slots, no names ([x], [x]) | | |
-| 4 | 164 | the menu is open | | |
-| 5 | 199 | three grids of 4 slots | | |
-| 6 | 203 | no panel frame ([x], [x]) | | |
-| 7 | 207 | no labels, and no tooltip until a hover | | |
-| 8 | 208 | berries: one stored, slots 3 and 4 dimmed (2 bought) | | |
-| 9 | 213 | run items: one carried, slots 3 and 4 dimmed (2 bought) | | |
-| 10 | 218 | pocket: 4 open slots, empty | | |
-| 11 | 225 | berry tooltip shows its name on hover | | |
-| 12 | 226 | the berry tooltip is on top ([x] points covered) | | |
-| 13 | 227 | the berry tooltip passes the shared checks ([x], ) | | |
-| 14 | 232 | run item tooltip shows its name | | |
-| 15 | 233 | the run item tooltip is on top | | |
-| 16 | 234 | the run item tooltip passes the shared checks ([x], ) | | |
-| 17 | 240 | leaving a square hides its tooltip | | |
-| 18 | 248 | held slot: the square only, no name, no buttons | | |
-| 19 | 250 | held item tooltip shows its name | | |
-| 20 | 251 | the held item tooltip is on top | | |
-| 21 | 252 | the held item tooltip passes the shared checks ([x], ) | | |
-| 22 | 260 | drag held to pocket: the item is in the pocket and its effect is off | | |
-| 23 | 264 | the held slot shows empty | | |
-| 24 | 272 | a drop on nothing returns the item | | |
-| 25 | 277 | Esc with items in the pocket asks; the menu stays | | |
-| 26 | 305 | the header chases into the ball | | |
-| 27 | 306 | Destroy and No are in the ball | | |
-| 28 | 307 | all three buttons slid out | | |
-| 29 | 308 | No has the focus first ([x]) | | |
-| 30 | 309 | only the filled pocket slots pulse ([x], [x]) | | |
-| 31 | 318 | the pocket tooltip is on top while the prompt asks ([x] points covered) | | |
-| 32 | 319 | tooltips use Michroma ([x]) | | |
-| 33 | 327 | No brings the buttons back, the pulse stops | | |
-| 34 | 333 | Resume with items in the pocket asks | | |
-| 35 | 336 | Esc answers No | | |
-| 36 | 341 | a click picks the item up | | |
-| 37 | 342 | the ghost follows the pointer | | |
-| 38 | 345 | a second click on a teammate gives it; its old item takes the pocket slot | | |
-| 39 | 349 | the swap keeps the effects exact (Choice Band on, Quick Claw off) | | |
-| 40 | 358 | Esc while carrying returns the item, no prompt | | |
-| 41 | 366 | drag pocket to held slot gives it | | |
-| 42 | 372 | a drag between pocket slots moves it | | |
-| 43 | 379 | setup: Amulet Coin is on for every member | | |
-| 44 | 382 | drag a berry into the pocket: the bag gives it up | | |
-| 45 | 387 | a berry never goes on a Pokemon, the held slot or the run items | | |
-| 46 | 396 | drag it back to a bought berry slot: the bag holds it again | | |
-| 47 | 399 | a held item never goes into the berry bag | | |
-| 48 | 402 | a locked berry slot takes nothing | | |
-| 49 | 407 | click a run item into the pocket: it leaves the run items and its effect ends for every member | | |
-| 50 | 413 | a run item never goes into the berry bag | | |
-| 51 | 416 | drag it back to a run slot: carried again, its effect back on exactly | | |
-| 52 | 425 | berry, held item and run item share the pocket | | |
-| 53 | 434 | Destroy empties the pocket (berry, held and run item gone, effects off) and resumes ([x]) | | |
-| 54 | 448 | with an empty pocket Esc resumes as before | | |
-| 55 | 469 | a second Stone cannot go into an empty run slot while one is carried | | |
-| 56 | 470 | dropped onto the carried Stone, the two swap | | |
-| 57 | 476 | no page or console errors[x]: [x] / [x] | | |
+| 1 | 60 | the inventory module is ready | fold | every test fails if the panel is missing: they open it and use its slots |
+| 2 | 106 | run screen berry bag is the tight grid, 20 px gaps (got [x]) | keep | pause-inventory/run-screen-berry-bag |
+| 3 | 107 | only the 2 bought slots, no names ([x], [x]) | keep | pause-inventory/run-screen-berry-bag |
+| 4 | 164 | the menu is open | fold | lib/pause-inventory openPauseMenu waits for G.PauseMenu.isFullyOpen (and pause/escape-toggles-pause-menu) |
+| 5 | 199 | three grids of 4 slots | keep | pause-inventory/grids-and-locks (4 slots each, read as the filled and locked lists) |
+| 6 | 203 | no panel frame ([x], [x]) | keep | pause-inventory/grids-and-locks |
+| 7 | 207 | no labels, and no tooltip until a hover | keep | pause-inventory/grids-and-locks |
+| 8 | 208 | berries: one stored, slots 3 and 4 dimmed (2 bought) | keep | pause-inventory/grids-and-locks |
+| 9 | 213 | run items: one carried, slots 3 and 4 dimmed (2 bought) | keep | pause-inventory/grids-and-locks |
+| 10 | 218 | pocket: 4 open slots, empty | keep | pause-inventory/grids-and-locks |
+| 11 | 225 | berry tooltip shows its name on hover | keep | pause-inventory/store-tooltips |
+| 12 | 226 | the berry tooltip is on top ([x] points covered) | fold | pause-inventory/store-tooltips: tooltipProblems covers on top |
+| 13 | 227 | the berry tooltip passes the shared checks ([x], ) | keep | pause-inventory/store-tooltips |
+| 14 | 232 | run item tooltip shows its name | keep | pause-inventory/store-tooltips |
+| 15 | 233 | the run item tooltip is on top | fold | pause-inventory/store-tooltips: tooltipProblems covers on top |
+| 16 | 234 | the run item tooltip passes the shared checks ([x], ) | keep | pause-inventory/store-tooltips |
+| 17 | 240 | leaving a square hides its tooltip | keep | pause-inventory/store-tooltips |
+| 18 | 248 | held slot: the square only, no name, no buttons | keep | pause-inventory/held-slot |
+| 19 | 250 | held item tooltip shows its name | keep | pause-inventory/held-slot |
+| 20 | 251 | the held item tooltip is on top | fold | pause-inventory/held-slot: tooltipProblems covers on top |
+| 21 | 252 | the held item tooltip passes the shared checks ([x], ) | keep | pause-inventory/held-slot |
+| 22 | 260 | drag held to pocket: the item is in the pocket and its effect is off | keep | pause-inventory/held-to-pocket |
+| 23 | 264 | the held slot shows empty | keep | pause-inventory/held-to-pocket |
+| 24 | 272 | a drop on nothing returns the item | rewrite | pause-inventory/drop-on-nothing-returns: dropped on the window corner (the old 960, 700 point was for 1920 x 1080) |
+| 25 | 277 | Esc with items in the pocket asks; the menu stays | keep | pause-inventory/escape-asks-in-ball |
+| 26 | 305 | the header chases into the ball | rewrite | pause-inventory/escape-asks-in-ball: in or out of the ball measured as a fraction of its width (was px at 1920 x 1080); waits for the slides to land, not 350 ms |
+| 27 | 306 | Destroy and No are in the ball | rewrite | pause-inventory/escape-asks-in-ball: as row 26 |
+| 28 | 307 | all three buttons slid out | rewrite | pause-inventory/escape-asks-in-ball: as row 26 |
+| 29 | 308 | No has the focus first ([x]) | keep | pause-inventory/escape-asks-in-ball |
+| 30 | 309 | only the filled pocket slots pulse ([x], [x]) | keep | pause-inventory/escape-asks-in-ball |
+| 31 | 318 | the pocket tooltip is on top while the prompt asks ([x] points covered) | keep | pause-inventory/pocket-tooltip-while-asking (tooltipProblems) |
+| 32 | 319 | tooltips use Michroma ([x]) | keep | pause-inventory/pocket-tooltip-while-asking |
+| 33 | 327 | No brings the buttons back, the pulse stops | keep | pause-inventory/no-and-resume-ask |
+| 34 | 333 | Resume with items in the pocket asks | keep | pause-inventory/no-and-resume-ask |
+| 35 | 336 | Esc answers No | keep | pause-inventory/no-and-resume-ask |
+| 36 | 341 | a click picks the item up | keep | pause-inventory/click-give-swaps |
+| 37 | 342 | the ghost follows the pointer | keep | pause-inventory/click-give-swaps |
+| 38 | 345 | a second click on a teammate gives it; its old item takes the pocket slot | keep | pause-inventory/click-give-swaps |
+| 39 | 349 | the swap keeps the effects exact (Choice Band on, Quick Claw off) | keep | pause-inventory/click-give-swaps |
+| 40 | 358 | Esc while carrying returns the item, no prompt | keep | pause-inventory/escape-while-carrying |
+| 41 | 366 | drag pocket to held slot gives it | rewrite | pause-inventory/drag-pocket-to-held: also checks the Choice Band effect is back exactly (was the item only) |
+| 42 | 372 | a drag between pocket slots moves it | keep | pause-inventory/pocket-reorder |
+| 43 | 379 | setup: Amulet Coin is on for every member | keep | pause-inventory/run-item-through-pocket (its start state) |
+| 44 | 382 | drag a berry into the pocket: the bag gives it up | keep | pause-inventory/berry-through-pocket |
+| 45 | 387 | a berry never goes on a Pokemon, the held slot or the run items | keep | pause-inventory/berry-through-pocket |
+| 46 | 396 | drag it back to a bought berry slot: the bag holds it again | keep | pause-inventory/berry-through-pocket |
+| 47 | 399 | a held item never goes into the berry bag | keep | pause-inventory/berry-through-pocket |
+| 48 | 402 | a locked berry slot takes nothing | keep | pause-inventory/berry-through-pocket |
+| 49 | 407 | click a run item into the pocket: it leaves the run items and its effect ends for every member | keep | pause-inventory/run-item-through-pocket |
+| 50 | 413 | a run item never goes into the berry bag | keep | pause-inventory/run-item-through-pocket |
+| 51 | 416 | drag it back to a run slot: carried again, its effect back on exactly | keep | pause-inventory/run-item-through-pocket |
+| 52 | 425 | berry, held item and run item share the pocket | keep | pause-inventory/destroy-empties-pocket |
+| 53 | 434 | Destroy empties the pocket (berry, held and run item gone, effects off) and resumes ([x]) | keep | pause-inventory/destroy-empties-pocket |
+| 54 | 448 | with an empty pocket Esc resumes as before | fold | pause/escape-toggles-pause-menu (Escape closes the menu with nothing in the pocket) |
+| 55 | 469 | a second Stone cannot go into an empty run slot while one is carried | keep | pause-inventory/stone-rule-through-pocket |
+| 56 | 470 | dropped onto the carried Stone, the two swap | keep | pause-inventory/stone-rule-through-pocket |
+| 57 | 476 | no page or console errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
+
+One chained run became 17 tests, each with its own setup from a fresh start (most open the menu and move the Choice Band into the pocket first).
 
 ## smoke-pause-menu.js
 
@@ -844,52 +846,54 @@ Added: `pause/pause-menu-look` (the open pause menu against its approved image) 
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 125 | run 1 opens with a format 2 start row | | |
-| 2 | 126 | the start row lists the team (species, moves, upgrades) and the region | | |
-| 3 | 130 | Mantyke beside Remoraid meets an evolution flag: an evo:ready row | | |
-| 4 | 234 | light rows every 10 s of run clock ([x]) | | |
-| 5 | 238 | heavy rows every 60 s ([x]) | | |
-| 6 | 239 | light rows carry each member, enemies alive and PokeCoins picked up | | |
-| 7 | 259 | an event row: [x] | | |
-| 8 | 261 | the faint row names the attacker and its class ([x]) | | |
-| 9 | 265 | a reroll records its new hand as an offer | | |
-| 10 | 272 | every picked card was in an offer row | | |
-| 11 | 277 | the card offer lists its options ([x]) | | |
-| 12 | 278 | the item pickup is a row; the coin shows in coinsPicked | | |
-| 13 | 283 | a gym row: won against Brock | | |
-| 14 | 284 | the gym row counts a swap and a dodge for each side ([x]) | | |
-| 15 | 288 | the gym row carries the fight readout | | |
-| 16 | 289 | a shop pair row and a visit row | | |
-| 17 | 291 | the purchase counts on the visit with its item id | | |
-| 18 | 295 | run 1 ends with reason quit | | |
-| 19 | 296 | the payout row closes the run | | |
-| 20 | 299 | the PokeCoin parts times the multiplier equal the total ([x]) | | |
-| 21 | 303 | the held catch is lost on the quit | | |
-| 22 | 304 | friendship and fatigue for both members | | |
-| 23 | 305 | the run candy total (the gym win pays one) | | |
-| 24 | 309 | per member, per-move damage plus "other" equals the damage record | | |
-| 25 | 318 | most damage is credited to a move ([x]%) | | |
-| 26 | 322 | casts and hits are counted per move | | |
-| 27 | 356 | run 2: the lost gym fight has its row (result lost) | | |
-| 28 | 357 | run 2 ends with reason fall | | |
-| 29 | 378 | run 3 ends through the crash path with reason crash | | |
-| 30 | 392 | the dashboard reads the three traces | | |
-| 31 | 393 | 1 PokeCoins: one row per run | | |
-| 32 | 394 | 2 Shop pairs: arrival and Silver | | |
-| 33 | 395 | 3 Moves: damage by move | | |
-| 34 | 396 | 4 Run ends: quit, fall, crash ([x]) | | |
-| 35 | 400 | 5 Upgrades: offers and picks | | |
-| 36 | 414 | the XP boost is off by default | | |
-| 37 | 418 | the start row records the XP boost as off by default | | |
-| 38 | 419 | G.Debug.xpBoost(true) turns it on | | |
-| 39 | 429 | switched on: a kill before 3:00 gets x2 (x[x] at [x] s) | | |
-| 40 | 433 | the next run is traced with the boost on | | |
-| 41 | 434 | the "XP boost" banner shows when it is on | | |
-| 42 | 435 | switched back off: no boost before 3:00 again | | |
-| 43 | 450 | no ?dev: runTrace refuses | | |
-| 44 | 451 | no ?dev: nothing is traced while a run plays | | |
-| 45 | 452 | no ?dev: xpBoost refuses and the boost stays off | | |
-| 46 | 460 | no page or console errors[x]: [x] / [x] | | |
+| 1 | 125 | run 1 opens with a format 2 start row | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 2 | 126 | the start row lists the team (species, moves, upgrades) and the region | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 3 | 130 | Mantyke beside Remoraid meets an evolution flag: an evo:ready row | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 4 | 234 | light rows every 10 s of run clock ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 5 | 238 | heavy rows every 60 s ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 6 | 239 | light rows carry each member, enemies alive and PokeCoins picked up | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 7 | 259 | an event row: [x] | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 8 | 261 | the faint row names the attacker and its class ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 9 | 265 | a reroll records its new hand as an offer | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 10 | 272 | every picked card was in an offer row | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 11 | 277 | the card offer lists its options ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 12 | 278 | the item pickup is a row; the coin shows in coinsPicked | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 13 | 283 | a gym row: won against Brock | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 14 | 284 | the gym row counts a swap and a dodge for each side ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 15 | 288 | the gym row carries the fight readout | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 16 | 289 | a shop pair row and a visit row | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 17 | 291 | the purchase counts on the visit with its item id | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 18 | 295 | run 1 ends with reason quit | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 19 | 296 | the payout row closes the run | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 20 | 299 | the PokeCoin parts times the multiplier equal the total ([x]) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 21 | 303 | the held catch is lost on the quit | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 22 | 304 | friendship and fatigue for both members | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 23 | 305 | the run candy total (the gym win pays one) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 24 | 309 | per member, per-move damage plus "other" equals the damage record | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 25 | 318 | most damage is credited to a move ([x]%) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 26 | 322 | casts and hits are counted per move | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 27 | 356 | run 2: the lost gym fight has its row (result lost) | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 28 | 357 | run 2 ends with reason fall | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 29 | 378 | run 3 ends through the crash path with reason crash | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 30 | 392 | the dashboard reads the three traces | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 31 | 393 | 1 PokeCoins: one row per run | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 32 | 394 | 2 Shop pairs: arrival and Silver | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 33 | 395 | 3 Moves: damage by move | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 34 | 396 | 4 Run ends: quit, fall, crash ([x]) | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 35 | 400 | 5 Upgrades: offers and picks | delete | the telemetry dashboard is a dev tool (rule 3; Jess, 2026-12-01) |
+| 36 | 414 | the XP boost is off by default | rewrite | dev-gate/xp-boost-off-by-default: reads the multiplier (1) inside the window, not the switch alone |
+| 37 | 418 | the start row records the XP boost as off by default | delete | the run trace is a ?dev tool (rule 3, decision 2026-12-01-213-smoke-tests-four-rules; Jess, 2026-12-01: shipped-game checks only) |
+| 38 | 419 | G.Debug.xpBoost(true) turns it on | delete | G.Debug.xpBoost switched on is a ?dev tool (rule 3; Jess, 2026-12-01) |
+| 39 | 429 | switched on: a kill before 3:00 gets x2 (x[x] at [x] s) | delete | G.Debug.xpBoost switched on is a ?dev tool (rule 3; Jess, 2026-12-01) |
+| 40 | 433 | the next run is traced with the boost on | delete | G.Debug.xpBoost switched on is a ?dev tool (rule 3; Jess, 2026-12-01) |
+| 41 | 434 | the "XP boost" banner shows when it is on | delete | G.Debug.xpBoost switched on is a ?dev tool (rule 3; Jess, 2026-12-01) |
+| 42 | 435 | switched back off: no boost before 3:00 again | delete | G.Debug.xpBoost switched on is a ?dev tool (rule 3; Jess, 2026-12-01) |
+| 43 | 450 | no ?dev: runTrace refuses | keep | dev-gate/run-trace-off |
+| 44 | 451 | no ?dev: nothing is traced while a run plays | keep | dev-gate/run-trace-off |
+| 45 | 452 | no ?dev: xpBoost refuses and the boost stays off | keep | dev-gate/xp-boost-refused |
+| 46 | 460 | no page or console errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
+
+Jess, 2026-12-01: only the checks that guard the shipped game stay (3 tests in tools/smokes/dev-gate/, loaded without ?dev through the new devTools: false test option). The trace, the dashboard and the boost switch are dev tooling.
 
 ## smoke-status-fx.js
 

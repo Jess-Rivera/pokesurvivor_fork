@@ -7,7 +7,7 @@
 // dashboard.html beside them: one self-contained page (inline SVG, works on file://) answering the five #166 questions:
 //   1 PokeCoins per run and from which part   2 when each shop pair comes and with how much Silver
 //   3 which moves do the damage               4 where and why runs end   5 which level-up cards get picked
-// The numbers behind the page are also embedded as JSON (<script id="summary">) for tools/smoke-run-trace.js.
+// The numbers behind the page are also embedded as JSON (<script id="summary">).
 'use strict';
 const fs = require('fs');
 const path = require('path');

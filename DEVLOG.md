@@ -350,3 +350,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided: the four rules, tests only test game functionality, no known failures (decision 2026-12-01-213-smoke-tests-
   four-rules); smoke-newcombat and smoke-move-review deleted; no plan-checker on small or tools-only plans.
 - Fixed: dev.html preloads the game font over http only (the file:// CORS error on every boot). Stopped at: run-trace.
+
+## 2026-12-01 (home, Claude Code): #213 run-trace and pause-inventory migrated
+- Changed: smoke-pause-inventory became 17 tests in tools/smokes/pause-inventory/ (shared steps in
+  lib/pause-inventory.js); smoke-run-trace became 3 tests in tools/smokes/dev-gate/. Tests can now boot without ?dev
+  (devTools: false, read by lib/boot.js). 82 tests green in 32 s; both old files deleted, ledger filled.
+- Decided (Jess): run-trace keeps only the shipped-game checks (boost off by default, no trace and no boost switch
+  without ?dev); the trace, the dashboard and the boost switch are dev tooling, 41 checks deleted for review.
+- Broke: nothing. Stopped at: evolve.

@@ -9,9 +9,10 @@
 //         node tools/run-smokes.js --update-looks ...   look tests write new approved images and a contact sheet
 //         node tools/run-smokes.js --tests-dir <dir>    another tests folder (the runner's self-test fixtures)
 //
-// A test is one file exporting { run(page), serial, origin }. run gets a page already booted to the game's known
-// start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after the parallel
-// batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin. A test also
+// A test is one file exporting { run(page), serial, origin, devTools }. run gets a page already booted to the game's
+// known start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after the
+// parallel batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin.
+// devTools: false loads it without ?dev (the shipped game's behavior). A test also
 // fails on a time limit, any page error, any console error and any failed request of the game's own files.
 // Failures print one line each; full errors go to the OS temp folder. The failed names go to tools/cache/ for --failed.
 'use strict';
@@ -121,7 +122,7 @@ async function runTest(browser, readCached, testsDir, name) {
     if (test.origin !== 'file') await serveRepo(context, readCached);
     const page = await context.newPage();
     const problems = watchForPageProblems(page);
-    await bootGame(page, test.origin, repoRoot);
+    await bootGame(page, test.origin, repoRoot, test.devTools !== false);
     await withTimeLimit(test.run(page), RUN.testTimeLimitMs, 'the test');
     if (problems.length) throw new Error(problems.join('\n'));
     result.passed = true;
