@@ -1,10 +1,10 @@
 # HUD-STYLE
 
-The in-run screen's look. Tracked on #61.
+The in-run screen's look.
 
-> **Status:** DRAFT. Sections lock one at a time with Jess.
-> #61 is a soft dependency for #62 to #67 (Jess, 2026-11-10): each panel build locks its own shapes, motion and sizes
-> here as it goes, rather than waiting for every section.
+> **Status:** RETIRING (decision 2026-11-30-126-hud-style-retires-slice-by-slice). The UI library
+> (tools/library.html, js/ui/lib) and its decisions are the reference and win over this file. Each #126 slice moves or
+> drops the sections it touches; the file is archived once nothing live points at it.
 
 **What this file owns:** the look (rendering, fonts, colours, shapes, motion, sizes).
 
@@ -14,7 +14,7 @@ The wireframe's fonts and colours are Excalidraw limitations, not choices.
 **Related:**
 
 - Other mainline palettes for future use: [docs/UI-PALETTES.md](UI-PALETTES.md)
-- Everything in this file on one page: `tools/ui-library.html` (#147). The board is design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board).
+- The board: `tools/library/index.html` (#155; the older tools/ui-library.html was deleted 2026-11-30). The board is design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board).
 - Rulings: `2026-11-10-hud-fixed-sizes-from-the-1080p-mockup`, `2026-11-10-hud-on-preact-and-pngs-as-design-basis`,
   `2026-11-10-sv-type-palette-canonical-for-ui`
 

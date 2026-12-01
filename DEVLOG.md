@@ -275,3 +275,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Filed: #183 (keep both held items), #184 (dodge at Speed +6), #185 (HP at run level 100+, balance).
 - Stopped at: #166 closed; the branch waits for Jess's merge.
 
+## 2026-11-30 (home, Claude Code, night): #126 reshaped, behavior layer planned, plan-checker built
+- Changed: #126 is a standing UI tracker; #61 closed; HUD-STYLE retires slice by slice; tools/ui-library.html deleted
+  (ONBOARDING and HUD-STYLE point at tools/library/index.html). plan-checker agent built (Opus, writes its Check report).
+- Decided: a shared behavior layer in js/ui/lib/behavior/ (split by reach, our cursor leads browser focus, ARIA on menus,
+  controller later); first slice #186 moves Input, MenuCursor, Dialog with no behavior change. Four decision files.
+- Checked: the 126a plan's check found 14 issues, all verified (one was my wrong claim about askFlow), all folded in.
+- Stopped at: #186's plan awaits Jess's go. No game code touched.

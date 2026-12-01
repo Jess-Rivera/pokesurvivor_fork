@@ -1,14 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-30, home (Claude Code). Branch: feature/166-run-telemetry, done, to merge (main has #138 to #146).
+Last updated: 2026-11-30, home (Claude Code). Branch: feature/126-ui-work-2 (#166 merged to main).
 
 ## START HERE
-#166 run telemetry is DONE and closed (three real runs read 2026-11-30; faint rows name the attacker's class, rerolls
-are offers). The branch feature/166-run-telemetry is ready to merge (Jess). New runs: dev.html?dev,
-G.Debug.runTrace('save') into out/telemetry/, node tools/telemetry-dashboard.js. Filed: #183 #184 #185.
-#139 and #161 closed; main has #138 to #146. #142, #143, #177, #178 wait for a later evolution branch (stubbed).
-#182 builds the plan-checker agent (approved, decision 2026-11-30-plan-checker-approved). #175, #174 need openings.
+#186 (126a) is next: move Input, MenuCursor and Dialog into js/ui/lib/behavior/ with no behavior change. Plan
+docs/AI Outputs/Issue-126/126a - Behavior Layer Move Plan.md is revised after its check (126a ... Plan Check.md,
+14 findings, all verified and folded in) and waits for Jess's go to build. #126 is now a standing UI tracker (open
+until ship); the UI library is the reference and HUD-STYLE.md retires slice by slice. #61 closed. tools/ui-library.html
+deleted. plan-checker agent built (.claude/agents, Opus, writes its one Check report; #182 open until its first real
+run). Still untriaged: #183 #184 #185.
 
 ## Watch
 - Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a

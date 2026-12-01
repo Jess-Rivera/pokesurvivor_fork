@@ -12,7 +12,8 @@ the local checkout (catchup-latest.md from `node tools/catchup.js`, or the pulle
 
 ## Subagents (Jess, 2026-11-29)
 Standing permission: the main session may spawn any project agent in .claude/agents whose `tools:` list is read-only
-(no Edit, Write or Bash) without asking, and harness-runner (runs checks only). Other agents need Jess to ask.
+(no Edit, Write or Bash) without asking, harness-runner (runs checks only), and plan-checker (writes only its one
+"<plan> Check.md" report; Jess, 2026-11-30). Other agents need Jess to ask.
 
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.

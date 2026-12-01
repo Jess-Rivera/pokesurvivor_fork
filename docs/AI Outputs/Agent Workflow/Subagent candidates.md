@@ -1,8 +1,8 @@
 # Subagent candidates and the model-split workflow (2026-11-29)
 
 Status: built 2026-11-29 (.claude/agents/, Sonnet): `mechanical-editor`, `harness-runner`, `spec-oracle`,
-`pokeapi-lookup`, `doc-drift`. plan-checker approved 2026-11-30 (decision 2026-11-30-plan-checker-approved), not
-built yet. Still `[Proposed]`: ui-shot, test-author. Every agent stays on Sonnet unless noted.
+`pokeapi-lookup`, `doc-drift`. plan-checker built 2026-11-30 (Opus; Read, Grep, Glob and Write
+for its one "<plan> Check.md" report; decision 2026-11-30-plan-checker-built), first real run pending. Still `[Proposed]`: ui-shot, test-author. Every agent stays on Sonnet unless noted.
 
 ```mermaid
 flowchart LR

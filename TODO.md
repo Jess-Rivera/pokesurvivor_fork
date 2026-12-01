@@ -8,20 +8,20 @@ the issue holds the detail, this file never copies it. Live backlog: `gh issue l
 Run `node tools/catchup.js` (prints the briefing and the exact sync commands, writes catchup-latest.md). Quick cannot run
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
-## Workflow (Jess 2026-11-29)
-Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; standing permission for read-only
-agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
+## Workflow (Jess 2026-11-30)
+Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker (CLAUDE.md
+"Subagents"). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path and the
+issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (branch feature/166-run-telemetry; Jess 2026-11-30)
-0. #166 closed 2026-11-30: Jess merges feature/166-run-telemetry into main. Triage the new #183 (keep both held
-   items), #184 (dodge at Speed +6), #185 (HP at run level 100+); run 3's Silver pile feeds #131. #182 (plan-checker agent) is ready. #142, #143, #177, #178 wait for a later evolution branch (item 3).
-   #174 shiny catches and #175 manual aim are ready and need slice openings. #179 Items Bag grid filed (ready).
-   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #174 #175. Blocked on an
-   owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
+## Next (branch feature/126-ui-work-2; Jess 2026-11-30)
+0. #186 (126a): build on Jess's go. Plan and its check in docs/AI Outputs/Issue-126/. Then the next #126 slice: the
+   tooltip piece (#102, #158) or moving another screen's cursor copy onto MenuCursor. After 126a's first real
+   plan-checker run, close #182. Triage #183 #184 #185; run 3's Silver pile feeds #131.
+   #174 shiny catches and #175 manual aim need slice openings. #179 Items Bag grid (ready).
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
-2. #126 UI unify (#61 first), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.
+2. #126 UI work (standing tracker; #105 #180 #181 under it), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.
    Parked: #111, then #122.
 3. Later evolution branch: #177 Luxury Ball (1.5x friendship gains), #178 Rage Fist / Psyshield Bash imports (then
    Annihilape and Wyrdeer flags), #142 Shedinja, #143 Kingambit, #162 gym stones, #163 evolution materials shop tab
@@ -33,7 +33,7 @@ agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-sho
 5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
 6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
    PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
-   the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
+   js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist; the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
 7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)

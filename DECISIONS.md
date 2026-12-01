@@ -6,6 +6,9 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-11-30, plan-checker built: writes its own Check report, standing permission for that one file (Jess)](docs/decisions/2026-11-30-plan-checker-built.md)
+- [2026-11-30, #126 a shared UI behavior layer beside the library's looks: split by reach, our cursor leads browser focus, ARIA on menus, controller later (Jess)](docs/decisions/2026-11-30-126-ui-behaviour-layer.md)
+- [2026-11-30, #126 HUD-STYLE.md retires slice by slice; the UI library is the reference; #126 is a standing tracker (Jess)](docs/decisions/2026-11-30-126-hud-style-retires-slice-by-slice.md)
 - [2026-11-30, plan-checker subagent approved after its trial on the #166 plan (Jess)](docs/decisions/2026-11-30-plan-checker-approved.md)
 - [2026-11-30, #166 run telemetry: committed traces in out/telemetry/, 10 s and 60 s rows, SimBus channel, both sides' gym swaps and dodges, every event tested (Jess)](docs/decisions/2026-11-30-166-telemetry-rulings.md)
 - [2026-11-30, #139 8c part 4: a quit keeps flags, Alcremie stubbed, a ready toast per copy instead of a popup, the bench counts, tooltip lines approved (Jess)](docs/decisions/2026-11-30-139-8c-part-4-rulings.md)
