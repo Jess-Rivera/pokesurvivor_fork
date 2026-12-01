@@ -1,10 +1,11 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-30, home (Claude Code). Branch: feature/126-ui-work-2 (#166 merged to main).
+Last updated: 2026-12-01, home (Claude Code). Branch: feature/129-architecture-review (off 126-ui-work-2).
 
 ## START HERE
-#186 (126a) is next: move Input, MenuCursor and Dialog into js/ui/lib/behavior/ with no behavior change. Plan
+#129 run 1 (combat loop) done: report in docs/AI Outputs/Issue-129/, 18 issues #187 to #204 (grill each at pickup);
+#28 closed. Merge this branch back into feature/126-ui-work-2, then #186 (126a) is next: move Input, MenuCursor and Dialog into js/ui/lib/behavior/ with no behavior change. Plan
 docs/AI Outputs/Issue-126/126a - Behavior Layer Move Plan.md is revised after its check (126a ... Plan Check.md,
 14 findings, all verified and folded in) and waits for Jess's go to build. #126 is now a standing UI tracker (open
 until ship); the UI library is the reference and HUD-STYLE.md retires slice by slice. #61 closed. tools/ui-library.html

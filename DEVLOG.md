@@ -282,3 +282,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   controller later); first slice #186 moves Input, MenuCursor, Dialog with no behavior change. Four decision files.
 - Checked: the 126a plan's check found 14 issues, all verified (one was my wrong claim about askFlow), all folded in.
 - Stopped at: #186's plan awaits Jess's go. No game code touched.
+
+## 2026-12-01 (home), #28 skill adopted; #129 run 1 (combat loop)
+- Changed: .claude/skills/improve-codebase-architecture (adapted: Markdown report, scope groups fanned out to the
+  read-only architecture-scout agent on Sonnet, cheap Design It Twice, ends at issue filing). Report:
+  docs/AI Outputs/Issue-129/Combat Loop Architecture Review.md (18 candidates, every citation checked).
+- Decided (Jess): one area per run, Leader AI its own run, presentation out; grilling waits for pickup; candidates are
+  own issues (#187 to #202, ready), O and P a comment on #46; #203 suspected HUD bug, #204 cleanup. #28 closed.
+- Stopped: branch feature/129-architecture-review, to merge back into feature/126-ui-work-2 before #186.

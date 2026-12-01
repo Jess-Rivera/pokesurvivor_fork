@@ -54,11 +54,12 @@ live").
   conflicts.
 - Top recommendation and why. Then "Not checked".
 
-Tell Jess the path and ask which candidate to explore.
+Tell Jess the path and draft the issue batch (step 6). The review run ends at filing; grilling waits until Jess picks
+an issue up (Jess, 2026-12-01).
 
-## 5. Grill the picked candidate
+## 5. Grill a candidate (when its issue is picked up, not during the review run)
 Load the grilling skill and walk the tree: constraints, what sits behind the seam, which callers change, what the
-harnesses test through, load-order and save risk.
+harnesses test through, load-order and save risk. The answers rewrite the issue's done-condition and end-goal test.
 - If Jess wants interface alternatives, call the architecture-scout once in design mode (two contrasting designs,
   prose only) and compare them with Jess.
 - A new or sharpened term goes into GLOSSARY.md right away (free-edit doc).
@@ -66,6 +67,8 @@ harnesses test through, load-order and save risk.
   "not now" and self-evident reasons.
 
 ## 6. End
-- An accepted candidate becomes its own issue (docs/PM-WORKFLOW.md labels; the goal, done-condition and end-goal test
-  from the grilling), linking #129 and any overlapping issues. More than about five at once: draft them for Jess first.
+- Each candidate Jess accepts becomes its own issue (docs/PM-WORKFLOW.md labels): the problem and direction from the
+  report, a draft done-condition marked for the pickup grilling, a link to the report section, #129 and any
+  overlapping issues. More than about five at once: draft them for Jess first. Small non-architecture findings go in
+  one cleanup issue; a suspected bug gets its own needs-triage issue.
 - Comment on #129: the area reviewed, the report path, the issues filed, the candidates dropped and why.

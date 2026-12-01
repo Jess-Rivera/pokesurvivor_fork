@@ -9,8 +9,8 @@ Run `node tools/catchup.js` (prints the briefing and the exact sync commands, wr
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
 ## Workflow (Jess 2026-11-30)
-Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker (CLAUDE.md
-"Subagents"). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path and the
+Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker, architecture-scout
+(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path and the
 issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (branch feature/126-ui-work-2; Jess 2026-11-30)
@@ -21,7 +21,9 @@ issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, park
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
-2. #126 UI work (standing tracker; #105 #180 #181 under it), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.
+2. #126 UI work (standing tracker; #105 #180 #181 under it), then #127 Main Menu v3.0. #129 architecture review
+   (standing tracker): run 1 combat loop filed #187 to #204 (suggested order in #129's run comment); run 2 is Leader AI.
+   Triage #203 (suspected HUD cooldown bug). #130 regions and map selection.
    Parked: #111, then #122.
 3. Later evolution branch: #177 Luxury Ball (1.5x friendship gains), #178 Rage Fist / Psyshield Bash imports (then
    Annihilape and Wyrdeer flags), #142 Shedinja, #143 Kingambit, #162 gym stones, #163 evolution materials shop tab
