@@ -13,11 +13,9 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path, the issue number and
 the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (branch feature/206-main-menu-preact; Jess 2026-12-01)
-0. Build #206 in a new session (Sonnet per the model split): failing tests first, then menu.js and dev.html per the
-   plan, run-smokes ui, check.js, format, then Jess's feel test (keys and mouse). Close: merge --no-ff into
-   feature/126-ui-work-2 with "Merge #206: ...". Then the next #126 slice (tooltips #102 #158, or another screen's
-   cursor). Work machine: `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184 #185 #203;
+## Next (after the #206 merge; Jess 2026-12-01)
+0. Merge #206 (built, feel-tested, closed) into feature/126-ui-work-2 with --no-ff, "Merge #206: ...". Then the
+   next #126 slice on its own branch (tooltips #102 #158, or another screen's cursor). Work machine: `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184 #185 #203;
    run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later: #207, #208.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164

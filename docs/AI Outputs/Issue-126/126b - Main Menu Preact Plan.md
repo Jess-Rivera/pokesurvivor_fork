@@ -47,7 +47,7 @@ flowchart LR
 
 | Piece | Rule |
 |---|---|
-| Rows cursor | Open while the Main Menu is the top screen and the picker is shut (today's menuOnTop). Every row is eligible; home is Play. Arrows and the bound movement keys move it; it stops at the top and bottom (ruling). Esc does nothing (no other listener acts on Esc while the Main Menu is on top; check finding 11). |
+| Rows cursor | Open while the Main Menu is the top screen and the picker is shut (today's menuOnTop). Every row is eligible; home is Play. Arrows and the bound movement keys move it; it stops at the top and bottom (ruling). Esc does nothing (no other listener acts on Esc while the Main Menu is on top; check finding 11). Left and Right do nothing, as before (Jess, 2026-12-01, found in the build: by centre, Play's wider left margin made Left jump to Play; each row is measured from the right edge the rows share, data-cursor-anchor). |
 | Press | Enter and Space click the row's or card's element, as today, so the page's click listener plays its sound (confirm for Play and the cards, click for the others). |
 | Rows look | A row carries sel while the rows cursor's cursorOn is that row: by keys the cursor's row, by mouse the hovered row, none when the pointer is off the rows (ruling). While the picker is out, only Play is lit. |
 | Rows by mouse | Pointer enter and leave call the cursor's hover, except while the picker is out (today's guard: a dimmed row never lights). A click presses as today. The browser focus event calls hover too (not moveTo, which would unlight the row under a clicking mouse), with the same picker guard. |
