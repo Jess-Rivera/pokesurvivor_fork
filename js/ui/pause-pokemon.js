@@ -322,16 +322,14 @@ G.PausePokemon = (() => {
       // though the shape draws it at mainline size; the others with nature, level and run effects. The yellow "+X%"
       // rides on the name line at HP and Spe, and sits under the number on the side corners (#98, Jess 2026-11-11).
       const finalStat = statIndex === 0 ? Math.round(member.maxHp) : Math.round(numbers.withRun[statIndex]);
-      // hover: the copy's make-up, below the corner; the side corners' tips grow toward the hex's middle
+      // hover: the copy's make-up, placed by the tooltip layer like every tooltip (#102)
       const makeUp = 'Base: ' + baseStat + ', IV: ' + member.statIv(statIndex) + ', EV: ' + member.statEv(statIndex);
-      const tipAlign = side === 'right' ? 'end' : side === 'left' ? 'start' : 'centre',
-        tipPlace = { side: 'below', align: tipAlign, gap: 6 };
       return html`<div
         key=${label}
         class=${'pm-hex-label is-' + side}
         data-stat=${label}
         style=${style}
-        ...${tooltipHandlers({ lines: [makeUp], variant: 'plain' }, tipPlace)}
+        ...${tooltipHandlers({ lines: [makeUp] })}
       >
         <div class="hud-text pm-hex-name">
           ${label}${percent > 0 && !bonusBelow ? html`<span class="pm-hex-bonus"> +${percent}%</span>` : null}
@@ -393,26 +391,16 @@ G.PausePokemon = (() => {
     </div>`;
   }
 
-  /** The detail panel's hover tooltip (moves, Run Stats, Cards Taken): 16 px left of the panel, level with the
-   *  hovered row, drawn in the menu's shared tooltip layer (Jess, 2026-11-12: every tooltip is the topmost layer). */
-  const DETAIL_TIP = { side: 'leftOf', beside: '.pm-detail', gap: 16 };
-  const detailTip = (name, lines) => tooltipHandlers({ name, lines, variant: 'detail' }, DETAIL_TIP);
+  /** The detail panel's hover tooltip (Run Stats, Cards Taken), drawn in the page's one tooltip layer (Jess, 2026-11-12:
+   *  every tooltip is the topmost layer), placed on its own row like every tooltip (#102). */
+  const detailTip = (name, lines) => tooltipHandlers({ name, lines });
 
   /** The move list: every move grouped by bond, each with its summary line; hover shows the full numbers. */
   function MoveList({ member, rim }) {
     const groups = member.slots.length ? member.slots : member.moves.map((move) => [move]);
     const width = COLUMN_RIGHT.width - 2 * BOX_PAD - 14,
       height = MOVES_BOX.height - 2 * BOX_PAD;
-    const moveTip = (move) =>
-      tooltipHandlers(() => {
-        const lines = G.Sheet.detailOf(member, move);
-        return {
-          name: move.name,
-          nameIcon: lines.categoryIcon,
-          lines: [lines.raw, lines.ail, lines.hit, lines.cards],
-          variant: 'detail',
-        };
-      }, DETAIL_TIP);
+    const moveTip = (move) => tooltipHandlers(() => G.Sheet.moveTipOf(member, move)); // shared with the old sheet
     const rows = groups.map((group, groupIndex) => {
       const bonded = group.length > 1;
       return html`<div key=${groupIndex} class=${'pm-move-group' + (bonded ? ' is-bonded' : '')}>

@@ -430,63 +430,7 @@
 
 /* the tight 2x2 item grid (.hud-item-grid, grid.item; #90): js/ui/lib/primitives/square/square.css (#155 155c-2) */
 
-/* ---------- the shared tooltip layer (js/ui/hud-overlay.js TooltipLayer; Jess, 2026-11-12: every hover tooltip is
-   the topmost layer). The layer is the stage's last child and sits above everything on it; nothing else on a stage
-   may use a z-index of 100 or more. ---------- */
-/* the page's one tooltip layer (G.HudKit tooltips, decision 2026-11-16-one-universal-tooltip-layer): over the whole window,
-   above everything; nothing else on the page may reach z-index 1000 */
-.hud-tip-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-}
-/* the look every tooltip shares (Jess, 2026-11-11): the game's UI font (GameFont, more readable than the pixel HUD
-   font at this size), a yellow frame, the name in yellow */
-.hud-tip {
-  position: absolute;
-  transform-origin: 0 0; /* placed at its anchor point, then scaled to its screen's size (hud-kit-items.js) */
-  font-family: var(--font);
-  color: #ffffff;
-  background: #181818;
-  border: 2px solid #f3b200;
-  box-shadow: 0 0 0 2px #101010;
-  pointer-events: none;
-}
-.hud-tip-name {
-  color: #ffd23f;
-}
-/* a pixel badge beside the name (a move's damage class, 28 x 14 art at 2x, #145) */
-.hud-tip-name-icon {
-  width: 56px;
-  height: 28px;
-  margin-left: 10px;
-  vertical-align: middle;
-  image-rendering: pixelated;
-}
-/* an item: name and its effect, the effect 300 px wide */
-.hud-tip.is-item {
-  padding: 8px 12px;
-}
-.hud-tip.is-item .hud-tip-line {
-  margin-top: 6px;
-  width: 300px;
-  white-space: normal;
-}
-/* the pause menu's detail panel (moves, Run Stats, Cards Taken): 558 px (border-box) spans the gap between Run Info
-   (ends at x 665) and the detail panel (starts at 1255) with 16 px clear of each (Jess, 2026-11-12) */
-.hud-tip.is-detail {
-  width: 558px;
-  padding: 12px 14px;
-}
-.hud-tip.is-detail .hud-text {
-  white-space: normal;
-  line-height: 26px;
-}
-/* one line, no name (the stat hex's make-up) */
-.hud-tip.is-plain {
-  padding: 8px 10px;
-}
+/* the page's one tooltip layer and the tooltip: js/ui/lib/primitives/tooltip/tooltip.css (#102) */
 
 /* ---------- run items (#63): pieces placed from the screen's bottom right ---------- */
 .hud-run-items {

@@ -14,12 +14,12 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. Build #102 (tooltips) on feature/102-tooltips from the approved plan (docs/AI Outputs/Issue-102/102 - Tooltips on
-   Base UI Plan.md): tests first, then build; Jess feel-tests. Then #209 toasts (look at Base UI's toast first). Later:
-   #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to English, #212
-   touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184
-   #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later:
-   #207, #208.
+0. Merge feature/102-tooltips into feature/126-ui-work-2 (--no-ff, #102 done). Then #213: split tools/smoke-ui.js,
+   first a flow filter so one flow runs alone (the smokes are far too slow). Then #209 toasts (look at Base UI's toast
+   first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
+   English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
+   Triage #183 #184 #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid
+   (ready). Later: #207, #208.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).

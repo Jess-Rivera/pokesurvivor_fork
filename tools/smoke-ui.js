@@ -35,6 +35,8 @@ const PW = PW_DIRS.find((d) => require('fs').existsSync(d)) || PW_DIRS[0];
 const PORT = 8965 + Math.floor(Math.random() * 200);
 const { chromium } = require(PW);
 
+const { lapseWarmWindow, hoverTooltip, tooltipProblems } = require('./smoke-tooltip-checks');
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let fail = 0;
 const ok = (c, m) => {
@@ -191,7 +193,7 @@ async function check(browser, query, tag) {
       pf = G.Moves.poolFor,
       keep = { moves: pl.moves, slots: pl.slots, active: pl.active };
     pl.invuln = 1e9;
-    const out = { cards: 0, bad: [], sheet: 0, rowsNum: 0 };
+    const out = { cards: 0, bad: [], sheet: 0, rowsNum: 0, sheetTitles: 0 };
     const newPath = true; // the only path since slice 7b
     pl.moves = [G.Moves.instance('tackle')];
     pl.slots = [pl.moves.slice()];
@@ -237,10 +239,13 @@ async function check(browser, query, tag) {
       pl.slots = pl.moves.map((m) => [m]);
       pl.active = 0;
       G.RunUI.showPause();
+      out.sheetTitles += document.querySelectorAll('#pause-sheet [title]').length; // #102: the tabs' tips are data-tip
       const rows = [...document.querySelectorAll('#pause-sheet .sh-move')];
       rows.forEach((r, k) => {
+        // the row's tooltip content (#102: the sheet's .sh-detail popup became the shared tooltip, from moveTipOf)
         const id = ids[i + k],
-          txt = r.innerText + ' ' + (r.querySelector('.sh-detail') || {}).textContent;
+          tip = G.Sheet.moveTipOf ? G.Sheet.moveTipOf(pl, pl.moves[k]) : { lines: ['undefined'] },
+          txt = r.innerText + ' ' + tip.lines.join(' ');
         out.sheet++;
         if (
           !r.querySelector('.nm').textContent.includes(G.MoveInfo.name(id)) ||
@@ -249,11 +254,7 @@ async function check(browser, query, tag) {
           !r.querySelector('.ico canvas,.ico img,.ico i,.ico span')
         )
           out.bad.push('sheet ' + id + ' "' + txt.replace(/\s+/g, ' ').slice(0, 90) + '"');
-        if (
-          newPath &&
-          G.MoveRoute.routed(id) &&
-          /every|Power|area|size|length|×/.test((r.querySelector('.sh-detail .ds') || {}).textContent || '')
-        )
+        if (newPath && G.MoveRoute.routed(id) && /every|Power|area|size|length|×/.test(tip.lines[0] || ''))
           out.rowsNum++;
       });
       G.UI.hide('scr-pause');
@@ -264,6 +265,7 @@ async function check(browser, query, tag) {
   ok(run.cards === ALL.length - 1, tag + ': a Move Trainer offer for every move but the held one (' + run.cards + ')');
   ok(run.noNewMove, tag + ': level-ups offer no New Move card (moves come from the shops)');
   ok(run.sheet === ALL.length, tag + ': every move on the pause sheet (' + run.sheet + ')');
+  ok(!run.sheetTitles, tag + ': the pause sheet keeps no title= tip (' + run.sheetTitles + ')');
   ok(
     !run.bad.length,
     tag +
@@ -1325,20 +1327,96 @@ async function shopFlow(browser, query, tag) {
     tag + ': each search bar narrows its own grid by name, and clearing it restores it'
   );
 
-  // the mouse over an owned square shows its tooltip at once
-  await mouseTo('.shop-owned-grid [data-cursor-id]');
-  const hoverTip = await page.evaluate(() => {
-    const square = document.querySelector('.shop-owned-grid [data-cursor-id]'),
-      tip = document.querySelector('.hud-tip');
-    return !!tip && tip.textContent.includes(G.Items.BY[square.dataset.cursorId.slice(4)].name);
+  // #102: a hovered square's tooltip waits the Tooltip Delay (0.4 s by default), then shows naming the item, placed by
+  // the shared checks (tools/smoke-tooltip-checks.js); moving straight on to the next square shows its tooltip at once
+  // (the 600 ms warm window); at delay 0 it shows at once; Esc with a tooltip open closes only the tooltip
+  const OWNED_TIP = '.shop-owned-grid [data-cursor-id^="own-"]';
+  const tipNames = (index) =>
+    page.evaluate(
+      ({ selector, index }) => {
+        const square = document.querySelectorAll(selector)[index],
+          tip = document.querySelector('.hud-tip-layer .hud-tip:not(.is-closing)');
+        return { item: G.Items.BY[square.dataset.cursorId.slice(4)].name, tip: tip ? tip.textContent : '' };
+      },
+      { selector: OWNED_TIP, index }
+    );
+  // two owned team items to hover (the card Buy above is a known failure, so the grid may hold fewer)
+  await page.evaluate(() => {
+    G.Items.LIST.filter((item) => item.tier === 'run')
+      .slice(0, 2)
+      .forEach((item) => G.Items.unlock(G.DB.save, item.id));
+    G.DB.commit(true);
   });
-  ok(hoverTip, tag + ': the mouse over an owned square shows its tooltip naming the item');
+  await page.click('.shop-tab[data-tab="tms"]');
+  await sleep(100);
+  await page.click('.shop-tab[data-tab="items"]');
+  await sleep(200);
+  const delayDefault = await page.evaluate(() => G.Settings.get('cursorTooltipDelay'));
+  await lapseWarmWindow(page);
+  const firstSquare = await page.evaluate((selector) => {
+    const rect = document.querySelector(selector).getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }, OWNED_TIP);
+  await page.mouse.move(firstSquare.x, firstSquare.y);
+  await sleep(150);
+  const tipBeforeDelay = (await tipNames(0)).tip;
+  await sleep(400);
+  const tipAfterDelay = await tipNames(0);
+  ok(
+    delayDefault === 0.4 && !tipBeforeDelay && tipAfterDelay.tip.includes(tipAfterDelay.item),
+    tag +
+      ': the mouse over an owned square shows its tooltip after the Tooltip Delay (' +
+      delayDefault +
+      ' s), naming the item'
+  );
+  const ownedTip = await hoverTooltip(page, OWNED_TIP);
+  ok(
+    !tooltipProblems(ownedTip).length,
+    tag + ': the owned square tooltip passes the shared checks (' + tooltipProblems(ownedTip).join(', ') + ')'
+  );
+  const secondSquare = await page.evaluate((selector) => {
+    const square = document.querySelectorAll(selector)[1];
+    if (!square) return null;
+    const rect = square.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  }, OWNED_TIP);
+  if (secondSquare) await page.mouse.move(secondSquare.x, secondSquare.y);
+  await sleep(60);
+  const warmTip = secondSquare ? await tipNames(1) : { item: 'none', tip: '' };
+  ok(
+    !!secondSquare && warmTip.tip.includes(warmTip.item),
+    tag + ': moving straight to the next owned square shows its tooltip at once (' + warmTip.item + ')'
+  );
+  // Esc with a tooltip open closes it and the Shop stays; the next Esc goes back to the Main Menu (then reopened)
+  await page.keyboard.press('Escape');
+  await sleep(150);
+  const afterTipEsc = { tip: (await tipNames(1)).tip, shop: (await shown()).shop };
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  const afterSecondEsc = (await shown()).shop;
+  if (!afterSecondEsc) {
+    await page.click('#scr-menu [data-go="gacha"]');
+    await sleep(300);
+    await page.click('.shop-tab[data-tab="items"]');
+    await sleep(150);
+  }
+  ok(
+    !afterTipEsc.tip && afterTipEsc.shop && !afterSecondEsc,
+    tag + ': Esc with a tooltip open closes only the tooltip; the next Esc leaves the Shop'
+  );
+  // delay 0: a hover shows at once
+  await page.evaluate(() => G.Settings.set('cursorTooltipDelay', 0));
+  await lapseWarmWindow(page);
+  await page.mouse.move(firstSquare.x, firstSquare.y);
+  await sleep(60);
+  const zeroDelayTip = await tipNames(0);
+  ok(zeroDelayTip.tip.includes(zeroDelayTip.item), tag + ': at Tooltip Delay 0 a hovered tooltip shows at once');
+  await page.evaluate((seconds) => G.Settings.set('cursorTooltipDelay', seconds), delayDefault);
 
   // too poor (#151, #152): every card Buy keeps its price and its rim with a greyed label, is not disabled, and the arrows
-  // land on them; by keys, resting on an owned square shows its tooltip only after the Tooltip Delay setting (1 s)
+  // land on them; by keys, resting on an owned square shows its tooltip only after the Tooltip Delay (warm window lapsed)
   await page.mouse.move(5, 5);
   await setSaveItems({ coins: 0 });
-  await page.evaluate(() => G.Settings.set('cursorTooltipDelay', 1));
   await page.keyboard.press('Shift');
   await sleep(100);
   items = await itemsNow();
@@ -1380,14 +1458,14 @@ async function shopFlow(browser, query, tag) {
   if (!(await shown()).cursorOn.startsWith('own-')) await arrowKey('ArrowUp'); // from Inventory, up into the owned grid
   const restingOn = (await shown()).cursorOn;
   const tipEarly = await tipShown();
-  await sleep(1300);
+  await sleep(delayDefault * 1000 + 250);
   const tipLate = await page.evaluate((id) => {
     const tip = document.querySelector('.hud-tip');
     return !!tip && tip.textContent.includes(G.Items.BY[id.slice(4)].name);
   }, restingOn);
   ok(
     restingOn.startsWith('own-') && !tipEarly && tipLate,
-    tag + ': by keys an owned square shows its tooltip only after the Tooltip Delay (1 s)'
+    tag + ': by keys an owned square shows its tooltip only after the Tooltip Delay (' + delayDefault + ' s)'
   );
 
   // 149c feel-test fixes (Jess 2026-11-17): the cursor's corners on an owned square stay inside its scroll box; the
@@ -3141,6 +3219,106 @@ async function askFlow(browser, query, tag) {
   await page.close();
 }
 
+// #102: no local screen keeps a browser title= tip (the online screens are #210); a data-tip on string-built HTML shows
+// the layer tooltip and passes the shared checks (tools/smoke-tooltip-checks.js), a Spanish data name through G.T; the
+// Tooltip Delay is a slider from 0 to 2 s in 0.05 s steps, default 0.4, its value shown; a store holding the old 1 s
+// default loads as 0.4 s once (decision 3 of the #102 plan). The Shop, pause menu, its inventory, Team detail and Evolve
+// tooltips are hovered in their own flows and smokes.
+async function tooltipFlow(browser, query, tag) {
+  const { page, errs } = await boot(browser, query);
+  await page.evaluate(() => {
+    if (!document.getElementById('tap-start').classList.contains('hidden'))
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    G.MenuUI.open();
+  });
+  await sleep(300);
+  // every titled element under the screens, each opened in turn
+  const leftovers = [];
+  for (const [screen, open] of [
+    ['#scr-menu', () => {}],
+    ['#scr-roster', () => G.MenuTeam.open()],
+    ['#scr-dex', () => G.MenuPokedex.browse()],
+    ['#scr-goals', () => G.GoalsUI.open('missions')],
+    ['#scr-gacha', () => G.GachaUI.open()],
+    ['#scr-inventory', () => G.InventoryUI.open()],
+  ]) {
+    await page.evaluate(`(${open})()`);
+    await sleep(400);
+    leftovers.push(
+      ...(await page.evaluate(
+        (screen) => [...document.querySelectorAll(screen + ' [title]')].map((element) => screen + ' ' + element.title),
+        screen
+      ))
+    );
+    if (screen === '#scr-dex')
+      for (const [label, selector] of [
+        ['a Pokedex move icon', '#scr-dex .move-icons [data-tip]'],
+        ['a Pokedex type filter', '#scr-dex .type-chip[data-tip]'],
+      ]) {
+        const problems = tooltipProblems(await hoverTooltip(page, selector));
+        ok(!problems.length, tag + ': ' + label + ' tooltip passes the shared checks (' + problems.join(', ') + ')');
+      }
+    await page.evaluate(() =>
+      ['scr-roster', 'scr-dex', 'scr-goals', 'scr-gacha', 'scr-inventory'].forEach((id) => G.UI.hide(id))
+    );
+  }
+  ok(!leftovers.length, tag + ': no local screen keeps a title= tip (' + leftovers.slice(0, 6).join(' | ') + ')');
+
+  // the Tooltip Delay slider
+  const slider = () =>
+    page.evaluate(() => {
+      const input = document.querySelector('input[data-setting-slider="cursorTooltipDelay"]') || {},
+        readout = document.querySelector('[data-setting-readout="cursorTooltipDelay"]') || { textContent: '' };
+      return [
+        input.min,
+        input.max,
+        input.step,
+        input.value,
+        readout.textContent.trim(),
+        G.Settings.get('cursorTooltipDelay'),
+      ];
+    });
+  await page.evaluate(() => G.SettingsUI.open('ctl'));
+  await sleep(200);
+  const before = await slider();
+  await page.evaluate(() => {
+    const input = document.querySelector('input[data-setting-slider="cursorTooltipDelay"]');
+    if (input) input.value = '150';
+    if (input) input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const moved = await slider();
+  ok(
+    before.join() === '0,200,5,40,0.40 s,0.4' && moved.slice(3).join() === '150,1.50 s,1.5',
+    tag +
+      ': Tooltip Delay is a 0 to 2 s slider in 0.05 s steps at 0.4 s, its value shown (' +
+      before +
+      ' / ' +
+      moved +
+      ')'
+  );
+  ok(!errs.length, tag + ': no page errors (' + errs.slice(0, 3).join(' | ') + ')');
+  await page.close();
+
+  // a saved 1 s moves to 0.4 s once; with the flag set, 1 s is the player's choice and stays
+  const loadWith = async (stored) => {
+    const seeded = await browser.newPage();
+    await seeded.addInitScript((value) => localStorage.setItem('ps.settings', value), JSON.stringify(stored));
+    await seeded.goto(`http://127.0.0.1:${PORT}/dev.html${query}`, { waitUntil: 'load' });
+    await seeded.waitForFunction(() => window.G && G.Settings, null, { timeout: 30000 });
+    const loaded = await seeded.evaluate(
+      () => G.Settings.get('cursorTooltipDelay') + '/' + G.Settings.get('tooltipDelayMoved')
+    );
+    await seeded.close();
+    return loaded;
+  };
+  const oldDefault = await loadWith({ cursorTooltipDelay: 1 }),
+    chosen = await loadWith({ cursorTooltipDelay: 1, tooltipDelayMoved: true });
+  ok(
+    oldDefault === '0.4/true' && chosen === '1/true',
+    tag + ': a saved 1 s loads as 0.4 s once, a 1 s chosen later stays (' + oldDefault + ', ' + chosen + ')'
+  );
+}
+
 async function onboardingFlow(browser, query, tag) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await ctx.newPage();
@@ -3240,6 +3418,7 @@ async function onboardingFlow(browser, query, tag) {
     await catchFlow(browser, '?dev', 'catch');
     await shopFlow(browser, '?dev', 'shop');
     await inventoryFlow(browser, '?dev', 'inventory');
+    await tooltipFlow(browser, '?dev', 'tooltips');
   } catch (e) {
     fail++;
     console.log('FAIL  crashed: ' + ((e && e.stack) || e));

@@ -40,6 +40,7 @@ const PW = PW_DIRS.find((d) => fs.existsSync(d)) || PW_DIRS[0];
 const { chromium } = require(PW);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { hoverTooltip, tooltipProblems } = require('./smoke-tooltip-checks');
 let fail = 0;
 const ok = (c, m) => {
   console.log((c ? 'ok    ' : 'FAIL  ') + m);
@@ -141,11 +142,14 @@ async function main() {
       const b = document.querySelector('[data-action="evolve"]');
       return b ? { disabled: b.disabled || b.classList.contains('is-disabled'), text: b.textContent } : null;
     });
-  const tipText = () =>
-    page.evaluate(() => {
-      const tip = document.querySelector('.hud-tip-layer .hud-tip');
-      return tip ? tip.textContent : '';
-    });
+  // #102: rests the mouse on an anchor past the Tooltip Delay (tools/smoke-tooltip-checks.js) and returns the tooltip's
+  // text; tipProblems holds what the shared checks found wrong with each one read, by selector
+  const tipProblems = {};
+  const hoverTip = async (selector) => {
+    const tip = await hoverTooltip(page, selector);
+    tipProblems[selector] = tooltipProblems(tip);
+    return tip ? tip.text : '';
+  };
   const marks = () =>
     page.evaluate(() =>
       [...document.querySelectorAll('[data-cursor-id^="slot-"]')].map((slot) => !!slot.querySelector('.tm-ready-mark'))
@@ -158,15 +162,15 @@ async function main() {
   await select(0);
   let button = await evolveButton();
   ok(button && button.disabled, 'Bulbasaur at OOR 15: Evolve is shown greyed');
-  await page.hover('[data-action="evolve"]');
-  await sleep(300);
-  let tip = await tipText();
+  let tip = await hoverTip('[data-action="evolve"]');
   ok(/Ivysaur/.test(tip) && /16/.test(tip), 'its tooltip names Ivysaur and OOR level 16 (' + tip.slice(0, 80) + ')');
   await select(1);
-  await page.hover('[data-action="evolve"]');
-  await sleep(300);
-  tip = await tipText();
+  tip = await hoverTip('[data-action="evolve"]');
   ok(/Alakazam/.test(tip) && /Pokemon Box Link/.test(tip), 'Kadabra: the tooltip names Alakazam and the Box Link');
+  ok(
+    !tipProblems['[data-action="evolve"]'].length,
+    'the greyed Evolve tooltip passes the shared checks (' + tipProblems['[data-action="evolve"]'].join(', ') + ')'
+  );
 
   // ---- E10: the mark on ready copies only, at the portrait's top right; Level Up toasts once ----
   let shown = await marks();
@@ -362,13 +366,6 @@ async function main() {
         .map((heart) => (heart.classList.contains('is-full') ? 1 : 0))
         .join('')
     );
-  const hoverTip = async (selector) => {
-    await page.mouse.move(5, 5);
-    await sleep(150);
-    await page.hover(selector);
-    await sleep(300);
-    return tipText();
-  };
   for (const friendship of [0, 1, 127, 128, 160, 244, 255]) {
     await setKadabra(friendship, 0.5);
     const want = friendship.toString(2).padStart(8, '0');
@@ -407,6 +404,12 @@ async function main() {
   ok(
     /Fatigue/.test(fatigueTip) && /50%\/100%/.test(fatigueTip),
     'its tooltip reads Fatigue 50%/100% (' + fatigueTip + ')'
+  );
+  ok(
+    !tipProblems['.tm-hearts'].length && !tipProblems['.tm-fatigue'].length,
+    'the Friendship and Fatigue tooltips pass the shared checks (' +
+      tipProblems['.tm-hearts'].concat(tipProblems['.tm-fatigue']).join(', ') +
+      ')'
   );
   const arrows = () =>
     page.evaluate((id) => {
@@ -455,9 +458,7 @@ async function main() {
   });
   await sleep(400);
   await select(0);
-  await page.hover('[data-action="evolve"]');
-  await sleep(300);
-  tip = await tipText();
+  tip = await hoverTip('[data-action="evolve"]');
   ok(
     /Tangrowth/.test(tip) && /Ancient Power in its moveset/.test(tip),
     'Tangela: the greyed tooltip names Ancient Power (' + tip.slice(0, 90) + ')'

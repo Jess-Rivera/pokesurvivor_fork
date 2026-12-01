@@ -20,6 +20,7 @@ const PW = PW_DIRS.find((dir) => fs.existsSync(dir)) || PW_DIRS[0];
 const { chromium } = require(PW);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const { TOOLTIP_CHECK, tooltipDelayMs } = require('./smoke-tooltip-checks');
 let fail = 0;
 const ok = (condition, message) => {
   console.log((condition ? 'ok    ' : 'FAIL  ') + message);
@@ -108,7 +109,8 @@ async function main() {
   await sleep(150);
   now = await look();
   ok(!!now.right && owned.includes(now.right.uid), 'hovering a face previews its panel on the right');
-  ok(!now.tip, 'no tooltip shows on a face');
+  await sleep((await tooltipDelayMs(page)) + TOOLTIP_CHECK.settleMs); // #102: past the Tooltip Delay, so it means something
+  ok(!(await look()).tip, 'no tooltip shows on a face, even past the Tooltip Delay');
   const previewed = now.right && now.right.uid;
   await away();
   await sleep(150);

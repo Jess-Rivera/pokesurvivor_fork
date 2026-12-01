@@ -343,8 +343,8 @@ G.Tokens = (() => {
     {
       name: 'layer.rotate',
       value: 200,
-      job: 'Rotate-your-phone; the old team sheet detail',
-      usedBy: '#rotate, .sh-detail',
+      job: 'Rotate-your-phone',
+      usedBy: '#rotate',
     },
     {
       name: 'layer.tooltip',

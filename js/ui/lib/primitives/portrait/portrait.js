@@ -26,7 +26,7 @@ G.Lib.Portrait = (() => {
 
   /** The exhausted mark (#139 8c part 3, decision 2026-11-29-139-8c-opening-rulings D8): a down arrow, lower left. */
   const ExhaustedMark = () =>
-    html`<span class="portrait-exhausted" title="Exhausted">
+    html`<span class="portrait-exhausted" data-tip="Exhausted">
       <svg viewBox="0 0 10 10"><path d="M5 9.5 L9.5 4.5 H6.5 V0.5 H3.5 V4.5 H0.5 Z" /></svg>
     </span>`;
 

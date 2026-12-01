@@ -489,8 +489,7 @@ body.er-open .hud-overlay {
 .pm-hex-label {
   cursor: default;
 }
-/* its tooltip opens below it in the shared tooltip layer (css/hud-overlay.css .hud-tip); the side corners' tips
-   grow toward the hex's middle (js/ui/pause-pokemon.js Hex) */
+/* its tooltip is drawn in the page's one tooltip layer (js/ui/lib/primitives/tooltip/tooltip.css, #102) */
 /* the move list: bonded groups framed in the bond pink, a type coloured scroll bar (css/hud-overlay.css .hud-scroll-*) */
 .pm-move-group {
   margin-bottom: 8px;
@@ -536,8 +535,8 @@ body.er-open .hud-overlay {
 .pm-empty-note {
   color: #7f7f7f;
 }
-/* the detail panel's hover tooltips (moves, Run Stats, Cards Taken) are drawn in the shared tooltip layer:
-   css/hud-overlay.css .hud-tip.is-detail */
+/* the detail panel's hover tooltips (moves, Run Stats, Cards Taken) are drawn in the page's one tooltip layer:
+   js/ui/lib/primitives/tooltip/tooltip.css (#102) */
 /* previous and next: dimmed at rest, bright on hover */
 .pm-arrow {
   padding: 0;

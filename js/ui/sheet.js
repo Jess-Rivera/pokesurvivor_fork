@@ -7,6 +7,7 @@
  *   G.Sheet.render(mount, roster, { sel, onSelect, canMoveItems })   fill `mount` (a container element)
  *   G.Sheet.keys(mount)            keyboard: swap keys and Left/Right switch Pokemon, Up/Down scroll the moves
  *   G.Sheet.moveLines(pl, m)       { raw, hit, stacks, ail } text for one move (also used by tests)
+ *   G.Sheet.moveTipOf(pl, m)       one move's tooltip content { name, nameIcon, lines } (this sheet and the pause menu)
  *   G.Sheet.typicalDef()           { def, spd }: median base Def / SpD of the roster
  *   Slice 5b: a "Run Cards" item tab lists the run's team-wide cards, from G.TeamCards.summary.
  *   Slice 7b-2a (Jess 2026-11-01): every move's rows come from the team's folded def; the legacy rows, the per-move upgrade
@@ -128,6 +129,13 @@ G.Sheet = (() => {
     };
   }
 
+  /** One move's tooltip content (#102): its name, the damage class badge (#145) and the detail rows, for the page's
+   *  tooltip layer. Shared by this sheet's move rows and the pause menu's move list. */
+  function moveTipOf(pl, m) {
+    const detail = detailOf(pl, m);
+    return { name: m.name, nameIcon: detail.categoryIcon, lines: [detail.raw, detail.ail, detail.hit, detail.cards] };
+  }
+
   /** Text for one move: raw numbers, one-hit damage and effects. `stacks` stays for the tests (always empty since 7b-2a). */
   function moveLines(pl, m) {
     if (!routed(m)) return { raw: '', hit: '', stacks: '', ail: '' };
@@ -155,7 +163,7 @@ G.Sheet = (() => {
     return S.roster
       .map((f, i) => {
         const slot = f.teamSlot != null ? f.teamSlot : i;
-        return `<button class="sh-tab${i === S.sel ? ' on' : ''}${f.dead ? ' dead' : ''}" data-i="${i}" title="${E(f.mon.name)}"><span class="sh-sp"></span><i>${G.Input.keyLabel('swap_' + (slot + 1))}</i></button>`;
+        return `<button class="sh-tab${i === S.sel ? ' on' : ''}${f.dead ? ' dead' : ''}" data-i="${i}" data-tip="${E(f.mon.name)}"><span class="sh-sp"></span><i>${G.Input.keyLabel('swap_' + (slot + 1))}</i></button>`;
       })
       .join('');
   }
@@ -175,22 +183,12 @@ G.Sheet = (() => {
           const rows = g
             .map((m) => {
               const col = G.U.TYPE_COLOR[m.type];
-              const det = detailOf(pl, m); // full breakdown for the hover/tap panel (base + item deltas)
-              const summary = summaryOf(pl, m); // the one collapsed line
-              // Collapsed card: icon, name + chips, one summary line. Full detail lives in the hover/tap panel.
-              const panel =
-                `<div class="sh-detail" role="tooltip">` +
-                (det.categoryIcon ? `<img class="sh-cat-icon" src="${det.categoryIcon}" alt="">` : '') +
-                (det.raw ? `<div class="ds">${E(det.raw)}</div>` : '') +
-                (det.ail ? `<div class="ail">${E(det.ail)}</div>` : '') +
-                (det.hit ? `<div class="hit">${E(det.hit)}</div>` : '') +
-                (det.cards ? `<div class="ds">${E(det.cards)}</div>` : '') +
-                `</div>`;
+              const summary = summaryOf(pl, m); // the one collapsed line; the full detail is the row's tooltip
               return `<div class="sh-move" data-mi="${order.indexOf(m)}" tabindex="0">
           <div class="ico" style="background:${col}33">${G.Icons.html('move:' + m.id, 32)}</div>
           <div class="txt"><div class="nm">${E(m.name)} ${G.UI.typeChip(m.type)}</div>
             <div class="sum">${E(summary)}</div>
-          </div>${panel}</div>`;
+          </div></div>`;
             })
             .join('');
           const bonded = g.length > 1;
@@ -330,46 +328,17 @@ G.Sheet = (() => {
     const sc = mount.querySelector('.sh-scroll');
     if (sc) sc.scrollTop = keepTop;
     S.scrollFor = S.sel;
-    // The detail panel is position:fixed (a top layer, never clipped by the scroll box). Show it on hover (mouse)
-    // or tap (touch), positioned next to the row and clamped to the viewport so it is never cut off.
+    // Each move row's detail is a tooltip in the page's one layer (#102: was the .sh-detail popup; G.Lib.TooltipLayer
+    // applies the delay, the placement and the leave rule). Scrolling closes it.
     if (sc) {
-      const hideAll = () =>
-        sc.querySelectorAll('.sh-detail').forEach((p) => {
-          p.style.display = 'none';
-        });
-      const showFor = (row) => {
-        const panel = row.querySelector('.sh-detail');
-        if (!panel) return;
-        hideAll();
-        panel.style.display = 'block'; // show first so offsetHeight/Width are real
-        const r = row.getBoundingClientRect(),
-          ph = panel.offsetHeight,
-          pw = panel.offsetWidth,
-          M = 8;
-        let top = r.top - ph - 4; // prefer above the row
-        if (top < M) top = r.bottom + 4; // no room above -> below
-        top = Math.max(M, Math.min(top, window.innerHeight - ph - M)); // clamp vertically
-        let left = r.left;
-        left = Math.max(M, Math.min(left, window.innerWidth - pw - M)); // clamp horizontally
-        panel.style.top = top + 'px';
-        panel.style.left = left + 'px';
-      };
+      const tooltips = G.Lib.TooltipLayer,
+        moves = shownMoves(pl);
       sc.querySelectorAll('.sh-move').forEach((row) => {
-        row.addEventListener('pointerenter', (e) => {
-          if (e.pointerType === 'mouse') showFor(row);
-        });
-        row.addEventListener('pointerleave', (e) => {
-          if (e.pointerType === 'mouse') hideAll();
-        });
-        row.addEventListener('pointerup', (e) => {
-          if (e.pointerType === 'mouse') return; // touch: tap toggles
-          const panel = row.querySelector('.sh-detail'),
-            open = panel && panel.style.display === 'block';
-          hideAll();
-          if (!open) showFor(row);
-        });
+        const move = moves[+row.dataset.mi];
+        row.addEventListener('pointerenter', () => tooltips.showTooltip(row, moveTipOf(pl, move)));
+        row.addEventListener('pointerleave', (event) => tooltips.leaveTooltip(event.relatedTarget));
       });
-      sc.addEventListener('scroll', hideAll, { passive: true }); // scrolling closes it (fixed panel would detach otherwise)
+      sc.addEventListener('scroll', tooltips.hideTooltip, { passive: true });
     }
   }
 
@@ -427,5 +396,6 @@ G.Sheet = (() => {
     }
   }
 
-  return { render, keys, moveLines, typicalDef, select, summaryOf, detailOf }; // the last two: the pause menu (#89)
+  // moveTipOf and summaryOf: the pause menu too (#89, #102); detailOf: the smokes
+  return { render, keys, moveLines, moveTipOf, typicalDef, select, summaryOf, detailOf };
 })();

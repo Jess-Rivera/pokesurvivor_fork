@@ -273,7 +273,7 @@ G.I18n.add({
   // ---------------- menu ----------------
   'Pokémon': 'Pokémon', 'Tu colección': 'Your collection',
   'Mejoras': 'Upgrades', 'Haz más fuerte cada run': 'Make every run stronger', '9 regiones · Pokémon y shinies': '9 regions · Pokémon and shinies',
-  'Misiones': 'Missions', 'Amigos': 'Friends', 'Ranking': 'Leaderboard', 'Ajustes': 'Settings',
+  'Misiones': 'Missions', 'Amigos': 'Friends', 'Ranking': 'Leaderboard',
   'Runs': 'Runs', '· Mejor tiempo': '· Best time', 'Mejor nivel': 'Best level', '· Derrotados': '· Defeated', 'Modo invitado: no se guarda': 'Guest mode: not saved',
   'Salir': 'Log out', 'Eres invitado: se perderá todo el progreso. ¿Salir?': 'You\'re a guest: all your progress will be lost. Log out?',
   'Proyecto de fan sin ánimo de lucro · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo/Creatures/GAME FREAK ·': 'Non-profit fan project · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo/Creatures/GAME FREAK ·',
@@ -301,7 +301,7 @@ G.I18n.add({
 
   // ---------------- misiones, logros y perfil ----------------
   'Logros': 'Achievements', 'Perfil': 'Profile', 'Diarias': 'Daily', 'Semanales': 'Weekly', 'Se renuevan en {x}': 'Refreshes in {x}',
-  'Recoger': 'Claim', 'Recogido': 'Claimed', 'En curso': 'In progress', 'Cambiar': 'Swap', 'Cambia esta misión por otra (una vez al día)': 'Swap this mission for another (once a day)',
+  'Recoger': 'Claim', 'Recogido': 'Claimed', 'En curso': 'In progress', 'Cambiar': 'Swap',
   '¡Premio recogido!': 'Reward claimed!', 'Misión completada: {x}': 'Mission complete: {x}', 'Recoge el premio en Misiones': 'Claim your reward in Missions',
   '¡Logro: {x}!': 'Achievement: {x}!', 'Nuevo título: {x}': 'New title: {x}', '¡Conseguido!': 'Unlocked!',
   '{x} de {x} logros · títulos: {x}': '{x} of {x} achievements · titles: {x}', 'Legendarios vencidos {x} / {x}': 'Legendaries defeated {x} / {x}', '· ¡vencido!': '· defeated!',
@@ -400,7 +400,7 @@ G.I18n.add({
   '¡Nueva mejor marca {x} en el ranking!': 'New best record {x} on the leaderboard!', 'de la semana': 'of the week', 'del mes': 'of the month', 'del año': 'of the year', 'histórico': 'all-time',
 
   // ---------------- ajustes ----------------
-  'Sonido': 'Sound', 'Gráficos': 'Graphics', 'Controles': 'Controls', 'Cuenta': 'Account', 'Acerca de': 'About', 'Música': 'Music', 'Efectos': 'Effects',
+  'Gráficos': 'Graphics', 'Controles': 'Controls', 'Cuenta': 'Account', 'Acerca de': 'About', 'Música': 'Music', 'Efectos': 'Effects',
   'Silenciar todo': 'Mute all', 'Activar sonido': 'Unmute', 'Calidad': 'Quality', 'Auto': 'Auto', 'Alta': 'High', 'Media': 'Medium', 'Baja': 'Low',
   'Cuántos efectos y partículas se dibujan.': 'How many effects and particles are drawn.', 'la baja sola si el juego va a tirones (ahora:': 'lowers it automatically if the game stutters (now:',
   'Cuántos efectos y partículas se dibujan. {x} la baja sola si el juego va a tirones (ahora: {x}).': 'How many effects and particles are drawn. {x} lowers it automatically if the game stutters (now: {x}).',
@@ -408,7 +408,7 @@ G.I18n.add({
   'Pantalla': 'Display', 'Números de daño': 'Damage numbers', 'Los números que salen al golpear y al recibir daño.': 'The numbers that pop up when you hit or get hit.',
   'Menos sacudidas y destellos': 'Less shaking and flashing', 'La cámara tiembla menos y los fogonazos son suaves.': 'The camera shakes less and flashes are softer.',
   'Mostrar FPS': 'Show FPS', 'Fotogramas por segundo, en la esquina de abajo.': 'Frames per second, in the bottom corner.',
-  'Pantalla completa': 'Fullscreen', 'Sin barras del navegador.': 'Without browser bars.', 'Activar': 'Turn on', 'Sí': 'Yes', 'No': 'No',
+  'Sin barras del navegador.': 'Without browser bars.', 'Activar': 'Turn on', 'Sí': 'Yes', 'No': 'No',
   'Idioma': 'Language', 'El juego se recarga al cambiarlo.': 'The game reloads when you change it.',
   'En móvil o tablet': 'On mobile or tablet', 'En PC': 'On PC', 'Tamaño del joystick': 'Joystick size', 'Cuánto hay que arrastrar el dedo.': 'How far you need to drag your finger.',
   'Pequeño': 'Small', 'Normal': 'Normal', 'Grande': 'Large', 'o flechas': 'or arrow keys', 'moverse': 'move', 'o clic en el icono': 'or click its icon', 'elegir ataque': 'choose move',
@@ -467,7 +467,7 @@ G.I18n.add({
   'Cuanta más gente juega, más cuestan los servidores. Lo que sobre se guarda para los gastos de los meses siguientes.': 'The more people play, the more the servers cost. Anything left over is saved for the following months\' costs.',
   'Juego de fans {x}: sin anuncios ni compras. Pokémon y sus personajes son propiedad de Nintendo, Creatures y GAME FREAK; este proyecto no está afiliado a ellos.': 'Fan game {x}: no ads or purchases. Pokémon and its characters are owned by Nintendo, Creatures and GAME FREAK; this project is not affiliated with them.',
   ': sin anuncios ni compras. Pokémon y sus personajes son propiedad de Nintendo, Creatures y GAME FREAK; este proyecto no está afiliado a ellos.': ': no ads or purchases. Pokémon and its characters are owned by Nintendo, Creatures and GAME FREAK; this project is not affiliated with them.',
-  '. No tiene anuncios ni compras. Se puede apoyar con donaciones voluntarias, que se usan sólo para pagar los servidores y el dominio, y que no dan ninguna ventaja en el juego.': '. It has no ads or purchases. You can support it with voluntary donations, which are used only to pay for the servers and the domain and give no advantage in the game.', 'Compañero': 'Partner', 'tickets y': 'tickets and', 'directamente': 'directly', 'Tienes': 'You have', 'Movimientos que puede aprender': 'Moves it can learn',
+  '. No tiene anuncios ni compras. Se puede apoyar con donaciones voluntarias, que se usan sólo para pagar los servidores y el dominio, y que no dan ninguna ventaja en el juego.': '. It has no ads or purchases. You can support it with voluntary donations, which are used only to pay for the servers and the domain and give no advantage in the game.', 'Compañero': 'Partner', 'tickets y': 'tickets and', 'directamente': 'directly', 'Tienes': 'You have',
   'Juego de fans {x} — sin anuncios ni pagos.': 'Fan game {x} — no ads or payments.', 'Pokédex: todos los Pokémon jugables': 'Pokédex: every playable Pokémon',
 
   // ---------------- 2026-10-10: rifts, bosses, start screen, new moves ----------------

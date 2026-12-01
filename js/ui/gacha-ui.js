@@ -19,9 +19,10 @@
  *   input    the selection cursor takes no tab. With the mouse it shows only on the eligible item under it (or nowhere);
  *            a key press snaps it back to the last item it was on (the kit's inputMode). Eligible items: the Buy
  *            buttons you can press, the owned squares, Inventory and Exit. An arrow moves it to the nearest eligible
- *            item that way (scrolling it into view), Enter presses, Esc leaves. Resting on an owned square by keys
- *            shows its tooltip after the Tooltip Delay setting (G.Settings cursorTooltipDelay, 1 s by default). The
- *            cursor's rules, the item card and the buttons are shared pieces (js/ui/menu-window-kit.js, #149d).
+ *            item that way (scrolling it into view), Enter presses, Esc leaves. Resting on an owned square, by keys
+ *            or the mouse, shows its tooltip after the Tooltip Delay setting (G.Settings cursorTooltipDelay, 0.4 s by
+ *            default; #102, G.Lib.TooltipLayer). The cursor's rules, the item card and the buttons are shared pieces
+ *            (js/ui/menu-window-kit.js, #149d).
  */
 G.GachaUI = (() => {
   const $ = G.UI.$;
@@ -127,7 +128,6 @@ G.GachaUI = (() => {
   SALE.listHeight = 616 - CURSOR_ROOM - SALE.listTop; // 554
   const INVENTORY_BUTTON = { artWidth: 64, gap: 16 }; // left of Exit on the Team Items tab
   INVENTORY_BUTTON.width = INVENTORY_BUTTON.artWidth * BUTTON.artPixel; // 192
-  const OWNED_TIP_PLACE = { side: 'below' };
   // what a Buy that cannot buy says when pressed (#151, decision 2026-11-17-unaffordable-buttons-take-the-cursor)
   const UNAFFORDABLE = 'Unable to Afford',
     POCKET_FULL = 'All belt slots are full.';
@@ -185,7 +185,6 @@ G.GachaUI = (() => {
       const counted = countedAt(id, 'ownedId');
       return counted ? itemTip(countedCardItem(counted.kind.store.BY[counted.id])) : null;
     },
-    tipPlace: OWNED_TIP_PLACE,
   });
   // the TMs tab (149f) keeps its own state and draws itself; it reaches the cursor and redraws the Shop through these
   const tmsPane = G.ShopTmsPane.create({ cursor, refresh: () => refresh() });
@@ -359,7 +358,7 @@ G.GachaUI = (() => {
   // ---------------- Team Items tab (149c): cards for sale on the left, the owned panel on the right ----------------
   // function declarations, not arrows: the rail is drawn before this part of the file runs
   function itemTip(item) {
-    return { name: item.name, lines: [item.desc], variant: 'item' };
+    return { name: item.name, lines: [item.desc] };
   }
   /** A counted item (G.EvoItems, G.FatigueItems) in the card's and tooltip's shape: its line is the description. */
   function countedCardItem(item) {
@@ -416,7 +415,7 @@ G.GachaUI = (() => {
   }
   /** One owned square: its icon, the cursor's id and hover, its tooltip, and a counted item's count. */
   function ownedSlot({ cursorId, key, tipItem, kindKey, itemId, count }, at) {
-    const tip = tooltipHandlers(itemTip(tipItem), OWNED_TIP_PLACE);
+    const tip = tooltipHandlers(itemTip(tipItem));
     return {
       key,
       icon: tipItem.icon || tipItem.id,
@@ -541,7 +540,6 @@ G.GachaUI = (() => {
               slots=${ownedSlots(view.owned, view.counted, at)}
             artSize=${OWNED.artSize}
             columns=${OWNED.columns}
-            tipPlace=${OWNED_TIP_PLACE}
               className="shop-owned-grid"
             />
           </div>

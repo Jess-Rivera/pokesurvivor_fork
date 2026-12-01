@@ -201,7 +201,7 @@ G.MenuTeamDetail = (() => {
               class="tm-mark is-on tm-pencil"
               data-cursor-id="rename"
               data-cursor-area=${AREA}
-              title=${'Rename (up to ' + G.Copies.NICK_MAX + ' characters)'}
+              data-tip=${'Rename (up to ' + G.Copies.NICK_MAX + ' characters)'}
               onMouseEnter=${() => menu.cursor.hover('rename')}
               onMouseLeave=${() => menu.cursor.hover(null)}
               onClick=${menu.startRename}
@@ -269,7 +269,7 @@ G.MenuTeamDetail = (() => {
     return html`<div
       class="tm-hearts"
       style=${{ right: px(HEARTS.right), top: px(HEARTS.top), gap: px(HEARTS.gap) }}
-      ...${tooltipHandlers({ name: 'Friendship', lines: [String(friendship)] }, { side: 'above' })}
+      ...${tooltipHandlers({ name: 'Friendship', lines: [String(friendship)] })}
     >
       ${[...digits].map(
         (digit, index) =>
@@ -296,7 +296,7 @@ G.MenuTeamDetail = (() => {
     return html`<div
       class="tm-fatigue"
       style=${{ left: px(left), right: px(FATIGUE.right), bottom: px(BARS.band), height: px(FATIGUE.hitHeight) }}
-      ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] }, { side: 'above' })}
+      ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] })}
     >
       <div
         class="tm-fatigue-track"

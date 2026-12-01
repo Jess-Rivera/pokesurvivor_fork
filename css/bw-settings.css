@@ -219,6 +219,12 @@
 .st-slide {
   padding: 0 calc(16 * var(--u));
 }
+/* a slider's value beside it (the Tooltip Delay, #102) */
+.st-slide .st-readout {
+  flex: none;
+  margin-left: calc(12 * var(--u));
+  white-space: nowrap;
+}
 .st-slide input {
   appearance: none;
   width: 100%;

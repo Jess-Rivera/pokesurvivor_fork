@@ -146,9 +146,15 @@ G.SettingsUI = (() => {
   };
   const sliderRow = (label, key, hint) =>
     `<div class="st-row"${hintAttr(hint)}><span class="st-lab">${esc(label)}</span><span class="st-val st-slide"><input type="range" min="0" max="100" value="${Math.round(G.Audio.settings[key] * 100)}" data-vol="${key}" aria-label="${esc(label)}"></span></div>`;
-  /** A slider for a G.Settings number (not a volume): shown as min..max percent in steps, stored as a fraction. */
-  const settingSliderRow = (key, label, hint, minPercent, maxPercent, stepPercent) =>
-    `<div class="st-row"${hintAttr(hint)}><span class="st-lab">${esc(label)}</span><span class="st-val st-slide"><input type="range" min="${minPercent}" max="${maxPercent}" step="${stepPercent}" value="${Math.round(G.Settings.get(key) * 100)}" data-setting-slider="${key}" aria-label="${esc(label)}"></span></div>`;
+  /** A slider for a G.Settings number (not a volume): shown as min..max percent in steps, stored as a fraction.
+   *  readout(value): the value as shown beside it, when the row shows one (the Tooltip Delay, #102). */
+  const settingSliderRow = (key, label, hint, minPercent, maxPercent, stepPercent, readout) =>
+    `<div class="st-row"${hintAttr(hint)}><span class="st-lab">${esc(label)}</span><span class="st-val st-slide"><input type="range" min="${minPercent}" max="${maxPercent}" step="${stepPercent}" value="${Math.round(G.Settings.get(key) * 100)}" data-setting-slider="${key}" aria-label="${esc(label)}">${
+      readout
+        ? `<span class="st-readout" data-setting-readout="${key}">${esc(readout(G.Settings.get(key)))}</span>`
+        : ''
+    }</span></div>`;
+  const READOUTS = { cursorTooltipDelay: (seconds) => Number(seconds).toFixed(2) + ' s' };
   const infoRow = (label, text, hint) =>
     `<div class="st-row"${hintAttr(hint)}><span class="st-lab">${esc(label)}</span><span class="st-val st-info" translate="no">${esc(text)}</span></div>`;
   /** A whole-row button: the label and an arrow. */
@@ -335,16 +341,14 @@ G.SettingsUI = (() => {
         'No'
       ) +
       heading('Keyboard') +
-      choiceRow(
+      settingSliderRow(
         'cursorTooltipDelay',
         'Tooltip Delay',
-        'How long the selection cursor rests on an item before its tooltip shows, when you use the keys. The mouse shows tooltips at once.',
-        [
-          [0.5, '0.5 s'],
-          [1, '1 s'],
-          [1.5, '1.5 s'],
-          [2, '2 s'],
-        ]
+        'How long the pointer or the selection cursor rests on something before its tooltip shows.',
+        0,
+        200,
+        5,
+        READOUTS.cursorTooltipDelay
       ) +
       optRow(
         'Key Layout',
@@ -440,7 +444,12 @@ G.SettingsUI = (() => {
       r.onchange = () => G.Audio.sfx('click');
     });
     box.querySelectorAll('input[data-setting-slider]').forEach((slider) => {
-      slider.oninput = () => G.Settings.set(slider.dataset.settingSlider, slider.value / 100);
+      slider.oninput = () => {
+        const key = slider.dataset.settingSlider,
+          readout = box.querySelector(`[data-setting-readout="${key}"]`);
+        G.Settings.set(key, slider.value / 100);
+        if (readout) readout.textContent = READOUTS[key](G.Settings.get(key));
+      };
       slider.onchange = () => G.Audio.sfx('click');
     });
     box.querySelectorAll('[data-mute]').forEach((b) => {

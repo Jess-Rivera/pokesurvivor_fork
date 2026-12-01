@@ -57,6 +57,7 @@ const { chromium } = require(PW);
 const shotDir = process.argv[2] || null;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { TOOLTIP_CHECK, tooltipDelayMs, readTooltip, tooltipProblems } = require('./smoke-tooltip-checks');
 let fail = 0;
 const ok = (c, m) => {
   console.log((c ? 'ok    ' : 'FAIL  ') + m);
@@ -144,42 +145,16 @@ async function main() {
       label + ' fits the window: ' + small.toFixed(3) + ' at 1280 x 720, ' + full + ' at 1920 x 1080'
     );
   };
-  // The shown tooltip, read from the menu's shared tooltip layer (Jess, 2026-11-12: every hover tooltip is the topmost
-  // layer): its name and lines, whether the layer is the page's one layer, and how many sample points across the
-  // tooltip's box are covered by something else (0 = on top everywhere). Points off the window are not sampled.
-  const tipNow = () =>
-    page.evaluate(() => {
-      const tip = document.querySelector('.hud-tip-layer .hud-tip');
-      if (!tip) return null;
-      const box = tip.getBoundingClientRect();
-      tip.style.pointerEvents = 'auto'; // elementFromPoint skips pointer-events: none
-      let covered = 0,
-        sampled = 0;
-      for (let across = 0.02; across < 1; across += 0.08)
-        for (let down = 0.1; down < 1; down += 0.2) {
-          const x = box.left + box.width * across,
-            y = box.top + box.height * down;
-          if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
-          sampled++;
-          if (!tip.contains(document.elementFromPoint(x, y))) covered++;
-        }
-      tip.style.pointerEvents = '';
-      const name = tip.querySelector('.hud-tip-name');
-      const nameIcon = tip.querySelector('.hud-tip-name-icon');
-      return {
-        name: name ? name.textContent.trim() : '',
-        // #145: the icon beside the name (a move's damage class), its file and whether it loaded
-        nameIcon: nameIcon ? { src: nameIcon.getAttribute('src'), loaded: nameIcon.naturalWidth > 0 } : null,
-        lines: [...tip.querySelectorAll('.hud-tip-line')].map((line) => line.textContent.trim()),
-        covered,
-        sampled,
-        // the page's one tooltip layer (decision 2026-11-16-one-universal-tooltip-layer): the body's last child, z 1000
-        last:
-          document.body.lastElementChild === tip.parentElement && getComputedStyle(tip.parentElement).zIndex === '1000',
-        left: box.left,
-        right: box.right,
-      };
-    });
+  // The shown tooltip, read from the page's one tooltip layer by the shared checks (tools/smoke-tooltip-checks.js, #102):
+  // its name and lines, whether the layer is the page's one layer, and how many sample points across the tooltip's box
+  // are covered by something else (0 = on top everywhere). anchor: a CSS selector (or { selector, index }) to measure
+  // the side against. hoverTip rests the mouse on a Playwright selector past the Tooltip Delay, then reads it.
+  const tipNow = (anchor) => readTooltip(page, anchor);
+  const hoverTip = async (selector, anchor) => {
+    await page.hover(selector);
+    await sleep((await tooltipDelayMs(page)) + TOOLTIP_CHECK.settleMs);
+    return tipNow(anchor);
+  };
   const onTop = (tip) => !!tip && tip.last && tip.sampled > 0 && tip.covered === 0;
   const look = () =>
     page.evaluate(() => {
@@ -543,14 +518,14 @@ async function main() {
   // each corner's hover: the copy's make-up, in the shared layer, on top (HP's opens down over Atk and SpA)
   const cornerTips = [];
   for (const text of hex.texts) {
-    await page.hover('.pm-hex-label[data-stat="' + text.stat + '"]');
-    await sleep(60);
-    const shown = await tipNow();
+    const corner = '.pm-hex-label[data-stat="' + text.stat + '"]';
+    const shown = await hoverTip(corner, corner);
     cornerTips.push({
       stat: text.stat,
       line: shown ? shown.lines.join(' | ') : '',
       want: text.expectedTip,
       top: onTop(shown),
+      problems: tooltipProblems(shown),
     });
   }
   ok(
@@ -564,6 +539,15 @@ async function main() {
         .filter((corner) => !corner.top)
         .map((corner) => corner.stat)
         .join(', ') +
+      ')'
+  );
+  ok(
+    cornerTips.every((corner) => !corner.problems.length),
+    'every corner tooltip passes the shared checks (' +
+      cornerTips
+        .filter((corner) => corner.problems.length)
+        .map((corner) => corner.stat + ': ' + corner.problems.join(', '))
+        .join('; ') +
       ')'
   );
   await page.mouse.move(5, 5);
@@ -587,9 +571,10 @@ async function main() {
   await page.waitForFunction(() => !G.UI.isOpen('scr-catch'), null, { timeout: 8000 }).catch(() => {});
   await page.evaluate(() => G.PauseMenu.open());
   await sleep(FULL_MS);
-  await page.hover('.pm-hex-label[data-stat="' + hex.texts[0].stat + '"]');
-  await sleep(60);
-  ok(caught && onTop(await tipNow()), 'after a catch screen opens and closes, a menu tooltip still shows on top');
+  ok(
+    caught && onTop(await hoverTip('.pm-hex-label[data-stat="' + hex.texts[0].stat + '"]')),
+    'after a catch screen opens and closes, a menu tooltip still shows on top'
+  );
   await page.mouse.move(5, 5);
   await sleep(60);
   // sized for the widest labels: a 4 digit stat and "+100%" on the side corners stay inside the hex box
@@ -773,6 +758,8 @@ async function main() {
 
   // ---- #91-2: the Run Info panel (map 91c), seeded through the debug calls; it reads when the menu opens ----
   const reopen = async () => {
+    await page.mouse.move(5, 5); // #102: an open tooltip would take the first Esc
+    await sleep(200);
     await key('Escape', FULL_MS); // close
     await key('Escape', FULL_MS); // open again: Run Info reads now
   };
@@ -957,9 +944,7 @@ async function main() {
     row.scrollIntoView({ block: 'nearest' });
   });
   await sleep(100);
-  await page.hover('.pm-stats-row >> text=Statuses');
-  await sleep(100);
-  const statusesTip = (await tipNow()) || { name: '', lines: [] };
+  const statusesTip = (await hoverTip('.pm-stats-row >> text=Statuses')) || { name: '', lines: [] };
   ok(
     statusesTip.name === 'Statuses' && /^\w+ \d+(, \w+ \d+)*$/.test(statusesTip.lines.join(' | ')),
     'hovering Statuses lists the kinds (' + statusesTip.name + ': ' + statusesTip.lines.join(' | ') + ')'
@@ -1023,9 +1008,7 @@ async function main() {
       (id) => document.querySelector('.pm-move[data-move="' + id + '"]').scrollIntoView({ block: 'nearest' }),
       target.id
     );
-    await page.hover('.pm-move[data-move="' + target.id + '"]');
-    await sleep(100);
-    const moveTip = ((await tipNow()) || { lines: [] }).lines;
+    const moveTip = ((await hoverTip('.pm-move[data-move="' + target.id + '"]')) || { lines: [] }).lines;
     const cardsLine = moveTip.find((line) => line.startsWith('Cards: ')) || '';
     ok(
       target.texts.every((text) => cardsLine.includes(text)),
@@ -1039,9 +1022,8 @@ async function main() {
       (card) => document.querySelector('.pm-card-row[data-card="' + card + '"]').scrollIntoView({ block: 'nearest' }),
       id
     );
-    await page.hover('.pm-card-row[data-card="' + id + '"]');
-    await sleep(100);
-    const shownTip = await tipNow();
+    const cardRow = '.pm-card-row[data-card="' + id + '"]';
+    const shownTip = await hoverTip(cardRow, cardRow);
     const cardTip = await page.evaluate((card) => {
       const slot = +document.querySelector('.pm-detail').dataset.slot;
       const member = G.Game.roster.find((each) => each.teamSlot === slot);
@@ -1055,6 +1037,10 @@ async function main() {
     cardTip.shown = shownTip ? shownTip.lines.join(' | ') : '';
     ok(onTop(shownTip), 'the ' + id + ' tooltip in Cards Taken is on top');
     ok(
+      !tooltipProblems(shownTip).length,
+      'the ' + id + ' tooltip passes the shared checks (' + tooltipProblems(shownTip).join(', ') + ')'
+    );
+    ok(
       !!cardTip.want &&
         cardTip.shown === cardTip.want &&
         (id === 'gate'
@@ -1066,22 +1052,24 @@ async function main() {
   await page.mouse.move(5, 5);
 
   // ---- every hover tooltip is the topmost layer (Jess, 2026-11-12): the move list's last move, whose tooltip reaches
-  // down over the team cards, and its place 16 px clear of both side panels ----
-  await page.evaluate(() => {
-    const moves = document.querySelectorAll('.pm-move');
-    moves[moves.length - 1].scrollIntoView({ block: 'nearest' });
-  });
-  await sleep(100);
-  await page.hover('.pm-move >> nth=-1');
-  await sleep(100);
-  const lastMoveTip = await tipNow();
-  const panelEdges = await page.evaluate(() => ({
-    info: document.querySelector('.pm-panel-info').getBoundingClientRect().right,
-    detail: document.querySelector('.pm-detail').getBoundingClientRect().left,
-    lastName: [...document.querySelectorAll('.pm-move .pm-move-name')].pop().textContent.trim(),
-  }));
+  // over the panels around it; #102: it opens on top of its own row like every tooltip, and passes the shared checks ----
+  const lastMoveCheck = async () => {
+    const lastIndex = await page.evaluate(() => {
+      const moves = document.querySelectorAll('.pm-move');
+      moves[moves.length - 1].scrollIntoView({ block: 'nearest' });
+      return moves.length - 1;
+    });
+    await sleep(100);
+    const tip = await hoverTip('.pm-move >> nth=-1', { selector: '.pm-move', index: lastIndex });
+    const lastName = await page.evaluate(() =>
+      [...document.querySelectorAll('.pm-move .pm-move-name')].pop().textContent.trim()
+    );
+    return { tip, lastName };
+  };
+  const lastMove = await lastMoveCheck();
+  const lastMoveTip = lastMove.tip;
   ok(
-    !!lastMoveTip && lastMoveTip.name === panelEdges.lastName,
+    !!lastMoveTip && lastMoveTip.name === lastMove.lastName,
     "the last move's tooltip shows (" + (lastMoveTip && lastMoveTip.name) + ')'
   );
   ok(
@@ -1089,14 +1077,8 @@ async function main() {
     "the last move's tooltip is on top, the team cards under it (" + (lastMoveTip && lastMoveTip.covered) + ' covered)'
   );
   ok(
-    !!lastMoveTip &&
-      Math.abs(lastMoveTip.left - panelEdges.info - 16) <= 1 &&
-      Math.abs(panelEdges.detail - lastMoveTip.right - 16) <= 1,
-    'the move tooltip sits 16 px clear of Run Info and of the detail panel (' +
-      (lastMoveTip && Math.round(lastMoveTip.left - panelEdges.info)) +
-      ', ' +
-      (lastMoveTip && Math.round(panelEdges.detail - lastMoveTip.right)) +
-      ')'
+    !tooltipProblems(lastMoveTip).length,
+    "the last move's tooltip passes the shared checks (" + tooltipProblems(lastMoveTip).join(', ') + ')'
   );
   const scrolled = await page.evaluate(() => {
     const box = document.querySelector('.pm-move').closest('.hud-scroll-box');
@@ -1119,9 +1101,7 @@ async function main() {
       (moveId) => document.querySelector('.pm-move[data-move="' + moveId + '"]').scrollIntoView({ block: 'nearest' }),
       id
     );
-    await page.hover('.pm-move[data-move="' + id + '"]');
-    await sleep(100);
-    const shown = await tipNow();
+    const shown = await hoverTip('.pm-move[data-move="' + id + '"]');
     const want = await page.evaluate((moveId) => 'assets/icons/category/' + G.MoveInfo.cat(moveId) + '.png', id);
     if (!shown || !shown.nameIcon || shown.nameIcon.src !== want || !shown.nameIcon.loaded)
       classMismatches.push(id + ': ' + (shown && shown.nameIcon ? shown.nameIcon.src : 'no icon'));
@@ -1140,25 +1120,30 @@ async function main() {
       const id = Object.keys(G.MoveDefs).find((moveId) => G.MoveInfo.cat(moveId) === moveClass);
       return { moveClass, icon: id ? G.Sheet.detailOf(member, { id }).categoryIcon : '' };
     });
-    // the old Team sheet, drawn into a spare box: each move's hover panel carries the same icon
+    // the old Team sheet, drawn into a spare box over the menu (#102: hovered, its move tooltip comes from the layer)
     const spare = document.createElement('div');
-    spare.style.display = 'none';
+    spare.id = 'smoke-sheet-spare';
+    Object.assign(spare.style, { position: 'fixed', left: '40px', top: '300px', width: '640px', zIndex: '999' });
     document.body.appendChild(spare);
     G.Sheet.render(spare, [member], { sel: 0 });
-    const shownOrder = (member.slots.length ? member.slots : member.moves.map((move) => [move])).flat(); // data-mi's order
-    const sheetIcons = [...spare.querySelectorAll('.sh-move')].map((row) => {
-      const icon = row.querySelector('.sh-detail .sh-cat-icon');
-      return { icon: icon ? icon.getAttribute('src') : '', move: shownOrder[+row.dataset.mi] };
-    });
-    spare.remove();
-    return {
-      byClass,
-      sheetRight: sheetIcons.filter(
-        (row) => row.move && row.icon === 'assets/icons/category/' + G.MoveInfo.cat(row.move.id) + '.png'
-      ).length,
-      sheetRows: sheetIcons.length,
-    };
+    return { byClass, sheetRows: spare.querySelectorAll('.sh-move').length };
   });
+  // each sheet move's hovered tooltip carries its move's class icon
+  classCoverage.sheetRight = 0;
+  for (let row = 0; row < classCoverage.sheetRows; row++) {
+    const rowSelector = '#smoke-sheet-spare .sh-move >> nth=' + row;
+    const shown = await hoverTip(rowSelector, { selector: '#smoke-sheet-spare .sh-move', index: row });
+    const want = await page.evaluate((index) => {
+      const member = G.Game.player,
+        rowElement = document.querySelectorAll('#smoke-sheet-spare .sh-move')[index],
+        shownOrder = (member.slots.length ? member.slots : member.moves.map((move) => [move])).flat(); // data-mi's order
+      const move = shownOrder[+rowElement.dataset.mi];
+      return move ? 'assets/icons/category/' + G.MoveInfo.cat(move.id) + '.png' : '';
+    }, row);
+    if (shown && shown.nameIcon && want && shown.nameIcon.src === want) classCoverage.sheetRight++;
+  }
+  await page.mouse.move(5, 5);
+  await page.evaluate(() => document.getElementById('smoke-sheet-spare').remove());
   ok(
     classCoverage.byClass.every((each) => each.icon === 'assets/icons/category/' + each.moveClass + '.png'),
     'Physical, Special and Status each get their own class icon (' +
@@ -1383,9 +1368,7 @@ async function main() {
     'Run Review: the detail and team panels (' + review.extra.teamCards + ' cards)'
   );
   ok(review.extra.drops === 0, 'Run Review: nothing accepts an item (' + review.extra.drops + ' places)');
-  await page.hover('.pm-move >> nth=0');
-  await sleep(100);
-  const reviewTip = await tipNow();
+  const reviewTip = await hoverTip('.pm-move >> nth=0', '.pm-move');
   ok(onTop(reviewTip), 'Run Review: a move tooltip shows in the shared layer (' + (reviewTip && reviewTip.name) + ')');
   await page.mouse.move(5, 5);
   const shownBefore = await page.evaluate(() => G.PausePokemon.shownSlot());

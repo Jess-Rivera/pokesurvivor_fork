@@ -149,3 +149,12 @@ flipped side when that one has no room), with nothing above it across its box. T
 | 14 stale class mentions | Accepted: touched-code cleanups |
 | 15 board loads | Accepted: dev.html and board row |
 | 16 warm window in timed checks | Accepted: Test preamble |
+
+## Built (2026-12-01)
+
+| Where it differs | What and why |
+|---|---|
+| Request API | hideTooltip(anchor): with an anchor element, only that anchor's open or waiting tooltip closes. CursorTip's cleanup on a key-to-mouse switch cancelled the mouse's waiting tooltip |
+| Look file | The positioned wrapper (hud-tip-place) is in G.Lib.Tooltip, since check.js bars markup in the behavior layer; the layer renders it with preact.h |
+| Tests | Trimmed at Jess's ask: one smoke-ui tooltipFlow (title= sweep, two Pokedex data-tip hovers, the slider, the 1 s move); no small-window reruns; no Team grid, top bar (hidden by CSS) or Inventory (no tooltips) hovers. Splitting smoke-ui: #213 |
+| Touched-code cleanups | Spanish comments in English in the touched files (css/style.css, dev.html, goals-ui.js, icons.js), per the 2026-12-01 i18n rule |
