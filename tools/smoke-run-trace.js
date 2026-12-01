@@ -129,7 +129,9 @@ async function runOne(page) {
     window.__fainted = f;
     f.invuln = 0;
     f.flyT = 0;
-    f.hurt(1e9, null, true);
+    // the attacker is an elite (its real class getter, no body needed) so the faint row names its class
+    const elite = Object.create(G.Elite.prototype, { name: { value: 'Onix' } });
+    f.hurt(1e9, null, true, null, G.Log.who(elite, 'contact'));
   });
   await page.waitForFunction(() => G.Game.player && G.Game.player !== window.__fainted, null, { timeout: 5000 });
   await page.evaluate(() => {
@@ -245,6 +247,11 @@ async function runOne(page) {
     'shop:buy',
   ])
     ok(events(rows, kind).length >= 1, 'an event row: ' + kind);
+  const faint = events(rows, 'member:faint')[0];
+  ok(
+    faint && faint.byName === 'Onix' && faint.byClass === 'elite',
+    'the faint row names the attacker and its class (' + JSON.stringify(faint && [faint.byName, faint.byClass]) + ')'
+  );
   const offer = events(rows, 'card:offer')[0];
   ok(offer && offer.options.length >= 1, 'the card offer lists its options (' + (offer && offer.options.length) + ')');
   ok(

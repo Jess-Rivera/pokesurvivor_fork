@@ -104,22 +104,46 @@ function moveRows(traces) {
   return { rows, other: Math.round(other), otherShare: shown(total > 0 ? (100 * other) / total : 0) };
 }
 
-/** Section 3, over time: each move's damage at every heavy row (minute), summed over the runs that reached it. */
+/** A heavy snapshot's damage so far per top move. */
+function damageTotals(heavy, top) {
+  const totals = Object.fromEntries(top.map((id) => [id, 0]));
+  for (const member of heavy.members)
+    for (const id of top) totals[id] += member.moves && member.moves[id] ? member.moves[id].damage : 0;
+  return totals;
+}
+
+/** One run's damage so far per top move at each heavy row's minute, and its final totals (the end row's snapshot
+ *  when the trace was saved at the end, else its last heavy row). */
+function runDamageByMinute(trace, top) {
+  const byMinute = new Map(rowsOf(trace, 'heavy').map((heavy) => [heavy.at / 60, damageTotals(heavy, top)])),
+    end = firstRow(trace, 'end');
+  const final = end && end.heavy ? damageTotals(end.heavy, top) : [...byMinute.values()].pop();
+  return { byMinute, final };
+}
+
+/** Section 3, over time: each move's damage so far at every minute, summed over all runs. A run that ended earlier
+ *  counts with its end-of-run totals, so the sum never drops; `running` is how many runs were still going. */
 function moveDamageByMinute(traces, moves) {
   const top = moves.slice(0, 5).map((row) => row.move),
-    byMinute = new Map();
-  for (const trace of traces)
-    for (const heavy of rowsOf(trace, 'heavy')) {
-      const minute = heavy.at / 60,
-        row = byMinute.get(minute) || Object.fromEntries([['minute', minute], ...top.map((id) => [id, 0])]);
-      for (const member of heavy.members)
-        for (const id of top) row[id] += member.moves && member.moves[id] ? member.moves[id].damage : 0;
-      byMinute.set(minute, row);
+    perRun = traces.map((trace) => runDamageByMinute(trace, top)),
+    minutes = [...new Set(perRun.flatMap((run) => [...run.byMinute.keys()]))].sort((a, b) => a - b);
+  const rows = minutes.map((minute) => {
+    const row = Object.fromEntries([['minute', minute], ['running', 0], ...top.map((id) => [id, 0])]);
+    for (const run of perRun) {
+      const totals = run.byMinute.has(minute) ? run.byMinute.get(minute) : run.final;
+      if (run.byMinute.has(minute)) row.running++;
+      if (!totals) continue;
+      for (const id of top) row[id] += totals[id];
     }
-  return {
-    moves: top,
-    rows: [...byMinute.values()].map((row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, shown(v)]))),
-  };
+    return Object.fromEntries(Object.entries(row).map(([key, value]) => [key, shown(value)]));
+  });
+  return { moves: top, rows };
+}
+
+/** Who caused a faint: "Geodude (wild)"; traces from before byClass show the name only. */
+function faintedBy(faint) {
+  const who = faint.byName || faint.byKind || 'unknown';
+  return faint.byClass ? who + ' (' + faint.byClass + ')' : who;
 }
 
 /** Section 4: how and where each run ended. */
@@ -136,7 +160,7 @@ function endRows(traces) {
       gymLost: rowsOf(trace, 'gym').some((row) => row.result === 'lost') ? 'yes' : '',
       worldLevel: end.worldLevel != null ? shown(end.worldLevel) : '',
       kills: end.kills != null ? end.kills : '',
-      lastFaintBy: lastFaint ? lastFaint.byName || lastFaint.byKind || 'unknown' : '',
+      lastFaintBy: lastFaint ? faintedBy(lastFaint) : '',
     };
   });
 }
@@ -336,8 +360,9 @@ ${table(summary.shopPairs, ['pair', 'runs', 'arrival', 'earnedSince', 'balance']
 <p class="meta">Damage share by move, all runs. Not credited to a move (damage over time, contact): ${summary.otherDamage} (${summary.otherShare}%).</p>
 ${barChart(summary.moves.slice(0, 12), 'move', 'share', '%')}
 ${table(summary.moves, ['move', 'damage', 'share', 'casts', 'hits', 'kills'])}
-<p class="meta">Damage so far at each minute (top moves, summed over the runs that reached it).</p>
-${table(timeline.rows, ['minute', ...timeline.moves])}
+<p class="meta">Damage so far at each minute (top moves, all runs; a run that ended earlier counts with its end-of-run totals,
+running is how many were still going).</p>
+${table(timeline.rows, ['minute', 'running', ...timeline.moves])}
 
 <h2>4. Where do runs end, and why?</h2>
 ${table(summary.ends, ['file', 'reason', 'minutes', 'gymsWon', 'gymLost', 'worldLevel', 'kills', 'lastFaintBy'])}

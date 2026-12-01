@@ -24,6 +24,10 @@ G.Elite = class Elite extends G.WildEntity {
     return Math.max(1.5, G.WildEntity.bossScale(def.dex));
   }
 
+  get foeClass() {
+    return 'elite';
+  }
+
   /** Gym-gate escalation is for plain wild entities. */
   spawnBump() {
     return 0;

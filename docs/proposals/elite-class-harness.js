@@ -62,7 +62,7 @@ const dt = (e, s) => { for (let t = 0; t < s; t += 0.05) G.Status.tick(e, 0.05);
   ok(e instanceof G.WildEntity, 'an Elite is a wild entity');
   ok(!(w instanceof G.Elite) && w.elite === null, 'a plain wild entity is not an elite');
   ok(e.elite === e.def.elite, 'the Elite carries its descriptor');
-  const want = ['constructor', 'dropLoot', 'drawBarTag', 'makeGolden', 'onDamaged', 'sizeFor', 'spawnBump', 'spawnHp'];
+  const want = ['constructor', 'dropLoot', 'drawBarTag', 'foeClass', 'makeGolden', 'onDamaged', 'sizeFor', 'spawnBump', 'spawnHp'];
   ok(JSON.stringify(Object.getOwnPropertyNames(G.Elite.prototype).sort()) === JSON.stringify(want.slice().sort()), 'Elite overrides only its mods: ' + Object.getOwnPropertyNames(G.Elite.prototype));
   ok(src('js/systems/spawner.js').includes('new G.Elite(def, pt[0], pt[1], G.Enemies.scale(t))'), 'the spawner builds the Elite class');
   const body = src('js/entities/enemy.js');

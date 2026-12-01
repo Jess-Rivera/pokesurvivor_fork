@@ -46,6 +46,10 @@ G.GymLeader = class GymLeader extends G.PlayerEntity {
   get isRival() {
     return true;
   }
+  /** The run trace's faint rows (#166), like G.WildEntity's. */
+  get foeClass() {
+    return 'gym leader';
+  }
   /** Never a STRONG host (G.Status.strong); its status differences are the authored restrictions below (slice 6, Q3). */
   get leaderStatus() {
     return true;

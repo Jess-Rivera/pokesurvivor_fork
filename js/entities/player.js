@@ -862,6 +862,7 @@ G.PlayerEntity = class PlayerEntity {
         rival: !!this.isRival,
         byName: who && who.e && who.e.name ? who.e.name : null,
         byKind: who && who.kind ? who.kind : null,
+        byClass: who && who.e && who.e.foeClass ? who.e.foeClass : null,
       }); // #166: the run trace (dev only) hears it; `who` (the dev log's attacker note) is null unless G.Log is on
       this.onFaint();
     }
