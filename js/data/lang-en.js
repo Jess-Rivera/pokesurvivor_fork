@@ -162,7 +162,6 @@ G.I18n.add({
 
   // ---------------- in-game notices ----------------
   '¡{x} salvaje apareció!': 'A wild {x} appeared!', '¡{x} shiny salvaje apareció!': 'A wild shiny {x} appeared!',
-  
   '¡Has conseguido a {x} shiny!': 'You got a shiny {x}!', '¡Otro {x} shiny! (+300 monedas)': 'Another shiny {x}! (+300 coins)',
   '¡{x} te esperaba en la grieta!': '{x} was waiting in the rift!', '¡{x} shiny te esperaba en la grieta!': 'A shiny {x} was waiting in the rift!',
   '¡Has vencido a {x}! Recoge el premio…': 'You defeated {x}! Grab your reward…',
@@ -272,13 +271,9 @@ G.I18n.add({
   'Tu amabilidad tranquiliza a todos los que te rodean.': 'Your kindness calms everyone around you.',
 
   // ---------------- menu ----------------
-  'Jugar': 'Play', 'Entra en la mazmorra': 'Enter the dungeon', 'Pokémon': 'Pokémon', 'Tu colección': 'Your collection',
+  'Pokémon': 'Pokémon', 'Tu colección': 'Your collection',
   'Mejoras': 'Upgrades', 'Haz más fuerte cada run': 'Make every run stronger', '9 regiones · Pokémon y shinies': '9 regions · Pokémon and shinies',
-  'Misiones': 'Missions', 'Misiones, logros y perfil': 'Missions, achievements and profile', 'Amigos': 'Friends', 'Juega en grupo, hasta 4': 'Play in a group, up to 4',
-  'Ranking': 'Leaderboard', 'Quién aguanta más': 'Who survives longest', 'Ajustes': 'Settings', 'Sonido, gráficos, controles y cuenta': 'Sound, graphics, controls and account',
-  '{x} premio por recoger': '{x} reward to claim', '{x} premios por recoger': '{x} rewards to claim', 'premio por recoger': 'reward to claim', 'premios por recoger': 'rewards to claim',
-  'Volver a tu sala ({x})': 'Back to your room ({x})', '{x} en línea': '{x} online', 'en línea': 'online',
-  '{x} solicitud': '{x} request', '{x} solicitudes': '{x} requests',
+  'Misiones': 'Missions', 'Amigos': 'Friends', 'Ranking': 'Leaderboard', 'Ajustes': 'Settings',
   'Runs': 'Runs', '· Mejor tiempo': '· Best time', 'Mejor nivel': 'Best level', '· Derrotados': '· Defeated', 'Modo invitado: no se guarda': 'Guest mode: not saved',
   'Salir': 'Log out', 'Eres invitado: se perderá todo el progreso. ¿Salir?': 'You\'re a guest: all your progress will be lost. Log out?',
   'Proyecto de fan sin ánimo de lucro · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo/Creatures/GAME FREAK ·': 'Non-profit fan project · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo/Creatures/GAME FREAK ·',

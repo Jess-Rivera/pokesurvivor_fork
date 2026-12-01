@@ -434,6 +434,37 @@ async function regionFlow(browser, query, tag) {
       [rowStart, rowByArrow, rowBackByLetter, rowByLetter].join(' > ') +
       ')'
   );
+  // the rows stop at the top and bottom edges, with no wrap (#206, decision 2026-12-01-206-main-menu-keys-match-the-other-menus)
+  for (let step = 0; step < 12 && (await menuRow()) !== 'play'; step++) await menuKey('ArrowUp');
+  const upFromPlay = await menuKey('ArrowUp');
+  for (let step = 0; step < 12 && (await menuRow()) !== 'settings'; step++) await menuKey('ArrowDown');
+  const downFromBottom = await menuKey('ArrowDown');
+  ok(
+    upFromPlay === 'play' && downFromBottom === 'settings',
+    tag +
+      ': the Main Menu rows stop at the edges (Up from Play: ' +
+      upFromPlay +
+      ', Down from Settings: ' +
+      downFromBottom +
+      ')'
+  );
+  // Left and Right do nothing on the rows, as before #206 (Jess, 2026-12-01)
+  const sideways = [await menuKey('ArrowLeft'), await menuKey('ArrowRight')];
+  for (let step = 0; step < 12 && (await menuRow()) !== 'play'; step++) await menuKey('ArrowUp');
+  sideways.push(await menuKey('ArrowRight'), await menuKey('ArrowLeft'));
+  ok(
+    sideways.join() === 'settings,settings,play,play',
+    tag + ': Left and Right leave the Main Menu row cursor where it is (' + sideways.join() + ')'
+  );
+  // the rows show English text (#206: written in English, not translated by the i18n observer)
+  const rowTexts = await page.evaluate(() =>
+    [...document.querySelectorAll('#scr-menu [data-go]')].map((row) => row.childNodes[0].textContent.trim())
+  );
+  const englishRows = ['Play', 'Team', 'Inventory', 'Shop', 'Missions', 'Friends', 'Leaderboard', 'Settings'];
+  ok(
+    rowTexts.join() === englishRows.join(),
+    tag + ': the Main Menu rows read in English (' + rowTexts.join(', ') + ')'
+  );
   for (let step = 0; step < 12 && (await menuRow()) !== 'play'; step++) await menuKey('ArrowUp');
   const pickerOpen = () => page.evaluate(() => document.getElementById('rg').classList.contains('open'));
   await page.keyboard.press('Space');
@@ -455,7 +486,58 @@ async function regionFlow(browser, query, tag) {
       ')'
   );
 
-  await toRun();
+  // with the mouse a row lights only while the pointer is on it (#206, decision 2026-11-17-no-selection-cursor-with-the-mouse)
+  const teamRowBox = await page.evaluate(() => {
+    const rect = document.querySelector('#scr-menu [data-go="team"]').getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
+  await page.mouse.move(5, 5);
+  await page.mouse.move(teamRowBox.x, teamRowBox.y, { steps: 6 });
+  await sleep(100);
+  const rowUnderMouse = await menuRow();
+  await page.mouse.move(5, 5, { steps: 6 });
+  await sleep(100);
+  const rowAfterMouseLeft = await menuRow();
+  ok(
+    rowUnderMouse === 'team' && rowAfterMouseLeft === undefined,
+    tag +
+      ': with the mouse only the row under the pointer is lit (on: ' +
+      rowUnderMouse +
+      ', off: ' +
+      rowAfterMouseLeft +
+      ')'
+  );
+
+  // the picker takes the movement keys and keeps them (#206): a keydown listener added after init never sees one; Enter
+  // on the card starts the run
+  await menuKey('ArrowUp'); // back to keys: the cursor is on Play
+  await page.keyboard.press('Enter');
+  await sleep(200);
+  await page.evaluate(() => {
+    window.__smokeKeysPastPicker = [];
+    window.__smokeKeySpy = (event) => window.__smokeKeysPastPicker.push(event.key);
+    addEventListener('keydown', window.__smokeKeySpy);
+  });
+  await page.keyboard.press(menuLetters[1]);
+  await sleep(80);
+  const keysPastPicker = await page.evaluate(() => {
+    removeEventListener('keydown', window.__smokeKeySpy);
+    return window.__smokeKeysPastPicker;
+  });
+  ok(
+    (await pickerOpen()) && keysPastPicker.length === 0,
+    tag + ': the picker keeps a movement key (keys that passed it: ' + keysPastPicker.join() + ')'
+  );
+  await page.keyboard.press('Enter');
+  await page
+    .waitForFunction(() => G.Game.player && G.Game.state === 'playing', null, { timeout: 20000 })
+    .catch(() => {});
+  ok(await page.evaluate(() => G.Game.state === 'playing'), tag + ': Enter on the region card starts the run');
+  await sleep(600);
+  await page.evaluate(() => {
+    window.__smokePl = G.Game.player;
+    G.Game.player.invuln = 1e9;
+  });
   ok(
     await page.evaluate(() => !document.getElementById('rg').classList.contains('open')),
     tag + ': picking a region closes the picker'

@@ -10,14 +10,13 @@ node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a
 
 ## Workflow (Jess 2026-11-30)
 Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker, architecture-scout
-(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path and the
-issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
+(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker on every game-code or tools plan before Jess reads it; pass it the plan path, the issue number and
+the issue body verbatim, no hints (memory and agent description, 2026-12-01). ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (branch feature/126-ui-work-2; Jess 2026-11-30)
-0. Open the next #126 slice on its own branch (decision 2026-12-01-branch-per-slice-no-ff-merge): the tooltip piece
-   (#102, #158) or another screen's cursor copy onto MenuCursor. Its plan is plan-checker's first real run; then
-   close #182. Work machine: run `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184 #185 #203; run 3's Silver pile feeds #131.
-   #174 shiny catches and #175 manual aim need slice openings. #179 Items Bag grid (ready).
+## Next (after the #206 merge; Jess 2026-12-01)
+0. Merge #206 (built, feel-tested, closed) into feature/126-ui-work-2 with --no-ff, "Merge #206: ...". Then the
+   next #126 slice on its own branch (tooltips #102 #158, or another screen's cursor). Work machine: `git config merge.ff false` and `git config pull.ff only` once. Triage #183 #184 #185 #203;
+   run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later: #207, #208.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
@@ -34,8 +33,7 @@ issue text. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, park
    #158 under #126).
 5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
 6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
-   PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
-   js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist; the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
+   PARKED; Kanto T6 rolls no hordes;  js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist; the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
 7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)

@@ -89,9 +89,11 @@ inside longer text. Player-entered text (nicknames) is marked `translate="no"`.
 Language is chosen by: saved setting (`ps.lang` in localStorage) > `/en/` in the URL
 path > browser language (Spanish if the browser is Spanish, English otherwise).
 
-**Implication for you:** inherited Spanish string literals in the code are i18n KEYS,
-so leave them in Spanish. New fork-authored user-facing strings are written directly
-in English. Do not add those new English strings to `lang-en.js`.
+**Implication for you:** inherited Spanish string literals in the code are i18n KEYS.
+The goal is zero Spanish (decision 2026-12-01-spanish-goes-as-we-touch-it): when your
+change touches one, replace it with its `lang-en.js` English and drop the entry once
+nothing else uses it. Leave untouched ones alone. New user-facing strings are written
+directly in English, with no `lang-en.js` entry.
 
 ## 5. Module map
 
@@ -150,7 +152,7 @@ in English. Do not add those new English strings to `lang-en.js`.
 - `move-info.js` (`G.MoveInfo`: a move's display name, type, icon badge and generated card text, read from `G.MoveDefs`; loads
   before icons.js), `icons.js` pixel-art icons drawn in code, `status-fx.js` (`G.StatusFx`: the on-sprite status and stat
   change animations, drawn by every Pokemon from `G.STATUS_ANIMS` in `js/data/status-anims.js`), then `ui.js`, `hud.js`, `sheet.js` (the team sheet), `gym-present.js`, `login.js`,
-  `menu.js` (`G.MenuUI`: the Main Menu and region select; the only menu surface other modules call) and the menu
+  `menu.js` (`G.MenuUI`: the Main Menu and region select, Preact rows and cards on two `G.Lib.MenuCursor`s since #206; the only menu surface other modules call) and the menu
   screens split from it in #154: `menu-dex-grid.js` (the filter bar and grid the Pokedex and Team screen share),
   `menu-pokedex.js`, `menu-team.js` (the Team menu: state, keys, frame), `menu-team-slots.js`, `menu-team-grid.js`, `menu-team-detail.js`, `menu-team-sell.js` (its pieces; rules in js/systems/team-draft.js and team-list.js, #167) and `menu-upgrades.js` (display only, #97 replaces it), `test.js` (personality test), and the per-screen UIs: `gacha-ui.js` (the Main Menu Shop, with its
   Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`),
@@ -211,8 +213,8 @@ propose or implement cloud or multiplayer work during the local-first phase.
   icons in `js/ui/icons.js`. Remember to add it to the `NEED` list in `js/main.js`.
 - **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/BOSS-AUTHORING.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
   terrain in `js/world/`.
-- **Anything with new on-screen text:** author it directly in English. Leave inherited
-  Spanish literals unchanged because they are translation keys.
+- **Anything with new on-screen text:** author it directly in English. Inherited Spanish
+  literals you touch become their English (see section 4).
 
 Always add new scripts to BOTH the `dev.html` script block and the `NEED` array in
 `js/main.js`, then rebuild with `node tools/build.js` before publishing.

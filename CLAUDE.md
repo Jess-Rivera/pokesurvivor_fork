@@ -30,9 +30,13 @@ js/net/ (multiplayer, co-op, friends, rooms, online leaderboards). Never propose
 for any hook into them.
 
 ## English-native i18n
-Inherited Spanish string literals are the translation keys (js/core/i18n.js with js/data/lang-en.js); leave them as is.
-New user-facing strings are written in English only, with no lang-en.js entry and no Spanish version. Player-entered
-text (nicknames) stays translate="no".
+Goal: zero Spanish in the game files (Jess, 2026-12-01). Inherited Spanish strings are still translation keys
+(js/core/i18n.js with js/data/lang-en.js), but a slice that touches one replaces it with its lang-en.js English (what
+the player sees stays the same) and removes the entry once nothing else uses it. Untouched ones stay as they are. New
+user-facing strings are English only, with no lang-en.js entry. Player-entered text (nicknames) stays translate="no".
+In a touched file, Spanish comments are replaced by English ones (none left in Spanish), and a touched Spanish or
+unclear identifier gets a descriptive English name once every use of it is read (all renamed together). Spanish is
+retired as a language. Decision 2026-12-01-spanish-goes-as-we-touch-it.
 
 ## Move review rule (Jess, 2026-10-29)
 A move is reviewed when it matches its docs/MOVE-INTENT.md entry, or (no entry) when Jess signs off its batch in

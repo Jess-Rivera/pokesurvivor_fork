@@ -1,16 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
+Last updated: 2026-12-01, home (Claude Code). Branch: feature/206-main-menu-preact (merging into feature/126-ui-work-2).
 
 ## START HERE
-#186 (126a) and #205 closed. js/ui/lib/behavior/ holds G.Lib.Input, G.Lib.MenuCursor and G.Lib.Dialog; the old
-homes (hud-kit.js, menu-window-kit.js, G.UI.ask) only pass them on. Next: open the next #126 slice (the tooltip piece
-#102 #158, or another screen's cursor onto MenuCursor) on its OWN branch off feature/126-ui-work-2 (new rule, decision
-2026-12-01-branch-per-slice-no-ff-merge: give Jess the checkout -b at opening, the --no-ff merge at close; Jess set
-merge.ff false and pull.ff only on the home machine, the work machine still needs them). Its plan gets plan-checker's
-first real run, then #182 closes. Smokes: `node tools/run-smokes.js <names or menus>` alone, never beside check.js.
-#129 run 1 filed #187 to #204 (grill each at pickup). Still untriaged: #183 #184 #185 #203.
+#206 (126b) is built, feel-tested and closed: the Main Menu rows and region picker run on Preact and G.Lib.MenuCursor
+(same look; Left and Right do nothing on the rows). Next: Jess merges feature/206-main-menu-preact into
+feature/126-ui-work-2 with --no-ff, then the next #126 slice opens on its own branch (tooltips #102 #158, or another
+screen's cursor). Spanish goes as we touch it (decision 2026-12-01-spanish-goes-as-we-touch-it); #207, #208 later.
+Smokes: `node tools/run-smokes.js <names or menus>` alone, never beside check.js. Untriaged: #183 #184 #185 #203.
 
 ## Watch
 - Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a

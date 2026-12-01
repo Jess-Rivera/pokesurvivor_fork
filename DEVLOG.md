@@ -310,3 +310,17 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Decided: a branch per slice merged back with --no-ff, "Merge #N: title" (CLAUDE.md Git; decision
   2026-12-01-branch-per-slice-no-ff-merge). Jess set merge.ff false and pull.ff only here.
 - Stopped at: next #126 slice not opened; it starts on its own branch.
+
+## 2026-12-01 (home, Claude Code): #206 opened, session end
+- Opened #206 (126b, Main Menu rows and region picker onto Preact and MenuCursor) on feature/206-main-menu-preact;
+  plan checked by plan-checker (first real run; a steered run was stopped, the neutral one found 14 points, folded in).
+- Decided: Main Menu keys match the other menus (no wrap, mouse rule, WASD in the picker); Spanish goes as we touch it
+  (strings, comments, unclear names), Spanish retired as a language (#207); GEN_NAMES later (#208). #182 closed.
+- plan-checker now gets the plan path, issue number and verbatim issue body, no hints. Stopped at: the #206 build.
+
+## 2026-12-01 (home, Claude Code): #206 built and closed
+- Built #206: Main Menu rows and region cards are Preact pieces on two G.Lib.MenuCursors; English strings, 15
+  Main-Menu-only lang-en.js entries removed, 8 dev.html row buttons gone. regionFlow +5 checks; menus group green.
+- Found in the build: by centre Left jumped to Play (its wider left margin). Jess: Left and Right do nothing, as before;
+  rows carry data-cursor-anchor="right" (plan updated). Jess's feel test passed; #206 closed.
+- Decided: the lead session plans and builds on Opus (memory). Stopped at: the --no-ff merge into feature/126-ui-work-2.

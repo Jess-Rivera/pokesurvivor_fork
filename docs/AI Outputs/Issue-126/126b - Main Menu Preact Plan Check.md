@@ -1,0 +1,50 @@
+# 126b - Main Menu Preact Plan Check
+
+**Sound with fixes**: 0 blockers, 8 should-fix, 6 nits.
+
+## Findings
+
+| # | Severity | Plan part | Finding | Evidence | Suggested fix |
+|---|---|---|---|---|---|
+| 1 | should-fix | Whole plan | The plan check checklist is missing: no Reuses, New, Not built, Where it lives, Size or touched-code cleanups section. Among the things it should say: why G.Lib.MenuCursor is used directly and not the kit's createMenuCursor (that wrapper adds corners, scroll margin and a tooltip, which the Main Menu does not have), and that menu.js (235 lines) stays well under 1000. | .claude/skills/coding-principles/SKILL.md:70-74; js/ui/menu-window-kit.js:61-65; js/ui/menu.js (235 lines) | Add the checklist, one block per part (rows, picker, strings, dev.html, lang-en.js, smoke). |
+| 2 | should-fix | How each piece behaves, Picker cursor / Picker by mouse | A look change nobody ruled on. Today, opening the picker lights the first open card on any device. With MenuCursor in mouse mode, cursorOn() is the hovered card or null, so a player who clicks Play with the mouse sees no card lit until they hover one. The #206 ruling applies "no cursor with the mouse" to the rows only and keeps everything else as it is. | js/ui/menu.js:212-215; js/ui/lib/behavior/menu-cursor.js:79-83; docs/decisions/2026-12-01-206-main-menu-keys-match-the-other-menus.md:13-14, 17 | Ask Jess plainly whether the picker follows the mouse rule too (open decision). Do not guess. |
+| 3 | should-fix | Rows by mouse / Rows look | Today, pointer enter and focus on a row do nothing while the picker is open (the !rgOpen guard). The plan calls hover on pointer enter with no guard. MenuCursor's cursorOn() does not check isOpen, so moving over a dimmed row while the cards are out would light it (sel). That changes the look, which was not agreed. | js/ui/menu.js:40-41; js/ui/lib/behavior/menu-cursor.js:79-83, 95-98; css/bw-menu.css:444-448 | Say that row hover and focus are ignored while the picker is open, and that only Play stays lit. |
+| 4 | should-fix | Rows cursor / Picker cursor ("Enter and Space press") | Today a keyed press calls the element's click(), so the document click listener plays its data-sfx (confirm for Play and the cards, click for the other rows). If press(id) calls the row or region action directly, Enter and Space go silent. | js/ui/menu.js:49, 59, 170, 201; js/ui/ui.js:194-208 | Say that press clicks the element by its id (or plays the same sound), so the sounds stay as they are. |
+| 5 | should-fix | Test, picker row | The new picker check passes on today's code. With one open card, today's arrows wrap onto Kanto again and the movement key is ignored, so the cursor is "on Kanto" either way. The plan admits it only fails "through the cursor". So nothing tests the ruled change (movement keys in the picker). | js/ui/menu.js:190-204; plan Test table row 4 | Make it fail first: a keydown listener the smoke adds after init must never see a movement key pressed in the picker. Today it sees it (no stop), after the build it does not (js/ui/lib/behavior/menu-cursor.js:212-213). Keep "Enter starts the run" as new coverage. |
+| 6 | should-fix | Test, identity row | "The Main Menu's two cursors are G.Lib.MenuCursor objects" cannot be observed as things stand. create() returns a plain object with no marker, and G.MenuUI exposes only init, open, GEN_NAMES and REGION_NAMES. A check would need a new export, and the plan does not name one. | js/ui/lib/behavior/menu-cursor.js:243-253; js/ui/menu.js:3, 233 | Either name the export and say why, or drop the row and rely on the done-condition review (no own cursor code in menu.js) plus the behavior checks above. |
+| 7 | should-fix | Files, menu.js ("every Spanish string in the file") | GEN_NAMES holds 'Teselia'. Five other modules use it as a G.T key, so the rule reaches a shared export that the plan never mentions. Once it is English, GEN_NAMES would equal REGION_CARDS (a DRY collapse), and the 'Teselia' entry in lang-en.js would have no users left. | js/ui/menu.js:6-8; js/ui/hud-map-panel.js:287-288; js/ui/pause-run-info.js:179-181; js/ui/run-ui.js:262; js/ui/menu-pokedex.js:66, 85; js/ui/menu-dex-grid.js:66; js/data/lang-en.js:11 | State whether GEN_NAMES is in scope. If it is, merge it with REGION_CARDS, keep both export names, and remove the 'Teselia' entry. If it is not, list it as a later cleanup. |
+| 8 | should-fix | Rows by mouse ("focus event moves the cursor there") | The plan does not say which call the focus event makes. moveTo clears hovered. A mouse click focuses the button on mousedown, so with moveTo the row under the pointer would go dark in mouse mode. | js/ui/lib/behavior/menu-cursor.js:95-103; js/ui/menu.js:41 | Name the call. hover(id) keeps the row lit, or only the keys' starting point is set. Check it with the mouse test. |
+| 9 | nit | Files, menu.js (row press) | The 'dex' branch of the row press is dead: no element anywhere has data-go="dex". The plan's list of actions rightly leaves it out but does not list removing it. | js/ui/menu.js:67; dev.html:220-233 | List it under touched-code cleanups. |
+| 10 | nit | Picker cursor | Today every picker opening resets the card cursor to the first open card and the rows cursor to Play. MenuCursor keeps its focus between openings. This does not show while only Kanto is open. | js/ui/menu.js:212-215; js/ui/lib/behavior/menu-cursor.js:74, 100-103 | Say that opening the picker calls moveTo for both cursors. |
+| 11 | nit | Risks, Esc | The search the plan puts off until the build can be answered now. No listener acts on Esc while the Main Menu is the top screen. game.js reads G.Input.tap, which is fed by a listener added at load (before menu.js), and only for the subscreens. Settings' listener is gated by isOpen. | js/game.js:1071-1081; js/core/input.js:136-144; js/ui/settings-ui.js:45-48 | Write "the rows' escape does nothing" into the plan. |
+| 12 | nit | Risks, i18n observer | The rows' text check is promised "in the smoke" but is missing from the Test table. | plan Risks row 3, Test table | Add it as a row, or drop the claim. |
+| 13 | nit | Risks, render readiness | The other Preact screens return { ready: false } when the library is missing. G.MenuUI is called without a guard (game.js and about ten other callers), so that pattern here would leave no menu at all. | js/game.js:1640, 1722; js/ui/end-run.js:22; js/ui/menu-team.js:27 | Say that menu.js needs the library (vendored, loaded earlier in dev.html:785-807) and keeps no ready:false shape. |
+| 14 | nit | Hooks the smokes use | MenuCursor finds the items by data-cursor-id. The plan's list of hooks leaves it out. | js/ui/lib/behavior/menu-cursor.js:43, 105 | Add data-cursor-id on each row and each open card. |
+
+## Verified OK
+
+- 8 rows (play, team, inventory, gacha, goals, friends, rank, settings) in .bw-list; 10 cards (9 plus Random); REGIONS_OPEN [1] (Kanto only); Random locked. dev.html:220-233; js/ui/menu.js:8-11, 176-177.
+- select, rowStepOf, rgSelect and the two keydown listeners exist as named. menuOnTop is today's rows gate. js/ui/menu.js:15-28, 43-55, 190-210.
+- Key order: the rows listener comes before G.MenuTeam.init and the picker listener after it. Today's stopImmediatePropagation is why Enter on Play does not also pick a card. js/ui/menu.js:43-57, 78.
+- Today's wrap (rows and picker) and the picker taking only the arrows: these are the three ruled changes, matching the decision. js/ui/menu.js:16, 196-198.
+- MenuCursor does what the plan relies on: no wrap (a nearest-item step, nothing that way keeps it in place), the movement keys, Enter and Space, always handles Esc and stops the key, ignores keys while scr-ask is open, and with the mouse returns hovered or null. js/ui/lib/behavior/menu-cursor.js:28-33, 79-83, 115-172, 195-214.
+- The cards are a vertical column (flex column), so Up and Down by geometry match today's travel. css/bw-menu.css:380-391.
+- The CSS classes named are all in css/bw-menu.css (bw-row, play, sel, rg-card, locked, rg-on, #rg.open). css/bw-menu.css:420-448.
+- Text from open(): the dex count, the goals line, and the Play and Friends lines (through socialLine on open and on G.Social.on). js/ui/menu.js:79-81, 105-149.
+- The smoke selectors still hold if data-go, rg-card and locked stay: smoke-ui uses [data-go="play"], [data-go="team"], [data-go="gacha"], [data-go].sel, .rg-card:not(.locked), #rg.open. tools/smoke-ui.js:111, 390-393, 412, 474, 1024, 1380, 2578, 2584.
+- The lang-en.js English exists for every row and line string. 'Eres invitado...' is shared with settings-ui.js:525, so its entry must stay. js/data/lang-en.js:275-283.
+- The rows-edge and mouse-off-rows checks really fail today (wrap; pointerenter sel stays). js/ui/menu.js:16-17, 40.
+- No check.js guard is affected (the behavior guard only scans js/ui/lib/behavior). tools/check.js:126-159.
+- Nothing in js/net is changed beyond moving the Friends, Leaderboard and lobby calls as they are (local-first OK).
+
+## Smokes that cover the change
+
+- tools/smoke-ui.js regionFlow (keys, the picker, the run start) and the many [data-go] clicks in other flows (Team, Shop, Inventory). Every smoke-ui run boots through the menu.
+- Not covered by any smoke: the Friends and Leaderboard rows, the social, goals and Play-in-a-room lines, logout, Play staying lit while the picker is open, Esc on the Main Menu doing nothing, and the keyed press sounds (finding 4).
+
+## Not checked
+
+- The issue text (#206): there is no gh, and there is no local copy. I checked against the plan's goal and the two decisions it cites.
+- Whether each lang-en.js entry the plan would remove has another user. The plan leaves that search to the build. I spot-checked only 'Eres invitado' and 'Teselia'.
+- js/core/i18n.js MutationObserver details (the English text matching a key by chance). I did not read it.
+- The js/app.min.js and index.html rebuild (tools/build.js) is not part of the plan. Whether the slice needs it was not checked.
