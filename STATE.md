@@ -5,9 +5,9 @@ Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (
 
 ## START HERE
 #213 smoke rebuild, every old smoke migrated. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`:
-308 tests, 307 green in about 110 s. Red: catch/window-look, a real 2 px game bug (panel.clean's border inside the
-catch window); waits on Jess's fix choice. The old runner and known-failures file are deleted. Left in #213: the
-harness and check.js review, the mutation pass, Jess's review of the ledger deletes, docs. Menu keys need tapKey
+308 tests, all green in about 110 s (catch window border left as it is, Jess; the test measures the outer
+edge). The old runner and known-failures file are deleted. Left in #213: the
+harness and check.js review, the mutation pass, docs (Jess approved the ledger deletes). Menu keys need tapKey
 (lib/setup.js). Rules: decision 2026-12-01-213-smoke-tests-four-rules. Then #209 toasts. Untriaged: #183 #184 #185 #203.
 
 ## Watch

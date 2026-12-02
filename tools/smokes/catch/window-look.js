@@ -1,6 +1,7 @@
-// Catch screen look (#128 catch.window): the window is panel.clean, as tall as a belt plus the belt's distance from
-// its top at both ends; a two-type Pokemon panel's rim holds both types' base colours (the dither) with no gradient;
-// three ball belts of six wells; the selected ball's well is in the selected state.
+// Catch screen look (#128 catch.window): the window is panel.clean, as tall (its outer edge, the 1 px border inside;
+// Jess 2026-12-01) as a belt plus the belt's distance from its top at both ends; a two-type Pokemon panel's rim holds
+// both types' base colours (the dither) with no gradient; three ball belts of six wells; the selected ball's well is
+// in the selected state.
 'use strict';
 const { openBulbasaurCatch } = require('../lib/catch.js');
 const { expectState } = require('../lib/expect.js');
@@ -21,7 +22,7 @@ module.exports = {
         );
       return {
         clean: frame.classList.contains('panel-clean'),
-        beltTall: Math.abs(frame.clientHeight - (2 * belts[0].offsetTop + belts[0].offsetHeight)) < slack,
+        beltTall: Math.abs(frame.offsetHeight - (2 * belts[0].offsetTop + belts[0].offsetHeight)) < slack,
         types: types.length,
         bothTypes: types.every((type) => fills.has(G.U.TYPE_COLOR[type].toLowerCase())),
         gradient: !!panel.querySelector('linearGradient'),
