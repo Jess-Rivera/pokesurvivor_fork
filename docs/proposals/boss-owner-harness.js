@@ -5,6 +5,8 @@
 // player (a body that records its hurt calls). Expected numbers are hand-derived from the rulings (DECISIONS 2026-10-31, gym leader mons play
 // like the player; slice-7a.md) and the card steps (Damage +10%, Area +15%, Velocity +15% per stack, Count +1), never read from the code
 // under test. The mutation runner (boss-owner-mutate.js) points OWNER_<FILE> at altered copies; every mutation must make this harness fail.
+// #213 (2026-12-02): the card pool and the pilot move set are made up here (Brock's real entry only feeds G.Gyms.validate), so a retune
+// of Brock never moves the hand numbers. A clean run prints only the summary line.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const SRC = { 'js/entities/boss-ai.js': 'OWNER_BRAIN', 'js/systems/move-sim.js': 'OWNER_SIM', 'js/systems/move-effects.js': 'OWNER_FX',
@@ -45,11 +47,13 @@ pl.applyFlinch = G.Player.prototype.applyFlinch; pl.flinchRecoil = G.Player.prot
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 60) console.log('FAIL', m); } };
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
 const DT = 1 / 60;
-const BROCK = Gy.KANTO[0], SLOT1 = BROCK.signatures[0], PILOT = SLOT1.sets[2]; // the tuned pilot set (loop 2 on since 2026-11-02)
+const BROCK = Gy.KANTO[0]; // the validator's real entry (section 1)
+// #213: a made-up pilot set and card pool; the hand numbers below are worked from these, never from Brock's authored data
+const PILOT = [{ id: 'tackle' }, { id: 'rock-throw' }, { id: 'harden' }], POOL = { damage: 6, count: 2, velocity: 3, area: 2 };
 
 // ---- builders ----
 const gymOf = (o = {}) => Object.assign({ level: 20, leader: 'Brock', badge: 'Boulder Badge', species: 'Geodude', stance: 'mixed', power: 1, tempo: 1,
-  cards: Gy.cardsFor(BROCK, 1), moves: PILOT.map(m => Object.assign({}, m)), engagedAt: null }, o);
+  cards: Object.assign({}, POOL), moves: PILOT.map(m => Object.assign({}, m)), engagedAt: null }, o);
 function mkBoss(gym = gymOf()) {
   const e = G.Boss.make({ dex: 74, name: 'Geodude', hp: 1e6, spd: 40, dmg: 20, xp: 0, behavior: 'chase', shotDmg: 10, shotCd: 1, range: 260, gym }, 0, 0);
   e.flying = false; return e;
@@ -69,16 +73,14 @@ function fresh() { Sim.clear(); Sim.setRng(rnd); pl.hurts = []; pl.dead = false;
 const tackleFactor = (lvl = 20) => G.Stats.enemyAttackFactor(80, 30, lvl, 40 * 1.3, 'physical');                 // Normal on a Rock/Ground mon: no STAB
 const rockFactor = (lvl = 20) => G.Stats.enemyAttackFactor(80, 30, lvl, 45 * 1.3, 'physical');                   // Rock: STAB travels in the hit (slice 4b), not in the factor
 
-// 1. roster data and the validator
+// 1. roster data and the validator (#213: the checks that pinned Brock's authored cards and move sets are cut)
 { ok(!Gy.validate(BROCK).length, 'Brock validates: ' + Gy.validate(BROCK).join('; '));
   { const fake = { cards: { 1: { damage: 3 }, 2: { damage: 1, area: 1 } } };   // the leader pool is a running sum over loops (Jess 2026-11-05)
   ok(JSON.stringify(Gy.cardsFor(fake, 1)) === '{"damage":3}' && JSON.stringify(Gy.cardsFor(fake, 2)) === '{"damage":4,"area":1}', 'a leader card pool is the running sum of the loops gained so far');
-  const over = JSON.parse(JSON.stringify(BROCK)); over.cards[2] = { count: 2 };
+  const over = JSON.parse(JSON.stringify(BROCK)); over.cards = { 1: { count: 2 }, 2: { count: 2 } };   // made-up stacks: 2 in loop 1 plus 2 in loop 2
   ok(Gy.validate(over).some(m => m.includes('capped at 3')), 'a cap counts the stacks gained in earlier loops'); }
-ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 2, velocity: 3, area: 2 }), 'Brock loop 1 cards are All Damage 6 (+30% at +5% since #84), Count 2, Velocity 3, Area 2');
-  ok(PILOT.map(m => m.id).join() === 'tackle,rock-throw,harden', 'slot 1 pilot set (loop 2 on)');
-  ok(SLOT1.sets[1].map(m => m.id).join() === 'tackle,defense-curl,rock-throw', 'slot 1 loop 1: Tackle, Defense Curl, Rock Throw (Jess 2026-11-02)');
-  ok(Gy.movesFor(SLOT1, 0, 1) === SLOT1.sets[1] && [2, 3, 6].every(L => Gy.movesFor(SLOT1, 0, L) === PILOT), 'movesFor: loop 1 its own set, loops 2 to 6 hold the pilot set');
+  { const sig = { sets: { 1: [{ id: 'tackle' }], 2: PILOT } };   // made-up sets: a set holds from its loop until the next one
+  ok(Gy.movesFor(sig, 0, 1) === sig.sets[1] && [2, 3, 6].every(L => Gy.movesFor(sig, 0, L) === PILOT), 'movesFor: loop 1 its own set, loops 2 to 6 hold the loop 2 set'); }
   const forms = id => Gy.formOf(G.MoveDefs[id]);
   ok(forms('tackle') === 'melee' && forms('rock-throw') === 'shot' && forms('harden') === 'buff', 'forms: Tackle melee, Rock Throw shot, Harden buff');
   ok(forms('body-slam') === 'melee' && forms('water-gun') === 'shot' && forms('swords-dance') === 'buff' && forms('agility') === 'buff', 'slots 2 to 6 forms');
@@ -115,7 +117,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     ['typo on a slot', s => { s.cardz = {}; }, 'unknown field cardz']
   ];
   for (const [name, mut, needle] of cases) { const out = flags(mut); ok(out.some(m => m.includes(needle)), 'validate missed "' + name + '" (wanted ' + needle + '): ' + JSON.stringify(out)); }
-  console.log('1 data: Brock valid; slot 1 loop 1 = Tackle, Defense Curl, Rock Throw, loop 2 on the pilot Tackle, Rock Throw, Harden with All Damage 6, Count 2, Velocity 3, Area 2; ' + cases.length + ' negative cases flagged'); }
+}
 
 // 2. the owner: player size, its own folded defs, the player as its only foe
 { fresh(); const e = mkBoss(), b = e.brain;
@@ -129,7 +131,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   ok(e.foes().length === 1 && e.foes()[0] === pl, 'the player is its only foe'); pl.dead = true; ok(e.foes().length === 0, 'a fainted player is no foe'); pl.dead = false;
   ok(!('strongHost' in e) && S.STRONG_HOST_GATE_MUL === undefined && near(e.cdMul, 1) && near(G.MoveEffects.gateMulOf(e), 1), 'your Gate (#45): no strong-host flag or multiplier, a cardless boss has Gate multiplier 1, cdMul 1 at tempo 1');
   ok(near(G.MoveEffects.gateMulOf({}), 1), 'an owner with no cards and not a strong host keeps the base Gate');
-  console.log('2 owner: player size, Tackle 52 / 70.2 px / cd 0.5, Rock Throw 58.5 x3 rocks 11.7 px at 377 px/s / cd 1.167, Harden unfolded, the player is its only foe'); }
+}
 
 // 3. Tackle: a 0.45 s tell with the aim locked at its start, damage only, no tell starts out of reach
 { fresh(); const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'close';
@@ -148,7 +150,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   for (const s of e3.slots[0]) if (s.id === 'rock-throw') s.t = 99;     // only Tackle is ready
   pl.x = 75; pl.y = 0; frame(e3); ok(!b3.tell, 'no Tackle tell at 75 px (reach 61.6 + body 12)');
   pl.x = 72; frame(e3); ok(b3.tell && b3.tell.id === 'tackle', 'a Tackle tell at 72 px');
-  console.log('3 Tackle: 0.45 s tell, lands at its end with the Power 52 factor ' + tackleFactor().toFixed(1) + ', no knockback, the locked aim misses a sidestep, reach 74 px with your body'); }
+}
 
 // 4. Rock Throw: a 0.5 s tell, three rocks at 377 px/s along the locked aim, Rock STAB, range 420
 { fresh(); const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'far';
@@ -172,7 +174,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   // range 420: no tell beyond it
   fresh(); const e3 = mkBoss(), b3 = e3.brain; b3.init(); b3.wait = 0; b3.mode = 'far'; for (const s of e3.slots[0]) if (s.id === 'tackle') s.t = 99;
   pl.x = 430; pl.y = 0; frame(e3); ok(!b3.tell, 'no Rock Throw tell at 430 px (range 420)'); pl.x = 410; frame(e3); ok(b3.tell && b3.tell.id === 'rock-throw', 'a Rock Throw tell at 410 px');
-  console.log('4 Rock Throw: 0.5 s tell, 3 rocks fanned 0.12 rad at 377 px/s along the locked aim, Rock STAB factor ' + rockFactor().toFixed(1) + ', first rock lands on time, range 420'); }
+}
 
 // 5. pacing: one tell at a time, 0.35 s of recovery, per-move cooldowns from the folded defs, tempo divides all of them
 { fresh(); const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'close';
@@ -196,7 +198,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   fresh(); const e4 = mkBoss(gymOf({ tempo: 2 })), b4 = e4.brain; b4.init(); b4.wait = 0; b4.mode = 'close'; pl.x = 60;
   ok(near(e4.cdMul, 0.5), 'tempo 2 is cdMul 0.5'); frame(e4); ok(b4.tell && near(b4.tell.wind, 0.225) && near(b4.tell.after, 0.175), 'tempo 2 halves the tell and recovery: ' + JSON.stringify(b4.tell && [b4.tell.wind, b4.tell.after]));
   run(e4, 0.25); const ts = e4.slots[0].find(s => s.id === 'tackle'); ok(ts.t > 0.2 && ts.t <= 0.25, 'tempo 2 halves the Tackle cd (0.25): ' + ts.t);
-  console.log('5 pacing: up close Tackle and Rock Throw alternate (' + starts.slice(0, 4).map(s => s[1]).join(', ') + '), one tell at a time, cooldowns from the folded defs, tempo 2 halves tell, recovery and cooldowns'); }
+}
 
 // 6. Harden: no tell, +1 Def at once, climbs once per Gate to +6 at about 30 s, resets 6.1 s after its last success
 { fresh(); const e = mkBoss(), b = e.brain; pl.x = 2000; pl.y = 0;
@@ -216,28 +218,28 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   frame(e2); ok(b2.tell && casts.harden === 1, 'Harden and a Tackle tell on the same step');
   // up close the brain is almost always in a tell; Harden's Gate opens at 6 s and 12 s anyway, so the climb never resets
   run(e2, 12.1); ok(S.stage(e2, 'def') === 3, 'up close, with tells running, Harden still climbs on time (+3 at 12.1 s): ' + S.stage(e2, 'def'));
-  console.log('6 Harden: no tell, +1 at once, +6 (x4 Defense) at about 30 s, recast each Gate, resets after 6.1 s without a success, never blocked by a tell'); }
+}
 
 // 7. contact: fixed to Tackle, never swapped during a Rock Throw tell; enrage and stages still count
 { fresh(); const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'far'; for (const s of e.slots[0]) if (s.id === 'tackle') s.t = 99;
   ok(near(e.atkFactor, tackleFactor()) && e.atkType === 'normal' && e.atkCat === 'physical', 'contact = Tackle numbers at spawn');
   pl.x = 300; frame(e); ok(b.tell && b.tell.id === 'rock-throw' && e.atkType === 'normal' && near(e.atkFactor, tackleFactor()), 'during a Rock Throw tell the body still touches as Tackle');
   enrage = 2; frame(e); ok(near(e.atkFactor, tackleFactor() * 2), 'the enrage reaches contact damage');
-  console.log('7 contact: Tackle numbers, never swapped by a cast, enrage x2 counts'); }
+}
 
 // 8. hpBelow: the move joins only below its line
 { fresh(); const g = gymOf({ moves: [{ id: 'tackle' }, { id: 'swords-dance', hpBelow: 0.5 }], cards: {} }), e = mkBoss(g);
   ok(e.activeGroup().map(s => s.id).join() === 'tackle', 'at full HP the hpBelow move is out of the group');
   e.hp = e.maxHp * 0.4; ok(e.activeGroup().map(s => s.id).join() === 'tackle,swords-dance', 'below the line it joins');
   pl.x = 2000; frame(e); ok(casts['swords-dance'] === 1 && S.stage(e, 'atk') === 2, 'and casts on its Gate: Attack +2');
-  console.log('8 hpBelow: Swords Dance joins below 50% HP and casts at once'); }
+}
 
 // 9. flinch: cancels a tell, spends that move's cooldown, the next attack waits one recovery
 { fresh(); const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'close'; pl.x = 60;
   frame(e); ok(b.tell, 'a tell to flinch'); e.applyFlinch(); const s = e.slots[0].find(x => x.id === 'tackle');
   ok(!b.tell && near(s.t, 0.5) && near(b.wait, 0.35), 'flinch: tell cancelled, Tackle cd spent, wait 0.35: ' + [s.t, b.wait]);
   run(e, 0.6); ok(!casts.tackle, 'the cancelled Tackle never lands');
-  console.log('9 flinch: cancels the tell, spends the cooldown, waits one recovery'); }
+}
 
 // 10. riders onto the player (gym-roster, Jess 2026-11-01). Hits are applied straight through G.MoveEffects.applyHit with a fixed roll (0 =
 // every chance lands, 0.99 = none does), plus one Body Slam end to end through the brain. Expected values from the move data (Body Slam
@@ -321,10 +323,10 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     ok(o('hex') === 1.5 && o('thunder-shock') === 0.75 && o('confusion') === 1, 'paralyzed: Hex x1.5, Thunder Shock x0.75, Confusion (not a major) x1');
     hitWith(e, 'mud-shot', 0.99); ok(o('mud-shot') === 1, 'once Mud Shot has dropped you, its opportunity is back to 1'); }
   fresh();
-  console.log('10 riders: ailments (paralysis, poison 4 turns, burn, freeze, one major, immunity, grace), Mud Shot -1 on your tracker, Metal Claw +1 on the leader, Giga Drain half of dealt, Hex x2, Psycho Cut crit x1.5 and no base crit, flinch (+0.3 s hold, recoil, 0.5 s gap, not asleep), opportunity 1.5 / 0.75 / 1.25'); }
+}
 
 // 11. the shared sim: MoveRoute.tick steps every instance once per frame; an enemy cast is not the player's cast
-{ fresh(); ok(G.MoveRoute.routed('tackle') && G.MoveRoute.on === undefined, 'the new path is the only path (no flag since 7b)');
+{ fresh();
   const e = mkBoss(), b = e.brain; b.init(); b.wait = 0; b.mode = 'far'; for (const s of e.slots[0]) if (s.id === 'tackle') s.t = 99;
   pl.x = 400; frame(e); run(e, 0.5 + 2 * DT); const r = Sim.list().find(i => i.spec.id === 'rock-throw'); ok(!!r, 'a rock in flight');
   const x0 = r.x; G.MoveRoute.tick(DT, pl, clock); ok(near(r.x - x0, 377 * DT * Math.cos(r.heading), 1e-6), 'one MoveRoute.tick moves it one step (' + (r.x - x0).toFixed(3) + ' px)');
@@ -336,7 +338,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   G.SimBus.emit('move:cast', { moveId: 'tackle', ownerId: null, x: 0, y: 0, aim: 0, enemy: false }); ok(pl.casted === 1, 'your own Tackle still plays');
   G.MoveRoute = saved;
   const h = tape.filter(x => x.type === 'move:hit'); ok(h.length >= 1 && h.every(x => x.enemyId === null), 'a hit on the player names no enemy');
-  console.log('11 shared sim: MoveRoute.tick steps once per frame; enemy casts are tagged and never play your animation'); }
+}
 
 // 13. new forms (gym-roster): chains search the caster's foes, novas, strikes, homing. Expected numbers from the move data: Thunder Shock
 // hopRange 60, Bulldoze grows to 200, Dazzling Gleam to 130, Thunderbolt radius 10 at the default range 420, Confusion turns 3 rad/s.
@@ -369,7 +371,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
   { const [e, b] = one('confusion'); pl.x = 200; pl.y = 0; frame(e); ok(b.tell && near(b.tell.ang, 0), 'a Confusion tell aimed at 0');
     pl.y = 60; run(e, 1.6); ok(pl.hurts.length === 1, 'the shot homes on the player, who moved 60 px off the locked aim: ' + pl.hurts.length); }
   G.EnemyMgr = savedMgr; pl.x = 0; pl.y = 0;
-  console.log('13 forms: Thunder Shock and Hex hop only between foes (a second player takes the hop), Bulldoze and Dazzling Gleam novas, Thunderbolt strike on a locked spot, Confusion homes'); }
+}
 
 // 14. the utility pick (Jess 2026-11-01): score = freshness (seconds since the move's last tell started, over its cooldown) x fit (0.5 for a
 // shot or strike inside the mon's close reach, else 1); ties by form order, then group order. Cooldowns from the move data, no cards:
@@ -382,7 +384,6 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     b.attack(150, pl, T); ok(b.tell && b.tell.id === 'psychic', 'the stalest move by its own cooldown wins: Psychic 4/1.75 x 1.25 = 2.86 over Thunder Shock 1/0.583 = 1.71');
     const sc = Object.fromEntries(b.scores.map(x => [x.id, x.score]));
     ok(near(sc['thunder-shock'], 1 / 0.583, 1e-2) && near(sc.confusion, 1 / 0.7, 1e-2) && near(sc.psychic, 4 / 1.75 * 1.25, 1e-2), 'scores are seconds over cooldown (x opportunity): ' + JSON.stringify(sc));
-    ok(b.scores.filter(x => x.picked).length === 1 && b.scores.find(x => x.picked).id === 'psychic', 'the overlay record marks one pick');
     ok(slot(e, 'psychic').last === T, 'the pick stamps its last cast at the tell start');
     const [e2, b2] = mk3(['thunder-shock', 'confusion', 'psychic']); b2.t0 = 0;
     slot(e2, 'thunder-shock').last = T - 1; slot(e2, 'confusion').last = T - 1; slot(e2, 'psychic').last = T - 2.3;   // 1.715 vs 1.643
@@ -407,12 +408,11 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     ok(!b.tell && id && slot(e, id).last === t, 'a flinched tell still stamps its move (' + id + ') as used at the tell start'); }
   // the two starvation sets from the 2026-11-01 browser run: every move is cast within 25 s
   const sets = [[['bulldoze', 'thunderbolt', 'thunder-shock', 'confusion'], 145], [['thunder-shock', 'confusion', 'psychic'], 150]];
-  const outs = [];
   for (const [ids, at] of sets) { const [e] = mk3(ids); pl.x = at; pl.y = 0; run(e, 25);
     for (const id of ids) ok(casts[id] >= 1, ids.join('+') + ' at ' + at + ' px: ' + id + ' cast within 25 s: ' + JSON.stringify(casts));
-    outs.push(ids.map(id => id + ' ' + (casts[id] || 0)).join(', ')); }
+  }
   pl.x = 0; pl.y = 0;
-  console.log('14 utility pick: freshness over cooldown, point-blank cut 0.5, ties by form then group order, flinch counts as used; starvation sets now rotate: ' + outs.join(' | ')); }
+}
 
 // 15. shot reach from flight (Jess 2026-11-01): a shot reaches speed x lifetime + size, capped at its range (default 420), with no credit
 // for homing; far mode keeps you inside its longest ready shot or strike. From the move data, no cards: Shadow Ball 280 x 1.2 + 9 = 345,
@@ -434,14 +434,9 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     ok(casts.psychic >= 1 && pl.hurts.length >= 1, 'a far Psychic user walks in and lands it within 8 s: casts ' + (casts.psychic || 0) + ', hits ' + pl.hurts.length + ', closest ' + Math.round(minD) + ' px');
     ok(minD < 166 && minD >= 166 - 20 - 40 - 5, 'it closes inside 166 but keeps the shrunk band (no closer than about 106 px): ' + Math.round(minD)); }
   pl.x = 0; pl.y = 0;
-  console.log('15 shot reach: flight capped at range (Shadow Ball 345, Psychic 166, Thunder Shock and Confusion 420); far mode walks in for a short ready shot'); }
+}
 
-// 12. guards: the old picker, stacks and kind reads are gone from the gym path
-{ const brain = read('js/entities/boss-ai.js'), gyms = read('js/data/gyms.js'), gym = fs.readFileSync(R + '/js/systems/gym.js', 'utf8');
-  ok(!/\bkind\b/.test(brain.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '').replace(/kind: '(beam|zone)'/g, '')), 'boss-ai.js reads no kind (a G.Hazards warning shape, beam or zone, is not a move kind)');
-  ok(!/Moves\.BY_ID|addStack|BOSS_FORMS/.test(brain + gyms + gym), 'no legacy move table, addStack or BOSS_FORMS on the gym path');
-  ok(!/\.weight\b|\bpick\(|cdAfter/.test(brain), 'no weight picker left in the brain');
-  console.log('12 guards: no kind, BY_ID, addStack, BOSS_FORMS or weight picker on the gym path'); }
+// 12. (#213, 2026-12-02) the source-text guards on boss-ai.js, gyms.js and gym.js (kind, BY_ID, addStack, BOSS_FORMS, weight) are cut.
 
 // 16. dash form (Jess 2026-11-02): Quick Attack from the move data: range 420, hit circle 46, dashMult 10 x the mon's speed (40 here, so
 // 400 px/s), back to its start, i-frames the whole dash plus 0.3 s. Wind-up 0.6 s (TUNE). The boss is NOT held in place here.
@@ -480,7 +475,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     const sx = e.x; let maxX = -1e9; free(0.6); for (let i = 0; i < 90; i++) { free(DT); maxX = Math.max(maxX, e.x); }
     G.World.isFree = W; ok(maxX < 100 && maxX > sx, 'a wall at x 100 stops the dash short: furthest x ' + maxX.toFixed(1)); }
   off && off();
-  console.log('16 dash: warn line and circle at the locked spot, one hit there, back to the start, i-frames + 0.3 s tail, a sidestep dodges, 420 range, walls cut it'); }
+}
 
 // 17. lore-set slice 3 forms (Jess 2026-11-02), from the move data: Razor Leaf 2 leaves radius 6 in a 0.5 rad fan (each 0.25 rad off the
 // aim), 210 px out at 330 px/s and back, one hit per leaf per leg; Psybeam a 215 x 30 line for 0.5 s; Fury Attack 3 cones of radius 54
@@ -526,7 +521,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     G.Status.clear(e); frame(e, { bx: x }); ok(Sim.persisted(e).length === 1, 'the trail comes back once the stun is gone');
     e.dead = true; G.MoveRoute.tick(DT, pl, clock); ok(Sim.persisted(e).length === 0, 'a faint ends the trail'); }
   offE && offE(); offM && offM(); pl.x = 0; pl.y = 0;
-  console.log('17 slice-3 forms: Razor Leaf 4 hits at 60 px and returns (a centred player slips the gap at 150), Psybeam warn line and one hit, Fury Attack 3 re-aimed jabs, Toxic trail only while moving, ended by stun and faint'); }
+}
 
 // 18. lore-set imports (Jess 2026-11-02, MOVE-INTENT roar, fissure, future-sight), from the approved proposals: Roar a ring growing
 // to 160 px, no damage, push 140 px, cd 5; Fissure power 120, a 60 px strike, 30% one-hit KO on wild foes only; Future Sight power
@@ -575,7 +570,7 @@ ok(JSON.stringify(Gy.cardsFor(BROCK, 1)) === JSON.stringify({ damage: 6, count: 
     const mark = Sim.list().find(i => i.spec.id === 'future-sight'); G.EnemyMgr = saved;
     ok(mark && near(mark.x, 250), 'with a wild enemy at 30 px the mark still lands on the player at 250: ' + (mark && mark.x)); }
   delete pl.push; pl.stPush = null; pl.x = 0; pl.y = 0;
-  console.log('18 imports: Roar pushes the player 140 px (0.2 s slide, never in the air) and wild enemies only, cd 5; Fissure KOs wild foes on a roll under 30% only, a 120 strike on you; Future Sight marks your spot, lands 2 s later, a step dodges it'); }
+}
 
 console.warn = origWarn;
 console.log(fail ? fail + ' FAILED (' + n + ' checks)' : 'ALL OK (' + n + ' checks)');

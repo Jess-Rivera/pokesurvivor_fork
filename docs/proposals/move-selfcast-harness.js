@@ -73,7 +73,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(h.every((x, k) => near(x.dmg / base, want[k], 1e-9)), 'ratios ' + h.map(x => (x.dmg / base).toFixed(4)).join(', '));
   ok(h.slice(1).every(x => x.fromX != null && x.fromY != null) && h[1].fromX === es[0].x, 'hop events carry the previous enemy position');
   ok(near(FX.hopReduction(D.thunderbolt), 0.33) && near(FX.hopReduction(D.hex), 0.33) && FX.hopReduction(D.ember) === 0, 'the reduction is declared by the chainDamageFalloff entry');
-  console.log('1 chain math: Thunderbolt hits 5 along a line, ratios ' + h.map(x => (x.dmg / base).toFixed(4)).join(' ')); }
+}
 
 // 2. revisits: A B C A; two enemies ping-pong; one enemy does not hop; none in range stops early; fresh enemies first (S15)
 { const A = mk(100, 0), B = mk(190, 0), C = mk(130, 100), o = mkO([['thunderbolt']]);
@@ -90,22 +90,25 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(seq(h).join() === [X.id, Y.id, Z.id, Y.id, X.id].join(), 'fresh first, then revisits: X Y Z Y X (' + seq(h) + ')');
   const K = mk(100, 0), J = mk(200, 0), o6 = mkO([['thunderbolt']]); K.hp = 1; h = hits(run(o6, [K, J], 0.05, { each: once(o6) }));
   ok(K.dead && h.length === 2 && h[1].enemyId === J.id, 'a kill still passes the chain on (from the fallen enemy, never back to it)');
-  console.log('2 revisits: A B C A; ping-pong for 4 hops; one enemy no hop; out of range stops; fresh first'); }
+}
 
-// 3. per-hop rolls: paralysis 10, 5, 2.5, 1.25, 0.625 % over 10,000 seeded casts; crit rolls at full chance on every hop
-{ const N = 10000, par = [0, 0, 0, 0, 0], crit = [0, 0, 0, 0, 0], rr = seeded(77), apply = St.apply;
-  let cur = null; St.apply = (e, k, ...a) => { if (k === 'paralysis') par[cur.indexOf(e)]++; return apply(e, k, ...a); };
-  const o = mkO([['thunderbolt']], { critChance: 0.5 });
-  for (let i = 0; i < N; i++) {
-    cur = line(); enemies = cur; Sim.clear(); Sim.setRng(rr); o.slots[0][0].t = 0;
-    const tape = G.SimBus.record(); Sim.tick(1 / 60, o, i); G.SimBus.stopRecording();
-    hits(tape).forEach(x => { if (x.crit) crit[x.hop]++; });
+// 3. per-hop rolls, steered (issue #213): the paralysis chance is Thunderbolt's own percent, halved per hop; a crit rolls at the full
+//    owner chance on every hop. Every roll returns v, so a roll just under hop k's chance lands paralysis on hops 0 to k only (enemy k
+//    of the line is hop k, section 1), and a roll at it lands hops 0 to k - 1.
+{ const fx = D.thunderbolt.payload.find(f => f.t === 'ailment' && f.id === 'paralysis'), apply = St.apply, CRIT = 0.5;
+  const pAt = k => (fx ? fx.chance : NaN) / 100 * Math.pow(0.5, k);
+  const castAt = v => { const es = line(), par = [], crit = [], o = mkO([['thunderbolt']], { critChance: CRIT });
+    St.apply = (e, k, ...a) => { if (k === 'paralysis') par.push(es.indexOf(e)); return apply(e, k, ...a); };
+    try { hits(run(o, es, 0.05, { rng: () => v, each: once(o) })).forEach(x => { if (x.crit) crit.push(x.hop); }); } finally { St.apply = apply; }
+    return { par: par.join(), crit: crit.join() }; };
+  const upTo = k => [0, 1, 2, 3, 4].filter(i => i <= k).join();
+  for (let k = 0; k <= 4; k++) {
+    const under = castAt(pAt(k) * (1 - 1e-9)).par, at = castAt(pAt(k)).par;
+    ok(under === upTo(k) && at === upTo(k - 1), 'paralysis at hop ' + k + ' (chance ' + pAt(k) + '): a roll just under lands hops [' + under + '], want [' + upTo(k) + ']; a roll at it lands [' + at + '], want [' + upTo(k - 1) + ']');
   }
-  St.apply = apply;
-  const want = [10, 5, 2.5, 1.25, 0.625];
-  ok(par.every((k, i) => Math.abs(100 * k / N - want[i]) <= 1), 'paralysis per hop (%) ' + par.map(k => (100 * k / N).toFixed(2)).join(', '));
-  ok(crit.every(k => Math.abs(k / N - 0.5) <= 0.02), 'crit per hop stays 50% (' + crit.map(k => (k / N).toFixed(3)).join(', ') + ')');
-  console.log('3 per-hop rolls: paralysis ' + par.map(k => (100 * k / N).toFixed(2)).join('/') + ' %, crit ' + crit.map(k => (k / N).toFixed(3)).join('/')); }
+  const cu = castAt(CRIT - 1e-9).crit, ca = castAt(CRIT).crit;
+  ok(cu === upTo(4) && ca === '', 'crit per hop at the full chance ' + CRIT + ': a roll just under crits hops [' + cu + '], want [' + upTo(4) + ']; a roll at it crits [' + ca + '], want none');
+}
 
 // 4. Hex: POWER doubles on a major ailment (six count, confusion and trap do not), per hop, the reduction last
 { const AIL = { paralysis: e => { e.stMajor = { k: 'paralysis', t: 99, age: 0 }; }, freeze: e => { e.stMajor = { k: 'freeze', t: 99, age: 0 }; },
@@ -119,14 +122,14 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(h.length === 2 && h[0].enemyId === A.id && near(h[0].dmg, plain) && h[1].enemyId === B.id && near(h[1].dmg, dbl * 0.67), 'Hex: clean first target, burned hop 1 = doubled x 0.67 (' + h.map(x => x.dmg.toFixed(3)) + ')');
   const A2 = mk(100, 0), B2 = mk(200, 0); AIL.sleep(A2); const o2 = mkO([['hex']]); const h2 = hits(run(o2, [A2, B2], 0.5, { each: once(o2) }));
   ok(near(h2[0].dmg, dbl) && near(h2[1].dmg, plain * 0.67), 'checked per hop target: asleep first doubles, clean hop does not');
-  console.log('4 Hex: x' + (dbl / plain).toFixed(4) + ' on the six major ailments (power term), per hop, reduction last'); }
+}
 
 // 5. Thunderbolt overlap: both enemies in the strike circle take it, only the target starts the chain
 { const T = mk(100, 0), U = mk(108, 0), o = mkO([['thunderbolt']]); const h = hits(run(o, [T, U], 0.05, { each: once(o) }));
   const h0 = h.filter(x => x.hop === 0), hop = h.filter(x => x.hop > 0);
   ok(h0.length === 2 && h0.some(x => x.enemyId === T.id) && h0.some(x => x.enemyId === U.id), 'both take the strike');
   ok(hop.length === 4 && hop[0].fromX === T.x && hop[0].enemyId === U.id, 'one chain of 4 hops, from the target');
-  console.log('5 overlap: 2 strike hits, one chain of ' + hop.length + ' from the target'); }
+}
 
 // 6. flat damage: Dragon Rage is exactly 40 whatever the multipliers; enemy shield absorbs; floor 1; levelDamage = level
 { const big = mkO([[]], { stgTeam: { atk: [{ n: 6, t: 99 }] }, critChance: 1, atk: 999, spa: 999, level: 90, typeBoost: 'dragon', expertBelt: true, stoneType: 'dragon', stabFor: () => true });
@@ -141,13 +144,13 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   const dr = mkO([['dragon-rage']]), h = hits(run(dr, [mk(100, 0), mk(200, 0)], 0.6, { each: once(dr) }));
   ok(h.length === 2 && h.every(x => x.dmg === 40), 'cast through the sim: the beam pierces and deals 40 to each');
   const killer = mk(); killer.hp = 30; hitWith('dragon-rage', killer); ok(killer.dead, 'flat damage still kills through Enemy.hurt');
-  console.log('6 flat damage: Dragon Rage 40 flat, shield first, floor 1, levelDamage 37'); }
+}
 
 // 7. setWeather through a synthetic shapeless move
 { syn('syn-snow', { delivery: { anchor: 'self', targeting: 'none', motion: 'static' }, cd: 5, payload: [{ t: 'special', handler: 'setWeather', weather: 'snow', duration: 10 }] });
   forced.length = 0; const o = mkO([['syn-snow']]); run(o, [], 0.05, { each: once(o) });
   ok(forced.length === 1 && forced[0][0] === 'snow' && forced[0][1] === 10, 'casting forces snow for 10 s (' + JSON.stringify(forced) + ')');
-  console.log('7 setWeather: G.Weather.force(snow, 10) on cast'); }
+}
 
 // 8. Substitute (real Player hurt): pay 25, shield 50, refill 50/s, 4 s, spill, no reaction on a full absorb, DoT drains, skip rules, cooldown frozen
 { const p = mkP([['substitute']]); const tape = run(p, [], 1 / 60, { each: () => {} });
@@ -175,7 +178,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(!sw.shield && near(sw.slots[0][0].t, 12) && tLeft > 11.99, 'swap-out (clear) ends the shield and arms the 12 s then (' + sw.slots[0][0].t + ')');
   const fa = mkP([['substitute']]); run(fa, [], 0.5); fa.hp = 1; fa.shield.v = 0.5; fa.hurt(50); run(fa, [], 1 / 60, { reset: false });
   ok(fa.dead && !fa.shield && near(fa.slots[0][0].t, 12) && Sim.commits(fa).length === 0, 'faint ends the shield and the freeze (armed at 12)');
-  console.log('8 Substitute: pay 25, shield 50, refill 50/s, 4 s, spill, quiet full absorb, DoT drains, skip rules, cooldown 16/13/10 s'); }
+}
 
 // 9. heal over time: Aqua Ring is a persistent aura (slice 5a, MOVE-INTENT aqua-ring 2026-10-31): 1/16 max HP every 2 s while active, clamped,
 //    no cooldown; a slot swap, a stun or a faint ends it; coming back starts a fresh tick clock; a second cast while one is live refreshes, never stacks
@@ -208,7 +211,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   FX.applyCast(D['aqua-ring'], { owner: q }, () => 0.99); FX.applyCast(D['aqua-ring'], { owner: q }, () => 0.99);
   for (let i = 0; i < 126; i++) FX.upkeep(1 / 60, q); FX.endSelf(q);
   ok(qh.length === 1, 'a second cast while one is live refreshes, never stacks: 1 heal by 2.1 s (' + qh.length + ')');
-  console.log('9 heal aura: 1/16 every 2 s while active, no cd, clamp, ends on slot swap, Pokemon swap, stun and faint, fresh clock on return, no stacking'); }
+}
 
 // 10. stat buffs on trackers (slice 5a, COMBAT-RULES "Stat stages" SS1 and SS8): per Pokemon trackers, three Pokemon reach +6, Dragon Dance
 //     both stats, individual scope, cast on the Gate (no cooldown), active group only, swap-in waits for a running Gate, fizzle waits one Gate
@@ -249,7 +252,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(casts(w1, 'swords-dance').length === 0 && casts(w2, 'swords-dance').length === 1 && S.stage(fz, 'atk') === 2, 'and casts once the wait is over');
   const m2 = mkO(); for (let i = 0; i < 50; i++) hitWith('metal-claw', mk(), m2, () => 0); ok(S.teamSum(m2.stgTeam, 'atk') === 1, 'Metal Claw: 50 casts inside one Gate refresh +1');
   const leg = mk(); S.add(leg, 'atk', 1, 6); S.add(leg, 'atk', 1, 6); ok(S.stage(leg, 'atk') === 2 && leg.stg.atk.every(x => x.src === undefined), 'legacy add (no src) unchanged');
-  console.log('10 stat buffs: per Pokemon trackers, +6 for three, Dragon Dance both, individual owner-only, Gate casting, active group only, swap-in wait, fizzle wait'); }
+}
 
 // 14. commitment cooldown: Flamethrower freeze(all), id = substitute only, untilEffectEnd (8), seconds, cdMul, none = normal ticking
 { const dt = 1 / 60, ft = D.flamethrower;
@@ -273,7 +276,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   const bonded = mkO([['flamethrower', 'tackle']]), btk = []; const btape = run(bonded, [mk(30, 0)], 1.3, { each: () => btk.push(bonded.slots[0][1].t) });
   ok(casts(btape, 'tackle').length === 1 && near(btk[30], 0.5) && near(btk[58], 0.5), 'bonded: Tackle fires with Flamethrower, then its timer holds during the cone (' + [btk[30], btk[58]].map(v => v.toFixed(3)) + ')');
   const plain = mkO([['tackle'], ['ember']]); plain.slots[1][0].t = 1; run(plain, [], 0.5); ok(near(plain.slots[1][0].t, 0.5, 1e-6), 'no commitment: normal ticking');
-  console.log('14 commitment cooldown: Flamethrower ' + times.map(t => t.toFixed(2)).join(' / ') + ' s, freeze(all) holds other slots, substitute only, seconds, cdMul'); }
+}
 
 // 15. commitment movement: slowed -2 Speed quietly for the cone, adds with Agility, clamps, cleared on swap and death; rooted; bonded slows add
 { const p = mkP([['flamethrower']]); texts.length = 0; const st = []; run(p, [mk(100, 0)], 1.2, { each: (k, t) => st.push(S.stage(p, 'spe')) });
@@ -296,7 +299,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   syn('syn-slow2', { category: 'special', type: 'fire', basePower: 10, space: { shape: 'radial', radArc: 0.5, radRadius: 120, pierce: Infinity, count: 1, spread: 0 }, rehit: 0.2, hitPolicy: 'interval',
     delivery: { anchor: 'caster', targeting: 'nearest', motion: 'static', endOn: [{ time: 1 }], range: 420 }, cd: 1, casterState: { commitment: { movement: { type: 'slowed' } } }, payload: [{ t: 'damage' }] });
   const bd = mkP([['flamethrower', 'syn-slow2']]); run(bd, [mk(100, 0)], 0.1); ok(S.stage(bd, 'spe') === -4 && near(bd.spd, 50), 'two bonded slowed moves: Speed -4, x0.5 (' + S.stage(bd, 'spe') + ')');
-  console.log('15 commitment movement: slow -2 quiet for the cone, Agility cancels, -6 clamp, swap and death clear, root 0.5 s, bonded -4'); }
+}
 
 // 11. regression bits: determinism of a chain tape at dt 1/60 and 1/30, flat/self-cast data as approved
 { const tapeOf = dt => { const es = line(), o = mkO([['thunderbolt']], { critChance: 0.3 }); return hits(run(o, es, 0.05, { dt, rng: seeded(3), each: once(o) })).map(x => [x.hop, x.crit, +x.dmg.toFixed(6)]); };
@@ -307,7 +310,7 @@ const line = (n0 = 6, x0 = 80, gap = 100) => Array.from({ length: n0 }, (_, i) =
   ok(D.substitute.cd === 12 && D.substitute.payload[1].duration === 4 && D.substitute.casterState.commitment.cooldown.t === 'untilEffectEnd', 'Substitute data: cd 12, 4 s, freeze until effect end');
   ok(D.flamethrower.casterState.commitment.movement.type === 'slowed' && D.flamethrower.casterState.commitment.cooldown.type === 'freeze' && D.flamethrower.rehit === 0.2, 'Flamethrower data: slowed and freeze, rehit 0.2');
   ok(!(D.hail.handlers[0].stub) && D['bug-bite'].handlers[0].stub, 'handlers implemented except berrySteal');
-  console.log('11 regression: deterministic chain tapes, approved data'); }
+}
 
-console.log(fail ? '\nmove-selfcast harness: ' + fail + ' FAILED of ' + n : '\nmove-selfcast harness: ' + n + '/' + n + ' checks passed');
+console.log(fail ? 'move-selfcast harness: ' + fail + ' FAILED of ' + n : 'move-selfcast harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

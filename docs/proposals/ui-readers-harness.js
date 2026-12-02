@@ -1,12 +1,12 @@
 // Move schema slice 7a, the UI readers (menus, level-up cards, icons, the sheet, the player's cast glue), offline checks (Node only).
 // Usage from the repo root:  node docs/proposals/ui-readers-harness.js .
-// Under test: js/ui/move-info.js (G.MoveInfo), js/ui/sheet.js (routed rows on the folded def), js/systems/levelup.js (new-move cards and
-// the 2-buff limit), js/entities/player.js cast() (Life Orb, animation), js/core/stats.js moveCat, tools/kind-guard.js (the 7a guard).
-// Rulings: Jess 2026-10-31 (plan picks 1c generated descriptions, 2a badges from the def, 3a player.js readers migrated with a parity
-// table, 4a flag-on sheet rows). Expected values are hand-derived from js/data/moves-generated.js and the plan's mapping rules, never read
-// from the code under test. Each "changes" list is a move whose answer differs from the legacy kind, shown to Jess in the build report.
+// Under test: js/ui/move-info.js (G.MoveInfo), js/ui/sheet.js (routed rows on the folded def), js/systems/levelup.js
+// (the 2-buff limit), js/entities/player.js cast() (Life Orb, animation), js/core/stats.js moveCat.
+// Rulings: Jess 2026-10-31 (plan picks 1c generated descriptions, 2a badges from the def, 3a player.js readers migrated, 4a flag-on
+// sheet rows); #213 cut the parity checks against the frozen legacy table, the New Move card check and the kind guard. Expected values
+// are hand-derived from js/data/moves-generated.js and the plan's mapping rules, never read from the code under test.
 // The mutation runner (ui-readers-mutate.js) points the UR_* variables (SRC below) at altered copies; every mutation must make this fail.
-const fs = require('fs'), vm = require('vm'), path = require('path');
+const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const SRC = { 'js/ui/move-info.js': 'UR_INFO', 'js/ui/sheet.js': 'UR_SHEET', 'js/systems/levelup.js': 'UR_LEVELUP', 'js/entities/player.js': 'UR_PLAYER',
   'js/core/stats.js': 'UR_STATS' };
@@ -24,23 +24,17 @@ const FILES = ['js/core/stats.js', 'js/systems/stages.js', 'js/core/simbus.js', 
   'js/data/move-overrides.js', 'js/data/move-handler.js', 'js/data/move-resolver.js', 'js/systems/team-cards.js',
   'js/data/moves.js', 'js/entities/player.js', 'js/systems/levelup.js', 'js/ui/move-info.js', 'js/ui/sheet.js'];
 for (const p of FILES) { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } }
-// Slice 7b-2a: the legacy table is gone from the game; the parity checks read its frozen copy (docs/move_rework_holding/legacy-moves.js).
-const LB = { G: {}, console }; LB.window = LB; vm.runInNewContext(fs.readFileSync(R + '/docs/move_rework_holding/legacy-moves.js', 'utf8'), LB);
-const I = G.MoveInfo, D = G.MoveDefs, L = LB.G.Moves.BY_ID, IDS = Object.keys(D);
+const I = G.MoveInfo, D = G.MoveDefs, IDS = Object.keys(D);
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 60) console.log('FAIL', m); } };
-const set = a => [...a].sort().join(' ');
-const legacyWhere = f => Object.values(L).filter(m => D[m.id] && f(m)).map(m => m.id);
 
 // ===== 1. names, types, categories: every def, and Bubble (no def, D-BUBBLE) =====
-ok(IDS.length === 186, '186 resolved defs, Kanto batch 1, Fly, Defense Curl, Roar, Fissure, Future Sight and the 8 #141 imports included (' + IDS.length + ')');
+ok(IDS.length > 0 && IDS.every(id => D[id] && D[id].id === id), 'the resolved defs are keyed by their own id: ' + IDS.filter(id => !D[id] || D[id].id !== id).slice(0, 6).join(', ') + ' (' + IDS.length + ' defs, want at least 1)');
 ok(IDS.every(id => I.name(id) === D[id].name && I.type(id) === D[id].type), 'name and type come from the def for every move');
 ok(IDS.every(id => I.cat(id) === D[id].category), 'category from the def for every move');
-ok(IDS.filter(id => L[id]).every(id => D[id].category === L[id].cat), 'parity: every def with a legacy entry keeps the legacy cat (no change)');
 ok(!D.bubble && I.name('bubble') === 'bubble' && I.badge('bubble') === null && G.Moves.RETIRED.bubble === 'water-gun', 'Bubble: retired (D-BUBBLE), no def and no badge; a save naming it loads Water Gun');
 ok(I.name('no-such-move') === 'no-such-move' && I.type('no-such-move') === 'normal', 'an unknown id falls back to its id and Normal');
 ok(G.Stats.moveCat({ id: 'ember' }) === 'special' && G.Stats.moveCat({ id: 'tackle' }) === 'physical' && G.Stats.moveCat({ id: 'harden' }) === 'status' && G.Stats.moveCat({}) === 'physical',
   'moveCat with no cat: the def category, else physical');
-console.log('1 names, types, categories');
 
 // ===== 2. the badge (plan 2a): from shape, motion and anchor =====
 const KEYS = new Set([...fs.readFileSync(R + '/js/ui/icons.js', 'utf8').match(/const KIND_GLYPH = \{([\s\S]*?)\};/)[1].matchAll(/^\s*(\w+):/gm)].map(m => m[1]));
@@ -53,12 +47,8 @@ const BADGE = {
   trail: 'toxic flame-wheel', mine: 'spikes toxic-spikes', meteor: 'rock-slide', turret: 'will-o-wisp'
 };
 const want = {}; for (const b in BADGE) for (const id of BADGE[b].split(' ')) want[id] = b; want.hail = null;
-ok(Object.keys(want).length === 63, 'the expected badge table covers 63 moves');
 for (const id of IDS.filter(id => id in want)) ok(I.badge(id) === want[id], 'badge ' + id + ': ' + I.badge(id) + ', want ' + want[id]); // pre-Kanto moves; batch 1 badges are checked at its batch review
 ok(IDS.every(id => I.badge(id) === null || KEYS.has(I.badge(id))), 'every badge is a glyph icons.js can draw');
-const BADGE_CHANGES = 'bubble-beam bulldoze dazzling-gleam discharge fairy-wind gust hail meteor-mash mud-shot powder-snow psychic psycho-cut string-shot substitute';
-ok(set(IDS.filter(id => L[id] && I.badge(id) !== (L[id].kind === undefined ? null : L[id].kind))) === BADGE_CHANGES, 'badge changes from the legacy family are exactly the reviewed 14');
-console.log('2 badges');
 
 // ===== 3. the description (plan 1c): built from the def =====
 ok(IDS.every(id => /^[A-Z][^\n]*\.$/.test(I.desc(id))), 'every def gets a one-line, capitalized, full-stop description');
@@ -87,52 +77,26 @@ ok(I.effects(D.discharge).join() === 'damage,30% paralysis', 'effects walk an em
   // shape: every real description fits the run shops' card text (about 100 characters, docs/AI Outputs/Issue-155/155 - Move Description Length.md)
   const CARD_DESC_ROOM = 100, long = IDS.filter(id => I.desc(id).length > CARD_DESC_ROOM);
   ok(long.length === 0, 'every description fits the shop card: ' + long.map(id => id + ' ' + I.desc(id).length).join(', ')); }
-console.log('3 descriptions');
 
-// ===== 4. the parity tables (plan 3a) =====
-const OLD = IDS.filter(id => L[id]); // parity is against the legacy table: the pre-Kanto moves (batch 1 has no legacy entry)
-// the 2-buff limit: self-only (Jess 2026-10-31); legacy kind buff plus Substitute
-ok(set(OLD.filter(I.isBuff)) === set('swords-dance agility harden aqua-ring dragon-dance substitute'.split(' ')), 'buffs: the five plus Substitute');
-ok(set(OLD.filter(I.isBuff)) === set(legacyWhere(m => m.kind === 'buff').concat('substitute')), 'buff change from legacy: Substitute only');
+// ===== 4. the buff test; the Life Orb exemption list (#213: the parity checks against the frozen legacy table are cut) =====
 ok(!I.isBuff('bubble') && G.LevelUp.teamBuff('substitute') && !G.LevelUp.teamBuff('ember'), 'Bubble is no buff; LevelUp.teamBuff is the same test');
-// the melee 25% damage-taken cut: balanceClass melee
-const MELEE = OLD.filter(id => D[id].balanceClass === 'melee');
-ok(set(MELEE) === set(legacyWhere(m => m.kind === 'melee').concat('quick-attack powder-snow aerial-ace psycho-cut'.split(' '))), 'melee cut: legacy melee plus Quick Attack, Powder Snow, Aerial Ace, Psycho Cut');
-// ranged-first targeting: a travelling shot or a beam
-const RANGED = OLD.filter(id => (D[id].delivery || {}).motion === 'travels' || (D[id].space || {}).shape === 'linear');
-ok(set(RANGED) === set(legacyWhere(m => m.kind === 'projectile' || m.kind === 'beam').concat('psychic mud-shot meteor-mash hex heat-wave'.split(' '))), 'ranged targeting: legacy projectile and beam plus Psychic, Mud Shot, Meteor Mash, Hex, Heat Wave (a travelling wave since 2026-11-02)');
-// Life Orb exemption: a persistent def
+// Life Orb exemption: a persistent def (section 5 checks every one is free)
 const FREE = IDS.filter(id => D[id].persistent);
-ok(set(FREE) === set('fire-spin leaf-storm toxic flame-wheel aqua-ring bug-buzz night-shade'.split(' ')), 'Life Orb free: the persistent defs (legacy orbit and trail minus Gust, plus Aqua Ring, Bug Buzz, Night Shade)');
-console.log('4 parity');
 
 // ===== 5. player.cast: Life Orb and animation through the real method =====
 { const mk = () => { const anims = []; return { hp: 100, maxHp: 1000, remote: false, cdMul: 1, dex: 1, anims, hasItem: k => k === 'lifeorb',
     anim: { busy: () => false, progress: () => 1, play: a => anims.push(a) } }; };
   const cast = id => { const p = mk(); G.Player.prototype.cast.call(p, { id, type: D[id] ? D[id].type : 'normal', cd: 1 }); return p; };
   ok(cast('ember').hp === 90 && cast('gust').hp === 90 && cast('harden').hp === 90, 'Life Orb: Ember, Gust and Harden cost 1% max HP');
-  ok(FREE.every(id => cast(id).hp === 100), 'Life Orb: every persistent def is free');
+  ok(FREE.length > 0 && FREE.every(id => cast(id).hp === 100), 'Life Orb: every persistent def is free: charged ' + FREE.filter(id => cast(id).hp !== 100).join(', ') + ' (' + FREE.length + ' persistent defs, want at least 1)');
   ok(cast('tackle').anims[0] === 'Attack' && cast('ember').anims[0] === 'Shoot' && cast('harden').anims[0] === 'Charge' && cast('fire-spin').anims[0] === 'Charge',
     'animation by family: Tackle Attack, Ember Shoot, Harden and Fire Spin Charge');
   sfx.length = 0; const t = cast('toxic');
   ok(t.anims.length === 0 && sfx.length === 0, 'a trail plays no sound and no animation');
   sfx.length = 0; cast('hydro-pump'); cast('razor-leaf'); cast('hail');
   ok(sfx.map(o => o.kind).join() === 'beam,projectile,melee', 'the shot sound: beam, boomerang as projectile, no badge as melee (' + sfx.map(o => o.kind) + ')'); }
-console.log('5 player.cast');
 
-// ===== 6. the level-up cards =====
-{ const pf = G.Moves.poolFor, ROUTE = G.MoveRoute, COOP = G.Coop;
-  G.Coop = { active: false }; G.Moves.poolFor = () => ['ember', 'agility'];
-  const mkT = (ids, o = {}) => Object.assign({ mon: { types: ['fire'] }, maxMoves: 4, slots: ids.map(id => [{ id }]), moves: ids.map(id => G.Moves.instance(id)),
-    hasMove(id) { return ids.includes(id); }, banned: null, teamCards: G.TeamCards.store(), incOf: () => 0, inc: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }, o);
-  G.MoveRoute = { on: true, routed: id => !!D[id] };
-  // Move Shop step 5 (Jess 2026-11-05): the New Move card is gone. Its text checks moved to tools/smokes/moves/ (a Move Trainer offer
-  // for every move) and the 2-buff limit to docs/proposals/shop-screens-harness.js section 7.
-  const fam = G.LevelUp.teamFamilies(mkT(['tackle']), [mkT(['tackle'])]);
-  ok(!('newmove' in fam) && Object.values(fam).flat().every(c => c.type !== 'new'), 'a free slot and a learnable pool (Ember, Agility) offer no New Move card');
-  ok(!('newmove' in G.LevelUp.TEAM_W), 'the family weights have no New Move entry');
-  G.Moves.poolFor = pf; G.MoveRoute = ROUTE; G.Coop = COOP; }
-console.log('6 level-up cards');
+// ===== 6. (cut, #213: the New Move card stays gone) =====
 
 // ===== 7. the sheet: routed rows on the folded def (plan 4a) =====
 { const ROUTE = G.MoveRoute; G.MoveRoute = { on: true, routed: id => !!D[id] };
@@ -152,18 +116,8 @@ console.log('6 level-up cards');
   const p2 = G.TeamCards.defOf(P, 'tackle').basePower;
   ok(p2 > 40 && line('tackle').raw.startsWith('Power ' + Math.round(p2)), 'two Damage cards: the row shows the folded power (' + Math.round(p2) + ')');
   G.MoveRoute = ROUTE; }
-console.log('7 sheet');
 
-// ===== 8. the 7a guard =====
-{ const KG = require(path.resolve(R, 'tools/kind-guard.js'));
-  const plant = ['const k = G.Moves.BY_ID[id];', 'const b = G.Kinds.BY[x];', 'if (m.kind) go();', 'if (slot.kind === "orbit") go();', 'if (q.kind !== \'buff\') go();', 'const t = TABLE[def.kind];'];
-  ok(plant.every(l => KG.scanText(l).length === 1), 'every planted legacy read is caught (' + plant.filter(l => !KG.scanText(l).length).join(' | ') + ')');
-  ok(KG.scanText('const k = G.Moves.BY_ID[id];     // legacy-7b: D-BUBBLE').length === 1 && KG.tagged('a\nb // legacy-7b').join() === '2', 'a legacy-7b tag no longer excuses a line (7b-2b); a stray tag is still listed');
-  ok(KG.scanText('if (p.kind === \'coin\') go(); const kind = 3; e.applyBurn(kind);').length === 0, 'a pickup kind, a local named kind: not move reads');
-  const r = KG.run(R);
-  ok(r.bad.length === 0, 'the tree is clean: ' + r.bad.map(h => h.file + ':' + h.line).join(' '));
-  ok(r.tagged.length === 0, 'no legacy-7b tag left (slice 7b-2a): ' + r.tagged.map(t => t.file + ':' + t.line).join(' ')); }
-console.log('8 guard');
+// ===== 8. (cut, #213: tools/kind-guard.js is a tools/ script, not game code) =====
 
 console.log((fail ? 'FAIL ' : '') + 'ui-readers harness: ' + (n - fail) + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

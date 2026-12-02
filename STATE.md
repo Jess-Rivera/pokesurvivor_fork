@@ -1,37 +1,36 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
+Last updated: 2026-12-02, work (Quick). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2).
 
 ## START HERE
-Quick, first session back (2 weeks away): read amazon-quick-catch-up.md after this file.
-#213 smoke rebuild, every old smoke migrated. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`:
-308 tests, all green in about 110 s (catch window border left as it is, Jess; the test measures the outer
-edge). The old runner and known-failures file are deleted. Left in #213: the
-harness and check.js review, the mutation pass, docs (Jess approved the ledger deletes). Menu keys need tapKey
-(lib/setup.js). Rules: decision 2026-12-01-213-smoke-tests-four-rules. Then #209 toasts. Untriaged: #183 #184 #185 #203.
+The #213 harness rewrites (about 60 docs/proposals files and their mutate files) are written but NOT run; they came
+from parallel Quick batches, 12 of them rewritten whole by hand. Before anything else at home:
+1. `npm run format`, then `node tools/check.js` (it now FAILS on lint errors and format drift).
+2. The riskiest harnesses first: boss-owner, team-cards, player-move-trace, player-entity, pokebox-copies, gym-leader,
+   leader-stats, status-sliceC, gyms-only, items-f1, item-batch1, status-sliceE1, shops, move-selfcast, leader-ai.
+3. Every docs/proposals/*-mutate.js: remove any mutant now MISSED (only a cut check caught it); refresh STALE ones.
+   Expect leader-ai "the Decider reads Info directly" and team "the lock is 4 s / 0 s", "the i-frames are 1 s".
+4. `node tools/run-smokes.js` (was 307 / 307 on the laptop before the rewrites).
+What each batch changed, and what it was least sure of: docs/AI Outputs/Issue-213/Harness rewrite reports.md. The
+verdicts and rulings: Check ledger.md in the same folder.
+
+## Then, to close #213
+Mutation pass plan; the `--failed` self-test; TEST-FIRST's old "file:// and http" line; the close comment (ledger
+deletes, lane count, bugs found); then the --no-ff merge into feature/126-ui-work-2 (Jess). Then #209 toasts.
 
 ## Watch
-- status-fx/enemy-status-places failed once in four full runs (freeze and trap drawn off their spot, sheets loaded).
-- Deletions waiting for Jess's review at the #213 close: the ledger's delete rows (leader overlay frame count and quiet
-  pause, Brock's gym run, two berry rules, all of smoke-move-review, 41 run-trace checks, 8 hud-overlay checks:
-  the dev HUD toggle, the kit-file overlap, and the opt-in --built index.html checks, proposed for tools/build.js;
-  2 pause-menu checks: the move list scroll-hide that never ran, the old Team sheet's class icons; 4 ui checks: the
-  old pause sheet twice, G.Debug.catchMath, the input-module wiring).
-- Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again.
-- The top bar's data-tip buttons are all hidden by css/bw-menu.css ("live in Settings").
-- Run trace (dev tool): a leader's move or a burn or poison tick faints with no attacker (none passed to hurt).
-- Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal,
-  Feebas Beauty; time lines (#101).
-- Friendship and fatigue changes show on no run-end screen until #181.
-- Taunt shows only its landing popup; no HUD chip for crit stages; old GymBrain gyms (3 to 8) ignore Taunt.
-- gym-leader-mutate "melee cushion is off for a leader" is stale. pokebox-copies-mutate has 3 STALE obtain mutations.
-- Starting moves act only with #150. Gen 8 and 9 learnsets look thin (imported moves are Gen 1 to 6).
-- Run 3 (52 min, 8 gyms): 12,407 PokeCoins; Silver piles up (feeds #131); fire moves did 88% of damage.
+- team-harness still pins SWAP_LOCK 5 and SWAP_IFRAME 0.5 (the retune decision's own example): fix it.
+- player-move-trace lost its golden replay: 11 movement rules (push, stun, confusion, daze, dodge, ice glide...) and
+  player-entity's takeSlotInput and shakeStep have no check now (#110).
+- gym/misty-win took 9.0 s on the laptop (limit 10 s). weather-end-clear-sky still reads from Node and pins card
+  timings (left as is, Jess).
+- Re-Do revives with a bare `invuln = 2` in player.js (no named constant).
+- immovable is "no knockback, no push" but EnemyMgr.separate ignores it (Elites get pushed): maybe an issue.
+- Still stubbed: Ninjask, Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal, Feebas.
 
 ## Open owner decisions
-- #174 shiny catches. #164 sidegrades (own grilling); #165 open items.
-  Type-to-material map and shop price (#163), "last Elite Four beaten" wording.
-- #131 (Silver bonuses, shops 2 to 4 check), #49, #107, #86, #99, #93, #60. Tooltip pin and close icons (#158); #156.
+#174 shiny catches; #164 sidegrades; #165; #163 type-to-material map and shop price; "last Elite Four beaten"
+wording; #131, #49, #107, #86, #99, #93, #60; #158 pin and close icons; #156.
 
-Rules: CLAUDE.md.
+Rules: CLAUDE.md. Tests: decision 2026-12-02-213-the-retune-test.

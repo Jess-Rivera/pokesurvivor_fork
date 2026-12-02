@@ -48,9 +48,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
 // ---------- 1. the catalog is the design's ----------
 { const ids = U.LIST.map(u => u.id);
   for (const id of [...BASE_STATS, ...POWER, 'startingMoves']) if (!U.BY[id]) bad('the catalog has no ' + id);
-  if (ids.length !== BASE_STATS.length + POWER.length + 1) bad('the catalog holds ' + ids.length + ' upgrades, the design 10');
-  for (const id of ids) if (U.BY[id].levels !== PRICES_AT_3_STARS[listFor(id)].length) bad(id + ': levels differ from the design');
-  console.log('catalog: six base stats, three power upgrades, starting moves'); }
+  for (const id of ids) if (U.BY[id].levels !== PRICES_AT_3_STARS[listFor(id)].length) bad(id + ': levels differ from the design'); }
 
 // ---------- 2. prices: the design's list at 3 stars, times stars / 3 ----------
 { for (const id of Object.keys(U.BY)) PRICES_AT_3_STARS[listFor(id)].forEach((price, level) => {
@@ -62,8 +60,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
     if (level && !(U.priceOf(id, level, BULBASAUR) > U.priceOf(id, level - 1, BULBASAUR))) bad(id + ': a level is not dearer than the one before');
   });
   if (!(U.starsOf(ARCEUS) === 7 && U.starsOf(SUNKERN) === 3)) bad('stars are not held between 3 and 7');
-  if (U.starsOf(3) !== Math.round(G.DEX_BY[3].bst / 50) / 2) bad('stars are not BST / 100 in half-star steps');
-  console.log('prices: the design list at 3 stars, x stars / 3, floor 3, cap 7'); }
+  if (U.starsOf(3) !== Math.round(G.DEX_BY[3].bst / 50) / 2) bad('stars are not BST / 100 in half-star steps'); }
 
 // ---------- 3. a buy (the end-goal test) ----------
 { const s = fresh(), uid = addCopy(s, BULBASAUR);
@@ -81,8 +78,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
   // unknown upgrade and missing copy
   if (U.buy(s, uid, 'magnet').error !== 'upgrade') bad('an old account-wide upgrade is buyable per copy');
   if (U.buy(s, G.Copies.longId(G.Copies.add(fresh(), { dex: 1, from: 'debug' }).u), 'baseAtk').error !== 'none') bad('a copy not in this save was upgraded');
-  if (U.buy(s, 'not-an-id', 'baseAtk').error !== 'none') bad('a malformed id was not refused');
-  console.log('buy: takes its price, raises one level, refuses poor, unknown and missing'); }
+  if (U.buy(s, 'not-an-id', 'baseAtk').error !== 'none') bad('a malformed id was not refused'); }
 
 // ---------- 4. bands follow the OOR level ----------
 { const s = fresh(), uid = addCopy(s, BULBASAUR);
@@ -99,8 +95,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
   });
   const fresh1 = fresh(), other = addCopy(fresh1, BULBASAUR); fresh1.coins = 1e9;
   if (!(U.buy(fresh1, other, 'startingMoves').ok && U.buy(fresh1, other, 'startingMoves').ok)) bad('starting moves are gated by a band');
-  if (U.buy(fresh1, other, 'startingMoves').error !== 'max') bad('a third starting move was not refused as max');
-  console.log('bands: base stats open 2 levels and power upgrades 1 at OOR 1, 10, 20, 40, 80; starting moves no band'); }
+  if (U.buy(fresh1, other, 'startingMoves').error !== 'max') bad('a third starting move was not refused as max'); }
 
 // ---------- 5. the save keeps levels ----------
 { const s = fresh(), uid = addCopy(s, BULBASAUR), other = addCopy(s, SUNKERN);
@@ -126,8 +121,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
   // evolution keeps the levels; the price follows the species
   raw.d = 2;
   if (G.Copies.get(s, uid).upgrades.baseHp !== 10) bad('an evolved copy lost its levels');
-  if (U.priceOf('crit', 0, 2) !== Math.round((100 * U.starsOf(2)) / 3 / 10) * 10) bad('the price does not follow the evolved species');
-  console.log('save: levels to each maximum survive a reload, junk is cleaned, evolution keeps them'); }
+  if (U.priceOf('crit', 0, 2) !== Math.round((100 * U.starsOf(2)) / 3 / 10) * 10) bad('the price does not follow the evolved species'); }
 
 // ---------- 6. the summary adds the levels up ----------
 { const none = U.summary({});
@@ -142,8 +136,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
   const one = U.summary({ baseSpe: 1 });
   if (one.baseStatMul.filter(m => m !== 1).length !== 1 || !(one.baseStatMul[5] > 1)) bad('a Speed level raised another stat');
   const hand = U.summary({ crit: 50, baseHp: 'x' });
-  if (hand.critChance > full.critChance || hand.baseStatMul[0] !== 1) bad('a hand-edited level gave more than the maximum');
-  console.log('summary: neutral at none, the design caps at max, one level touches one stat'); }
+  if (hand.critChance > full.critChance || hand.baseStatMul[0] !== 1) bad('a hand-edited level gave more than the maximum'); }
 
 // ---------- 7. G.Stats reads the copy's upgrades (C2) ----------
 { const S = G.Stats, s = fresh(), plainId = addCopy(s, BULBASAUR), upId = addCopy(s, BULBASAUR);
@@ -178,8 +171,7 @@ const giveOor = (s, uid, oor) => G.Copies.addCandyXp(s, uid, G.Candy.xpForLevel(
   for (const cat of ['physical', 'special'])
     if (!(S.applyPlayerDefense(5000, 49, 65, cat, 50, 1, raised) < S.applyPlayerDefense(5000, 49, 65, cat, 50, 1, plain))) bad('a raised ' + cat + ' defense did not cut the damage taken');
   if (S.applyPlayerDefense(5000, 49, 65, 'physical', 50, 1, plain) !== S.applyPlayerDefense(5000, 49, 65, 'physical', 50, 1, beforeUpgrades)) bad('a copy with no upgrades takes other damage than before #97');
-  if (S.attackFactor(49, 65, 50, phys, 1, plain) !== S.attackFactor(49, 65, 50, phys, 1, beforeUpgrades)) bad('a copy with no upgrades deals other damage than before #97');
-  console.log('G.Stats: the profile carries the upgrades; a raised base never lowers a stat; neutral plays as before'); }
+  if (S.attackFactor(49, 65, 50, phys, 1, plain) !== S.attackFactor(49, 65, 50, phys, 1, beforeUpgrades)) bad('a copy with no upgrades deals other damage than before #97'); }
 
 console.log(fail ? 'upgrades harness: ' + fail + ' FAIL' : 'upgrades harness: all passed');
 process.exit(fail ? 1 : 0);

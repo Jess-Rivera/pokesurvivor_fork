@@ -396,3 +396,15 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   green. Jess approved the ledger deletes.
 - Wrote amazon-quick-catch-up.md (the 2026-11-22 to 12-01 work and #213 in detail) for Quick's next session; STATE and
   TODO point to it. Stopped at: #213's harness and check.js review, next session on Quick.
+
+## 2026-12-02 (work, Quick): #213 review, laptop timing fixes, the retune test, harness rewrites
+- Reviewed check.js and all 74 harnesses against the four rules (ledger). Fixed two checks that could not fail
+  (move-riders String Shot sat behind a comment; status-sliceE1 rebind). KNOWN_STALE removed.
+- Laptop (weak AMD GPU, 4 lanes) turned timing tests red: status-fx, shake-off-bar, moves-popup-rows, the team swap
+  tests, pause opening and closing, weather-change, ask-answered-no now wait on the game, not wall time. 307 / 307.
+- Decided (Jess): looks run on the home machine only (tools/cache/smokes-machine.json); the retune test (relations
+  first, never a number a retune would change). Engineering calls on the 20 review questions are in the ledger.
+- check.js: lint errors and format drift now fail; dropped move_parity, gym_colors, library_doc_colours, dashboard.
+  Deleted catchup, hooks, debug-movechecker harnesses. Applied rewrites to about 60 harnesses (about 110 mutants cut).
+- NOT RUN: the harness rewrites and the last check.js edit. No js/ game code changed all session.
+  Stopped at: run check.js, the risky harnesses and every mutate file (STATE START HERE).

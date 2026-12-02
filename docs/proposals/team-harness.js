@@ -1,6 +1,6 @@
 // G.Team offline checks (Node only), entity model slice 2. Usage from the repo root:  node docs/proposals/team-harness.js
 // Under test: js/systems/team.js (members, active member, swap lock, swap and faint rules, shared stores, unspent links, bench
-// ticking), the Player.bonds accessor in js/entities/player.js, and as text the wiring in js/game.js, dev.html and js/main.js.
+// ticking) and the Player.bonds accessor in js/entities/player.js.
 // Plan: docs/proposals/host-model-plan.md slice 2; map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 2 - Team Module.txt.
 // Fighters are plain fakes with only the fields the Team touches. Expected values are worked out by hand from the plan and the
 // pre-slice game.js (5 s lock, 0.5 s i-frames, lowest living slot on a faint), never copied from output.
@@ -13,9 +13,6 @@ const R = path.resolve(__dirname, '..', '..');
 const SRC = {
   'js/systems/team.js': 'TM_TEAM',
   'js/entities/player.js': 'TM_PLAYER',
-  'js/game.js': 'TM_GAME',
-  'dev.html': 'TM_DEV',
-  'js/main.js': 'TM_MAIN',
 };
 const read = (p) => fs.readFileSync(process.env[SRC[p]] || path.join(R, p), 'utf8');
 const load = (p) => vm.runInThisContext(read(p), { filename: p });
@@ -244,42 +241,7 @@ ok(G.Team.SWAP_IFRAME === 0.5, 'the swap i-frames are 0.5 s (' + G.Team.SWAP_IFR
   ok(seen.length === 1, 'bench: a member is reported fainted once');
 }
 
-// 10. the wiring (text): game.js uses the Team, dev.html and main.js load it
-{
-  const g = read('js/game.js');
-  const body = (name) => {
-    const a = g.indexOf(name);
-    return a < 0 ? '' : g.slice(a, g.indexOf('\n  }\n', a));
-  };
-  ok(/runTeam = G\.Team\.create\(roster, carryRun\);\s*pl = runTeam\.active;/.test(body('function startRun(')), 'startRun builds the Team from the roster');
-  ok(!/f\.(stgTeam|teamCards|runItems|dodges|berries) = /.test(body('function startRun(')), 'startRun no longer links the stores by hand');
-  const carry = body('function carryRun(');
-  ok(['level', 'xp', 'xpNext', 'kills', 'bosses', 'coins'].every((k) => carry.includes('to.' + k + ' = from.' + k + ';')), 'carryRun copies the run progress');
-  ok(carry.length > 50 && !/bonds/.test(carry.replace(/\/\*[\s\S]*?\*\//g, '')), 'carryRun does not copy links');
-  ok(/function takeField\(/.test(g) === false && !/\bswapLock\b|\bactiveIdx\b(?!\s*[:)])|SWAP_LOCK =|SWAP_IFRAME =/.test(g.replace(/runTeam\.activeIdx/g, '')), 'game.js keeps no team state of its own');
-  ok(/runTeam\.canSwap\(i, state === 'playing'\)/.test(body('function swapTo(')), 'swapTo asks the Team');
-  ok(/if \(why !== 'ok'\) return false;\s*field\(i, 'swap'\);/.test(body('function swapTo(')), 'swapTo swaps through field, only on ok');
-  ok(/field\(runTeam\.nextOnFaint\(\), 'in'\)/.test(g), 'a faint sends in the Team choice and clears the lock');
-  ok(/const reviveIdx = runTeam\.activeIdx;[\s\S]{0,200}field\(reviveIdx, 'in'\)/.test(g), 'Re-Do resumes on the last to faint');
-  ok(/runTeam\.tickLock\(dt\);\s*handleSwap\(\);/.test(g), 'the lock ticks right before the swap keys, as before');
-  ok(/pl\.update\(dt\);[\s\S]{0,200}runTeam\.benchTick\(dt, /.test(g), 'the bench ticks right after the active member');
-  ok(/fainted on the bench!/.test(g), 'the bench faint toast stays in game.js');
-  const fld = body('function field(');
-  ok(/pl = runTeam\.active;/.test(fld) && /G\.Sprites\.preload\(\[pl\.dex\]/.test(fld), 'field sets pl from the Team and preloads');
-  ok((g.match(/\bpl = runTeam\.active;/g) || []).length === 2, 'pl follows the Team in exactly two places (startRun, field)');
-  ok(/get swapMax\(\) \{\s*return G\.Team\.SWAP_LOCK;/.test(g), 'G.Game.swapMax reads the Team lock length');
-  ok(/get swapCooldown\(\) \{\s*return runTeam \? runTeam\.lock : 0;/.test(g), 'G.Game.swapCooldown reads the Team lock');
-  ok(/get activeIndex\(\) \{\s*return runTeam \? runTeam\.activeIdx : 0;/.test(g), 'G.Game.activeIndex reads the Team');
-  const t = read('js/systems/team.js').replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
-  ok(!/G\.(Audio|Camera|FX|UI|Input|Spawner|Sprites)\b|dmgText|toast/.test(t), 'team.js has no sound, camera, text or input');
-  const d = read('dev.html'),
-    at = (s) => d.indexOf('src="' + s + '"');
-  const b = d.indexOf('<!-- scripts:begin -->'),
-    e = d.indexOf('<!-- scripts:end -->'),
-    s = at('js/systems/team.js');
-  ok(s > b && s < e && at('js/systems/status.js') < s && s < at('js/game.js'), 'dev.html loads team.js in the build block, after status.js, before game.js');
-  ok(/'Stages',\s*'Team',/.test(read('js/main.js')), 'the NEED array lists Team');
-}
+// 10. the wiring (text): cut in #213 (source greps of how files are connected; the smoke tools/smoke-team.js drives the real game)
 
 console.log(fail ? 'team harness: ' + fail + ' of ' + n + ' checks FAILED' : 'team harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

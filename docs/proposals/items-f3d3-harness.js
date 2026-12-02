@@ -17,7 +17,6 @@ const I = G.Items;
 if (I.TEAM_ITEM_PRICE !== 100000) bad('team item price ' + I.TEAM_ITEM_PRICE);
 if (I.slotPrice(2) !== 9000 || I.slotPrice(3) !== 23000 || I.slotPrice(4) !== 60000) bad('slot prices');
 if (I.slotPrice(1) !== null || I.slotPrice(5) !== null) bad('slot 1 is free and 5 does not exist');
-console.log('1 prices: items 100000, slots 9000 / 23000 / 60000');
 
 // 2. buyTeamItem
 {
@@ -32,7 +31,6 @@ console.log('1 prices: items 100000, slots 9000 / 23000 / 60000');
   r = I.buyTeamItem(s, 'nope'); if (r.ok || r.error !== 'unknown') bad('unknown id');
   r = I.buyTeamItem(null, 'redo'); if (r.ok) bad('null save');
   const bare = { coins: 100000 }; r = I.buyTeamItem(bare, 'firestone'); if (!r.ok || !bare.teamItems.firestone) bad('should work on a save with no teamItems yet');
-  console.log('2 buyTeamItem: poor / exact / owned / unknown / bare save');
 }
 
 // 3. buySlot
@@ -53,7 +51,6 @@ console.log('1 prices: items 100000, slots 9000 / 23000 / 60000');
   if (s.teamLoadout.length !== 2) bad('after buying slot 2 the loadout may hold 2');
   s = { coins: 1e6, runSlots: 4 }; if (I.buySlot(s).error !== 'max') bad('already at max');
   s = { coins: 1e6, runSlots: 99 }; if (I.runSlots(s) !== 4 || I.buySlot(s).ok) bad('a hand-edited runSlots must clamp to 4');
-  console.log('3 buySlot: 2 -> 3 -> 4 in order, exact charges, max, poor leaves the save untouched, loadout cap follows');
 }
 
 // 4. buyBerrySlot (#96, js/data/ground-items.js): the berry pocket's slots are bought in order at the team item slot
@@ -69,7 +66,6 @@ vm.runInThisContext(fs.readFileSync(R + '/js/data/ground-items.js', 'utf8'), { f
   s = { coins: 100, berrySlots: 2 }; const r = Gr.buyBerrySlot(s);
   if (r.ok || r.error !== 'poor' || s.coins !== 100 || s.berrySlots !== 2) bad('poor berry slot purchase must change nothing');
   s = { coins: 9000 }; if (!Gr.buyBerrySlot(s).ok || s.coins !== 0 || s.berrySlots !== 2) bad('an old save (no berrySlots) buys slot 2 at 9000');
-  console.log('4 buyBerrySlot: 2 -> 3 -> 4 in order at 9000 / 23000 / 60000, max, poor leaves the save untouched');
 }
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASS');

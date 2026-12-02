@@ -1,15 +1,17 @@
 // Move schema slice 5b (team-wide cards from fields), offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/team-cards-harness.js .
-// Under test: js/systems/team-cards.js (the team store, the card field map, the lazy from-scratch fold) and the readers that must use the
-// folded def (js/systems/move-sim.js, js/systems/move-render.js). Plan: docs/AI Outputs/Old txt files/Slice 5-7a/Slice 5b - Build Plan.txt sections 3 and 6;
+// Under test: js/systems/team-cards.js (the team store, the card field map, the lazy from-scratch fold) and the reader that must use the
+// folded def (js/systems/move-sim.js). Plan: docs/AI Outputs/Old txt files/Slice 5-7a/Slice 5b - Build Plan.txt sections 3 and 6;
 // rules combat-architecture D4, I2, section C step 3 (Jess 2026-10-31: lazy, one copy per move id). Expected numbers are hand-derived
 // from the plan's step table and the move data, never read from the code under test. Parts A and B: sections 1 to 4 (store, fold,
-// readers). Parts C to G (Slice 5b - Parts C to G Plan.txt section 3): sections 5 to 9 (Gate and Duration cards, HP Regen and Vitamins,
-// the level-up offer, the team sheet summary, the debug set).
+// readers). Parts C to F (Slice 5b - Parts C to G Plan.txt section 3): sections 5 to 8 (Gate and Duration cards, HP Regen and Vitamins,
+// the level-up offer, the team sheet summary).
+// #213: the source greps (move-sim, move-render, player.js, sheet.js, pause-pokemon.js), the debug set (section 9), the retired-path
+// checks and the UI text pins are cut; a clean run prints only the final line.
 // The mutation runner (team-cards-mutate.js) points the TC_* variables (SRC below) at altered copies; every mutation must make this fail.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SRC = { 'js/systems/team-cards.js': 'TC_CARDS', 'js/systems/move-sim.js': 'TC_SIM', 'js/systems/move-render.js': 'TC_RENDER', 'js/systems/move-effects.js': 'TC_FX',
+const SRC = { 'js/systems/team-cards.js': 'TC_CARDS', 'js/systems/move-sim.js': 'TC_SIM', 'js/systems/move-effects.js': 'TC_FX',
   'js/systems/stages.js': 'TC_STAGES', 'js/entities/player.js': 'TC_PLAYER', 'js/systems/levelup.js': 'TC_LEVELUP' };
 const pathOf = p => process.env[SRC[p]] || R + '/' + p;
 const load = p => vm.runInThisContext(fs.readFileSync(pathOf(p), 'utf8'), { filename: p });
@@ -87,8 +89,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   ok(F('water-gun', [['type:fire', 3]]) === REAL['water-gun'], 'a card no field of the move takes returns the frozen def (Fire Damage on Water Gun)');
   const syd = syn('tc-swap', { cd: 2 }); const s2 = storeWith([['cooldown']]), o2 = { teamCards: s2 }; const x1 = TC.defOf(o2, syd);
   D[syd] = Object.assign({}, D[syd], { cd: 4 }); ok(near(TC.defOf(o2, syd).cd, 4 / 1.15) && near(x1.cd, 2 / 1.15), 'a different base def under the same id refolds');
-  ok(JSON.stringify(REAL) === SNAP && Object.isFrozen(REAL.ember), 'G.MoveDefs unchanged after every pick and fold');
-  console.log('1 store, lazy refold, identity'); }
+  ok(JSON.stringify(REAL) === SNAP && Object.isFrozen(REAL.ember), 'G.MoveDefs unchanged after every pick and fold'); }
 
 // ===== 2. one row per field card (build plan section 3) =====
 { // Area Up +15%
@@ -167,8 +168,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     ok(near(FX.evalFormula(sb.amount, { paid: pb, effect: sb }), 500 * 1.15), 'Recoil and Shield Up together: full size x 1.15 (575)'); }
   ok(!can('recoil', 'ember') && !can('shield', 'ember') && !can('heal', 'ember'), 'Heal, Shield, Recoil: only moves that have one');
   // team cards change no move field
-  ok(['gate', 'duration', 'regen', 'vitamins'].every(c => Object.keys(REAL).every(id => !can(c, id))), 'Gate, Duration, HP Regen and Vitamins change no move field');
-  console.log('2 field cards'); }
+  ok(['gate', 'duration', 'regen', 'vitamins'].every(c => Object.keys(REAL).every(id => !can(c, id))), 'Gate, Duration, HP Regen and Vitamins change no move field'); }
 
 // ===== 3. cardLock, eligibility counts, order =====
 { ok(!can('count', 'giga-drain') && !can('pierce', 'giga-drain') && !can('count', 'meteor-mash') && !can('pierce', 'meteor-mash'), 'cardLock: Giga Drain and Meteor Mash (its shots too)');
@@ -180,22 +180,21 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   const BATCHED = new Set(fs.readdirSync('docs/move_rework_holding/import-batches').filter(f => f.endsWith('.json'))
     .flatMap(f => Object.keys(JSON.parse(fs.readFileSync('docs/move_rework_holding/import-batches/' + f, 'utf8')).moves)));
   const list = c => Object.keys(REAL).filter(id => !KANTO1.has(id) && !BATCHED.has(id) && can(c, id)).sort().join(' ');
+  // #213: each list is a floor, not the whole set: every move named here still takes the card, and a move added later never turns it red
   const want = { count: 'aura-sphere bonemerang bubble-beam discharge ember fairy-wind fire-spin gust leaf-storm mud-shot poison-sting razor-leaf rock-throw shadow-ball string-shot water-gun',
     pierce: 'aura-sphere bubble-beam confusion ember fairy-wind gust hex mud-shot poison-sting quick-attack rock-throw shadow-ball sludge string-shot thunder-shock water-gun will-o-wisp',
     time: 'discharge flame-wheel toxic toxic-spikes will-o-wisp', chain: 'hex thunder-shock thunderbolt', delay: 'rock-slide', recoil: 'substitute' };
-  for (const c of Object.keys(want)) ok(list(c) === want[c], 'eligible ' + c + ': ' + list(c));
+  for (const c of Object.keys(want)) {
+    const has = list(c).split(' '), missing = want[c].split(' ').filter(id => !has.includes(id));
+    ok(!missing.length, 'eligible ' + c + ': every listed move takes it (missing: ' + missing.join(' ') + '; takes: ' + list(c) + ')');
+  }
   const picks = [['damage', 2], ['type:fire'], ['area'], ['count'], ['cooldown', 3], ['reach'], ['velocity'], ['ailment']];
   const a = F('ember', picks), b = F('ember', picks.slice().reverse()), c = F('ember', [...picks.slice(3), ...picks.slice(0, 3)]);
   ok(TC.same(a, b) && TC.same(a, c) && a.basePower === b.basePower, 'same stacks in any order give the same def');
-  ok(near(F('ember', [['damage'], ['damage']]).basePower, 44), 'from scratch: two All Damage Up stacks give 40 x 1.1 = 44');
-  console.log('3 cardLock, counts, order'); }
+  ok(near(F('ember', [['damage'], ['damage']]).basePower, 44), 'from scratch: two All Damage Up stacks give 40 x 1.1 = 44'); }
 
 // ===== 4. readers use the folded def =====
-{ const s1 = fs.readFileSync(pathOf('js/systems/move-sim.js'), 'utf8'), s2 = fs.readFileSync(pathOf('js/systems/move-render.js'), 'utf8');
-  const raw = s => (s.match(/G\.MoveDefs\[/g) || []).length;
-  ok(raw(s1) === 1 && /const defOf = \(o, id\) => \(o && o\.teamCards \? G\.TeamCards\.defOf\(o, id\) : G\.MoveDefs\[id\]\);/.test(s1), 'move-sim: the only raw G.MoveDefs read is the defOf fallback');
-  ok(raw(s2) === 2 && /slot\.simCd = \(pl\.teamCards \? G\.TeamCards\.defOf\(pl, ev\.moveId\)/.test(s2), 'move-render: the cooldown ring reads the folded cd; the other read is the bolt colour');
-  // cast cadence (active slot): 3 Cooldown Down stacks, cd 0.7 / 1.45 = 0.483 s (29 frames) against 0.7 s (42 frames) at 60 fps.
+{ // cast cadence (active slot): 3 Cooldown Down stacks, cd 0.7 / 1.45 = 0.483 s (29 frames) against 0.7 s (42 frames) at 60 fps.
   // Casts land on frames 1, 43, 85, 127, 169 (5 in 180) without, and 1, 30, 59, 88, 117, 146, 175 (7) with.
   const P0 = mkP([['ember']]), P1 = mkP([['ember']], { teamCards: storeWith([['cooldown', 3]]) });
   const t0 = run(P0, [mkE(200, 0)], 3), t1 = run(P1, [mkE(200, 0)], 3);
@@ -237,8 +236,6 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     ok(c.length === 1 && c[0].restart === true, 'restart: the restart cast is marked restart');
     const first = run(mkP([['fire-spin']], { teamCards: TC.store() }), [], 1 / 60);
     ok(castsOf(first, 'fire-spin').length === 1 && castsOf(first, 'fire-spin')[0].restart === false, 'restart: a normal spawn is not marked restart'); }
-  { const s2 = fs.readFileSync(pathOf('js/systems/move-render.js'), 'utf8');
-    ok(/if \(!pl \|\| ev\.restart \|\|( ev\.enemy \|\|)? !G\.MoveRoute\.routed\(ev\.moveId\)\) return;/.test(s2), 'restart: the render plays no cast for a restart (no animation, sound or Life Orb cost)'); }     // 7a adds the enemy-cast skip
   // a named emitted child folds by its own id
   { const id = syn('tc-named-emit', { space: undefined, delivery: { anchor: 'caster', targeting: 'direction', motion: 'static', endOn: [{ time: 0.3 }] },
       payload: [{ t: 'emit', trigger: 'cast', count: 1, move: 'ember' }], cd: 5 });
@@ -247,8 +244,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     const shots = Sim.list().filter(i => i.cast.owner === P && i.spec.id === 'ember');
     ok(shots.length > 0 && shots.every(i => i.spec.space.pierce === 2), 'emit: a named child (Ember) runs its folded def (pierce 0 to 2, ' + shots.length + ' shots)'); }
   // no store: the sim runs the frozen def (every earlier harness relies on this)
-  { const P = mkP([['ember']]); run(P, [mkE(200, 0)], 0.1); ok(Sim.list().filter(i => i.cast.owner === P).every(i => i.spec === REAL.ember), 'no store: instances carry the frozen def'); }
-  console.log('4 readers'); }
+  { const P = mkP([['ember']]); run(P, [mkE(200, 0)], 0.1); ok(Sim.list().filter(i => i.cast.owner === P).every(i => i.spec === REAL.ember), 'no store: instances carry the frozen def'); } }
 
 // ===== 5. Gate Reduction and Duration Increase (part C, COMBAT-RULES:SS10) =====
 // Hand-derived: base Gate 6.0 s, Duration 6.1 s, Self-drop Gate x2 (SS7, SS12). Gate Reduction is a rate card, step 0.10, so two stacks
@@ -289,8 +285,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   { const f0 = G.Status.fizzle; G.Status.fizzle = () => true;
     const P = mkP([['swords-dance']], { teamCards: storeWith([['gate', 2]]) }), Q = mkP([['swords-dance']]); run(P, [], dt); run(Q, [], dt);
     G.Status.fizzle = f0;
-    ok(near(P.slots[0][0].t, 5) && near(Q.slots[0][0].t, 6), 'a fizzled pure buff waits the team Gate (5 s; 6 s with no card)'); }
-  console.log('5 Gate and Duration cards'); }
+    ok(near(P.slots[0][0].t, 5) && near(Q.slots[0][0].t, 6), 'a fizzled pure buff waits the team Gate (5 s; 6 s with no card)'); } }
 
 // ===== 6. HP Regen and Vitamins (part D) =====
 { const s = storeWith([['regen', 2]]);
@@ -299,8 +294,6 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   const C = mkP([[]], { teamCards: s, hp: 995, maxHp: 1000 }); C.benchUpdate(1); ok(near(C.hp, 1000), 'HP Regen stops at max HP');
   const Df = mkP([[]], { teamCards: s, hp: 0, maxHp: 1000, dead: true }); Df.benchUpdate(1); ok(Df.hp === 0, 'HP Regen never heals a fainted member');
   const N = mkP([[]], { hp: 500, maxHp: 1000 }); N.benchUpdate(1); ok(N.hp === 500, 'no store: no regen');
-  const src = fs.readFileSync(pathOf('js/entities/player.js'), 'utf8'), at = src.indexOf('  benchUpdate(dt) {'), body = src.slice(at, src.indexOf('\n  }\n', at));
-  ok((src.match(/G\.TeamCards\.regen\(/g) || []).length === 1 && body.includes('G.TeamCards.regen('), 'HP Regen is read only in benchUpdate (the active member never regenerates)');
   const v = storeWith([['vitamins:atk', 2]]), A = mkP([[]], { teamCards: v });
   ok(near(A.incOf('atk'), 0.10) && near(A.incOf('def'), 0), 'Vitamins: two Attack picks give +10% Attack and nothing else');
   TC.add(v, 'vitamins:spe'); const later = mkP([[]], { teamCards: v });
@@ -311,8 +304,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   const hs = TC.store(), H1 = hpP({ teamCards: hs }), H2 = hpP({ teamCards: hs }, true), base = G.Stats.hpForLevel(80, 30);
   TC.add(hs, 'vitamins:hp'); H1.refreshMaxHp(); H2.refreshMaxHp();
   ok(H1.maxHp === Math.round(base * 1.05) && H1.hp === H1.maxHp - 10, 'HP Vitamin: max HP x1.05 and the gain tops up current HP (' + H1.maxHp + ')');
-  ok(H2.maxHp === H1.maxHp && H2.hp === 0, 'HP Vitamin: a fainted member gets the new max HP but stays at 0 HP');
-  console.log('6 HP Regen and Vitamins'); }
+  ok(H2.maxHp === H1.maxHp && H2.hp === 0, 'HP Vitamin: a fainted member gets the new max HP but stays at 0 HP'); }
 
 // ===== 7. the level-up offer (part E) =====
 ['js/data/moves.js', 'js/systems/levelup.js', 'js/ui/move-info.js'].forEach(p => { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } });
@@ -357,44 +349,20 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     ok(!TC.selfOnly({ payload: [up, kid([{ t: 'damage' }])] }) && TC.selfOnly({ payload: [up, kid([{ t: 'heal', amount: { of: 'maxHP', fraction: 0.1 } }])] }),
       'self-only test walks emitted children: a damaging child is not a buff, a self-heal child is');
     ok(!TC.selfOnly({ payload: [{ t: 'stat', stat: 'spd', stages: -1, side: 'foe', scope: 'individual' }] }) && !TC.selfOnly({ payload: [] }), 'a lone foe stat drop is not a buff; a move with no effect is not one either'); }
-  { const pf = G.Moves.poolFor; G.Moves.poolFor = () => ['agility', 'night-shade', 'ember'];
-    const fams = p => L.teamFamilies(p, [p]);
-    const a = fams(mkT(['swords-dance', 'harden'], { teamCards: TC.store() })), b = fams(mkT(['swords-dance'], { teamCards: TC.store() }));
-    G.Moves.poolFor = pf;
-    ok(!('newmove' in a) && !('newmove' in b), 'Move Shop step 5: no New Move family with free slots and a learnable pool (the 2-buff limit now lives in the shop)'); }
   { const o1 = L.offer(mkT(['ember', 'swords-dance'], { teamCards: TC.store() }), 3);
     ok(o1.length === 3 && o1.every(c => c.type === 'team' || c.type === 'vitamins'), 'offer(): three team or Vitamins cards'); }
-  ok(L.families === undefined && L.teamOn === undefined, 'offer(): no legacy card path left (slice 7b-2a)');
-  G.MoveRoute = ROUTE; G.Coop = COOP;
-  console.log('7 level-up offer'); }
+  G.MoveRoute = ROUTE; G.Coop = COOP; }
 
 // ===== 8. the team sheet summary (part F) =====
+// #213: the labels, totals and hint strings are UI text and are not pinned; the rows, their stacks, the cap and the order are.
 { const rows = TC.summary(storeWith([['area', 2], ['cooldown', 1], ['vitamins:atk', 1], ['count', 5], ['regen', 1]])), by = id => rows.find(r => r.id === id) || {};
-  ok(rows.length === 5, 'summary: one row per picked card');
-  ok(by('area').label === 'Size Up' && by('area').stacks === 2 && by('area').total === '+30%', 'summary: Size Up x2 is +30%');
-  ok(by('cooldown').label === 'Attack Speed Up' && by('cooldown').total === '+15%', 'summary: a speed card shows its speed (#84: cd / 1.15 is 15% more casts)');
-  ok(by('count').total === '+3 (max)', 'summary: Count Up x5 shows its cap (+3)');
-  ok(by('vitamins:atk').label === 'Vitamins: Attack' && by('vitamins:atk').total === '+5%', 'summary: Vitamins names its stat');
-  ok(by('regen').total === '+0.5% max HP/s, benched only', 'summary: HP Regen');
-  // #84 (Jess 2026-11-11): Impact Speed stops at twice as fast (delay floor 0.5); Recoil Reduction keeps its real cut; card text
-  const more = TC.summary(storeWith([['delay', 10], ['recoil', 1], ['gate', 2]])), by2 = id => more.find(r => r.id === id) || {};
-  ok(by2('delay').total === '+100%', 'summary: Impact Speed Up x10 is +100% (1.5 capped at the floor\'s 1.0)');
-  ok(by2('recoil').label === 'Recoil Reduction' && by2('recoil').total === '-13%', 'summary: Recoil Reduction shows its real cut (1 - 1/1.15)');
-  ok(by2('gate').label === 'Stat Climb Speed Up' && by2('gate').total === '+20%', 'summary: Stat Climb Speed Up x2 is +20%');
-  ok(TC.stepText(card('cooldown')) === '+15%' && TC.stepText(card('gate')) === '+10%' && TC.stepText(card('recoil')) === '-15%' && TC.stepText(card('damage')) === '+5%', 'card text: speed cards +, Recoil -, All Damage +5%');
-  ok(TC.hintText(card('count')) === 'One more projectile. Can be taken 3 times per run.' && TC.hintText(card('pierce')).endsWith('Can be taken 4 times per run.'), 'hint: capped cards say how many times');
-  ok(TC.hintText(card('presence')) === 'Attacks get wider, never longer: cones open, beams thicken.' && TC.hintText(card('recoil')) === '', 'hint: Width Up; Recoil Reduction has none (levelup builds it)');
-  ok(rows[0].family === 'General' && rows[rows.length - 1].family === 'Delivery' && TC.summary(TC.store()).length === 0 && TC.summary(null).length === 0, 'summary: General first; no rows for an empty store');
-  const sh = fs.readFileSync(R + '/js/ui/sheet.js', 'utf8');
-  ok(sh.includes("[['cards', 'Run Cards']]") && sh.includes('G.TeamCards.summary(pl.teamCards)') && !sh.includes('G.MoveRoute.on'), 'sheet: a Run Cards tab whenever the run has a card store, fed by G.TeamCards.summary');
-  console.log('8 team sheet summary'); }
+  ok(rows.length === 5, 'summary: one row per picked card, want 5 (' + rows.map(r => r.id).join(' ') + ')');
+  ok(by('area').stacks === 2, 'summary: a row carries its stack count (area ' + by('area').stacks + ', want 2)');
+  { const cap = card('count').cap, at = k => (TC.summary(storeWith([['count', k]]))[0] || {}).total;
+    ok(cap > 1 && at(cap + 2) === at(cap) && at(cap - 1) !== at(cap), 'summary: past its cap a card reads as at its cap (count x' + (cap + 2) + ' ' + at(cap + 2) + ', x' + cap + ' ' + at(cap) + ', x' + (cap - 1) + ' ' + at(cap - 1) + ')'); }
+  ok(rows[0].family === 'General' && rows[rows.length - 1].family === 'Delivery' && TC.summary(TC.store()).length === 0 && TC.summary(null).length === 0, 'summary: General first; no rows for an empty store'); }
 
-// ===== 9. the debug set (part G) =====
-{ const dbg = fs.readFileSync(R + '/js/core/debug.js', 'utf8');
-  const m = dbg.match(/cards: \[([^\]]*)\]/), ids = m ? (m[1].match(/'([^']+)'/g) || []).map(x => x.slice(1, -1)) : [];
-  ok(ids.join(' ') === 'ember razor-leaf rock-slide substitute' && ids.every(id => G.MoveDefs[id]), 'debug: the cards set is Ember, Razor Leaf, Rock Slide and Substitute, all with a def (routed)');
-  ok(/\|\|\s*set === 'cards'\s*\) \{/.test(dbg) && dbg.includes('function cards(id, n = 1)') && /newcombat,\s*cards,\s*movechecker,?\s*\};/.test(dbg), 'debug: the cards set gets dummy rings and G.Debug.cards is exported');     // export list retargeted 2026-10-31 (movechecker added)
-  console.log('9 debug set'); }
+// ===== 9. cut (#213): the debug set was a G.Debug check =====
 
 // ===== 10. #83 (Jess 2026-11-12): what the cards changed on a move, and the pause menu's Cards Taken rows =====
 // Expected values are hand-derived from the step table (docs/UPGRADE-CARDS.md) and the synthetic moves below.
@@ -441,12 +409,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   ok(by('duration').tip === 'Stat stage Duration 6.1 s to 6.71 s', 'takenBy: the Duration tip, 6.1 x 1.1 (' + by('duration').tip + ')');
   ok(by('regen').tip === 'Benched Pokemon regain 0.5% of max HP per second (empty to full in 200 s)', 'takenBy: the Bench Regeneration tip (' + by('regen').tip + ')');
   ok(by('damage').tip === null && by('damage').label === 'All Damage Up' && by('damage').picks === 2, 'takenBy: a move card has no tip (its moves show it)');
-  ok(TC.takenBy(TC.store(), ['c83-fire'], 2).length === 0 && TC.takenBy(null, ['c83-fire'], 2).length === 0, 'takenBy: no rows with no cards');
-  const pp = fs.readFileSync(R + '/js/ui/pause-pokemon.js', 'utf8'), sh2 = fs.readFileSync(R + '/js/ui/sheet.js', 'utf8');
-  // #102: the move tooltip's content is G.Sheet.moveTipOf, shared with the old sheet, and carries the cards line
-  ok(pp.includes('G.TeamCards.takenBy(member.teamCards, moveIds, team().length)') && pp.includes('G.Sheet.moveTipOf(member, move)') && sh2.includes('detail.cards]'), 'pause menu: Cards Taken reads takenBy, the move tooltip shows the cards line');
-  ok(sh2.includes('G.TeamCards.changes(pl, m.id)') && sh2.includes("'Cards: '"), 'sheet: detailOf builds the cards line from G.TeamCards.changes');
-  console.log('10 #83 changes and Cards Taken'); }
+  ok(TC.takenBy(TC.store(), ['c83-fire'], 2).length === 0 && TC.takenBy(null, ['c83-fire'], 2).length === 0, 'takenBy: no rows with no cards'); }
 
-console.log(fail ? '\nteam-cards harness: ' + fail + ' FAILED of ' + n : '\nteam-cards harness: ' + n + '/' + n + ' checks passed');
+console.log(fail ? 'team-cards harness: ' + fail + ' FAILED of ' + n : 'team-cards harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

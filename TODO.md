@@ -5,7 +5,6 @@ the issue holds the detail, this file never copies it. Live backlog: `gh issue l
 (the board wins for "what's next"). Old long-form notes (frozen 2026-11-08): docs/TODO-notes-2026-11.md, search only.
 
 ## Getting up to date (either machine)
-Quick, 2026-12-02 onward: amazon-quick-catch-up.md is the detailed briefing for the 2026-11-22 to 12-01 work.
 Run `node tools/catchup.js` (prints the briefing and the exact sync commands, writes catchup-latest.md). Quick cannot run
 node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
 
@@ -15,7 +14,9 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. #213 smoke rebuild (mid-slice, STATE.md START HERE): every smoke migrated; review the harnesses and check.js; mutation pass; docs. Then #209 toasts (look at Base UI's toast
+0. #213 smoke rebuild (mid-slice, STATE.md START HERE): review done and rewrites applied 2026-12-02 but not yet run;
+   run and fix them, then the mutation pass, the --failed self-test, docs, the close comment. New issue drafted:
+   held move list into game data (from #213). #110 has the untouched-harness list. Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
    Triage #183 #184 #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid

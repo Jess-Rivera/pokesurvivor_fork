@@ -62,7 +62,6 @@ if (floorDrops !== (GYMS + ELITE_FOUR) * (LOOPS * (LOOPS + 1)) / 2) bad('a full 
 if (!(floorXp >= target)) bad('the all-Common full run gives ' + floorXp + ' XP, below the median line ' + target);
 if (G.Gyms.candyTableFor(G.Gyms.KANTO[GYMS - 1]) === G.Gyms.candyTableFor(G.Gyms.KANTO[0])) bad('gym 8 rolls the same candy table as gym 1');
 for (const s of Object.keys(CANON)) if (C.SIZES[s] !== CANON[s]) bad('candy size ' + s + ' is ' + C.SIZES[s] + ', canon is ' + CANON[s]);
-console.log('floor: every roll on Common gives ' + floorXp + ' XP over ' + floorDrops + ' drops, at least the median line (' + target + ', ' + pathsXp.length + ' paths)');
 
 // ---------- 2. the growth data matches pokeapi ----------
 { let off = 0;
@@ -71,8 +70,7 @@ console.log('floor: every roll on Common gives ' + floorXp + ' XP over ' + floor
   // spot checks from the slice opening: Abra's line evolves at 16 for 2,535 XP, Venusaur's at 32 for 27,021
   if (C.xpForLevel(63, 16) !== 2535) bad('Abra at 16 needs 2,535 XP');
   if (C.xpForLevel(1, 32) !== 27021) bad("Venusaur's line at 32 needs 27,021 XP");
-  for (const [dex, want] of [[1, 16], [2, 32], [63, 16], [147, 30], [133, null], [3, null]]) if (G.GrowthCurves.nextEvolutionLevel(dex) !== want) bad('dex ' + dex + ' next level-up evolution is ' + G.GrowthCurves.nextEvolutionLevel(dex) + ', want ' + want);
-  console.log('growth data: every species curve matches pokeapi; Abra 2,535, Venusaur 27,021; next level-up evolutions'); }
+  for (const [dex, want] of [[1, 16], [2, 32], [63, 16], [147, 30], [133, null], [3, null]]) if (G.GrowthCurves.nextEvolutionLevel(dex) !== want) bad('dex ' + dex + ' next level-up evolution is ' + G.GrowthCurves.nextEvolutionLevel(dex) + ', want ' + want); }
 
 // ---------- 3. levels ----------
 for (const dex of [1, 63, 129, 147, 374]) {
@@ -107,8 +105,7 @@ const addCopy = (s, dex) => G.Copies.longId(G.Copies.add(s, { dex, from: 'debug'
   const cap = C.xpForLevel(129, 100), held = G.Copies.get(s, top).candyXp;
   if (held !== cap || C.levelFor(129, held) !== 100) bad('candy stops at the level 100 total (' + held + ' of ' + cap + ')');
   if (C.give(s, top, 'xs').error !== 'max' || C.giveUntil(s, top, 100).error !== 'max') bad('a level 100 copy refuses candy');
-  if (!(C.bagOf(s).xl > 0)) bad('the refused candy stays in the bag');
-  console.log('bag and giving: one per press, refused when empty or at 100, capped at the level 100 total, nothing else changes'); }
+  if (!(C.bagOf(s).xl > 0)) bad('the refused candy stays in the bag'); }
 { // give until: largest that fits, repeated, then the smallest that covers; may overshoot; reports the level when the bag empties
   const s = fresh(), id = addCopy(s, 63);
   for (let i = 0; i < 20; i++) C.bank('xs', s); for (let i = 0; i < 5; i++) C.bank('s', s); C.bank('m', s);
@@ -122,8 +119,7 @@ const addCopy = (s, dex) => G.Copies.longId(G.Copies.add(s, { dex, from: 'debug'
   const big = fresh(), id3 = addCopy(big, 1); for (let i = 0; i < 40; i++) C.bank('xl', big);
   const r3 = C.giveUntil(big, id3, 100); if (r3.level !== 100) bad('give until 100 stops at 100');
   // only the smallest-covering step may overshoot: from 0 toward level 2 (a few XP) with only an XL held, it gives that XL
-  const one = fresh(), id4 = addCopy(one, 1); C.bank('xl', one); if (!C.giveUntil(one, id4, 2).given.xl) bad('give until takes the smallest that covers when nothing fits');
-  console.log('give until: fits first, then the smallest that covers, stops at 100, reports the level when the bag runs out'); }
+  const one = fresh(), id4 = addCopy(one, 1); C.bank('xl', one); if (!C.giveUntil(one, id4, 2).given.xl) bad('give until takes the smallest that covers when nothing fits'); }
 
 // ---------- 4b. Part F: Level Up and candy given by the handful (the end-goal test) ----------
 { const bagXp = s => C.SIZE_ORDER.reduce((sum, z) => sum + C.bagOf(s)[z] * CANON[z], 0);
@@ -166,8 +162,7 @@ const addCopy = (s, dex) => G.Copies.longId(G.Copies.add(s, { dex, from: 'debug'
   const odd = fresh(), oddId = addCopy(odd, 4), curveOf = G.GrowthCurves.curveOf; odd.candy = { xs: 5 };
   G.GrowthCurves.curveOf = () => null;
   if (C.levelUp(odd, oddId, 1).ok || C.giveMany(odd, oddId, 'xs', 5).ok || C.bagOf(odd).xs !== 5) bad('a species with no growth curve takes no candy');
-  G.GrowthCurves.curveOf = curveOf;
-  console.log('Part F: Level Up and a handful spend what they give, cap at 100 and report it; the XP bar'); }
+  G.GrowthCurves.curveOf = curveOf; }
 
 // ---------- 5. old saves, hand-edited saves, the round trip ----------
 if (T) {
@@ -188,7 +183,6 @@ if (T) {
   const trip = fresh(), tid = addCopy(trip, 4); C.bank('s', trip); C.bank('l', trip); C.give(trip, tid, 'l');
   const back = T.migrate(JSON.parse(JSON.stringify(trip)), 'Tester');
   if (G.Copies.get(back, tid).candyXp !== CANON.l || C.bagOf(back).s !== 1 || C.bagOf(back).l !== 0) bad('the bag and candy XP survive a save round trip');
-  console.log('saves: an old save loads with an empty bag and 0 XP, hand edits are cleaned, a round trip keeps both');
 }
 
 // ---------- 6. gyms.js names a tiered candy table ----------
@@ -196,8 +190,7 @@ if (T) {
   const candyProblems = g => G.Gyms.validate(g).filter(msg => /candy/.test(msg));
   if (candyProblems(g8).length) bad('gym 8 names a valid candy table: ' + candyProblems(g8));
   g8.candy = 'wild'; if (!candyProblems(g8).length) bad('a gym naming a table that is not tiered is refused');
-  g8.candy = 'nope'; if (!candyProblems(g8).length) bad('a gym naming no table is refused');
-  console.log('gyms.js: candy names a tiered table, gym 8 its own'); }
+  g8.candy = 'nope'; if (!candyProblems(g8).length) bad('a gym naming no table is refused'); }
 
 console.log(fail ? 'candy harness: ' + fail + ' FAIL' : 'candy harness: all passed');
 process.exit(fail ? 1 : 0);

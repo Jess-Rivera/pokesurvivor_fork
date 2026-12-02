@@ -4,6 +4,8 @@
 // docs/proposals/run-stats-harness.js against it (RS_<FILE> env vars). The harness must fail every time; a miss is a gap.
 // Not mutated, with the reason: the Focus Sash rule (no line of this slice holds it: hurt() never reaches onFaint while HP is
 // above 0; the harness still checks it), and the Life Orb cost (it never went through hurt(), so it cannot reach Taken).
+// #213: the call-site greps are cut, so their mutants are gone too (the onDealt call text in move-effects.js, the spawner shiny,
+// game.js, gym.js, the spring, the dev.html script tag and the NEED array).
 const path = require('path');
 const root = path.resolve(__dirname, '../..');
 const SRC = {
@@ -12,12 +14,6 @@ const SRC = {
   simpass: ["js/entities/player-sim-pass.js", "RS_SIMPASS"],
   enemy: ["js/entities/enemy.js", "RS_ENEMY"],
   effects: ["js/systems/move-effects.js", "RS_EFFECTS"],
-  spawner: ["js/systems/spawner.js", "RS_SPAWNER"],
-  gym: ["js/systems/gym.js", "RS_GYM"],
-  game: ["js/game.js", "RS_GAME"],
-  interact: ["js/systems/interact.js", "RS_INTERACT"],
-  dev: ["dev.html", "RS_DEV"],
-  main: ["js/main.js", "RS_MAIN"],
 };
 const M = [
   ["best hit sums instead of keeping the biggest", "stats", [["counters.bestHit = amount;", "counters.bestHit += amount;"]]],
@@ -37,10 +33,6 @@ const M = [
   ["a refresh on a Player entity counts as inflicted", "effects", [["landed = G.Status.applyDot(pl, fx.id, 1, S ? fx.duration / (S.turns * S.turn) : 1) === 'ok';", "landed = G.Status.applyDot(pl, fx.id, 1, S ? fx.duration / (S.turns * S.turn) : 1) !== 'immune';"]]],
   ["a leader's burn forgets its caster", "effects", [["      if (landed) pl.stDot.by = o;\n", ""]]],
   ["an immune control status counts as inflicted", "effects", [["} else landed = G.Status.apply(e, fx.id, 1, 1, fx.duration) === 'ok';", "} else landed = G.Status.apply(e, fx.id, 1, 1, fx.duration) !== 'refresh';"]]],
-  ["a damage hit drops its target and type", "effects", [["o.onDealt(dmg, { target: e, typeMult: hit.typeMult, moveId: def.id })", "o.onDealt(dmg)"]]],
-  ["a damage hit drops its move", "effects", [["o.onDealt(dmg, { target: e, typeMult: hit.typeMult, moveId: def.id })", "o.onDealt(dmg, { target: e, typeMult: hit.typeMult })"]]],
-  ["flat damage drops its move", "effects", [["o.onDealt(dmg, { target: e, moveId: def.id })", "o.onDealt(dmg, { target: e })"]]],
-  ["a hit on a leader drops its move", "effects", [["b.owner.onDealt(hit.dealt, { target: pl, typeMult: hit.typeMult, moveId: def.id })", "b.owner.onDealt(hit.dealt, { target: pl, typeMult: hit.typeMult })"]]],
   ["onDealt drops the move", "player", [["G.RunStats.dealt(team.runStats, this, dmg, { typeMult, dot, moveId })", "G.RunStats.dealt(team.runStats, this, dmg, { typeMult, dot })"]]],
   ["a biggest hit tie takes the later hit", "stats", [["if (amount > record.biggestHit.amount)", "if (amount >= record.biggestHit.amount)"]]],
   ["the best hit forgets its move", "stats", [["      counters.bestHitMoveId = moveId;\n", ""]]],
@@ -58,10 +50,6 @@ const M = [
   ["a leader's burn tick counts as a hit", "player", [["{ target: this, dot: true }", "{ target: this }"]]],
   ["Shell Bell heals skip restoreHp", "simpass", [["e.restoreHp(h);", "e.hp = Math.min(e.maxHp, e.hp + h);"]]],
   ["Regeneration skips restoreHp", "simpass", [["e.restoreHp(e.regen * dt);", "e.hp = Math.min(e.maxHp, e.hp + e.regen * dt);"]]],
-  ["an elite shiny is not counted", "spawner", [["      e.makeShiny();\n      shinySeen();", "      e.makeShiny();"]]],
-  ["the run never makes its record", "game", [["runTeam.runStats = G.RunStats.create();", "runTeam.runStats = null;"]]],
-  ["ground pickups are not counted", "game", [["(p.kind === 'item' || p.kind === 'ground')", "p.kind === 'item'"]]],
-  ["a badge stamps no split", "gym", [["    splits.push(now());\n", ""]]],
   // ---- #91-2 part C: Region Best ----
   ["the loop is ignored", "stats", [["if (mine.loop !== theirs.loop)", "if (false)"]]],
   ["fewer gyms win", "stats", [["better: mine.gyms > theirs.gyms", "better: mine.gyms < theirs.gyms"]]],
@@ -73,14 +61,6 @@ const M = [
   ["the growing gap is off", "stats", [["    if (next && now > next.at) return { kind: 'behind', delta: now - next.at, next };\n", ""]]],
   ["ahead and behind are flipped", "stats", [["kind: gap < 0 ? 'ahead' : gap > 0 ? 'behind' : 'even'", "kind: gap > 0 ? 'ahead' : gap < 0 ? 'behind' : 'even'"]]],
   ["a run in a gym fight counts as cleared", "stats", [["const fighting = fightStartedAt != null;", "const fighting = false;"]]],
-  ["endRun keeps a co-op run", "game", [["regionRecord({ write: ok && !coop });", "regionRecord({ write: ok });"]]],
-  ["endRun keeps a flagged run", "game", [["regionRecord({ write: ok && !coop });", "regionRecord({ write: !coop });"]]],
-  ["regionRecord keeps a worse run", "game", [["const written = !!(write && verdict.better);", "const written = !!write;"]]],
-  ["All regions shares gen 1's record", "game", [["G.Enemies.region == null ? 'all' : String(G.Enemies.region)", "String(G.Enemies.region || 1)"]]],
-  ["the fight start is not exposed", "gym", [["return fight ? fight.t0 : null;", "return null;"]]],
-  ["a spring skips restoreHp", "interact", [["pl.restoreHp(pl.maxHp * 0.14 * dt)", "pl.hp = Math.min(pl.maxHp, pl.hp + pl.maxHp * 0.14 * dt)"]]],
-  ["the script tag is missing", "dev", [["    <script defer src=\"js/systems/run-stats.js\"></script>\n", ""]]],
-  ["the NEED array misses RunStats", "main", [["    'RunStats',\n", ""]]],
 ];
 
 require('../../tools/mutate-runner.js')({

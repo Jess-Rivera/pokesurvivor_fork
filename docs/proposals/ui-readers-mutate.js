@@ -2,8 +2,8 @@
 // Usage from the repo root:  node docs/proposals/ui-readers-mutate.js
 // Each mutation breaks move-info.js, sheet.js, levelup.js, player.js or stats.js in one deliberate way, writes the copy to a temp folder,
 // and runs docs/proposals/ui-readers-harness.js against it (UR_<FILE> env vars). The harness must fail every time; a miss is a gap.
-// Patterns may span lines: .gitattributes pins *.js to LF, so a Windows checkout matches them too. Not mutated, with the reason: the 7a guard (the harness plants
-// one line per rule into tools/kind-guard.js scanText directly); hud.js and the menus (DOM, covered by tools/smokes/).
+// Patterns may span lines: .gitattributes pins *.js to LF, so a Windows checkout matches them too. Not mutated, with the reason: hud.js
+// and the menus (DOM, covered by tools/smokes/). levelup.js stays mapped: the harness still loads it for teamBuff.
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const SRC = { info: ['js/ui/move-info.js', 'UR_INFO'], sheet: ['js/ui/sheet.js', 'UR_SHEET'], levelup: ['js/systems/levelup.js', 'UR_LEVELUP'],
@@ -28,8 +28,6 @@ const M = [
   ['a swing timer gets a row', 'sheet', [['(flies || life.time >= 0.5)', 'true']]],
   ['the arc row is dropped', 'sheet', [['if (s.radArc > 0 && s.radArc < TAU - 0.01) row(', 'if (false) row(']]],
   ['the effect line keeps plain damage', 'sheet', [["const defAil = (d) =>\n    G.MoveInfo.effects(d)\n      .filter((t) => t !== 'damage')\n      .join(', ');", "const defAil = (d) =>\n    G.MoveInfo.effects(d)\n      .join(', ');"]]],
-  // ---- levelup.js ----
-  ['New Move cards are offered again (Move Shop step 5 removed them)', 'levelup', [['    return fam;\n  }', "    (fam.newmove = fam.newmove || []).push({ w: 1, family: 'newmove', type: 'new', key: 'new:x', title: 'x', desc: '', apply: () => true });\n    return fam;\n  }"]]],
   // ---- player.js ----
   ['Life Orb charges an always-on move', 'player', [['!(def && def.persistent) && ', '']]],
   ['the animation ignores the family', 'player', [["cone: 'Shoot',\n      }[fam] || 'Attack';", "cone: 'Shoot',\n      }[null] || 'Attack';"]]],

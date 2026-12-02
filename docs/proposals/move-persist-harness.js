@@ -107,8 +107,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   ok(groupsOf(r, 'fire-spin').size === 0 && ends(t5, 'notActive').length === 3, 'its slot removed from the slot list (a debug set switch, a removed move): the group ends that frame, notActive');
   const u = mkP([['fire-spin'], ['tackle']]); run(u, [], 0.2);
   u.slots[0] = [{ id: 'ember', t: 0 }]; const t6 = run(u, null, 1 / 60, { reset: false }); // Move Shop step 4: Player.replaceMove swaps the instance in place
-  ok(groupsOf(u, 'fire-spin').size === 0 && ends(t6, 'notActive').length === 3, 'its move replaced in the same slot (a Move Shop forget): the group ends that frame, notActive');
-  console.log('1 R7: one group while active, notActive on swap, stun and slot removal, ownerDeath on a faint, fresh group on return, no cooldown, clear leaves none'); }
+  ok(groupsOf(u, 'fire-spin').size === 0 && ends(t6, 'notActive').length === 3, 'its move replaced in the same slot (a Move Shop forget): the group ends that frame, notActive'); }
 
 // 1b. a shapeless self heal aura (slice 5a, Aqua Ring): one marker instance with no shape, no hits, the same R7 lifecycle
 { const o = mkP([['aqua-ring'], ['tackle']]), es = [mkE(30, 0)];
@@ -122,8 +121,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   o.stMajor = { k: 'freeze', t: 5, age: 0 }; const t2 = run(o, null, 1 / 60, { reset: false });
   ok(groupsOf(o, 'aqua-ring').size === 0 && ends(t2, 'notActive').filter(e => e.moveId === 'aqua-ring').length === 1, 'a stun ends it (notActive)');
   o.stMajor = null; run(o, null, 1 / 60, { reset: false }); o.dead = true; const t3 = run(o, null, 1 / 60, { reset: false });
-  ok(ends(t3, 'ownerDeath').filter(e => e.moveId === 'aqua-ring').length === 1, 'a faint ends it (ownerDeath)');
-  console.log('1b Aqua Ring aura: one shapeless marker, no hits, no cd, ends on swap, stun and faint'); }
+  ok(ends(t3, 'ownerDeath').filter(e => e.moveId === 'aqua-ring').length === 1, 'a faint ends it (ownerDeath)'); }
 
 // 2. orbit geometry (D25, H15, D36)
 { for (const dt of DTS) {
@@ -141,7 +139,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   const L2 = mkP([['fire-spin']], { moveRadiusMul: 2 }); run(L2, [], 0.2);
   ok(ofMove('fire-spin').every(i => near(Math.hypot(i.x - L2.x, i.y - L2.y), 180, 1e-9) && near(i.shape.r, 28, 1e-9)), 'lens 2: Fire Spin orbits at 180 px with 28 px shapes (D36)');
   syn('syn-orbit', { persistent: true, space: { shape: 'radial', radRadius: 2, count: 1, spread: 0, pierce: Infinity }, delivery: { anchor: 'caster', targeting: 'none', motion: 'orbits', orbitRadius: 100, angularSpeed: 6 } });
-  ok(2 * 100 * Math.sin(0.05) > 2 + 1 + 5, 'the sweep case is real: at dt 1/30 neither end point of the step reaches the enemy');
+  // the sweep case is real: 2 * 100 * sin(0.05) = 9.99 > 2 + 1 + 5, so at dt 1/30 neither end point of the step reaches the enemy
   for (const dt of DTS) { const o = mkP([['syn-orbit']]), e = mkE(100 * Math.cos(0.1), 100 * Math.sin(0.1), { r: 1 });
     ok(hitsOf(run(o, [e], 2 * dt, { dt })).length === 1, 'swept orbit dt ' + dtName(dt) + ': a small enemy between two samples is hit'); }
   for (const dt of DTS) { const o = mkP([['fire-spin']]), e = mkE(45, 0, { r: 5 });
@@ -150,8 +148,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   // generates every chunk a query touches; a 200,000 px sweep hung the game)
   for (const dt of DTS) { const W = G.World, pic = W.propsInCircle; let big = 0; W.propsInCircle = (x, y, r) => { big = Math.max(big, r); return []; };
     const o = mkP([['fire-spin']]); run(o, [], 0.2, { dt, each: k => { if (k === 3) { o.x += 200000; o.y -= 150000; } } }); W.propsInCircle = pic;
-    ok(big < 200 && ofMove('fire-spin').every(i => Math.hypot(i.x - o.x, i.y - o.y) < 100), 'teleport dt ' + dtName(dt) + ': the orbit follows, the largest prop query is ' + big.toFixed(1) + ' px'); }
-  console.log('2 orbit: true circle, follows the owner, lens 2 = 180 px, swept hits at 1/60 and 1/30, nothing inside the ring, a teleport sweeps nothing'); }
+    ok(big < 200 && ofMove('fire-spin').every(i => Math.hypot(i.x - o.x, i.y - o.y) < 100), 'teleport dt ' + dtName(dt) + ': the orbit follows, the largest prop query is ' + big.toFixed(1) + ' px'); } }
 
 // 3. interval cadence: per shape, per enemy
 { const cad = (id, rehit, mk, least) => { for (const dt of DTS) {
@@ -164,14 +161,12 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   } };
   cad('fire-spin', 0.4, () => mkE(0, 0, { r: 130 }), 15);
   cad('leaf-storm', 0.25, () => mkE(0, 0, { r: 130 }), 32);
-  cad('night-shade', 0.5, () => mkE(100, 0), 4);
-  console.log('3 cadence: Fire Spin 0.4 s, Leaf Storm 0.25 s, Night Shade 0.5 s per enemy, never ended by pierce'); }
+  cad('night-shade', 0.5, () => mkE(100, 0), 4); }
 
 // 4. Fire Spin
 { ok(near(REAL['fire-spin'].basePower, 29.75), 'Fire Spin basePower 35 x 85 / 100 = 29.75 (D1)');
   const o = mkP([['fire-spin']]), e = mkE(90, 0); run(o, [e], 0.1);
-  ok(St.list(e).some(s => s.k === 'burn') && St.rooted(e), 'Fire Spin: burn and the trap root land at 100% with no roll');
-  console.log('4 Fire Spin: basePower 29.75, burn and root'); }
+  ok(St.list(e).some(s => s.k === 'burn') && St.rooted(e), 'Fire Spin: burn and the trap root land at 100% with no roll'); }
 
 // 5. Leaf Storm (MOVE-INTENT leaf-storm, COMBAT-RULES "Stat stages" SS2, SS4, SS12): -2 held by one tracker, its Duration reset on every hit,
 //    a climb only on the 12 s Self-drop Gate (never on the 6 s base Gate), gone 6.1 s after the last hit
@@ -185,8 +180,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   const at = x => (st.find(y => y[0] >= x - 1e-9) || [0, null])[1];
   ok(at(7) === -2 && at(11.5) === -2 && at(13) === -4, 'climbs on the Self-drop Gate: -2 at 7 and 11.5 s, -4 by 13 s (' + [at(7), at(11.5), at(13)] + ')');
   const a = mkP([['leaf-storm']]), b = mkP([['leaf-storm']]); run(a, [mkE(95, 0)], 0.3);
-  ok(S.stage(a, 'spa') === -2 && S.stage(b, 'spa') === 0, 'per Pokemon: one Leaf Storm user does not drop another');
-  console.log('5 Leaf Storm: -2 held by one tracker, Duration reset per hit, -4 only on the 12 s Self-drop Gate, gone 6.1 s after the last'); }
+  ok(S.stage(a, 'spa') === -2 && S.stage(b, 'spa') === 0, 'per Pokemon: one Leaf Storm user does not drop another'); }
 
 // 6. Night Shade: flat level damage, radius, shield, follows the owner
 { const o = mkP([['night-shade']], { level: 37, critChance: 1, stgTeam: { atk: [{ n: 6, t: 99 }], spa: [{ n: 6, t: 99 }] } });
@@ -196,8 +190,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
   ok(on(b).length === 0, 'an enemy past 120 px plus its radius takes nothing');
   ok((c.shield || 0) === 0, 'a shield absorbs it first');
   o.x = 600; const d = mkE(680, 0);
-  ok(run(o, [d], 0.1, { reset: false }).some(h => h.type === 'move:hit' && h.enemyId === d.id), 'it follows the owner (R8)');
-  console.log('6 Night Shade: flat 37 every 0.5 s, 120 px reach, shield first, follows the owner'); }
+  ok(run(o, [d], 0.1, { reset: false }).some(h => h.type === 'move:hit' && h.enemyId === d.id), 'it follows the owner (R8)'); }
 
 // 7. a pulse: persistent plus endOn time respawns on the next tick with fresh hit records
 { syn('syn-pulse', { persistent: true, space: { shape: 'radial', radArc: TAU, radRadius: 60, count: 1, spread: 0, pierce: Infinity }, delivery: { anchor: 'caster', targeting: 'none', motion: 'static', endOn: [{ time: 0.5 }] } });
@@ -205,8 +198,7 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
     const tape = run(o, [mkE(40, 0)], 1.6, { dt, each: () => { if (!groupsOf(o, 'syn-pulse').size) gaps++; } });
     const c = tape.filter(x => x.type === 'move:cast').length, h = hitsOf(tape).length, te = ends(tape, 'time').length;
     ok(c === 4 && h === 4 && te === 3 && gaps === 3, 'pulse dt ' + dtName(dt) + ': 4 spawns, 4 hits (fresh records each time), 3 time ends, one frame between groups (' + [c, h, te, gaps] + ')');
-  }
-  console.log('7 pulse: persistent plus endOn time 0.5 spawns again on the next tick'); }
+  } }
 
 // 8. I2: the live definitions are deep-frozen; resolve() still returns fresh objects
 (function () { 'use strict';
@@ -217,14 +209,12 @@ const hitsOf = (tape, id) => tape.filter(e => e.type === 'move:hit' && (id == nu
     && rejects(() => { REAL['fire-spin'].payload.push({ t: 'damage' }); }) && rejects(() => { REAL.ghost = {}; }), 'a write to a def (field, nested object, array element, push, new key) throws');
   const fresh = G.MoveResolver.resolve(G.MoveData, G.MoveOverrides, G.MoveHandlers);
   ok(!Object.isFrozen(fresh) && !Object.isFrozen(fresh.tackle) && fresh.tackle.cd === REAL.tackle.cd, 'resolve() still returns fresh, unfrozen objects for tools');
-  console.log('8 I2: deep-frozen, writes throw, resolve() fresh');
 })();
 
 // 9. determinism
 { const f = () => { eid = 0; const tape = run(mkP([['fire-spin'], ['leaf-storm']]), [mkE(90, 0), mkE(0, 95), mkE(-90, 10)], 1.0, { rng: seeded(3) });
     return JSON.stringify(tape.map(({ instId, ...r }) => r)); };
-  ok(f() === f(), 'same inputs, same tape');
-  console.log('9 determinism: same tape twice'); }
+  ok(f() === f(), 'same inputs, same tape'); }
 
 console.log(fail ? 'move-persist harness: ' + fail + ' FAILED of ' + n : 'move-persist harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

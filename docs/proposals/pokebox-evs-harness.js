@@ -1,19 +1,16 @@
 // Pokebox step 5 (EVs), offline checks (Node only). Usage from the repo root:  node docs/proposals/pokebox-evs-harness.js .
 // Design: docs/proposals/ev-progression.md (Jess, 2026-11-04). Plan: docs/AI Outputs/Old txt files/Pokebox/Pokebox 5 - EVs.txt (F1 to F10).
 // Loads the REAL js/core/stats.js, types.js, status.js, stages.js, js/entities/player.js, js/data/species-traits.js and
-// js/systems/copies.js with stubs (pattern: pokebox-stats-harness.js), and reads js/game.js, js/entities/enemy.js, js/ui/run-ui.js,
-// js/ui/ev-screen.js (#104), js/ui/ui.js, js/main.js and dev.html as text for the wiring. Expected numbers are hand-derived, never read from the code under test:
+// js/systems/copies.js with stubs (pattern: pokebox-stats-harness.js). Expected numbers are hand-derived, never read from the code under test:
 //   stat = floor((2B + IV + floor(EV / 4)) x L / 100) + 5, then the nature;  HP = (floor((2B + IV + floor(EV / 4)) x L / 100) + L + 10) x 2;
 //   EV yields written out from pokeapi pokemon_stats.csv (effort); bank rates F1: wild 1, elite 2, gym 1000 thousandths per point, shiny x2.
-// The mutation runner (pokebox-evs-mutate.js) points PE_STATS, PE_PLAYER, PE_COPIES, PE_GAME, PE_ENEMY, PE_RUNUI and PE_EVSCREEN at altered
-// copies; every mutation must make this harness fail.
+// The mutation runner (pokebox-evs-mutate.js) points PE_STATS, PE_PLAYER and PE_COPIES at altered copies; every mutation must make
+// this harness fail.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SRC = { 'js/core/stats.js': 'PE_STATS', 'js/entities/player.js': 'PE_PLAYER', 'js/systems/copies.js': 'PE_COPIES', 'js/game.js': 'PE_GAME',
-  'js/entities/enemy.js': 'PE_ENEMY', 'js/ui/run-ui.js': 'PE_RUNUI', 'js/ui/ev-screen.js': 'PE_EVSCREEN' };
+const SRC = { 'js/core/stats.js': 'PE_STATS', 'js/entities/player.js': 'PE_PLAYER', 'js/systems/copies.js': 'PE_COPIES' };
 const pathOf = p => process.env[SRC[p]] || R + '/' + p;
 const load = p => vm.runInThisContext(fs.readFileSync(pathOf(p), 'utf8'), { filename: p });
-const readText = p => fs.readFileSync(pathOf(p), 'utf8');
 // @@SETUP
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 const DEX_BY = { 143: { dex: 143, name: 'Snorlax', types: ['normal'], stats: [160, 110, 65, 65, 110, 30] },
@@ -30,9 +27,6 @@ global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, 
 // @@LOAD
 for (const p of ['js/core/stats.js', 'js/data/types.js', 'js/systems/status.js', 'js/systems/stages.js', 'js/entities/player.js',
   'js/data/species-traits.js', 'js/systems/copies.js']) { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } }
-const TXT = { game: readText('js/game.js'), enemy: readText('js/entities/enemy.js'), runui: readText('js/ui/run-ui.js'),
-  evscreen: readText('js/ui/ev-screen.js'), ui: fs.readFileSync(R + '/js/ui/ui.js', 'utf8'), dev: fs.readFileSync(R + '/dev.html', 'utf8'),
-  main: fs.readFileSync(R + '/js/main.js', 'utf8') };
 // @@TESTS
 const S = G.Stats, C = G.Copies, P = G.Player;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 80) console.log('FAIL', m); } };
@@ -147,29 +141,8 @@ const evOf = (s, id) => C.get(s, id).ev;
   ok(near(S.applyPlayerDefense(50000, 65, 110, 'physical', 50), 358.14285714285717) && near(S.speedToPx(30), S.speedToPx(30, 0, 1, 0)) && S.hpForLevel(160, 50) === 440, 'applyPlayerDefense, speedToPx, hpForLevel with no profile: plain');
 }
 
-// ===== 9. wiring (text): the kill banks, the run resets, endRun hands over, the screen gives and saves =====
-{ const g = TXT.game, e = TXT.enemy, u = TXT.runui;
-  ok(/if \(e\.dead\) \{\s*payKill\(e, pl\);/.test(e) && /function payKill\(e, pl\) \{\s*pl\.kills\+\+;[\s\S]{0,400}G\.Game\.evKill\(e\);/.test(e), 'enemy.js: every dead enemy banks its EVs in the kill loop (payKill, Leader AI slice 2)');
-  ok(/evKill\(e\) \{\s*const add = G\.Copies\.killEvs\(e\);\s*for \(let k = 0; k < 6; k\+\+\) evBank\[k\] \+= add\[k\];/.test(g), 'game.js: evKill adds killEvs to the six banks');
-  ok(/\n    pendingLevels = 0;\n    evBank = \[0, 0, 0, 0, 0, 0\];\n/.test(g), 'game.js: each run starts with empty banks (no fraction carries over)');
-  ok(/f\.copyUid = uid \|\| null;/.test(g) && /out\.push\(\{ uid: f\.copyUid, dex: f\.dex, slot: f\.teamSlot \}\)/.test(g), 'game.js: each fighter keeps its copy; evTeam lists the copies');
-  ok(/const evs = coop \|\| !keepsEvs \? null : \{ bank: evBank\.slice\(\), team: evTeam\(\) \};/.test(g) && /caught,\n\s*evs,\n/.test(g), 'game.js: endRun hands the banks and the team to the run-over screen; co-op and a quit get none (#103)');
-  ok(/function quitRun\(keepsEvs = false\) \{[\s\S]{0,80}endRun\(false, keepsEvs\);/.test(g) && /function endRun\(dead = true, keepsEvs = dead\)/.test(g), 'game.js: a quit gives no EVs, a fall keeps them (#103)');
-  ok(/quitRun\(true\); \/\/ a crash/.test(g) && /\(\) => quitRun\(\) \/\/ a click passes its event/.test(g), 'game.js: the crash save keeps the EVs; the old Quit button passes no click event as keepsEvs (#103)');
-  ok(/evGive = !!evWhole && evWhole\.some\(\(v\) => v > 0\) && r\.evs\.team\.length > 0/.test(u) && u.includes("'No whole EVs this run'"), 'run-ui.js: a run with no whole EVs shows one line (F10)');
-  ok(/learn: \(\) => G\.EvScreen\.show\(r\.evs, onBack\),/.test(u) && /\$\('btn-again'\)\.onclick = evGive && G\.EvScreen\.ready \? \(\) => G\.EvScreen\.show\(r\.evs, onBack\) : onBack;/.test(u), 'run-ui.js: with whole EVs, Learn from the Loss (and the old co-op card) opens the EV screen (#104)');
-  ok(!/showEvs|scr-evs/.test(u) && !TXT.ui.includes("'scr-evs'") && !/id="scr-evs"/.test(TXT.dev), 'the old allocation screen is retired from run-ui.js, ui.js and dev.html (#104)');
-  ok(TXT.dev.includes('<script defer src="js/ui/ev-screen.js"></script>') && TXT.main.includes("'EvScreen'"), 'the EV screen loads (dev.html) and is required (main.js NEED) (#104)');
-  const v = TXT.evscreen;
-  ok(/async function learn\(\) \{\s*const left = leftTotal\(\);\s*if \(left > 0\) \{\s*const yes = await G\.UI\.ask\(/.test(v), 'ev-screen.js: Learn asks first, only when EVs are left over (F5)');
-  ok(/G\.Copies\.applyEvPlan\(G\.DB\.save, bank\.value, planned\(\)\);\s*G\.DB\.commit\(true\);/.test(v), 'ev-screen.js: Learn gives through applyEvPlan and saves');
-  const goHomeBody = (v.match(/async function goHome\(\) \{([\s\S]*?)\n  \}/) || [])[1] || '';
-  ok(/^\s*const yes = await G\.UI\.ask\('Discard all EVs and return\?'/.test(goHomeBody) && !/applyEvPlan|DB\.commit/.test(goHomeBody), 'ev-screen.js: Go Home always asks and saves nothing');
-  ok(/bankRoom = leftIn\(stat\),\s*statRoom = G\.Copies\.EV_MAX - member\.before\[stat\] - added\(column, stat\),\s*totalRoom = G\.Copies\.EV_TOTAL - member\.beforeTotal - addedTotal\(column\);\s*return Math\.max\(0, Math\.min\(bankRoom, statRoom, totalRoom\)\);/.test(v), 'ev-screen.js: [+] stops at the bank, 252 and 510 (F6)');
-  ok(/SHIFT_STEP = 10,\s*REPEAT_DELAY_MS = 350,\s*REPEAT_EVERY_MS = 83;/.test(v) && /const amount = event\.shiftKey \? SHIFT_STEP : 1;/.test(v), 'ev-screen.js: Shift-click gives 10; holding repeats after 0.35 s, about 12 a second (Jess, 2026-11-13)');
-  ok(/LEARN_TOAST_MS = 2000;/.test(v) && /G\.Copies\.applyEvPlan\(G\.DB\.save, bank\.value, planned\(\)\);\s*G\.DB\.commit\(true\);\s*G\.Audio\.sfx\('confirm'\);\s*leaving = true;[^\n]*\n\s*stopRepeat\(\);\s*G\.UI\.toast\('Lessons Learned, Returning Home', LEARN_TOAST_MS\);\s*leaveTimer = setTimeout\(leave, LEARN_TOAST_MS\);/.test(v), 'ev-screen.js: Learn saves first, then the shared toast for 2 s, then home (#104c)');
-  ok(/isOpen: \(\) => isOpen\(\) && !leaving,/.test(v) && /if \(event\.button !== 0 \|\| leaving\) return;/.test(v), 'ev-screen.js: during the toast the buttons and + / - take no input (#104c)');
-}
+// ===== 9. (cut, #213: source-text greps of the kill banking, run reset, endRun, quit and crash save, run-ui and the EV screen.
+// A quit giving no EVs and a fall or crash save keeping them needs js/game.js, which this harness does not load.) =====
 
 console.log('pokebox evs harness: ' + (n - fail) + '/' + n + ' passed');
 process.exit(fail ? 1 : 0);

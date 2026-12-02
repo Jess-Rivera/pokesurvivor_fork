@@ -2,9 +2,8 @@
 // Usage from the repo root:  node docs/proposals/shop-screens-harness.js .
 // Under test, the sim side: js/systems/shops.js (G.Shops.price, offers, check, buy) and js/entities/player.js (addMove's stay option,
 // replaceMove) over the REAL move data, pokedex, learnsets, G.Moves, G.TeamCards (the buff test), G.MoveInfo, G.Stats and G.Silver,
-// with stubs for the game, audio and effects; plus the lines that wire the screen in (dev.html, js/main.js NEED, js/ui/ui.js SCREENS,
-// js/game.js openShop / offerBond / keys; js/ui/shop-ui.js only as text for the step 4b confirm rule). The screen itself is DOM, checked by
-// tools/smokes/shop/ and feel-tested.
+// with stubs for the game, audio and effects. The screen itself (js/ui/shop-ui.js, the step 4b confirm) is DOM, checked by
+// tools/smokes/shop/ and feel-tested; how it is wired in (dev.html, NEED, SCREENS, game.js) is not grepped here (#213).
 // Plan: docs/AI Outputs/Old txt files/Move Shop/Move Shop step 4 - Shop screens.txt sections 1 to 3 and 6 (v3: bonds are FIXED, Jess 2026-11-05),
 // step 4b - Purchase confirm and Ban.txt (the confirm) and step 4c - Shop Reroll.txt (rerolls, old bans no longer read);
 // spec docs/proposals/move-shop-plan.md. Expected values are hand-derived from the plan and the spec (#124 price: the shop's base,
@@ -14,13 +13,10 @@
 // The mutation runner (shop-screens-mutate.js) points the SS_* variables (SRC below) at altered copies; every mutation must make this fail.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SRC = { 'js/systems/shops.js': 'SS_SHOPS', 'js/entities/player.js': 'SS_PLAYER', 'js/game.js': 'SS_GAME', 'dev.html': 'SS_DEV',
-  'js/main.js': 'SS_MAIN', 'js/ui/ui.js': 'SS_UI', 'js/ui/shop-ui.js': 'SS_SHOPUI', 'js/systems/levelup.js': 'SS_LEVELUP' };
+const SRC = { 'js/systems/shops.js': 'SS_SHOPS', 'js/entities/player.js': 'SS_PLAYER' };
 const pathOf = p => process.env[SRC[p]] || R + '/' + p;
 const read = p => fs.readFileSync(pathOf(p), 'utf8').replace(/\r\n/g, '\n');
 const load = p => vm.runInThisContext(read(p), { filename: p });
-const code = src => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''); // comments off, so a note never trips a guard
-const body = (src, head) => { const i = src.indexOf(head); if (i < 0) return ''; const j = src.indexOf('\n  function ', i + head.length); return src.slice(i, j < 0 ? undefined : j); };
 let fail = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fail++; console.log('FAIL ' + m); } };
 
@@ -80,8 +76,7 @@ game.player = lead; game.roster = [lead];
   ok(S.check(shop, two, 'thunderbolt').cost === 120, 'a member starting with 2 moves skips the 80 percent step: 120');
   const costAt = (time, level) => { game.st.time = time; two.level = level; game.player = Object.assign(Object.create(lead), { level }); return S.check(shop, two, 'thunderbolt').cost; };
   ok(costAt(120, 5) === costAt(1700, 45), 'the price is the same at 2:00 and level 5 as at 28:20 and level 45');
-  game.player = lead; game.st.time = 390; two.level = 12;
-  ok(!/levelForTime|\.level\b|st\.time/.test(code(body(read('js/systems/shops.js'), 'function price('))), 'the price reads no run time and no level'); }
+  game.player = lead; game.st.time = 390; two.level = 12; }
 
 // 2. Trainer stock: 4 from the member's pool, none it knows, the same 4 on reopen, a bought move leaves it
 { Sv.set(100000);
@@ -169,33 +164,7 @@ game.player = lead; game.roster = [lead];
   ok(x.addMove('thunderbolt') && x.active === 2, 'addMove (a level-up card) switches to the new move, as before');
   ok(x.addMove('swift', true) && x.active === 2 && x.slots.length === 4, 'addMove with stay keeps the active slot'); }
 
-// 10. wiring
-{ const html = read('dev.html'), b = html.indexOf('<!-- scripts:begin -->'), e = html.indexOf('<!-- scripts:end -->');
-  const at = f => html.indexOf('src="' + f + '"'), su = at('js/ui/shop-ui.js');
-  ok(/<section id="scr-shop"/.test(html), 'dev.html has the shop screen');
-  ok(su > b && su < e && at('js/ui/ui.js') < su && su < at('js/game.js'), 'dev.html loads shop-ui.js inside the build block, after ui.js and before game.js');
-  ok(/NEED = \[[^\]]*'ShopUI'/.test(read('js/main.js')), 'main.js lists ShopUI in the NEED array');
-  ok(/const SCREENS = \[[^\]]*'scr-shop'/.test(code(read('js/ui/ui.js'))), 'ui.js lists scr-shop, so hideAll closes it');
-  const sh = code(read('js/systems/shops.js'));
-  ok(/function enter\(s\) \{[^}]*G\.Game\.openShop\(s\);[\s\S]*?return opened;/.test(sh) && !/opens soon/.test(sh), 'shops.js: entering opens the screen, no notice');
-  const g = code(read('js/game.js')), op = body(g, 'function openShop(');
-  ok(/state !== 'playing'/.test(op) && ['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup'].every(s => op.includes("'" + s + "'")),
-    'game.js: openShop never opens over another screen');
-  ok(/state = 'choice'/.test(op), 'game.js: the shop pauses the run');
-  ok(body(g, 'function offerBond(').includes("'scr-shop'"), 'game.js: an open shop holds back the bond screen');
-  ok(/G\.UI\.isOpen\('scr-shop'\)\) \{\s*G\.ShopUI\.keys\(\);/.test(g), 'game.js: the keys go to the shop screen while it is open');
-  ok(/^\s*openShop,/m.test(g), 'game.js: G.Game.openShop is exported');
-  // step 4b (Jess 2026-11-05): no purchase without a yes in the in-game dialog; nothing else works while it is open
-  const ui = code(read('js/ui/shop-ui.js'));
-  ok((ui.match(/G\.Shops\.buy\(/g) || []).length === 1 && /G\.UI\.ask\(msg, opts\)\.then\(\(yes\) => \{[\s\S]*?yes && G\.Shops\.buy\(/.test(ui),
-    'shop-ui.js: its only purchase call runs after a yes in G.UI.ask');
-  ok(!/\bconfirm\(|\balert\(|\bprompt\(/.test(ui), 'shop-ui.js: never the browser dialogs (CLAUDE.md coding conventions)');
-  ok(/const busy = \(\) => !cur \|\| cur\.asking;/.test(ui), 'shop-ui.js: busy while the dialog is open');
-  const guarded = ['leave', 'back', 'pickMember', 'pickOffer', 'pickSlot', 'rerollNow', 'keys'].filter(fn => !new RegExp('function ' + fn + '\\([^)]*\\) \\{\\s*if \\(busy\\(\\)').test(ui));
-  ok(!guarded.length, 'shop-ui.js: every key and click handler returns while busy: ' + guarded);
-  ok(/if \(slot == null\) cur\.forget = null;/.test(ui), 'shop-ui.js: Cancel on a forget keeps the forget list (H2), a free-slot Cancel goes back to the offers');
-  ok(/if \(G\.Input\.tap\('keyr'\)\) return rerollNow\(\);/.test(ui) && /\$\('mshop-reroll'\)\.onclick = rerollNow;/.test(ui) && /id="mshop-reroll"/.test(read('dev.html')),
-    'shop-ui.js: R and the Reroll button reroll (step 4c)'); }
+// 10. (cut, #213: the wiring and shop-ui.js source greps; the screen is checked by tools/smokes/shop/)
 
 // 11. step 4c: Shop Rerolls (Ban becomes Reroll, Jess 2026-11-05): free (R4), 1 per building to start (R2), shared by the team (R3)
 { const open = kind => { game.opened = null; S.debugOpen(kind); return game.opened; };
@@ -225,11 +194,7 @@ game.player = lead; game.roster = [lead];
   ok(S.reroll(m, null), 'the Mart rerolls its TMs');
   const t2 = S.offers(m), list = M.tmList();
   ok(t2.length === 4 && t2.every(id => list.includes(id)) && !t2.some(id => t1.includes(id)), '4 new TMs from the TM list: ' + t1 + ' -> ' + t2);
-  ok(S.rerollsLeft(m) === 0, 'the Mart has its own count, now 0');
-  // R5: the retired Ban upgrade's saved bans are no longer read
-  ok(!/banned/.test(code(read('js/systems/levelup.js'))), 'levelup.js: the move cards no longer read bans');
-  const bf = body(code(read('js/game.js')), 'function buildFighter(');
-  ok(bf.length > 100 && !/pban|banned/.test(bf), 'game.js: buildFighter (Starting Moves extra pick) no longer reads bans'); }
+  ok(S.rerollsLeft(m) === 0, 'the Mart has its own count, now 0'); }
 
 // 12. #149 149f (R6, decision 2026-11-17-tm-for-good-tr-for-one-run): a TM the member's copy learned for good joins its
 // Move Trainer pool (offers and rerolls can roll it; not a guaranteed offer). A member without it is never offered it, and
@@ -247,14 +212,19 @@ game.player = lead; game.roster = [lead];
   const withTm = mkF(25, [['thunder-shock']], { copyUid: taughtId }),
     sameSpecies = mkF(25, [['thunder-shock']], { copyUid: untaughtId }),
     noCopy = mkF(25, [['thunder-shock']]);
-  const offeredIn = (f, tries) => { for (let k = 0; k < tries; k++) if (S.offers(trainer(), f).includes(outside)) return true; return false; };
-  ok(offeredIn(withTm, 400), 'the Move Trainer can offer the learned TM to that copy');
-  ok(!offeredIn(sameSpecies, 400) && !offeredIn(noCopy, 400), 'never to another copy of the species, or a member with no copy');
-  let rerolled = false;
-  for (let k = 0; k < 400 && !rerolled; k++) { const sh = { ...trainer(), rerolls: 1 }; S.reroll(sh, withTm); rerolled = S.offers(sh, withTm).includes(outside); }
-  ok(rerolled, 'a reroll can roll it too');
+  // the roll is steered, not repeated (#213): front() picks the TM first whenever the pool holds it, back() picks it last
+  const pickN0 = base.U.pickN,
+    front = (arr, k) => arr.slice().sort((a, b) => (b === outside) - (a === outside)).slice(0, k),
+    back = (arr, k) => arr.slice().sort((a, b) => (a === outside) - (b === outside)).slice(0, k);
+  const offered = f => { base.U.pickN = front; try { return S.offers(trainer(), f).includes(outside); } finally { base.U.pickN = pickN0; } };
+  ok(offered(withTm), 'the Move Trainer can offer the learned TM to that copy (it is in its pool)');
+  ok(!offered(sameSpecies) && !offered(noCopy), 'never to another copy of the species, or a member with no copy (not in their pool)');
+  const sh = { ...trainer(), rerolls: 1 };
+  let shown, rerolled;
+  try { base.U.pickN = back; shown = S.offers(sh, withTm); base.U.pickN = front; S.reroll(sh, withTm); rerolled = S.offers(sh, withTm); } finally { base.U.pickN = pickN0; }
+  ok(!shown.includes(outside) && rerolled.includes(outside), 'a reroll can roll it too: shown ' + shown + ', rerolled ' + rerolled + ', expected ' + outside + ' only after the reroll');
   const knows = mkF(25, [['thunder-shock'], [outside]], { copyUid: taughtId });
-  ok(!offeredIn(knows, 200), 'a member that already knows the move this run is not offered it');
+  ok(!offered(knows), 'a member that already knows the move this run is not offered it');
   ok(S.offers(mart()).every(id => M.tmList().includes(id)), 'the TR Shop still sells from the TM list');
   ok(S.nameOf('mart') === 'TR Shop', 'the in-run shop is named the TR Shop: ' + S.nameOf('mart'));
   base.DB = undefined; delete base.DB; }

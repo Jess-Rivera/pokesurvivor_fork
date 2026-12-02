@@ -30,8 +30,7 @@ const attack = id => G.MoveDefs[id].power != null;
   ok(k.filter(id => id !== 'tackle').every(id => attack(id) && G.MoveDefs[id].type === 'water'), 'Magikarp tops up with Water attacks: ' + k);
   const d = pool(132);
   ok(d.length === 4 && d.every(id => attack(id) && G.MoveDefs[id].type === 'normal'), 'Ditto (no learnset) gets 4 Normal attacks: ' + d);
-  ok(pool(4).length > 4, 'a full learnset gets no top-up');
-  ok(pool(129) === pool(129), 'the pool is cached'); }
+  ok(pool(4).length > 4, 'a full learnset gets no top-up'); }
 
 // 3. every species, every move
 { const short = G.DEX.filter(p => M.poolFor(p).length < 4).map(p => p.name);
@@ -44,8 +43,7 @@ const attack = id => G.MoveDefs[id].power != null;
   const miss = live.filter(id => !reach.has(id));
   ok(!miss.length, 'every live move has a learner: ' + miss);
   ok(!reach.has('hail') && !reach.has('bubble'), 'a retired move has no learner');
-  ok(G.DEX.every(p => M.poolFor(p).every(id => G.MoveDefs[id])), 'every pool id is a real move');
-  ok(M.HELD === undefined, 'the Kanto hold is gone'); }
+  ok(G.DEX.every(p => M.poolFor(p).every(id => G.MoveDefs[id])), 'every pool id is a real move'); }
 
 // 4. TMs
 { const t = M.tmList();

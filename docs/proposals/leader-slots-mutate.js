@@ -33,8 +33,6 @@ const M = [
   ['the cushion is still off for a leader', PL, 'const close = this.activeGroup().some(', 'const close = !this.isRival && this.activeGroup().some('],
   ['flinch keeps the old D5 rule', LD, '    this.tell = null;\n    G.MoveSim.flinch(this);', '    this.tell = null;\n    this.firstWaitLeft = 1;'], // D5: the tell lost plus a wait, no restart
   ['flinch restarts every slot', LD, 'G.MoveSim.flinch(this);', 'for (const g of this.slots) for (const s of g) s.t = 1;'],
-  // sensing
-  ['sense reads the gym', BR, 'dist: G.U.dist(self.x, self.y, foe.x, foe.y),', 'dist: G.U.dist(self.x, self.y, foe.x, foe.y) + self.gym.level * 0,'],
 ];
 
 require('../../tools/mutate-runner.js')({

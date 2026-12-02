@@ -1,21 +1,15 @@
 // Mutation check for entity model slice 2 (Node only; not a harness, so tools/check.js does not run it).
 // Usage from the repo root:  node docs/proposals/team-mutate.js
 // Each mutation breaks one file in one deliberate way, writes the copy to a temp folder, and runs team-harness.js against it
-// (TM_TEAM, TM_PLAYER, TM_GAME, TM_DEV, TM_MAIN). The harness must fail every time; a miss is a gap.
+// (TM_TEAM, TM_PLAYER). The harness must fail every time; a miss is a gap.
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const ENV = {
   'js/systems/team.js': 'TM_TEAM',
   'js/entities/player.js': 'TM_PLAYER',
-  'js/game.js': 'TM_GAME',
-  'dev.html': 'TM_DEV',
-  'js/main.js': 'TM_MAIN',
 };
 const T = 'js/systems/team.js',
-  P = 'js/entities/player.js',
-  GM = 'js/game.js',
-  D = 'dev.html',
-  MN = 'js/main.js';
+  P = 'js/entities/player.js';
 const M = [
   // the plan's six (map, tests section)
   ['the lock is 0 s', T, 'const SWAP_LOCK = 5,', 'const SWAP_LOCK = 0,'],
@@ -51,21 +45,7 @@ const M = [
   ['the active member ticks on the bench', T, 'if (f === pl || f.dead) continue;', 'if (f.dead) continue;'],
   ['a fainted member keeps ticking', T, 'if (f === pl || f.dead) continue;', 'if (f === pl) continue;'],
   ['a bench faint is not reported', T, 'if (f.dead && onFaint) onFaint(f);', ''],
-  ['the module makes a sound', T, '      next.invuln = Math.max(', "      G.Audio.sfx('confirm');\n      next.invuln = Math.max("],
   ['a Player with no Team loses its count', P, 'else this._bonds = v;', ''],
-  // the wiring
-  ['game.js links the stores by hand again', GM, '    runTeam = G.Team.create(roster, carryRun);', '    roster.forEach((f) => { f.dodges = { cd: [0, 0], gap: 0 }; });\n    runTeam = G.Team.create(roster, carryRun);'],
-  ['carryRun copies the links again', GM, '    to.t10 = from.t10;\n', '    to.t10 = from.t10;\n    to.bonds = from.bonds;\n'],
-  ['carryRun drops the coins', GM, '    to.coins = from.coins;\n', ''],
-  ['swapTo skips the Team check', GM, "    if (why !== 'ok') return false;\n", ''],
-  ['a faint swap locks', GM, "field(runTeam.nextOnFaint(), 'in');", "field(runTeam.nextOnFaint(), 'swap');"],
-  ['Re-Do resumes on slot 1', GM, "field(reviveIdx, 'in');", "field(0, 'in');"],
-  ['the lock ticks after the swap keys', GM, '    runTeam.tickLock(dt);\n    handleSwap();', '    handleSwap();\n    runTeam.tickLock(dt);'],
-  ['field does not move pl', GM, '    else runTeam.sendIn(i);\n    pl = runTeam.active;', '    else runTeam.sendIn(i);'],
-  ['the HUD lock length is 0', GM, 'return G.Team.SWAP_LOCK;', 'return 0;'],
-  ['the HUD lock reads 0', GM, 'return runTeam ? runTeam.lock : 0;', 'return 0;'],
-  ['dev.html does not load team.js', D, '    <script defer src="js/systems/team.js"></script>\n', ''],
-  ['NEED does not list Team', MN, "    'Team',\n", ''],
 ];
 
 require('../../tools/mutate-runner.js')({

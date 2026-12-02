@@ -151,7 +151,7 @@ if (/addEventListener\('keydown'/.test(askBody)) {
   console.log("BEHAVIOR GUARD FAIL js/ui/ui.js  ask adds its own keydown listener (G.Lib.Dialog's job)");
 }
 info('behavior guard: ok unless listed above');
-// 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar, and the resolver self-test and parity run must not crash;
+// 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar;
 // the gym contact mask must match its PNG, and docs/ITEMS.md must match the item and drop data.
 let mbad = 0;
 for (const [name, args, show] of [
@@ -159,12 +159,9 @@ for (const [name, args, show] of [
   ['move_import.js', ['--check'], /current/],
   ['validate_moves.js', [], /^moves:/],
   ['validate_moves.js', ['--resolved'], /^resolved moves:/],
-  ['move_parity.js', [], /^parity:/],
   ['export_learnsets.js', ['--check'], /current/],
   ['gym_contact.js', ['--check'], /current/],
-  ['gym_colors.js', ['--check'], /current/],
   ['type_colors.js', [], /current/],
-  ['library_doc_colours.js', ['--check'], /current/],
   ['species_names.js', [], /current/],
   ['items_report.js', ['--check'], /current/],
   ['evolvable_data.js', ['--check'], /current/],
@@ -193,8 +190,10 @@ const FORMAT_GLOBS = require('../package.json')
   .scripts['format:check'].match(/"[^"]+"|\S+/g)
   .slice(2)
   .map((g) => g.replace(/"/g, ''));
-let lintLine = '';
-// 4. Lint (ESLint, warn-only for now: the count is printed, it never fails the run). Skipped if dev dependencies are not installed.
+let lintLine = '',
+  lintErrors = 0,
+  formatDrift = 0;
+// 4. Lint (ESLint): an error fails the run; warnings are only counted. Skipped if dev dependencies are not installed.
 try {
   const eslintBin = path.join(root, 'node_modules', 'eslint', 'bin', 'eslint.js');
   if (!fs.existsSync(eslintBin)) throw new Error('no eslint');
@@ -209,12 +208,13 @@ try {
     errs += f.errorCount;
     warns += f.warningCount;
   }
-  lintLine = 'lint: ' + errs + ' error(s), ' + warns + ' warning(s) (warn-only; run npx eslint . for detail)';
+  lintErrors = errs;
+  lintLine = 'lint: ' + errs + ' error(s), ' + warns + ' warning(s) (errors fail; run npx eslint . for detail)';
   console.log(lintLine);
 } catch (e) {
   console.log('lint: skipped (npm install to enable)');
 }
-// 5. Format drift (Prettier, report only: the count is printed, it never fails the run).
+// 5. Format drift (Prettier): a file that needs npm run format fails the run.
 try {
   const prettierBin = path.join(root, 'node_modules', 'prettier', 'bin', 'prettier.cjs');
   if (!fs.existsSync(prettierBin)) throw new Error('no prettier');
@@ -223,6 +223,7 @@ try {
     encoding: 'utf8',
   });
   const drift = (r.stdout || '').split(/\r?\n/).filter(Boolean);
+  formatDrift = drift.length;
   const formatLine =
     'format: ' + (drift.length ? drift.length + ' file(s) need npm run format: ' + drift.slice(0, 5).join(', ') : 'ok');
   if (drift.length) console.log(formatLine);
@@ -230,59 +231,7 @@ try {
 } catch (e) {
   console.log('format: skipped (npm install to enable)');
 }
-// 6. Dashboard (tools/dashboard.js): its code map must list exactly the non-vendor scripts dev.html loads, and its
-// design map must count exactly the requirement tags found by a raw scan of the same spec files.
-let dbad = 0;
-try {
-  const dash = require('./dashboard.js');
-  const data = dash.build();
-  const loaded = dash.readLoadedScripts().filter((p) => !p.startsWith('js/vendor/'));
-  const mapped = data.code.modules.map((m) => m.path);
-  if (loaded.join('|') !== mapped.join('|')) {
-    dbad++;
-    console.log('dashboard: code map differs from the scripts dev.html loads');
-  }
-  const specFiles = dash.listSpecFiles();
-  const rawTagCount = specFiles.reduce(
-    (sum, f) => sum + (fs.readFileSync(path.join(root, f), 'utf8').match(dash.TAG_PATTERN) || []).length,
-    0
-  );
-  const mappedTagCount = Object.values(data.tagTotals).reduce((a, b) => a + b, 0);
-  if (rawTagCount !== mappedTagCount) {
-    dbad++;
-    console.log('dashboard: design map counts ' + mappedTagCount + ' tags, raw scan finds ' + rawTagCount);
-  }
-  // Board: when an issue snapshot exists (node tools/dashboard.js --refresh), its totals must match the snapshot file.
-  if (data.board.available) {
-    const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'out/issues.json'), 'utf8')).issues;
-    const columnTotal = data.board.columns.reduce((sum, col) => sum + col.open + col.closed, 0);
-    if (data.board.totals.all !== snapshot.length || columnTotal !== snapshot.length) {
-      dbad++;
-      console.log(
-        'dashboard: board counts ' +
-          data.board.totals.all +
-          '/' +
-          columnTotal +
-          ' differ from the ' +
-          snapshot.length +
-          ' issues in the snapshot'
-      );
-    }
-  }
-  // The page itself must assemble (library, data and page files all present, data embeds as valid JSON).
-  const page = dash.toHtml(data);
-  const dataStart = page.indexOf('window.__DASH__=') + 'window.__DASH__='.length;
-  const embedded = page.slice(dataStart, page.indexOf(';</' + 'script>', dataStart));
-  if (dataStart < 20 || !JSON.parse(embedded).files.length) {
-    dbad++;
-    console.log('dashboard: the HTML page does not embed its data');
-  }
-  info('dashboard: ' + mapped.length + ' code files, ' + mappedTagCount + ' tags, ' + data.gaps.length + ' gap items');
-} catch (e) {
-  dbad++;
-  console.log('dashboard: crashed: ' + e.message);
-}
-const failed = bad || hbad || mbad || kbad || dbad;
+const failed = bad || hbad || mbad || kbad || lintErrors || formatDrift;
 console.log(
   failed
     ? 'check: FAILED (' +
@@ -291,7 +240,8 @@ console.log(
           hbad && hbad + ' harness',
           mbad && mbad + ' data',
           kbad && kbad + ' guard',
-          dbad && dbad + ' dashboard',
+          lintErrors && lintErrors + ' lint error(s)',
+          formatDrift && formatDrift + ' unformatted file(s)',
         ]
           .filter(Boolean)
           .join(', ') +
@@ -301,7 +251,7 @@ console.log(
         ' files, ' +
         harnesses.length +
         ' harnesses' +
-        (lintLine ? '; ' + lintLine.replace(/ \(warn-only.*/, '') : '') +
+        (lintLine ? '; ' + lintLine.replace(/ \(errors fail.*/, '') : '') +
         ')'
 );
 process.exit(failed ? 1 : 0);

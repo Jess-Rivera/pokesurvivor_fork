@@ -1,5 +1,6 @@
 // G.Elite offline checks (Node only). Usage from the repo root:  node docs/proposals/elite-class-harness.js
 // Entity model slice 1 (Jess, 2026-11-05): Elite extends WildEntity, its behavior does not change, and a change to wild entities reaches it.
+// #213: the source-text checks on the class layout and the spawner are cut; sections 2 to 9 test the behaviour.
 // Real stats, pokedex, sprite meta, classes, enemies, stages, status, enemy and elite files; real move-effects for the KO and the push;
 // engine globals stubbed. Expected values are worked out by hand from the elite rules, never copied from output.
 // EC_FILE and EC_FROM (elite-class-mutate.js): load the file EC_FROM in place of the repo file EC_FILE.
@@ -58,15 +59,9 @@ const dt = (e, s) => { for (let t = 0; t < s; t += 0.05) G.Status.tick(e, 0.05);
 
 // 1. The structure
 { const e = mkE(), w = mkW();
-  ok(G.Enemy === G.WildEntity, 'G.Enemy names the wild base class');
   ok(e instanceof G.WildEntity, 'an Elite is a wild entity');
   ok(!(w instanceof G.Elite) && w.elite === null, 'a plain wild entity is not an elite');
-  ok(e.elite === e.def.elite, 'the Elite carries its descriptor');
-  const want = ['constructor', 'dropLoot', 'drawBarTag', 'foeClass', 'makeGolden', 'onDamaged', 'sizeFor', 'spawnBump', 'spawnHp'];
-  ok(JSON.stringify(Object.getOwnPropertyNames(G.Elite.prototype).sort()) === JSON.stringify(want.slice().sort()), 'Elite overrides only its mods: ' + Object.getOwnPropertyNames(G.Elite.prototype));
-  ok(src('js/systems/spawner.js').includes('new G.Elite(def, pt[0], pt[1], G.Enemies.scale(t))'), 'the spawner builds the Elite class');
-  const body = src('js/entities/enemy.js');
-  ok((body.match(/this\.elite\b/g) || []).length === 1, 'the wild class has no elite branch left, only the null default'); }
+  ok(e.elite === e.def.elite, 'the Elite carries its descriptor'); }
 
 // 2. A change to wild entities reaches elites
 { const P = G.WildEntity.prototype, S = 'changed on the base';
@@ -150,7 +145,8 @@ const dt = (e, s) => { for (let t = 0; t < s; t += 0.05) G.Status.tick(e, 0.05);
   const w = mkW(), hp = w.hp; hit(ko, w); ok(w.hp <= 0 && hp > 0, 'Fissure KOs a wild entity on the roll');
   const push = [{ t: 'knockback', distance: 140 }];
   const f = mkE(); f.x = 0; hit(push, f); ok(f.kx === 0 && f.ky === 0, 'Roar never slides an Elite');
-  const g = mkW(); g.x = 0; hit(push, g); ok(g.kx !== 0 || g.ky !== 0, 'Roar slides a wild entity'); }
+  const g = mkW(); g.x = 0; hit(push, g);
+  ok(near(g.kx, push[0].distance) && near(g.ky, 0), 'Roar slides a wild entity its full distance straight away from the centre: (' + g.kx + ', ' + g.ky + ') want (' + push[0].distance + ', 0)'); }
 
 // 9. Terrain and the bar
 { liquid = true;

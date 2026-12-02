@@ -15,7 +15,6 @@ const tc = {}; TYPES.forEach(t => tc[t] = '#888');
 const DEX_BY = { 1: { name: 'Normie', types: ['normal'], stats: [50, 50, 50, 50, 50, 65] } };
 global.window = global; global.location = { search: '?dev' };
 let seed = 4242; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296; Math.random = rnd;
-const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const texts = [];
 let enemies = [];
 const base = { U: { TYPE_COLOR: tc, TYPE_NAME: tc, clamp: (v, a, b) => Math.max(a, Math.min(b, v)), rand: (a, b) => a + (b - a) * rnd(), randInt: (a, b) => a + Math.floor((b - a + 1) * rnd()),
@@ -36,7 +35,6 @@ G.MoveDefs = Object.assign({}, G.MoveDefs);     // the live defs are deep-frozen
 const St = G.Status, S = G.Stages, FX = G.MoveEffects, Sim = G.MoveSim, Enemy = G.Enemy, D = G.MoveDefs; Enemy.prototype.die = function () { this.dead = true; };
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 60) console.log('FAIL', m); } };
 const near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
-const within4sd = (k, N, p) => Math.abs(k - N * p) <= 4 * Math.sqrt(N * p * (1 - p));
 const DTS = [1 / 60, 1 / 30];
 
 // ---- builders (owner: a REAL Player prototype on a hand-built body; `act` picks the active group) ----
@@ -86,7 +84,6 @@ for (const dt of DTS) {
   const ls = timeline(mkP([['leaf-storm']]), [mkE(95, 0)], 25.5, [1, 7, 11.5, 13, 23.5, 25.5], ['spa'], null, dt);
   ok(ls === '-2 -2 -2 -4 -4 -6', 'Leaf Storm -2 / -4 / -6 on the 12 s Self-drop Gate, never on the 6 s Gate (' + ls + ')' + tag);
 }
-console.log('1 timelines: Swords Dance, Harden, Dragon Dance, Leaf Storm, equal at dt 1/60 and 1/30');
 
 // 2. tracker rules on one host (SS3 to SS6)
 { const e = mkE(0, 0);
@@ -101,8 +98,7 @@ console.log('1 timelines: Swords Dance, Harden, Dragon Dance, Leaf Storm, equal 
   const c = mkE(0, 0); S.trackOwn(c, 'atk', 4, 'up'); S.tick(c, S.GATE + 0.01); S.trackOwn(c, 'atk', 4, 'up'); S.trackOwn(c, 'atk', -2, 'down');
   ok(S.tracker(c, 'atk', 'up').n === 6 && S.stage(c, 'atk') === 4, 'each tracker clamps at +6 on its own, so a -2 shows at once: +4 (' + S.stage(c, 'atk') + ')');
   const k = mkE(0, 0); for (const s of ['p', 'q', 'r', 's']) S.trackOwn(k, 'spe', -2, s); ok(S.stage(k, 'spe') === -6, 'the host sum clamps at -6');
-  texts.length = 0; const t = mkE(0, 0); S.trackOwn(t, 'def', -1, 'z'); S.trackOwn(t, 'def', -1, 'z'); ok(texts.length === 1, 'stage text only when the stage changes');
-  console.log('2 rules: refresh, climb, Duration 6.1 s, own reset only, per-tracker clamp, host clamp, quiet refresh'); }
+  texts.length = 0; const t = mkE(0, 0); S.trackOwn(t, 'def', -1, 'z'); S.trackOwn(t, 'def', -1, 'z'); ok(texts.length === 1, 'stage text only when the stage changes'); }
 
 // 3. two Pokemon are two trackers (SS1): a team raise and a foe drop
 { const team = {}, a = mkP([[]], { stgTeam: team }), b = mkP([[]], { stgTeam: team });
@@ -110,8 +106,7 @@ console.log('1 timelines: Swords Dance, Harden, Dragon Dance, Leaf Storm, equal 
   ok(S.teamSum(team, 'atk') === 2 && S.stage(b, 'atk') === 2 && Object.keys(S.trackers(a).team.atk).length === 2, 'Metal Claw on two roster members: two team trackers, +2');
   const e = mkE(30, 0), bb = D['bubble-beam'].payload[0].move;     // slice 6: the rider rides each emitted bubble
   hit(bb, e, a, () => 0); hit(bb, e, b, () => 0); hit(bb, e, a, () => 0);
-  ok(S.stage(e, 'spe') === -2 && Object.keys(e.trk.spe).length === 2, 'Bubble Beam from two Pokemon: two trackers on the enemy, -2');
-  console.log('3 two Pokemon: two trackers each way'); }
+  ok(S.stage(e, 'spe') === -2 && Object.keys(e.trk.spe).length === 2, 'Bubble Beam from two Pokemon: two trackers on the enemy, -2'); }
 
 // 4. who rolls (SS2): a missed cast rolls nothing; a 3-shot cast rolls once; each rehit step of a persistent move is a new use
 { const o = mkP([['leaf-storm']]); run(o, [], 2); ok(!o.trk && S.stage(o, 'spa') === 0, 'Leaf Storm with nothing in reach: no self drop');
@@ -127,28 +122,25 @@ console.log('1 timelines: Swords Dance, Harden, Dragon Dance, Leaf Storm, equal 
   syn('syn-orb0', Object.assign({}, D['leaf-storm'], { id: 'syn-orb0', payload: [{ t: 'damage' }] }));
   const pc = id => { let c = 0; const w = mkP([[id]]); const tp = run(w, [mkE(95, 0)], 3, { rng: () => { c++; return 0.99; } }); return [c, hitsOf(tp).length]; };
   const [p1, ph] = pc('syn-orb'), [p0] = pc('syn-orb0');
-  ok(ph > 3 && p1 - p0 === ph, 'a persistent orbit: every rehit step is a new use, one roll each (' + (p1 - p0) + ' rolls for ' + ph + ' hits)');
-  console.log('4 who rolls: nothing on a miss, once per cast across 3 shots, once per rehit step'); }
+  ok(ph > 3 && p1 - p0 === ph, 'a persistent orbit: every rehit step is a new use, one roll each (' + (p1 - p0) + ' rolls for ' + ph + ' hits)'); }
 
-// 5. chance moves hold while they land once per Duration window (SS11): P = 1 - (1 - p)^k
+// 5. chance moves hold while they land once per Duration window (SS11): the first success at 0 s, then six rolls at 1 to 6 s.
+//    The drop is still up at 6.15 s when any one of the six lands, and gone when none does (the rolls are steered, #213).
 { const sp = syn('syn-ch', { category: 'status', basePower: 0, payload: [{ t: 'stat', stat: 'def', stages: -1, side: 'foe', scope: 'individual', chance: 30 }] });
-  const o = mkP(), r = seeded(77), N = 4000; let held = 0;
-  for (let i = 0; i < N; i++) {
-    const e = mkE(30, 0); hit(sp, e, o, () => 0);
-    for (let k = 0; k < 6; k++) { S.tick(e, 1); hit(sp, e, o, r); }
-    S.tick(e, 0.15); if (S.stage(e, 'def') !== 0) held++;
-  }
-  const p = 1 - Math.pow(0.7, 6);
-  ok(within4sd(held, N, p), '30% with 6 rolls per window holds ' + held + ' of ' + N + ' (want about ' + Math.round(N * p) + ')');
-  console.log('5 chance hold: ' + held + ' of ' + N + ' vs ' + (N * p).toFixed(0)); }
+  const o = mkP(), p = D[sp].payload[0].chance / 100, land = () => p - 0.001, miss = () => p + 0.001;
+  const windowOf = landAt => { const e = mkE(30, 0); hit(sp, e, o, () => 0);
+    for (let k = 0; k < 6; k++) { S.tick(e, 1); hit(sp, e, o, k === landAt ? land : miss); }
+    S.tick(e, 0.15); return S.stage(e, 'def'); };
+  const none = windowOf(-1), held = [0, 1, 2, 3, 4, 5].map(windowOf);
+  ok(none === 0, 'none of the six rolls lands: the drop ends 6.1 s after the first success (stage ' + none + ', expected 0)');
+  ok(held.every(s => s < 0), 'any one of the six rolls lands: the drop still holds at 6.15 s (stages ' + held + ', expected all below 0)'); }
 
 // 6. bench and faint (SS9, BENCH, FAINT AND REVIVE)
 { const p = mkP(); S.trackOwn(p, 'spa', -2, 'ls', S.gateOf(true));
   for (let i = 0; i < 60; i++) p.benchUpdate(0.1); ok(S.stage(p, 'spa') === -2, 'on the bench the drop still holds 6.0 s after its last success');
   p.benchUpdate(0.1); p.benchUpdate(0.1); ok(S.stage(p, 'spa') === 0 && !p.trk, 'and ends one Duration after it (bench ticks)');
   const f = mkP(); S.trackOwn(f, 'spa', -2, 'ls'); S.trackTeam(f, 'atk', 2, 'sd'); f.clearEffects();
-  ok(!f.trk && S.stage(f, 'spa') === 0 && S.stage(f, 'atk') === 2, 'a faint clears own trackers, the team raise stays');
-  console.log('6 bench and faint'); }
+  ok(!f.trk && S.stage(f, 'spa') === 0 && S.stage(f, 'atk') === 2, 'a faint clears own trackers, the team raise stays'); }
 
 // 7. pure buffs (SS8): active group only, swap-in waits for a running Gate, fizzle waits one Gate
 { const sw = mkP([['swords-dance'], ['tackle']]); run(sw, [], 1);
@@ -163,8 +155,7 @@ console.log('1 timelines: Swords Dance, Harden, Dragon Dance, Leaf Storm, equal 
   const fz = mkP([['swords-dance']]), f0 = St.fizzle; St.fizzle = () => true; run(fz, [], 1 / 60); St.fizzle = f0;
   const w1 = run(fz, [], 5.9, { reset: false }), w2 = run(fz, [], 0.2, { reset: false });
   ok(casts(w1, 'swords-dance').length === 0 && casts(w2, 'swords-dance').length === 1 && S.stage(fz, 'atk') === 2, 'a fizzle waits one Gate, then casts');
-  const cd = mkP([['swords-dance']], { cdMul: 0.01 }); const many = run(cd, [], 7); ok(casts(many, 'swords-dance').length === 2, 'cdMul does not touch a pure buff: 2 casts in 7 s');
-  console.log('7 pure buffs: active only, swap-in wait, solo never climbs, restart after reset, fizzle wait, no cooldown'); }
+  const cd = mkP([['swords-dance']], { cdMul: 0.01 }); const many = run(cd, [], 7); ok(casts(many, 'swords-dance').length === 2, 'cdMul does not touch a pure buff: 2 casts in 7 s'); }
 
 // 7b. a self drop outlives a slot swap (MOVE-INTENT leaf-storm: it ends one Duration after the last hit, including after the move stops being active)
 for (const other of ['tackle', 'swords-dance', 'bug-buzz', 'string-shot']) {
@@ -175,7 +166,6 @@ for (const other of ['tackle', 'swords-dance', 'bug-buzz', 'string-shot']) {
   const at = x => (st.find(y => y[0] >= x - 1e-9) || [0, null])[1];
   ok(at(0.1) === -2 && at(5.5) === -2 && at(6.3) === 0, 'swap Leaf Storm to ' + other + ': Sp. Atk -2 holds after the swap and ends about 6.1 s after the last hit (' + [at(0.1), at(5.5), at(6.3)] + ')');
 }
-console.log('7b Leaf Storm swap: the self drop holds after a slot swap, for every move in the stages debug set');
 
 // 8. the legacy store, carriers and readers beside the trackers (5a map section 10, carrier statuses)
 { const p = mkP(); S.add(p, 'spe', -1, 6); S.trackTeam(p, 'spe', 2, 'ag'); ok(S.stage(p, 'spe') === 1 && near(S.speedMul(p), 5 / 4), 'a SLOW carrier -1 and an Agility tracker +2 sum to +1');
@@ -186,8 +176,7 @@ console.log('7b Leaf Storm swap: the self drop holds after a slot swap, for ever
   const tm = S.teamTimer(p.stgTeam, 'atk'); ok(tm && near(tm.t, S.DURATION - 1) && tm.dur === S.DURATION, 'HUD timer: the tracker Duration left (' + (tm && tm.t) + ')');
   const e = mkE(30, 0), e0 = mkE(30, 0), sp = syn('syn-sp', { category: 'special', basePower: 60, payload: [{ t: 'damage' }] }); S.trackOwn(e, 'spd', -2, 'x');
   const d1 = hit(sp, e, p).dmg, d0 = hit(sp, e0, p).dmg; ok(d1 / d0 > 1.5, 'a tracker Sp. Def drop raises new-path special damage (x' + (d1 / d0).toFixed(2) + ')');
-  ok(S.remaining(e, 'spd', -1) > 6, 'remaining() reports a tracker drop for the HUD status list');
-  console.log('8 legacy store, carriers, berries and readers beside the trackers'); }
+  ok(S.remaining(e, 'spd', -1) > 6, 'remaining() reports a tracker drop for the HUD status list'); }
 
 // 9. crit stages (#141 D4, COMBAT-RULES crit stages, MOVE-INTENT dragon-cheer): 10% crit chance a stage, capped at stage 3; a
 //    typeStages entry (Dragon Cheer: +2 on Dragon types) scales the stages for a holder of that type; the Lansat crit chance stays apart
@@ -205,8 +194,7 @@ console.log('7b Leaf Storm swap: the self drop holds after a slot swap, for ever
   S.teamTick(p.stgTeam, S.DURATION + 0.01);
   ok(S.stage(p, 'critStage') === 0 && S.critStageChance(p) === 0, 'a Duration with no success ends the crit stages');
   const solo = mkP(); S.trackOwn(solo, 'critStage', 2, 'fe');
-  ok(S.stage(solo, 'critStage') === 2, 'an own crit stage tracker (Focus Energy, individual scope) counts on its holder');
-  console.log('9 crit stages: 10% a stage, cap 3, the Dragon type stages, apart from Lansat, Duration end'); }
+  ok(S.stage(solo, 'critStage') === 2, 'an own crit stage tracker (Focus Energy, individual scope) counts on its holder'); }
 
-console.log(fail ? '\nstat-stage harness: ' + fail + ' FAILED of ' + n : '\nstat-stage harness: ' + n + '/' + n + ' checks passed');
+console.log(fail ? 'stat-stage harness: ' + fail + ' FAILED of ' + n : 'stat-stage harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

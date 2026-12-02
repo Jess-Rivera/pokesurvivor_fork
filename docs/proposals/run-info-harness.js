@@ -2,21 +2,13 @@
 //   node docs/proposals/run-info-harness.js .
 // Loads the real js/core/util.js (G.U.mmss) and js/ui/pause-run-info.js with no HUD kit, so the file exposes only its pure
 // sections(), and feeds it hand-built snapshots. Expected text is hand-derived from the approved rules (PAUSE-MENU section 6,
-// maps 91c and 91-2D: DK1, F3, S2, DD3, DR1, DR5, mm:ss always), never copied from code output. The wiring (pause-menu.js,
-// debug.js, game.js and gym.js getters, the ScrollBox drag, dev.html, main.js NEED) is read as text.
+// maps 91c and 91-2D: DK1, F3, S2, DD3, DR1, DR5, mm:ss always), never copied from code output.
 // The mutation runner (run-info-mutate.js) points the RI_* variables (SRC below) at altered copies; every one must fail this.
 const fs = require('fs'),
   vm = require('vm');
 const R = process.argv[2] || '.';
 const SRC = {
   'js/ui/pause-run-info.js': 'RI_PANEL',
-  'js/ui/pause-menu.js': 'RI_MENU',
-  'js/core/debug-run-screens.js': 'RI_DEBUG',
-  'js/game.js': 'RI_GAME',
-  'js/systems/gym.js': 'RI_GYM',
-  'js/ui/hud-kit-items.js': 'RI_OVERLAY',
-  'dev.html': 'RI_DEV',
-  'js/main.js': 'RI_MAIN',
   'js/core/util.js': 'RI_UTIL',
   'js/ui/pause-pokemon.js': 'RI_POKEMON',
 };
@@ -183,37 +175,7 @@ const value = (shown, title, label) => (row(shown, title, label) || {}).value;
   ok(!row(newBest, 'Region best', 'Next'), 'past the record: no Next');
 }
 
-// 8. wiring, read as text
-{
-  const code = (p) => read(p).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''); // comments off
-  const menu = read('js/ui/pause-menu.js');
-  ok(menu.includes('const runInfo = G.PauseRunInfo && G.PauseRunInfo.ready ? G.PauseRunInfo : null;'), 'pause-menu.js finds the panel');
-  ok(/data-panel="runInfo">\s*\$\{runInfo \? html`<\$\{runInfo\.Panel\} \/>` : null\}\s*<\/div>/.test(menu), 'it mounts in the Run Info slot');
-  const open = menu.slice(menu.indexOf('  function open() {'), menu.indexOf('\n  }\n', menu.indexOf('  function open() {')));
-  ok(/if \(runInfo\) runInfo\.read\(\);/.test(open), 'the panel reads when the menu opens');
-  const panel = code('js/ui/pause-run-info.js');
-  ok(!/addPanel\(|requestAnimationFrame|setInterval/.test(panel), 'the panel never reads per frame (F2: the world is held still)');
-  const dev = read('dev.html');
-  const at = (file) => dev.indexOf('<script defer src="js/ui/' + file + '"></script>');
-  ok(at('pause-pokemon.js') > 0 && at('pause-run-info.js') > at('pause-pokemon.js') && at('pause-menu.js') > at('pause-run-info.js'),
-    'dev.html loads pause-run-info.js after pause-pokemon.js and before pause-menu.js');
-  ok(/'PauseMenu',\s*'PauseRunInfo',/.test(read('js/main.js')), 'the NEED array lists PauseRunInfo');
-  ok(/'PauseInventory',\s*'PausePokemon',\s*'PauseMenu',/.test(read('js/main.js')),
-    'the NEED array lists PauseInventory and PausePokemon before PauseMenu (#82 loose end)');
-  const debug = read('js/core/debug-run-screens.js'); // runinfo, regionbest, recordcheck (F6, 2026-11-14)
-  ok(/\n    runinfo,\n    regionbest,\n    recordcheck,\n/.test(debug), 'G.Debug has runinfo, regionbest and recordcheck (T2)');
-  ok(debug.includes('G.Game.regionRecord({ write: writing })'), 'recordcheck runs the one end-of-run compare, written only on write');
-  const runinfoBody = debug.slice(debug.indexOf('  function runinfo('), debug.indexOf('  function regionbest('));
-  ok(/game\.debugMaxed\(\);/.test(runinfoBody), 'runinfo flags the run');
-  const game = read('js/game.js');
-  ok(/get shiniesCaught\(\) \{\s*return caught\.length;/.test(game), 'G.Game.shiniesCaught reads the run\'s caught list');
-  ok(/get runIsClean\(\) \{\s*return clean\(\);/.test(game) && /\n    regionKey,\n/.test(game), 'G.Game.runIsClean and regionKey');
-  ok(/debugBadges\(entries\) \{\s*badges = entries\.map\(\(entry\) => entry\.badge\);\s*splits = entries\.map\(\(entry\) => entry\.at\);/
-    .test(read('js/systems/gym.js')), 'G.Gym.debugBadges sets the badges and their splits together');
-  const overlay = read('js/ui/hud-kit-items.js'); // the shared ScrollBox (F1, 2026-11-14)
-  ok(overlay.includes('event.currentTarget.setPointerCapture(event.pointerId);') && overlay.includes('onPointerMove=${dragThumb}'),
-    'the shared ScrollBox thumb can be dragged (DD1)');
-}
+// 8. wiring, read as text: cut in #213 (source greps of how files are connected, and the G.Debug screens)
 
 // 9. the Run Stats box (#91-3, map 91-3; 91d rows and P3 / P4, RS1, RS3, Jess 2026-11-12), pause-pokemon.js's pure part
 {
@@ -244,7 +206,8 @@ const value = (shown, title, label) => (row(shown, title, label) || {}).value;
     'Statuses: one total, the kinds on hover in the fixed order (P3)');
   const nothing = { kills: 0, field: 0, damage: 0, teamDamage: 0, bestHit: 0, superDamage: 0, dotDamage: 0, taken: 0 };
   const zeros = rowsFor(Object.assign(nothing, { healed: 0, faints: 0, down: 0, statuses: {} }));
-  ok(zeros.length === 12, 'zeros: still twelve rows (RS3)');
+  const zeroOrder = zeros.map((each) => each.label).join('|');
+  ok(zeroOrder === order, 'zeros: the same rows as a full record (RS3): ' + zeroOrder + ', want ' + order);
   ok(cell(zeros, 'Kills').value === '0' && cell(zeros, 'Field').value === '0:00' && cell(zeros, 'Down').value === '0:00',
     'zeros read 0 and 0:00');
   ok(cell(zeros, 'Share').value === '--' && cell(zeros, 'Super eff.').value === '--', 'no damage: Share and Super eff. read --');
@@ -270,10 +233,6 @@ const value = (shown, title, label) => (row(shown, title, label) || {}).value;
   const list = G.PauseRunInfo.statusList({ sleep: 3, leech: 1, burn: 12, drowsy: 0 });
   ok(list.map((each) => each.name + ' ' + each.count).join(', ') === 'Burn 12, Sleep 3, Leech 1',
     'statusList: kinds landed, the fixed order, an unknown kind last (Run Info and the box share it)');
-  const pokemon = read('js/ui/pause-pokemon.js');
-  ok(pokemon.includes('children: html`<${RunStatsBox} member=${member} rim=${rim} />`'), 'the detail panel draws the box');
-  ok(/function RunStatsBox[\s\S]*?<\$\{ScrollBox\}[\s\S]*?resetOn=\$\{\[member, readCount\.value\]\}/.test(pokemon),
-    'the box scrolls in the shared ScrollBox and goes back to the top for each Pokemon');
 }
 
 console.log(fail ? 'run-info-harness: ' + fail + ' of ' + n + ' FAILED' : 'run-info-harness: all ' + n + ' passed');

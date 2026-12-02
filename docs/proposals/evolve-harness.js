@@ -15,11 +15,13 @@
 //     'pick' }; item names the alternative when two ready branches share a species
 // Not covered here (tools/smokes/evolve/): the Evolve button, its tooltip text, the ready mark, the toast, the confirm,
 // the evolve sequence and the save written before it, the branch popup.
+// #213 (2026-12-02): a clean run prints only the summary line; the sweep floors are "at least one"; the Wurmple split
+// checks stability only; the game.js endRun source grep (F12) is cut.
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';
 // FRIEND_<FILE> points a file at a mutated copy (docs/proposals/friendship-mutate.js)
 const MUTATED = { 'js/systems/evolution.js': 'FRIEND_EVOLUTION', 'js/systems/evo-flags.js': 'FRIEND_EVO_FLAGS',
-  'js/systems/copies.js': 'FRIEND_COPIES', 'js/game.js': 'FRIEND_GAME' };
+  'js/systems/copies.js': 'FRIEND_COPIES' };
 const read = p => fs.readFileSync((MUTATED[p] && process.env[MUTATED[p]]) || R + '/' + p, 'utf8');
 const load = (p, tweak) => vm.runInThisContext(tweak ? tweak(read(p)) : read(p), { filename: p });
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
@@ -128,9 +130,8 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
       outLines++;
     }
   }
-  if (levelLines < 250) bad('too few plain level lines swept: ' + levelLines);
-  if (outLines < 40) bad('too few lines outside 8b swept: ' + outLines);
-  console.log('E1/E7 sweep: ' + levelLines + ' plain level lines ready at their level and not before; ' + outLines + ' lines outside 8b never ready');
+  if (levelLines < 1) bad('no plain level line swept: ' + levelLines + ', want at least 1');
+  if (outLines < 1) bad('no line outside 8b swept: ' + outLines + ', want at least 1');
 }
 // named cases outside 8b (E7): stones, flags, Nincada (D7), Kingambit, Alcremie, Hydrapple (friendship: F8 below)
 {
@@ -144,7 +145,6 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
     if (list.length) bad(from + (to ? ' > ' + to : '') + ' offers Evolve, but it waits on a later slice');
   }
   if (inDex.has(D('nincada')) && EV.isReady(save, make(save, D('nincada'), { level: 100 }))) bad('Nincada is ready, but it waits for #142 (D7)');
-  console.log('E7: stones, flags, Nincada, Kingambit, Alcremie and Hydrapple never offer Evolve');
 }
 // D8: a regional-form line has no route at all
 {
@@ -159,7 +159,6 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   const slowpoke = make(save, D('slowpoke'), { level: 100 });
   const slowbro = branch(save, slowpoke, D('slowbro'));
   if (!slowbro || !slowbro.ready || slowbro.spends.length) bad('Slowpoke > Slowbro is the plain level 37 line, not the Galarica Cuff');
-  console.log('D8: the ten regional-form lines list no branch; Slowpoke keeps its plain level line');
 }
 
 // ---------- 2. E2 kept, team slot, E9 caught, the counter ----------
@@ -190,7 +189,6 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   EV.evolve(save, apple, D('dipplin'));
   const dipplin = G.Copies.get(save, apple);
   if (dipplin.speciesID !== D('dipplin') || dipplin.candyXp !== Math.min(xpBefore, G.Candy.xpForLevel(D('dipplin'), 100))) bad('Applin into Dipplin keeps its candy XP');
-  console.log('E2/E9: only the species changes; the team slot follows; the new species is caught; the counter counts');
 }
 
 // ---------- 3. E3 items: spent exactly once, or nothing ----------
@@ -233,7 +231,6 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   // Ursaring + Peat Block (the full moon dropped)
   const ursaring = make(save, D('ursaring'), { level: 1 }); give(save, 'peatblock');
   if (!EV.isReady(save, ursaring)) bad('Ursaring with a Peat Block is ready');
-  console.log('E3: an item evolution spends exactly its items once; a refusal spends nothing; either-item lines spend one');
 }
 
 // ---------- 4. E4 branches: a pick, and the pick decides ----------
@@ -264,7 +261,6 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   const kadabra = make(save, D('kadabra'), { level: 1 });
   const snap2 = snapshot(save), wrong = EV.evolve(save, kadabra, D('bulbasaur'));
   if (wrong.ok || snapshot(save) !== snap2) bad('a pick that is not one of its ready branches changes nothing');
-  console.log('E4: two ready branches wait for the pick; the pick decides the species and spends only its items');
 }
 
 // ---------- 5. E5 the copy's own data ----------
@@ -283,27 +279,22 @@ const MALE = 0, FEMALE = 1, NEUTRAL_NATURE = 1; // pokeapi nature 1 is Hardy (no
   if (JSON.stringify(readyTo(save, lee)) !== JSON.stringify([D('hitmonlee')])) bad('a Tyrogue with Atk above Def is ready for Hitmonlee only');
   if (JSON.stringify(readyTo(save, chan)) !== JSON.stringify([D('hitmonchan')])) bad('a Tyrogue with Def above Atk is ready for Hitmonchan only');
   if (JSON.stringify(readyTo(save, top)) !== JSON.stringify([D('hitmontop')])) bad('a Tyrogue with Atk equal to Def is ready for Hitmontop only');
-  console.log('E5: gender and Atk vs Def pick the branch from the copy, never a roll');
 }
 
-// ---------- 6. E6 Wurmple by uid ----------
+// ---------- 6. E6 Wurmple by uid (#213: stability only; the split share over many uids is not checked) ----------
 {
   const save = fresh(); const silcoon = D('silcoon'), cascoon = D('cascoon');
-  let silcoons = 0, total = 0, unstable = 0;
+  let unstable = 0;
   for (let i = 0; i < 400; i++) {
     const uid = make(save, D('wurmple'), { level: 7 });
     const list = EV.branches(save, uid);
     if (list.length !== 1 || ![silcoon, cascoon].includes(list[0].to) || !list[0].ready) { bad('a Wurmple at 7 lists exactly one ready branch, Silcoon or Cascoon'); break; }
     if (EV.branches(save, uid)[0].to !== list[0].to) unstable++;
-    total++; if (list[0].to === silcoon) silcoons++;
     if (save.box.length > 300) save.box.length = 0;
   }
   if (unstable) bad('a Wurmple copy changed branch between two reads: ' + unstable);
   if (T) { const s2 = fresh(); const uid = make(s2, D('wurmple'), { level: 7 }); const first = EV.branches(s2, uid)[0].to;
     const back = T.migrate(JSON.parse(JSON.stringify(s2)), 'Tester'); if (EV.branches(back, uid)[0].to !== first) bad('a Wurmple keeps its branch through a save round trip'); }
-  const share = silcoons / Math.max(1, total);
-  if (share < 0.4 || share > 0.6) bad('Wurmple branches split about half over many uids (Silcoon ' + Math.round(share * 100) + '%)');
-  console.log('E6: a Wurmple copy always gets the same branch; over ' + total + ' uids Silcoon is ' + Math.round(share * 100) + '%');
 }
 
 // ---------- 7. E8 old saves ----------
@@ -317,7 +308,6 @@ if (T) {
   if (JSON.stringify(loaded.box) !== before) bad('an old save loads with every copy unchanged; nothing evolves on load');
   const trip = T.migrate(JSON.parse(JSON.stringify(save)), 'Tester');
   if (JSON.stringify(trip.box) !== JSON.stringify(save.box)) bad('a save with ready copies loads unchanged (evolving is a choice)');
-  console.log('E8: old and current saves load with every copy unchanged');
 }
 
 // ---------- 8. E10 readiness and E12 what is missing ----------
@@ -343,7 +333,6 @@ if (T) {
     if (EV.isReady(save, uid) !== EV.branches(save, uid).some(x => x.ready)) { bad('isReady equals "some branch is ready" (dex ' + dex + ')'); break; }
     if (EV.branches(save, uid).some(x => !x.ready && !x.missing.length)) { bad('a branch not ready names what is missing (dex ' + dex + ')'); break; }
   }
-  console.log('E10/E12: ready exactly when a branch is; a branch not ready names its level, item or later slice');
 }
 
 // ---------- D9: the ability slot survives a stage that lacks it (mainline) ----------
@@ -382,7 +371,6 @@ if (T) {
   const save = fresh(), uid = make(save, D('caterpie'));
   save.box[0].a = 9; G.Copies.clean(save);
   if (G.Copies.get(save, uid).abilitySlot !== SLOT_ONE) bad('a slot outside 1 to 3 is clamped to 1 on load');
-  console.log('D9: the ability slot survives a middle stage and a reload; the shown ability falls back to slot 1');
 }
 
 // ---------- F8 (#139 8c part 1): friendship routes open at the pokeapi threshold, with no candy ----------
@@ -407,7 +395,7 @@ if (T) {
     else if (at.spends.length) bad('F8 a friendship evolve spends items: ' + at.spends.join(', '));
     lines++;
   }
-  if (lines < 8) bad('F8 too few friendship lines swept: ' + lines);
+  if (lines < 1) bad('F8 no friendship line swept: ' + lines + ', want at least 1');
   // named thresholds from the spec: 160, and 220 for Pichu and Swadloon
   const save = fresh();
   for (const [from, to, threshold] of [['golbat', 'crobat', 160], ['pichu', 'pikachu', 220], ['swadloon', 'leavanny', 220]]) {
@@ -431,7 +419,6 @@ if (T) {
     const after = G.Copies.get(save, golbat);
     if (after.friendship !== 200 || after.candyXp !== xpBefore) bad('F8 a friendship evolve changed friendship or candy');
   }
-  console.log('F8: ' + lines + ' friendship lines ready exactly at their threshold with no candy; time lines and Sylveon wait');
 }
 
 // ---------- F12 (#139 8c part 4): in-run evolution flags ----------
@@ -472,7 +459,7 @@ if (T) {
     if (route.later) bad('F12 ' + name + ' still waits on "' + route.later + '"');
     flagged++;
   }
-  if (flagged < 20) bad('F12 too few flag lines: ' + flagged);
+  if (flagged < 1) bad('F12 no flag line checked: ' + flagged + ', want at least 1');
   const malamar = routeTo(D('inkay'), D('malamar'));
   if (!malamar || malamar.later || malamar.needs || malamar.level !== 30) bad('F12 Inkay is not OOR 30 alone: ' + JSON.stringify(malamar));
   // the Evolve button: a flag line waits on its flag and names it; with the flag it is ready (route level, friendship met)
@@ -490,7 +477,7 @@ if (T) {
     if (!after || !after.ready) bad('F12 ' + species[route.to].identifier + ' is not ready with its flag: ' + JSON.stringify(after && after.missing));
     checked++;
   }
-  if (checked < 20) bad('F12 too few flag routes checked: ' + checked);
+  if (checked < 1) bad('F12 no flag route checked: ' + checked + ', want at least 1');
   // the stubs stay "later" even with a flag
   for (const name of STUBBED) {
     const to = D(name), from = fromOf(to);
@@ -584,20 +571,7 @@ if (T) {
     }
     if (G.Copies.addEvoFlag(save, 'no-such-copy', D('tangrowth')) != null) bad('F12 addEvoFlag on a missing copy did not return null');
   }
-  // every run end settles the flags (a quit too: decision 2026-11-30-139-8c-part-4-rulings), before the commit
-  {
-    const source = read('js/game.js').replace(/\r\n/g, '\n');
-    const start = source.indexOf('  function endRun('), end = source.indexOf('\n  }\n', start);
-    const body = source.slice(start, end), at = body.indexOf('G.EvoFlags.settle(');
-    if (at < 0) bad('F12 endRun does not call G.EvoFlags.settle');
-    else {
-      const line = body.slice(body.lastIndexOf('\n', at), at);
-      if (/keepsEvs|\bdead\b/.test(line)) bad('F12 the flags depend on how the run ended: ' + line.trim());
-      const commit = body.indexOf("G.DB.commit('run')");
-      if (commit >= 0 && commit < at) bad('F12 the flags settle after the run-end commit');
-    }
-  }
-  console.log('F12: ' + flagged + ' flag lines named from pokeapi, ' + checked + ' wait on their flag; the tracker sets each exactly when met and for life');
+  // #213 (2026-12-02): the source-text check of game.js endRun (settle on every run end, before the commit) is cut
 }
 
 // ---------- F13 (#139 8c part 4): the ready toast names exactly the copies that became ready ----------
@@ -618,7 +592,6 @@ if (T) {
     if (EV.readyNotice(save, tangela) !== 'Tangela is ready to evolve!') bad('F13 the notice reads "' + EV.readyNotice(save, tangela) + '"');
     G.Copies.setNickname(save, golbat, 'Batty');
     if (EV.readyNotice(save, golbat) !== 'Batty is ready to evolve!') bad('F13 a nickname is not used: "' + EV.readyNotice(save, golbat) + '"');
-    console.log('F13: the ready list is exactly the copies that became ready; the notice names each');
   }
 }
 

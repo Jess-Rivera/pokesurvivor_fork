@@ -30,8 +30,8 @@ const M = [
   // the win line and the clock (Jess 2026-11-07)
   ['the win line names a mon', AR, "'Gym Leader ' + arena.gym.leader + ' Defeated!'", "'Gym Leader ' + arena.gym.species + ' Defeated!'"],
   ['a bench DoT starts the clock', LD, 'if (this.benched) return res;', ''],
-  // the data
-  ['Misty has no loop 2 hpMult', GY, 'hpMult: { 1: 25, 2: 19 },', 'hpMult: { 1: 25 },'],
+  // the data: 'Misty has no loop 2 hpMult' removed (#213): her authored hpMult is no longer pinned; hpMultFor is tested on a made-up gym
+  ['hpMultFor skips the loop entry', GY, 'const m = g.hpMult || {};', 'const m = {};'],
 ];
 
 require('../../tools/mutate-runner.js')({

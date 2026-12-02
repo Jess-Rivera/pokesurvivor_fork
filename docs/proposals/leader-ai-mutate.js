@@ -16,9 +16,8 @@ const AI = 'js/entities/leader-ai.js',
   BR = 'js/entities/boss-ai.js',
   GY = 'js/data/gyms.js',
   SM = 'js/systems/move-sim.js',
-  EF = 'js/systems/move-effects.js',
-  TR = 'js/core/debug-leader-trace.js';
-const ENV = { [AI]: 'LA_AI', [ST]: 'LA_SETTINGS', [IN]: 'LA_INFO', [BE]: 'LA_BELIEF', [PL]: 'LA_PLANNER', [MM]: 'LA_MEM', [AR]: 'LA_ARENA', [LD]: 'LA_LEADER', [BR]: 'LA_BRAIN', [GY]: 'LA_GYMS', [SM]: 'LA_SIM', [EF]: 'LA_EFFECTS', [TR]: 'LA_TRACE' };
+  EF = 'js/systems/move-effects.js';
+const ENV = { [AI]: 'LA_AI', [ST]: 'LA_SETTINGS', [IN]: 'LA_INFO', [BE]: 'LA_BELIEF', [PL]: 'LA_PLANNER', [MM]: 'LA_MEM', [AR]: 'LA_ARENA', [LD]: 'LA_LEADER', [BR]: 'LA_BRAIN', [GY]: 'LA_GYMS', [SM]: 'LA_SIM', [EF]: 'LA_EFFECTS' };
 const M = [
   // #50 (#49 slice 1): Belief, the cooldown window and the gaps it is derived from
   ['the window never narrows', BE, '    lo += (gap - lo) * memoryUse;\n', ''],
@@ -50,7 +49,6 @@ const M = [
   ['a flinch hold accepts an attack', LD, 'return this.acceptsCast() && !this.stFl', 'return this.acceptsCast()'],
   ['an attack starts with no due handoff', LD, '    if (running && e.tell === running) this.telling(e, dt, now);', "    if (running && e.tell === running) this.telling(e, dt, now);\n    else if (!e.tell) for (const s of e.activeGroup()) if (s.t <= 0.5) this.due(e, s, e.moveDef(s.id), now);"],
   ['a new wind-up advances on its first frame', LD, '    if (running && e.tell === running) this.telling(e, dt, now);', '    if (e.tell) this.telling(e, dt, now);'],
-  ['the AI gates its heading on a stun', AI, 'e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));', 'e.heading = G.Status.stunned(e) ? [0, 0] : this.unstick(e, dt, this.execute(e, dt, pl, free));'], // #51 retarget
   ['the AI stops deciding while stunned', AI, 'e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));', 'if (G.Status.stunned(e)) return;\n    e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));'], // #51 retarget
   ['the unstick reads the whole frame, not its own step', LD, 'this.lastStep = { moved: Math.hypot(this.x - ox, this.y - oy), dt };', 'this.lastStep = { moved: 0, dt };'],
   ['a slot press is answered once for good', AI, '        this.slotQ = [];\n        return q;', '        return q;'],
@@ -156,7 +154,6 @@ const M = [
   ['the 0 to 1 check is off', GY, "if (vals.some((x) => typeof x === 'number' && x > 1)) bad.push(", 'if (false) bad.push('],
   ['a trigger may do nothing', GY, "if (t.line == null && t.set == null) bad.push(T + ' does nothing');", ''], // #51 retarget
   ['a trigger may force a swap', GY, '          if (t[k] != null)', '          if (false)'],
-  ["Misty's aggression is the baseline", GY, 'aggression: 0.68,', 'aggression: 0.5,'],
   // slice 4 (#33): the store and the pattern
   ['the store outlives the run', MM, '    end() {\n      store = null;', '    end() {'],
   ['learnRate is ignored', MM, 'return best && !tie && best.n >= learnRate ? best : null;', 'return best && !tie ? best : null;'],
@@ -195,7 +192,6 @@ const M = [
   ['the fraction of a read is dropped', AI, 'this.fractionalReads = Math.max(0, held - this.reads);', 'this.fractionalReads = 0;'],
   ['readCarry is not reset at fight start', AI, 'this.readCarry = 0;', 'this.readCarry = 0.9;'],
   ["misjudge shares randomness's source", AI, 'this.misjudgeSource = G.LeaderPlanner.seeded(', 'this.misjudgeSource = this.draw || G.LeaderPlanner.seeded('],
-  ['the override warning is off', ST, 'if (authored.length < OVERRIDE_WARN_AT) return null;', 'return null;'],
   ['no misjudge noise', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = 0;'],
   ['the noise comes from Math.random', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = misjudge > 0 ? Math.random() * 2 - 1 : 0;'],
   ['the noise is drawn per goal, not per plan', PL, 'costOf(world, goal, steps), false, noiseDraw);', 'costOf(world, goal, steps), false, misjudge > 0 ? misjudgeSource() * 2 - 1 : 0);'],
@@ -217,10 +213,6 @@ const M = [
   ["a trigger's set never wears off (#109 T3)", AI, '      S[t.k] = t.old;\n', ''],
   ["a trigger's goal weights skip the limits (#109 T3)", GY, "for (const problem of personalityTableProblems(t.set[k], k, names[k])) bad.push(T + ': set ' + problem);", 'null;'],
   ['a trigger may set tagMultipliers (#109 T3)', GY, "else if (k === 'goalWeights')", "else if (k === 'goalWeights' || k === 'tagMultipliers')"],
-  // #109: the dev decision trace (16h)
-  ['the AI never calls the trace (#109 trace)', AI, '    if (LeaderAI.recorder) LeaderAI.recorder(this, why);\n', ''],
-  ['the trace keeps every fight (#109 trace)', TR, '    if (fights.length > TRACE.fightsKept) fights.shift();\n', ''],
-  ['the trace keeps only the pick, not the ranking (#109 trace)', TR, 'ranking: choice.ranking.map((entry) => rankedGoal(ai, entry)),', 'ranking: choice.pick ? [rankedGoal(ai, choice.pick)] : [],'],
   // #109: the leader reads its whole kit (16i)
   ['Belief sizes its own hit from species stats (#109 kit)', BE, 'G.Stats.visibleDefenseFrac(\n      terms.A,', 'G.Stats.visibleDefenseFrac(\n      G.Stats.attackFactor(statsOf(e)[1], statsOf(e)[3], levelOf(e), terms.m),'],
   ['the expected crit is dropped (#109 kit)', BE, 'expectedCrit = 1 + Math.min(1, terms.critChance) * (terms.critMul - 1),', 'expectedCrit = 1,'],

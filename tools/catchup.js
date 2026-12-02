@@ -13,7 +13,7 @@ const PROJECT_NUMBER = '2';
 const PROJECT_OWNER = 'Jess-Rivera';
 const HOOK_LOG_LINES_SHOWN = 10;
 
-// ---- pure helpers (checked by docs/proposals/catchup-harness.js) ----
+// ---- pure helpers ----
 
 // Splits a markdown file into { heading: [lines] } by its "## " headings.
 function parseSections(markdown) {
