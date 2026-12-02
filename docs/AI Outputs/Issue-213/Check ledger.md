@@ -28,99 +28,159 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 
 ## Harnesses (stay in docs/, run by check.js)
 
-Reviewed whole per file against the four rules; any check cut is named in the notes.
+Reviewed whole per file against the four rules; any check cut is named in the notes. Reviewed 2026-12-02 (Quick,
+read-only): 18 keep, 52 rewrite, 4 delete. Nothing is applied yet; rewrites and deletes wait on the questions below and
+need node to verify. The most common rewrite is cutting pass lines and section headers so a clean run prints one line.
 
 | Harness | Lines | Verdict | Notes |
 |---|---|---|---|
-| `docs/proposals/ball-sprites-harness.js` | 62 | | |
-| `docs/proposals/boss-owner-harness.js` | 583 | | |
-| `docs/proposals/boss-split-harness.js` | 95 | | |
-| `docs/proposals/candy-harness.js` | 204 | | |
-| `docs/proposals/catchup-harness.js` | 62 | | |
-| `docs/proposals/debug-movechecker-harness.js` | 168 | | |
-| `docs/proposals/debug-registry-harness.js` | 105 | | |
-| `docs/proposals/dps-history-harness.js` | 118 | | |
-| `docs/proposals/drops-harness.js` | 168 | | |
-| `docs/proposals/elite-class-harness.js` | 170 | | |
-| `docs/proposals/elites-harness.js` | 105 | | |
-| `docs/proposals/evo-items-harness.js` | 120 | | |
-| `docs/proposals/evolve-harness.js` | 627 | | |
-| `docs/proposals/friendship-harness.js` | 456 | | |
-| `docs/proposals/ground-items-harness.js` | 123 | | |
-| `docs/proposals/gym-harness.js` | 324 | | |
-| `docs/proposals/gym-leader-harness.js` | 687 | | |
-| `docs/proposals/gym-reward-harness.js` | 67 | | |
-| `docs/proposals/gyms-only-harness.js` | 170 | | |
-| `docs/proposals/hit-parity-harness.js` | 808 | | |
-| `docs/proposals/hooks-harness.js` | 188 | | |
-| `docs/proposals/input-keys-harness.js` | 46 | | |
-| `docs/proposals/item-batch1-harness.js` | 123 | | |
-| `docs/proposals/items-f1-harness.js` | 155 | | |
-| `docs/proposals/items-f3d2-harness.js` | 136 | | |
-| `docs/proposals/items-f3d3-harness.js` | 60 | | |
-| `docs/proposals/keep-sell-harness.js` | 287 | | |
-| `docs/proposals/leader-ai-harness.js` | 3228 | | |
-| `docs/proposals/leader-cast-gate-harness.js` | 273 | | |
-| `docs/proposals/leader-items-harness.js` | 254 | | |
-| `docs/proposals/leader-slots-harness.js` | 328 | | |
-| `docs/proposals/leader-stats-harness.js` | 525 | | |
-| `docs/proposals/leader-team-harness.js` | 245 | | |
-| `docs/proposals/learnset-harness.js` | 67 | | |
-| `docs/proposals/lost-pokemon-harness.js` | 209 | | |
-| `docs/proposals/mosaic-harness.js` | 98 | | |
-| `docs/proposals/move-emit-harness.js` | 288 | | |
-| `docs/proposals/move-geom-harness.js` | 105 | | |
-| `docs/proposals/move-intent-harness.js` | 142 | | |
-| `docs/proposals/move-motion-harness.js` | 276 | | |
-| `docs/proposals/move-persist-harness.js` | 231 | | |
-| `docs/proposals/move-plain-harness.js` | 214 | | |
-| `docs/proposals/move-riders-harness.js` | 215 | | |
-| `docs/proposals/move-selfcast-harness.js` | 314 | | |
-| `docs/proposals/move-sim-harness.js` | 309 | | |
-| `docs/proposals/move-travel-harness.js` | 355 | | |
-| `docs/proposals/pixel-dither-harness.js` | 115 | | |
-| `docs/proposals/player-entity-harness.js` | 357 | | |
-| `docs/proposals/player-move-trace-harness.js` | 498 | | |
-| `docs/proposals/pokebox-copies-harness.js` | 477 | | |
-| `docs/proposals/pokebox-evs-harness.js` | 176 | | |
-| `docs/proposals/pokebox-stats-harness.js` | 157 | | |
-| `docs/proposals/rescue-harness.js` | 372 | | |
-| `docs/proposals/run-info-harness.js` | 281 | | |
-| `docs/proposals/run-stats-harness.js` | 468 | | |
-| `docs/proposals/shop-screens-harness.js` | 264 | | |
-| `docs/proposals/shops-harness.js` | 183 | | |
-| `docs/proposals/silver-harness.js` | 107 | | |
-| `docs/proposals/speed-band-harness.js` | 107 | | |
-| `docs/proposals/starter-regions-harness.js` | 36 | | |
-| `docs/proposals/stat-stage-harness.js` | 213 | | |
-| `docs/proposals/status-sliceA-harness.js` | 88 | | |
-| `docs/proposals/status-sliceC-harness.js` | 134 | | |
-| `docs/proposals/status-sliceD1-harness.js` | 65 | | |
-| `docs/proposals/status-sliceD2-harness.js` | 106 | | |
-| `docs/proposals/status-sliceE1-harness.js` | 120 | | |
-| `docs/proposals/status-sliceE2b-harness.js` | 73 | | |
-| `docs/proposals/team-cards-harness.js` | 453 | | |
-| `docs/proposals/team-harness.js` | 286 | | |
-| `docs/proposals/team-menu-harness.js` | 166 | | |
-| `docs/proposals/tokens-harness.js` | 78 | | |
-| `docs/proposals/type-chart-harness.js` | 550 | | |
-| `docs/proposals/ui-readers-harness.js` | 170 | | |
-| `docs/proposals/upgrades-harness.js` | 186 | | |
+| `docs/proposals/ball-sprites-harness.js` | 61 | keep | Guards the generated ball centreShift table: whole pixels, under half a frame, tilt frames keep x 0, valid animation frames. |
+| `docs/proposals/boss-owner-harness.js` | 582 | rewrite | Guards the wild-body leader brain (tells, forms, reach, pacing, riders, utility pick). line 78: Brock loop 1 cards damage 6, count 2... (cut: card/stack count); lines 79, 80: pilot set and loop 1 set ids (cut: pins data); line 385: the overlay record marks one pick (cut: rule 3, ?dev overlay); line 327: the new path is the only path, no flag (cut: wiring); line 439 section 12 guards, source greps for kind, BY_ID, addStack, weight (cut: rule 3, code text). Prints pass lines (17 section lines). mutate: yes |
+| `docs/proposals/boss-split-harness.js` | 94 | rewrite | lines ~39-43, section 1 (cut: rule 3, module, dev.html order, NEED). lines ~45-49, section 2 prototype and source greps (cut: layout). line ~62: "gym-arena.js spawns through G.Boss.make only" (cut: grep). line ~74: "a wild enemy updates with no brain" (cut: rule 1). Keep sections 3 to 5. Prints pass lines. mutate: yes |
+| `docs/proposals/candy-harness.js` | 203 | keep | Exp Candy: all-Common floor vs the pokeapi median, growth curves, levels, bag, give, give until, Level Up, handfuls, save migrate and sanitize. Section 6 (lines 195 to 199, gym candy table validator): see open questions. Prints pass lines (lines 65, 75, 111, 126, 170, 191, 200). mutate: yes |
+| `docs/proposals/catchup-harness.js` | 61 | delete | Rule 3: it tests tools/catchup.js, a dev tool. |
+| `docs/proposals/debug-movechecker-harness.js` | 168 | delete | Tests G.Debug.movechecker and newcombat, a G.Debug dev tool (rule 3). mutate: yes (delete with it) |
+| `docs/proposals/debug-registry-harness.js` | 104 | delete | Rule 3: it checks that the G.Debug split files register their commands (a dev tool and code layout). tools/check.js runs it, so that entry goes too. |
+| `docs/proposals/dps-history-harness.js` | 117 | keep | Guards DPS history buckets, 5 s average, swap credit, sparkline window, totalDamage and fieldSeconds (feeds the HUD DPS panel and Run Stats). |
+| `docs/proposals/drops-harness.js` | 168 | rewrite | Prints pass lines (7 summary lines). Lines 125 to 126 "... places a drop outside G.Drops" (cut: rule 3, source grep of wiring). |
+| `docs/proposals/elite-class-harness.js` | 170 | rewrite | Line 61 "G.Enemy names the wild base class", line 66 "Elite overrides only its mods", line 67 "the spawner builds the Elite class" (source grep), line 69 "the wild class has no elite branch left" (cut all: rule 3, code layout). Line 153 "Roar slides a wild entity" (reshape: rule 2, kx !== 0 only says something changed; give the exact push). mutate: yes |
+| `docs/proposals/elites-harness.js` | 104 | rewrite | line ~98: "update errors" / "elite ran as chase/ranged/..." (cut or reshape: rule 1, only checks no error thrown; the leaving-unit check on the same line stays). line ~48: section 3 HP model mostly prints and only asserts the min multiplier (reshape: exact hand-derived HP at 2 or 3 times). line ~42: section 2 prints sample species. Prints pass lines. |
+| `docs/proposals/evo-items-harness.js` | 119 | keep | Guards evolution items checked against the pokeapi CSVs, the table, buying, and save migrate/sanitize round trip. Prints pass lines. |
+| `docs/proposals/evolve-harness.js` | 626 | rewrite | Guards evolve routes, item spending, branch picks, flags, ready toast. Cuts: line 592 block, F12 source grep of game.js endRun for G.EvoFlags.settle (cut or reshape to a behavior test: rule 3, wiring grep); line 305 Wurmple split 40 to 60% over 400 uids (reshape: rule 2, statistical, check stability only or name fixed uids). Prints pass lines (about 12 section lines). mutate: no own file (friendship-mutate.js drives it via FRIEND_*) |
+| `docs/proposals/friendship-harness.js` | 455 | rewrite | Prints a section line for F1 to F11 on a clean run (lines 130 to 447), so cut those. The checks themselves (settleRun formula, fatigue rates, rest drop, balls, defaults, fatigue items, exhausted at 80%) carry actual vs expected and keep. Prints pass lines. mutate: yes |
+| `docs/proposals/ground-items-harness.js` | 122 | rewrite | line ~91: "7 bag berries, got N" (cut: rule 2, a list length that changes when a bag berry is added). The rest guards the ground-item table, weighted roll, heals, stages, guards, Pinap drop bonus, berry bag and chips. Prints pass lines. Two sections are both numbered "7". |
+| `docs/proposals/gym-harness.js` | 324 | keep | Guards gym authoring validation, 4:00 gate, leader damage and card folds, schedule, stage ladders, lineup, card pool per loop, defs, sim events, gym toasts. Section lines go through a muted console.log (line 31), so a clean run prints one line. See open question on debugLoop/debugEsc. mutate: no |
+| `docs/proposals/gym-leader-harness.js` | 686 | rewrite | line 398: heal and stabFor are inherited (cut: rule 3, layout); line 550: Brock and Misty are switched on, nothing else (cut: list changes when a gym is added); lines 548, 552, 554: Misty hpMult 25, Brock hpMult 16/12, Brock restriction set (cut: pins tuning data); line 645: Brock loop 1 set by hand (cut, pins data); line 278: sleep rolls 1 to 3 s, 20 random tries (reshape: Math.random low then high); line 347: the tell fires a move, casts >= 1 (reshape: rule 2, name the move). Prints pass lines: no. mutate: yes |
+| `docs/proposals/gym-reward-harness.js` | 66 | rewrite | line ~53: "a gym win reports no progress event now" (cut: rule 3, absence of removed code). line ~57: "gym:badge payload is not plain data" (cut: rule 3 if it only matters for co-op). line ~55: coins "< 10" (reshape: exact count). Guards the gate, arena, win and badge package. Prints a summary line. |
+| `docs/proposals/gyms-only-harness.js` | 170 | rewrite | Prints pass lines. Section 1 lines 49 to 54 (module registered, files deleted, NEED, dev.html order) and section 2 lines 65 to 77 (search guard and db.js grep) (cut: rule 3, layout). Line 86 "the other lists are intact (A.length > 20, weeklies === 4)" (cut: rule 2, incidental count). Line 133 regex on events.js pool (reshape: rule 3, test the pool itself). mutate: yes |
+| `docs/proposals/hit-parity-harness.js` | 807 | rewrite | Guards hit damage numbers (you on wild/Elite, leader on you, contact, shots, hazards, DoT, Mimic). Cuts: line 739 section 8 "slice 4a structure", the source-text greps on applyHit, takeHit, combat.js, hazards.js, status.js and enemy.js, plus the prototype-ownership checks (cut: rule 3, wiring); keep its applyDamage stab checks (they test math). Prints pass lines (9 section lines). mutate: yes |
+| `docs/proposals/hooks-harness.js` | 187 | delete | rule 3: it tests only the .claude/hooks scripts, which Jess ruled dev tooling on 2026-12-01. |
+| `docs/proposals/input-keys-harness.js` | 45 | keep | Guards that text fields keep Tab, Space and arrows while the game blocks them elsewhere, and that Tab still counts for cycle_next. mutate: yes |
+| `docs/proposals/item-batch1-harness.js` | 122 | rewrite | line ~97: "starf names the stat it raised" (reshape: rule 4, 40 random tries; set Math.random low then high). line ~60: rock and chest hp read from world.js by regex (reshape: get hp from loaded data, not a source grep). Prints pass lines. |
+| `docs/proposals/items-f1-harness.js` | 155 | rewrite | Prints pass lines. Lines 29 to 30 "counts 70/45" and "run tier count 25" (cut: rule 2, the item list length changes when content is added). Lines 72 to 77 (200 to 2000 random rolls) (reshape: rule 2, fix Math.random low then high, as in the precedent). The 18 Stones and 18 type items keep (18 types is fixed). |
+| `docs/proposals/items-f3d2-harness.js` | 136 | keep | Guards new save starters, old save migration, once-only unlock, cleanLoadout (slot cap, one Stone, no dupes, unknown or locked), sanitize, Inventory equip rules. Prints pass lines (section headers). |
+| `docs/proposals/items-f3d3-harness.js` | 76 | keep | Guards Shop prices, buyTeamItem, buySlot order and charges, loadout cap and buyBerrySlot, with hand-written prices. Prints pass lines. |
+| `docs/proposals/keep-sell-harness.js` | 287 | rewrite | Guards keep/sell of catches with a full box: placement, held copies, UUIDs, auto-sell on load, cleanup. Cut section pass lines 67, 75, 89, 100, 135, 146, 166, 199, 222, 231, 245, 267, 282. Final line "all passed" carries no count. prints pass lines. mutate: no |
+| `docs/proposals/leader-ai-harness.js` | 3228 | rewrite | About 30 cuts, mostly rule 3. Main ones: 2825-2866 all seven 16h checks of the dev decision trace (cut: rule 3, dev tool). 2286-2289 15k overlay status, plan lines and window bars (cut: rule 3, dev overlay). 3150 "17h: the overlay shows the chosen plan's noise" (cut: rule 3). 1255/1256/1258 G.Game.startRun/endRun and the memory module greps, 1720-1722 12g, 1759/1761 13a, 1917 13h, 2056 14l, 2233 15i, 3142 17g arena (cut: rule 3, source-text wiring greps). More in the next row. mutate: yes Still the same file, more cuts. "Something is gone" checks: 906 pacing gone, 1755 no Caster, 1767 13b, 1918 13h Decider holds it, 2234 15i old stance, 2646/2647 16e old swap choice and settings gone (cut: rule 3, code layout). 3003 "17: every G.LeaderSettings name is the same object on G.LeaderAI" (cut: layout). 210-212 the controller answers seven calls, one controller per team, not IDLE (cut: wiring). 3135 "the planner names the eleven tags" (cut: list length changes when content is added). Clean run prints one line: yes, no pass lines. |
+| `docs/proposals/leader-cast-gate-harness.js` | 272 | rewrite | line 266: "the leader's SimPass and its due step are found" (cut: rule 3, a source-text grep). line 267: "the leader's due step measures no reach of its own; it asks your gate" (cut: rule 3, a grep of how the file is wired; the 10 frame scenarios already test the behaviour). line 268: "your cast gate is one check the sim exposes" (cut: rule 1, typeof function). mutate: yes |
+| `docs/proposals/leader-items-harness.js` | 253 | rewrite | line 152: "the 3+ rule is 3" (cut: rule 1, a constant pinned; the 3 vs 2 mon cases test it). line 168: "and the dev warning says so", lines 169 and 170: teamItemWarn cases (cut: rule 3, the gyms.js comment calls it "a dev warning, never a block"). line 249: "Q6: Misty authors none of them" (cut: pins authored content). Lines 241 to 248 validator: see open questions. mutate: yes |
+| `docs/proposals/leader-slots-harness.js` | 328 | rewrite | Guards leader slot groups, bonds, tells, switch sound, bond validation. line 323: "sense reads no gym rule" (cut: rule 3, a source-text grep of G.Boss.sense.toString(), code layout). The retired pick section (line 222 comment) is already gone. Clean output. mutate: yes |
+| `docs/proposals/leader-stats-harness.js` | 524 | rewrite | Guards leader HP, attack factor, defense, profile, cards, items, restrictions, enrage, validator. line 405: Misty authors exact restrictions JSON (cut: pins her data, contradicts the relations section below it). line 26: LS_HUD maps js/ui/hud.js, which is never loaded (cut the dead entry). Prints pass lines: no. mutate: yes |
+| `docs/proposals/leader-team-harness.js` | 244 | rewrite | line 159: "the gym's cards are on the shared store once (Zinc 3 = +15%)" (reshape: the shared store is the point; drop the exact Zinc 3 stack Misty authors, or use a fixture card). lines 139, 160 and 239: hpMult 25 / 19 "authored" (see open questions). line 240: "Misty validates" (see the validator question). mutate: yes |
+| `docs/proposals/learnset-harness.js` | 66 | rewrite | line ~33: "the pool is cached" (cut: rule 3, an implementation detail). line ~47: "the Kanto hold is gone" (cut: rule 3, absence of removed code). line ~42 loads tools/move_import.js heldIds (see questions). The rest guards real learnsets, top-up to 4, every live move has a learner, TMs. |
+| `docs/proposals/lost-pokemon-harness.js` | 208 | keep | Lost Pokemon pool rebuilt from pokeapi, recruit odds by star, nature held to settle, hover vs walker, liquid spawn spots, English lines. Prints only failures, one line when clean. mutate: yes |
+| `docs/proposals/mosaic-harness.js` | 97 | keep | Guards the mosaic background: start and stop free the context, one instance, no-WebGL fallback, bursts, static and reduced motion, frame cap. Prints pass lines. |
+| `docs/proposals/move-emit-harness.js` | 288 | rewrite | Checks sound (Meteor Mash, Toxic Spikes, Discharge, trails, Spikes cap, Gust, Will-O-Wisp, schedule, termination bursts). Cut section pass lines 99, 117, 135, 149, 161, 178, 192, 206, 214, 229, 238, 284. prints pass lines. mutate: yes |
+| `docs/proposals/move-geom-harness.js` | 104 | keep | Guards segDist2, shapeOf (grow, lens, caps), contains for each shape family, ring timing, and that boundsOf never under-covers. |
+| `docs/proposals/move-intent-harness.js` | 142 | rewrite | Prints an extra line on a clean run (line 139, ran, pending and blocked). Line 46 "every resolved move but the retired Hail is routed (185)" (reshape: rule 2, incidental count). Line 126 "source ... is a real MOVE-INTENT entry" (cut: rule 3, doc cross-reference). The scenario checks keep. |
+| `docs/proposals/move-motion-harness.js` | 276 | rewrite | Checks sound (Quick Attack dash, bone returns, knockback, walls, i-frames, roots, confusion, determinism). Cut section pass lines 114, 137, 156, 195, 207, 260, 266, 272. prints pass lines. mutate: yes |
+| `docs/proposals/move-persist-harness.js` | 230 | rewrite | line 144: "the sweep case is real" (cut: rule 1, arithmetic on constants, cannot fail; keep it as a comment). lines 214 to 219 I2 deep-freeze: see open questions. Prints pass lines (a summary per section, lines 111, 126, 154, 168, 174, 189, 200, 209, 220, 227). mutate: yes |
+| `docs/proposals/move-plain-harness.js` | 213 | rewrite | line 42: "the 20 moves of slice 4r all exist" (reshape: keep "exist", drop ALL.length === 20, which is the file's own list and cannot fail). line 84: "casts ... without throwing" (cut: rule 1, a no-error check; line 86 and section 2 test the casts). lines 185 to 188 Bug Bite stub: see open questions. No mutate file (by design, the header says no new runtime logic). |
+| `docs/proposals/move-riders-harness.js` | 214 | rewrite | line 127: the String Shot -2 check is inside a `//` comment, so it never runs (reshape: put it back on its own line, see bugs). lines 119 to 123 retired fields (3b): see open questions. Prints pass lines (section summaries, lines 59 to 211). mutate: yes |
+| `docs/proposals/move-selfcast-harness.js` | 314 | rewrite | Checks sound (chain math, revisits, Hex, flat damage, setWeather, Substitute, heal aura, stat buffs, commitment). Cut section pass lines 76, 93, 108, 122, 129, 144, 150, 178, 211, 252, 276, 299, 310 (several print rolled rates). The final line has a leading newline. prints pass lines. mutate: yes |
+| `docs/proposals/move-sim-harness.js` | 309 | keep | Guards move sim golden damage, gates, fans, casting cadence, stun and death, hit-time stats, routing, props, crit mix. Only FAIL lines plus one summary. mutate: yes |
+| `docs/proposals/move-travel-harness.js` | 355 | rewrite | Checks are sound (aimTrack, Flamethrower, Rock Slide, delay, Psychic, Bubble Beam, Fairy Wind, Aura Sphere, Confusion, determinism). Cut the section pass lines at 137, 146, 191, 199, 222, 260, 282, 317, 329 (prints an Aura Sphere reach value), 332, 343, 351, and the n/n line 353 can stay as the single line. prints pass lines. mutate: yes |
+| `docs/proposals/pixel-dither-harness.js` | 114 | keep | Guards the two-type rim dither mask (pure left and right, dithered band, rising density, seeded) and its painting. mutate: yes |
+| `docs/proposals/player-entity-harness.js` | 356 | rewrite | About 20 cuts. lines 117 to 141: class, prototype, statics placement and method lists (cut: rule 3, layout), but keep the DODGE, SWAP_LOCK and xpFor values at lines 138 to 140. line 129: "the co-op follow is human only" (cut: co-op). lines 292 to 327: source greps, NEED array and isPlayer counts (cut: rule 3). The controller, aim, hurt and #97 checks stay. mutate: yes |
+| `docs/proposals/player-move-trace-harness.js` | 497 | rewrite | 2 cuts. line 407: "game.js: your frame runs swap, shake, body, slot hold, sim pass in that order" (cut: rule 3, a source-text grep of game.js). line 408: "game.js: your slot keys are read before your frame (handleKeys)" (cut: rule 3, grep). The live trace replay and the leader-frame order checks stay. mutate: yes |
+| `docs/proposals/pokebox-copies-harness.js` | 476 | rewrite | Prints 23 section header lines on a clean run (lines 32 to 473), so cut those and keep only the final line. The checks themselves (byte layout, rolls, clean, boxes, selling, lock, favorite, nickname, bulk sell) guard save-copy behavior and keep. Prints pass lines. mutate: yes |
+| `docs/proposals/pokebox-evs-harness.js` | 176 | rewrite | 19 source-regex checks at lines 152 to 171 (enemy.js payKill, game.js evKill, endRun and quitRun, run-ui.js, ev-screen.js, dev.html and main.js NEED). Cut all (rule 3, wiring and layout). Main ones: line 161 "the old allocation screen is retired..." and line 162 "the EV screen loads (dev.html) and is required (main.js NEED)". Lines 1 to 146 keep (stat math, yields, banks, caps). mutate: yes |
+| `docs/proposals/pokebox-stats-harness.js` | 157 | rewrite | Line 151 "game.js: the roster loop passes the slot uid to buildFighter" and line 152 "game.js: buildFighter builds the Player with the copy profile" (cut: rule 3, source greps of wiring). The rest guards IV, nature and HP math, profileOf and setIvNature. mutate: yes |
+| `docs/proposals/rescue-harness.js` | 371 | rewrite | Prints section lines 1 to 6f on a clean run, so cut those. Line 219 also prints the flee miss counts. Section 5d checks "in co-op not at all" (cut that part: rule 3, co-op is deferred). The rest checks against the acquisition spec figures and keeps. Prints pass lines. mutate: no |
+| `docs/proposals/run-info-harness.js` | 281 | rewrite | Pure run-info rows (Faints, zeros and so on) stay. Cut lines 190 to 214 (pause-menu mount greps, dev.html order, 200/201 NEED array (rule 3, wiring); 203 to 207 G.Debug runinfo/regionbest/recordcheck (rule 3, dev tool); 209 to 212 getter source greps), and 274/275 RunStatsBox greps (wiring). Line 247 "still twelve rows" pins a list length (rule 2). mutate: yes |
+| `docs/proposals/run-stats-harness.js` | 467 | rewrite | About 20 cuts. line 220: "no record or no slot: every write is a no-op (no throw)" and line 321: "a leader with no record: its hooks are no-ops" (cut: rule 1, both are ok(true)). lines 374 to 392 and 455 to 462: onDealt call text, NEED array, dev.html load order, endRun, regionRecord and fightStartedAt regexes (cut: rule 3, source greps). The logic checks stay. mutate: yes |
+| `docs/proposals/shop-screens-harness.js` | 263 | rewrite | 17 cuts. All of section 10, lines 175 to 197 (14 checks: dev.html order, NEED, SCREENS, the game.js and shop-ui.js regexes) (cut: rule 3, wiring and source greps). line 84: "the price reads no run time and no level" (cut: rule 3, a grep; line 82 tests it). lines 230 and 232: "no longer read bans" (cut: rule 3, greps). mutate: yes |
+| `docs/proposals/shops-harness.js` | 182 | rewrite | 14 cuts. Section 7, lines 168 to 179 (11 checks: dev.html order, NEED, gym.js, game.js and hud.js regexes) (cut: rule 3, wiring). line 76: "shops.js keeps time only from the run clock" (cut: rule 3, a grep; line 80 tests the behaviour). lines 158 to 160: "no shops in co-op" (cut: rule 3, a co-op only path). line 134: "no opens soon notice" (cut: rule 1, a dead feature). mutate: yes |
+| `docs/proposals/silver-harness.js` | 106 | rewrite | 12 cuts (rule 3, source greps of wiring or layout): line ~37 (levelForTime grep part), lines ~67-70 (startRun/endRun/save greps), ~74-77 (enemy.js grep), ~82-85 (hud greps, co-op hidden), ~89-92 (dev.html order, NEED), ~96-101 (png size, sheet entry). Keep sections 1 to 4b. mutate: yes (the mutate file must drop the SV_GAME/ENEMY/HUD/DEV/MAIN mutants too). |
+| `docs/proposals/speed-band-harness.js` | 106 | rewrite | line ~99: "6: wild enemy speed reads G.Stats.speedToPx" (cut: rule 3, source grep). The rest guards the 0.95 to 1.05 band, speed ordering, median rate 1, IV/nature/EV effect, the dodge tick and Bright Powder. |
+| `docs/proposals/starter-regions-harness.js` | 35 | keep | Guards 9 regions in order, 3 starters each, the right generation, Grass/Fire/Water order, a start move, no repeats. mutate: yes |
+| `docs/proposals/stat-stage-harness.js` | 212 | keep | stat stage trackers: Gate, Duration, Self-drop Gate, clamps, who rolls, bench and faint, pure buffs, crit stages. Prints pass lines (section summaries, lines 89, 105, 114, 131, 143, 151, 167, 178, 190, 209). mutate: yes |
+| `docs/proposals/status-sliceA-harness.js` | 87 | rewrite | lines ~81-84, section 9 "logger DOT line lacks percent" (cut: rule 3, G.Log is the dev combat logger; it also skips itself silently). The rest guards the STATUS table, immunities, burn, poison and Toxic math, and refresh. Prints pass lines. |
+| `docs/proposals/status-sliceC-harness.js` | 134 | rewrite | Prints pass lines plus a blank line. Line 83, the strong-host freeze and sleep window block is empty, so it cannot fail (cut or reshape: rule 1). Lines 110 to 111, section 10 has no asserted control (it says "movement is stubbed"), so stand-still is vacuous (reshape: rule 1). Line 74, 200 random sleeps (reshape: random low then high). Line 126, 0.62 bound vs the "~2 s in 10.5" comment (see questions). |
+| `docs/proposals/status-sliceD1-harness.js` | 64 | rewrite | line ~37: "'APPLY_GAP' in S / 'ROLL_GAP' in S" part (cut: absence of legacy code). line ~59: source greps "enemy movement does not read Stages.speedMul" and "Enemy.update does not tick the stages" (cut: rule 3, the expiry through Enemy.update already covers it). Prints pass lines. |
+| `docs/proposals/status-sliceD2-harness.js` | 105 | rewrite | line ~46: "remote copies do not flinch (co-op deferred)" (cut: rule 3, co-op only). line ~72: "movement does not read the recoil" (cut: rule 3, source grep, the Enemy.update checks already cover it). The rest guards flinch lost actions, recoil, hold and taunt. Prints pass lines. |
+| `docs/proposals/status-sliceE1-harness.js` | 119 | rewrite | line ~60: "63 carriers" and line ~63: "class table: 47 primary / 16 secondary" (cut the counts: rule 2, incidental roster size; keep the both-ways set match). line ~112: rebind check (reshape: see Bugs). Sections 5 and 8 read expected values from C.cap and C.nova.stack (reshape to the ruled numbers). Prints pass lines. |
+| `docs/proposals/status-sliceE2b-harness.js` | 72 | keep | Guards faint and revive clearing statuses, bench ticking, and auto-shake at 3 taps per second. Prints pass lines. The header still describes E2b self-cast and E2d sections that were removed (stale comment). |
+| `docs/proposals/team-cards-harness.js` | 452 | rewrite | Cut the section headers (lines 91 to 449). Cut lines 395 and 396, the debug cards set (rule 3, G.Debug). Cut the source greps at lines 196, 197, 241, 303, 389, 447 and 448 (rule 3). line 186: "eligible <card>" (reshape: rule 2, it pins full move-id lists that change whenever a move is added). lines 364 and 367: legacy-path-gone checks (cut: rule 3, layout). Prints pass lines. mutate: yes |
+| `docs/proposals/team-harness.js` | 286 | rewrite | Behaviour checks (lines up to about 245: stores, swap carry, bench tick, faint report) stay. Cut lines 254 to 272 (about 17 source greps of game.js, e.g. 269 "pl follows the Team in exactly two places"), 274 "team.js has no sound, camera..." (rule 3, layout), dev.html script order (276 to 280), 281 "the NEED array lists Team" (rule 3, wiring). mutate: yes |
+| `docs/proposals/team-menu-harness.js` | 166 | keep | Guards revert by copy, slot 1 never empty, no duplicated or lost copy, sell protection and coin math, full box refusal, list filters and sorts. Prints pass lines (section headers). mutate: yes |
+| `docs/proposals/tokens-harness.js` | 77 | keep | Guards that every colour token resolves, and the Unified palette (all different, grey order, ramp lightness order). |
+| `docs/proposals/type-chart-harness.js` | 550 | rewrite | Prints pass lines (section headers 1 to 6). Section 6 is 6 source-text greps, cut all: line 534 "boss-ai: the leader factor folds no STAB", 535 "stabFor", 537 "combat.js: contact and shots send STAB", 539 "hazards.js...", 542 "move-effects: flat damage has no STAB" (rule 3, wiring; sections 2 and 5 already test the behaviour). Line 544 "debug.js: all 8 test-dummy spawns are typeless" (cut: rule 3, G.Debug tool). mutate: yes |
+| `docs/proposals/ui-readers-harness.js` | 170 | rewrite | Prints pass lines. Line 35 "186 resolved defs..." (reshape: rule 2, list length that grows with content). Line 56 "the expected badge table covers 63 moves" (cut: rule 1, counts the harness's own table). Section 8, lines 160 to 165 (tools/kind-guard.js) (cut: rule 3, tools/ script). mutate: yes |
+| `docs/proposals/upgrades-harness.js` | 185 | rewrite | line 51: "the catalog holds N upgrades, the design 10" (cut: an incidental count; line 50 already checks each of the 10 by id, so this only breaks when an upgrade is added). Prints pass lines (lines 53, 66, 85, 103, 130, 146, 182). No mutate file. |
+
+### Open questions (harnesses)
+
+Asked plainly, no default. Line numbers are as the reviewers read them and may be off by a line or two.
+
+1. The old single-body gym path (G.Boss.make with no playerEntity) still ships for gyms without playerEntity until #111 slice 12. Do boss-owner, boss-split, gyms-only and gym-reward stay until then, or go now (gyms-only folded into gym-leader)?
+2. G.Gyms.validate (the gym data validator; confirmed 2026-12-02: no caller anywhere under js/, only the harnesses). Game functionality or an authoring tool? It decides gym-harness section 10, gym-leader section 10, leader-stats section g, leader-items 241 to 248, leader-team 240 and candy section 6.
+3. Console warnings at fight start that never block (leader-stats card budget warning, leader-items teamItemWarn, leader-ai 17g intelligence override warning). Dev tooling or game functionality?
+4. Checks pinning authored tuning: Brock and Misty hpMult (gym-leader 548 to 554, leader-team 139, 160, 239), aggression, learnRate and predictCap (leader-ai 908, 1231, 1232), Misty restrictions JSON (leader-stats 405), Misty loop 2 lineup (leader-ai 423), Brock loop 1 cards (boss-owner 78 to 80). The same as the card and stack counts already ruled out, or real checks of the loop scaling?
+5. Code invariants: G.MoveDefs deep-frozen and unchanged after folds (move-persist 214 to 219, team-cards 81 and 90), retired fields absent from resolved effects (move-riders 119 to 123), and checks that a retired thing stays gone (ui-readers 129 to 133, drops 124, learnset "Kanto hold is gone", gym-reward "no progress event"). Keep or cut?
+6. Anti-vacuity guards: fixture sanity checks (gym-leader 214, hit-parity 451 and 596) and sweep-count floors (evolve under 250 lines, F12 under 20, leader-stats held over 30). Keep or cut?
+7. Exact content pinned: team-cards section 8 card summary and hint text, default keybinds and presets (status-sliceE1 section 9, input-keys), the save record byte sizes (pokebox-copies section 1), run-info "still twelve rows", the code's six banned items (leader-stats 297), leader-ai baseline constants (904, 905, 907, 1230, 1945, 3025). Pin or not?
+8. player-move-trace replays a recorded golden trace and fails on any movement change until re-recorded. Does a recorded trace count as knowing what right looks like?
+9. Source greps that stand in for real rules: pokebox-evs 156 to 158 (a quit gives no EVs, a fall and a crash save keep them), run-info 205 (regionRecord reached through a G.Debug command), team-harness 266 (the bench faint toast), run-info 195 (the paused panel never reads per frame). Rewrite as behavior tests, or cut with the other greps?
+10. Coverage and parity rules: move-intent 138 "every routed move has a scenario", ui-readers 60 and 96 to 106 (badges and parity against the frozen legacy table). Keep?
+11. Generated-table and token checks: ball-sprites (the table tools/make_ball_sprites.py writes), tokens "every colour token resolves". Game functionality?
+12. Dev-folder coupling: learnset uses tools/move_import.js heldIds; team-cards 177 to 186 skip moves through the KANTO1 set and the import-batch JSON. Acceptable, or should the held list live in game data?
+13. G.Gym.debugLoop and debugEsc (gym-harness section 9 and setup): dev tools or real loop setters?
+14. status-sliceC 126 allows up to 62% stun time where the comment says about 2 s in 10.5. Tighten to the hand-derived figure, or leave it?
+15. boss-owner section 2 derives its Tackle numbers from Brock's current cards. If those pins go (question 4), use a made-up card pool as leader-stats section h does?
+
+### Bugs and stale checks seen (to confirm with node before fixing)
+
+- move-riders 127: FIXED 2026-12-02 (the String Shot -2 check sat after a `//` on the same line, so it never ran; now on its own line with the actual stage in the message).
+- status-sliceE1 115: FIXED 2026-12-02 (the rebind check only failed when a conflict was reported and attack_2 still held keyj; it now fails whenever attack_2 still holds keyj, printing both bindings). Still open: section 8 reads its expected stack from C.nova.stack, so it cannot catch a wrong constant.
+- status-sliceC 83: an empty if block, so the strong-host freeze window is never asserted; section 10's stand-still check runs with movement stubbed, so it proves nothing.
+- status-sliceA section 9: wrapped in try/catch, logs "skipped" instead of failing (and it tests the dev combat logger).
+- drops 105: the pass text says Gholdengo 6 and rescue 12, the checks expect 7 and 13.
+- leader-stats 26: LS_HUD points at js/ui/hud.js, which the harness never loads, so a mutation of it cannot fail.
+- leader-ai 2506: a SimBus move:cast listener is never removed (inert, but it leaks into later sections); line 140's comment on blocked() is stale; section 16e is still blocked on #60.
+- shops 134 and shop-screens 180 guard "opens soon" text that was removed in step 4.
+- Stale headers or labels: evolve (still "red until built"), items-f1 (still "11-item port"), status-sliceE2b (lists removed sections), ground-items (two sections numbered 7), keep-sell 13 (the run-trace reason for loading simbus.js), gym-leader MISTY_A comment; elites about 89 assigns a value to itself.
 
 ## tools/check.js steps
 
+Reviewed 2026-12-02 (Quick). "open" rows wait on the questions under the table, asked with no default.
+
 | Line | Step | Verdict | Notes |
 |---|---|---|---|
-| 38 | 1. Syntax check (node --check): game code, tools, the service worker. | | |
-| 54 | 2. Harnesses: every *harness*.js under docs/ (exit code 0 and no line containing FAIL). | | |
-| 85 | 2b. Invariant I1 guard: the new combat files (js/systems/move-*.js) must never mention the legacy move `kind`, comments included. | | |
-| 99 | 2c. Legacy move guard (slice 7a, final in 7b-2b): no legacy move-table read (G.Moves.BY_ID, G.Kinds, a move's kind) in any game file (tools/kind-guard.js). | | |
-| 114 | 2d. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js). | | |
-| 126 | 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as | | |
-| 160 | 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar, and the resolver self-test and parity run must not crash; | | |
-| 203 | 4. Lint (ESLint, warn-only for now: the count is printed, it never fails the run). Skipped if dev dependencies are not installed. | | |
-| 223 | 5. Format drift (Prettier, report only: the count is printed, it never fails the run). | | |
-| 239 | 6. Dashboard (tools/dashboard.js): its code map must list exactly the non-vendor scripts dev.html loads, and its | | |
+| 38 | 1. Syntax check (node --check): game code, tools, the service worker. | keep | a js/ file that does not parse stops the game loading; tools/ files ride along (question 5) |
+| 54 | 2. Harnesses: every *harness*.js under docs/ (exit code 0 and no line containing FAIL). | rewrite | cut the empty `KNOWN_STALE` list and its skip branch (nothing left to skip since the migration); the run itself stays (exit 0 and no FAIL or Error line). Per-file verdicts: the Harnesses table |
+| 85 | 2b. Invariant I1 guard: the new combat files (js/systems/move-*.js) must never mention the legacy move `kind`, comments included. | open | question 1: bans a word in move-*.js, comments included; nothing the player sees changes when it fails (code layout, rule 3) |
+| 99 | 2c. Legacy move guard (slice 7a, final in 7b-2b): no legacy move-table read (G.Moves.BY_ID, G.Kinds, a move's kind) in any game file (tools/kind-guard.js). | open | question 1: code layout; G.Moves still exists (js/data/moves.js:120), so a stray read runs on old data rather than crashing. ui-readers-harness.js also calls kind-guard |
+| 114 | 2d. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js). | open | question 2: docs, not the game (rule 3); the Claude Code hook checks it at write time, this step is the only check on decision files written from Quick |
+| 126 | 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as | delete | code layout (looks and markup kept out of js/ui/lib/behavior, old homes only pass it on); same ruling as smoke-ui row 166 (input mode, menu cursor and dialog come from js/ui/lib/behavior) |
+| 160 | 3. export_moves.js --check | keep | js/data/moves-generated.js matches its source JSON (no hand edits) |
+| 160 | 3. move_import.js --check | keep | the built move catalog matches the import batches |
+| 160 | 3. validate_moves.js | keep | every move passes the grammar in js/data/move-attributes.js |
+| 160 | 3. validate_moves.js --resolved | keep | every resolved move (G.MoveDefs) passes the grammar |
+| 160 | 3. move_parity.js | delete | rule 1: a report, exit 1 only on a crash or its own self-test; cd and power are compared against the archived legacy table and never gate |
+| 160 | 3. export_learnsets.js --check | keep | js/data/learnsets.js matches pokeapi |
+| 160 | 3. gym_contact.js --check | keep | the gym and Move Shop contact masks match their PNGs |
+| 160 | 3. gym_colors.js --check | delete | rule 3: assets/tileset/gyms/gym-colors.json is read only by tools/gym_recolor.js, never by the game |
+| 160 | 3. type_colors.js | keep | G.U.TYPE_COLOR and its light and dark sets match the HUD-STYLE.md table, 18 types |
+| 160 | 3. library_doc_colours.js --check | delete | rule 3: the copy feeds the library board in tools/library (a dev page), not the game |
+| 160 | 3. species_names.js | keep | every pokedex.js name is the official English one (pokeapi, language 9) |
+| 160 | 3. items_report.js --check | open | question 3: docs/ITEMS.md matches the item and drop data; a doc, not the game (rule 3) |
+| 160 | 3. evolvable_data.js --check | keep | js/data/evolvable.js (Eviolite) matches pokeapi |
+| 160 | 3. growth_data.js --check | keep | js/data/growth-curves.js matches pokeapi |
+| 160 | 3. stage_one_data.js --check | keep | js/data/stage-one.js (rescue pool) matches pokeapi and its exceptions |
+| 160 | 3. species_traits.js --check | keep | js/data/species-traits.js (copy rolls) matches pokeapi and pokedex.js |
+| 160 | 3. status_anims.js --check | keep | js/data/status-anims.js and the stat streaks match assets/status |
+| 203 | 4. Lint (ESLint, warn-only for now: the count is printed, it never fails the run). Skipped if dev dependencies are not installed. | open | question 4: never fails (rule 1) |
+| 223 | 5. Format drift (Prettier, report only: the count is printed, it never fails the run). | open | question 4: never fails (rule 1); CLAUDE.md already makes `npm run format` clean a commit condition |
+| 239 | 6. Dashboard (tools/dashboard.js): code map vs dev.html, design map tag counts, board totals, the page embeds its data. | delete | rule 3: the project dashboard is a dev tool (same ruling as the telemetry dashboard) |
+
+### Open questions (check.js)
+
+1. Steps 2b and 2c guard code layout (the word `kind` in move-*.js; no legacy move-table read). Keep them in check.js, or delete them?
+2. Step 2d checks decision file front matter, which is docs. Keep it in check.js, or delete it?
+3. items_report.js --check keeps docs/ITEMS.md in step with the data. Keep it in check.js, or delete it?
+4. Lint and format never fail the run. Make them fail (lint errors, format drift), keep them as report lines, or delete them?
+5. Step 1 syntax-checks tools/ as well as the game. Keep tools/ in it, or check only js/ and sw.js?
 
 ## smoke-berry-slots.js
 

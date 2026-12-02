@@ -6,9 +6,9 @@ your task names. These rules bind every AI tool on this English fork
 docs/AGENT-RULES-REFERENCE.md. Original owner's publish/servers rules: docs/ORIGINAL-OWNER-RULES.md (cloud phase only).
 
 ## Two tools, one repo
-Jess works in Amazon Quick (work machine: no node, no gh) and Claude Code (home). The assistants share no memory, so
-anything that must survive a switch lives in this repo; commit before switching. Quick sees remote state only through
-the local checkout (catchup-latest.md from `node tools/catchup.js`, or the pulled tree).
+Jess works in Amazon Quick (work machine; Quick cannot run node or gh, Jess runs them) and Claude Code (home). The
+assistants share no memory, so anything that must survive a switch lives in this repo; commit before switching. Quick
+sees remote state only through the local checkout (catchup-latest.md from `node tools/catchup.js`, or the pulled tree).
 
 ## Subagents (Jess, 2026-11-29)
 Standing permission: the main session may spawn any project agent in .claude/agents whose `tools:` list is read-only
