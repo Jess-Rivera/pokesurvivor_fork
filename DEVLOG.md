@@ -390,3 +390,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   now tools/smokes/lib/tooltip-checks.js. setTeam marks its members owned (the Pokedex card hid moves otherwise).
 - Suite: 307 / 308 in about 110 s. Red: catch/window-look, a real 2 px bug (panel.clean's 1 px border sits inside
   the 424 px window, so 18 px under the belts, not 20). Stopped at: Jess's call on that fix.
+
+## 2026-12-01 (home, Claude Code, session end): #213 catch window ruled; Quick catch-up
+- Decided (Jess): the catch window keeps its 1 px border inside; catch/window-look measures the outer edge, 308 / 308
+  green. Jess approved the ledger deletes.
+- Wrote amazon-quick-catch-up.md (the 2026-11-22 to 12-01 work and #213 in detail) for Quick's next session; STATE and
+  TODO point to it. Stopped at: #213's harness and check.js review, next session on Quick.

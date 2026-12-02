@@ -4,6 +4,7 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
 
 ## START HERE
+Quick, first session back (2 weeks away): read amazon-quick-catch-up.md after this file.
 #213 smoke rebuild, every old smoke migrated. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`:
 308 tests, all green in about 110 s (catch window border left as it is, Jess; the test measures the outer
 edge). The old runner and known-failures file are deleted. Left in #213: the
