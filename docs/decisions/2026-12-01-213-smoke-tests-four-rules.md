@@ -10,6 +10,8 @@ canonical: "tools/run-smokes.js header and the #213 issue body (the four rules)"
 - A smoke test is a single test of a single thing. Each one, and each harness and check.js check: (1) actually tests
   a condition, (2) knows what right looks like, so anything else fails, (3) is necessary for game functionality,
   (4) is the smallest test of one function or one group of interconnected functions.
+- Rule 2 is met by a relation first, an exact value only as the last resort and never a retunable one (refined by
+  2026-12-02-213-the-retune-test).
 - Tests only test game functionality: dev tools (Move Review, smoke-move-review.js) get no smoke.
 - No known-failures list: a red test means the game or the test is wrong, and it is fixed. Minor bugs found are fixed
   in the slice and the test rerun; a major one (needing a redesign) is reported after the full run with a proposed fix.

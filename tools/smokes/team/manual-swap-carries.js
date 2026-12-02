@@ -1,6 +1,6 @@
 // A manual swap (entity model slice 2): slot 2 takes the field as G.Game.player; kills, bosses, coins, XP, level,
-// unspent links, position and aim carry; the incoming member gets 0.5 s i-frames; the swap lock is 5 s (the HUD reads
-// 5 / 5); the dodge charges are the same object, not refilled.
+// unspent links, position and aim carry; the incoming member gets G.Team.SWAP_IFRAME of i-frames; the swap lock starts
+// full at G.Team.SWAP_LOCK (the HUD reads full); the dodge charges are the same object, not refilled.
 'use strict';
 const { startTeamRun } = require('../lib/team.js');
 const { expectState } = require('../lib/expect.js');
@@ -23,8 +23,8 @@ module.exports = {
         carried: { kills: after.kills, bosses: after.bosses, coins: after.coins, xp: after.xp, bonds: after.bonds },
         sameLevel: after.level === before.level,
         samePlace: after.x === before.x && after.y === before.y && after.aim === 1.25,
-        iFrames: after.invuln,
-        lock: [G.Game.swapCooldown, G.Game.swapMax],
+        iFramesAreTheRule: after.invuln === G.Team.SWAP_IFRAME,
+        lockIsTheRule: G.Game.swapCooldown === G.Team.SWAP_LOCK && G.Game.swapMax === G.Team.SWAP_LOCK,
         dodges: { sameObject: after.dodges === dodges, cd: [after.dodges.cd[0], after.dodges.cd[1]] },
       };
       after.bonds = 0; // nothing offers the bond screen on the next frame
@@ -39,8 +39,8 @@ module.exports = {
         carried: { kills: 37, bosses: 2, coins: 123, xp: 5, bonds: 2 },
         sameLevel: true,
         samePlace: true,
-        iFrames: 0.5,
-        lock: [5, 5],
+        iFramesAreTheRule: true,
+        lockIsTheRule: true,
         dodges: { sameObject: true, cd: [3, 2.5] },
       },
       'the manual swap to slot 2'

@@ -2,11 +2,9 @@
 // back at full HP, resuming on the last to faint (slot 2), not slot 1, with the lock cleared, i-frames and run progress
 // kept. Re-Do is spent: the next wipe ends the run.
 'use strict';
-const { startTeamRun, readTeamWhen, faintPlayer } = require('../lib/team.js');
+const { startTeamRun, readTeamWhen, iFramesFromRule, faintPlayer } = require('../lib/team.js');
 const { waitUntil } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
-
-const IFRAMES_LEAST = 0.4; // read in the revive's first frame
 
 module.exports = {
   async run(page) {
@@ -40,10 +38,10 @@ module.exports = {
         slot: team.slot,
         playerIsActive: team.playerIsActive,
         lock: team.lock,
-        hasIFrames: team.iFrames >= IFRAMES_LEAST,
+        hasIFrames: iFramesFromRule(team),
       },
       { revived: { fullHp: true, kills: 60 }, slot: 1, playerIsActive: true, lock: 0, hasIFrames: true },
-      'after Re-Do, the second wipe ended the run (i-frames ' + team.iFrames.toFixed(2) + ')'
+      'after Re-Do, the second wipe ended the run (i-frames ' + team.iFrames + ', rule ' + team.swapIFrameRule + ')'
     );
   },
 };

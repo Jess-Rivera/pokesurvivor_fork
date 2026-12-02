@@ -3,7 +3,7 @@
 // ball, the three buttons, all four panels, and the run HUD faded out. Serial: it times the opening.
 'use strict';
 const { waitUntil, isPauseMenuSettled } = require('../lib/setup.js');
-const { MENU, startMenuRun, readMenu } = require('../lib/pause-menu.js');
+const { MENU, startMenuRun, readMenu, finishedOnTime } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {
@@ -13,11 +13,12 @@ module.exports = {
     await startMenuRun(page);
     // step 1 lasts only 55 ms: the page records the steps on the first frame the menu is open, and the times
     await page.evaluate(() => {
-      window.__opening = { firstSteps: null, centreButton: null, pressedAt: null, fullyOpenAt: null };
+      window.__opening = { firstSteps: null, centreButton: null, pressedAt: null, fullyOpenAt: null, frames: [] };
       addEventListener('keydown', () => (window.__opening.pressedAt = performance.now()), { once: true });
       const layer = document.querySelector('.pause-menu');
-      const watch = () => {
+      const watch = (frameTime) => {
         const opening = window.__opening;
+        opening.frames.push(frameTime);
         if (G.PauseMenu.isOpen() && !opening.firstSteps) {
           opening.firstSteps = [1, 2].filter((step) => layer.classList.contains('pm-step' + step));
           opening.centreButton = !!document.querySelector('.pm-cap-top .pm-cap-button');
@@ -34,13 +35,14 @@ module.exports = {
       openMs: G.PauseMenu.OPEN_MS.reduce((sum, step) => sum + step, 0),
     }));
     const tookMs = opening.fullyOpenAt - opening.pressedAt;
+    const timing = finishedOnTime(tookMs, opening.openMs, opening.frames);
     await waitUntil(page, isPauseMenuSettled); // the slide-in transitions can end a frame or two after the step timer
     const menu = await readMenu(page);
     expectState(
       {
         firstSteps: opening.firstSteps,
         centreButton: opening.centreButton,
-        onTime: tookMs >= opening.openMs && tookMs <= opening.openMs + MENU.timerSlackMs,
+        onTime: timing.onTime,
         state: menu.state,
         oldPauseScreen: menu.oldPauseScreen,
         steps: menu.steps,
@@ -63,7 +65,7 @@ module.exports = {
         panels: ['detail', 'inventory', 'runInfo', 'team'],
         hudOpacity: 0,
       },
-      'the opening (' + Math.round(tookMs) + ' ms)'
+      'the opening (' + Math.round(tookMs) + ' of ' + opening.openMs + ' ms, frames ' + timing.frameMs.toFixed(1) + ')'
     );
   },
 };

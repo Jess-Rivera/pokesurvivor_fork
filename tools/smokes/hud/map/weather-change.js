@@ -1,11 +1,12 @@
 // A change of weather (#65): the old card (Rain) slides off first, then the new weather (Fog) slides in, with no Clear
-// Sky between.
+// Sky between. The page records every card state, every frame, from before the change, so a slow machine cannot miss
+// the slide off between two reads (#213); nothing times the slide (the retune test).
 'use strict';
 const { HUD_VIEWPORT, startMapRun, readMapPanel } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
 
-const SLIDES_OFF_WITHIN_MS = 800; // the 380 ms slide off plus frame slack
+const FOG_IN = 'is-enter Fog';
 
 module.exports = {
   viewport: HUD_VIEWPORT,
@@ -18,25 +19,27 @@ module.exports = {
       (state) => !!state.card,
       'the rain card'
     );
-    await page.evaluate(() => G.Weather.debugStart('fog', 60));
-    const leaving = (
-      await pollUntil(
-        page,
-        () => readMapPanel(page),
-        (state) => state.card.phase !== 'is-enter',
-        'a change'
-      )
-    ).card;
-    expectState([leaving.phase, leaving.name], ['is-exit', 'Rain'], 'the card after the change');
-    const next = (
-      await pollUntil(
-        page,
-        () => readMapPanel(page),
-        (state) => !!state.card && state.card.phase === 'is-enter',
-        'the next card',
-        SLIDES_OFF_WITHIN_MS
-      )
-    ).card;
-    expectState(next.name, 'Fog', 'the card that slides in next');
+    await page.evaluate((lastState) => {
+      const states = (window.__cardStates = []);
+      const record = () => {
+        const card = document.querySelector('.hud-weather');
+        const state = card
+          ? ['is-enter', 'is-exit', 'is-fade'].find((name) => card.classList.contains(name)) +
+            ' ' +
+            card.querySelector('.hud-weather-name').textContent.trim()
+          : 'no card';
+        if (states[states.length - 1] !== state) states.push(state);
+        if (state !== lastState) requestAnimationFrame(record);
+      };
+      record();
+      G.Weather.debugStart('fog', 60);
+    }, FOG_IN);
+    const states = await pollUntil(
+      page,
+      () => page.evaluate(() => window.__cardStates),
+      (seen) => seen[seen.length - 1] === FOG_IN,
+      'Fog to slide in'
+    );
+    expectState(states, ['is-enter Rain', 'is-exit Rain', FOG_IN], 'the card states through the change');
   },
 };

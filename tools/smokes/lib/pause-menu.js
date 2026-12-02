@@ -12,8 +12,10 @@ const MENU = Object.freeze({
   smallWindow: { width: 1280, height: 720 }, // a window the 1920 x 1080 stages scale down into (2 / 3)
   scaleDigits: 3,
   settledFrames: 2,
-  // the key is read on the next frame and each step timer lands on a frame: up to six frames late is still on time
-  timerSlackMs: 100,
+  // the key is read on the next frame and each step timer lands on a frame: up to six frames late is still on time, a
+  // frame being as long as this page draws them (#213: a fixed 100 ms, six 60 fps frames, failed on the work laptop)
+  timerSlackFrames: 6,
+  fastestFrameMs: 1000 / 60,
   closingFrames: 15, // past the 0.16 s closing: a menu still open after these is staying open
 });
 
@@ -69,6 +71,16 @@ async function openSettingsOverMenu(page) {
 /** Waits until the ball's buttons have stopped sliding (End Run's question slides them in and out). */
 function waitButtonsSettled(page) {
   return waitUntil(page, () => document.querySelector('.pm-buttons').getAnimations({ subtree: true }).length === 0);
+}
+
+/** Whether menu steps designed to take designedMs finished on time: no sooner, and at most timerSlackFrames frames
+ *  later, a frame as long as the mean of frameStamps (the page's own frame times over the same stretch, never shorter
+ *  than a 60 fps frame). Returns { onTime, frameMs } so a failure can say how long the frames were. */
+function finishedOnTime(tookMs, designedMs, frameStamps) {
+  const frames = frameStamps.length - 1;
+  const measuredMs = frames > 0 ? (frameStamps[frames] - frameStamps[0]) / frames : MENU.fastestFrameMs;
+  const frameMs = Math.max(MENU.fastestFrameMs, measuredMs);
+  return { onTime: tookMs >= designedMs && tookMs <= designedMs + MENU.timerSlackFrames * frameMs, frameMs };
 }
 
 async function moveMouseToRest(page) {
@@ -298,4 +310,5 @@ module.exports = {
   readHex,
   filledSlots,
   giveAllMoveClasses,
+  finishedOnTime,
 };

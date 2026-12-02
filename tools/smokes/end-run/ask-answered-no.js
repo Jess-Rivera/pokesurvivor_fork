@@ -11,9 +11,14 @@ const IN_PLACE_PX = 2;
 
 const ANSWERS = {
   Esc: (page) => tapKey(page, 'Escape'),
+  // The pointer rests off the ball before the click, so Settings sliding back cannot pass under it and take the focus
+  // by hover (a real pointer left on No raced the slide, and lost on the work laptop, #213). The mousedown is what puts
+  // the menus in mouse mode, as a real click does.
   'a click on No': async (page) => {
-    await page.click('.pm-button[data-action="no"]');
-    await moveMouseToRest(page); // Settings sliding back under the pointer would take the focus by hover
+    await moveMouseToRest(page);
+    const noButton = page.locator('.pm-button[data-action="no"]');
+    await noButton.dispatchEvent('mousedown');
+    await noButton.dispatchEvent('click');
   },
   'Enter on No': (page) => tapKey(page, 'Enter'),
 };

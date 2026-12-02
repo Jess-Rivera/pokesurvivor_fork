@@ -2,10 +2,8 @@
 // next one; the swap lock clears; the incoming member gets i-frames; unspent links and run progress carry; slot 3
 // stays fainted and the run goes on.
 'use strict';
-const { startTeamRun, readTeamWhen, faintPlayer } = require('../lib/team.js');
+const { startTeamRun, readTeamWhen, iFramesFromRule, faintPlayer } = require('../lib/team.js');
 const { expectState } = require('../lib/expect.js');
-
-const IFRAMES_LEAST = 0.4; // 0.5 s, read in the swap's first frame
 
 module.exports = {
   async run(page) {
@@ -26,7 +24,7 @@ module.exports = {
         slot: team.slot,
         playerIsActive: team.playerIsActive,
         lock: team.lock,
-        hasIFrames: team.iFrames >= IFRAMES_LEAST,
+        hasIFrames: iFramesFromRule(team),
         carried,
         alive: team.alive,
         state: team.state,
@@ -40,7 +38,13 @@ module.exports = {
         alive: [true, true, false],
         state: 'playing',
       },
-      'after slot 3 faints (i-frames ' + team.iFrames.toFixed(2) + ')'
+      'after slot 3 faints (i-frames ' +
+        team.iFrames +
+        ' of ' +
+        team.swapIFrameRule +
+        ', ' +
+        team.gameSecondsSince +
+        ' s on)'
     );
   },
 };
