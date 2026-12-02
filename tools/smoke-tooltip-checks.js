@@ -1,5 +1,5 @@
 // tools/smoke-tooltip-checks.js: the tooltip checks the headless smokes share (#102, decision
-// 2026-12-01-102-tooltips-modelled-on-base-ui). Not a smoke itself: smoke-ui, smoke-pause-menu and the
+// 2026-12-01-102-tooltips-modelled-on-base-ui). Not a smoke itself: smoke-ui and the
 // runner's catch and pause-inventory tests require it and pass their own Playwright page.
 //   hoverTooltip(page, selector, { index, lapse }): rests the mouse on an anchor past the Tooltip Delay and reads it.
 //   readTooltip(page, anchor): the open tooltip (null when none), measured against its anchor when one is given.
@@ -105,11 +105,14 @@ function readTooltip(page, anchor) {
 /** Rests the mouse on an anchor (lapsing the warm window first unless lapse is false), waits the delay, reads it. */
 async function hoverTooltip(page, selector, { index = 0, lapse = true } = {}) {
   if (lapse) await lapseWarmWindow(page);
+  // the scroll event of scrollIntoView arrives a frame later and hides any tooltip (the panels' onScroll): let it
+  // land before the mouse arrives
   const box = await page.evaluate(
-    ({ selector, index }) => {
+    async ({ selector, index }) => {
       const element = document.querySelectorAll(selector)[index];
       if (!element) return null;
       element.scrollIntoView({ block: 'nearest' });
+      for (let frame = 0; frame < 2; frame++) await new Promise((resolve) => requestAnimationFrame(resolve));
       const rect = element.getBoundingClientRect();
       return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     },

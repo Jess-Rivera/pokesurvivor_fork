@@ -1,7 +1,7 @@
 // The open pause menu looks as approved (#88): the ball with Resume, End Run and Settings, the Run Info panel and
 // the team sheet. The map canvas (#game) is hidden (the map is random); every run clock is masked (timing).
 'use strict';
-const { startTestRun, waitUntil } = require('../lib/setup.js');
+const { startTestRun, waitUntil, isPauseMenuSettled } = require('../lib/setup.js');
 const { compareLook } = require('../lib/looks.js');
 
 const RUN_CLOCK_PATTERN = /^\d+:\d\d$/;
@@ -10,7 +10,7 @@ module.exports = {
   async run(page) {
     await startTestRun(page);
     await page.keyboard.press('Escape');
-    await waitUntil(page, () => G.PauseMenu.isFullyOpen());
+    await waitUntil(page, isPauseMenuSettled);
     await compareLook(page, __filename, {
       style: '#game { visibility: hidden !important; }', // the map behind the menu
       mask: [

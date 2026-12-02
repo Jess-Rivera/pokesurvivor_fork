@@ -372,3 +372,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   Ledger: 138 kept, 6 rewritten, 4 folded, 8 deleted. 132 tests green in about 53 s.
 - Deleted for review: the G.Debug.hudOverlay toggle (dev tool), the kit-file overlap check, and the opt-in --built
   index.html checks (proposed as a post-build check in tools/build.js). Broke: nothing. Stopped at: pause-menu.
+
+## 2026-12-01 (home, Claude Code): #213 pause-menu migrated
+- Changed: smoke-pause-menu became 56 tests (pause/, pause-detail/, run-info/, end-run/, run-review/, ev-screen/,
+  toast/; libs pause-menu, pause-detail, run-info, end-run, ev-screen). Ledger: 173 kept, 21 rewritten, 9 folded, 2
+  deleted (the move list scroll-hide that never ran, the old Team sheet). 188 tests green in about 78 s, three runs.
+- Test plumbing: tapKey holds a key two frames (menus read G.Input.tap once a frame); openPauseMenu waits for the
+  slide-in to end; hoverTooltip lets scrollIntoView's scroll land first. Fixed flakes: hud/boss/heal-grows-fill
+  (raced the half-bar draw, hits and Life Orb), pause-inventory/click-give-swaps (dragged mid-slide). Stopped at: ui.

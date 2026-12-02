@@ -4,7 +4,7 @@
 // temp folder and runs docs/proposals/pokebox-evs-harness.js against it (PE_<FILE> env vars). The harness must fail every time; a
 // mutation it misses is a gap. A mutation whose text is not found is STALE (the code moved: update the text here).
 // Not mutated, with the reason: the EV screen's markup, the [-] button, the hold timer and the kit's button row (DOM, feel-tested and
-// probed in tools/smoke-pause-menu.js; the harness has no DOM); the Team screen EVs row and the sell note in menu.js (display text); debug.js evbank and the
+// probed in tools/smokes/ev-screen/; the harness has no DOM); the Team screen EVs row and the sell note in menu.js (display text); debug.js evbank and the
 // fighter EV column (console tools); the species-traits generator (tools/check.js runs species_traits.js --check, and section 2
 // checks the yields it wrote). Select repeats keeping most EVs is mutated in pokebox-copies-mutate.js (its harness owns repeatsIn).
 const path = require('path');

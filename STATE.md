@@ -4,21 +4,22 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
 
 ## START HERE
-#213 smoke rebuild, mid-slice. New runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 132 tests,
-all green in about 53 s. 14 old smokes migrated, newcombat and move-review deleted; left: pause-menu, ui (its 16
-known failures). A test exporting devTools: false boots without ?dev; viewport sets its window (HUD tests: 1080p). Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (with
-fill-ledger.js there), write tests under tools/smokes/<area>/, shared steps in tools/smokes/lib/, run green, delete the
-old file and its run-old-smokes.js group entry. Rules: decision 2026-12-01-213-smoke-tests-four-rules. Old smokes
-still run by `node tools/run-old-smokes.js <name>`. Then #209 toasts. Untriaged: #183 #184 #185 #203.
+#213 smoke rebuild, mid-slice. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 188 tests, all
+green in about 78 s (three full runs). 15 old smokes migrated, newcombat and move-review deleted; left: ui (its 16
+known failures). Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (fill-ledger.js
+there; write its JSON from a script file, heredocs break), write tests under tools/smokes/<area>/, shared steps in
+lib/, run green, delete the old file and its run-old-smokes.js entry. Menu keys need tapKey (lib/setup.js), not
+keyboard.press. Rules: decision 2026-12-01-213-smoke-tests-four-rules. Then #209 toasts. Untriaged: #183 #184 #185 #203.
 
 ## Watch
 - status-fx/enemy-status-places failed once in four full runs (freeze and trap drawn off their spot, sheets loaded).
 - Deletions waiting for Jess's review at the #213 close: the ledger's delete rows (leader overlay frame count and quiet
   pause, Brock's gym run, two berry rules, all of smoke-move-review, 41 run-trace checks, 8 hud-overlay checks:
-  the dev HUD toggle, the kit-file overlap, and the opt-in --built index.html checks, proposed for tools/build.js).
+  the dev HUD toggle, the kit-file overlap, and the opt-in --built index.html checks, proposed for tools/build.js;
+  2 pause-menu checks: the move list scroll-hide that never ran, the old Team sheet's class icons).
 - Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again.
 - The top bar's data-tip buttons are all hidden by css/bw-menu.css ("live in Settings").
-- Run trace (no smoke now, dev tool): a faint's attacker is unknown for a leader's move or a burn or poison tick (no attacker passed to hurt).
+- Run trace (dev tool): a leader's move or a burn or poison tick faints with no attacker (none passed to hurt).
 - Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal,
   Feebas Beauty; time lines (#101).
 - Friendship and fatigue changes show on no run-end screen until #181.

@@ -14,8 +14,8 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. #213 smoke rebuild (mid-slice, STATE.md START HERE): migrate pause-menu,
-   then ui; review the harnesses and check.js; delete the old runner; mutation pass; Jess reviews the
+0. #213 smoke rebuild (mid-slice, STATE.md START HERE): migrate ui (pause-menu done);
+   review the harnesses and check.js; delete the old runner; mutation pass; Jess reviews the
    ledger deletes. Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.

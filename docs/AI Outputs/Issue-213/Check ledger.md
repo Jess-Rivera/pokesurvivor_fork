@@ -16,7 +16,7 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 | `smoke-move-review.js` | 326 | 23 | done: 0 kept, 0 rewritten, 0 folded, 23 deleted |
 | `smoke-newcombat.js` | 661 | 44 | deleted whole (Jess, 2026-12-01) |
 | `smoke-pause-inventory.js` | 486 | 57 | done: 45 kept, 5 rewritten, 7 folded, 0 deleted |
-| `smoke-pause-menu.js` | 1754 | 205 | not started |
+| `smoke-pause-menu.js` | 1754 | 205 | done: 173 kept, 21 rewritten, 9 folded, 2 deleted |
 | `smoke-pause.js` | 123 | 13 | done: 3 kept, 8 rewritten, 2 folded, 0 deleted |
 | `smoke-run-trace.js` | 470 | 46 | done: 3 kept, 1 rewritten, 1 folded, 41 deleted |
 | `smoke-status-fx.js` | 291 | 18 | done: 15 kept, 2 rewritten, 1 folded, 0 deleted |
@@ -619,211 +619,213 @@ One chained run became 17 tests, each with its own setup from a fresh start (mos
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 85 | the pause menu module is ready | | |
-| 2 | 120 | the HUD: the exhausted copy has the down arrow on the active portrait and its roster row only ([x],) | | |
-| 3 | 143 | [x] fits the window: [x] at 1280 x 720, [x] at 1920 x 1080 | | |
-| 4 | 219 | Escape pauses and shows the Poke Ball menu, not the old sheet | | |
-| 5 | 220 | mid-opening: step 1 (dim, closed ball) plays first ([x],) | | |
-| 6 | 221 | the top cap carries the white centre button | | |
-| 7 | 226 | opening takes about 0.23 s ([x] ms, key press included) | | |
-| 8 | 228 | fully open after the opening (steps [x],) | | |
-| 9 | 229 | the run clock is stopped while paused | | |
-| 10 | 230 | the circle and ball are shown | | |
-| 11 | 231 | buttons: [x], | | |
-| 12 | 232 | all four panels slid in: [x], | | |
-| 13 | 236 | the run HUD steps aside (opacity [x]) | | |
-| 14 | 261 | fully open: no world redraw, no HUD read ([x]) | | |
-| 15 | 262 | fully open: the run HUD is hidden, not only see-through | | |
-| 16 | 268 | fully open: the shared grid patterns stay visible ([x]) | | |
-| 17 | 273 | a resize while open redraws the world ([x]), no HUD read | | |
-| 18 | 275 | the pause menu stage fits 1600 x 900 ([x]) | | |
-| 19 | 277 | then the world is held still again ([x]) | | |
-| 20 | 280 | the pause menu stage is back to 1 at 1920 x 1080 | | |
-| 21 | 289 | a setting changed while open redraws the world ([x]) | | |
-| 22 | 291 | Resume has the focus first | | |
-| 23 | 292 | move slot shaped buttons: focus rim green, others white | | |
-| 24 | 300 | Down moves the focus to End Run | | |
-| 25 | 303 | Down wraps around to Resume | | |
-| 26 | 305 | Up wraps to Settings | | |
-| 27 | 308 | hover moves the focus | | |
-| 28 | 314 | Escape starts the closing, the game still paused | | |
-| 29 | 318 | closing takes about 0.16 s, about twice as fast as opening ([x] ms, key press included) | | |
-| 30 | 322 | the run clock stayed stopped during the closing | | |
-| 31 | 324 | once the menu is gone, play resumes | | |
-| 32 | 325 | the run clock runs again | | |
-| 33 | 326 | the run HUD is back | | |
-| 34 | 328 | after closing: the world draws and the HUD reads again ([x]) | | |
-| 35 | 332 | after closing: the run HUD is visible | | |
-| 36 | 336 | reopened, then closing again | | |
-| 37 | 339 | Escape mid-close turns it around: open again, still paused | | |
-| 38 | 344 | Resume closes the menu and play resumes | | |
-| 39 | 351 | Settings opens over the menu | | |
-| 40 | 354 | Escape closes Settings and the menu stays open | | |
-| 41 | 366 | after the Settings click, Settings has the green focus | | |
-| 42 | 368 | main Enter on Resume (after a click) resumes, not the clicked button | | |
-| 43 | 372 | number pad Enter on End Run asks once (it stays asking) | | |
-| 44 | 382 | main Enter on End Run after a Settings click asks once, Settings stays shut | | |
-| 45 | 387 | no menu button holds the page focus | | |
-| 46 | 437 | the pause menu: the exhausted copy has the down arrow on its team card and detail portrait, no other card does ([x],) | | |
-| 47 | 443 | the detail panel opens on the Pokemon on the field (slot [x]) | | |
-| 48 | 444 | name and level: [x], Lv [x] | | |
-| 49 | 445 | HP numbers: [x] | | |
-| 50 | 446 | HP bar fill matches current / max ([x] vs [x]) | | |
-| 51 | 450 | bars in the type colours (top [x], bottom [x]) | | |
-| 52 | 454 | stat hex: the level 1 shape and the white growth band | | |
-| 53 | 455 | stat hex (#95, #97): a copy with every upgrade has no yellow band at run start | | |
-| 54 | 459 | stat hex: six labels clockwise from HP | | |
-| 55 | 514 | stat hex corners show the final stats (HP the game number): [x], | | |
-| 56 | 531 | each corner hover reads [x] | | |
-| 57 | 535 | every corner tooltip is on top ([x], ) | | |
-| 58 | 544 | every corner tooltip passes the shared checks ([x]: [x], [x]; ) | | |
-| 59 | 555 | leaving a corner hides its tooltip | | |
-| 60 | 574 | after a catch screen opens and closes, a menu tooltip still shows on top | | |
-| 61 | 592 | with 9999 HP and +100% on Atk and SpA every hex label stays inside its box | | |
-| 62 | 617 | side corners: the +X% sits under the number ([x]) | | |
-| 63 | 622 | HP (9999, a run bonus) keeps its +X% beside the name ([x]) | | |
-| 64 | 633 | at level 1 the hex edge is 300 ([x]) | | |
-| 65 | 634 | the edge number sits in a break of the outer line, midway between HP and Atk | | |
-| 66 | 641 | a tiny level 1 stat is drawn at 10% of the radius ([x]) | | |
-| 67 | 645 | the level 1 shape is in the first type colour | | |
-| 68 | 656 | move list: every move ([x]) | | |
-| 69 | 657 | team panel: [x] cards, [x] empty frames | | |
-| 70 | 665 | team panel: no frame behind the cards ([x]) | | |
-| 71 | 669 | the shown card has the green portrait stroke | | |
-| 72 | 678 | a card bonus adds the yellow layer | | |
-| 73 | 679 | Atk shows the yellow +25% | | |
-| 74 | 711 | a mainline HP of [x]: edge [x], drawn at [x] of the radius | | |
-| 75 | 731 | next arrow shows the next Pokemon ([x]) | | |
-| 76 | 732 | its HP bar and numbers follow | | |
-| 77 | 739 | previous arrow goes back | | |
-| 78 | 742 | Move_Right shows the next Pokemon | | |
-| 79 | 745 | Move_Left shows the previous one, wrapping | | |
-| 80 | 750 | clicking a team card shows that Pokemon (slot [x]) | | |
-| 81 | 753 | clicking an empty frame changes nothing | | |
-| 82 | 754 | the menu stays open, the focus untouched ([x] then [x]) | | |
-| 83 | 803 | Run Info shows, headed by the run name ([x]) | | |
-| 84 | 804 | Run Info sections in the 91c order ([x], ) | | |
-| 85 | 808 | runinfo('empty'): Faints 0, its two lines hidden | | |
-| 86 | 809 | runinfo('empty'): Statuses inflicted reads None yet | | |
-| 87 | 810 | no record: No record yet, no Next or Pace | | |
-| 88 | 815 | runinfo('full'): Biggest hit names its move ([x]Biggest hit[x]) | | |
-| 89 | 820 | runinfo('full'): every status kind shows | | |
-| 90 | 824 | Most faints and Time fainted show | | |
-| 91 | 828 | the full panel overflows, shows its bar and opens at the top | | |
-| 92 | 839 | dragging the bar scrolls the body (DD1); the header stays put | | |
-| 93 | 845 | it reopens at the top | | |
-| 94 | 850 | the wheel scrolls the body; the header stays put | | |
-| 95 | 854 | runinfo('tie'): Most faints shows the lower slot ([x]Most faints[x]) | | |
-| 96 | 862 | regionbest({..}): Best reads [x] | | |
-| 97 | 863 | Next: [x] | | |
-| 98 | 864 | [x]s EVs must not carry in G.Copies.setEvs(save, member.copyUid, evsBySlot[member.teamSlot] // [0, 0, 0, 0, 0, 0]); uids[member.teamSlot] = member.copyUid; } G.Game.evBank = bank.map((value) => value * G.Copies.EV_UNIT); return uids; }, { bank, evsBySlot } ); const evSaved = (uids) => page.evaluate((uids) => { const out = {}; for (const slot of Object.keys(uids)) { const copy = G.Copies.get(G.DB.save, uids[slot]); out[slot] = copy ? copy.ev.join() : null; } return out; }, uids); // to give: 5 HP, 3 Attack, 2 Special Attack (save order HP Atk Def SpA SpD Spe) const teamUids = await evSeedTeam([5, 3, 0, 2, 0, 0], { 0: [250, 0, 0, 0, 0, 0], 1: [0, 252, 0, 0, 0, 0], 3: [252, 252, 0, 0, 0, 6], }); ok( Object.keys(teamUids).join() === [x], [x] + Object.keys(teamUids).join() + ); await page.evaluate(() => { clearInterval(window.__keep); for (const member of G.Game.roster) { member.hp = 0; member.dead = true; } }); await page.waitForFunction(() => G.EndRun.isOpen(), null, { timeout: 8000 }); await sleep(250); ending = await endRunNow(); await shot([x]); ok( ending.buttons.join([x]) === [x], [x] + ending.buttons.join([x]) + ); await page.click([x]learn[x]); await sleep(200); // ---- #104 the EV screen (docs/PAUSE-MENU.md section 7) ---- const evNow = () => page.evaluate(() => { const layer = document.querySelector([x]); const focused = layer.querySelector([x]); const cell = (stat, column) => { const box = layer.querySelector(`.ev-row[data-stat="[x]"] .ev-cell[data-column="[x]"]`); if (!box // !box.querySelector([x])) return null; const [minus, plus] = box.querySelectorAll([x]); return { now: box.querySelector([x]).textContent.trim(), add: box.querySelector([x]).textContent.trim(), minus: !minus.disabled, plus: !plus.disabled, }; }; const cells = {}; for (const row of layer.querySelectorAll([x])) for (let column = 0; column < 6; column++) cells[row.dataset.stat + [x] + column] = cell(row.dataset.stat, column); return { open: G.EvScreen.isOpen(), endRun: G.EndRun.isOpen(), oldScreen: !!document.getElementById([x]), circles: layer.querySelectorAll([x]).length, empty: layer.querySelectorAll([x]).length, totals: [...layer.querySelectorAll([x])].map((total) => total.textContent.trim()), rows: [...layer.querySelectorAll([x])].map((name) => name.textContent.trim()), left: [...layer.querySelectorAll([x])].map((left) => +left.textContent), cells, focus: focused ? focused.textContent.trim() : null, ask: G.UI.isOpen([x]), // the dialog is drawn only once an ask opens (#155 155c-4), so before that there is no message askText: document.getElementById([x])?.textContent // , state: G.Game.state, }; }); const evCell = (screen, stat, column) => screen.cells[stat + [x] + column]; const evStep = (stat, column, direction) => `.ev-screen .ev-row[data-stat="[x]"] .ev-cell[data-column="[x]"] .ev-step[data-step="[x]"]`; const evPress = async (selector, options) => { await page.click(selector, options); await sleep(60); return evNow(); }; let evState = await evNow(); await shot([x]); ok( evState.open && !evState.endRun && !evState.oldScreen, [x] ); await checkStageScale([x], [x]); ok(evState.circles === 6 && evState.empty === 3, [x] + evState.empty + [x]); ok( evState.totals[0] === [x] && evState.totals[1] === [x] && evState.totals[3] === [x], [x] + evState.totals.join([x]) + ); ok( evState.rows.join([x]) === [x], [x] + evState.rows.join([x]) + ); ok( evState.left.join() === [x], [x] + evState.left.join() + ); const firstHp = evCell(evState, 0, 0); ok( firstHp.now === [x] && firstHp.add === && firstHp.plus && !firstHp.minus, [x] ); ok( !evCell(evState, 1, 1).plus && evCell(evState, 0, 1).plus, [x] ); ok( [0, 1, 2, 5, 4, 3].every((stat) => !evCell(evState, stat, 3).plus), [x] ); ok( [0, 1, 3].every((column) => !evCell(evState, 2, column).plus), [x] ); ok(evCell(evState, 0, 2) === null, [x]); evState = await evPress(evStep(0, 0, 1)); ok( evCell(evState, 0, 0).now === [x] && evCell(evState, 0, 0).add === [x] && evState.left[0] === 4, [x] ); ok(evState.totals[0] === [x] && evCell(evState, 0, 0).minus, [x]); evState = await evPress(evStep(0, 0, 1)); ok(evCell(evState, 0, 0).add === [x] && !evCell(evState, 0, 0).plus, [x]); evState = await evPress(evStep(0, 1, 1), { modifiers: [[x]] }); ok( evCell(evState, 0, 1).add === [x] && evState.left[0] === 0, [x] + evCell(evState, 0, 1).add + ); ok( [0, 1].every((column) => !evCell(evState, 0, column).plus), [x] ); await page.hover(evStep(1, 0, 1)); await page.mouse.down(); await sleep(900); await page.mouse.up(); await sleep(60); evState = await evNow(); ok( evCell(evState, 1, 0).add === [x] && evState.left[1] === 0, [x] + evCell(evState, 1, 0).add + ); evState = await evPress(evStep(0, 1, -1)); ok(evCell(evState, 0, 1).add === [x] && evState.left[0] === 1, [x]); ok(evState.focus === [x], [x]); await key([x], 100); ok((await evNow()).open, [x]); await key([x], 100); ok((await evNow()).focus === [x], [x]); await key([x], 100); ok((await evNow()).focus === [x], [x]); await page.click([x]learn[x]); await sleep(200); evState = await evNow(); ok( evState.ask && evState.open && /^3 EVs/.test(evState.askText), [x] + evState.askText + ); await page.click([x]); await sleep(250); evState = await evNow(); ok(!evState.ask && evState.open && evCell(evState, 0, 0).add === [x], [x]); await page.click([x]learn[x]); await sleep(200); // #104c: the shared toast (G.UI.toast), the screen up but taking no input, then home after about 2 s const toastNow = () => page.evaluate(() => { const toast = document.querySelector([x]); if (!toast) return null; const style = getComputedStyle(toast); // the Unified tokens the toast is built from (toast.css): resolved on a probe so the check follows the tokens const probe = document.createElement([x]); probe.style.cssText = [x]; document.body.appendChild(probe); const tokens = getComputedStyle(probe), expectedBody = tokens.backgroundColor, expectedRim = tokens.borderTopColor; probe.remove(); return { shown: style.display !== [x], text: toast.textContent, font: style.fontFamily, body: style.backgroundColor, rim: style.borderTopColor, expectedBody, expectedRim, }; }); const learnedAt = Date.now(); await page.click([x]); await sleep(150); const learnToast = await toastNow(); evState = await evNow(); ok( learnToast && learnToast.shown && learnToast.text === [x] && /HudModule/Michroma/.test(learnToast.font), [x] + (learnToast && learnToast.text) + ); ok( learnToast && learnToast.body === learnToast.expectedBody && learnToast.rim === learnToast.expectedRim, [x] + (learnToast && learnToast.body + [x] + learnToast.rim) + ); ok(evState.open && !evState.ask, [x]); let evsAfter = await evSaved(teamUids); ok( evsAfter[0] === [x] && evsAfter[1] === [x] && evsAfter[3] === [x], [x] + JSON.stringify(evsAfter) + ); const deaf = await page.evaluate( async (plusSelector) => { const plus = document.querySelector(plusSelector); plus.dispatchEvent(new PointerEvent([x], { bubbles: true, button: 0 })); document.querySelector([x]gohome[x]).click(); await new Promise((resolve) => setTimeout(resolve, 60)); return { plusEnabled: !plus.disabled, added: plus.parentElement.querySelector([x]).textContent.trim(), ask: G.UI.isOpen([x]), }; }, evStep(3, 0, 1) ); ok( deaf.plusEnabled && deaf.added === && !deaf.ask, [x] + JSON.stringify(deaf) + ); await page.waitForFunction(() => !G.EvScreen.isOpen(), null, { timeout: 5000 }); const learnTook = Date.now() - learnedAt; evState = await evNow(); ok( evState.state === [x] && learnTook >= 1900 && learnTook < 3500, [x] + learnTook + [x] + evState.state + ); // the bad tone[x]Smoke check[x]bad[x]span[x]var(--color-red-base)[x].toast[x]the shared toast's bad tone keeps the shape with the red edge ([x])[x]Smoke check, a longer line so the toast is wide[x].toast[x]the toast is centred while it pops in ([x] px off)[x]playing[x].end-run .pm-button[data-action="learn"][x]+1[x]the third run gives 1 HP on the EV screen[x].ev-screen .pm-button[data-action="gohome"][x]Discard all EVs and return?[x]Go Home always asks ([x])[x]#ask-no[x]Go Home: Cancel stays[x].ev-screen .pm-button[data-action="gohome"][x]#ask-ok[x]ui[x]Go Home: Yes goes home (state [x])[x]0 0 0 0 0 0[x]Go Home saved nothing ([x])[x]no page or console errors[x]: [x] / [x]note known file:// font noise (not a failure): [x] line(s)[x]smoke-pause-menu: [x] FAILED[x]smoke-pause-menu: all passed[x] | | |
-| 99 | 872 | regionbest('[x]'): No record yet | | |
-| 100 | 878 | recordcheck(): a new best, nothing written | | |
-| 101 | 883 | recordcheck('write'): this run is the record now | | |
-| 102 | 886 | the written record shows | | |
-| 103 | 923 | Run Stats box: twelve rows in the 91d order | | |
-| 104 | 927 | Run Stats Kills is the shown Pokemon's ([x]) | | |
-| 105 | 928 | a five digit Damage reads compact ([x]) | | |
-| 106 | 929 | no Run Stats row overflows the 200 px column | | |
-| 107 | 930 | the box keeps its 200 px and scrolls its rows (Jess, 2026-11-12) | | |
-| 108 | 934 | Move_Right: the box shows the next Pokemon's run | | |
-| 109 | 941 | a team card click: the box shows that Pokemon's run | | |
-| 110 | 948 | hovering Statuses lists the kinds ([x]: [x] / ) | | |
-| 111 | 952 | the Statuses tooltip is on top ([x] points covered) | | |
-| 112 | 985 | Cards Taken keeps its 400 px box ([x]) | | |
-| 113 | 986 | Cards Taken: rows, or "No cards yet." with none | | |
-| 114 | 1001 | Cards Taken lists takenBy's rows ([x]) | | |
-| 115 | 1002 | Cards Taken: Vitamins by the vitamin's name, with its pick count | | |
-| 116 | 1003 | no Cards Taken row overflows the column (long names wrap) | | |
-| 117 | 1004 | the cards change at least one of the shown Pokemon's moves | | |
-| 118 | 1013 | the move tooltip's cards line shows every change ([x]) | | |
-| 119 | 1038 | the [x] tooltip in Cards Taken is on top | | |
-| 120 | 1039 | the [x] tooltip passes the shared checks ([x], ) | | |
-| 121 | 1043 | hovering [x] in Cards Taken shows its real number ([x]) | | |
-| 122 | 1071 | the last move's tooltip shows ([x]) | | |
-| 123 | 1075 | the last move's tooltip is on top, the team cards under it ([x] covered) | | |
-| 124 | 1079 | the last move's tooltip passes the shared checks ([x], ) | | |
-| 125 | 1090 | scrolling the move list hides its tooltip | | |
-| 126 | 1110 | every move tooltip shows its class icon, loaded ([x], [x] moves) | | |
-| 127 | 1147 | Physical, Special and Status each get their own class icon ([x] [x], ) | | |
-| 128 | 1153 | the old Team sheet shows the class icon on every move ([x] / [x]) | | |
-| 129 | 1208 | [x]: End Run asks | | |
-| 130 | 1209 | [x]: Resume and Settings left by opposite sides (Settings to [x]the right[x]the left) | | |
-| 131 | 1219 | [x]: End and No sit side by side in Settings' row, inside the ball | | |
-| 132 | 1223 | [x]: No has the focus | | |
-| 133 | 1229 | [x]: Resume and Settings are back | | |
-| 134 | 1230 | [x]: End and No went back out the side they came in by | | |
-| 135 | 1234 | [x]: End Run has the focus | | |
-| 136 | 1236 | [x]: still paused, the menu still open | | |
-| 137 | 1240 | End: red rim, plain body | | |
-| 138 | 1241 | No focused: still a white rim, body the dark shade of white | | |
-| 139 | 1248 | Move_Left moves the focus to End | | |
-| 140 | 1249 | End focused: still a red rim, body the dark red | | |
-| 141 | 1253 | No unfocused: white rim, plain body | | |
-| 142 | 1255 | Up does nothing while asking | | |
-| 143 | 1257 | Move_Right moves the focus back to No | | |
-| 144 | 1277 | the side is picked at random (both seen) | | |
-| 145 | 1287 | the run holds 5 whole HP EVs and a copy to give them to | | |
-| 146 | 1292 | End ends the run, the menu is gone (state [x]) | | |
-| 147 | 1296 | no popup was used | | |
-| 148 | 1318 | End Run: "EXPEDITION OVER" in Michroma | | |
-| 149 | 1322 | a quit offers Run Review and Return Home, no EVs ([x], ) | | |
-| 150 | 1326 | End Run: Run Review has the focus first | | |
-| 151 | 1327 | End Run: the old results card stays hidden, the run HUD hides | | |
-| 152 | 1330 | End Run: Esc does nothing | | |
-| 153 | 1332 | End Run: Move_Right moves the focus | | |
-| 154 | 1334 | End Run: Move_Left moves it back | | |
-| 155 | 1352 | [x]: Run Review opens over the hidden results | | |
-| 156 | 1356 | [x]: the ball holds one button, Back ([x], ) | | |
-| 157 | 1364 | Run Review: no Run Inventory | | |
-| 158 | 1365 | Run Review: Run Info shows the run ([x] rows) | | |
-| 159 | 1366 | Run Review: the detail and team panels ([x] cards) | | |
-| 160 | 1370 | Run Review: nothing accepts an item ([x] places) | | |
-| 161 | 1372 | Run Review: a move tooltip shows in the shared layer ([x]) | | |
-| 162 | 1376 | Run Review: Move_Right shows the next Pokemon | | |
-| 163 | 1383 | [x] goes back to the End Run screen | | |
-| 164 | 1394 | End Run comes back as it was ([x], ) | | |
-| 165 | 1401 | Return Home (Enter) goes back to the menu (state [x]) | | |
-| 166 | 1415 | the next run's pause menu is the full one ([x], , [x] places) | | |
-| 167 | 1456 | the second run has copies in team slots 0, 1 and 3 ([x] ) | | |
-| 168 | 1471 | a fall with EVs offers Learn from the Loss ([x], ) | | |
-| 169 | 1525 | Learn from the Loss opens the EV screen; the old one is gone | | |
-| 170 | 1530 | EV screen: six circles, three empty ([x] empty) | | |
-| 171 | 1531 | EV screen: x / 510 under each copy ([x], ) | | |
-| 172 | 1535 | EV screen: all six rows in the hex order ([x], ) | | |
-| 173 | 1539 | EV screen: the left column is the bank ([x] ) | | |
-| 174 | 1544 | EV screen: white 250, no yellow yet, - grey with nothing added | | |
-| 175 | 1548 | EV screen: + greys at 252 in a stat, not in the others | | |
-| 176 | 1552 | EV screen: every + greys on a copy at 510 | | |
-| 177 | 1556 | EV screen: + greys in a stat with nothing left | | |
-| 178 | 1560 | EV screen: an empty slot has no buttons | | |
-| 179 | 1562 | EV screen: + keeps the white 250, shows a yellow +1 and takes 1 from what is left | | |
-| 180 | 1566 | EV screen: x / 510 counts the add; - wakes up | | |
-| 181 | 1568 | EV screen: + greys once the cell reaches 252 | | |
-| 182 | 1570 | EV screen: Shift-click gives 10, cut to the 3 left ([x]) | | |
-| 183 | 1574 | EV screen: nothing left in HP greys every HP + | | |
-| 184 | 1584 | EV screen: holding + repeats until Attack runs out ([x]) | | |
-| 185 | 1589 | EV screen: - takes one back | | |
-| 186 | 1590 | EV screen: Learn has the focus first | | |
-| 187 | 1592 | EV screen: Esc does nothing | | |
-| 188 | 1594 | EV screen: Move_Right moves the focus | | |
-| 189 | 1596 | EV screen: Move_Left moves it back | | |
-| 190 | 1600 | Learn with 3 EVs left asks first ([x]) | | |
-| 191 | 1607 | Learn: Cancel stays, with what was given | | |
-| 192 | 1640 | Learn: the toast says Lessons Learned, Returning Home in Michroma ([x]) | | |
-| 193 | 1647 | the shared toast: the grey.panel body and the teal.base rim ([x], [x]) | | |
-| 194 | 1653 | Learn: the EV screen stays up during the toast | | |
-| 195 | 1655 | Learn saved exactly the adds, before the toast ends ([x]) | | |
-| 196 | 1673 | during the toast a + press and a Go Home click do nothing ([x]) | | |
-| 197 | 1680 | Learn: home after about 2 s ([x] ms, state [x]) | | |
-| 198 | 1694 | the shared toast's bad tone keeps the shape with the red edge ([x]) | | |
-| 199 | 1705 | the toast is centred while it pops in ([x] px off) | | |
-| 200 | 1723 | the third run gives 1 HP on the EV screen | | |
-| 201 | 1727 | Go Home always asks ([x]) | | |
-| 202 | 1730 | Go Home: Cancel stays | | |
-| 203 | 1736 | Go Home: Yes goes home (state [x]) | | |
-| 204 | 1738 | Go Home saved nothing ([x]) | | |
-| 205 | 1744 | no page or console errors[x]: [x] / [x] | | |
+| 1 | 85 | the pause menu module is ready | fold | every pause test: the menu opens only when G.PauseMenu is ready (pause/opening-steps) |
+| 2 | 120 | the HUD: the exhausted copy has the down arrow on the active portrait and its roster row only ([x],) | rewrite | pause-detail/exhausted-arrow (the HUD roster read once it is drawn, not after a 300 ms sleep) |
+| 3 | 143 | [x] fits the window: [x] at 1280 x 720, [x] at 1920 x 1080 | rewrite | pause/menu-fits-window, end-run/end-run-fits-window, ev-screen/ev-screen-fits-window (one per screen) |
+| 4 | 219 | Escape pauses and shows the Poke Ball menu, not the old sheet | keep | pause/opening-steps |
+| 5 | 220 | mid-opening: step 1 (dim, closed ball) plays first ([x],) | keep | pause/opening-steps |
+| 6 | 221 | the top cap carries the white centre button | keep | pause/opening-steps |
+| 7 | 226 | opening takes about 0.23 s ([x] ms, key press included) | rewrite | pause/opening-steps (timed in the page from the key press: OPEN_MS plus up to 100 ms) |
+| 8 | 228 | fully open after the opening (steps [x],) | keep | pause/opening-steps |
+| 9 | 229 | the run clock is stopped while paused | fold | pause/escape-toggles-pause-menu |
+| 10 | 230 | the circle and ball are shown | keep | pause/opening-steps |
+| 11 | 231 | buttons: [x], | keep | pause/opening-steps |
+| 12 | 232 | all four panels slid in: [x], | keep | pause/opening-steps |
+| 13 | 236 | the run HUD steps aside (opacity [x]) | keep | pause/opening-steps |
+| 14 | 261 | fully open: no world redraw, no HUD read ([x]) | keep | pause/world-held-still (counted over 15 frames) |
+| 15 | 262 | fully open: the run HUD is hidden, not only see-through | keep | pause/world-held-still (counted over 15 frames) |
+| 16 | 268 | fully open: the shared grid patterns stay visible ([x]) | keep | pause/world-held-still (counted over 15 frames) |
+| 17 | 273 | a resize while open redraws the world ([x]), no HUD read | keep | pause/world-held-still (counted over 15 frames) |
+| 18 | 275 | the pause menu stage fits 1600 x 900 ([x]) | rewrite | pause/menu-fits-window (at 1280 x 720, like End Run and the EV screen) |
+| 19 | 277 | then the world is held still again ([x]) | keep | pause/world-held-still (counted over 15 frames) |
+| 20 | 280 | the pause menu stage is back to 1 at 1920 x 1080 | keep | pause/menu-fits-window |
+| 21 | 289 | a setting changed while open redraws the world ([x]) | keep | pause/world-held-still (counted over 15 frames) |
+| 22 | 291 | Resume has the focus first | keep | pause/focus-keys-and-hover |
+| 23 | 292 | move slot shaped buttons: focus rim green, others white | keep | pause/focus-keys-and-hover |
+| 24 | 300 | Down moves the focus to End Run | keep | pause/focus-keys-and-hover |
+| 25 | 303 | Down wraps around to Resume | keep | pause/focus-keys-and-hover |
+| 26 | 305 | Up wraps to Settings | keep | pause/focus-keys-and-hover |
+| 27 | 308 | hover moves the focus | keep | pause/focus-keys-and-hover |
+| 28 | 314 | Escape starts the closing, the game still paused | keep | pause/closing |
+| 29 | 318 | closing takes about 0.16 s, about twice as fast as opening ([x] ms, key press included) | rewrite | pause/closing (timed in the page: CLOSE_MS plus up to 100 ms) |
+| 30 | 322 | the run clock stayed stopped during the closing | rewrite | pause/closing (the clock and pause watched every frame the menu is up) |
+| 31 | 324 | once the menu is gone, play resumes | keep | pause/closing |
+| 32 | 325 | the run clock runs again | fold | pause/escape-toggles-pause-menu |
+| 33 | 326 | the run HUD is back | keep | pause/closing |
+| 34 | 328 | after closing: the world draws and the HUD reads again ([x]) | keep | pause/closing |
+| 35 | 332 | after closing: the run HUD is visible | keep | pause/closing |
+| 36 | 336 | reopened, then closing again | keep | pause/escape-mid-close-reverses |
+| 37 | 339 | Escape mid-close turns it around: open again, still paused | keep | pause/escape-mid-close-reverses |
+| 38 | 344 | Resume closes the menu and play resumes | keep | pause/resume-button |
+| 39 | 351 | Settings opens over the menu | keep | pause/settings-over-menu |
+| 40 | 354 | Escape closes Settings and the menu stays open | rewrite | pause/settings-over-menu (read after the closing time, so a menu closing behind Settings fails) |
+| 41 | 366 | after the Settings click, Settings has the green focus | keep | pause/enter-presses-focused-button |
+| 42 | 368 | main Enter on Resume (after a click) resumes, not the clicked button | keep | pause/enter-presses-focused-button |
+| 43 | 372 | number pad Enter on End Run asks once (it stays asking) | keep | pause/enter-presses-focused-button |
+| 44 | 382 | main Enter on End Run after a Settings click asks once, Settings stays shut | keep | pause/enter-presses-focused-button |
+| 45 | 387 | no menu button holds the page focus | keep | pause/enter-presses-focused-button |
+| 46 | 437 | the pause menu: the exhausted copy has the down arrow on its team card and detail portrait, no other card does ([x],) | keep | pause-detail/exhausted-arrow |
+| 47 | 443 | the detail panel opens on the Pokemon on the field (slot [x]) | keep | pause-detail/opens-on-field-pokemon |
+| 48 | 444 | name and level: [x], Lv [x] | keep | pause-detail/opens-on-field-pokemon |
+| 49 | 445 | HP numbers: [x] | keep | pause-detail/opens-on-field-pokemon |
+| 50 | 446 | HP bar fill matches current / max ([x] vs [x]) | keep | pause-detail/opens-on-field-pokemon |
+| 51 | 450 | bars in the type colours (top [x], bottom [x]) | keep | pause-detail/opens-on-field-pokemon |
+| 52 | 454 | stat hex: the level 1 shape and the white growth band | keep | pause-detail/stat-hex-layers |
+| 53 | 455 | stat hex (#95, #97): a copy with every upgrade has no yellow band at run start | keep | pause-detail/stat-hex-layers |
+| 54 | 459 | stat hex: six labels clockwise from HP | keep | pause-detail/stat-hex-layers |
+| 55 | 514 | stat hex corners show the final stats (HP the game number): [x], | keep | pause-detail/stat-hex-corners |
+| 56 | 531 | each corner hover reads [x] | keep | pause-detail/stat-hex-corner-tooltips |
+| 57 | 535 | every corner tooltip is on top ([x], ) | fold | pause-detail/stat-hex-corner-tooltips (tooltipProblems checks on top) |
+| 58 | 544 | every corner tooltip passes the shared checks ([x]: [x], [x]; ) | keep | pause-detail/stat-hex-corner-tooltips |
+| 59 | 555 | leaving a corner hides its tooltip | keep | pause-detail/stat-hex-corner-tooltips |
+| 60 | 574 | after a catch screen opens and closes, a menu tooltip still shows on top | rewrite | pause-detail/tooltip-after-catch (every shared tooltip check, not only on top) |
+| 61 | 592 | with 9999 HP and +100% on Atk and SpA every hex label stays inside its box | keep | pause-detail/stat-hex-label-fit |
+| 62 | 617 | side corners: the +X% sits under the number ([x]) | keep | pause-detail/stat-hex-label-fit |
+| 63 | 622 | HP (9999, a run bonus) keeps its +X% beside the name ([x]) | keep | pause-detail/stat-hex-label-fit |
+| 64 | 633 | at level 1 the hex edge is 300 ([x]) | keep | pause-detail/stat-hex-edge |
+| 65 | 634 | the edge number sits in a break of the outer line, midway between HP and Atk | keep | pause-detail/stat-hex-edge |
+| 66 | 641 | a tiny level 1 stat is drawn at 10% of the radius ([x]) | keep | pause-detail/stat-hex-edge |
+| 67 | 645 | the level 1 shape is in the first type colour | keep | pause-detail/stat-hex-edge |
+| 68 | 656 | move list: every move ([x]) | keep | pause-detail/opens-on-field-pokemon |
+| 69 | 657 | team panel: [x] cards, [x] empty frames | keep | pause-detail/team-panel |
+| 70 | 665 | team panel: no frame behind the cards ([x]) | keep | pause-detail/team-panel |
+| 71 | 669 | the shown card has the green portrait stroke | keep | pause-detail/team-panel |
+| 72 | 678 | a card bonus adds the yellow layer | keep | pause-detail/stat-hex-layers |
+| 73 | 679 | Atk shows the yellow +25% | keep | pause-detail/stat-hex-layers |
+| 74 | 711 | a mainline HP of [x]: edge [x], drawn at [x] of the radius | keep | pause-detail/stat-hex-edge |
+| 75 | 731 | next arrow shows the next Pokemon ([x]) | keep | pause-detail/switching-pokemon |
+| 76 | 732 | its HP bar and numbers follow | keep | pause-detail/switching-pokemon |
+| 77 | 739 | previous arrow goes back | keep | pause-detail/switching-pokemon |
+| 78 | 742 | Move_Right shows the next Pokemon | keep | pause-detail/switching-pokemon |
+| 79 | 745 | Move_Left shows the previous one, wrapping | keep | pause-detail/switching-pokemon |
+| 80 | 750 | clicking a team card shows that Pokemon (slot [x]) | keep | pause-detail/switching-pokemon |
+| 81 | 753 | clicking an empty frame changes nothing | keep | pause-detail/switching-pokemon |
+| 82 | 754 | the menu stays open, the focus untouched ([x] then [x]) | keep | pause-detail/switching-pokemon |
+| 83 | 803 | Run Info shows, headed by the run name ([x]) | keep | run-info/empty-run |
+| 84 | 804 | Run Info sections in the 91c order ([x], ) | keep | run-info/empty-run |
+| 85 | 808 | runinfo('empty'): Faints 0, its two lines hidden | keep | run-info/empty-run |
+| 86 | 809 | runinfo('empty'): Statuses inflicted reads None yet | keep | run-info/empty-run |
+| 87 | 810 | no record: No record yet, no Next or Pace | keep | run-info/empty-run |
+| 88 | 815 | runinfo('full'): Biggest hit names its move ([x]Biggest hit[x]) | keep | run-info/full-run |
+| 89 | 820 | runinfo('full'): every status kind shows | keep | run-info/full-run |
+| 90 | 824 | Most faints and Time fainted show | keep | run-info/full-run |
+| 91 | 828 | the full panel overflows, shows its bar and opens at the top | keep | run-info/scrolling |
+| 92 | 839 | dragging the bar scrolls the body (DD1); the header stays put | keep | run-info/scrolling |
+| 93 | 845 | it reopens at the top | keep | run-info/scrolling |
+| 94 | 850 | the wheel scrolls the body; the header stays put | keep | run-info/scrolling |
+| 95 | 854 | runinfo('tie'): Most faints shows the lower slot ([x]Most faints[x]) | keep | run-info/faint-tie |
+| 96 | 862 | regionbest({..}): Best reads [x] | keep | run-info/region-best |
+| 97 | 863 | Next: [x] | keep | run-info/region-best |
+| 98 | 864 | Pace: behind, red ([x]) | keep | run-info/region-best |
+| 99 | 872 | regionbest('[x]'): No record yet | rewrite | clear in run-info/empty-run, old in run-info/region-best-old-save |
+| 100 | 878 | recordcheck(): a new best, nothing written | keep | run-info/record-check |
+| 101 | 883 | recordcheck('write'): this run is the record now | keep | run-info/record-check |
+| 102 | 886 | the written record shows | keep | run-info/record-check |
+| 103 | 923 | Run Stats box: twelve rows in the 91d order | keep | pause-detail/run-stats-box |
+| 104 | 927 | Run Stats Kills is the shown Pokemon's ([x]) | keep | pause-detail/run-stats-box |
+| 105 | 928 | a five digit Damage reads compact ([x]) | keep | pause-detail/run-stats-box |
+| 106 | 929 | no Run Stats row overflows the 200 px column | keep | pause-detail/run-stats-box |
+| 107 | 930 | the box keeps its 200 px and scrolls its rows (Jess, 2026-11-12) | keep | pause-detail/run-stats-box |
+| 108 | 934 | Move_Right: the box shows the next Pokemon's run | keep | pause-detail/run-stats-follows-shown |
+| 109 | 941 | a team card click: the box shows that Pokemon's run | keep | pause-detail/run-stats-follows-shown |
+| 110 | 948 | hovering Statuses lists the kinds ([x]: [x] / ) | keep | pause-detail/statuses-tooltip |
+| 111 | 952 | the Statuses tooltip is on top ([x] points covered) | fold | pause-detail/statuses-tooltip (tooltipProblems checks on top) |
+| 112 | 985 | Cards Taken keeps its 400 px box ([x]) | rewrite | pause-detail/cards-taken-empty and cards-taken-rows (400 px with and without cards) |
+| 113 | 986 | Cards Taken: rows, or "No cards yet." with none | rewrite | pause-detail/cards-taken-empty (a fresh run has none: exactly "No cards yet.", no "or") |
+| 114 | 1001 | Cards Taken lists takenBy's rows ([x]) | keep | pause-detail/cards-taken-rows |
+| 115 | 1002 | Cards Taken: Vitamins by the vitamin's name, with its pick count | keep | pause-detail/cards-taken-rows |
+| 116 | 1003 | no Cards Taken row overflows the column (long names wrap) | keep | pause-detail/cards-taken-rows |
+| 117 | 1004 | the cards change at least one of the shown Pokemon's moves | rewrite | pause-detail/move-tooltip-cards-line (all three moves named as changed) |
+| 118 | 1013 | the move tooltip's cards line shows every change ([x]) | rewrite | pause-detail/move-tooltip-cards-line (every changed move, not only the first) |
+| 119 | 1038 | the [x] tooltip in Cards Taken is on top | fold | pause-detail/card-row-tooltips (tooltipProblems checks on top) |
+| 120 | 1039 | the [x] tooltip passes the shared checks ([x], ) | keep | pause-detail/card-row-tooltips |
+| 121 | 1043 | hovering [x] in Cards Taken shows its real number ([x]) | rewrite | pause-detail/card-row-tooltips (Growl and a team of three make both rows show; the old check skipped a missing row) |
+| 122 | 1071 | the last move's tooltip shows ([x]) | keep | pause-detail/last-move-tooltip |
+| 123 | 1075 | the last move's tooltip is on top, the team cards under it ([x] covered) | fold | pause-detail/last-move-tooltip (tooltipProblems checks on top) |
+| 124 | 1079 | the last move's tooltip passes the shared checks ([x], ) | keep | pause-detail/last-move-tooltip |
+| 125 | 1090 | scrolling the move list hides its tooltip | delete | the move list holds at most four moves and never overflows, so the old check (run only when it did) never ran |
+| 126 | 1110 | every move tooltip shows its class icon, loaded ([x], [x] moves) | rewrite | pause-detail/move-class-icons (Water Gun, Tackle and Growl named) |
+| 127 | 1147 | Physical, Special and Status each get their own class icon ([x] [x], ) | rewrite | pause-detail/move-class-icons (the three classes through the real tooltips, not G.Sheet.detailOf) |
+| 128 | 1153 | the old Team sheet shows the class icon on every move ([x] / [x]) | delete | the old Team sheet shows only when the pause menu fails to load, or in co-op (deferred) |
+| 129 | 1208 | [x]: End Run asks | keep | end-run/ask-slides-into-ball |
+| 130 | 1209 | [x]: Resume and Settings left by opposite sides (Settings to [x]the right[x]the left) | keep | end-run/ask-slides-into-ball |
+| 131 | 1219 | [x]: End and No sit side by side in Settings' row, inside the ball | keep | end-run/ask-slides-into-ball |
+| 132 | 1223 | [x]: No has the focus | keep | end-run/ask-slides-into-ball |
+| 133 | 1229 | [x]: Resume and Settings are back | keep | end-run/ask-answered-no |
+| 134 | 1230 | [x]: End and No went back out the side they came in by | keep | end-run/ask-answered-no |
+| 135 | 1234 | [x]: End Run has the focus | keep | end-run/ask-answered-no |
+| 136 | 1236 | [x]: still paused, the menu still open | keep | end-run/ask-answered-no |
+| 137 | 1240 | End: red rim, plain body | keep | end-run/ask-slides-into-ball |
+| 138 | 1241 | No focused: still a white rim, body the dark shade of white | keep | end-run/ask-slides-into-ball |
+| 139 | 1248 | Move_Left moves the focus to End | keep | end-run/ask-focus-keys |
+| 140 | 1249 | End focused: still a red rim, body the dark red | keep | end-run/ask-focus-keys |
+| 141 | 1253 | No unfocused: white rim, plain body | keep | end-run/ask-focus-keys |
+| 142 | 1255 | Up does nothing while asking | keep | end-run/ask-focus-keys |
+| 143 | 1257 | Move_Right moves the focus back to No | keep | end-run/ask-focus-keys |
+| 144 | 1277 | the side is picked at random (both seen) | rewrite | end-run/ask-side-random (Math.random set low, then high; no 12 random tries) |
+| 145 | 1287 | the run holds 5 whole HP EVs and a copy to give them to | keep | end-run/quit-screen |
+| 146 | 1292 | End ends the run, the menu is gone (state [x]) | rewrite | end-run/quit-screen (the state exactly over) |
+| 147 | 1296 | no popup was used | keep | end-run/quit-screen |
+| 148 | 1318 | End Run: "EXPEDITION OVER" in Michroma | keep | end-run/quit-screen |
+| 149 | 1322 | a quit offers Run Review and Return Home, no EVs ([x], ) | keep | end-run/quit-screen |
+| 150 | 1326 | End Run: Run Review has the focus first | keep | end-run/quit-screen |
+| 151 | 1327 | End Run: the old results card stays hidden, the run HUD hides | keep | end-run/quit-screen |
+| 152 | 1330 | End Run: Esc does nothing | keep | end-run/quit-screen-keys |
+| 153 | 1332 | End Run: Move_Right moves the focus | keep | end-run/quit-screen-keys |
+| 154 | 1334 | End Run: Move_Left moves it back | keep | end-run/quit-screen-keys |
+| 155 | 1352 | [x]: Run Review opens over the hidden results | keep | run-review/opens-read-only |
+| 156 | 1356 | [x]: the ball holds one button, Back ([x], ) | keep | run-review/opens-read-only |
+| 157 | 1364 | Run Review: no Run Inventory | keep | run-review/opens-read-only |
+| 158 | 1365 | Run Review: Run Info shows the run ([x] rows) | keep | run-review/opens-read-only |
+| 159 | 1366 | Run Review: the detail and team panels ([x] cards) | keep | run-review/opens-read-only |
+| 160 | 1370 | Run Review: nothing accepts an item ([x] places) | keep | run-review/opens-read-only |
+| 161 | 1372 | Run Review: a move tooltip shows in the shared layer ([x]) | keep | run-review/opens-read-only |
+| 162 | 1376 | Run Review: Move_Right shows the next Pokemon | keep | run-review/opens-read-only |
+| 163 | 1383 | [x] goes back to the End Run screen | keep | run-review/back-returns |
+| 164 | 1394 | End Run comes back as it was ([x], ) | keep | run-review/back-returns |
+| 165 | 1401 | Return Home (Enter) goes back to the menu (state [x]) | keep | end-run/quit-screen-keys |
+| 166 | 1415 | the next run's pause menu is the full one ([x], , [x] places) | keep | run-review/next-run-full-menu |
+| 167 | 1456 | the second run has copies in team slots 0, 1 and 3 ([x] ) | keep | ev-screen/fall-offers-learn |
+| 168 | 1471 | a fall with EVs offers Learn from the Loss ([x], ) | keep | ev-screen/fall-offers-learn |
+| 169 | 1525 | Learn from the Loss opens the EV screen; the old one is gone | keep | ev-screen/fall-offers-learn |
+| 170 | 1530 | EV screen: six circles, three empty ([x] empty) | keep | ev-screen/layout |
+| 171 | 1531 | EV screen: x / 510 under each copy ([x], ) | keep | ev-screen/layout |
+| 172 | 1535 | EV screen: all six rows in the hex order ([x], ) | keep | ev-screen/layout |
+| 173 | 1539 | EV screen: the left column is the bank ([x] ) | keep | ev-screen/layout |
+| 174 | 1544 | EV screen: white 250, no yellow yet, - grey with nothing added | keep | ev-screen/layout |
+| 175 | 1548 | EV screen: + greys at 252 in a stat, not in the others | keep | ev-screen/layout |
+| 176 | 1552 | EV screen: every + greys on a copy at 510 | keep | ev-screen/layout |
+| 177 | 1556 | EV screen: + greys in a stat with nothing left | keep | ev-screen/layout |
+| 178 | 1560 | EV screen: an empty slot has no buttons | keep | ev-screen/layout |
+| 179 | 1562 | EV screen: + keeps the white 250, shows a yellow +1 and takes 1 from what is left | keep | ev-screen/plus-and-minus |
+| 180 | 1566 | EV screen: x / 510 counts the add; - wakes up | keep | ev-screen/plus-and-minus |
+| 181 | 1568 | EV screen: + greys once the cell reaches 252 | keep | ev-screen/plus-and-minus |
+| 182 | 1570 | EV screen: Shift-click gives 10, cut to the 3 left ([x]) | keep | ev-screen/plus-and-minus |
+| 183 | 1574 | EV screen: nothing left in HP greys every HP + | keep | ev-screen/plus-and-minus |
+| 184 | 1584 | EV screen: holding + repeats until Attack runs out ([x]) | rewrite | ev-screen/hold-repeats (held until Attack runs out, then exactly +3) |
+| 185 | 1589 | EV screen: - takes one back | keep | ev-screen/plus-and-minus |
+| 186 | 1590 | EV screen: Learn has the focus first | keep | ev-screen/keys |
+| 187 | 1592 | EV screen: Esc does nothing | keep | ev-screen/keys |
+| 188 | 1594 | EV screen: Move_Right moves the focus | keep | ev-screen/keys |
+| 189 | 1596 | EV screen: Move_Left moves it back | keep | ev-screen/keys |
+| 190 | 1600 | Learn with 3 EVs left asks first ([x]) | rewrite | ev-screen/learn-asks-with-evs-left (exactly 8 left after giving 2) |
+| 191 | 1607 | Learn: Cancel stays, with what was given | keep | ev-screen/learn-asks-with-evs-left |
+| 192 | 1640 | Learn: the toast says Lessons Learned, Returning Home in Michroma ([x]) | keep | ev-screen/learn-saves |
+| 193 | 1647 | the shared toast: the grey.panel body and the teal.base rim ([x], [x]) | rewrite | toast/tones (on G.UI.toast directly, not through Learn) |
+| 194 | 1653 | Learn: the EV screen stays up during the toast | keep | ev-screen/learn-saves |
+| 195 | 1655 | Learn saved exactly the adds, before the toast ends ([x]) | keep | ev-screen/learn-saves |
+| 196 | 1673 | during the toast a + press and a Go Home click do nothing ([x]) | keep | ev-screen/learn-saves |
+| 197 | 1680 | Learn: home after about 2 s ([x] ms, state [x]) | keep | ev-screen/learn-saves |
+| 198 | 1694 | the shared toast's bad tone keeps the shape with the red edge ([x]) | keep | toast/tones |
+| 199 | 1705 | the toast is centred while it pops in ([x] px off) | keep | toast/centred-pop-in |
+| 200 | 1723 | the third run gives 1 HP on the EV screen | fold | ev-screen/go-home (the +1 given is read in it) |
+| 201 | 1727 | Go Home always asks ([x]) | keep | ev-screen/go-home |
+| 202 | 1730 | Go Home: Cancel stays | keep | ev-screen/go-home |
+| 203 | 1736 | Go Home: Yes goes home (state [x]) | keep | ev-screen/go-home |
+| 204 | 1738 | Go Home saved nothing ([x]) | keep | ev-screen/go-home |
+| 205 | 1744 | no page or console errors[x]: [x] / [x] | fold | the runner fails any test on a page or console error |
+
+Added: `pause/menu-fits-window` beside its End Run and EV screen twins; `toast/` holds the shared toast's own checks (#209 builds on them). Shared steps: `lib/pause-menu.js`, `lib/pause-detail.js`, `lib/run-info.js`, `lib/end-run.js`, `lib/ev-screen.js`; `lib/setup.js` gained `tapKey` (a key held over two frames, since the menus read G.Input.tap once a frame) and `openPauseMenu`. `smoke-tooltip-checks.js` hoverTooltip now lets the scroll of scrollIntoView land before the mouse arrives. Found while migrating: `hud/boss/heal-grows-fill` failed about 2 runs in 3 (its settle read could pass before the half bar was drawn, and the player's hits and the leader's Life Orb cut the bar); fixed in the test. `pause-inventory/click-give-swaps` failed once in a full run: under load the menu's panels were still sliding when a drag aimed at a slot, so `openPauseMenu` now also waits for the slide-in transitions to end (`isPauseMenuSettled`).
 
 ## smoke-pause.js
 

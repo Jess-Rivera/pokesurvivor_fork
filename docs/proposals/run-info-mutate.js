@@ -3,7 +3,7 @@
 // Each mutation breaks pause-run-info.js, pause-menu.js, debug.js, game.js, gym.js, hud-overlay.js, dev.html or main.js in one
 // deliberate way, writes the copy to a temp folder, and runs docs/proposals/run-info-harness.js against it (RI_<FILE> env vars).
 // The harness must fail every time; a mutation it misses is a gap.
-// Not mutated, with the reason: the Preact view and CSS (drawn, feel-tested and covered by tools/smoke-pause-menu.js), the
+// Not mutated, with the reason: the Preact view and CSS (drawn, feel-tested and covered by tools/smokes/run-info/), the
 // snapshot() reads (they need a running game; the smoke reads every row through the debug calls), and the debug seeds' numbers.
 const path = require('path');
 const root = path.resolve(__dirname, '../..');

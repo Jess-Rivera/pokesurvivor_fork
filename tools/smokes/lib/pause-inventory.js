@@ -2,7 +2,7 @@
 // docs/PAUSE-MENU.md sections 3 and 4). The run: Squirtle leads holding a Choice Band, Bulbasaur (slot 2) holds a Quick
 // Claw, one Cheri Berry in the bag, an Amulet Coin carried and on for every member, two berry and two run slots bought.
 'use strict';
-const { startTestRun, waitUntil } = require('./setup.js');
+const { startTestRun, openPauseMenu } = require('./setup.js');
 const { TOOLTIP_CHECK, tooltipDelayMs, readTooltip } = require('../../smoke-tooltip-checks.js');
 
 const INVENTORY = Object.freeze({
@@ -43,12 +43,6 @@ async function startInventoryRun(page) {
 /** Waits two browser frames, so the panel has drawn what the last input changed. */
 const nextFrames = (page) =>
   page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-
-/** Escape opens the pause menu; resolves once its opening has finished. */
-async function openPauseMenu(page) {
-  await page.keyboard.press('Escape');
-  await waitUntil(page, () => G.PauseMenu.isFullyOpen());
-}
 
 /** The inventory run with the pause menu open. Returns the plain multipliers (startInventoryRun). */
 async function openInventory(page) {

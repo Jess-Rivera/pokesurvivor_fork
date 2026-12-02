@@ -7,16 +7,21 @@ const SETUP = Object.freeze({
   frameCountForClock: 10, // frames to watch when asking whether the run clock moves
   waitLimitMs: 5000,
   pollMs: 16, // about one frame
+  keyHoldFrames: 2,
 });
 
-/** Starts a run with no wild spawns. Options: team (dex numbers, slot 1 first; default one Squirtle) and keepAlive
- *  (default true: the player on the field cannot faint; false for tests that faint it). */
+/** Starts a run with no wild spawns. Options: team (dex numbers, slot 1 first, null for an empty slot; default one
+ *  Squirtle; null keeps the team the save already holds) and keepAlive (default true: the player on the field cannot
+ *  faint; false for tests that faint it). */
 async function startTestRun(page, { team = [SETUP.testPokemonDex], keepAlive = true } = {}) {
   await page.evaluate((dexList) => {
     const save = G.DB.save;
-    save.team = [...dexList.map((dex) => ({ dex, shiny: false })), ...Array(6 - dexList.length).fill(null)];
-    save.partner = dexList[0]; // slot 1 mirrors the partner (db.js normalizeTeam)
-    save.partnerShiny = false;
+    if (dexList) {
+      const slots = dexList.map((dex) => (dex == null ? null : { dex, shiny: false }));
+      save.team = [...slots, ...Array(6 - slots.length).fill(null)];
+      save.partner = dexList[0]; // slot 1 mirrors the partner (db.js normalizeTeam)
+      save.partnerShiny = false;
+    }
     G.Game.startRun();
   }, team);
   await page.waitForFunction(() => G.Game.player && G.Game.state === 'playing', null, { timeout: SETUP.waitLimitMs });
@@ -52,6 +57,36 @@ async function pollUntil(page, read, isDone, what, limitMs = SETUP.waitLimitMs) 
   return value;
 }
 
+/** Waits `frameCount` browser frames. */
+const waitFrames = (page, frameCount) =>
+  page.evaluate(async (frames) => {
+    for (let frame = 0; frame < frames; frame++) await new Promise((resolve) => requestAnimationFrame(resolve));
+  }, frameCount);
+
+/** Presses a key the way a player does: held over two frames, so a menu that reads G.Input.tap once per frame sees
+ *  it (Playwright's own press can fall between frames), then one frame for the press to act. */
+async function tapKey(page, key) {
+  await page.keyboard.down(key);
+  await waitFrames(page, SETUP.keyHoldFrames);
+  await page.keyboard.up(key);
+  await waitFrames(page, 1);
+}
+
+/** Page-side condition: the pause menu is fully open and its panels have stopped sliding (under load the slide-in
+ *  transitions can end a few frames after the opening's timer, and a slot aimed at mid-slide is missed). */
+const isPauseMenuSettled = () =>
+  G.PauseMenu.isFullyOpen() &&
+  !document
+    .querySelector('.pause-menu')
+    .getAnimations({ subtree: true })
+    .some((animation) => animation instanceof CSSTransition);
+
+/** Escape opens the pause menu; resolves once its opening has finished and its panels have settled. */
+async function openPauseMenu(page) {
+  await tapKey(page, 'Escape');
+  await waitUntil(page, isPauseMenuSettled);
+}
+
 /** Whether the run clock (G.Log.t) moves over the next few frames. */
 function runClockMoves(page) {
   return page.evaluate(async (frameCount) => {
@@ -70,4 +105,14 @@ function readPauseView(page) {
   }));
 }
 
-module.exports = { startTestRun, waitUntil, pollUntil, runClockMoves, readPauseView };
+module.exports = {
+  startTestRun,
+  waitUntil,
+  pollUntil,
+  waitFrames,
+  tapKey,
+  isPauseMenuSettled,
+  openPauseMenu,
+  runClockMoves,
+  readPauseView,
+};
