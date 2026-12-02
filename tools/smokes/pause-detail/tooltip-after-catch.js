@@ -4,7 +4,7 @@
 'use strict';
 const { waitUntil } = require('../lib/setup.js');
 const { MENU, openMenuRun, reopenPauseMenu } = require('../lib/pause-menu.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const CATCH_CLOSE_LIMIT_MS = 8000;

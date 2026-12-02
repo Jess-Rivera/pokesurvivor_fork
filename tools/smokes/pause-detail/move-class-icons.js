@@ -2,7 +2,7 @@
 // assets/icons/category/<class>.png), loaded: Water Gun Special, Tackle Physical, Growl Status, each its own icon.
 'use strict';
 const { MENU, openMenuRun, reopenPauseMenu, giveAllMoveClasses } = require('../lib/pause-menu.js');
-const { hoverTooltip } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const ICON_FOLDER = 'assets/icons/category/';

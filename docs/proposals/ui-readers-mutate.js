@@ -3,7 +3,7 @@
 // Each mutation breaks move-info.js, sheet.js, levelup.js, player.js or stats.js in one deliberate way, writes the copy to a temp folder,
 // and runs docs/proposals/ui-readers-harness.js against it (UR_<FILE> env vars). The harness must fail every time; a miss is a gap.
 // Patterns may span lines: .gitattributes pins *.js to LF, so a Windows checkout matches them too. Not mutated, with the reason: the 7a guard (the harness plants
-// one line per rule into tools/kind-guard.js scanText directly); hud.js and the menus (DOM, covered by tools/smoke-ui.js).
+// one line per rule into tools/kind-guard.js scanText directly); hud.js and the menus (DOM, covered by tools/smokes/).
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const SRC = { info: ['js/ui/move-info.js', 'UR_INFO'], sheet: ['js/ui/sheet.js', 'UR_SHEET'], levelup: ['js/systems/levelup.js', 'UR_LEVELUP'],

@@ -5,7 +5,7 @@
 const { tapKey } = require('../lib/setup.js');
 const { MENU, readMenu } = require('../lib/pause-menu.js');
 const { quitToEndRun, openRunReview } = require('../lib/end-run.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {

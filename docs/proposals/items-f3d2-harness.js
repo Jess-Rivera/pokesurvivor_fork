@@ -4,7 +4,7 @@
 // fields migrates in with the starters and keeps its own data; unlock is once-only; the loadout is cleaned (locked, unknown, duplicate,
 // second Stone and over-slot-count entries dropped, order kept); sanitize strips non-team ids; the Inventory's equip rules (#149d:
 // lowest empty slot, unequip, swap, one Stone). The live pickup flow, run start and the
-// Inventory window are NOT covered here (browser: tools/smoke-ui.js).
+// Inventory window are NOT covered here (browser: tools/smokes/inventory/).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = (p, tweak) => vm.runInThisContext(tweak ? tweak(fs.readFileSync(R + '/' + p, 'utf8')) : fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });

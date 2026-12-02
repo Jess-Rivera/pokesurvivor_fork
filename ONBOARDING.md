@@ -180,8 +180,8 @@ directly in English, with no `lang-en.js` entry.
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
   `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
   `validate_moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move_parity.js` (new vs legacy cd and power),
-  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md), `smoke-newcombat.js` (headless browser smoke of the move path),
-  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `smoke-ui.js` (headless: every move in the menus, level-up cards, pause sheet and icons), `kind-guard.js` (the legacy move guard, run by check.js).
+  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md),
+  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
 - `docs/proposals/` the offline harnesses (`*-harness.js`, run by check.js) and mutation checks (`*-mutate.js`, run by hand through `tools/mutate-runner.js`).
 
 ## 6. Deferred server/ops facts

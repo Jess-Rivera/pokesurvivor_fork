@@ -126,7 +126,7 @@ console.log('5 player.cast');
   const mkT = (ids, o = {}) => Object.assign({ mon: { types: ['fire'] }, maxMoves: 4, slots: ids.map(id => [{ id }]), moves: ids.map(id => G.Moves.instance(id)),
     hasMove(id) { return ids.includes(id); }, banned: null, teamCards: G.TeamCards.store(), incOf: () => 0, inc: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } }, o);
   G.MoveRoute = { on: true, routed: id => !!D[id] };
-  // Move Shop step 5 (Jess 2026-11-05): the New Move card is gone. Its text checks moved to tools/smoke-ui.js (a Move Trainer offer
+  // Move Shop step 5 (Jess 2026-11-05): the New Move card is gone. Its text checks moved to tools/smokes/moves/ (a Move Trainer offer
   // for every move) and the 2-buff limit to docs/proposals/shop-screens-harness.js section 7.
   const fam = G.LevelUp.teamFamilies(mkT(['tackle']), [mkT(['tackle'])]);
   ok(!('newmove' in fam) && Object.values(fam).flat().every(c => c.type !== 'new'), 'a free slot and a learnable pool (Ember, Agility) offer no New Move card');

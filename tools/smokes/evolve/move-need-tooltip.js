@@ -3,7 +3,7 @@
 'use strict';
 const { DEX, selectSlot } = require('../lib/evolve.js');
 const { setTeam, openTeamMenu } = require('../lib/team-menu.js');
-const { hoverTooltip } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {

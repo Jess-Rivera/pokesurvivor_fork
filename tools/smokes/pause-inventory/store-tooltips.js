@@ -3,7 +3,7 @@
 // hides it.
 'use strict';
 const { SLOT, openInventory, hoverForTooltip, moveMouseAway } = require('../lib/pause-inventory.js');
-const { readTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { readTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const readName = (tip) => ({ hasTip: !!tip, problems: tooltipProblems(tip), text: tip && tip.text });

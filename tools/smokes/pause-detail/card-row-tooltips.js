@@ -4,7 +4,7 @@
 'use strict';
 const { MENU, openMenuRun, reopenPauseMenu, giveAllMoveClasses, seedTeamCards } = require('../lib/pause-menu.js');
 const { readCardsTaken } = require('../lib/pause-detail.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const TIP_START = Object.freeze({ gate: /^Stat stage Gate 6\.0 s to \d/, regen: /^Benched Pokemon regain / });

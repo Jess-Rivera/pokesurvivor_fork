@@ -380,3 +380,13 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Test plumbing: tapKey holds a key two frames (menus read G.Input.tap once a frame); openPauseMenu waits for the
   slide-in to end; hoverTooltip lets scrollIntoView's scroll land first. Fixed flakes: hud/boss/heal-grows-fill
   (raced the half-bar draw, hits and Life Orb), pause-inventory/click-give-swaps (dragged mid-slide). Stopped at: ui.
+
+## 2026-12-01 (home, Claude Code, late): #213 ui migrated, last old smoke gone
+- Changed: smoke-ui became 120 tests (moves/, move-shop/, main-menu/, region/, login/, onboarding/, catch/, shop/,
+  inventory/, ask/, tooltips/; new libs move-shop, main-menu, first-launch, shop-balls, shop-tms, inventory, ask).
+  Ledger: 154 kept, 18 rewritten, 10 folded, 4 deleted (rows 11 and 12 the old pause sheet, 68 G.Debug.catchMath,
+  166 the input-module wiring). Its 16 known failures were the old check's fault except the catch window.
+- Removed: tools/smoke-ui.js, tools/run-old-smokes.js, tools/smoke-known-failures.json. smoke-tooltip-checks.js is
+  now tools/smokes/lib/tooltip-checks.js. setTeam marks its members owned (the Pokedex card hid moves otherwise).
+- Suite: 307 / 308 in about 110 s. Red: catch/window-look, a real 2 px bug (panel.clean's 1 px border sits inside
+  the 424 px window, so 18 px under the belts, not 20). Stopped at: Jess's call on that fix.

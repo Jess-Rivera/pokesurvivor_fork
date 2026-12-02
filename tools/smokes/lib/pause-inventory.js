@@ -3,7 +3,7 @@
 // Claw, one Cheri Berry in the bag, an Amulet Coin carried and on for every member, two berry and two run slots bought.
 'use strict';
 const { startTestRun, openPauseMenu } = require('./setup.js');
-const { TOOLTIP_CHECK, tooltipDelayMs, readTooltip } = require('../../smoke-tooltip-checks.js');
+const { TOOLTIP_CHECK, tooltipDelayMs, readTooltip } = require('./tooltip-checks.js');
 
 const INVENTORY = Object.freeze({
   team: [7, 1, 4], // Squirtle, Bulbasaur, Charmander
@@ -79,7 +79,7 @@ async function moveMouseAway(page) {
   await nextFrames(page);
 }
 
-/** Rests the mouse on a slot past the Tooltip Delay and reads the tooltip (tools/smoke-tooltip-checks.js). */
+/** Rests the mouse on a slot past the Tooltip Delay and reads the tooltip (lib/tooltip-checks.js). */
 async function hoverForTooltip(page, selector) {
   await page.hover(selector);
   await page.waitForTimeout((await tooltipDelayMs(page)) + TOOLTIP_CHECK.settleMs);

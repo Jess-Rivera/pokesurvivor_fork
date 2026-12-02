@@ -2,7 +2,7 @@
 // their counts ("Burn 12, Sleep 3"), in the page's tooltip layer and passing the shared tooltip checks.
 'use strict';
 const { MENU, openMenuRun, reopenPauseMenu } = require('../lib/pause-menu.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {

@@ -4,19 +4,19 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-01, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2, not pushed).
 
 ## START HERE
-#213 smoke rebuild, mid-slice. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`: 188 tests, all
-green in about 78 s (three full runs). 15 old smokes migrated, newcombat and move-review deleted; left: ui (its 16
-known failures). Per smoke: read it, fill its section of docs/AI Outputs/Issue-213/Check ledger.md (fill-ledger.js
-there; write its JSON from a script file, heredocs break), write tests under tools/smokes/<area>/, shared steps in
-lib/, run green, delete the old file and its run-old-smokes.js entry. Menu keys need tapKey (lib/setup.js), not
-keyboard.press. Rules: decision 2026-12-01-213-smoke-tests-four-rules. Then #209 toasts. Untriaged: #183 #184 #185 #203.
+#213 smoke rebuild, every old smoke migrated. Runner `node tools/run-smokes.js [area or test] [--failed] [--lanes N]`:
+308 tests, 307 green in about 110 s. Red: catch/window-look, a real 2 px game bug (panel.clean's border inside the
+catch window); waits on Jess's fix choice. The old runner and known-failures file are deleted. Left in #213: the
+harness and check.js review, the mutation pass, Jess's review of the ledger deletes, docs. Menu keys need tapKey
+(lib/setup.js). Rules: decision 2026-12-01-213-smoke-tests-four-rules. Then #209 toasts. Untriaged: #183 #184 #185 #203.
 
 ## Watch
 - status-fx/enemy-status-places failed once in four full runs (freeze and trap drawn off their spot, sheets loaded).
 - Deletions waiting for Jess's review at the #213 close: the ledger's delete rows (leader overlay frame count and quiet
   pause, Brock's gym run, two berry rules, all of smoke-move-review, 41 run-trace checks, 8 hud-overlay checks:
   the dev HUD toggle, the kit-file overlap, and the opt-in --built index.html checks, proposed for tools/build.js;
-  2 pause-menu checks: the move list scroll-hide that never ran, the old Team sheet's class icons).
+  2 pause-menu checks: the move list scroll-hide that never ran, the old Team sheet's class icons; 4 ui checks: the
+  old pause sheet twice, G.Debug.catchMath, the input-module wiring).
 - Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again.
 - The top bar's data-tip buttons are all hidden by css/bw-menu.css ("live in Settings").
 - Run trace (dev tool): a leader's move or a burn or poison tick faints with no attacker (none passed to hurt).

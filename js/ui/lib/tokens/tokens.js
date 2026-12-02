@@ -241,7 +241,7 @@ G.Tokens = (() => {
 
   // ---------- fonts (HUD-STYLE "Fonts"): the face, its file, the sizes it is crisp at, and its job ----------
   // faceRules: the @font-face settings beyond the file, as the game's CSS declares them (the board declares each face
-  // from here; smoke-ui-library checks the game's CSS loads the same file under the same family).
+  // from here).
   const FONTS = [
     {
       name: 'font.hudText',

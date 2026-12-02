@@ -22,7 +22,7 @@ Every check in the old smokes, the harnesses and check.js, judged against the fo
 | `smoke-status-fx.js` | 291 | 18 | done: 15 kept, 2 rewritten, 1 folded, 0 deleted |
 | `smoke-team-menu-keys.js` | 135 | 8 | done: 3 kept, 4 rewritten, 1 folded, 0 deleted |
 | `smoke-team.js` | 334 | 35 | done: 32 kept, 2 rewritten, 1 folded, 0 deleted |
-| `smoke-ui.js` | 3431 | 186 | not started |
+| `smoke-ui.js` | 3431 | 186 | done: 154 kept, 18 rewritten, 10 folded, 4 deleted |
 | `smoke-upgrade-popup.js` | 316 | 34 | done: 28 kept, 5 rewritten, 1 folded, 0 deleted |
 | **Total** | | **976** | |
 
@@ -985,192 +985,192 @@ One chained run became ten tests, each with its own short setup (the old steps d
 
 | # | Line | Check | Verdict | New test or reason |
 |---|---|---|---|---|
-| 1 | 95 | [x]: every move icon is drawn ([x]) | | |
-| 2 | 100 | [x]: the family badge shows exactly when MoveInfo gives one[x] ([x] )[x] | | |
-| 3 | 154 | [x]: Team screen move names match MoveInfo over [x] Pokemon[x] ([x], )[x] | | |
-| 4 | 162 | [x]: the menus showed every move in a level-up and egg pool ([x]/[x]; missing [x] [x]) | | |
-| 5 | 172 | [x]: no retired or TM-only move in the menus[x] ([x] )[x] | | |
-| 6 | 176 | [x]: the Team screen lists its moves with names and icons (up to [x] rows) | | |
-| 7 | 183 | [x]: a run starts with 0 Silver, a few kills at most ([x]) | | |
-| 8 | 189 | [x]: G.Debug.shops() places a Move Trainer and a TM Mart ([x]) | | |
-| 9 | 265 | [x]: a Move Trainer offer for every move but the held one ([x]) | | |
-| 10 | 266 | [x]: level-ups offer no New Move card (moves come from the shops) | | |
-| 11 | 267 | [x]: every move on the pause sheet ([x]) | | |
-| 12 | 268 | [x]: the pause sheet keeps no title= tip ([x]) | | |
-| 13 | 269 | [x]: shop offers and sheet rows read right[x] [x] [x] | | |
-| 14 | 275 | [x]: routed sheet rows show the folded numbers ([x] moves with numbers) | | |
-| 15 | 361 | [x]: G.Debug.trainer() opens the Move Trainer and pauses the run | | |
-| 16 | 362 | [x]: picking an offer opens the confirm dialog and buys nothing yet | | |
-| 17 | 363 | [x]: picks under the open dialog do nothing | | |
-| 18 | 364 | [x]: Cancel on the dialog buys nothing | | |
-| 19 | 365 | [x]: a reroll under the open dialog does nothing | | |
-| 20 | 366 | [x]: Reroll gives new offers and greys the button with none left | | |
-| 21 | 367 | [x]: Buy fills a free slot and keeps the active slot | | |
-| 22 | 368 | [x]: with 4 slots full a purchase goes to the forget step | | |
-| 23 | 369 | [x]: Cancel on the forget step changes nothing | | |
-| 24 | 370 | [x]: Cancel on the forget confirm returns to the forget list | | |
-| 25 | 371 | [x]: picking a slot and Buy replaces that move | | |
-| 26 | 372 | [x]: Leave closes the shop and the run goes on | | |
-| 27 | 373 | [x]: G.Debug.mart() opens the TM Mart, and it closes again | | |
-| 28 | 374 | [x]: an open shop holds back the bond screen | | |
-| 29 | 375 | [x]: the held bond opens right after Leave | | |
-| 30 | 377 | [x]: no console or page errors[x] [x] [x] | | |
-| 31 | 432 | [x]: the movement keys move the Main Menu cursor as the arrows do ([x] > ) | | |
-| 32 | 444 | [x]: the Main Menu rows stop at the edges (Up from Play: [x], Down from Settings: [x]) | | |
-| 33 | 457 | [x]: Left and Right leave the Main Menu row cursor where it is ([x]) | | |
-| 34 | 466 | [x]: the Main Menu rows read in English ([x], ) | | |
-| 35 | 483 | [x]: Space and Enter each select the Main Menu row, Play opens the picker ([x]) | | |
-| 36 | 503 | [x]: with the mouse only the row under the pointer is lit (on: [x], off: [x]) | | |
-| 37 | 529 | [x]: the picker keeps a movement key (keys that passed it: [x]) | | |
-| 38 | 537 | [x]: Enter on the region card starts the run | | |
-| 39 | 543 | [x]: picking a region closes the picker | | |
-| 40 | 549 | [x]: Space in a run does not start a new run | | |
-| 41 | 550 | [x]: Space in a run dodges | | |
-| 42 | 553 | [x]: Enter in a run does not start a new run | | |
-| 43 | 564 | [x]: the picker reopens after a run and Esc closes it | | |
-| 44 | 569 | [x]: a second run starts from the picker | | |
-| 45 | 570 | [x]: no console or page errors[x] [x] [x] | | |
-| 46 | 617 | [x]: the PokeSwarm title fits inside the login box | | |
-| 47 | 618 | [x]: the login screen shows on a first launch | | |
-| 48 | 619 | [x]: the login title reads PokeSwarm ([x]) | | |
-| 49 | 620 | [x]: the login title uses the menu title font, Michroma ([x]) | | |
-| 50 | 621 | [x]: the Michroma face is loaded (#37) | | |
-| 51 | 622 | [x]: no stylesheet names Korataki (#37, personal-use licence) | | |
-| 52 | 623 | [x]: no PokeSurvivor name, subtitle or official-site line | | |
-| 53 | 628 | [x]: Space types and ArrowLeft moves the cursor in the name field | | |
-| 54 | 633 | [x]: Tab moves from the name to the password | | |
-| 55 | 637 | [x]: no console or page errors[x] [x] [x] | | |
-| 56 | 746 | [x]: touching the won Stage 1 opens the catch screen and pauses the run[x] ([x]) | | |
-| 57 | 753 | [x]: it shows "Nature Name", the portrait and a catch band ([x], [x]) | | |
-| 58 | 757 | [x]: the band is 2 x bandAccuracy wide and holds the true chance ([x]% in [x]) | | |
-| 59 | 761 | [x]: belt 1 holds every ball and shows 1 to 6, belts 2 and 3 are locked ([x] balls, keys [x]/) | | |
-| 60 | 770 | [x]: Pokemon owned shows every copy of the species in the box ([x]) | | |
-| 61 | 796 | [x]: the window is panel.clean and a belt tall; the two-type rim holds both types (dithered, no gradient); three belts of six wells; the selected ball's well is selected ([x]) | | |
-| 62 | 821 | [x]: the arrow keys walk the cursor belt, owned grid (with its side panel), Throw, Let It Go ([x], ) | | |
-| 63 | 828 | [x]: by keys the cursor is cursor.ring on wells and faces, a button shows its own focus, no corners anywhere | | |
-| 64 | 839 | [x]: Esc asks before letting it go, and the ask opens on Keep trying (neutral), Let it go red ([x]) | | |
-| 65 | 848 | [x]: Enter on the opened ask keeps trying: the catch stays open | | |
-| 66 | 873 | [x]: the flee ring waits for the throw to end ([x] mid-throw, 1 miss counted) | | |
-| 67 | 901 | [x]: a miss shows the bad-news toast with the red edge; the panel has no result line ([x]) | | |
-| 68 | 921 | [x]: G.Debug.catchMath() prints the last throw ([x] rows, "[x]") | | |
-| 69 | 930 | [x]: Enter on Throw throws the selected ball and leaves its slot empty (a miss) | | |
-| 70 | 934 | [x]: the flee ring fills misses / allowed ([x] at [x]/[x]) | | |
-| 71 | 949 | [x]: a click selects the ball and keeps the same slot element | | |
-| 72 | 958 | [x]: a catch shows the news toast with the teal edge ([x]) | | |
-| 73 | 969 | [x]: a double click throws one ball, the catch is held (not boxed) and the run plays on | | |
-| 74 | 984 | [x]: a thrown ball only ever shows frames its strip has ([x] frame changes over two throws[x]; outside the strip: [x], [x]) | | |
-| 75 | 995 | [x]: a quit loses the held catch | | |
-| 76 | 1002 | [x]: with two belts bought, belt 1 holds six, belt 2 the other [x] and only belt 3 is locked | | |
-| 77 | 1019 | [x]: number key 2 throws the ball in belt 1 slot 2 and empties that slot in the save ([x]) | | |
-| 78 | 1031 | [x]: a team fall places the held catch in the Pokebox | | |
-| 79 | 1032 | [x]: no console or page errors[x] [x] [x] | | |
-| 80 | 1112 | [x]: the Shop opens over the Main Menu, which stays shown | | |
-| 81 | 1113 | [x]: the rail has four tabs ([x], ) | | |
-| 82 | 1121 | [x]: each tab shows its own pane, alone, and is the one selected tab | | |
-| 83 | 1148 | [x]: with the mouse no cursor shows, only the green rim of the button under it; a key brings the cursor back | | |
-| 84 | 1192 | [x]: sale cards plus owned items cover every team item; the owned grid is 4 across, empties dimmed to whole rows | | |
-| 85 | 1207 | [x]: a card Buy moves the item from the sale grid to the owned grid for the price its label shows | | |
-| 86 | 1238 | [x]: the Team Items tab shows an Evolution Items block with a card for every evolution item ([x] of [x]) | | |
-| 87 | 1255 | [x]: two Buys add two of [x] for twice the price, and its card stays for sale | | |
-| 88 | 1261 | [x]: the owned panel shows [x] with its count ([x]) | | |
-| 89 | 1265 | [x]: the saved copy holds the count, so a reload keeps it | | |
-| 90 | 1281 | [x]: no Team Items card draws its name over its description or its text over its button[x] ([x], )[x] | | |
-| 91 | 1296 | [x]: the arrows reach the owned [x] square ([x] > ) | | |
-| 92 | 1325 | [x]: each search bar narrows its own grid by name, and clearing it restores it | | |
-| 93 | 1365 | [x]: the mouse over an owned square shows its tooltip after the Tooltip Delay ([x] s), naming the item | | |
-| 94 | 1373 | [x]: the owned square tooltip passes the shared checks ([x], ) | | |
-| 95 | 1386 | [x]: moving straight to the next owned square shows its tooltip at once ([x]) | | |
-| 96 | 1403 | [x]: Esc with a tooltip open closes only the tooltip; the next Esc leaves the Shop | | |
-| 97 | 1413 | [x]: at Tooltip Delay 0 a hovered tooltip shows at once | | |
-| 98 | 1440 | [x]: unaffordable card Buys keep their price and rim, grey their label, and the arrows reach them ([x] > ) | | |
-| 99 | 1466 | [x]: by keys an owned square shows its tooltip only after the Tooltip Delay ([x] s) | | |
-| 100 | 1486 | [x]: the cursor on an owned square shows all four corners inside its scroll box | | |
-| 101 | 1509 | [x]: Enter or a click on an unaffordable card Buy toasts "Unable to Afford", asks nothing and spends nothing ([x] / ) | | |
-| 102 | 1549 | [x]: the movement keys move the cursor as the arrows do ([x] > ) | | |
-| 103 | 1574 | [x]: moving down the cards by key shows each whole card; the pane never scrolls (search bars and owned panel unclipped) | | |
-| 104 | 1588 | [x]: the sale grid and its bar end level with the bottom of Inventory and Exit ([x]) | | |
-| 105 | 1613 | [x]: the last card shows whole at the end of the scroll; the owned panel sits inside the pane | | |
-| 106 | 1651 | [x]: Up goes row by row ([x] > ), the search bar only from the top row | | |
-| 107 | 1666 | [x]: Up from the owned grid's top row goes to its search bar, Down comes back ([x] > ) | | |
-| 108 | 1673 | [x]: Up from the top cards goes to the sale search bar (its green rim, no corners), Down comes back, Enter there starts typing | | |
-| 109 | 1750 | [x]: each pocket grid lights one square per slot owned, dimmed up to the cap | | |
-| 110 | 1769 | [x]: a pocket Buy adds one slot and one lit square for the price its label shows | | |
-| 111 | 1778 | [x]: the arrows step Berry Buy, Team Items Buy and Exit ([x] > ) | | |
-| 112 | 1790 | [x]: Enter on a Buy asks first; No spends nothing | | |
-| 113 | 1802 | [x]: a full pocket reads Full, takes the cursor, and Enter toasts "All belt slots are full." and buys nothing | | |
-| 114 | 1825 | [x]: an unaffordable Buy keeps its price and rim with a greyed label, takes the cursor, and Enter toasts "Unable to Afford" and spends nothing | | |
-| 115 | 1915 | [x]: one card per catalog ball in order; an unlocked tier lit with its Buy price, a locked Great or Ultra dimmed with its unlock price, the rest dimmed Unlock; a dimmed card keeps its button, with no coins each one refuses | | |
-| 116 | 1922 | [x]: three belts of six wells; the bought ones hold the save's balls; one Buy, at the next belt's price ([x] balls, [x] locked) | | |
-| 117 | 1972 | [x]: belts packed right ([x] px pad) and numbered [x]; the belt Buy on Exit row, Sell above Exit, labels fit, the scroll bar clear of the cards and the belt Buy ([x], [x], [x], [x], [x]) | | |
-| 118 | 2077 | [x]: each card button sits centred inside its card with its label inside it; every ball is centred on its picture or well by its filled pixels ([x] measured[x]; [x], [x]) | | |
-| 119 | 2143 | [x]: the arrows reach every ball card, the belt Buy, Sell and Exit[x] (missed [x], )[x] | | |
-| 120 | 2185 | [x]: by keys a well shows cursor.ring and a button its own focus, neither with corners, the focused bar one colour; with the mouse no ring ([x]) | | |
-| 121 | 2216 | [x]: refusing buttons toast why, ask nothing and change nothing ([x] (not reached): [x] / ) | | |
-| 122 | 2236 | [x]: Enter on Buy adds one ball, in the first empty slot (nothing moves), for the price its card shows, with no question ([x]) | | |
-| 123 | 2261 | [x]: Shift+Enter buys 10, drawn across both bought belts ([x] bought, [x] on belt 2) | | |
-| 124 | 2294 | [x]: on a dimmed card the button stays at full strength: an affordable Unlock lit, a ball with no use refused ([x]) | | |
-| 125 | 2318 | [x]: Unlock asks nothing, pays the price it showed, and the card turns to Buy at the ball price ([x]) | | |
-| 126 | 2338 | [x]: a belt Buy asks nothing, adds six slots for its price, and the next belt is for sale ([x]) | | |
-| 127 | 2377 | [x]: by keys a ball moves to an empty slot, swaps with a ball, crosses belts, and Esc puts it back with the Shop open ([x] / ) | | |
-| 128 | 2427 | [x]: by mouse a click then a click moves a ball, a drag swaps two, a click outside puts it back ([x] / ) | | |
-| 129 | 2479 | [x]: Sell refuses with nothing held ([x]); by keys, by click and by drag it sells the held ball for its share ([x] [x] / ) | | |
-| 130 | 2550 | [x]: six team slots in their own places show the team in order; every portrait is round; the Pokebox grid is four across ([x]) | | |
-| 131 | 2569 | [x]: by keys the selection cursor sits on a portrait (its corners) and the arrows move it along the grid | | |
-| 132 | 2604 | [x]: the TM cards scroll bar is clear of the cards and of the Pokemon panel ([x] cards; [x], [x]) | | |
-| 133 | 2615 | [x]: Able to Learn shows exactly the TMs the chosen Pokemon can use ([x] of [x]) | | |
-| 134 | 2629 | [x]: with Able to Learn off every TM shows, dimmed exactly where it cannot learn it | | |
-| 135 | 2649 | [x]: Buy asks first; a shift-click skips it, spends exactly the card price ([x]), and the copy learns it for good | | |
-| 136 | 2670 | [x]: a learned TM refuses a second buy ("[x]") and spends nothing | | |
-| 137 | 2686 | [x]: choosing another Pokemon redraws the cards for it ([x] TMs) | | |
-| 138 | 2715 | [x]: the filter takes two types at once and shows Pokemon of either; Esc closes the list, not the Shop | | |
-| 139 | 2736 | [x]: Q and E switch to the tab above and below | | |
-| 140 | 2737 | [x]: no tab takes the cursor; it sits on Exit, and Enter there leaves | | |
-| 141 | 2743 | [x]: Esc leaves the Shop for the Main Menu | | |
-| 142 | 2759 | [x]: Inventory, by Enter or a click, leaves the Shop for the Inventory screen | | |
-| 143 | 2763 | [x]: no console or page errors[x] [x] [x] | | |
-| 144 | 2834 | [x]: the Inventory opens over the Main Menu with one card per unlocked team item | | |
-| 145 | 2838 | [x]: the slot panels: one lit per bought slot, dimmed up to the cap | | |
-| 146 | 2849 | [x]: Equip fills the lowest empty slot (slot 1 under a filled slot 2), the save holds it, its card reads Unequip | | |
-| 147 | 2860 | [x]: Unequip empties only that slot | | |
-| 148 | 2867 | [x]: pressing a filled slot unequips its item | | |
-| 149 | 2878 | [x]: with every bought slot full the other cards read Swap, are pressable, and the cursor reaches them | | |
-| 150 | 2892 | [x]: Swap by keys shows "Select a slot to swap.", the cursor starts on slot 1, Enter on a slot swaps the two items | | |
-| 151 | 2916 | [x]: Space starts a swap as Enter does, and the movement keys walk the slots ([x]) | | |
-| 152 | 2927 | [x]: Esc cancels a swap: the loadout is unchanged and the cursor returns to the Swap | | |
-| 153 | 2944 | [x]: with the mouse a click elsewhere cancels a swap, and a click on a slot swaps | | |
-| 154 | 2956 | [x]: with one slot bought, Swap swaps with it at once (no slot pick) | | |
-| 155 | 2966 | [x]: a second Stone takes the first Stone\'s slot, no slot pick, and toasts "Can only have One Stone equipped." | | |
-| 156 | 2983 | [x]: the search bar narrows the cards by name, and clearing it restores them | | |
-| 157 | 3021 | [x]: no frame inside the window; cards, slots and Shop sit in it; Exit sits where the Shop's does ([x] / [x]) | | |
-| 158 | 3033 | [x]: Shop, by Enter, leaves the Inventory for the Shop on Team Items, over the Main Menu | | |
-| 159 | 3042 | [x]: Esc with no swap open leaves the Inventory for the Main Menu | | |
-| 160 | 3048 | [x]: Exit returns to the Main Menu | | |
-| 161 | 3049 | [x]: no console or page errors[x] [x] [x] | | |
-| 162 | 3099 | [x]: a negative ask (the default) is clean, opens on its neutral back-out, its confirm red; Enter and Space press the focus, Left then Enter confirms, Esc cancels ([x]) | | |
-| 163 | 3118 | [x]: a positive ask opens on its confirm (green), Right then Enter backs out ([x]) | | |
-| 164 | 3138 | [x]: with the mouse no focus shows; the first Enter only reveals it, the second presses it ([x]) | | |
-| 165 | 3164 | [x]: an ask opened by mouse shows no focus, an arrow reveals and moves it, the mouse hides it again ([x]) | | |
-| 166 | 3180 | [x]: the input mode, menu cursor and dialog come from js/ui/lib/behavior ([x]) | | |
-| 167 | 3195 | [x]: a second ask cancels the first and shows itself ([x]) | | |
-| 168 | 3211 | [x]: a notice has one neutral button, and the ask ids sit on the dialog ([x]) | | |
-| 169 | 3215 | [x]: no console or page errors[x] [x] [x] | | |
-| 170 | 3259 | [x]: [x] tooltip passes the shared checks ([x], ) | | |
-| 171 | 3265 | [x]: no local screen keeps a title= tip ([x] / ) | | |
-| 172 | 3290 | [x]: Tooltip Delay is a 0 to 2 s slider in 0.05 s steps at 0.4 s, its value shown ([x] / [x]) | | |
-| 173 | 3299 | [x]: no page errors ([x] / ) | | |
-| 174 | 3316 | [x]: a saved 1 s loads as 0.4 s once, a 1 s chosen later stays ([x], [x]) | | |
-| 175 | 3352 | [x]: a new guest lands on the starter pick, not the quiz | | |
-| 176 | 3353 | [x]: 9 region cards in order ([x]) | | |
-| 177 | 3357 | [x]: each card shows 3 sprites | | |
-| 178 | 3358 | [x]: Choose is disabled until a region is picked | | |
-| 179 | 3365 | [x]: picking Johto enables "[x]" | | |
-| 180 | 3366 | [x]: the info line names the three | | |
-| 181 | 3382 | [x]: team is Chikorita, Cyndaquil, Totodile ([x]) | | |
-| 182 | 3383 | [x]: each of the three slots is linked to its own copy | | |
-| 183 | 3384 | [x]: Chikorita leads (partner and starter) | | |
-| 184 | 3385 | [x]: the main menu opens | | |
-| 185 | 3394 | [x]: a save with a partner skips the starter pick | | |
-| 186 | 3398 | [x]: no console or page errors[x] [x] [x] | | |
+| 1 | 95 | [x]: every move icon is drawn ([x]) | keep | moves/icons-and-badges |
+| 2 | 100 | [x]: the family badge shows exactly when MoveInfo gives one[x] ([x] )[x] | keep | moves/icons-and-badges |
+| 3 | 154 | [x]: Team screen move names match MoveInfo over [x] Pokemon[x] ([x], )[x] | rewrite | moves/moves-popup-rows (the drawn rows on 5 species; walking every species through the popup took over 10 s) |
+| 4 | 162 | [x]: the menus showed every move in a level-up and egg pool ([x]/[x]; missing [x] [x]) | rewrite | moves/pokedex-move-lists (every species' list read from G.MenuTeamDetail.movesItems, what the popup draws) |
+| 5 | 172 | [x]: no retired or TM-only move in the menus[x] ([x] )[x] | rewrite | moves/pokedex-move-lists |
+| 6 | 176 | [x]: the Team screen lists its moves with names and icons (up to [x] rows) | rewrite | moves/moves-popup-rows |
+| 7 | 183 | [x]: a run starts with 0 Silver, a few kills at most ([x]) | rewrite | move-shop/run-starts-with-no-silver (exactly 0: the test run has no wild spawns) |
+| 8 | 189 | [x]: G.Debug.shops() places a Move Trainer and a TM Mart ([x]) | rewrite | move-shop/buildings-placed-and-drawn (G.Shops.debugPlace, the placement rules, then frames drawn) |
+| 9 | 265 | [x]: a Move Trainer offer for every move but the held one ([x]) | keep | moves/trainer-offer-cards |
+| 10 | 266 | [x]: level-ups offer no New Move card (moves come from the shops) | keep | moves/no-new-move-card |
+| 11 | 267 | [x]: every move on the pause sheet ([x]) | delete | the old pause sheet (G.RunUI.showPause) shows only when the pause menu's libraries fail to load, or in co-op (deferred); same ruling as the old Team sheet in smoke-pause-menu. Every move's tooltip and summary: moves/move-tooltips-read-right |
+| 12 | 268 | [x]: the pause sheet keeps no title= tip ([x]) | delete | the old pause sheet, as row 11 |
+| 13 | 269 | [x]: shop offers and sheet rows read right[x] [x] [x] | rewrite | moves/trainer-offer-cards (the offers) and moves/move-tooltips-read-right (the rows' text through G.Sheet.moveTipOf and summaryOf, what the pause menu shows) |
+| 14 | 275 | [x]: routed sheet rows show the folded numbers ([x] moves with numbers) | rewrite | moves/move-tooltips-read-right |
+| 15 | 361 | [x]: G.Debug.trainer() opens the Move Trainer and pauses the run | keep | move-shop/trainer-pauses-run |
+| 16 | 362 | [x]: picking an offer opens the confirm dialog and buys nothing yet | keep | move-shop/pick-asks-cancel-buys-nothing |
+| 17 | 363 | [x]: picks under the open dialog do nothing | keep | move-shop/dialog-blocks-shop |
+| 18 | 364 | [x]: Cancel on the dialog buys nothing | keep | move-shop/pick-asks-cancel-buys-nothing (a known failure that passes as its own test) |
+| 19 | 365 | [x]: a reroll under the open dialog does nothing | keep | move-shop/dialog-blocks-shop |
+| 20 | 366 | [x]: Reroll gives new offers and greys the button with none left | rewrite | move-shop/reroll-new-offers (Reroll clicked until greyed, each one changing the offers; a known failure) |
+| 21 | 367 | [x]: Buy fills a free slot and keeps the active slot | keep | move-shop/buy-fills-free-slot (a known failure: the old loop picked offers that had left the list) |
+| 22 | 368 | [x]: with 4 slots full a purchase goes to the forget step | keep | move-shop/forget-step-cancel (a known failure, same cause) |
+| 23 | 369 | [x]: Cancel on the forget step changes nothing | keep | move-shop/forget-step-cancel |
+| 24 | 370 | [x]: Cancel on the forget confirm returns to the forget list | keep | move-shop/forget-confirm-cancel (a known failure, same cause) |
+| 25 | 371 | [x]: picking a slot and Buy replaces that move | rewrite | move-shop/forget-replaces-move (exactly one slot changes, to the offer picked; a known failure) |
+| 26 | 372 | [x]: Leave closes the shop and the run goes on | keep | move-shop/leave-resumes-run (a known failure, same cause) |
+| 27 | 373 | [x]: G.Debug.mart() opens the TM Mart, and it closes again | rewrite | move-shop/tr-shop-opens-and-closes (one TR the Pokemon can learn is bought, then Leave; a known failure: the old check picked TRs Squirtle cannot learn) |
+| 28 | 374 | [x]: an open shop holds back the bond screen | keep | move-shop/bond-waits-for-leave |
+| 29 | 375 | [x]: the held bond opens right after Leave | keep | move-shop/bond-waits-for-leave (a known failure, same cause as row 21) |
+| 30 | 377 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 31 | 432 | [x]: the movement keys move the Main Menu cursor as the arrows do ([x] > ) | keep | main-menu/movement-keys-like-arrows |
+| 32 | 444 | [x]: the Main Menu rows stop at the edges (Up from Play: [x], Down from Settings: [x]) | keep | main-menu/rows-stop-at-edges |
+| 33 | 457 | [x]: Left and Right leave the Main Menu row cursor where it is ([x]) | keep | main-menu/left-right-do-nothing |
+| 34 | 466 | [x]: the Main Menu rows read in English ([x], ) | keep | main-menu/rows-in-english |
+| 35 | 483 | [x]: Space and Enter each select the Main Menu row, Play opens the picker ([x]) | keep | main-menu/space-and-enter-select |
+| 36 | 503 | [x]: with the mouse only the row under the pointer is lit (on: [x], off: [x]) | keep | main-menu/mouse-lights-row-under-pointer |
+| 37 | 529 | [x]: the picker keeps a movement key (keys that passed it: [x]) | keep | region/picker-keeps-movement-keys |
+| 38 | 537 | [x]: Enter on the region card starts the run | keep | region/enter-starts-run |
+| 39 | 543 | [x]: picking a region closes the picker | keep | region/enter-starts-run |
+| 40 | 549 | [x]: Space in a run does not start a new run | keep | region/run-keys-start-no-new-run |
+| 41 | 550 | [x]: Space in a run dodges | keep | region/run-keys-start-no-new-run |
+| 42 | 553 | [x]: Enter in a run does not start a new run | keep | region/run-keys-start-no-new-run |
+| 43 | 564 | [x]: the picker reopens after a run and Esc closes it | keep | region/picker-again-after-run |
+| 44 | 569 | [x]: a second run starts from the picker | keep | region/picker-again-after-run |
+| 45 | 570 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 46 | 617 | [x]: the PokeSwarm title fits inside the login box | keep | login/title-and-font |
+| 47 | 618 | [x]: the login screen shows on a first launch | keep | login/title-and-font (lib/first-launch.js: storage emptied and the page reloaded) |
+| 48 | 619 | [x]: the login title reads PokeSwarm ([x]) | keep | login/title-and-font |
+| 49 | 620 | [x]: the login title uses the menu title font, Michroma ([x]) | keep | login/title-and-font |
+| 50 | 621 | [x]: the Michroma face is loaded (#37) | keep | login/title-and-font |
+| 51 | 622 | [x]: no stylesheet names Korataki (#37, personal-use licence) | keep | login/title-and-font |
+| 52 | 623 | [x]: no PokeSurvivor name, subtitle or official-site line | keep | login/title-and-font |
+| 53 | 628 | [x]: Space types and ArrowLeft moves the cursor in the name field | keep | login/text-fields-take-keys |
+| 54 | 633 | [x]: Tab moves from the name to the password | keep | login/text-fields-take-keys |
+| 55 | 637 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 56 | 746 | [x]: touching the won Stage 1 opens the catch screen and pauses the run[x] ([x]) | keep | catch/won-rescue-opens-catch |
+| 57 | 753 | [x]: it shows "Nature Name", the portrait and a catch band ([x], [x]) | keep | catch/name-portrait-band (the other catch tests open a Bold Bulbasaur by G.Game.openCatch) |
+| 58 | 757 | [x]: the band is 2 x bandAccuracy wide and holds the true chance ([x]% in [x]) | keep | catch/name-portrait-band |
+| 59 | 761 | [x]: belt 1 holds every ball and shows 1 to 6, belts 2 and 3 are locked ([x] balls, keys [x]/) | keep | catch/one-belt-numbered |
+| 60 | 770 | [x]: Pokemon owned shows every copy of the species in the box ([x]) | fold | catch/opens-with-owned-faces (one face per owned copy, from smoke-catch-detail) |
+| 61 | 796 | [x]: the window is panel.clean and a belt tall; the two-type rim holds both types (dithered, no gradient); three belts of six wells; the selected ball's well is selected ([x]) | keep | catch/window-look (still red: the window is 2 px short of a belt plus 20 px at both ends; fix waits for Jess) |
+| 62 | 821 | [x]: the arrow keys walk the cursor belt, owned grid (with its side panel), Throw, Let It Go ([x], ) | keep | catch/cursor-walk-by-keys |
+| 63 | 828 | [x]: by keys the cursor is cursor.ring on wells and faces, a button shows its own focus, no corners anywhere | keep | catch/cursor-walk-by-keys |
+| 64 | 839 | [x]: Esc asks before letting it go, and the ask opens on Keep trying (neutral), Let it go red ([x]) | keep | catch/escape-asks-keep-trying |
+| 65 | 848 | [x]: Enter on the opened ask keeps trying: the catch stays open | keep | catch/escape-asks-keep-trying |
+| 66 | 873 | [x]: the flee ring waits for the throw to end ([x] mid-throw, 1 miss counted) | keep | catch/miss-empties-slot-fills-ring |
+| 67 | 901 | [x]: a miss shows the bad-news toast with the red edge; the panel has no result line ([x]) | keep | catch/miss-toast |
+| 68 | 921 | [x]: G.Debug.catchMath() prints the last throw ([x] rows, "[x]") | delete | G.Debug.catchMath() is a dev tool (decision 2026-12-01-213-smoke-tests-four-rules: dev tools get no smoke) |
+| 69 | 930 | [x]: Enter on Throw throws the selected ball and leaves its slot empty (a miss) | keep | catch/miss-empties-slot-fills-ring |
+| 70 | 934 | [x]: the flee ring fills misses / allowed ([x] at [x]/[x]) | keep | catch/miss-empties-slot-fills-ring |
+| 71 | 949 | [x]: a click selects the ball and keeps the same slot element | keep | catch/click-selects-ball |
+| 72 | 958 | [x]: a catch shows the news toast with the teal edge ([x]) | keep | catch/double-click-catches |
+| 73 | 969 | [x]: a double click throws one ball, the catch is held (not boxed) and the run plays on | keep | catch/double-click-catches |
+| 74 | 984 | [x]: a thrown ball only ever shows frames its strip has ([x] frame changes over two throws[x]; outside the strip: [x], [x]) | rewrite | catch/thrown-ball-frames (its own catch: a miss then a catch by Enter) |
+| 75 | 995 | [x]: a quit loses the held catch | keep | catch/quit-loses-held-catch |
+| 76 | 1002 | [x]: with two belts bought, belt 1 holds six, belt 2 the other [x] and only belt 3 is locked | keep | catch/two-belts |
+| 77 | 1019 | [x]: number key 2 throws the ball in belt 1 slot 2 and empties that slot in the save ([x]) | keep | catch/number-key-throws |
+| 78 | 1031 | [x]: a team fall places the held catch in the Pokebox | keep | catch/team-fall-boxes-catch |
+| 79 | 1032 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 80 | 1112 | [x]: the Shop opens over the Main Menu, which stays shown | keep | shop/opens-over-main-menu |
+| 81 | 1113 | [x]: the rail has four tabs ([x], ) | keep | shop/opens-over-main-menu |
+| 82 | 1121 | [x]: each tab shows its own pane, alone, and is the one selected tab | keep | shop/opens-over-main-menu |
+| 83 | 1148 | [x]: with the mouse no cursor shows, only the green rim of the button under it; a key brings the cursor back | keep | shop/mouse-hides-cursor |
+| 84 | 1192 | [x]: sale cards plus owned items cover every team item; the owned grid is 4 across, empties dimmed to whole rows | keep | shop/team-items-cover-every-item |
+| 85 | 1207 | [x]: a card Buy moves the item from the sale grid to the owned grid for the price its label shows | keep | shop/card-buy-moves-item (a known failure that passes as its own test, from a save owning no team item) |
+| 86 | 1238 | [x]: the Team Items tab shows an Evolution Items block with a card for every evolution item ([x] of [x]) | rewrite | shop/evo-items-block (a known failure: the block also holds the fatigue items since #139 8c, so the test expects both counted kinds, one heading each) |
+| 87 | 1255 | [x]: two Buys add two of [x] for twice the price, and its card stays for sale | keep | shop/evo-item-buys-count |
+| 88 | 1261 | [x]: the owned panel shows [x] with its count ([x]) | keep | shop/evo-item-buys-count |
+| 89 | 1265 | [x]: the saved copy holds the count, so a reload keeps it | keep | shop/evo-item-buys-count |
+| 90 | 1281 | [x]: no Team Items card draws its name over its description or its text over its button[x] ([x], )[x] | keep | shop/card-text-no-overlap |
+| 91 | 1296 | [x]: the arrows reach the owned [x] square ([x] > ) | keep | shop/arrows-reach-owned-evo-item |
+| 92 | 1325 | [x]: each search bar narrows its own grid by name, and clearing it restores it | keep | shop/search-bars-narrow |
+| 93 | 1365 | [x]: the mouse over an owned square shows its tooltip after the Tooltip Delay ([x] s), naming the item | keep | shop/owned-tooltip-after-delay |
+| 94 | 1373 | [x]: the owned square tooltip passes the shared checks ([x], ) | keep | shop/owned-tooltip-after-delay |
+| 95 | 1386 | [x]: moving straight to the next owned square shows its tooltip at once ([x]) | keep | shop/owned-tooltip-warm-window |
+| 96 | 1403 | [x]: Esc with a tooltip open closes only the tooltip; the next Esc leaves the Shop | keep | shop/escape-closes-tooltip-first |
+| 97 | 1413 | [x]: at Tooltip Delay 0 a hovered tooltip shows at once | keep | shop/owned-tooltip-zero-delay |
+| 98 | 1440 | [x]: unaffordable card Buys keep their price and rim, grey their label, and the arrows reach them ([x] > ) | rewrite | shop/unaffordable-card-look (the look on every card; the cursor walked onto the first card Buy) |
+| 99 | 1466 | [x]: by keys an owned square shows its tooltip only after the Tooltip Delay ([x] s) | keep | shop/owned-tooltip-by-keys |
+| 100 | 1486 | [x]: the cursor on an owned square shows all four corners inside its scroll box | keep | shop/owned-cursor-inside-box |
+| 101 | 1509 | [x]: Enter or a click on an unaffordable card Buy toasts "Unable to Afford", asks nothing and spends nothing ([x] / ) | keep | shop/unaffordable-card-refuses |
+| 102 | 1549 | [x]: the movement keys move the cursor as the arrows do ([x] > ) | keep | shop/movement-keys-like-arrows |
+| 103 | 1574 | [x]: moving down the cards by key shows each whole card; the pane never scrolls (search bars and owned panel unclipped) | keep | shop/cards-scroll-into-view |
+| 104 | 1588 | [x]: the sale grid and its bar end level with the bottom of Inventory and Exit ([x]) | keep | shop/team-items-layout |
+| 105 | 1613 | [x]: the last card shows whole at the end of the scroll; the owned panel sits inside the pane | keep | shop/team-items-layout |
+| 106 | 1651 | [x]: Up goes row by row ([x] > ), the search bar only from the top row | keep | shop/up-to-search-bars |
+| 107 | 1666 | [x]: Up from the owned grid's top row goes to its search bar, Down comes back ([x] > ) | keep | shop/up-to-search-bars |
+| 108 | 1673 | [x]: Up from the top cards goes to the sale search bar (its green rim, no corners), Down comes back, Enter there starts typing | keep | shop/up-to-search-bars |
+| 109 | 1750 | [x]: each pocket grid lights one square per slot owned, dimmed up to the cap | keep | shop/pocket-grids-match-slots |
+| 110 | 1769 | [x]: a pocket Buy adds one slot and one lit square for the price its label shows | rewrite | shop/item-pocket-buy (the Team Items slots); the Berry Pocket buy is shop/berry-pocket-buy |
+| 111 | 1778 | [x]: the arrows step Berry Buy, Team Items Buy and Exit ([x] > ) | keep | shop/upgrades-keys |
+| 112 | 1790 | [x]: Enter on a Buy asks first; No spends nothing | keep | shop/upgrades-keys |
+| 113 | 1802 | [x]: a full pocket reads Full, takes the cursor, and Enter toasts "All belt slots are full." and buys nothing | keep | shop/full-pocket-refuses |
+| 114 | 1825 | [x]: an unaffordable Buy keeps its price and rim with a greyed label, takes the cursor, and Enter toasts "Unable to Afford" and spends nothing | keep | shop/unaffordable-pocket-refuses |
+| 115 | 1915 | [x]: one card per catalog ball in order; an unlocked tier lit with its Buy price, a locked Great or Ultra dimmed with its unlock price, the rest dimmed Unlock; a dimmed card keeps its button, with no coins each one refuses | keep | shop/ball-cards |
+| 116 | 1922 | [x]: three belts of six wells; the bought ones hold the save's balls; one Buy, at the next belt's price ([x] balls, [x] locked) | keep | shop/ball-belts |
+| 117 | 1972 | [x]: belts packed right ([x] px pad) and numbered [x]; the belt Buy on Exit row, Sell above Exit, labels fit, the scroll bar clear of the cards and the belt Buy ([x], [x], [x], [x], [x]) | keep | shop/ball-tab-layout |
+| 118 | 2077 | [x]: each card button sits centred inside its card with its label inside it; every ball is centred on its picture or well by its filled pixels ([x] measured[x]; [x], [x]) | keep | shop/ball-pieces-centred |
+| 119 | 2143 | [x]: the arrows reach every ball card, the belt Buy, Sell and Exit[x] (missed [x], )[x] | rewrite | shop/ball-arrows-reach-all (lib/shop.js cursorTo walks to each control; it backs out of an area the way a player does, since Up never leaves one) |
+| 120 | 2185 | [x]: by keys a well shows cursor.ring and a button its own focus, neither with corners, the focused bar one colour; with the mouse no ring ([x]) | keep | shop/ball-cursor-look (a known failure: the old walker never reached a well from Sell) |
+| 121 | 2216 | [x]: refusing buttons toast why, ask nothing and change nothing ([x] (not reached): [x] / ) | keep | shop/ball-refusals |
+| 122 | 2236 | [x]: Enter on Buy adds one ball, in the first empty slot (nothing moves), for the price its card shows, with no question ([x]) | keep | shop/ball-buy-one |
+| 123 | 2261 | [x]: Shift+Enter buys 10, drawn across both bought belts ([x] bought, [x] on belt 2) | keep | shop/ball-buy-ten |
+| 124 | 2294 | [x]: on a dimmed card the button stays at full strength: an affordable Unlock lit, a ball with no use refused ([x]) | keep | shop/unlock-button-full-strength |
+| 125 | 2318 | [x]: Unlock asks nothing, pays the price it showed, and the card turns to Buy at the ball price ([x]) | keep | shop/unlock-pays-once |
+| 126 | 2338 | [x]: a belt Buy asks nothing, adds six slots for its price, and the next belt is for sale ([x]) | keep | shop/belt-buy |
+| 127 | 2377 | [x]: by keys a ball moves to an empty slot, swaps with a ball, crosses belts, and Esc puts it back with the Shop open ([x] / ) | keep | shop/ball-arrange-by-keys (a known failure, same cause as row 120) |
+| 128 | 2427 | [x]: by mouse a click then a click moves a ball, a drag swaps two, a click outside puts it back ([x] / ) | keep | shop/ball-arrange-by-mouse (a known failure: it ran after row 127 failed, on the layout that left) |
+| 129 | 2479 | [x]: Sell refuses with nothing held ([x]); by keys, by click and by drag it sells the held ball for its share ([x] [x] / ) | keep | shop/ball-sell (a known failure, same cause as row 120) |
+| 130 | 2550 | [x]: six team slots in their own places show the team in order; every portrait is round; the Pokebox grid is four across ([x]) | rewrite | shop/tm-team-panel (a set full team of six, so the slots are checked against known dex numbers) |
+| 131 | 2569 | [x]: by keys the selection cursor sits on a portrait (its corners) and the arrows move it along the grid | keep | shop/tm-cursor-on-portraits |
+| 132 | 2604 | [x]: the TM cards scroll bar is clear of the cards and of the Pokemon panel ([x] cards; [x], [x]) | keep | shop/tm-scroll-bar-clear |
+| 133 | 2615 | [x]: Able to Learn shows exactly the TMs the chosen Pokemon can use ([x] of [x]) | keep | shop/tm-able-to-learn |
+| 134 | 2629 | [x]: with Able to Learn off every TM shows, dimmed exactly where it cannot learn it | keep | shop/tm-able-to-learn |
+| 135 | 2649 | [x]: Buy asks first; a shift-click skips it, spends exactly the card price ([x]), and the copy learns it for good | keep | shop/tm-buy-learns |
+| 136 | 2670 | [x]: a learned TM refuses a second buy ("[x]") and spends nothing | keep | shop/tm-buy-learns |
+| 137 | 2686 | [x]: choosing another Pokemon redraws the cards for it ([x] TMs) | keep | shop/tm-able-to-learn |
+| 138 | 2715 | [x]: the filter takes two types at once and shows Pokemon of either; Esc closes the list, not the Shop | keep | shop/tm-type-filter |
+| 139 | 2736 | [x]: Q and E switch to the tab above and below | keep | shop/q-e-switch-tabs |
+| 140 | 2737 | [x]: no tab takes the cursor; it sits on Exit, and Enter there leaves | keep | shop/exit-keys-leave |
+| 141 | 2743 | [x]: Esc leaves the Shop for the Main Menu | keep | shop/exit-keys-leave |
+| 142 | 2759 | [x]: Inventory, by Enter or a click, leaves the Shop for the Inventory screen | keep | shop/inventory-button |
+| 143 | 2763 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 144 | 2834 | [x]: the Inventory opens over the Main Menu with one card per unlocked team item | keep | inventory/opens-with-cards-and-slots |
+| 145 | 2838 | [x]: the slot panels: one lit per bought slot, dimmed up to the cap | keep | inventory/opens-with-cards-and-slots |
+| 146 | 2849 | [x]: Equip fills the lowest empty slot (slot 1 under a filled slot 2), the save holds it, its card reads Unequip | keep | inventory/equip-and-unequip |
+| 147 | 2860 | [x]: Unequip empties only that slot | keep | inventory/equip-and-unequip |
+| 148 | 2867 | [x]: pressing a filled slot unequips its item | keep | inventory/equip-and-unequip |
+| 149 | 2878 | [x]: with every bought slot full the other cards read Swap, are pressable, and the cursor reaches them | keep | inventory/full-slots-offer-swap |
+| 150 | 2892 | [x]: Swap by keys shows "Select a slot to swap.", the cursor starts on slot 1, Enter on a slot swaps the two items | keep | inventory/swap-by-keys |
+| 151 | 2916 | [x]: Space starts a swap as Enter does, and the movement keys walk the slots ([x]) | keep | inventory/swap-one-key-set |
+| 152 | 2927 | [x]: Esc cancels a swap: the loadout is unchanged and the cursor returns to the Swap | keep | inventory/swap-cancel |
+| 153 | 2944 | [x]: with the mouse a click elsewhere cancels a swap, and a click on a slot swaps | keep | inventory/swap-cancel |
+| 154 | 2956 | [x]: with one slot bought, Swap swaps with it at once (no slot pick) | keep | inventory/one-slot-swaps-at-once |
+| 155 | 2966 | [x]: a second Stone takes the first Stone\'s slot, no slot pick, and toasts "Can only have One Stone equipped." | keep | inventory/one-stone-rule |
+| 156 | 2983 | [x]: the search bar narrows the cards by name, and clearing it restores them | keep | inventory/search-narrows |
+| 157 | 3021 | [x]: no frame inside the window; cards, slots and Shop sit in it; Exit sits where the Shop's does ([x] / [x]) | keep | inventory/layout-matches-shop |
+| 158 | 3033 | [x]: Shop, by Enter, leaves the Inventory for the Shop on Team Items, over the Main Menu | keep | inventory/leaving |
+| 159 | 3042 | [x]: Esc with no swap open leaves the Inventory for the Main Menu | keep | inventory/leaving |
+| 160 | 3048 | [x]: Exit returns to the Main Menu | keep | inventory/leaving |
+| 161 | 3049 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 162 | 3099 | [x]: a negative ask (the default) is clean, opens on its neutral back-out, its confirm red; Enter and Space press the focus, Left then Enter confirms, Esc cancels ([x]) | keep | ask/negative-ask-keys |
+| 163 | 3118 | [x]: a positive ask opens on its confirm (green), Right then Enter backs out ([x]) | keep | ask/positive-ask-keys |
+| 164 | 3138 | [x]: with the mouse no focus shows; the first Enter only reveals it, the second presses it ([x]) | keep | ask/mouse-hides-focus |
+| 165 | 3164 | [x]: an ask opened by mouse shows no focus, an arrow reveals and moves it, the mouse hides it again ([x]) | keep | ask/opened-by-mouse |
+| 166 | 3180 | [x]: the input mode, menu cursor and dialog come from js/ui/lib/behavior ([x]) | delete | checks how the input mode, menu cursor and dialog modules are wired together (js/ui/lib/behavior), not anything the player sees; the ask tests cover what that wiring does |
+| 167 | 3195 | [x]: a second ask cancels the first and shows itself ([x]) | keep | ask/second-ask-cancels-first |
+| 168 | 3211 | [x]: a notice has one neutral button, and the ask ids sit on the dialog ([x]) | keep | ask/notice-one-button |
+| 169 | 3215 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
+| 170 | 3259 | [x]: [x] tooltip passes the shared checks ([x], ) | keep | tooltips/pokedex-tooltips (setTeam now marks its members owned, so the Pokedex card shows the move icons) |
+| 171 | 3265 | [x]: no local screen keeps a title= tip ([x] / ) | keep | tooltips/no-title-tips |
+| 172 | 3290 | [x]: Tooltip Delay is a 0 to 2 s slider in 0.05 s steps at 0.4 s, its value shown ([x] / [x]) | keep | tooltips/delay-slider |
+| 173 | 3299 | [x]: no page errors ([x] / ) | fold | every test: the runner fails a test on any page or console error |
+| 174 | 3316 | [x]: a saved 1 s loads as 0.4 s once, a 1 s chosen later stays ([x], [x]) | keep | tooltips/old-delay-moves-once |
+| 175 | 3352 | [x]: a new guest lands on the starter pick, not the quiz | keep | onboarding/guest-gets-region-pick |
+| 176 | 3353 | [x]: 9 region cards in order ([x]) | keep | onboarding/guest-gets-region-pick |
+| 177 | 3357 | [x]: each card shows 3 sprites | keep | onboarding/guest-gets-region-pick |
+| 178 | 3358 | [x]: Choose is disabled until a region is picked | keep | onboarding/guest-gets-region-pick |
+| 179 | 3365 | [x]: picking Johto enables "[x]" | keep | onboarding/choose-johto-sets-team |
+| 180 | 3366 | [x]: the info line names the three | keep | onboarding/choose-johto-sets-team |
+| 181 | 3382 | [x]: team is Chikorita, Cyndaquil, Totodile ([x]) | keep | onboarding/choose-johto-sets-team |
+| 182 | 3383 | [x]: each of the three slots is linked to its own copy | keep | onboarding/choose-johto-sets-team (each slot its own copy, three distinct uids) |
+| 183 | 3384 | [x]: Chikorita leads (partner and starter) | keep | onboarding/choose-johto-sets-team |
+| 184 | 3385 | [x]: the main menu opens | keep | onboarding/choose-johto-sets-team |
+| 185 | 3394 | [x]: a save with a partner skips the starter pick | rewrite | onboarding/partner-skips-pick (G.Flow.afterLogin with a partner in the save; the old reload was vacuous: a guest save is never stored, so the reload came back to the login with the pick hidden either way) |
+| 186 | 3398 | [x]: no console or page errors[x] [x] [x] | fold | every test: the runner fails a test on any page or console error |
 
 ## smoke-upgrade-popup.js
 

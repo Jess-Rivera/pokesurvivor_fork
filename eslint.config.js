@@ -85,7 +85,7 @@ module.exports = [
   },
   {
     // The smokes carry page code that runs inside the headless browser.
-    files: ['tools/smoke-*.js', 'tools/smokes/**/*.js'],
+    files: ['tools/smokes/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser, G: 'writable' } },
   },
   prettier,

@@ -5,6 +5,7 @@ const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
 
 const CATCH = Object.freeze({
   eeveeDex: 133,
+  bulbasaurDex: 1,
   ownedEevees: 3,
   awayPoint: { x: 640, y: 30 }, // a spot on no face and no panel
 });
@@ -78,4 +79,106 @@ async function pinFirstFace(page) {
   return view.right.uid;
 }
 
-module.exports = { openEeveeCatch, readCatchView, waitForCatchView, ownedFace, moveMouseAway, pinFirstFace };
+/** A belt's slots: `count` Poke Balls in a belt of `size` slots. */
+const pokeBelt = (size, count) => ({
+  size,
+  slots: Array.from({ length: size }, (unused, slot) => (slot < count ? 'poke' : null)),
+  unlocked: [],
+});
+
+/** Starts a run and opens a catch of a Bold Bulbasaur (#148: a capture rate under a sure catch at World Level 1, and
+ *  Bold allows more than one miss, so a forced miss never ends the catch). belt: the save's belt for the run (#137:
+ *  nothing refills it); ownCopies: Bulbasaur copies put in the box first; keepAlive: as startTestRun. */
+async function openBulbasaurCatch(page, { belt = pokeBelt(6, 6), ownCopies = 0, keepAlive = true } = {}) {
+  await startTestRun(page, { keepAlive });
+  await page.evaluate(
+    ({ beltSlots, copies, dex }) => {
+      const save = G.DB.save;
+      save.belt = beltSlots;
+      for (let index = 0; index < copies; index++) G.Copies.add(save, { dex, from: 'other' });
+      const bold = G.SpeciesTraits.NATURES.findIndex((nature) => nature[0] === 'bold') + 1;
+      G.Game.openCatch({ dex, name: G.DEX_BY[dex].name, nature: bold, natureName: 'Bold', timeFraction: 0.5 });
+    },
+    { beltSlots: belt, copies: ownCopies, dex: CATCH.bulbasaurDex }
+  );
+  await waitUntil(page, () => G.CatchUI.isOpen);
+}
+
+/** The catch screen's belts, flee ring, keys' cursor and session, as plain values. */
+function readCatchScreen(page) {
+  return page.evaluate(() => {
+    const root = document.getElementById('scr-catch'),
+      session = G.Catch.session,
+      host = root.querySelector('[data-cursor-shown]'),
+      ring = root.querySelector('.catch-ring');
+    let cursor = 'none';
+    if (host && host.dataset.slot != null) cursor = 'slot ' + host.dataset.belt + '.' + host.dataset.slot;
+    else if (host && host.dataset.ownedIndex != null) cursor = 'owned ' + host.dataset.ownedIndex;
+    else if (host) cursor = host.classList.contains('catch-let-go') ? 'let go' : 'throw';
+    return {
+      open: G.UI.isOpen('scr-catch'),
+      state: G.Game.state,
+      ballsOnBelt: [0, 1, 2].map((belt) => root.querySelectorAll('[data-belt="' + belt + '"].is-full').length),
+      lockedBelts: root.querySelectorAll('.catch-belt.is-locked').length,
+      keysOnBelt: [0, 1, 2].map((belt) => root.querySelectorAll('[data-belt="' + belt + '"] .catch-slot-key').length),
+      ballsLeft: G.Catch.total(),
+      selectedSlot: (root.querySelector('.catch-slot.is-selected') || { dataset: {} }).dataset.slot,
+      ringShare: ring ? parseFloat(ring.style.getPropertyValue('--exp')) / 360 : null,
+      misses: session ? session.misses : null,
+      allowed: session ? session.allowed : null,
+      cursor,
+      held: G.Catch.held.length,
+    };
+  });
+}
+
+/** Makes every Math.random roll return `value` (0: a sure catch, just under 1: a sure miss) until restoreRandom. */
+const forceRandom = (page, value) =>
+  page.evaluate((rolled) => {
+    window.realRandom = window.realRandom || Math.random;
+    Math.random = () => rolled;
+  }, value);
+const restoreRandom = (page) => page.evaluate(() => (Math.random = window.realRandom || Math.random));
+
+/** The shown toast's text and its edge colour against the bad (red) and news (teal) tokens, or null when none. */
+const readToastTone = (page) =>
+  page.evaluate(() => {
+    const toast = document.querySelector('.toast');
+    if (!toast || toast.style.display === 'none') return null;
+    const probe = document.createElement('span');
+    document.body.appendChild(probe);
+    const tokenColour = (name) => {
+      probe.style.color = 'var(' + name + ')';
+      return getComputedStyle(probe).color;
+    };
+    const red = tokenColour('--color-red-base'),
+      teal = tokenColour('--color-teal-base');
+    probe.remove();
+    const edge = getComputedStyle(toast).borderTopColor;
+    return {
+      text: toast.textContent.trim(),
+      bad: toast.classList.contains('bad'),
+      red: edge === red,
+      teal: edge === teal,
+    };
+  });
+
+/** Rescue copies (method r) in the Pokebox. */
+const rescuedInBox = (page) => page.evaluate(() => G.DB.save.box.filter((copy) => copy.m === 'r').length);
+
+module.exports = {
+  CATCH,
+  openEeveeCatch,
+  readCatchView,
+  waitForCatchView,
+  ownedFace,
+  moveMouseAway,
+  pinFirstFace,
+  pokeBelt,
+  openBulbasaurCatch,
+  readCatchScreen,
+  forceRandom,
+  restoreRandom,
+  readToastTone,
+  rescuedInBox,
+};

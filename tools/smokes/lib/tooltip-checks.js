@@ -1,6 +1,6 @@
-// tools/smoke-tooltip-checks.js: the tooltip checks the headless smokes share (#102, decision
-// 2026-12-01-102-tooltips-modelled-on-base-ui). Not a smoke itself: smoke-ui and the
-// runner's catch and pause-inventory tests require it and pass their own Playwright page.
+// tools/smokes/lib/tooltip-checks.js: the tooltip checks the smoke tests share (#102, decision
+// 2026-12-01-102-tooltips-modelled-on-base-ui). Not a test itself: the
+// tests require it and pass their own Playwright page.
 //   hoverTooltip(page, selector, { index, lapse }): rests the mouse on an anchor past the Tooltip Delay and reads it.
 //   readTooltip(page, anchor): the open tooltip (null when none), measured against its anchor when one is given.
 //   tooltipProblems(tip): what is wrong with a read tooltip, as short phrases (empty when it is right): it must be in

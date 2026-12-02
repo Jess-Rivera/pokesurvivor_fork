@@ -2,7 +2,7 @@
 // Band and passes the shared tooltip checks.
 'use strict';
 const { SLOT, openInventory, hoverForTooltip } = require('../lib/pause-inventory.js');
-const { tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {

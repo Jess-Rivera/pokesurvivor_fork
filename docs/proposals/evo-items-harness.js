@@ -3,7 +3,7 @@
 // sanitize (pulled out with a test hook; the file on disk is not changed). Expected outcomes are relations read from
 // decision 2026-11-29-140-evolution-items-shop-rulings and decision 2026-11-29-140-pokemon-box-link-replaces-link-cable,
 // never values copied from the code. pokeapi is read on its own here, so the item list is checked against the source.
-// Not covered: the Team Items tab (tools/smoke-ui.js) and spending items (#139 8b).
+// Not covered: the Team Items tab (tools/smokes/shop/) and spending items (#139 8b).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';
 const read = p => fs.readFileSync(R + '/' + p, 'utf8');

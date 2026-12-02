@@ -4,7 +4,7 @@
 'use strict';
 const { DEX, selectSlot, readEvolveButton } = require('../lib/evolve.js');
 const { setTeam, openTeamMenu } = require('../lib/team-menu.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const readGreyedEvolve = async (page) => {

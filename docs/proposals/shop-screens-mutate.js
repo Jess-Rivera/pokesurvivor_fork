@@ -3,7 +3,7 @@
 // Each mutation breaks shops.js, player.js, game.js, dev.html, main.js or ui.js in one deliberate way, writes the copy to a temp
 // folder, and runs docs/proposals/shop-screens-harness.js against it (SS_<FILE> env vars). The harness must fail every time; a
 // mutation it misses is a gap.
-// Not mutated, with the reason: js/ui/shop-ui.js drawing (DOM, checked by tools/smoke-ui.js and feel-tested; every rule it shows comes
+// Not mutated, with the reason: js/ui/shop-ui.js drawing (DOM, checked by tools/smokes/shop/ and feel-tested; every rule it shows comes
 // from G.Shops.check, which is mutated here); only its step 4b confirm wiring is mutated. G.Debug.trainer / mart (dev only, no game path).
 const path = require('path');
 const root = path.resolve(__dirname, '../..');

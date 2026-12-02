@@ -2,7 +2,7 @@
 // on top and passing the shared tooltip checks (#102; HP's opens down over Atk and SpA); leaving hides it.
 'use strict';
 const { MENU, openMenuRun, readHex, moveMouseToRest } = require('../lib/pause-menu.js');
-const { hoverTooltip, readTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, readTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { waitFrames } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
 

@@ -3,7 +3,7 @@
 // instead of drawing balls off-centre: every ball has a centreShift for every frame, each a whole number of art pixels
 // that moves the ball less than half a frame, and the table names exactly the strips' balls; the wobble's tilt frames
 // (every wobble frame but the front face) keep their lean, so their x shift is 0 (Jess 2026-11-21); every animation
-// names frames the strips have. Whether the shifts really centre the art is measured from the pixels by tools/smoke-ui.js
+// names frames the strips have. Whether the shifts really centre the art is measured from the pixels by tools/smokes/shop/ball-pieces-centred.js
 // (the Pokeballs tab), never from this table.
 const fs = require('fs'),
   vm = require('vm');

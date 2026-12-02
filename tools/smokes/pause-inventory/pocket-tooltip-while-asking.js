@@ -4,7 +4,7 @@
 'use strict';
 const { SLOT, openInventory, dragTo, hoverForTooltip, isPocketAsking } = require('../lib/pause-inventory.js');
 const { waitUntil } = require('../lib/setup.js');
-const { tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {

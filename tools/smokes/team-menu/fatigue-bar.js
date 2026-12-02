@@ -3,7 +3,7 @@
 'use strict';
 const { selectSlot } = require('../lib/evolve.js');
 const { setTeam, openTeamMenu } = require('../lib/team-menu.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const FATIGUES = [0.5, 0.7999, 0.8];

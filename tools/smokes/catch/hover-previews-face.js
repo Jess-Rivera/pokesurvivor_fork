@@ -3,7 +3,7 @@
 'use strict';
 const { openEeveeCatch, waitForCatchView, readCatchView, ownedFace, moveMouseAway } = require('../lib/catch.js');
 const { expectState } = require('../lib/expect.js');
-const { TOOLTIP_CHECK, tooltipDelayMs } = require('../../smoke-tooltip-checks.js');
+const { TOOLTIP_CHECK, tooltipDelayMs } = require('../lib/tooltip-checks.js');
 
 module.exports = {
   async run(page) {

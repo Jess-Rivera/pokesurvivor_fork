@@ -3,7 +3,7 @@
 'use strict';
 const { selectSlot } = require('../lib/evolve.js');
 const { setTeam, openTeamMenu } = require('../lib/team-menu.js');
-const { hoverTooltip, tooltipProblems } = require('../../smoke-tooltip-checks.js');
+const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
 const FRIENDSHIPS = [0, 1, 127, 128, 160, 255]; // one per team slot: both ends, each side of the top digit, a mix

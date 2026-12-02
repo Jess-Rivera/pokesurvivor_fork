@@ -14,8 +14,8 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. #213 smoke rebuild (mid-slice, STATE.md START HERE): migrate ui (pause-menu done);
-   review the harnesses and check.js; delete the old runner; mutation pass; Jess reviews the
+0. #213 smoke rebuild (mid-slice, STATE.md START HERE): every smoke migrated; decide the catch window
+   2 px fix; review the harnesses and check.js; mutation pass; Jess reviews the
    ledger deletes. Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
@@ -35,7 +35,7 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
    labels, #29 to Accepted, #72 closed: no touch).
 5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
 6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
-   PARKED; Kanto T6 rolls no hordes;  js/ui/lib/tokens/tokens.js:244 names a smoke-ui-library that does not exist (#213 fixes it in passing).
+   PARKED; Kanto T6 rolls no hordes; 
 7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
 
 ## Deferred (cloud and multiplayer phase, do not start)
