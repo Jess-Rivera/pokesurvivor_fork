@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-02, #213 look tests are approved and compared on the home machine only; other machines skip them (Jess)](docs/decisions/2026-12-02-213-looks-on-the-home-machine-only.md)
 - [2026-12-01, #213 smoke tests: one small test of game functionality that knows what right looks like, one parallel runner, no known failures (Jess)](docs/decisions/2026-12-01-213-smoke-tests-four-rules.md)
 - [2026-12-01, touch and mobile are not supported; new work builds no touch path (Jess)](docs/decisions/2026-12-01-no-touch-or-mobile-support.md)
 - [2026-12-01, #102 tooltips behave like Base UI's (placement, delay, arrow, animation), full move details allowed (Jess)](docs/decisions/2026-12-01-102-tooltips-modelled-on-base-ui.md)

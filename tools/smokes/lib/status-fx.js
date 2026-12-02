@@ -1,7 +1,8 @@
 // tools/smokes/lib/status-fx.js: the scene and the draw recorder the on-sprite status tests share (#213, from #78;
 // docs/HUD-STYLE.md "On-sprite status icons (#71)" and "Status chips"). Expected places are hand-derived from the spec
 // and each sheet's size (pivot: bottom centre at the feet and above the head, the frame centre on the body), never read
-// back from js/ui/status-fx.js.
+// back from js/ui/status-fx.js. Each recorded draw carries where every scene entity stood at that moment, so a draw is
+// checked against the frame it was drawn in, never against a position read later (#213: a later read flaked).
 'use strict';
 const { startTestRun } = require('./setup.js');
 
@@ -61,14 +62,22 @@ async function setUpStatusScene(page) {
       const card = G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
       if (card) card.click();
     }, 20);
-    // Record every status or Pokemon sheet drawn and every canvas text while window.__recording is on.
+    // Record every status or Pokemon sheet drawn (with where each scene entity stands at that draw) and every canvas
+    // text while window.__recording is on.
+    const scene = { player, feetAndHead, body, stats };
+    const standing = () => {
+      const at = {};
+      for (const [name, entity] of Object.entries(scene))
+        at[name] = { x: entity.x, y: entity.y, bodyH: entity.bodyH, scale: entity.anim.scale };
+      return at;
+    };
     window.__calls = [];
     const drawImage = CanvasRenderingContext2D.prototype.drawImage,
       fillText = CanvasRenderingContext2D.prototype.fillText;
     CanvasRenderingContext2D.prototype.drawImage = function (image, ...args) {
       const source = (image && image.src) || '';
       if (window.__recording && /assets\/(status|pokemon)\//.test(source) && args.length === 8)
-        window.__calls.push({ source: source.replace(/^.*assets\//, ''), dest: args.slice(4) });
+        window.__calls.push({ source: source.replace(/^.*assets\//, ''), dest: args.slice(4), at: standing() });
       return drawImage.call(this, image, ...args);
     };
     CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
@@ -108,20 +117,39 @@ function entityOf(page, name) {
   }, name);
 }
 
-/** Whether a draw of `sheet` has its pivot on the entity's spot (plus an art-pixel offset), within placeSlack. */
-function placedAt(calls, sheet, entity, offsetArt = [0, 0]) {
+/** Whether a draw of `sheet` has its pivot on the named entity's spot (plus an art-pixel offset), within placeSlack,
+ *  measured against where that entity stood in the same draw. Returns true, or the reason it missed (for the test's
+ *  failure message): never drawn, or the nearest draw's corner offset and width. */
+function placedAt(calls, sheet, entityName, offsetArt = [0, 0]) {
   const spec = SHEETS[sheet.replace(/^stats\//, '').replace(/-(atk|def|spa|spd|spe)$/, '')];
-  const scale = STATUS_FX.artPx * entity.scale;
-  const spotY = { feet: entity.y, body: entity.y - entity.bodyH / 2, head: entity.y - entity.bodyH }[spec.spot];
-  const wantX = entity.x + offsetArt[0] * scale - spec.pivot[0] * scale;
-  const wantY = spotY + offsetArt[1] * scale - spec.pivot[1] * scale;
-  return calls.some(
-    (call) =>
-      call.source &&
-      call.source.endsWith('/' + sheet + '.png') &&
-      Math.abs(call.dest[0] - wantX) <= STATUS_FX.placeSlack &&
-      Math.abs(call.dest[1] - wantY) <= STATUS_FX.placeSlack &&
-      Math.abs(call.dest[2] - spec.size[0] * scale) < 0.01
+  const draws = calls.filter((call) => call.source && call.source.endsWith('/' + sheet + '.png'));
+  if (!draws.length) return sheet + ' never drawn while recording';
+  let nearest = null;
+  for (const call of draws) {
+    const entity = call.at[entityName];
+    const scale = STATUS_FX.artPx * entity.scale;
+    const spotY = { feet: entity.y, body: entity.y - entity.bodyH / 2, head: entity.y - entity.bodyH }[spec.spot];
+    const offX = call.dest[0] - (entity.x + offsetArt[0] * scale - spec.pivot[0] * scale);
+    const offY = call.dest[1] - (spotY + offsetArt[1] * scale - spec.pivot[1] * scale);
+    const wantWidth = spec.size[0] * scale;
+    const widthRight = Math.abs(call.dest[2] - wantWidth) < 0.01;
+    if (widthRight && Math.abs(offX) <= STATUS_FX.placeSlack && Math.abs(offY) <= STATUS_FX.placeSlack) return true;
+    const distance = Math.hypot(offX, offY);
+    if (!nearest || distance < nearest.distance) nearest = { distance, offX, offY, width: call.dest[2], wantWidth };
+  }
+  return (
+    draws.length +
+    ' draw(s) of ' +
+    sheet +
+    ', nearest corner off by (' +
+    nearest.offX.toFixed(1) +
+    ', ' +
+    nearest.offY.toFixed(1) +
+    '), width ' +
+    nearest.width.toFixed(1) +
+    ' (wanted ' +
+    nearest.wantWidth.toFixed(1) +
+    ')'
   );
 }
 

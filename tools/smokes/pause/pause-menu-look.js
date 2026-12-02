@@ -7,6 +7,7 @@ const { compareLook } = require('../lib/looks.js');
 const RUN_CLOCK_PATTERN = /^\d+:\d\d$/;
 
 module.exports = {
+  look: true, // compared on the home machine only (decision 2026-12-02-213-looks-on-the-home-machine-only)
   async run(page) {
     await startTestRun(page);
     await page.keyboard.press('Escape');

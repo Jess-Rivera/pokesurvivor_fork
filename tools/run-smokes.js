@@ -5,7 +5,8 @@
 //         node tools/run-smokes.js pause                every test in tools/smokes/pause/
 //         node tools/run-smokes.js pause/quiet-pause    one test (its path under tools/smokes/, no .js)
 //         node tools/run-smokes.js --failed             only the tests that failed in the last run
-//         node tools/run-smokes.js --lanes 8 ...        tests at once (default RUN.lanesDefault)
+//         node tools/run-smokes.js --lanes 8 ...        tests at once (default: this machine's lanes, else
+//                                                       RUN.lanesDefault)
 //         node tools/run-smokes.js --update-looks ...   look tests write new approved images and a contact sheet
 //         node tools/run-smokes.js --tests-dir <dir>    another tests folder (the runner's self-test fixtures)
 //
@@ -16,6 +17,9 @@
 // default window (the HUD tests use 1920 x 1080, where HUD-STYLE measures its fixed pixel sizes). A test also
 // fails on a time limit, any page error, any console error and any failed request of the game's own files.
 // Failures print one line each; full errors go to the OS temp folder. The failed names go to tools/cache/ for --failed.
+// A look test also exports look: true. This machine's own settings live in tools/cache/smokes-machine.json (gitignored,
+// optional): { "lanes": N } replaces the default lane count, { "looks": false } skips the look tests here, since they
+// are approved and compared on the home machine only (decision 2026-12-02-213-looks-on-the-home-machine-only).
 'use strict';
 const fs = require('fs'),
   os = require('os'),
@@ -26,6 +30,7 @@ const { bootGame } = require('./smokes/lib/boot.js');
 const { writeContactSheet } = require('./smokes/lib/looks.js');
 
 const repoRoot = path.resolve(__dirname, '..');
+const machineSettingsPath = path.join(repoRoot, 'tools', 'cache', 'smokes-machine.json');
 const RUN = Object.freeze({
   lanesDefault: 6, // measured 2026-12-01, 48 tests: 1 lane 53 s, 4 lanes 19 s, 6 lanes 16 s, 8 and 12 lanes 15 s
   testTimeLimitMs: 10000, // a test's own steps, after boot (issue target: any single test under 10 s)
@@ -33,9 +38,19 @@ const RUN = Object.freeze({
   notTestFolders: ['lib', 'looks', 'selftest'],
 });
 
-// ---- command line ----
-function readCommandLine(argumentList) {
-  const options = { lanes: RUN.lanesDefault, failedOnly: false, testsDir: path.join(__dirname, 'smokes'), names: [] };
+// ---- this machine and the command line ----
+/** This machine's settings ({ lanes, looks }), or none when the file is absent. */
+function readMachineSettings() {
+  return fs.existsSync(machineSettingsPath) ? JSON.parse(fs.readFileSync(machineSettingsPath, 'utf8')) : {};
+}
+
+function readCommandLine(argumentList, machine) {
+  const options = {
+    lanes: machine.lanes || RUN.lanesDefault,
+    failedOnly: false,
+    testsDir: path.join(__dirname, 'smokes'),
+    names: [],
+  };
   for (let index = 0; index < argumentList.length; index++) {
     const argument = argumentList[index];
     if (argument === '--failed') options.failedOnly = true;
@@ -178,19 +193,27 @@ function report(results, testsDir, seconds) {
 }
 
 async function main() {
-  const options = readCommandLine(process.argv.slice(2));
+  const machine = readMachineSettings();
+  const options = readCommandLine(process.argv.slice(2), machine);
   const chosen = chooseTests(options);
   if (chosen.error) {
     console.log(chosen.error);
     process.exit(1);
   }
-  if (!chosen.names.length) {
+  const testOf = (name) => require(path.join(options.testsDir, name + '.js'));
+  const skippedLooks = machine.looks === false ? chosen.names.filter((name) => testOf(name).look === true) : [];
+  if (skippedLooks.length) {
+    const where = path.relative(repoRoot, machineSettingsPath).replace(/\\/g, '/');
+    console.log('skipped ' + skippedLooks.length + ' look test(s): looks run on the home machine only (' + where + ')');
+  }
+  const names = chosen.names.filter((name) => !skippedLooks.includes(name));
+  if (!names.length) {
     console.log(options.failedOnly ? 'no failures recorded in the last run' : 'no tests found');
     return;
   }
-  const isSerial = (name) => require(path.join(options.testsDir, name + '.js')).serial === true;
-  const parallelNames = chosen.names.filter((name) => !isSerial(name));
-  const serialNames = chosen.names.filter(isSerial);
+  const isSerial = (name) => testOf(name).serial === true;
+  const parallelNames = names.filter((name) => !isSerial(name));
+  const serialNames = names.filter(isSerial);
   const startedAt = Date.now();
   const browser = await launchBrowser();
   const readCached = createFileCache(repoRoot);

@@ -2,11 +2,10 @@
 // next one; the swap lock clears; the incoming member gets i-frames; unspent links and run progress carry; slot 3
 // stays fainted and the run goes on.
 'use strict';
-const { startTeamRun, readTeam, faintPlayer } = require('../lib/team.js');
-const { waitUntil } = require('../lib/setup.js');
+const { startTeamRun, readTeamWhen, faintPlayer } = require('../lib/team.js');
 const { expectState } = require('../lib/expect.js');
 
-const IFRAMES_LEAST = 0.4; // 0.5 s, read a few frames later
+const IFRAMES_LEAST = 0.4; // 0.5 s, read in the swap's first frame
 
 module.exports = {
   async run(page) {
@@ -16,9 +15,11 @@ module.exports = {
       for (const member of G.Game.roster) member.bondOptions = () => null; // keep the bond screen shut with a link held
       Object.assign(G.Game.player, { bonds: 1, kills: 50 });
     });
-    await faintPlayer(page);
-    await waitUntil(page, () => G.Game.roster[G.Game.activeIndex].teamSlot !== 2);
-    const team = await readTeam(page);
+    const team = await readTeamWhen(
+      page,
+      () => G.Game.roster[G.Game.activeIndex].teamSlot !== 2,
+      () => faintPlayer(page)
+    );
     const carried = await page.evaluate(() => ({ bonds: G.Game.player.bonds, kills: G.Game.player.kills }));
     expectState(
       {
@@ -39,7 +40,7 @@ module.exports = {
         alive: [true, true, false],
         state: 'playing',
       },
-      'after slot 3 faints'
+      'after slot 3 faints (i-frames ' + team.iFrames.toFixed(2) + ')'
     );
   },
 };

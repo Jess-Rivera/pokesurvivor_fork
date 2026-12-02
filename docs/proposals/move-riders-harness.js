@@ -126,8 +126,7 @@ const within4sd = (k, N, p) => Math.abs(k - N * p) <= 4 * Math.sqrt(N * p * (1 -
   const ib = mk(), ibo = mkO(); for (let i = 0; i < 9; i++) hitWith('ice-beam', ib, ibo); ok(S.stage(ib, 'spe') === -1, 'Ice Beam: 9 hits inside one Gate refresh at -1 (MOVE-INTENT ice-beam, SS4)');
   // slice 6: each emitted strand carries the payload
   const st = mk(), sto = mkO(); for (let i = 0; i < 2; i++) hitWith(G.MoveDefs['string-shot'].payload[0].move, st, sto);
-  ok(S.stage(st, 'spe') === -2,
-    'String Shot: the second strand refreshes, -2 per cast (MOVE-INTENT string-shot, SS4); got ' + S.stage(st, 'spe'));
+  ok(S.stage(st, 'spe') === -2, 'String Shot: the second strand refreshes, -2 per cast (MOVE-INTENT string-shot, SS4); got ' + S.stage(st, 'spe'));
   console.log('3b retired fields: none on any stat effect, none added by the resolver; trackers: Ice Beam -1, String Shot -2 per cast'); }
 
 // 4. trap: the root on every movement phase, strong hosts, ghosts, the player

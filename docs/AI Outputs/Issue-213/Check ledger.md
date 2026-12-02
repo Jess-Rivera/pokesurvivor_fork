@@ -1272,3 +1272,17 @@ One chained run became ten tests, each with its own short setup (the old steps d
 | 34 | 306 | no console or page errors[x]: [x] / [x] | fold | the runner fails every test on any page or console error |
 
 The screenshot folder option is dropped; a look test can replace it if Jess wants one. Negative checks (nothing opens, nothing is bought) wait a fixed 200 to 300 ms, since there is no state to wait for when nothing should happen.
+
+## Timing fixes from the work laptop (2026-12-02)
+
+A weaker GPU (AMD laptop, 4 lanes) turned tests red that read a short window a few frames late. Each now waits on the
+game, never on wall time, so a slow machine makes a test slower, never red. Result on the laptop: 307 / 307 in 253 s
+(slowest test 8.7 s), the look test skipped.
+
+| Test | Was | Now |
+|---|---|---|
+| status-fx (all five placement tests, lib/status-fx.js) | positions read once after 18 frames, so every icon on an enemy missed together (1 in 4 runs) | each recorded draw carries where every scene entity stood in that draw; a miss says never drawn, or how far off |
+| hud/player/shake-off-bar | a fixed 1 s sleep assumed 1 s of game time (the laptop ran 0.2 s) | waits on the paralysis timer itself, all in one page-side step |
+| moves/moves-popup-rows | 5 species, over the 10 s limit under load | 1 species (pokedex-move-lists covers every list) |
+| team/slot-key-swaps, previous-key-skips-fainted, faint-swap, redo-revives-once | the lock and i-frames read in a later call, already drained (lock 4.32 against 4.5) | lib/team.js readTeamWhen: watches every frame from before the key or faint, reads the first frame it shows |
+| pause/pause-menu-look | 2,228 faint edge pixels differ between GPUs | look: true; skipped where tools/cache/smokes-machine.json says looks: false (decision 2026-12-02-213-looks-on-the-home-machine-only) |

@@ -113,8 +113,7 @@ function N2(n) { return n; }
   I.applyPreset('full'); const wf = { attack_1: 'numpad1', attack_4: 'numpad4', swap_1: 'digit1', swap_6: 'digit6', swap_prev: 'keyz', swap_next: 'keyc', shake_off: 'numpadadd', move_left: 'keya,arrowleft' };
   for (const a in wf) if (keys(a) !== wf[a]) bad('full ' + a + ': ' + keys(a)); if (I.conflicts().length) bad('full conflicts'); if (I.keyLabel('shake_off') !== 'Num+') bad('label Num+: ' + I.keyLabel('shake_off'));
   I.applyPreset('compact'); I.rebind('shake_off', 'keyj');
-  if (bound('attack_2').includes('keyj'))
-    bad('rebind removes the key from the other action: attack_2 is ' + keys('attack_2') + ', shake_off is ' + keys('shake_off'));
+  if (bound('attack_2').includes('keyj')) bad('rebind removes the key from the other action: attack_2 is ' + keys('attack_2') + ', shake_off is ' + keys('shake_off'));
   I.resetBindings(); if (keys('shake_off') !== 'keyh') bad('reset = compact');
   console.log('9 controls: compact (WASD, IJKL, 1-6, Z/C, H) and full (WASD, Num1-4, 1-6, Z/C, Num+) have no conflicts, Space unbound, reset = compact'); }
 

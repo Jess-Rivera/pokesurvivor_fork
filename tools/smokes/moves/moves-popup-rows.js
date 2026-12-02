@@ -1,11 +1,12 @@
 // Team screen, Pokedex tab: a species' Moves popup draws one row per move in its list, in order, each named by
-// G.MoveInfo and with its icon. Checked on the first few owned species (moves/pokedex-move-lists covers every
-// species' list).
+// G.MoveInfo and with its icon. Checked on the first owned species only, since the popup is one view whatever the
+// species (moves/pokedex-move-lists covers every species' list; 5 species did not fit the time limit on a slow
+// machine, #213).
 'use strict';
 const { waitUntil } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
 
-const SPECIES_CHECKED = 5;
+const SPECIES_CHECKED = 1;
 const MOVE_ROW_PREFIX = 'move-'; // menu-team-detail.js MOVE_ROW
 
 module.exports = {

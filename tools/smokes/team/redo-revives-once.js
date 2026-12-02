@@ -2,11 +2,11 @@
 // back at full HP, resuming on the last to faint (slot 2), not slot 1, with the lock cleared, i-frames and run progress
 // kept. Re-Do is spent: the next wipe ends the run.
 'use strict';
-const { startTeamRun, readTeam, faintPlayer } = require('../lib/team.js');
+const { startTeamRun, readTeamWhen, faintPlayer } = require('../lib/team.js');
 const { waitUntil } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
 
-const IFRAMES_LEAST = 0.4;
+const IFRAMES_LEAST = 0.4; // read in the revive's first frame
 
 module.exports = {
   async run(page) {
@@ -18,9 +18,11 @@ module.exports = {
       G.Game.player.runItems.push('redo');
       G.Game.player.kills = 60;
     });
-    await faintPlayer(page);
-    await waitUntil(page, () => G.Game.roster.every((member) => !member.dead));
-    const team = await readTeam(page);
+    const team = await readTeamWhen(
+      page,
+      () => G.Game.roster.every((member) => !member.dead),
+      () => faintPlayer(page)
+    );
     const revived = await page.evaluate(() => ({
       fullHp: G.Game.roster.every((member) => member.hp === member.maxHp),
       kills: G.Game.player.kills,
@@ -41,7 +43,7 @@ module.exports = {
         hasIFrames: team.iFrames >= IFRAMES_LEAST,
       },
       { revived: { fullHp: true, kills: 60 }, slot: 1, playerIsActive: true, lock: 0, hasIFrames: true },
-      'after Re-Do (the second wipe ended the run)'
+      'after Re-Do, the second wipe ended the run (i-frames ' + team.iFrames.toFixed(2) + ')'
     );
   },
 };

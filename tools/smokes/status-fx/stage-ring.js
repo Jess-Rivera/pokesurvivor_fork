@@ -21,7 +21,7 @@ module.exports = {
     const later = await recordFrames(page, 24);
     expectState(
       {
-        ringAtFeet: ringIndex >= 0 && placedAt(calls, 'stat-up-ring', stats),
+        ringAtFeet: ringIndex >= 0 && placedAt(calls, 'stat-up-ring', 'stats'),
         ringUnderSprite: ringIndex >= 0 && spriteIndex > ringIndex,
         ringGoneAfter: !later.some((call) => call.source && RING.test(call.source)),
       },
