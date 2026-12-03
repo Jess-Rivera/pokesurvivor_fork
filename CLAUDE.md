@@ -10,39 +10,37 @@ Jess works in Amazon Quick (work machine; Quick cannot run node or gh, Jess runs
 assistants share no memory, so anything that must survive a switch lives in this repo; commit before switching. Quick
 sees remote state only through the local checkout (catchup-latest.md from `node tools/catchup.js`, or the pulled tree).
 
-## Subagents (Jess, 2026-11-29)
-Standing permission: the main session may spawn any project agent in .claude/agents whose `tools:` list is read-only
-(no Edit, Write or Bash) without asking, harness-runner (runs checks only), and plan-checker (writes only its one
-"<plan> Check.md" report; Jess, 2026-11-30). Other agents need Jess to ask.
+## Subagents
+Standing permission: the main session may spawn without asking any project agent in .claude/agents whose `tools:` list
+is read-only (no Edit, Write or Bash), harness-runner (runs checks only) and plan-checker (writes only its one
+"<plan> Check.md" report). Other agents need Jess to ask.
 
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.
 
 ## Efficient repository exploration
-Startup context is CONTEXT.md, STATE.md and this file. After that, search for the task's feature or identifier and open
-only the matches, their direct callers and the relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/,
-archives and generated bulk data (js/data/sprites-meta.js, js/data/pokedex.js, docs/move_rework_holding/) unless the
-task needs them, then read by range.
+After startup, search for the task's feature or identifier and open only the matches, their direct callers and the
+relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data
+(js/data/sprites-meta.js, js/data/pokedex.js, docs/move_rework_holding/) unless the task needs them, then read by range.
 
 ## Local-first (hard scope boundary)
 Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and all of
 js/net/ (multiplayer, co-op, friends, rooms, online leaderboards). Never propose or write those; open a `deferred` issue
 for any hook into them.
 
-## English-native i18n
-Goal: zero Spanish in the game files (Jess, 2026-12-01). Inherited Spanish strings are still translation keys
-(js/core/i18n.js with js/data/lang-en.js), but a slice that touches one replaces it with its lang-en.js English (what
-the player sees stays the same) and removes the entry once nothing else uses it. Untouched ones stay as they are. New
-user-facing strings are English only, with no lang-en.js entry. Player-entered text (nicknames) stays translate="no".
-In a touched file, Spanish comments are replaced by English ones (none left in Spanish), and a touched Spanish or
-unclear identifier gets a descriptive English name once every use of it is read (all renamed together). Spanish is
-retired as a language. Decision 2026-12-01-spanish-goes-as-we-touch-it.
+## English-native i18n (Spanish is retired; it goes as we touch it)
+Inherited Spanish strings are still translation keys (js/core/i18n.js with js/data/lang-en.js). A slice that touches one
+replaces it with its lang-en.js English (what the player sees stays the same) and removes the entry once nothing else
+uses it; untouched ones stay. New user-facing strings, titles and buttons are English only, with no lang-en.js entry.
+Player-entered text (nicknames) stays translate="no". In a touched file, Spanish comments become English, and a touched
+Spanish or unclear identifier gets a descriptive English name once every use is read (all renamed together). Decision
+2026-12-01-spanish-goes-as-we-touch-it.
 
-## Move review rule (Jess, 2026-10-29)
+## Move review rule
 A move is reviewed when it matches its docs/MOVE-INTENT.md entry, or (no entry) when Jess signs off its batch in
 `batchReviewed`. A scenario waiting on an open owner decision is marked blocked, never guessed. Full text.
 
-## Slice shape (Jess, 2026-11-08; repo-wide since 2026-11-14)
+## Slice shape
 Before any build, agree with Jess the slice's goal, how we know it is done, and the end-goal test (written first); the
 slice's issue carries these as its done-condition. Then the prose plan and the build. A slice closes by updating every
 doc, issue and plan it touched. Open decisions are asked plainly, together, with no default attached.
@@ -50,16 +48,16 @@ doc, issue and plan it touched. Open decisions are asked plainly, together, with
 ## Edit boundary and workflow
 Dividing line: "does this change what the game does when you run it?"
 - YES (game code, js/data/*.js, dev.html, build config, assets): prose plan in chat, wait for Jess's OK or edits, then
-  build, run the harness and headless tests, and write to the repo. Flag risks. A plan approves only its own scope.
-  Jess feel-tests each change, so applied changes are not called untested.
+  build, run the harness and headless tests, and write to the repo. A plan approves only its own scope. Jess
+  feel-tests each change, so applied changes are not called untested.
   - The plan holds NO CODE (no snippet, line or diff): files, locations, what changes, numbers, decisions, risks.
   - Exception: `js/data/changelog.js` is free-edit; check it still parses afterwards.
 - NO (edit directly): Markdown docs and tools/ (never ships). After a tools edit run `node tools/check.js` and any
   smoke it touches.
 
 ## Project hooks
-Hooks in .claude/hooks enforce the coding-principles skill before the first game-code or tools edit, no em-dashes, no
-whole-file reads of heavy files, decision front matter and the git allowlist; they explain themselves. Full text.
+.claude/hooks enforce: coding-principles loaded before the first game-code or tools edit, no em-dashes, no whole-file
+reads of heavy files, decision front matter, the git allowlist. Full text.
 
 ## Git and GitHub (what the assistant may do)
 - MAY: read git state; commit on Jess's checked-out branch at slice boundaries (once `node tools/check.js` and
@@ -68,9 +66,9 @@ whole-file reads of heavy files, decision front matter and the git allowlist; th
 - MUST NOT: move or publish history or change branches (push, pull, merge, rebase, reset, checkout, stash, branch
   create/delete...), merge or close a PR, or delete anything on GitHub. Give Jess the exact commands. Unsure: ask.
 - Commit messages carry no "Co-Authored-By" line and no AI signature. Full text (the allowlist).
-- A branch per slice (Jess, 2026-12-01): at a slice opening give Jess `git checkout -b <type>/<issue>-<name>` off the
-  branch it belongs to; at its close the merge back with `--no-ff` and `-m "Merge #<issue>: <title>"`. Each machine
-  once: `git config merge.ff false`, `git config pull.ff only`. Decision 2026-12-01-branch-per-slice-no-ff-merge.
+- A branch per slice: at a slice opening give Jess `git checkout -b <type>/<issue>-<name>` off the branch it belongs
+  to; at its close the merge back with `--no-ff` and `-m "Merge #<issue>: <title>"`. Each machine once:
+  `git config merge.ff false`, `git config pull.ff only`. Decision 2026-12-01-branch-per-slice-no-ff-merge.
 
 ## Project management and issue tracking
 The assistant is also Jess's PM: agreed work becomes an issue on the "PokeSwarm" board (the board wins for what's
@@ -84,10 +82,10 @@ FEEL problem to fix immediately.
 ## Prose style
 No em-dashes, anywhere (chat included). Use commas, parentheses, "since"/"because" instead.
 
-## Output format (Jess, 2026-11-14)
-Quick questions: answer in chat. A real plan, concept map, review or report: Markdown with Mermaid diagrams in
-docs/AI Outputs/Issue-N/ (a letter suffix shares the parent's folder; two issues: Issue-133-134; no issue: a topic
-folder). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
+## Output format
+Quick questions (about 20 lines or less): answer in chat. A real plan, concept map, review or report: Markdown with
+Mermaid diagrams in docs/AI Outputs/Issue-N/ (a letter suffix shares the parent's folder; two issues: Issue-133-134;
+no issue: a topic folder). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
 
 ## Requirement tags
 Spec rules carry `[Approved]`, `[Legacy behavior]`, `[Proposed]` or `[Open]`; the later dated owner decision wins. Full text.
@@ -107,7 +105,7 @@ combat docs; subsystem specs beat GDD; archives are history; CLAUDE.md is the on
 
 ## Coding conventions
 - Descriptive names that say what a thing is for on their own; never one letter or an unclear abbreviation.
-- Use G.UI.ask, never confirm/alert/prompt. Spanish messages stay G.T() keys; titles and buttons are English.
+- Use G.UI.ask, never confirm/alert/prompt.
 - Combat-stat formulas and their constants (HP_SCALAR, SPEED_MEDIAN) live in G.Stats, never per entity.
 
 ## Debugging order
