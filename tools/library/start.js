@@ -15,6 +15,7 @@ const DRAW = {
   'primitives/portraits': portraitsPage,
   'primitives/chips': chipsPage,
   'primitives/tooltip': tooltipPage,
+  'primitives/toast': toastPage,
   'primitives/inputs': inputsPage,
   'primitives/backgrounds': backgroundsPage,
   'run.hud.playerActive.bar': activeBarPage,

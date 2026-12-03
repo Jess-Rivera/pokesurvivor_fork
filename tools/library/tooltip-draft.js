@@ -275,11 +275,11 @@ const TOOLTIP_ALIGN_FLIP = { start: 'end', end: 'start', center: 'center' };
 
 /**
  * Where a tooltip goes, in stage pixels, the way Base UI's Positioner places it: on the asked side, flipped or slid
- * when that side has no room, then aligned along the side and slid or flipped when it would cross an edge.
+ * when that side has no room, then aligned along the side and slid or flipped when it would cross an edge. The
+ * Toast page passes its own behaviour for anchored toasts (their side); the rest is the tooltip's.
  */
-function placeTooltip(anchor, tipSize, stageSize) {
-  const behaviour = TOOLTIP_BEHAVIOUR,
-    padding = behaviour.edgePadding,
+function placeTooltip(anchor, tipSize, stageSize, behaviour = TOOLTIP_BEHAVIOUR) {
+  const padding = behaviour.edgePadding,
     across = (side) => (side === 'top' || side === 'bottom' ? 'x' : 'y'), // the axis the side runs along
     sizeOn = (axis) => (axis === 'x' ? 'width' : 'height'),
     // the coordinate on the side's own axis: above, below, left of or right of the anchor

@@ -31,6 +31,7 @@ const NAV = [
       { id: 'primitives/portraits', title: 'Portraits' },
       { id: 'primitives/chips', title: 'Chips' },
       { id: 'primitives/tooltip', title: 'Tooltip' },
+      { id: 'primitives/toast', title: 'Toast' },
       { id: 'primitives/inputs', title: 'Inputs' },
       { id: 'primitives/backgrounds', title: 'Backgrounds' },
     ],
