@@ -1,7 +1,7 @@
 ---
 name: harness-runner
 description: Runs node tools/check.js and any named harnesses (docs/proposals/*-harness.js) or smoke tests (tools/smokes/, through tools/run-smokes.js), and returns only the failures with their key lines. Use after a build step, before a commit, or whenever test output would be long. Never edits, never formats, never fixes.
-model: sonnet
+model: haiku
 tools: Bash, Read, Grep, Glob
 ---
 
