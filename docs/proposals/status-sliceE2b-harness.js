@@ -1,10 +1,9 @@
-// Status rework slice E2b / E2d / E2e, offline checks (Node only). Usage from the repo root:  node docs/proposals/status-sliceE2b-harness.js .
+// Status rework slice E2b / E2e, offline checks (Node only). Usage from the repo root:  node docs/proposals/status-sliceE2b-harness.js .
 // Slice 7b-2a (2026-11-01): the legacy-path sections (G.Combat procs, legacy move fields and cards) were cut with the legacy code; the engine checks stay.
-// Loads the REAL stats.js, enemy-classes.js, enemies.js, kinds.js, mechanics.js, moves.js, status.js, stages.js, player.js and combat.js with stubbed engine globals and checks:
-// E2b: the self-cast stat effects (Leaf Storm -2 Sp. Atk on the user only and held at -2 while it keeps hitting; Metal Claw / Meteor Mash team raises that stack by chance),
-// fainting and reviving clear every status and own drop (team raises stay), a benched Pokemon keeps ticking statuses and DoT, can faint silently, and its cooldown does not.
-// E2d: a frozen or sleeping player drops its orbs (they come back on thaw) and its trail patches stop pulsing. E2e: auto-shake taps at 3 per second.
-// Rendering, HUD, settings UI, game.js wiring (toast, bench loop) and the real hit path are NOT covered (no browser); those are syntax-checked and read.
+// Loads the REAL stats.js, enemy-classes.js, enemies.js, moves.js, status.js, stages.js, player.js and combat.js with stubbed engine globals and checks:
+// E2b: fainting and reviving clear every status and own drop (team raises stay), a benched Pokemon keeps ticking statuses and DoT, can faint silently,
+// and its cooldown does not. E2e: auto-shake taps at 3 per second. The E2b self-cast and E2d sections were removed earlier (numbering gaps kept).
+// Rendering, HUD, settings UI, game.js wiring (toast, bench loop) and the real hit path are NOT covered (no browser).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = p => vm.runInThisContext(fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });
@@ -45,7 +44,7 @@ const mkHost = (store, hp = 1000) => { const p = Object.create(Player.prototype)
   St.apply(p, 'sleep'); Sg.add(p, 'spd', -1, 6);       // pretend something was left on the corpse
   p.revive(1); if (p.dead || p.hp !== p.maxHp) bad('revive to 100%: ' + p.hp); if (p.stMajor || p.stg) bad('revive clears statuses and drops');
   const q = mkHost({}, 200); St.applyDot(q, 'burn'); q.hp = 50; q.clearEffects(); if (q.stDot) bad('clearEffects clears DoT');
-  console.log('4 faint and revive: all statuses and own drops cleared, HP 100% on revive, team raise stays'); }
+}
 
 // 5. bench: statuses and DoT tick, silent death, cooldown does not tick
 { const p = mkHost({}, 3); St.applyDot(p, 'poison'); St.apply(p, 'confusion'); Sg.add(p, 'def', -1, 3);
@@ -57,7 +56,7 @@ const mkHost = (store, hp = 1000) => { const p = Object.create(Player.prototype)
   const s = mkHost({}); St.apply(s, 'sleep'); s.stMajor.t = 3; Sg.add(s, 'atk', -1, 2); for (let i = 0; i < 200; i++) s.benchUpdate(1 / 60);
   if (s.stMajor) bad('sleep runs out on the bench'); if (s.stg) bad('own drop runs out on the bench');
   const a = mkHost({}, 100); St.applyDot(a, 'poison'); cnt.kick = 0; a.statusDot('poison', 5, '#a0f'); if (!cnt.kick) bad('the ACTIVE member still shakes the camera');
-  console.log('5 bench: poison fainted a 3 HP member at ' + dead.toFixed(1) + ' s silently, sleep and drops expire on the bench, the active member still shakes the camera'); }
+}
 
 // 8. E2e: auto-shake at 3 taps per second
 { const taps = (kind, secs, fps) => { const p = mkHost({}); St.apply(p, kind); p.stMajor.t = 99; let n = 0; const dt = 1 / fps; for (let i = 0; i < secs * fps; i++) { St.tick(p, dt); if (St.autoShake(p, dt)) n++; } return n; };
@@ -66,7 +65,7 @@ const mkHost = (store, hp = 1000) => { const p = Object.create(Player.prototype)
   if (p.stMajor && p.stMajor.t > 0.5 + 1e-6) bad('auto-shake works down to the 0.5 s floor'); if (el > 2.6) bad('sleep 4 s ends well before 4 s at 3 taps/s: ' + el.toFixed(2));
   const q = mkHost({}); St.applyDot(q, 'poison'); if (St.autoShake(q, 1)) bad('nothing shakeable, no tap');
   const r = mkHost({}); St.apply(r, 'paralysis'); let manual = 0; for (let i = 0; i < 30; i++) { if (St.shake(r)) manual++; St.tick(r, 1 / 60); } if (manual < 4) bad('a real tap still works at its own faster rate: ' + manual);
-  console.log('8 E2e auto-shake: ' + taps('paralysis', 3, 60) + ' taps in 3 s (30 / 60 / 144 fps all 8 to 10), sleep 4 s ends in ' + el.toFixed(1) + ' s, no tap when nothing is shakeable'); }
+}
 
 console.log(fail ? fail + ' FAILED' : 'ALL OK');
 process.exit(fail ? 1 : 0);

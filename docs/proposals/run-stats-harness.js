@@ -5,7 +5,7 @@
 // inflicter), DoT credited to the inflicter (damage and DPS, no hit, no Shell Bell), a faint is any 0 HP (not a Focus Sash save),
 // the down clock runs from the faint to a revive, a status counts only when it newly lands, Taken skips self costs (recoil),
 // Healed counts every heal but a revive, most faints ties go to the lower slot. Never copied from code output.
-// Call sites with no runnable host here (a damage hit, the spawner, game.js, gym.js, springs, dev.html, main.js) are read as text.
+// #213: the call-site greps (move-effects, spawner, game.js, gym.js, springs, dev.html, main.js) are cut; only runnable logic is checked.
 const fs = require('fs'),
   vm = require('vm'),
   path = require('path');
@@ -18,12 +18,6 @@ const ENV = {
   'js/entities/player-sim-pass.js': 'RS_SIMPASS',
   'js/entities/enemy.js': 'RS_ENEMY',
   'js/systems/move-effects.js': 'RS_EFFECTS',
-  'js/systems/spawner.js': 'RS_SPAWNER',
-  'js/systems/gym.js': 'RS_GYM',
-  'js/game.js': 'RS_GAME',
-  'js/systems/interact.js': 'RS_INTERACT',
-  'dev.html': 'RS_DEV',
-  'js/main.js': 'RS_MAIN',
 };
 const pathOf = (p) => process.env[ENV[p]] || path.join(root, p);
 const text = (p) => fs.readFileSync(pathOf(p), 'utf8');
@@ -213,11 +207,11 @@ const rng = () => 0;
   ok(sum.taken === 12 && sum.healed === 7 && sum.faints === 4 && sum.dotDamage === 500, 'team totals are the member sums');
   ok(near(sum.downTime, 10 + 9), 'team down time: slot 0 10 s (and 0 s open), slot 2 9 s (' + sum.downTime + ')');
   ok(r.items === 2 && r.shinies === 1, 'items and shinies count');
+  // no record or no slot: every write is a no-op (a throw here stops the harness with a nonzero exit)
   RS.dealt(null, a, 10);
   RS.kill(null, a, true);
   RS.item(null);
   RS.dealt(r, { teamSlot: null }, 10);
-  ok(true, 'no record or no slot: every write is a no-op (no throw)');
 }
 
 // 2. hits, Shell Bell and old callers (Player.onDealt)
@@ -316,9 +310,9 @@ const rng = () => 0;
   L.statusDot('burn', 10, null);
   ok(ownDamage(t, 0) === 10 && RS.member(t.runStats, 0).dotDamage === 10, "the leader's burn tick is the burner's damage");
   ok(L.lastHitBy === A, 'and its last hit');
+  // a leader with no record: its hooks are no-ops (a throw here stops the harness with a nonzero exit)
   L.onDealt(10, { target: A });
   L.onFaint();
-  ok(true, 'a leader with no record: its hooks are no-ops (no throw)');
 }
 
 // 6. faints, the down clock, Taken (Player.hurt, onFaint, revive, payHp)
@@ -368,29 +362,7 @@ const rng = () => 0;
   ok(near(RS.member(t.runStats, 3).healed, 2), 'Regeneration counts as Healed');
 }
 
-// 8. call sites read as text
-{
-  const fx = text('js/systems/move-effects.js');
-  ok(fx.includes('o.onDealt(dmg, { target: e, typeMult: hit.typeMult, moveId: def.id })'),
-    'a damage hit hands its target, type multiplier and move');
-  ok(fx.includes('o.onDealt(dmg, { target: e, moveId: def.id })'),
-    'flat damage hands its target and move, no type multiplier');
-  ok(fx.includes('b.owner.onDealt(hit.dealt, { target: pl, typeMult: hit.typeMult, moveId: def.id })'),
-    'a hit on a Player entity hands its target, type multiplier and move');
-  const sp = text('js/systems/spawner.js');
-  ok((sp.match(/\bshinySeen\(\);/g) || []).length === 2 && sp.includes('G.RunStats.shiny('), 'both shiny rolls (wild and elite) count a shiny seen');
-  const gm = text('js/game.js');
-  ok(gm.includes('runTeam.runStats = G.RunStats.create();'), 'a run makes its record beside the DPS record');
-  ok(/if \(mine && \(p\.kind === 'item' \|\| p\.kind === 'ground'\)\) G\.RunStats\.item\(runTeam\.runStats\);/.test(gm), 'item and ground pickups count (D4)');
-  ok(/get runStats\(\) \{\s*return runTeam \? runTeam\.runStats : null;/.test(gm), 'G.Game.runStats reads the record');
-  const gy = text('js/systems/gym.js');
-  ok(/badges\.push\(g\.badge\);\s*splits\.push\(now\(\)\);/.test(gy) && /badges = \[\];\s*splits = \[\];/.test(gy), 'a badge stamps its split; a run clears them');
-  ok(text('js/systems/interact.js').includes('pl.restoreHp(pl.maxHp * 0.14 * dt)'), 'a spring heals through restoreHp');
-  const dev = text('dev.html');
-  const at = (s) => dev.indexOf('<script defer src="js/systems/' + s + '"></script>');
-  ok(at('run-stats.js') > at('dps-history.js') && at('dps-history.js') > 0, 'dev.html loads run-stats.js, after dps-history.js');
-  ok(/'DpsHistory',\s*'RunStats',/.test(text('js/main.js')), 'the NEED array lists RunStats');
-}
+// 8. cut (#213): the call sites read as text were source greps.
 
 // 9. Region Best (#91-2 part C, map docs/AI Outputs/91-2C; DR1, DR3, DR4, RC1, Jess 2026-11-12). Expected values are
 // hand-derived from the approved rules and the map's timeline (best: gym 1 at 4:52, gym 2 at 9:10, gym 3 at 14:20).
@@ -448,19 +420,6 @@ const rng = () => 0;
   ok(p.kind === 'even' && p.delta === 0, 'gym 1 at exactly 4:52: even');
   p = pace([270, 540, 850], 900);
   ok(p.kind === 'newBest' && p.next === null, "past the record's last gym: new best pace, no next gym");
-  const gm = text('js/game.js');
-  const end = gm.slice(gm.indexOf('  function endRun('));
-  const writeAt = end.indexOf('regionRecord({ write: ok && !coop });'),
-    commitAt = end.indexOf("G.DB.commit('run');");
-  ok(writeAt > 0 && writeAt < commitAt, 'endRun keeps a better record for solo, clean runs only, before the run is saved');
-  ok((end.slice(0, end.indexOf('\n  }\n')).match(/\bclean\(\);/g) || []).length === 1, 'endRun calls clean() once');
-  ok(/if \(written\) \{/.test(gm) && /const written = !!\(write && verdict\.better\);/.test(gm),
-    'regionRecord writes only when asked and only a better run');
-  ok(/G\.RunStats\.compareRegion\(entry, best\)/.test(gm) && /\n    regionRecord,\n/.test(gm),
-    'regionRecord uses the one compare and is on G.Game (for G.Debug.recordcheck)');
-  ok(/G\.Enemies\.region == null \? 'all' : String\(G\.Enemies\.region\)/.test(gm), "All regions keeps its own key, 'all' (RC2)");
-  ok(/get fightStartedAt\(\) \{\s*return fight \? fight\.t0 : null;/.test(text('js/systems/gym.js')),
-    'G.Gym.fightStartedAt reads the fight readout start');
 }
 
 console.log(fail ? 'run-stats-harness: ' + fail + ' of ' + n + ' FAILED' : 'run-stats-harness: all ' + n + ' passed');

@@ -1,6 +1,6 @@
 # TEST-FIRST, how a slice is built test-first (say "tdd")
 
-Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic: combat, moves, stats, gyms, items, shops, saves. UI and feel changes are NOT test-first: use the headless smokes (file:// and http) plus Jess's feel test.
+Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic: combat, moves, stats, gyms, items, shops, saves. UI and feel changes are NOT test-first: use the headless smokes (`node tools/run-smokes.js`; tests tagged for file:// run there, the rest on the runner's in-memory origin) plus Jess's feel test.
 
 ## Where tests live
 - Harnesses: docs/proposals/*-harness.js (node; tools/check.js finds them by name and fails on a nonzero exit or any FAIL line).
@@ -15,8 +15,9 @@ Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic
 3. **Relations, not values** (Jess, 2026-11-14, decision 2026-11-14-tests-check-relations-not-values). A check compares outputs the code produces with each other. No expected number is written into the test, and no check takes tuning data (js/data numbers, TUNE and BASE constants, BALANCE values) as its expectation, so a retune never breaks a test when nothing is wrong. Four kinds:
    - **Parity**: a leader gives the same result as you with the same build (COMBAT-RULES "Host model", LEADER PRINCIPLE).
    - **Does what it says**: a setting moves its output the way its name says, on made-up inputs (x2 doubles, a higher weight never lowers its goal, inside a band counts and a pixel past it does not).
-   - **Wiring**: authored data arrives where it is used, unchanged.
+   - **Wiring**: authored data or a game constant arrives where it is used, unchanged (the swap lock in the swap's first frame equals G.Team.SWAP_LOCK). A grep of how files are connected is not wiring.
    - **Shape**: real data passes the validator, and bad data is refused.
+   **The retune test** (Jess, 2026-12-02, decision 2026-12-02-213-the-retune-test): a number that would change if the game were retuned is never written into a check, rule values included (the 5 s lock, the 0.5 s i-frames, 2 dodges); read the game's constant instead. A hard number is the last resort, only when no relation can say what the check means and the number cannot be retuned (the output of made-up inputs worked out by hand, a pokeapi fact, a pinned bug value).
    How a leader or a move reads in play is Jess's feel test, never a scripted fight. A scenario that depends on an open owner decision is marked blocked, never guessed. Older checks that pin numbers are converted as they are touched (the sweep issue).
 4. **Mutation checks.** Always for a new mechanic or slice. For a bug fix, only when the harness missed the bug. Add or refresh entries in the area's *-mutate.js and run it: a miss is a gap, a STALE pattern means the quoted code moved (refresh it). Keep new code within Prettier's 120 columns or patterns go stale.
 5. **Refactor after green only.** Behavior-neutral, with the harness green before and after. At the end of the slice, offer the built-in `/simplify` (reuse and simplification) and `/code-review` (correctness); run them only on Jess's yes.

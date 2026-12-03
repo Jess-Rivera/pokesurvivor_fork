@@ -12,7 +12,6 @@ const ENV = {
   'js/entities/elite.js': 'HP_ELITE',
   'js/systems/combat.js': 'HP_COMBAT',
   'js/systems/hazards.js': 'HP_HAZARDS',
-  'js/systems/status.js': 'HP_STATUS',
 };
 const ST = 'js/core/stats.js',
   FX = 'js/systems/move-effects.js',
@@ -20,8 +19,7 @@ const ST = 'js/core/stats.js',
   EN = 'js/entities/enemy.js',
   EL = 'js/entities/elite.js',
   CB = 'js/systems/combat.js',
-  HZ = 'js/systems/hazards.js',
-  SS = 'js/systems/status.js';
+  HZ = 'js/systems/hazards.js';
 const M = [
   // STAB and the scale in the two defense halves (stats.js)
   ['STAB before the +2 on your hits', ST, 'return (factor / Math.max(1, dStat) + 2) * stabMul * scale;', 'return ((factor * stabMul) / Math.max(1, dStat) + 2) * scale;'],
@@ -51,10 +49,11 @@ const M = [
   ['Substitute bypassed on you', PL, 'if (this.shield && !breaksGuard) {\n      // move schema slice 4b (Substitute)', 'if (false) {\n      // move schema slice 4b (Substitute)'],
   ['i-frames ignored on you', PL, 'if (this.invuln > 0 || this.dead) {', 'if (this.dead) {'],
   ['takeDot dropped on you', PL, '  takeDot(kind, amount, color) {\n    this.statusDot(kind, amount, color);\n  }', '  takeDot() {}'],
-  // DoT and the other families (enemy.js, elite.js, status.js)
+  // DoT and the other families (enemy.js, elite.js)
   ['takeDot dropped on a wild', EN, '    takeDot(kind, amount, color) {\n      this.dot(kind, amount, color);\n    }', '    takeDot() {}'],
   ['an Elite takes knockback', EL, 'this.immovable = true;', ''],
-  ['DoT skips takeDot', SS, 'if (h.takeDot)\n      h.takeDot(name, amount, color);', 'if (false)\n      h.takeDot(name, amount, color);'],
+  // #213 (2026-12-02): 'DoT skips takeDot' (status.js) is gone with the harness's source-text check of status.js: the fallback
+  // it took (statusDot) deals the same damage, so only that grep could see it
   // the other callers (combat.js, hazards.js)
   ['wild contact skips takeHit', CB, 'res = pl.takeHit({\n          A: e.atkFactor,\n          cat: e.atkCat,\n          type: e.atkType,\n          stab: stabOf(e, e.atkType),\n          mul: e.contactMul(),\n          who: w,\n        });', 'res = pl.hurt(e.atkFactor, e.atkType, false, { factor: e.atkFactor, cat: e.atkCat, mul: e.contactMul() }, w);'],
   ['a shot loses its multiplier', CB, 'mul: p.mul,\n            who: w', 'mul: 1,\n            who: w'],

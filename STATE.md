@@ -1,31 +1,30 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-01, home (Claude Code). Branch: feature/126-ui-work-2.
+Last updated: 2026-12-03, work (Quick). Branch: feature/126-ui-work-2 (#213 merged into it with --no-ff).
 
 ## START HERE
-Tooltips (G.Lib.TooltipLayer, G.Lib.Tooltip) are merged into feature/126-ui-work-2. Next: #213 (split smoke-ui.js; first a flow filter so one flow runs alone: the smokes
-are far too slow, Jess 2026-12-01), then #209 toasts. Smokes: `node tools/run-smokes.js <names>` alone, never beside
-check.js. Untriaged: #183 #184 #185 #203.
+#213 is closed (close comment posted, the deletes table in it). Next is #209 toasts: look at Base UI's toast first,
+then the slice opening (goal, done-when, end-goal test), then
+`git checkout -b feature/209-toasts` off feature/126-ui-work-2.
+Needs triage first or alongside: #215 (mutation run speed), #216 (post-build check for the built index.html),
+#203 (HUD cooldown ring), #183, #184, #185.
 
 ## Watch
-- Team grid: after using the keys, one mouse jump onto a cell may show no tooltip until the mouse moves again
-  (CursorTip's cleanup on the mode switch). Not seen in Jess's feel test; smoke dropped it.
-- The top bar's data-tip buttons are all hidden by css/bw-menu.css ("live in Settings").
-- smoke-known-failures.json: smoke-ui's runs print "baseline entry no longer fails" for several shop entries; some
-  look flaky (the local server drops requests: ERR_NO_BUFFER_SPACE). #213 sorts them.
-- Run trace: a faint's attacker is unknown for a leader's move or a burn or poison tick (no attacker passed to hurt).
-- Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal,
-  Feebas Beauty; time lines (#101).
-- Friendship and fatigue changes show on no run-end screen until #181.
-- Taunt shows only its landing popup; no HUD chip for crit stages; old GymBrain gyms (3 to 8) ignore Taunt.
-- gym-leader-mutate "melee cushion is off for a leader" is stale. pokebox-copies-mutate has 3 STALE obtain mutations.
-- Starting moves act only with #150. Gen 8 and 9 learnsets look thin (imported moves are Gen 1 to 6).
-- Run 3 (52 min, 8 gyms): 12,407 PokeCoins; Silver piles up (feeds #131); fire moves did 88% of damage.
+- Laptop timing is close to the #213 targets: full suite 273.2 s at 4 lanes (limit 5 min), and
+  pause-detail/stat-hex-corner-tooltips and gym/misty-win both took 9.0 s (limit 10 s). Look tests run on the home
+  machine only.
+- No check now (listed on #110): 11 movement rules from player-move-trace's lost golden replay, a leader attacking
+  while stunned, an inactive slot reading the card-changed def, the Decider reading Belief not Info; player-entity's
+  takeSlotInput and shakeStep.
+- #204 also holds two redundant move-sim branches (upkeepPersistent stun and faint, routed in flinch).
+- weather-end-clear-sky still reads from Node and pins card timings (left as is, Jess).
+- Re-Do revives with a bare `invuln = 2` in player.js (no named constant).
+- immovable is "no knockback, no push" but EnemyMgr.separate ignores it (Elites get pushed): maybe an issue.
+- Still stubbed: Ninjask, Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal, Feebas.
 
 ## Open owner decisions
-- #174 shiny catches. #164 sidegrades (own grilling); #165 open items.
-  Type-to-material map and shop price (#163), "last Elite Four beaten" wording.
-- #131 (Silver bonuses, shops 2 to 4 check), #49, #107, #86, #99, #93, #60. Tooltip pin and close icons (#158); #156.
+#174 shiny catches; #164 sidegrades; #165; #163 type-to-material map and shop price; "last Elite Four beaten"
+wording; #131, #49, #107, #86, #99, #93, #60; #158 pin and close icons; #156.
 
-Rules: CLAUDE.md.
+Rules: CLAUDE.md. Tests: docs/TEST-FIRST.md and decision 2026-12-02-213-the-retune-test.

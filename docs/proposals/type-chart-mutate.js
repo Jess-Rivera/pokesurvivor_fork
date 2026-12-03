@@ -12,8 +12,6 @@ const ENV = {
   'js/systems/move-effects.js': 'TY_FX',
   'js/systems/combat.js': 'TY_COMBAT',
   'js/systems/hazards.js': 'TY_HAZARDS',
-  'js/entities/boss-ai.js': 'TY_BOSSAI',
-  'js/core/debug.js': 'TY_DEBUG',
 };
 const TY = 'js/data/types.js',
   ST = 'js/core/stats.js',
@@ -21,9 +19,7 @@ const TY = 'js/data/types.js',
   PL = 'js/entities/player.js',
   FX = 'js/systems/move-effects.js',
   CB = 'js/systems/combat.js',
-  HZ = 'js/systems/hazards.js',
-  BA = 'js/entities/boss-ai.js',
-  DB = 'js/core/debug.js';
+  HZ = 'js/systems/hazards.js';
 const M = [
   // the chart (types.js)
   ['the softened values come back', TY, 'for (const t of def) if (row[t] != null) m *= row[t];', 'for (const t of def) if (row[t] != null) m *= { 2: 1.6, 0.5: 0.6, 0: 0.3 }[row[t]];'],
@@ -53,10 +49,6 @@ const M = [
   ['STAB on any attack type', CB, 'const stabOf = (a, t) => (a && t && a.types && a.types.includes(t) ? G.Stats.STAB : 1);', 'const stabOf = () => G.Stats.STAB;'],
   ['hazards without STAB', HZ, 'const stab = h.src && h.src.types && h.src.types.includes(h.type) ? G.Stats.STAB : 1;', 'const stab = 1;'],
   ['the wild Power back to 40', ST, 'const ENEMY_POWER = 27;', 'const ENEMY_POWER = 40;'],
-  ['a leader folds STAB before the +2 again', BA, '        e.gym.power *\n        G.Gym.enrageMul(e) *', '        e.gym.power *\n        (e.types.includes(m.type) ? 1.5 : 1) *\n        G.Gym.enrageMul(e) *'],
-  ['a leader declares no STAB', BA, '      e.stabFor = (m) => e.types.includes(m.type);', ''],
-  // test dummies (debug.js)
-  ['debug dummies keep their species types', DB, "    e.types = ['typeless'];\n", ''],
 ];
 
 require('../../tools/mutate-runner.js')({

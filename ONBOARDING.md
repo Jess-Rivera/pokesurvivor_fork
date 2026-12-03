@@ -55,7 +55,7 @@ python tools/make_seo_pages.py # builds the Spanish + English SEO pages, en/inde
 
 Move Lab (dev tool, never shipped): open `tools/move-lab.html` (double-click or the local server). It loads the real move scripts, lists every routed move, loads a gym leader's lineup for any loop and level (each mon with its own moves and cards), and folds upgrade cards into each mon's moves, with base vs effective fields, the leader form and reach, and a paste-ready `moves` / `cards` block for js/data/gyms.js.
 
-Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (docs/move_rework_holding/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset. Test: `node tools/smoke-move-review.js`.
+Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (docs/move_rework_holding/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
 
 UI Library (dev tool, never shipped, #155): open `tools/library/index.html` (double-click; `tools/library.html` redirects there). The board: the tokens, every G.Lib primitive drawn by the real piece with placeholder data, and the approved composites, each by its board name. The UI reference since #126 (decision 2026-11-30-126-hud-style-retires-slice-by-slice). Design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board). The older one-page tools/ui-library.html (#147) was deleted 2026-11-30.
 
@@ -180,8 +180,8 @@ directly in English, with no `lang-en.js` entry.
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
   `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
   `validate_moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move_parity.js` (new vs legacy cd and power),
-  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md), `smoke-newcombat.js` (headless browser smoke of the move path),
-  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `smoke-ui.js` (headless: every move in the menus, level-up cards, pause sheet and icons), `kind-guard.js` (the legacy move guard, run by check.js).
+  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md),
+  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
 - `docs/proposals/` the offline harnesses (`*-harness.js`, run by check.js) and mutation checks (`*-mutate.js`, run by hand through `tools/mutate-runner.js`).
 
 ## 6. Deferred server/ops facts

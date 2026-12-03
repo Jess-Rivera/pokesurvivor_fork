@@ -4,7 +4,7 @@
 // [x0.25, x4] unless immune; an immune hit does 0 (it beats the floor of 1), has no side effects and no hurt feedback, shows a grey
 // Immune note at most once per 0.5 s per target, and applies on every target class; Power Stone pierces immunity for its type;
 // fixed-damage moves check immunity only; STAB 1.5 from every attacker after the +2; the stand-in wild Power is 27; flat damage
-// has no STAB; test dummies are typeless. Map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 4 - Hit Contract and Hard Typing.txt.
+// has no STAB. Map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 4 - Hit Contract and Hard Typing.txt.
 // Same engine setup as hit-parity-harness.js (which pins the numbers on every hit path); this file pins the 4b rules. Expected
 // values are worked by hand from the rules above, never copied from output. type-chart-mutate.js points the TY_* variables at
 // altered copies; every mutation must make this fail.
@@ -22,8 +22,6 @@ const SRC = {
   'js/systems/move-effects.js': 'TY_FX',
   'js/systems/combat.js': 'TY_COMBAT',
   'js/systems/hazards.js': 'TY_HAZARDS',
-  'js/entities/boss-ai.js': 'TY_BOSSAI',
-  'js/core/debug.js': 'TY_DEBUG',
 };
 const read = (p) => fs.readFileSync(process.env[SRC[p]] || path.join(R, p), 'utf8');
 const load = (p) => vm.runInThisContext(read(p), { filename: p });
@@ -321,7 +319,6 @@ const wipeW = () => {
 };
 
 
-const typesOfDummy = (d) => DEX_BY[d].types;
 const immuneNotes = () => texts.filter((t) => t === 'Immune').length;
 const rec = { sfx: [], cam: [] };
 G.Audio.sfx = (k) => rec.sfx.push(k);
@@ -349,7 +346,6 @@ G.Camera.kick = (k) => rec.cam.push(k);
   for (const [name, a, d, want] of cases) ok(M(a, d) === want, 'chart: ' + name + ' is x' + want + ' (game x' + M(a, d) + ')');
   ok(G.Types.MIN === 0.25 && G.Types.MAX === 4 && G.Types.SOFT === undefined, 'chart: the clamp is [x0.25, x4], no softened table');
   ok(G.Types.label(0) === 'immune' && G.Types.label(2) === 'super' && G.Types.label(0.5) === 'weak' && G.Types.label(1) === null, 'chart: labels immune, super, weak, none');
-  console.log('1 chart: x2, x0.5, x0, dual x4, x1, x0.25, immunity beats any partner, typeless x1, labels');
 }
 
 // 2. STAB everywhere, the wild Power, flat damage without STAB
@@ -401,7 +397,6 @@ G.Camera.kick = (k) => rec.cam.push(k);
       e3 = mkW(3);
     ok(lossOf(e3, () => hit(G.MoveDefs['night-shade'], e3, g)) === LVL, 'Night Shade from a Ghost type is the owner level (' + LVL + '), no STAB');
   }
-  console.log('2 STAB: wild contact, shots, hazards, a leader move, all after the +2; Power 27; flat damage has none');
 }
 
 // 3. an immune hit on a wild entity or an Elite (I1, I2, I3 = A, I4)
@@ -443,7 +438,6 @@ G.Camera.kick = (k) => rec.cam.push(k);
   const e3 = mkW(4);
   hit(mv('normal', 'status', 0, [{ t: 'ailment', id: 'paralysis', side: 'foe' }]), e3, you);
   ok(e3.stMajor && e3.stMajor.k === 'paralysis', 'a pure status move keeps its own immunity rules (Normal paralysis lands on a Ghost)');
-  console.log('3 immune on a wild: 0, no side effects, one note per 0.5 s, Elites too, Power Stone pierces, status moves unchanged');
 }
 
 // 4. fixed-damage moves check immunity only (I5)
@@ -465,7 +459,6 @@ G.Camera.kick = (k) => rec.cam.push(k);
   const k = mkW(1);
   hit(fi, k, you, { rng: () => 0.1 });
   ok(k.dead === true, 'Fissure: a roll under 30% still KOs a plain Normal wild');
-  console.log('4 fixed damage: Dragon Rage, Night Shade, Fissure check immunity only');
 }
 
 // 5. an immune hit on you (I1, I2, I4)
@@ -519,31 +512,9 @@ G.Camera.kick = (k) => rec.cam.push(k);
     ok(me.hp === h0, 'a flat typed hazard on you, immune: 0 (the floor of 1 does not apply)');
     G.Hazards.clear();
   }
-  console.log('5 immune on you: leader moves, contact, shots, flat typed hazards; no feedback, no side effects');
 }
 
-// 6. text: the rules live where the plan put them
-{
-  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-  const body = (src, name) => {
-    const i = src.indexOf(name);
-    return i < 0 ? '' : src.slice(i, src.indexOf('\n    }\n', i));
-  };
-  const ba = strip(read('js/entities/boss-ai.js')),
-    fac = body(ba, '    factor(m) {');
-  ok(fac.length > 50 && !/stab|1\.5/i.test(fac), "boss-ai: the leader factor folds no STAB");
-  ok(/e\.stabFor = \(m\) => e\.types\.includes\(m\.type\);/.test(ba), 'boss-ai: the leader body declares STAB with stabFor');
-  const cb = strip(read('js/systems/combat.js'));
-  ok((cb.match(/stab: stabOf\(/g) || []).length === 2, 'combat.js: contact and shots send STAB by the attacker types');
-  const hz = strip(read('js/systems/hazards.js'));
-  ok(/h\.src\.types\.includes\(h\.type\) \? G\.Stats\.STAB : 1/.test(hz), 'hazards.js: a hazard is STAB when its type is its source type');
-  const fx = strip(read('js/systems/move-effects.js'));
-  const flatBody = fx.slice(fx.indexOf('function flat('), fx.indexOf('\n  }\n', fx.indexOf('function flat(')));
-  ok(flatBody.length > 50 && !/stab|STAB/.test(flatBody), 'move-effects: flat damage has no STAB');
-  const dbg = strip(read('js/core/debug.js'));
-  ok((dbg.match(/dummyTypes\(e\);/g) || []).length === 8 && /e\.types = \['typeless'\];/.test(dbg), 'debug.js: all 8 test-dummy spawns are typeless (D-T)');
-  console.log('6 text: leader STAB, combat and hazard STAB, flat damage, typeless debug dummies');
-}
+// 6. (cut, #213: source-text greps of the STAB wiring and the debug dummies; sections 2 and 5 test the behaviour)
 
 console.log(fail ? 'type-chart harness: ' + fail + ' of ' + n + ' checks FAILED' : 'type-chart harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

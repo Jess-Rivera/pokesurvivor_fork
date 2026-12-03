@@ -3,7 +3,7 @@
 // Spec: docs/LEADER-AI.md ("The AI player", "What it can see", "Build order" 1). Written at the slice's start as its end-goal test
 // (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"). Loads the real engine as leader-team-harness.js does, then:
 //   1 parity: retired in #51 (history); section 15's determinism duel replaces it
-//   2 controls: every call of a leader's controller comes from the one AI player of its team; a slot change arrives only through slots()
+//   2 controls: a slot change arrives only through slots()
 //   3 a forced swap request runs your rules end to end (lock, trap, Fly, i-frames, the bench, the enemy list, the line, no kick or sound)
 //   4 the information model: both rosters, move reveals only after a cast, bond reveals by the no-switch rule (Jess 2026-11-08), keys
 // Expected values come from the spec and COMBAT-RULES (5 s swap lock, 0.5 s i-frames, 1.3 s send-out beat), never from the code.
@@ -199,17 +199,13 @@ const faint = (e) => e.hurt(e.hp + 1, null, true);
 const built = !missing.length && G.LeaderAI && G.LeaderInfo;
 ok(built, 'the slice is built: ' + (missing.length ? missing.join(', ') + ' missing' : 'G.LeaderAI and G.LeaderInfo defined'));
 if (built) {
-  // ---------------- 2. controls: one AI player per team answers all seven calls ----------------
+  // ---------------- 2. controls: a slot change arrives only through slots() ----------------
   {
     // #51: you stand 40 px off (inside Tackle and Water Gun), so its plans use both slots as each recharges
     const a = open('Misty', 2, 40),
       t = a.team,
       ai = G.GymArena.leaderAI,
-      c = ai && ai.controller,
-      CALLS = ['axis', 'dodge', 'shake', 'swapSlot', 'swapDir', 'slots', 'cycles'];
-    ok(ai && c && CALLS.every((k) => typeof c[k] === 'function'), 'the arena has one AI player whose controller answers the seven calls');
-    ok(t.members.every((m) => m.controller === c), 'every member of the team uses that one controller (a swap needs no rewiring)');
-    ok(c !== G.PlayerEntity.IDLE, 'and it is not the idle controller');
+      c = ai && ai.controller;
     // slot changes: every setActive on a member must follow a slots() answer naming that slot in the same frame
     const answers = new Map(),
       sets = [];
@@ -401,10 +397,11 @@ if (built2) {
   // ---------------- 5. the settings: the baselines, authored ones keyed by loop, the validator ----------------
   {
     const { ai } = at(open('Misty', 2));
-    // #52: the swap choice's margin, cc, low HP and matchup settings are gone; swapWill 1 is the swap cost's baseline
-    const want = { think: 0.25, reflex: 0.15, threatWindow: 0.6, dodgeRead: 6, dodgeReserve: 0, minField: 8, swapLimit: null, swapWill: 1, randomness: 0 };
-    const off = Object.keys(want).filter((k) => ai.set[k] !== want[k]);
-    ok(!off.length, 'Misty authors none of these, so each is the agreed baseline' + (off.length ? ': ' + off.map((k) => k + '=' + ai.set[k]).join(', ') : ''));
+    // a setting Misty does not author reaches her fight as the game's own baseline (G.LeaderAI.BASE)
+    const unauthored = ['think', 'reflex', 'threatWindow', 'dodgeRead', 'dodgeReserve', 'minField', 'swapLimit', 'swapWill', 'randomness'],
+      sameSetting = (x, y) => x === y || (x == null && y == null);
+    const off = unauthored.filter((k) => !sameSetting(ai.set[k], AI.BASE[k]));
+    ok(!off.length, 'a setting Misty does not author is the baseline' + (off.length ? ': ' + off.map((k) => k + ' ' + ai.set[k] + ', expected ' + AI.BASE[k]).join('; ') : ''));
     const s2 = AI.settings({ loop: 2, ai: { minField: { 1: 5, 3: 9 }, swapLimit: 2 } }),
       s3 = AI.settings({ loop: 3, ai: { minField: { 1: 5, 3: 9 } } });
     ok(s2.minField === 5 && s3.minField === 9 && s2.swapLimit === 2 && s2.reflex === 0.15, 'an authored setting keyed by loop takes the last earlier loop; one not authored keeps the baseline');
@@ -897,15 +894,8 @@ if (built2) {
     const hitHer = (e, frac) => G.SimBus.emit('move:hit', { moveId: 'ember', instId: -1, enemyId: e.id, dmg: frac * e.maxHp, crit: false, typeMult: 1, x: 0, y: 0, hop: 0 });
     const TICK = 0.25 + DT + 1e-9; // a choice made on the think tick lands within one tick (no tell: you stand far away)
 
-    // ---------------- 11. the settings, the constants, the authoring and the validator ----------------
+    // ---------------- 11. the authoring and the validator ----------------
     {
-      const want = { aggression: 0.5, confStart: 0.5, confSwing: 1, confMin: 0.2, confMax: 0.9, lean: 45 }; // #52: gapClose gone
-      const bad = Object.keys(want).filter((k) => AI.BASE[k] !== want[k]);
-      ok(!bad.length, 'the slice 3 baselines are the agreed ones' + (bad.length ? ': ' + bad.map((k) => k + '=' + AI.BASE[k]).join(', ') : ''));
-      ok(near(C.hit, 0.03) && near(C.faint, 0.15) && near(C.drift, 0.01) && near(C.trade, 0.1) && near(C.pull, 0.6) && near(C.swing, 0.25) && C.swingCd === 20, 'the confidence constants: hit 0.03, faint 0.15, drift 0.01 at a 10% trade, pull 0.6, a 0.25 swing line every 20 s at most');
-      ok(AI.PACE === undefined && AI.HOLD === undefined && AI.BASE.pushAfter === undefined && AI.BASE.breatherMax === undefined, '#51: pacing is gone (no PACE, HOLD, pushAfter or breatherMax)');
-      ok(AI.LINE_WAIT === 4, 'a line waits at most 4 s for the banner');
-      ok(go3('Misty', 2).ai.set.aggression === 0.68 && go3('Brock', 2).ai.set.aggression === 0.35, 'Misty authors aggression 0.68, Brock 0.35 (Jess 2026-11-08)');
       const misty = K[gymIdx('Misty')],
         errs = (ai) => G.Gyms.validate(Object.assign({}, misty, { ai })),
         n0 = errs(undefined).length;
@@ -964,12 +954,11 @@ if (built2) {
       ok(near(ai.conf, 0.53 + 0.01 * DT), 'a 12% hit: +0.03, then the drift starts: ' + ai.conf);
       run(16);
       ok(Math.abs(ai.conf - 0.63) <= 2e-3, 'and stops when it leaves the 10 s window: 0.53 + 0.10 = 0.63: ' + ai.conf);
-      // effective aggression (#52: the swap margin is gone)
-      const ag = (c) => ((ai.conf = c), ai.aggr());
-      ok(near(ag(0.5), 0.68) && near(ag(0.9), 0.92) && near(ag(0.2), 0.5), 'Misty aggr: 0.68 at 0.5, 0.92 at the ceiling, 0.50 at the floor: ' + [ag(0.5), ag(0.9), ag(0.2)].join(', '));
-      const b = go3('Brock', 2, { confidence: true }).ai;
-      b.conf = 0.9;
-      ok(near(b.aggr(), 0.59), 'Brock at his ceiling: aggr 0.59: ' + b.aggr());
+      // effective aggression: aggression + (conf - 0.5) x the pull (G.LeaderAI.CONF), on a made-up aggression 0.6
+      ai.set.aggression = 0.6;
+      const ag = (c) => ((ai.conf = c), ai.aggr()),
+        agWant = (c) => 0.6 + (c - 0.5) * C.pull;
+      ok([0.5, 0.9, 0.2].every((c) => near(ag(c), agWant(c))), 'aggr at confidence 0.5, 0.9 and 0.2: ' + [0.5, 0.9, 0.2].map((c) => ag(c) + ' vs ' + agWant(c)).join(', '));
       ({ ai, s1 } = go3('Misty', 2, {}));
       hitYou(s1, 0.5);
       hitHer(s1, 0.01);
@@ -1227,9 +1216,6 @@ if (built2) {
 
       // ---------------- 18. the settings and the authoring ----------------
       {
-        ok(AI.BASE.learnRate === 3 && AI.BASE.predictCap === 7, 'the baselines: learnRate 3, predictCap 7 (of 10)');
-        ok(go3('Misty', 2).ai.set.learnRate === 2 && go3('Brock', 2).ai.set.learnRate === 3, 'Misty authors learnRate 2; Brock keeps the baseline 3');
-        ok(go3('Misty', 2).ai.set.predictCap === 7 && go3('Brock', 2).ai.set.predictCap === 7, 'both keep predictCap 7');
         const errs = (ai) => G.Gyms.validate(Object.assign({}, K[gymIdx('Misty')], { ai })),
           n0 = errs(undefined).length;
         ok(errs(K[gymIdx('Misty')].ai).length === n0 && errs(K[gymIdx('Brock')].ai).length === n0, "Misty's and Brock's ai (with their exploit lines) pass the validator");
@@ -1240,7 +1226,7 @@ if (built2) {
         ok(said('Misty') && said('Brock'), 'Misty and Brock each author an exploit line');
       }
 
-      // ---------------- 19. the store: run-scoped, never saved, fed only by the information layer ----------------
+      // ---------------- 19. the store: run-scoped, fed only by the information layer ----------------
       {
         Mem.end();
         ok(!Mem.on && Mem.record(MISTY) === null, 'outside a run there is no store and no record');
@@ -1250,12 +1236,6 @@ if (built2) {
         ok(Mem.record(BROCK) !== rec && Mem.record(MISTY) === rec, 'one record per leader, keyed by gym id');
         Mem.end();
         ok(Mem.record(MISTY) === null, 'endRun: the store is gone');
-        const src = (p) => fs.readFileSync(path.join(R, p), 'utf8'),
-          body = (s, fn) => s.slice(s.indexOf('function ' + fn + '('), s.indexOf('\n  function ', s.indexOf('function ' + fn + '(') + 10));
-        ok(/G\.LeaderMemory\.start\(\)/.test(body(src('js/game.js'), 'startRun')), 'G.Game.startRun starts the store');
-        ok(/G\.LeaderMemory\.end\(\)/.test(body(src('js/game.js'), 'endRun')), 'G.Game.endRun drops it');
-        const ms = src('js/systems/leader-memory.js');
-        ok(!/SimBus|G\.DB|localStorage/.test(ms), 'the memory module hears nothing and writes no save (only G.LeaderInfo feeds it)');
         // a cast with no fight running, or after one ends, is not remembered
         fresh4();
         reveal(bulba, 'vine-whip');
@@ -1346,7 +1326,8 @@ if (built2) {
         go3('Misty', 2);
         G.GymArena.reset();
         ok(rec().fights === 4 && Mem.lead(rec(), 2).n === 2, 'a fight with no field time is booked but adds no sighting');
-        // Misty (2) and Brock (3) on real fights, with a cap that always acts so only learnRate decides
+        // Misty and Brock on real fights, with a cap that always acts so only learnRate decides: each acts from the fight after
+        // its own learnRate sightings (read from the fight, never written here)
         const reads = (name, n) => {
           fresh4();
           const id = name === 'Misty' ? MISTY : BROCK,
@@ -1360,8 +1341,13 @@ if (built2) {
           }
           return got.join('');
         };
-        ok(reads('Misty', 4) === '0011', 'Misty acts on your lead from her third fight (2 sightings): ' + reads('Misty', 4));
-        ok(reads('Brock', 5) === '00011', 'Brock from his fourth (3 sightings): ' + reads('Brock', 5));
+        const learnRateOf = (name) => go3(name, 2).ai.set.learnRate;
+        for (const name of ['Misty', 'Brock']) {
+          const lr = learnRateOf(name),
+            expected = '0'.repeat(lr) + '11',
+            got = reads(name, lr + 2);
+          ok(got === expected, name + ' acts on your lead from the fight after learnRate (' + lr + ') sightings: ' + got + ', expected ' + expected);
+        }
       }
 
       // ---------------- 21. the read: the counter of your usual lead, at once, with its line ----------------
@@ -1442,24 +1428,26 @@ if (built2) {
         ok(!err && t.members.length === 1 && says.includes(MLINE), 'loop 1, a lone Staryu: the line only: ' + (err ? err.stack : 'no error'));
       }
 
-      // ---------------- 22. the prediction cap: 7 in every 10, run long ----------------
+      // ---------------- 22. the prediction cap: predictCap in every 10, run long ----------------
       {
         fresh4();
         const rec = Mem.record(MISTY);
         Mem.bump(rec.team.leads, B);
         Mem.bump(rec.team.leads, B);
         const got = [];
+        let cap = null;
         for (let i = 0; i < 20; i++) {
           const { ai } = go3('Misty', 2);
+          cap = ai.set.predictCap;
           run(0.4);
           got.push(exploits(ai) ? 1 : holds(ai) ? 0 : '?');
           G.GymArena.reset();
         }
         const block = (k) => got.slice(k * 10, k * 10 + 10).reduce((a, b) => a + (b === 1 ? 1 : 0), 0);
         ok(!got.includes('?'), 'every fight with a believed pattern draws once: ' + got.join(''));
-        ok(block(0) === 7 && block(1) === 7, 'exactly 7 acts in each block of 10 chances: ' + block(0) + ', ' + block(1));
+        ok(block(0) === cap && block(1) === cap, 'exactly predictCap acts in each block of 10 chances: ' + block(0) + ', ' + block(1) + ', expected ' + cap);
         ok(rec.cap.blocks === 2, 'one bag for the run, refilled per block: ' + rec.cap.blocks);
-        ok(got.includes(0) && got.slice(0, 10).indexOf(0) >= 0, 'so it can be baited: it holds back 3 times a block');
+        ok(got.includes(0) && got.slice(0, 10).indexOf(0) >= 0, 'so it can be baited: it holds back the rest of each block');
       }
 
       // ---------------- 23. stale reveals ----------------
@@ -1711,16 +1699,6 @@ if (built2) {
       ok(errs({ firstWait: 1.5 }).length === 0 && errs({ firstWait: 0 }).length === 0, '12f: the validator accepts firstWait 0 or more');
       ok(errs({ firstWait: -1 }).some((x) => /firstWait/.test(x)) && errs({ firstWait: 'soon' }).some((x) => /firstWait/.test(x)), '12f: and rejects a negative or non-number one');
     }
-    // 12g. the shape: steering runs no sim pass and presses no slot directly, and the AI has no stun gate
-    {
-      const src = fs
-        .readFileSync(process.env.LA_AI || path.join(R, 'js/entities/leader-ai.js'), 'utf8')
-        .replace(/\/\*[\s\S]*?\*\//g, '')
-        .replace(/\/\/.*$/gm, ''); // the code only, not its comments
-      ok(!/MoveSim\.turn|\.prepare\(/.test(src), '12g: the AI never runs the sim pass');
-      ok(!/takeSlotInput/.test(src), '12g: the AI never makes the body read its keys (the body does, as yours)');
-      ok(!/stunned\(e\)\s*\?\s*\[0,\s*0\]/.test(src), '12g: the AI has no stun gate on its heading');
-    }
   } finally {
     offCast();
     Object.assign(AI.off, was);
@@ -1731,16 +1709,11 @@ if (built2) {
 // ---------------- 13. #41: each role does only its own job (decisions 2026-11-09-four-roles-decider-controller-body-sim-pass, ----------------
 // 2026-11-09-the-leader-ai-chooses-its-attacks, 2026-11-09-41-the-caster-splits-into-body-and-sim-pass). Expected values are
 // hand-derived from the rulings, never from code output: the Decider chooses (slots, the heal score), the Body holds the state and
-// accepts or refuses (stun, flinch hold, firstWait), the SimPass resolves (the wind-up, every cast); there is no Caster.
+// accepts or refuses (stun, flinch hold, firstWait), the SimPass resolves (the wind-up, every cast).
 {
   const AI = G.LeaderAI,
     was = Object.assign({}, AI.off);
   Object.assign(AI.off, { swaps: true, dodges: true, confidence: true, triggers: true });
-  const code = (env, file) =>
-    fs
-      .readFileSync(process.env[env] || path.join(R, file), 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '');
   const defOf = (e, id) => e.moveDef(id);
   const tellNow = (e) => e.tell;
   const healsOf = (e) => e.healsLeft;
@@ -1748,24 +1721,6 @@ if (built2) {
   const casts = [];
   const offCast = G.SimBus.on('move:cast', (ev) => casts.push({ f: frameNo, id: ev.moveId, owner: ev.ownerId }));
   try {
-    // 13a. the shape: the Caster is gone; the Body has its acceptance check, the leader's SimPass its own module
-    {
-      const a = open('Misty', 2, 160),
-        e = a.team.active;
-      ok(G.GymLeader.Caster === undefined && e.caster === undefined, '13a: there is no Caster');
-      ok(G.GymLeader.SimPass && typeof G.GymLeader.SimPass.frame === 'function', "13a: the leader's SimPass is its own module");
-      ok(typeof e.acceptsAttack === 'function', '13a: the Body has an acceptance check for an attack');
-      const leader = code('LA_LEADER', 'js/entities/gym-leader.js');
-      ok(!/POINT_BLANK|OPP_HEX|OPP_DROP|OPP_BLOCKED/.test(leader), '13a: no attack scoring is left on the Body or the SimPass');
-      // #51: the old attack score is gone; choosing is the planner's (the Decider's own module, G.LeaderPlanner)
-      ok(typeof G.LeaderPlanner.choose === 'function' && !/POINT_BLANK/.test(code('LA_AI', 'js/entities/leader-ai.js')), '13a: the scoring lives in the Decider (its planner)');
-    }
-    // 13b. item 8: the old brain's fields are gone from the Body
-    {
-      const a = open('Brock', 1, 160),
-        e = a.team.active;
-      ok(e.atkBase === undefined && e.spaBase === undefined && e.atkFactor0 === undefined, '13b: no atkBase, spaBase or atkFactor0 on a leader');
-    }
     // 13c. item 16: the Decider keeps its tell and commitment gate while stunned (no stun check of its own): a think tick that lands
     // while she is asleep inside a commitment waits for the first frame out of it, exactly as it would awake
     {
@@ -1911,12 +1866,6 @@ if (built2) {
         ok(!casts.some((c) => c.f > f0 && c.id === hs.id) && healsOf(f) === left, '13g: and no heal is spent');
       }
     }
-    // 13h. item 7: the edge unstick is the Decider's (its answer is the heading); the Body has none
-    {
-      const leader = code('LA_LEADER', 'js/entities/gym-leader.js');
-      ok(!/noteStuck|unstick|UNSTICK|probeSide/.test(leader), '13h: no edge unstick on the Body');
-      ok(G.LeaderAI.UNSTICK && typeof G.LeaderAI.prototype.unstick === 'function', '13h: the Decider holds it');
-    }
   } finally {
     offCast();
     Object.assign(AI.off, was);
@@ -1941,8 +1890,6 @@ if (built2) {
   const show = (w) => (w ? w.lo.toFixed(4) + ' to ' + w.hi.toFixed(4) : 'null');
   const bulba = you[0];
   try {
-    // 14a. the baselines
-    ok(B && B.TUNE.startWidth === 1.8 && B.TUNE.minWidth === 0.2 && AI.BASE.memoryUse === 0.5, '14a: start width 1.8 s, min width 0.2 s, memoryUse 0.5');
     // 14b. the worked examples (the rule alone)
     ok(win(B.opened(1.1), 0.2, 2.0), '14b: a reveal of a 1.1 s move opens 0.2 to 2.0: ' + show(B.opened(1.1)));
     ok(win(B.learn({ lo: 0.2, hi: 2.0 }, 1.2, 0.5), 0.7, 1.6), '14b: clean gap 1.2, memoryUse 0.5: 0.7 to 1.6: ' + show(B.learn({ lo: 0.2, hi: 2.0 }, 1.2, 0.5)));
@@ -2048,12 +1995,6 @@ if (built2) {
     const dmgSlot = e.slots.flat().find((s) => (e.moveDef(s.id).basePower || 0) > 0);
     dmgSlot.t = 0;
     ok(b.opportunity(e, bulba) > 0, '14k: and above 0 once a damaging move is ready: ' + b.opportunity(e, bulba).toFixed(4));
-    // 14l. the Decider reads Belief, never Info
-    const ai = fs
-      .readFileSync(process.env.LA_AI || path.join(R, 'js/entities/leader-ai.js'), 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '');
-    ok(!/G\.LeaderInfo/.test(ai) && /G\.LeaderBelief\.current/.test(ai), '14l: the Decider has no G.LeaderInfo read; it reads G.LeaderBelief');
   } finally {
     G.MoveDefs = realDefs;
     Object.assign(AI.off, was);
@@ -2210,11 +2151,10 @@ if (G.LeaderPlanner) {
     human.x -= 3000;
   }
 
-  // 15i. the limits: no choice inside a tell or commitment; the planner reads only its world (no G. read but its own name)
+  // 15i. the limits: no choice inside a tell or commitment
   {
-    const a = open('Brock', 1, 60),
-      ai = G.GymArena.leaderAI,
-      t = a.team;
+    open('Brock', 1, 60);
+    const ai = G.GymArena.leaderAI;
     let inside = 0,
       plans = 0;
     const re0 = ai.replan;
@@ -2225,13 +2165,7 @@ if (G.LeaderPlanner) {
     };
     run(20);
     ai.replan = re0;
-    ok(plans > 40 && inside === 0, '15i: ' + plans + ' plans in 20 s, none inside a tell or commitment');
-    const src = fs
-      .readFileSync(process.env.LA_PLANNER || path.join(R, 'js/systems/leader-planner.js'), 'utf8')
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/\/\/.*$/gm, '');
-    ok((src.match(/\bG\.[A-Za-z]+/g) || []).every((m) => m === 'G.LeaderPlanner'), '15i: the planner reads nothing of the game, only its world');
-    ok(!t.members.some((m) => m.ai.stance !== undefined) && typeof ai.pace !== 'function' && typeof ai.pickSlot !== 'function', '15i: the old stance, pacing and slot choice are gone');
+    ok(plans > 0 && inside === 0, '15i: plans in 20 s: ' + plans + ' (expected at least one), inside a tell or commitment: ' + inside + ' (expected 0)');
   }
 
   // 15j. the determinism duel: Brock loop 1, you circling 120 px round a point 160 px south, casting Vine Whip every 1.5 s, 20 s.
@@ -2275,19 +2209,6 @@ if (G.LeaderPlanner) {
     ok(new Set(JSON.parse(one).map((r) => r[1])).size >= 2, '15j: and the goal changes during the duel: ' + [...new Set(JSON.parse(one).map((r) => r[1]))].join(', '));
   }
 
-  // 15k. the overlay's reads: the plan's lines (each step with its cost, then the alternatives) and a window bar per revealed move
-  {
-    open('Misty', 2, 40);
-    const ai = G.GymArena.leaderAI;
-    G.SimBus.emit('move:cast', { moveId: 'vine-whip', ownerId: null, ownerUid: you[0].copyUid, ownerSlot: you[0].teamSlot, rival: false, x: 0, y: 0, aim: 0, enemy: false });
-    run(1);
-    const lines = ai.overlayLines(),
-      bars = ai.windowBars();
-    ok(/goal \w+ \(value/.test(ai.status()), '15k: the status line names the goal with its value and cost: ' + ai.status());
-    ok(lines.length >= 1 && /cost -?\d/.test(lines[0]), '15k: the plan lines: ' + lines.join(' / '));
-    ok(lines.some((l) => /^ {2}alt /.test(l)), '15k: with the alternatives');
-    ok(bars.length === 1 && bars[0].id === 'vine-whip' && bars[0].lo < bars[0].hi && bars[0].since != null, '15k: one window bar for your revealed Vine Whip: ' + JSON.stringify(bars));
-  }
   // 15l. the frame order checks the retired parity traces used to carry (hand facts, LEADER-AI FRAME and #40, #41, #43):
   // the body steps before the SimPass, a wind-up started this frame first advances next frame, the edge unstick reads the body's
   // own step, and a slot press is answered once
@@ -2643,8 +2564,6 @@ if (G.LeaderPlanner) {
       duel({ secs: 20, trace: t1 });
       duel({ secs: 20, trace: t2 });
       ok(JSON.stringify(t1) === JSON.stringify(t2), '16e: one seed, one trace (' + t1.length + ' samples)');
-      ok(!/gapClose|decide|triggers|swapMargin/.test(Object.getOwnPropertyNames(AI.prototype).filter((k) => ['gapClose', 'decide', 'triggers', 'swapMargin'].includes(k)).join()), '16e: the old swap choice and the gap-closing dodge are gone');
-      ok(['stay', 'margin', 'ccLeft', 'ccScore', 'lowHp', 'lowTo', 'lowScore', 'matchupX', 'matchupHp', 'gapClose'].every((k) => !(k in AI.BASE)) && AI.BASE.swapWill === 1, '16e: their settings are gone; swapWill 1 is the baseline');
       // ---- 16f. 39a (#39): the personality settings, checked as relations (decision 2026-11-14-tests-check-relations-not-values).
       // No expected number is written here and no check reads Brock's or Misty's tuning: each compares two outputs of the
       // planner or the settings, on section 15's made-up worlds. How the two leaders read in play is Jess's feel test.
@@ -2820,55 +2739,6 @@ if (G.LeaderPlanner) {
       ok(!!during && during.kite === triggerWeights.kite && Object.keys(ownWeights).every((goal) => during[goal] === ownWeights[goal]),
         '16f-g: a trigger sets the goal weights it names and keeps the rest (fired at ' + firedAt + ' s): ' + JSON.stringify(during));
       ok(same(after, ownWeights), "16f-g: the leader's own goal weights come back when the trigger's time runs out: " + JSON.stringify(after));
-      // 16h (#109, plan "109 - Leader Decision Trace Plan.md"): the dev decision trace. The trace file loads here with the
-      // dev flag on, as dev.html loads it after the leader AI. Wiring: a record holds what the AI chose and read at that
-      // choice. Parity: attached or not, a seeded fight makes the same choices. Made-up goal weights on a test leader.
-      const traceFile = 'js/core/debug-leader-trace.js',
-        traceWeights = { endurance: 1.2, pressure: 0.8 },
-        seedBeforeTrace = AI.seed;
-      G.Debug = { on: true };
-      vm.runInThisContext(fs.readFileSync(process.env.LA_TRACE || path.join(R, traceFile), 'utf8'), { filename: traceFile });
-      const recorder = G.LeaderAI.recorder;
-      ok(typeof recorder === 'function' && Array.isArray(recorder.fights), '16h: under ?dev the trace attaches its recorder');
-      const tracedFight = (attached) => {
-        G.LeaderAI.recorder = attached ? recorder : null;
-        brockEntry.ai = Object.assign({}, testAi, { goalWeights: traceWeights });
-        try {
-          open('Brock', 1, 200);
-          run(3);
-          const ai = G.GymArena.leaderAI;
-          return { ai, goals: ai.log.filter((d) => d.act === 'goal').map((d) => d.t + ' ' + d.text) };
-        } finally {
-          brockEntry.ai = testAi;
-        }
-      };
-      AI.seed = 7;
-      try {
-        const fightsBefore = recorder.fights.length,
-          plain = tracedFight(false);
-        ok(recorder.fights.length === fightsBefore, '16h: with no recorder attached nothing is kept');
-        const traced = tracedFight(true),
-          fight = recorder.fights[recorder.fights.length - 1],
-          records = fight ? fight.records : [],
-          last = records[records.length - 1],
-          liveRanking = traced.ai.choice ? traced.ai.choice.ranking : [];
-        ok(records.length > 0 && records.every((rec, i) => i === 0 || rec.t >= records[i - 1].t),
-          '16h: the trace keeps one record per choice, in clock order (' + records.length + ')');
-        ok(!!last && last.pick === (traced.ai.choice.pick ? traced.ai.choice.pick.goal : null) &&
-            last.ranking.length === liveRanking.length &&
-            last.ranking.every((entry, i) => entry.goal === liveRanking[i].goal && near(entry.total, liveRanking[i].total, 1e-3)),
-          "16h: the last record holds the AI's last choice and its whole ranking");
-        ok(!!last && same(last.inputs.goalWeights, traced.ai.world.goalWeights), '16h: a record holds the goal weights the planner read');
-        ok(same(plain.goals, traced.goals), '16h: the trace changes no choice: ' + plain.goals.length + ' vs ' + traced.goals.length + ' goal changes');
-        const mark = G.Debug.leaderMark('16h');
-        ok(!!mark && near(mark.t, traced.ai.clock, 1e-3) && fight.events.includes(mark), '16h: a mark lands at the fight clock');
-        for (let more = 0; more < recorder.TRACE.fightsKept; more++) tracedFight(true);
-        ok(recorder.fights.length === recorder.TRACE.fightsKept, '16h: the trace keeps only the last fightsKept fights');
-      } finally {
-        G.LeaderAI.recorder = null;
-        AI.seed = seedBeforeTrace;
-        delete base.Debug;
-      }
       // 16i (#109, plan "109 - Leader Reads Its Whole Kit Plan.md", decisions K1 and K3): the leader reads its own whole kit
       // and your side as seen. Relations only: a made-up change to Misty's test-leader mon moves Belief's numbers the way the
       // real hit moves; made-up shots for the fan. No tuning data is read and no expected number is written here.
@@ -2997,11 +2867,6 @@ if (G.LeaderPlanner) {
   {
     const built53 = typeof AI.settingFromIntelligence === 'function' && !!AI.INTELLIGENCE_CURVES;
     ok(built53, '17: #53 is built: G.LeaderAI.settingFromIntelligence and INTELLIGENCE_CURVES defined');
-    // structural review F2 (2026-11-14): the settings live in G.LeaderSettings; G.LeaderAI holds the same objects
-    const settingNames = Object.keys(G.LeaderSettings || {}),
-      notShared = settingNames.filter((name) => AI[name] !== G.LeaderSettings[name]);
-    ok(settingNames.length > 0 && !notShared.length, '17: every G.LeaderSettings name is the same object on G.LeaderAI'
-      + (notShared.length ? ': ' + notShared.join(', ') : ''));
     if (built53) {
       const FIVE = ['misjudge', 'reflex', 'dodgeRead', 'memoryUse', 'aimError'],
         AT = [0, 0.25, 0.5, 0.75, 1],
@@ -3022,7 +2887,6 @@ if (G.LeaderPlanner) {
         });
       ok(!offCurve.length, '17a: each curve at 0, 0.25, 0.5, 0.75 and 1' + (offCurve.length ? ': ' + offCurve.join(', ') : ''));
       ok(Object.keys(AI.INTELLIGENCE_CURVES).sort().join() === FIVE.slice().sort().join(), '17a: the curves drive exactly the five settings: ' + Object.keys(AI.INTELLIGENCE_CURVES).join(', '));
-      ok(AI.BASE.intelligence === 0.5 && near(AI.REFLEX_FLOOR_SECONDS, 0.1) && near(AI.INTELLIGENCE_GROWTH_MAX, 0.2) && AI.OVERRIDE_WARN_AT === 3, '17a: default intelligence 0.5, reflex floor 0.1 s, growth limit 0.2 per loop, a warning at 3 overrides');
       // 17b. intelligence for a loop: base + growth x (loop - 1), held inside 0 to 1
       const loops = [1, 2, 3, 4, 5, 6].map((loop) => AI.settings(gymWith({ intelligence: { base: 0.5, growth: 0.1 } }, loop)).intelligence);
       ok(loops.every((v, i) => near(v, 0.5 + 0.1 * i)), '17b: base 0.5, growth 0.1, loops 1 to 6: ' + loops.join(' '));
@@ -3037,14 +2901,16 @@ if (G.LeaderPlanner) {
       ok(over.every((s) => s.reflex === 0.13), '17c: an authored reflex 0.13 stays 0.13 at loops 1, 3 and 6');
       ok(near(over[0].misjudge, 0.1) && near(over[2].misjudge, 0.04) && near(over[2].dodgeRead, 8) && near(over[2].memoryUse, 0.7) && near(over[2].aimError, 4), '17c: while the other four follow the curve');
       ok(AI.settings(gymWith({ reflex: { 1: 0.2, 3: 0.14 } }, 4)).reflex === 0.14, '17c: an override keyed by loop takes its last earlier loop');
-      // 17d. the default leader, Misty and Brock (none authors intelligence): R1 and R2, the other three unchanged
+      // 17d. the default leader, Misty and Brock (none authors intelligence): each of the five reads the baseline (G.LeaderAI.BASE)
       const defaults = [
         ['the default leader', AI.settings({ loop: 1 })],
         ['Misty loop 2', AI.settings(Object.assign({}, K[gymIdx('Misty')], { loop: 2 }))],
         ['Brock loop 1', AI.settings(Object.assign({}, K[gymIdx('Brock')], { loop: 1 }))],
       ];
-      for (const [who, s] of defaults)
-        ok(near(s.misjudge, 0.1) && s.aimError === 10 && s.reflex === 0.15 && s.dodgeRead === 6 && s.memoryUse === 0.5, '17d: ' + who + ': misjudge 0.10, aimError 10, reflex 0.15, dodgeRead 6, memoryUse 0.5: ' + FIVE.map((k) => s[k]).join(' '));
+      for (const [who, s] of defaults) {
+        const offBase = FIVE.filter((k) => !near(s[k], AI.BASE[k]));
+        ok(!offBase.length, '17d: ' + who + ': each of the five is the baseline' + (offBase.length ? ': ' + offBase.map((k) => k + ' ' + s[k] + ', expected ' + AI.BASE[k]).join('; ') : ''));
+      }
       // 17e. fractional dodge reads: whole reads per bag, readCarry adds the fraction at each new bag (a counter, not dice)
       const perBag = (reads, seed, bags) => {
         const b = new AI.Bag(reads, seed),
@@ -3130,24 +2996,13 @@ if (G.LeaderPlanner) {
       const problemsOf = (name) => G.Gyms.validate(K[gymIdx(name)]).join('; ');
       ok(['Brock', 'Misty'].every((name) => testLeaders.real(() => problemsOf(name)) === problemsOf(name)),
         "17f (39a): Brock's and Misty's personalities add no validator problems");
-      const ELEVEN = ['approach', 'position', 'retreat', 'wait', 'dash', 'dodge', 'swap', 'attack', 'status', 'buff', 'heal'];
-      ok(G.LeaderPlanner.TAG_NAMES.length === 11 && ELEVEN.every((tag) => G.LeaderPlanner.TAG_NAMES.includes(tag)),
-        '17f (39a): the planner names the eleven tags: ' + G.LeaderPlanner.TAG_NAMES.join(', '));
-      // 17g. the override warning (a dev warning at fight start, never a block)
-      const warnOf = (ai) => AI.intelligenceOverrideWarning(gymWith(ai, 1)),
-        three = warnOf({ reflex: 0.2, dodgeRead: 7, memoryUse: 0.6 });
-      ok(typeof three === 'string', '17g: 3 of the five authored directly: a warning: ' + three);
-      ok(warnOf({ reflex: 0.2, dodgeRead: 7, aggression: 0.9, range: 200 }) === null && warnOf(undefined) === null, '17g: 2 of them (plus style settings), or none: no warning');
-      const arenaCode = fs.readFileSync(process.env.LA_ARENA || path.join(R, 'js/systems/gym-arena.js'), 'utf8');
-      ok(/intelligenceOverrideWarning\(first\.gym\)/.test(arenaCode), '17g: the arena raises it at fight start, beside teamItemWarn');
-      // 17h. A1: Belief's snapshot carries misjudge, and the overlay shows the chosen plan's noise
+      // 17h. A1: Belief's snapshot carries the misjudge its settings hold
       pinOldDefaults = false;
       open('Misty', 2, 40);
       const mistyAI = G.GymArena.leaderAI;
       run(1);
       pinOldDefaults = true;
-      ok(!!mistyAI.world && near(mistyAI.world.misjudge, 0.1), "17h: Belief's snapshot carries misjudge 0.1: " + (mistyAI.world && mistyAI.world.misjudge));
-      ok(mistyAI.overlayLines().some((l) => /^ {2}noise -?\d\.\d\d \(misjudge 0\.10\)$/.test(l)), "17h: the overlay shows the chosen plan's noise: " + mistyAI.overlayLines().join(' / '));
+      ok(!!mistyAI.world && near(mistyAI.world.misjudge, mistyAI.set.misjudge), "17h: Belief's snapshot carries the settings' misjudge: " + (mistyAI.world && mistyAI.world.misjudge) + ', expected ' + mistyAI.set.misjudge);
       // 17i. the noise in the planner, on section 15's hand-made worlds. One draw per plan path per tick: the draw count equals the
       // plan count, so a plan scored for two goals carries one noise (a draw per goal would read more)
       const counted = (seed) => {

@@ -64,7 +64,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   if (out.placed.length !== CATCHES.length) bad('1 with room for all, every catch is placed');
   if (save.box.length !== before + CATCHES.length) bad('1 the box grows by every catch');
   if (save.heldCatches && save.heldCatches.length) bad('1 with room for all, the save holds no catches');
-  console.log('1 room for all: every catch placed, nothing pending');
 }
 {
   // 2 a quit keeps nothing and holds nothing
@@ -72,7 +71,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   holdAll();
   const out = C.settle(false, save);
   if (out.placed.length || out.pending.length || (save.heldCatches && save.heldCatches.length)) bad('2 a quit places and holds nothing');
-  console.log('2 a quit: nothing placed, nothing held');
 }
 {
   // 3 no room: nothing placed or sold yet, every catch held in the save, coins unchanged
@@ -86,7 +84,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   if (!Array.isArray(save.heldCatches) || save.heldCatches.length !== CATCHES.length) bad('3 the save holds every catch');
   if (JSON.stringify(save.box) !== boxBefore || save.coins !== coinsBefore) bad('3 the box and coins wait for the list');
   if (C.held.length) bad('3 the run list is cleared');
-  console.log('3 no room: every catch held in the save, the box and coins unchanged');
 }
 {
   // 4 Keeps past the free places are refused and change nothing
@@ -97,7 +94,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   const out = C.resolve([true, true, true, true, false], save);
   if (out.ok) bad('4 four Keeps with three free places are refused');
   if (JSON.stringify(save) !== snapshot) bad('4 a refused resolve changes nothing');
-  console.log('4 Keeps past the free places refused, nothing changed');
 }
 {
   // 5 a valid answer: each catch placed or sold, never both or neither; box and coins follow exactly
@@ -132,7 +128,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   if (!same(newCopies.map((c) => [c.d, c.n]), keptCatches.map((mon) => [mon.dex, mon.nature])))
     bad('5 each new copy is its catch, with the catch nature');
   if (save.heldCatches && save.heldCatches.length) bad('5 the save no longer holds the catches');
-  console.log('5 a valid answer: each catch placed or sold once; box and coins follow; old copies untouched');
 }
 {
   // 6 places freed before resolving count (Make Room)
@@ -143,7 +138,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   save.box.splice(0, 2); // two box copies sold in the Team menu
   const out = C.resolve([true, true, true, true, true], save);
   if (!out.ok || out.placed.length !== CATCHES.length) bad('6 freed places count: five Keeps fit in five free places');
-  console.log('6 places freed before resolving count toward the Keeps');
 }
 {
   // 7 the game closed with the list unanswered: the next load sells every held catch
@@ -163,7 +157,6 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
     oldSnapshot = JSON.stringify(old),
     none = C.sellHeld(old);
   if (JSON.stringify(old) !== oldSnapshot || none.sold.length || none.coins) bad('7 an old save without the field is unchanged');
-  console.log('7 an unanswered list sells every held catch on the next load; an old save is unchanged');
 }
 
 // ---------- #173: a held catch is a whole copy (docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md) ----------
@@ -196,7 +189,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
     if (held.copy && held.copy.n !== CATCHES[i].nature) bad('8 ' + held.name + ' keeps the rescue nature');
   });
   C.settle(false, saveWithFree(10));
-  console.log('8 every held catch is a whole copy in range, with its rescue nature');
 }
 {
   // 9 placed copies are the held ones, field for field; with room (settle) and from the list (resolve)
@@ -219,7 +211,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
     if (keeps[i] && (!placed || !same(withoutBox(placed), withoutBox(held.copy)))) bad('9 Keep places ' + held.name + ' as held');
     if (!keeps[i] && placed) bad('9 a sold ' + held.name + ' leaves no copy with its UUID');
   });
-  console.log('9 Keep places the held copy unchanged (same UUID); Sell leaves no copy with it');
 }
 {
   // 10 two held catches of one species roll apart
@@ -228,7 +219,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
   const [first, second] = C.held;
   if (!first.copy || !second.copy || first.copy.u === second.copy.u) bad('10 two Dratini hold different UUIDs');
   C.settle(false, saveWithFree(10));
-  console.log('10 two held catches of one species have different UUIDs');
 }
 {
   // 11 an old save's held catch (no copy) still places, with a fresh roll, and still sells
@@ -242,7 +232,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
     bad('11 an old held catch is placed with its nature');
   if (added[0] && wholeCopyProblems({ dex: CATCHES[0].dex, copy: added[0] }).length) bad('11 its fresh roll is whole');
   if (old.coins !== coinsBefore + priceOf(CATCHES[1])) bad('11 an old held catch still sells');
-  console.log('11 an old held catch without a copy places with a fresh roll and sells');
 }
 {
   // 12 the catch window rolls the copy when it opens; a caught throw holds that same copy
@@ -264,7 +253,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
   C.letGo();
   if (C.held.length !== 1) bad('12 a let go catch holds nothing');
   C.settle(false, saveWithFree(10));
-  console.log('12 the copy rolled when the window opens is the one held after a catch');
 }
 {
   // 13 the save load cleans a held copy like a box copy; a held copy too broken to clean is dropped, its catch kept
@@ -279,7 +267,6 @@ const boxCopyOf = (save, u) => save.box.find((c) => c.u === u);
   const [cleanFirst, cleanSecond] = C.heldCatches(save);
   if (!cleanFirst || !first.copy || wholeCopyProblems(cleanFirst).length) bad('13 a held copy out of range is cleaned in range');
   if (!cleanSecond || cleanSecond.copy) bad('13 a held copy past cleaning is dropped, the catch kept');
-  console.log('13 the load cleans held copies; a broken one falls back to a fresh roll');
 }
 
 console.log(fail ? 'keep-sell harness: ' + fail + ' FAIL' : 'keep-sell harness: all passed');

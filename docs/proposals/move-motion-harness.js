@@ -111,7 +111,7 @@ function dash(o, es, secs, opt = {}) {
   { const o = mkP([['quick-attack']], { mvRoot: true }), V = (o.mvRoot = false, o.spd * 10); o.mvRoot = true;
     const r = dash(o, [mkE(205, 0)], 0.5);
     ok(r.endAt != null && Math.abs(r.endAt - 2 * 205 / V) <= 2 / 60 + 1e-9, 'the dash speed ignores the root flag (read as the final move speed, P6)'); }
-  console.log('1 R1: one hit at B, nothing in transit, returned at the exact origin, duration from dashMult x speed, no overlapping dash'); }
+}
 
 // 2. R2, H1, H22: legs
 { const pair = (id, secs) => { for (const dt of DTS) {
@@ -134,7 +134,7 @@ function dash(o, es, secs, opt = {}) {
   { const es = [60, 100, 140].map(x => mkE(x, 0)), tape = run(mkP([['syn-ret-p1']]), es, 1.5), cnt = e => hitsOf(tape).filter(h => h.enemyId === e.id).length;
     ok(cnt(es[0]) === 1 && cnt(es[1]) === 2 && cnt(es[2]) === 1, 'pierce 1 out and back: 60 and 100 on the way out, 140 and 100 on the way back, a fresh budget per leg (' + es.map(cnt) + ')');
     ok(ends(tape, 'returned').length === 1 && ends(tape, 'pierce').length === 0, 'pierce exhaustion disarms a returns move, it does not end it (H22)'); }
-  console.log('2 R2: two hits per bone per enemy, returnHits out never hits back, per-leg pierce budget'); }
+}
 
 // 3. D26: the returns motion
 { for (const dt of DTS) {
@@ -153,7 +153,7 @@ function dash(o, es, secs, opt = {}) {
     const tape = run(o, [mkE(150, 0)], 0.5, { each: k => { if (k === 10) o.dead = true; } });
     ok(ofMove('razor-leaf').length === 0 && ends(tape, 'ownerDeath').length >= 2, 'a faint ends the bones (ownerDeath), none leak');
     run(mkP([['razor-leaf']]), [mkE(150, 0)], 0.2); Sim.clear(); ok(Sim.list().length === 0, 'a new run (clear) leaves none'); }
-  console.log('3 returns: turnaround at range, homes on a moving owner, returned, no leaks'); }
+}
 
 // 4. D33: knockback `direction: travel` and the pull clamp
 { const Fx = G.MoveEffects, BM = REAL.bonemerang, AA = REAL['aerial-ace'], o = mkP([[]]);
@@ -192,7 +192,7 @@ function dash(o, es, secs, opt = {}) {
     e.hurt = function (a, c, dx, dy, k) { seen.push({ dot: dx * (this.x - o2.x) + dy * (this.y - o2.y), k }); return Enemy.prototype.hurt.apply(this, arguments); };
     run(o2, [e, mkE(Math.cos(-0.25) * 120, Math.sin(-0.25) * 120)], 1.7);
     ok(seen.length === 2 && seen[0].dot > 0 && seen[1].dot < 0, 'in play: the out-leg hit pushes away from the caster, the back-leg hit pulls toward it (' + seen.map(s => Math.sign(s.dot)) + ')'); }
-  console.log('4 knockback: travel direction, pull clamped at the caster edge, pushes unclamped, fallback, Aerial Ace and bosses unchanged'); }
+}
 
 // 5. R9 and D27 geometry
 { for (const id of ['quick-attack', 'aerial-ace']) ok(castsOf(run(mkP([[id]]), [mkE(500, 0)], 0.5), id).length === 0, id + ': no cast while every enemy is beyond range 420');
@@ -204,7 +204,7 @@ function dash(o, es, secs, opt = {}) {
     ok(hitsOf(r.tape, 'quick-attack').filter(h => h.instId === r.id0).length === 1, 'the arrival hit is tested there (B at 195 is inside 46 + 10)');
     ok(W.isFree(r.maxX, 0), 'the stop is a legal spot');
     W.isFree = free; }
-  console.log('5 R9 and walls: no cast past range, teleport lands, the dash stops at the last free step and hits there'); }
+}
 
 // 6. P8: i-frames and the dash root
 { { const o = mkP([['quick-attack']]); let bad = 0, rootBad = 0, tailIn = 0, tailOut = 0, after = 0, endIv = null;
@@ -257,19 +257,21 @@ function dash(o, es, secs, opt = {}) {
     const end = ends(r.tape).find(e => e.instId === r.id0), mine = hitsOf(r.tape).filter(h => h.instId === r.id0);
     ok(end && end.reason === 'arrived' && Math.abs(r.endAt - 205 / V) <= 1 / 60 + 1e-9, 'a one-way dash ends by arrived at B (' + (end && end.reason) + ', ' + r.endAt + ')');
     ok(mine.length === 1 && mine[0].enemyId === B.id && near(o.x, 205, 1e-9) && !o.mvRoot, 'it hits B once, the owner stays at B and is free (' + mine.length + ', ' + o.x + ', ' + o.mvRoot + ')'); }
-  console.log('6 i-frames: whole dash plus a 0.3 s tail, never lowered; the root ends on swap, faint, new run, and the two roots never end each other'); }
+}
 
-// 7. Aerial Ace confusion: one 50% roll per hit
-{ const rng = seeded(11), o = mkP([[]]); let got = 0; const N = 10000;
-  for (let i = 0; i < N; i++) { const e = mkE(30, 0); G.MoveEffects.applyHit({ id: 1, spec: REAL['aerial-ace'], cast: { owner: o, slot: null, target: null }, x: 0, y: 0, leg: 0 }, e, 0, rng); if (e.stCnf) got++; }
-  ok(Math.abs(got / N - 0.5) <= 0.02, 'Aerial Ace confuses about half its hits (' + (got / N).toFixed(3) + ' of ' + N + ')');
-  console.log('7 confusion: ' + (got / N).toFixed(3) + ' of ' + N + ' hits'); }
+// 7. Aerial Ace confusion, steered (issue #213): one roll per hit against the move's own confusion percent; a roll just under it
+//    confuses, a roll at it does not
+{ const AA = REAL['aerial-ace'], fx = (AA.payload || []).find(f => f.t === 'ailment' && f.id === 'confusion'), p = fx ? fx.chance / 100 : NaN, o = mkP([[]]);
+  const confused = v => { const e = mkE(30, 0); G.MoveEffects.applyHit({ id: 1, spec: AA, cast: { owner: o, slot: null, target: null }, x: 0, y: 0, leg: 0 }, e, 0, () => v); return !!e.stCnf; };
+  const under = confused(p - 1e-9), at = confused(p);
+  ok(p > 0 && p < 1 && under === true && at === false, 'Aerial Ace confuses on a roll just under its chance ' + p + ', not at it (under ' + under + ', at ' + at + '; expected true, false)');
+}
 
 // 8. determinism
 { const f = () => { eid = 0; const tape = run(mkP([['razor-leaf', 'bonemerang'], ['quick-attack']]), [mkE(120, 10), mkE(150, -40), mkE(-90, 10)], 1.5, { rng: seeded(3) });
     return JSON.stringify(tape.map(({ instId, ...r }) => r)); };
   ok(f() === f(), 'same inputs, same tape');
-  console.log('8 determinism: same tape twice'); }
+}
 
 console.log(fail ? 'move-motion harness: ' + fail + ' FAILED of ' + n : 'move-motion harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

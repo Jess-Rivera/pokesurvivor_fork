@@ -2,19 +2,18 @@
 //   node docs/proposals/pokebox-stats-harness.js .
 // Plan: docs/AI Outputs/Old txt files/Pokebox/Pokebox 4 - IVs and Natures Apply.txt (D1 to D7). Rules: docs/COMBAT-RULES.md "Stats and HP".
 // Loads the REAL js/core/stats.js, types.js, status.js, stages.js, js/entities/player.js, js/data/species-traits.js and
-// js/systems/copies.js with stubs (pattern: stat-stage-harness.js), and reads js/game.js as text for the buildFighter wiring.
+// js/systems/copies.js with stubs (pattern: stat-stage-harness.js).
 // Expected numbers are hand-derived from the mainline formula, never read from the code under test:
 //   stat = floor((2B + IV) x L / 100) + 5, then x1.1 or x0.9 rounded down;  HP = (floor((2B + IV) x L / 100) + L + 10) x 2 (HP_SCALAR);
 //   movement: since #123 checked as relations (decision 2026-11-14-tests-check-relations-not-values), never as px/s: inside
 //   G.Stats' band, the median at BASE_PX, a higher IV or a raised nature never slower.
-// The mutation runner (pokebox-stats-mutate.js) points PS_STATS, PS_PLAYER, PS_COPIES and PS_GAME at altered copies; every
+// The mutation runner (pokebox-stats-mutate.js) points PS_STATS, PS_PLAYER and PS_COPIES at altered copies; every
 // mutation must make this harness fail.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SRC = { 'js/core/stats.js': 'PS_STATS', 'js/entities/player.js': 'PS_PLAYER', 'js/systems/copies.js': 'PS_COPIES', 'js/game.js': 'PS_GAME' };
+const SRC = { 'js/core/stats.js': 'PS_STATS', 'js/entities/player.js': 'PS_PLAYER', 'js/systems/copies.js': 'PS_COPIES' };
 const pathOf = p => process.env[SRC[p]] || R + '/' + p;
 const load = p => vm.runInThisContext(fs.readFileSync(pathOf(p), 'utf8'), { filename: p });
-const readText = p => fs.readFileSync(pathOf(p), 'utf8');
 // @@SETUP
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 const DEX_BY = { 143: { dex: 143, name: 'Snorlax', types: ['normal'], stats: [160, 110, 65, 65, 110, 30] },
@@ -30,7 +29,6 @@ global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, 
 // @@LOAD
 for (const p of ['js/core/stats.js', 'js/data/types.js', 'js/systems/status.js', 'js/systems/stages.js', 'js/entities/player.js',
   'js/data/species-traits.js', 'js/systems/copies.js']) { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } }
-const GAME_TEXT = readText('js/game.js');
 // @@TESTS
 const S = G.Stats, C = G.Copies, P = G.Player;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 80) console.log('FAIL', m); } };
@@ -133,7 +131,7 @@ const mon = d => DEX_BY[d];
   ok(near(S.speedToPx(30), S.speedToPx(30, 0, 1, 0)) && S.hpForLevel(160, 50) === 440, 'speedToPx and hpForLevel with no IV: plain');
 }
 
-// ===== 9. copies: profileOf, the D4 fallbacks, two copies of one species, the debug setter, the buildFighter wiring =====
+// ===== 9. copies: profileOf, the D4 fallbacks, two copies of one species, the debug setter (#213: the buildFighter greps are cut) =====
 { const s = mkSave();
   ok(same(C.profileOf(s, SNOR_ID, 143).iv, [28, 31, 12, 5, 22, 9]), 'profileOf reads the copy behind the uid');
   ok(C.profileOf(s, undefined, 143) === S.NEUTRAL_PROFILE && C.profileOf(s, null, 143) === S.NEUTRAL_PROFILE, 'no uid: neutral (D4)');
@@ -148,8 +146,6 @@ const mon = d => DEX_BY[d];
   ok(same(C.setIvNature(s, PLAIN_ID, 0, 'bogus'), { error: 'nature' }) && JSON.stringify(s.box[1]) === before, 'unknown nature: an error and nothing changes');
   ok(C.setIvNature(s, PLAIN_ID, 40).iv[0] === 31 && C.setIvNature(s, PLAIN_ID, -3).iv[0] === 0 && s.box[1].n === 16, 'IVs clamp to 0 to 31; no nature given keeps the nature');
   ok(C.setIvNature(s, '99999999-9999-4999-8999-999999999999', 5) === null, 'a missing copy: null');
-  ok(/const f = buildFighter\(G\.DEX_BY\[t\.dex\], [^;]*, t\.uid\);/.test(GAME_TEXT), 'game.js: the roster loop passes the slot uid to buildFighter');
-  ok(/function buildFighter\(mon, shiny, uid\)[\s\S]{0,300}new G\.Player\(mon, \{\}, shiny, G\.Copies\.profileOf\(save, uid, mon\.dex\)\)/.test(GAME_TEXT), 'game.js: buildFighter builds the Player with the copy profile');
 }
 
 console.log('pokebox stats harness: ' + (n - fail) + '/' + n + ' passed');

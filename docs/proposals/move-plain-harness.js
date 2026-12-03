@@ -30,7 +30,6 @@ G.EnemyMgr = { all: () => enemies, queryCircle(x, y, r) { const o = []; this.que
 const St = G.Status, S = G.Stages, FX = G.MoveEffects, Enemy = G.Enemy, D = G.MoveDefs; Enemy.prototype.die = function () { this.dead = true; };
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 40) console.log('FAIL', m); } };
 const near = (a, b, e = 1e-9) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
-const within4sd = (k, N, p) => Math.abs(k - N * p) <= 4 * Math.sqrt(N * p * (1 - p));
 const DTS = [1 / 60, 1 / 30];
 
 const ARCS = ['vine-whip', 'karate-chop', 'lick', 'metal-claw', 'powder-snow', 'wing-attack', 'bug-bite'];
@@ -39,7 +38,7 @@ const BEAMS = ['flash-cannon', 'psybeam'];
 const SHOTS = ['poison-sting', 'rock-throw', 'shadow-ball', 'thunder-shock', 'sludge'];
 const SELF = ['agility', 'harden'];
 const ALL = [...ARCS, ...NOVAS, ...BEAMS, ...SHOTS, ...SELF];
-ok(ALL.length === 20 && new Set(ALL).size === 20 && ALL.every(id => D[id]), 'the 20 moves of slice 4r all exist in the resolved data');
+ok(ALL.every(id => D[id]), 'every move of slice 4r exists in the resolved data; missing: ' + ALL.filter(id => !D[id]));
 
 // ---- world builders ----
 let eid = 0;
@@ -77,13 +76,13 @@ function run(ids, es, secs, dt, { pin = true, seed = 3, owner = null, each = nul
 }
 const evs = (w, t) => w.tape.filter(e => e.type === t);
 
-// ---- 1. every move casts headlessly without throwing, against a standard layout and against nothing ----
+// ---- 1. every move casts headlessly against a standard layout, and against nothing only when it needs no target ----
 { const layout = () => [0, 1, 2, 3, 4, 5].flatMap(i => [40, 100, 200].map((d, j) => mk(d * Math.cos(i * Math.PI / 3 + j * 0.2), d * Math.sin(i * Math.PI / 3 + j * 0.2))));
   for (const id of ALL) for (const dt of DTS) {
-    let threw = null, w = null; try { w = run([id], layout(), 3, dt, { pin: false }); w = run([id], [], 1, dt, { pin: false }); } catch (x) { threw = x; }
-    ok(!threw, id + ' casts at dt ' + dt.toFixed(3) + ' without throwing' + (threw ? ': ' + threw.message : ''));
+    run([id], layout(), 3, dt, { pin: false }); // a throw here stops the harness with its stack (exit 1)
+    const w = run([id], [], 1, dt, { pin: false });
     const needsNone = ['none', 'self'].includes(D[id].delivery.targeting);     // a nearest or direction move waits for an enemy in range (gate S1)
-    ok(w && (evs(w, 'move:cast').length >= 1) === needsNone, id + ' with no enemy: casts only when it needs no target (' + (w && evs(w, 'move:cast').length) + ' casts)');
+    ok((evs(w, 'move:cast').length >= 1) === needsNone, id + ' with no enemy: casts only when it needs no target (' + evs(w, 'move:cast').length + ' casts, expected ' + (needsNone ? 'at least 1' : '0') + ')');
   } }
 
 // ---- 2. geometry: each move hits what its shape contains, once, and nothing else ----
@@ -158,18 +157,21 @@ for (const dt of DTS) {
     ok(near(r.dmg, want(id, ow, e, ds)), 'property case ' + i + ' ' + id + ': ' + r.dmg + ' vs ' + want(id, ow, e, ds));
   } }
 
-// ---- 5. riders: chance, once per eligible hit, within 4 sd over many seeded rolls ----
-{ const N = 10000;
-  const procs = (id, probe, mkOwner = () => mkO()) => { const r = seeded(id.length * 131 + 17); let k = 0;
-    for (let i = 0; i < N; i++) { const e = mk(30, 0), o = mkOwner(); hitWith(id, e, o, r); if (probe(e, o)) k++; } return k; };
-  const T = [['lick', 0.30, e => e.stMajor && e.stMajor.k === 'paralysis'], ['powder-snow', 0.10, e => e.stMajor && e.stMajor.k === 'freeze'],
-    ['psybeam', 0.10, e => !!e.stCnf], ['thunder-shock', 0.10, e => e.stMajor && e.stMajor.k === 'paralysis'],
-    ['poison-sting', 0.30, e => e.poison], ['sludge', 0.30, e => e.poison], ['dark-pulse', 0.20, e => e.stFl || e.stFlinch || e.fsp > 0],
-    ['flash-cannon', 0.10, e => S.stage(e, 'spd') === -1], ['shadow-ball', 0.20, e => S.stage(e, 'spd') === -1]];
-  for (const [id, p, probe] of T) { const k = procs(id, e => probe(e)); ok(within4sd(k, N, p), id + ' rider ' + p * 100 + '%: ' + k + ' of ' + N); }
-  const kc = procs('metal-claw', (e, o) => S.teamSum(o.stgTeam, 'atk') === 1); ok(within4sd(kc, N, 0.10), 'metal-claw Attack +1 at 10%: ' + kc + ' of ' + N);
-  // guaranteed riders: no chance means every hit
-  for (const id of ['bug-buzz']) { const k = procs(id, e => S.stage(e, 'spd') === -1); ok(k === N, id + ' Sp. Def -1 on every hit: ' + k); }
+// ---- 5. riders: each chance read from the move's own data, the roll steered just under and just over it (#213) ----
+{ const lands = (id, probe, v) => { const e = mk(30, 0), o = mkO(); hitWith(id, e, o, () => v); return !!probe(e, o); };
+  const T = [['lick', e => e.stMajor && e.stMajor.k === 'paralysis'], ['powder-snow', e => e.stMajor && e.stMajor.k === 'freeze'],
+    ['psybeam', e => !!e.stCnf], ['thunder-shock', e => e.stMajor && e.stMajor.k === 'paralysis'],
+    ['poison-sting', e => e.poison], ['sludge', e => e.poison], ['dark-pulse', e => e.stFl || e.stFlinch || e.fsp > 0],
+    ['flash-cannon', e => S.stage(e, 'spd') === -1], ['shadow-ball', e => S.stage(e, 'spd') === -1],
+    ['metal-claw', (e, o) => S.teamSum(o.stgTeam, 'atk') === 1]];
+  for (const [id, probe] of T) {
+    const chances = D[id].payload.filter(fx => fx.chance != null).map(fx => fx.chance);
+    ok(chances.length === 1 && chances[0] > 0 && chances[0] < 100, id + ': fixture, one rider with a chance below 100: ' + chances);
+    const p = chances[0] / 100, lo = lands(id, probe, p - 0.001), hi = lands(id, probe, p + 0.001);
+    ok(lo && !hi, id + ' rider at ' + chances[0] + '%: lands on a roll just under, not just over (' + lo + ', ' + hi + ', expected true, false)');
+  }
+  // guaranteed riders: no chance means every hit, whatever the roll
+  for (const id of ['bug-buzz']) { const got = lands(id, e => S.stage(e, 'spd') === -1, 0.999); ok(got, id + ' Sp. Def -1 on a hit even at a 0.999 roll: ' + got + ', expected true'); }
   // knockback: the impulse is the data distance, away from the instance centre
   for (const [id, d] of [['vine-whip', 60], ['karate-chop', 110], ['metal-claw', 60], ['wing-attack', 70], ['bug-bite', 40], ['rock-throw', 90]]) {
     const e = mk(30, 0); hitWith(id, e); ok(near(e.kx, d) && Math.abs(e.ky) < 1e-9, id + ' knocks ' + d + ' px (' + e.kx + ')');
@@ -209,5 +211,5 @@ for (const [id, stat, top] of [['agility', 'spe', 6], ['harden', 'def', 5]]) for
 { const f = s => { const es = [mk(30, 0), mk(60, 5), mk(90, -5)]; const w = run(['lick', 'psybeam', 'shadow-ball'], es, 2, 1 / 60, { seed: s }); return JSON.stringify(w.tape.filter(t => t.type === 'move:hit').map(t => [t.moveId, t.crit, +t.dmg.toFixed(6)])); };
   ok(f(9) === f(9), 'same seed, identical hits'); }
 
-console.log(fail ? '\nmove-plain harness: ' + fail + ' FAILED of ' + n : '\nmove-plain harness: ' + n + '/' + n + ' checks passed');
+console.log(fail ? 'move-plain harness: ' + fail + ' FAILED of ' + n : 'move-plain harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

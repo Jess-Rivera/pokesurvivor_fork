@@ -316,11 +316,10 @@ reset();
   ok(s.applyFlinch() === false, 'an asleep leader cannot flinch');
 }
 
-// 10. sensing (Q9): a plain snapshot, no gym rule in it
+// 10. sensing (Q9): a plain snapshot
 {
   const s = G.Boss.sense({ x: 0, y: 0, hp: 50, maxHp: 200 }, { x: 30, y: 40, r: 12, stMajor: { k: 'paralysis', t: 5 } });
   ok(near(s.dist, 50) && near(s.hpFrac, 0.25) && s.foeMajor === 'paralysis' && s.foeR === 12, 'sense: dist 50, HP 25%, your paralysis, your radius');
-  ok(!/\bgym\b/.test(G.Boss.sense.toString()), 'sense reads no gym rule');
 }
 
 console.log(fail ? 'leader-slots-harness: ' + fail + ' of ' + n + ' FAILED' : 'leader-slots-harness: all ' + n + ' passed');

@@ -2,12 +2,13 @@
 // not a harness, so tools/check.js does not run it). Usage from the repo root:  node docs/proposals/friendship-mutate.js
 // Each mutation breaks one file in one deliberate way and runs friendship-harness.js and evolve-harness.js against the
 // copy (FRIEND_<FILE> points at it). Either harness failing catches it; a miss is a gap.
+// #213: the two js/game.js mutants ('only a fall settles friendship', 'only a fall keeps the flags') are gone with the
+// endRun greps that caught them (friendship F4, evolve F12); no harness loads game.js.
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
 const FRIENDSHIP = 'js/systems/friendship.js',
   COPIES = 'js/systems/copies.js',
   CATCH = 'js/systems/catch.js',
-  GAME = 'js/game.js',
   EVOLUTION = 'js/systems/evolution.js',
   ITEMS = 'js/systems/fatigue-items.js',
   DB = 'js/core/db.js',
@@ -16,7 +17,6 @@ const ENV = {
   [FRIENDSHIP]: 'FRIEND_FRIENDSHIP',
   [COPIES]: 'FRIEND_COPIES',
   [CATCH]: 'FRIEND_CATCH',
-  [GAME]: 'FRIEND_GAME',
   [EVOLUTION]: 'FRIEND_EVOLUTION',
   [ITEMS]: 'FRIEND_FATIGUE_ITEMS',
   [DB]: 'FRIEND_DB',
@@ -59,12 +59,6 @@ const M = [
   ['starters have no ball', COPIES, 'setCaughtIn(c, o.ball || METHOD_BALL[o.from]);', 'setCaughtIn(c, o.ball);'],
   ['a catch forgets its ball', CATCH, 'hold(c, ballId);', 'hold(c);'],
   ['a Lost Pokemon has no ball', CATCH, "function hold(mon, ball = 'poke') {", 'function hold(mon, ball) {'],
-  [
-    'only a fall settles friendship',
-    GAME,
-    'if (!coop) G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });',
-    'if (!coop && keepsEvs) G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });',
-  ],
   ['friendship is never needed', EVOLUTION, 'if (route.friendship && copy.friendship < route.friendship)', 'if (false)'],
   ['friendship one short is enough', EVOLUTION, 'if (route.friendship && copy.friendship < route.friendship)', 'if (route.friendship && copy.friendship < route.friendship - 1)'],
   // part 2: the fatigue items (F7)
@@ -93,7 +87,6 @@ const M = [
   ['any field entry is a swap back', FLAGS, 'return member.onField && tracker.leftField.has(member.uid);', 'return member.onField;'],
   ['a move type never counts', FLAGS, 'member.moves.some((move) => move.type === needs.moveType);', 'false;'],
   ['the flags are not saved', FLAGS, 'for (const [uid, species] of tracker.met) for (const dex of species) G.Copies.addEvoFlag(save, uid, dex);', ''],
-  ['only a fall keeps the flags', GAME, 'if (!coop) G.EvoFlags.settle(save, runTeam.evoFlags);', 'if (!coop && keepsEvs) G.EvoFlags.settle(save, runTeam.evoFlags);'],
   ['flags are never needed', EVOLUTION, 'if (route.needs && !copy.evoFlags.includes(route.to))', 'if (false)'],
   ['every ready copy toasts', EVOLUTION, '.filter((uid) => !before.has(uid));', ';'],
   ['a hand-edited flag list is kept as is', COPIES, 'if (flags.length) c.z = [...new Set(flags)];', 'if (flags.length) c.z = c.z;'],

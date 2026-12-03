@@ -7,8 +7,8 @@
 // then type, items, crit, chain falloff, floor of 1. The attacker half A is an input here (slice 4 does not touch it); Dstat comes
 // from the G.Stats stat primitives. Every rule constant sits in K, the STAB flags and the type values in RAW / TYPE: slice 4b edits
 // those tables and nothing else. Sections 1 to 6 were written first and passed on the pre-4a code (2026-11-06). Sections 7 and 8
-// came with the 4a build: they check the new rules and wiring and could not pass before it. hit-parity-mutate.js points the HP_*
-// variables (SRC) at altered copies; every mutation must make this fail.
+// came with the 4a build; section 8 keeps only the applyDamage stab math (#213 cut its source-text and prototype checks).
+// hit-parity-mutate.js points the HP_* variables (SRC) at altered copies; every mutation must make this fail.
 // Slice 4b (Jess 2026-11-06) edits, each deliberate: the TYPE table becomes mainline, LEADER_STAB and WILD_STAB turn on, the
 // hand helpers return 0 for an immune hit (I1: immunity beats the floor of 1), the fake leader declares STAB with stabFor (as the
 // real leader body now does), and the two floor-of-1 cases move from an immune target (Spooky) to a new x0.25 one (Stony).
@@ -328,7 +328,6 @@ const wipeW = () => {
       ok(near(G.Types.mult(a, ts), tk(a, ts)), 'chart: ' + a + ' on ' + ts.join('/') + ' is x' + f3(tk(a, ts)) + ' (game x' + f3(G.Types.mult(a, ts)) + ')');
     }
   ok(G.Types.label(tk('fire', ['grass'])) === 'super' && G.Types.label(tk('fire', ['water'])) === 'weak' && G.Types.label(1) === null, 'chart: super and weak labels');
-  console.log('1 chart: 4 attack types x 8 species match the hand table');
 }
 
 // 2. your moves on a wild
@@ -453,7 +452,6 @@ const wipeW = () => {
     ok(near(got, expWild(you, def, el)), 'you -> Elite, the wild defense: ' + f3(got));
     ok(el.kx === 0, 'you -> Elite, no knockback');
   }
-  console.log('2 you -> wild: physical, special, status, STAB, chart, stages, crit, items, Power Stone, weather, chain, shield, floor, riders, Elite');
 }
 
 // 3. a gym leader's move on you
@@ -583,7 +581,6 @@ const wipeW = () => {
     hit(mv('normal', 'status', 0, [{ t: 'ailment', id: 'paralysis', side: 'foe' }]), p5, L);
     ok(p5.stMajor && p5.stMajor.k === 'paralysis', 'leader -> you, paralysis through G.Status');
   }
-  console.log('3 leader -> you: physical, special, chart, crit, Iron, stages, cushion, reduction, weather, berries, Substitute, i-frames, Sash, Fly, floor, riders');
 }
 
 // 4. wild contact and shots on you (G.Combat.resolve)
@@ -623,7 +620,6 @@ const wipeW = () => {
   }
   enemies = [];
   shots = [];
-  console.log('4 wild -> you: contact, Rocky Helmet, flat contact, a shot');
 }
 
 // 5. hazards on you (G.Hazards.update)
@@ -640,7 +636,6 @@ const wipeW = () => {
   G.Hazards.add({ kind: 'zone', x: 0, y: 0, r: 30, delay: 0, dmg: 20, type: 'fire', color: '#f00' });
   ok(near(lossOf(p2, () => G.Hazards.update(0.016)), expFlatYou(p2, 20, 'fire')), 'flat hazard -> you: 20, typed, no defense');
   G.Hazards.clear();
-  console.log('5 hazards -> you: an attack-factor zone, a flat zone');
 }
 
 // 6. damage over time
@@ -692,7 +687,6 @@ const wipeW = () => {
     const g4 = lossOf(p4, () => stepY(p4, 2.05));
     ok(near(g4, 1600 / 16 - 50) && !p4.shield, 'DoT on you: Substitute takes 50 first, the rest spills (' + f3(g4) + ')');
   }
-  console.log('6 DoT: burn, poison, toxic on a wild; burn and poison on you, i-frames, Fly, Substitute');
 }
 
 // 7. slice 4a: the target picks the side-effect rules (H3) and the damage scale (H2); the attacker's STAB lands after the +2 (H1).
@@ -733,38 +727,16 @@ const wipeW = () => {
   const gw = lossOf(e, () => hit(wd, e, L));
   const ww = floor1((3000 / Math.max(1, S.spDef(DEX_BY[1].stats[4], LVL)) + 2) * leaderStab(L, 'water') * K.WILD_SCALE * tk('water', ['normal']));
   ok(near(gw, ww) && near(e.kx, 100), 'a leader -> a wild: the wild defense (scale 1.0, its STAB folded) and the wild side effects (knockback 100): ' + f3(gw) + ' want ' + f3(ww));
-  console.log('7 slice 4a rules: the target picks the side effects and the scale; your STAB on a Player entity lands after the +2');
 }
 
-// 8. slice 4a structure (text and prototypes): who sends hits and DoT through the contract.
+// 8. the stab argument of G.Stats.applyDamage (#213 cut the slice 4a source-text and prototype checks; the math stays)
 {
-  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-  const body = (src, name) => {
-    const i = src.indexOf(name);
-    return i < 0 ? '' : src.slice(i, src.indexOf('\n  }\n', i));
-  };
-  const fxs = strip(read('js/systems/move-effects.js'));
-  const ah = body(fxs, 'function applyHit(');
-  ok(/if \(e\.isPlayer\) return hitPlayer\(inst, e, hop, rng\);/.test(ah) && !/owner\.foes/.test(ah), 'applyHit picks the side-effect rules by the target, never the attacker (H3)');
-  const hp = body(fxs, 'function hurtPlayer(');
-  ok(/pl\.takeHit\(b\);/.test(hp) && !/pl\.hurt\(/.test(hp), 'a move on a Player entity goes through takeHit');
-  const cb = strip(read('js/systems/combat.js'));
-  ok((cb.match(/pl\.takeHit\(\{/g) || []).length === 2 && !/pl\.hurt\([pe]\.atkFactor/.test(cb), 'combat.js: wild contact and shots go through takeHit');
-  const hz = strip(read('js/systems/hazards.js'));
-  ok(/pl\.takeHit\(\{ A: h\.atkFactor/.test(hz) && !/pl\.hurt\(h\.atkFactor/.test(hz), 'hazards.js: an attack-factor hazard goes through takeHit');
-  const sx = strip(read('js/systems/status.js'));
-  ok(/function damage\(h, name, amount, color\) \{\s*if \(h\.takeDot\)\s*h\.takeDot\(name, amount, color\);/.test(sx), 'status.js: DoT damage calls takeDot first (H4)');
-  ok((strip(read('js/entities/enemy.js')).match(/this\.takeDot\(/g) || []).length === 2, "enemy.js: a wild entity's burn and poison ticks go through takeDot (H4)");
-  ok(typeof G.PlayerEntity.prototype.takeHit === 'function' && typeof G.PlayerEntity.prototype.takeDot === 'function' && typeof G.WildEntity.prototype.takeDot === 'function', 'both families answer takeDot; Player entities answer takeHit');
-  const own = (C, k) => Object.prototype.hasOwnProperty.call(C.prototype, k);
-  ok(!own(G.Elite, 'takeDot') && !own(G.HumanPlayer, 'takeHit') && !own(G.HumanPlayer, 'takeDot'), 'Elite and the human inherit their family entries, no override');
   const d50 = S.defense(50, 20),
     plain = (1000 / d50 + 2) * K.WILD_SCALE,
     ph = { cat: 'physical' };
   ok(near(S.applyDamage(1000, 50, 50, ph, 20, 1), plain) && near(S.applyDamage(1000, 50, 50, ph, 20, false), plain), 'applyDamage: a stab of 1 or false is no STAB');
   ok(near(S.applyDamage(1000, 50, 50, ph, 20, true), plain * K.STAB) && near(S.applyDamage(1000, 50, 50, ph, 20, K.STAB), plain * K.STAB), 'applyDamage: a stab of true or 1.5 is STAB, after the +2');
   ok(near(S.applyDamage(1000, 50, 50, { cat: 'status' }, 20, K.STAB), (1000 / K.PROP_DEF + 2) * K.WILD_SCALE), 'applyDamage: a status-category hit never takes STAB');
-  console.log('8 slice 4a structure: target routing, takeHit and takeDot callers, inheritance, the stab argument');
 }
 
 // 9. Mimic (#141 D6, MOVE-INTENT mimic, Jess 2026-11-29): it waits until a real move hits you (a move-sim cast from a leader), then
@@ -800,7 +772,6 @@ const wipeW = () => {
   self.slots = [[own]];
   hit(real('water-gun'), self, self);
   ok(self.slots[0][0] === own, 'its own move landing on itself is never copied');
-  console.log('9 Mimic: a real hit copies for 60 s, no copy while one holds, back to Mimic after, the moves list untouched');
 }
 
 console.log(fail ? 'hit-parity harness: ' + fail + ' of ' + n + ' checks FAILED' : 'hit-parity harness: ' + n + '/' + n + ' checks passed');

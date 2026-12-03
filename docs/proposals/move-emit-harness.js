@@ -96,7 +96,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
   ok(g.trigger === 'cast' && g.count === 1 && g.move.space.count === 3 && near(g.move.space.spread, 0.5), 'D-GUST: one cast emission of 3 shapes in a 0.5 rad fan');
   ok([SK, TS, WW].every(id => REAL[id].delivery.locationPick === 'caster'), "D-LOC: Spikes, Toxic Spikes and Will-O-Wisp land at the caster's feet");
   ok(REAL[WW].payload.find(f => f.t === 'emit').move.delivery.range === 300, "Will-O-Wisp's shot range is 300 (Jess 2026-10-30)");
-  console.log('0 data: D-GUST, D-LOC and the Will-O-Wisp shot range'); }
+}
 
 // 1. Meteor Mash (MOVE-INTENT meteor-mash, R6): the punch stops on A (pierce 0); 3 shards leave A's position at -0.3, 0, +0.3 rad
 //    (spread 0.6 around heading 0) and ignore A. B sits on the 0 line, C and E on the side lines, 100 px from the impact point
@@ -114,7 +114,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     ok([B, C, E].every(e => hitCount(tape, e, MM) === 1), 'dt ' + dtName(dt) + ': each shard hits the enemy on its line once');
     ok(ends(tape, 'pierce').length === 4, 'dt ' + dtName(dt) + ': the punch and the three shards end by pierce');
   }
-  console.log('1 Meteor Mash: 1 parent hit, 0 shard hits, 3 shards at the impact point'); }
+}
 
 // 2. Toxic Spikes (slice 6, Jess 2026-10-31): one plate at the caster's feet (D-LOC) lasting 3 s that emits ONE ring when it ends (the
 //    termination trigger, a death burst; was every 0.25 s, 11 rings), 100 px growing 400 px/s for 0.25 s. The plate is cast at the first
@@ -132,7 +132,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     ok(hitCount(tape, C, TS) === 1 && plate && !tape.some(e => e.type === 'move:hit' && e.instId === plate.id), 'dt ' + dtName(dt) + ': the plate never hits (a pure emitter); the enemy on it takes the one ring only');
     ok(ends(tape, 'time').length === 2, 'dt ' + dtName(dt) + ': the plate and its ring end by time');
   }
-  console.log('2 Toxic Spikes: one ring on termination, 0.125 s to 150 px, none at 250 px, a plate with no hitbox'); }
+}
 
 // 3. Discharge: a shapeless caster emitter (H4), cast trigger every 0.2 count 2, life 0.6: rings at activation and at 0.2 s. A ring
 //    grows to 110 px (slice 6; was 220), so an enemy at 100 px is hit by each and one at 125 px (115 with its radius) by neither.
@@ -146,7 +146,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     ok(root && root.shape === null && root.cast.parent == null && !tape.some(e => e.type === 'move:hit' && e.instId === root.id), 'dt ' + dtName(dt) + ': the emitter is its own shapeless instance (H4) and never hits');
     ok(ends(tape, 'time').length === 3, 'dt ' + dtName(dt) + ': the emitter and both rings end by time');
   }
-  console.log('3 Discharge: two rings 0.2 s apart'); }
+}
 
 // 4. trails (casterMove, D29): one patch per `every` s of owner MOVING time. The owner walks 100 px/s for 1 s, then stands for 1 s:
 //    Toxic floor(1 / 0.1) = 10 patches, Flame Wheel floor(1 / 0.12) = 8, all on the path, none once it stops.
@@ -158,7 +158,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     ok(em.every(e => e.y === 0 && e.x > 0 && e.x <= 100 + 1e-9 && e.t <= 1 + dt + 1e-9), 'dt ' + dtName(dt) + ': ' + id + ' patches lie on the path and stop when the owner stops');
     ok(castsOf(tape, id).length === 1, 'dt ' + dtName(dt) + ': ' + id + ' is one persistent emitter (one cast)');
   }
-  console.log('4 trails: patch count follows owner moving time (Toxic 10, Flame Wheel 8 per moving second)'); }
+}
 
 // 5. Spikes (MOVE-INTENT spikes, H6): no timeout; cd 1.1 casts at 0, 1.1, ... so 9 by 9.5 s: the 9th removes the slot's oldest, 8 live.
 //    An enemy that steps on a mine is trapped once and the mine is gone; a mine ends when its slot leaves the active group.
@@ -175,7 +175,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     const p = mkP([[SK], []], { cdMul: 100 }), tape4 = run(p, [mkE(300, 0)], 0.6, { dt, each: k => { if (k === 6) p.act = 1; } });
     ok(ends(tape4, 'notActive').length === 1 && ofMove(SK).length === 0, 'dt ' + dtName(dt) + ': the mine leaves when its slot leaves the active group (notActive)');
   }
-  console.log('5 Spikes: cap 8 (oldest out), contact trigger, notActive'); }
+}
 
 // 6. Gust (D-GUST, H13): one emission at activation of 3 shots at -0.25, 0, +0.25 rad from the owner (spread 0.5, the total fan).
 //    At 150 px the lines are 150 sin 0.25 = 37 px apart (more than shot 7 + enemy 10), so each shot meets only the enemy on its line.
@@ -189,7 +189,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     ok(seen && REAL[GU].basePower === 40 && seen.every(s => s.spec.id === GU && s.spec.type === 'flying' && s.spec.basePower === 40), 'dt ' + dtName(dt) + ": H13, each shot carries the parent's identity and full power (40)");
     ok([A, B, C].every(e => hitCount(tape, e, GU) === 1) && ends(tape, 'pierce').length === 3, 'dt ' + dtName(dt) + ': each shot hits the enemy on its own line once (pierce 0)');
   }
-  console.log('6 Gust: three shots at once in a 0.5 rad fan, full power each'); }
+}
 
 // 7. Will-O-Wisp: a turret living 6 s, interval every 0.8 (first at 0.8, H4): 0.8 to 5.6 is 7 shots, each at the nearest enemy within
 //    300 px. An enemy at 350 px passes the 420 px placement gate but is never shot.
@@ -203,7 +203,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     const t2 = run(mkP([[WW]], { cdMul: 100 }), [mkE(350, 0)], 6.6, { dt });
     ok(castsOf(t2, WW).length === 1 && emitsIn(t2, WW).length === 0 && hitsOf(t2, WW).length === 0, 'dt ' + dtName(dt) + ': an enemy at 350 px lets the turret be placed but is never shot');
   }
-  console.log('7 Will-O-Wisp: a turret at your feet, shots within 300 px'); }
+}
 
 // 8. D-LOC: the three placed moves sit at the owner's position at the cast, not on the enemy
 { for (const id of [SK, TS, WW]) {
@@ -211,7 +211,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     let at = null; run(o, [mkE(237, -12)], 0.05, { each: k => { if (k === 1) { const i = inst1(id); at = i && [i.x, i.y]; } } });
     ok(at && at[0] === 37 && at[1] === -12, id + ": placed at the caster's feet (37, -12), not on the enemy");
   }
-  console.log("8 D-LOC: the three placed moves land at the caster's feet"); }
+}
 
 // 9. the D29 schedule on synthetic emitters: H14 (an interval emitter living 1 s with every 0.25 emits at 0.25, 0.5, 0.75, not at 1.0);
 //    count caps a cast emitter (every 0.01, count 6); a step emits every emission that is due (floor(dt / 0.01) + 1 in the first step).
@@ -226,7 +226,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     const first = eb.filter(e => e.t <= dt + 1e-9).length, want = Math.min(6, Math.floor(dt / 0.01 + 1e-9) + 1);
     ok(eb.length === 6 && first === want, 'dt ' + dtName(dt) + ': count caps at 6 and the first step emits every due emission (' + eb.length + ', ' + first + ', want 6, ' + want + ')');
   }
-  console.log('9 schedule: H14 at the end, the count cap, several emissions in one step'); }
+}
 
 // 10. determinism: all nine in one group, the owner walking, same seed and tape twice, at both dts
 { for (const dt of DTS) {
@@ -235,7 +235,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
       return JSON.stringify(tape.map(({ instId, parentId, ...r }) => r)); };
     ok(f() === f(), 'dt ' + dtName(dt) + ': same inputs, same tape');
   }
-  console.log('10 determinism: same tape twice at 1/60 and 1/30'); }
+}
 
 // 11. termination (D29, Jess 2026-10-30): one burst when the carrier ends naturally (time, pierce, wall, triggered, returned, arrived,
 //     offScreen), at its final position; never on ownerDeath, notActive or cap. Burst children join at the end of the step (R6), so a
@@ -281,7 +281,7 @@ const kidsOf = id => Sim.list().filter(i => i.spec.id === id && i.cast.parent !=
     const f = () => { eid = 0; return JSON.stringify(run(mkP([['syn-term-time', 'syn-term-chain']]), [mkE(60, 0), mkE(0, 300)], 1, { dt, rng: seeded(9) }).map(({ instId, parentId, ...r }) => r)); };
     ok(f() === f(), L + 'termination: same inputs, same tape');
   }
-  console.log('11 termination: natural ends burst once at the end position, a faint, swap or cap never do'); }
+}
 
 console.log(fail ? 'move-emit harness: ' + fail + ' FAILED of ' + n : 'move-emit harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

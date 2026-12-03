@@ -3,7 +3,8 @@
 // Loads the REAL util, stats, pokedex, types, enemies, status, stages, enemy, player, gym-leader, team, team cards, the move sim and
 // effects, gyms, boss-ai, combat, gym and gym-arena, with stubs for the world, tiles, camera, FX, sound and the game. Drives the real
 // arena: open the gate, enter, faint the mon on the field, watch the send-out and the win. Expected values come from the map (beat
-// 1.3 s, swap i-frames 0.5 s, Duration 6.1 s, PER MON vs ONCE, Zinc 3 = +15%, hpMult 25 / 19), never from the code.
+// 1.3 s, swap i-frames 0.5 s, Duration 6.1 s, PER MON vs ONCE), never from the code. Misty's authored hpMult and cards are not
+// pinned (#213, the retune test): the checks read them from G.Gyms (hpMultFor, cardsFor) and test that they reach her mons.
 // leader-team-mutate.js points LT_<FILE> at altered copies.
 const fs = require('fs'),
   vm = require('vm'),
@@ -136,7 +137,8 @@ const faint = (e) => e.hurt(e.hp + 1, null, true);
     t = a.team;
   ok(t && t.members.length === 1, 'loop 1: Misty fields one mon (a team of 1, so no pips)');
   ok(G.EnemyMgr.all().length === 1 && G.GymArena.leaderTeam === t, 'loop 1: one body in the enemy list');
-  ok(t.active.hpMult === 25, 'loop 1: hpMult 25 (authored)');
+  const want1 = G.Gyms.hpMultFor(K[gymIdx('Misty')], 1);
+  ok(t.active.hpMult === want1, 'loop 1: her hpMult is the gym\'s own for loop 1: ' + t.active.hpMult + ', expected ' + want1);
   run(0.1);
   faint(t.active);
   run(0.1);
@@ -156,8 +158,13 @@ const faint = (e) => e.hurt(e.hp + 1, null, true);
   ok(t.active === s1 && G.EnemyMgr.all().length === 1 && G.EnemyMgr.get(s2.id) == null, 'only slot 1 is on the field; the bench is not in the enemy list');
   ok(s1.gym !== s2.gym, 'each mon has its own gym object, so its own enrage clock');
   ok(s1.stgTeam === s2.stgTeam && s1.teamCards === s2.teamCards && s1.runItems === s2.runItems && s1.dodges === s2.dodges && s1.berries === s2.berries, 'the team stores are shared, as yours');
-  ok(near(G.TeamCards.vit(s2.teamCards, 'spd'), 0.15), "the gym's cards are on the shared store once (Zinc 3 = +15%): " + G.TeamCards.vit(s2.teamCards, 'spd'));
-  ok(s1.hpMult === 19 && s2.hpMult === 19, 'loop 2: hpMult 19 a mon (authored)');
+  const pool2 = G.Gyms.cardsFor(K[gymIdx('Misty')], 2),
+    cardIds = Object.keys(pool2),
+    onStore = cardIds.map((id) => id + ' ' + G.TeamCards.stacks(s2.teamCards, id) + ' (expected ' + pool2[id] + ')');
+  ok(cardIds.length > 0, 'fixture: Misty has cards at loop 2, so the next check has something to see');
+  ok(cardIds.every((id) => G.TeamCards.stacks(s2.teamCards, id) === pool2[id]), "the gym's loop 2 cards are on the shared store once, not once a mon: " + onStore.join(', '));
+  const want2 = G.Gyms.hpMultFor(K[gymIdx('Misty')], 2);
+  ok(s1.hpMult === want2 && s2.hpMult === want2, 'loop 2: each mon has the gym\'s own hpMult for loop 2: ' + s1.hpMult + ', ' + s2.hpMult + ', expected ' + want2);
   ok(s1.hp === s1.maxHp && s2.hp === s2.maxHp, 'both start at full HP');
 
   // a team raise and an own drop on Staryu, then it faints
@@ -233,10 +240,13 @@ const faint = (e) => e.hurt(e.hp + 1, null, true);
   ok(m[0].teamSlot === 0 && m[1].teamSlot === 1 && t.active === m[0], 'slots in roster order, slot 1 leads');
 }
 
-// 5. the data
+// 5. the data: hpMultFor on a made-up gym (the entry for the loop, else the last earlier one, else 1), and Misty validates
 {
-  const misty = K[gymIdx('Misty')];
-  ok(G.Gyms.hpMultFor(misty, 1) === 25 && G.Gyms.hpMultFor(misty, 2) === 19 && G.Gyms.hpMultFor(misty, 3) === 19, 'Misty hpMult: 25 at loop 1, 19 from loop 2');
+  const misty = K[gymIdx('Misty')],
+    made = { hpMult: { 1: 7, 3: 5 } },
+    got = [1, 2, 3, 4].map((l) => G.Gyms.hpMultFor(made, l));
+  ok(got.join() === '7,7,5,5', 'hpMultFor { 1: 7, 3: 5 } at loops 1 to 4: ' + got + ', expected 7,7,5,5');
+  ok(G.Gyms.hpMultFor({}, 2) === 1, 'hpMultFor a gym with none: ' + G.Gyms.hpMultFor({}, 2) + ', expected 1');
   ok(!G.Gyms.validate(misty).length, 'Misty validates: ' + G.Gyms.validate(misty).join('; '));
 }
 

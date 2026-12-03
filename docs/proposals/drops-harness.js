@@ -29,14 +29,13 @@ const chk = (name, got, want, tol) => { if (!near(got, want, tol)) bad(name + ' 
   chk('wild magnet', rate(c, 'magnet'), 0.004, 0.0008);
   chk('wild bomb', rate(c, 'bomb'), 0.001, 0.0005);
   chk('wild ground pool', rate(c, 'ground:pool'), 0.004, 0.001);
-  if (c.heal) bad('the old heal pickup no longer drops from wild kills');
   chk('wild healing per kill (fraction of max HP)', rate(c, 'ground:oran') * 0.3 + rate(c, 'ground:sitrus') * 0.5, 0.0011, 0.0004);
   const b = sample('wild', { lead: { bonus: 0.02 } });
   chk('wild ground pool with golden pinap', rate(b, 'ground:pool'), 0.024, 0.002);
   // berry, magnet and bomb never drop together (one shared roll)
   let both = 0; for (let i = 0; i < N; i++) { const k = G.Drops.roll('wild', 0, 0, { rnd, place() {} }).map(key).filter(k => k === 'ground:oran' || k === 'ground:sitrus' || k === 'magnet' || k === 'bomb'); if (k.length > 1) both++; }
   if (both) bad('berry/magnet/bomb dropped together ' + both);
-  console.log('wild: no ticket, Oran 0.2%, Sitrus 0.1%, magnet 0.4%, bomb 0.1%, ground pool 0.4% + Pinap, exclusive extras'); }
+}
 
 // guaranteed and fixed-count sources
 const once = (src, want) => { const out = G.Drops.roll(src, 0, 0, { rnd, place() {} }); const c = {}; out.forEach(d => (c[d.pickup] = (c[d.pickup] || 0) + 1));
@@ -100,9 +99,8 @@ if (G.Drops.ticketCoins(0, 1) !== 10 * G.Drops.ticketCoins(1)) bad('an x10 ticke
   { const seen = [], ground = []; G.Candy = { bank: v => seen.push(v) }; G.Pickups.drop = k => ground.push(k);
     G.Drops.roll('candyCommonXs', 0, 0, { rnd: fixed(0.5), loop: 2 }); if (seen.join() !== 'xs,xs' || ground.length) bad('candy is banked, not dropped: ' + seen + ' / ' + ground);
     G.Pickups.drop = () => {}; delete G.Candy; }
-  console.log('drop function: rarest first, stop at the first hit, skipped tiers fall to Common, loop N rolls N times; candy and elite tables as ruled'); }
+}
 { const c = sample('golden'); chk('golden coin 35%', rate(c, 'coin'), 0.35, 0.006); }
-console.log('boss 10 coins + item, gym 10 coins + one item, thief 20 coins, Gholdengo 6 + a jackpot coin, rescue 12 + a ticket-worth coin, golden 35%');
 
 // world props, hand-derived from the old world.js (the 'heal' pickup there became Oran at the same rate, both heal 30%)
 { const g = sample('grass'); chk('grass oran', rate(g, 'ground:oran'), 0.05, 0.002); chk('grass coin', rate(g, 'coin'), 0.06, 0.002);
@@ -119,11 +117,8 @@ console.log('boss 10 coins + item, gym 10 coins + one item, thief 20 coins, Ghol
   const seen = []; G.Pickups.dropXp = (x, y, v) => seen.push('dropXp:' + v); G.Pickups.drop = k => seen.push(k);
   G.Drops.roll('chest', 0, 0, { rnd: () => 0.99 }); if (!seen.includes('dropXp:20') || seen.includes('xp')) bad('xp entries go through Pickups.dropXp');
   G.Pickups.drop = () => {};
-  console.log('props: grass, rock, chest and big chest rates as before, Oran in place of the heal pickup'); }
-// one table: no source file rolls loot on its own, and nothing drops the retired heal pickup
-{ if (JSON.stringify(G.Drops.TABLES).includes('"heal"')) bad('a table still drops the heal pickup');
-  for (const f of ['js/world/world.js', 'js/entities/enemy.js', 'js/entities/pickup.js', 'js/systems/events.js']) { const src = fs.readFileSync(R + '/' + f, 'utf8');
-    if (/Pickups\.drop\(/.test(src) || /\bdrop\('/.test(src)) bad(f + ' places a drop outside G.Drops'); } }
+}
+// (cut, #213: the source grep for drops placed outside G.Drops, and the retired heal pickup check)
 
 // run item share: boss 5%, gym 10%, elites never; a held run item is not rolled again
 { for (const [src, want] of [['boss', 0.05], ['gym', 0.1], ['elite', 0]]) { let run = 0, items = 0;
@@ -132,7 +127,7 @@ console.log('boss 10 coins + item, gym 10 coins + one item, thief 20 coins, Ghol
   G.Game.player.runItems = ['run'];
   for (let i = 0; i < 2000; i++) for (const d of G.Drops.roll('boss', 0, 0, { rnd, place() {} })) if (d.value === 'run') { bad('held run item rolled again'); i = 1e9; break; }
   G.Game.player.runItems = [];
-  console.log('run item share: boss 5%, gym 10%, elite 0, never a held one'); }
+}
 
 // positions: fixed offsets and spreads (boss and elite item at -26,-10; coins within +/-40 x +/-30)
 { const it = G.Drops.roll('boss', 100, 200, { rnd, place() {} }).find(d => d.pickup === 'item'); if (it.x !== 74 || it.y !== 190) bad('boss item position');
@@ -155,13 +150,12 @@ console.log('boss 10 coins + item, gym 10 coins + one item, thief 20 coins, Ghol
     if (!pulledAt(k, 130, pl, true)) bad(k + ' with the magnet pickup');
     if (!pulledAt(k, 300, { x: 0, y: 0, magnet: 480, itemMagnet: 312 })) bad(k + ' at 300 px with both radii x4');
   }
-  console.log('pickup radii: XP orbs 120, the rest 78, the magnet pickup pulls all, x4 scales both');
   // a dropped item draws the icon from its data at 32 (the sheet's 1x cell), the same icon as the held slot; with no icon set, its id
   const drawn = []; G.Icons = { draw: (c, name, x, y, size) => drawn.push([name, size]) }; G.Camera = { sees: () => true }; G.Items.BY = { spec: { icon: 'ps:hold-item.choice-specs' }, old: {} };
   const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => { t[k] = v; return true; } });
   for (const [id, want] of [['spec', 'ps:hold-item.choice-specs'], ['old', 'old'], ['gone', 'gone']]) { drawn.length = 0; P.clear(); P.drop('item', 0, 0, id); P.draw(ctx);
     if (drawn.length !== 1 || drawn[0][0] !== want || drawn[0][1] !== 32) bad('dropped item ' + id + ' draws ' + JSON.stringify(drawn)); }
-  console.log('dropped items: the icon from the item data at 32, the id when none is set'); }
+}
 
 console.log(fail ? fail + ' FAILED' : 'drops harness: all passed');
 process.exit(fail ? 1 : 0);

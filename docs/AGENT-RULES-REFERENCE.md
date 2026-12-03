@@ -46,7 +46,7 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 
 ## Project hooks (.claude/hooks, registered in .claude/settings.json; all fail open)
 Every plan and every game-code or tools edit follows the coding-principles skill; the first such edit of a session is
-blocked until the skill has been loaded. Tests: docs/proposals/hooks-harness.js. Log: .claude/hooks/hook-log.txt
+blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev tooling, untested since #213)
 (shown by tools/catchup.js).
 - inject-rules.js adds the one relevant rule (table in rules.js) the first time a session edits a matching path.
 - style-guard.js blocks a write that adds an em-dash. heavy-read-guard.js blocks a whole-file read of the big files

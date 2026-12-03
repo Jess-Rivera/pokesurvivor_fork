@@ -2,6 +2,7 @@
 // Real js/systems/copies.js, js/data/species-traits.js and js/core/db.js with a fake localStorage. Expected values are hand-derived from
 // docs/proposals/pokebox-plan.md and pokeapi (Snorlax 2.1 m, 460 kg, Immunity / Thick Fat / Gluttony, 12.5% female), not read back from code output.
 // PB_COPIES=<file> / PB_DB=<file> run it against another copies.js or db.js (docs/proposals/pokebox-copies-mutate.js uses these).
+// #213: a clean run prints only the final line; the save byte sizes and the retired G.Copies.fill are no longer checked.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = (p, env) => vm.runInThisContext(fs.readFileSync((env && process.env[env]) || R + '/' + p, 'utf8'), { filename: p });
@@ -21,29 +22,25 @@ let seed = 12345; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294
 
 // 1. the plan's Snorlax, from its exact saved line
 const LINE = '{"u":"fzwqnksdToqcIV0Oj2obNA","d":143,"t":1793736000,"m":"w","n":11,"i":"47MFWJ","g":0,"x":142,"y":97,"a":2,"s":1,"e":[180,252,78,0,0,0],"k":"Mochi","h":120,"p":{"dmg":3,"hp":2},"f":1,"l":1}';
-{ if (LINE.length !== 190) bad('the plan says 190 bytes, the line has ' + LINE.length);
-  const c = C.read(JSON.parse(LINE), { trainerId: 'me' });
+{ const c = C.read(JSON.parse(LINE), { trainerId: 'me' });
   const WANT = { abilityName: 'Thick Fat', abilityHidden: false, natureName: 'Adamant', box: 0, pokemonUUID: '7f3c2a9e-4b1d-4e8a-9c21-5d0e8f6a1b34', speciesID: 143, form: 'base', originalTrainerID: 'me', nickname: 'Mochi', dateObtained: 1793736000000, obtainedMethod: 'wild', nature: 'adamant', natureUp: 1, natureDown: 3, gender: 'male', heightScale: 142, weightScale: 97, abilitySlot: 2, ability: 'thick-fat', isShiny: true, friendship: 120, startingMove: null, isFavorite: true, isLocked: true };
   for (const k in WANT) if (c[k] !== WANT[k]) bad('Snorlax ' + k + ' is ' + c[k]);
   if (!same(c.iv, [28, 31, 12, 5, 22, 9])) bad('Snorlax IVs in game stat order ' + c.iv);
   if (!same(c.ev, [180, 252, 78, 0, 0, 0])) bad('Snorlax EVs ' + c.ev);
   if (!same(c.upgrades, { dmg: 3, hp: 2 })) bad('Snorlax upgrades');
-  if (!near(c.heightM, 2.148, 0.001) || !near(c.weightKg, 438.0, 0.1)) bad('Snorlax size ' + c.heightM + ' m ' + c.weightKg + ' kg');
-  console.log('1 the plan\'s Snorlax reads back field by field, 190 bytes'); }
+  if (!near(c.heightM, 2.148, 0.001) || !near(c.weightKg, 438.0, 0.1)) bad('Snorlax size ' + c.heightM + ' m ' + c.weightKg + ' kg'); }
 
 // 2. the defaults a fresh copy leaves out
 { const c = C.read({ u: 'fzwqnksdToqcIV0Oj2obNA', d: 143, t: 1, m: 's', n: 1, i: 'AAAAAA', g: 2, x: 0, y: 255, a: 1 }, { trainerId: 'me' });
   if (c.form !== 'base' || c.nickname !== '' || c.isShiny || c.isFavorite || c.isLocked || c.startingMove !== null) bad('fresh defaults');
   if (!same(c.ev, [0, 0, 0, 0, 0, 0]) || !same(c.upgrades, {})) bad('fresh EVs and upgrades');
   if (c.friendship !== 70) bad('friendship starts at Snorlax base 70, got ' + c.friendship);
-  if (!near(c.heightM, 2.1 * 0.8, 1e-9) || !near(c.weightKg, 460 * 1.2, 1e-9)) bad('scale 0 is 80%, 255 is 120%');
-  console.log('2 defaults: friendship from the species, size 80% to 120%'); }
+  if (!near(c.heightM, 2.1 * 0.8, 1e-9) || !near(c.weightKg, 460 * 1.2, 1e-9)) bad('scale 0 is 80%, 255 is 120%'); }
 
 // 3. UUIDs
 { const seen = new Set();
   for (let i = 0; i < 20000; i++) { const id = C.uuid(); if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)) bad('not a v4 UUID ' + id); if (seen.has(id)) bad('repeat UUID');
-    seen.add(id); const s = C.shortId(id); if (s.length !== 22 || C.longId(s) !== id) bad('short form round trip ' + id); }
-  console.log('3 UUID v4, unique, 22 characters there and back'); }
+    seen.add(id); const s = C.shortId(id); if (s.length !== 22 || C.longId(s) !== id) bad('short form round trip ' + id); } }
 
 // 4. rolls, against the approved rates
 const N = 200000;
@@ -62,11 +59,9 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
   if (nats[0]) bad('nature id 0 does not exist');
   if (!near(sum / N, 127.5, 0.6) || lo < 0 || hi > 255) bad('scale mean ' + sum / N + ' range ' + lo + ' to ' + hi);
   if (!near(tails / N, 0.042, 0.004)) bad('about 4% outside 84% to 116%, got ' + tails / N);
-  for (const dex in T.SPECIES) { const a = T.SPECIES[dex][1]; for (let i = 0; i < 40; i++) { const f = C.read(C.roll({ dex: +dex, from: 'wild' }, rnd), {}); if (!f.ability || f.ability !== a[f.abilitySlot - 1]) bad(dex + ' rolled an ability it does not have'); } }
-  const fresh = JSON.stringify({ ...C.roll({ dex: 143, from: 'wild', at: 1793736000000 }, rnd), n: 11, x: 142, y: 97 }).length; if (fresh > 109) bad('a fresh copy is about 108 bytes, got ' + fresh);
-  console.log('4 rolls: 47.5 / 47.5 / 5, 95 / 5, 100; real gender ratios; even IVs and natures; bell scale; about 108 bytes'); }
+  for (const dex in T.SPECIES) { const a = T.SPECIES[dex][1]; for (let i = 0; i < 40; i++) { const f = C.read(C.roll({ dex: +dex, from: 'wild' }, rnd), {}); if (!f.ability || f.ability !== a[f.abilitySlot - 1]) bad(dex + ' rolled an ability it does not have'); } } }
 
-// 5. linkTeam (copies made directly here; the sources are section 12). fill is gone since step 3a-2.
+// 5. linkTeam (copies made directly here; the sources are section 12).
 { const s = { owned: { 143: {}, 25: {} }, shiny: { 25: {} }, box: [], team: [{ dex: 143, shiny: false }, { dex: 25, shiny: true }, null, null, null, null], trainerId: 'me' };
   C.add(s, { dex: 143, at: 1793736000000, from: 'wild' }, rnd);
   C.add(s, { dex: 25, at: 1000000, from: 'legend' }, rnd);
@@ -80,12 +75,10 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
   const ids = JSON.stringify(s.box), team = JSON.stringify(s.team);
   for (let i = 0; i < 3; i++) C.linkTeam(s);
   if (JSON.stringify(s.box) !== ids || JSON.stringify(s.team) !== team) bad('linkTeam run again changes nothing');
-  if (typeof C.fill !== 'undefined') bad('G.Copies.fill is gone (step 3a-2), or a sold copy comes back');
   s.team[1] = { dex: 25, shiny: false }; C.linkTeam(s); if (s.team[1].uid !== nm.pokemonUUID) bad('a slot the menu rewrote links again');
   s.team[1].uid = sh.pokemonUUID; C.linkTeam(s); if (s.team[1].uid !== nm.pokemonUUID) bad('a uid that does not fit the slot is replaced');
   s.team[1].uid = 'junk'; C.linkTeam(s); if (s.team[1].uid !== nm.pokemonUUID) bad('a junk uid is replaced');
-  s.team[2] = { dex: 150, shiny: false }; C.linkTeam(s); if (s.team[2].uid) bad('no copy, no uid');
-  console.log('5 copies keep their date and origin; team slots link and relink; no fill'); }
+  s.team[2] = { dex: 150, shiny: false }; C.linkTeam(s); if (s.team[2].uid) bad('no copy, no uid'); }
 
 // 6. clean: a hand-edited box
 { const good = JSON.parse(LINE);
@@ -100,8 +93,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
   if (!same(c.ev, [252, 252, 6, 0, 0, 0])) bad('EVs capped at 252 and 510 total ' + c.ev);
   if (c.nickname !== 'A name that is m' || c.friendship !== 255 || c.upgrades.dmg !== 77 || !c.isFavorite || c.isLocked) bad('nickname cut to 16 (3b-2 E1), friendship, upgrade level made whole (no upgrade data here; caps: upgrades-harness), flags ' + JSON.stringify(c));
   const m = C.read(s.box[2], {}); if (m.gender !== 'none') bad('a genderless species stays genderless'); if (m.abilitySlot !== 3 && !T.SPECIES[81][1][2]) bad('slot');
-  const x = { box: 'nope' }; C.clean(x); if (!same(x.box, [])) bad('a box that is not a list is emptied');
-  console.log('6 clean: bad records go, values clamp, a valid copy is untouched'); }
+  const x = { box: 'nope' }; C.clean(x); if (!same(x.box, [])) bad('a box that is not a list is emptied'); }
 
 // 6b. TMs learned for good (#149 149f, R2 and F7): one copy, by its UUID; absent reads as none; kept through a save round trip;
 // a retired move reads as its replacement (D-BUBBLE: Bubble became Water Gun), an unknown one is dropped, each move once
@@ -125,8 +117,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
   if (!same(C.read(old.box[0], {}).tmsLearned, ['water-gun', 'thunderbolt'])) bad('clean: retired replaced, unknown dropped, each once: ' + JSON.stringify(old.box[0].j));
   const none = { box: [{ ...JSON.parse(LINE), j: ['no-such-move'] }] }; C.clean(none);
   if ('j' in none.box[0]) bad('clean: a list left empty is removed');
-  G.Moves = was.Moves; G.MoveDefs = was.MoveDefs;
-  console.log('6b TMs learned: one copy, kept through a save, retired and unknown moves cleaned'); }
+  G.Moves = was.Moves; G.MoveDefs = was.MoveDefs; }
 
 // 7. real db.js: the clean save checkpoint, fresh saves, team links through commit and reload
 (async () => {
@@ -173,7 +164,6 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
   if (getj(BACK).coins !== 4242) bad('the first backup wins');
   // Guests: a new save, nothing written.
   const n = store.size; G.DB.playAsGuest(); G.DB.obtain(1, false, 'starter'); G.DB.commit(); if (G.DB.save.box.length !== 1 || store.size > n) bad('a guest has copies and writes nothing');
-  console.log('7 clean save checkpoint: backup, one notice, accounts kept; copies come only from obtain; a removed copy stays gone');
 
   // 8. display values, by hand from pokeapi
   { const hard = C.read({ u: 'fzwqnksdToqcIV0Oj2obNA', d: 143, t: 1, m: 'w', n: 1, i: 'AAAAAA', g: 0, x: 0, y: 0, a: 3 }, {});
@@ -193,8 +183,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     const first = C.read(b.box[0], b);
     if (C.move(b, first.pokemonUUID, 1) !== 'ok' || C.get(b, first.pokemonUUID).box !== 1 || C.inBox(b, 0) !== 499) bad('a move');
     if (C.move(b, c.pokemonUUID, 0) !== 'ok' || 'b' in b.box[b.box.length - 1]) bad('back to box 1 drops the field');
-    const j = { boxCount: 3, box: [{ u: 'AAAAAAAAAAAAAAAAAAAAAA', d: 143, t: 1, m: 'w', n: 1, i: 'AAAAAA', g: 0, x: 1, y: 1, a: 1, b: 9 }] }; C.clean(j); if (j.box[0].b !== 2) bad('a box past your count is clamped');
-    console.log('8 display labels and species view; 9 boxes: 500 each, overflow to the next, moves, clean'); }
+    const j = { boxCount: 3, box: [{ u: 'AAAAAAAAAAAAAAAAAAAAAA', d: 143, t: 1, m: 'w', n: 1, i: 'AAAAAA', g: 0, x: 1, y: 1, a: 1, b: 9 }] }; C.clean(j); if (j.box[0].b !== 2) bad('a box past your count is clamped'); }
 
   // 10. real normalizeTeam: copies on a team
   { const D2 = G.DB; D2.playAsGuest(); const t = D2.save; D2.grant(7, 'starter'); t.partner = 7; D2.normalizeTeam(t);
@@ -211,8 +200,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     t.team = [{ dex: 25, shiny: false }, { dex: 25, shiny: false }, null, null, null, null]; D2.normalizeTeam(t);
     if (t.team[0].uid !== pika || t.team[1] !== null) bad('a repeat with no copy of its own is emptied ' + JSON.stringify(t.team));
     t.partner = 7; t.team = [slot(2), slot(0), null, null, null, null]; D2.normalizeTeam(t);
-    if (t.team[0].uid !== ids[2] || t.team[1].uid !== ids[0]) bad('the chosen copy stays the lead ' + JSON.stringify(t.team));
-    console.log('10 teams: the same species many times, never one copy twice, the lead keeps its copy'); }
+    if (t.team[0].uid !== ids[2] || t.team[1].uid !== ids[0]) bad('the chosen copy stays the lead ' + JSON.stringify(t.team)); }
 
   // 11. buying boxes (step 3a-1). Prices from pokebox-plan "Rulings for step 3": Box 3 10,000, Box 4 25,000, Box 5 60,000, in order.
   { if (C.boxPrice(3) !== 10000 || C.boxPrice(4) !== 25000 || C.boxPrice(5) !== 60000) bad('box prices ' + [3, 4, 5].map(C.boxPrice));
@@ -239,8 +227,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     for (let i = 0; i < 1000; i++) C.add(f, { dex: 143, from: 'debug' }, rnd);
     C.buyBox(f);
     if (C.read(C.add(f, { dex: 143, from: 'debug' }, rnd), f).box !== 2 || C.inBox(f, 2) !== 1) bad('copy 1001 goes to the bought Box 3');
-    C.clean(f); if (f.boxCount !== 3 || f.box.length !== 1001) bad('clean keeps 3 boxes and every copy ' + f.boxCount + ' ' + f.box.length);
-    console.log('11 buying boxes: 10,000 / 25,000 / 60,000 in order, never a sixth, short coins change nothing, Box 3 is used'); }
+    C.clean(f); if (f.boxCount !== 3 || f.box.length !== 1001) bad('clean keeps 3 boxes and every copy ' + f.boxCount + ' ' + f.box.length); }
 
   // 12. G.DB.obtain, the one path every source uses (step 3a-2). Expected from the 3a-2 map, D1 to D7, by hand.
   { const D3 = G.DB; D3.playAsGuest(); const g = D3.save;
@@ -264,7 +251,6 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     r = D3.obtain(0, false, 'debug');
     if (r.uid !== null || g.box.length !== before) bad('a species with no data: a record, no copy, no crash');
     D3.grant(16, 'debug'); D3.normalizeTeam(g); if (copiesOf(16).length) bad('normalizeTeam makes no copy');
-    console.log('12 obtain: one copy every time, repeats too; a shiny is one copy; records keep their first date; methods kept');
 
     // 13. the top bar coins redraw on every save write while the bar shows (ride-along fix, D8)
     let calls = 0, hidden = false;
@@ -275,8 +261,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     hidden = false; G.UI = { refreshCoins: () => { throw new Error('bar not built'); } };
     try { D3.commit(); } catch (e) { bad('a redraw that throws never breaks a save'); }
     delete G.UI; try { D3.commit(); } catch (e) { bad('no G.UI, no redraw, no throw'); }
-    delete global.document;
-    console.log('13 top bar coins: redrawn on a save write when shown, not when hidden, never breaks a save'); }
+    delete global.document; }
 
   // 14. screens redraw on every save write (3a-2b, D2): G.DB.onSave. A signed-in save, so the write itself can be checked.
   put('ps.session', K); load('js/core/db.js', 'PB_DB'); await G.DB.ready();
@@ -292,8 +277,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     global.document = { getElementById: id => (id === 'topbar' ? { classList: { contains: k => k === 'hidden' } } : null) };
     log.length = 0; D4.commit(); if (log.join('') !== 'abxc') bad('listeners run while the top bar is hidden (each screen decides), got ' + log.join(''));
     delete global.document;
-    D4.playAsGuest(); log.length = 0; D4.commit(); if (log.join('') !== 'abxc') bad('a guest save write tells the screens too, got ' + log.join(''));
-    console.log('14 save listeners: once per write, in order, a failing one stops nothing, guests and a hidden bar included'); }
+    D4.playAsGuest(); log.length = 0; D4.commit(); if (log.join('') !== 'abxc') bad('a guest save write tells the screens too, got ' + log.join('')); }
 
   // 15. selling (3a-3). Prices from pokebox-plan "Rulings for step 3": 15 / 30 / 60 / 120 / 300 by the species' rarity, x3 shiny.
   { const RAR = { 10: 1, 25: 2, 4: 3, 143: 4, 150: 5, 7: 1 }, WANT = { 10: 15, 25: 30, 4: 60, 143: 120, 150: 300 };
@@ -320,8 +304,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     s.owned[7] = { at: 1, from: 'debug' }; const solo = mk(7);
     r = C.sell(s, solo); if (!r.ok || !r.last || r.coins !== 15 || !s.owned[7] || s.box.some(c => c.d === 7)) bad('the last copy sells, says last, the Pokedex keeps the species ' + JSON.stringify(r));
     const b2 = mk(10); C.move(s, b2, 1); const inB2 = C.inBox(s, 1), inB1 = C.inBox(s, 0);
-    C.sell(s, b2); if (C.inBox(s, 1) !== inB2 - 1 || C.inBox(s, 0) !== inB1) bad('a sale from Box 2 lowers Box 2 only');
-    console.log('15 selling: 15 / 30 / 60 / 120 / 300, x3 shiny; one copy, paid once; team, pending, locked refused; the last one keeps the Pokedex'); }
+    C.sell(s, b2); if (C.inBox(s, 1) !== inB2 - 1 || C.inBox(s, 0) !== inB1) bad('a sale from Box 2 lowers Box 2 only'); }
 
   // 16. a sale through the real save: commit, reload, the copy stays sold and the lead keeps its copy.
   put('ps.session', K); load('js/core/db.js', 'PB_DB'); await G.DB.ready();
@@ -332,8 +315,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     const lead = t.team[0].uid, r = C.sell(t, b), coins = t.coins; D5.commit(true);
     load('js/core/db.js', 'PB_DB'); await G.DB.ready(); const u = G.DB.save;
     if (!r.ok || lead !== a || C.get(u, b) || !C.get(u, a) || u.team[0].uid !== a || u.coins !== coins) bad('a sale survives a reload and the lead keeps its copy ' + JSON.stringify([r, u.team[0], u.coins, coins]));
-    if (C.sell(u, a).error !== 'team') bad('after a reload the lead still cannot be sold');
-    console.log('16 a sale survives a reload; the lead keeps its copy and stays unsellable'); }
+    if (C.sell(u, a).error !== 'team') bad('after a reload the lead still cannot be sold'); }
 
   // 17. full boxes (3a-4). 500 places per box; with none left, add saves nothing and obtain sells on arrival at the sell price.
   { const s = { coins: 0, boxCount: 2, box: [], owned: {}, shiny: {}, team: [null, null, null, null, null, null] };
@@ -352,8 +334,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     for (const [dex, sh, want] of [[10, false, 15], [25, false, 30], [4, false, 60], [143, false, 120], [150, false, 300], [150, true, 900], [10, true, 45]])
       if (C.priceFor(dex, sh) !== want) bad('priceFor ' + dex + (sh ? ' shiny' : '') + ' is ' + want + ', got ' + C.priceFor(dex, sh));
     const t = { coins: 0, boxCount: 2, box: [], owned: {}, shiny: {} }, u = C.read(C.add(t, { dex: 143, shiny: true, from: 'debug' }, rnd), t).pokemonUUID;
-    if (C.priceFor(143, true) !== C.sellPrice(t, u)) bad('priceFor matches the price of a real copy');
-    console.log('17 full boxes: 500 a box, 2,500 at most, a full set takes nothing; priceFor matches the sell price'); }
+    if (C.priceFor(143, true) !== C.sellPrice(t, u)) bad('priceFor matches the price of a real copy'); }
 
   // 18. obtain with full boxes: sold on arrival through the real db.js, the Pokedex still counts it, and a reload keeps it.
   put('ps.session', K); load('js/core/db.js', 'PB_DB'); await G.DB.ready();
@@ -371,8 +352,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     if (r.sold !== 15 || r.isNew || t.coins !== c0 + 915) bad('a repeat Caterpie with full boxes is sold for 15 ' + JSON.stringify(r));
     D6.commit(true);
     load('js/core/db.js', 'PB_DB'); await G.DB.ready(); const v = G.DB.save;
-    if (v.coins !== c0 + 915 || v.box.length !== n || !v.shiny[150]) bad('the sale on arrival survives a reload ' + JSON.stringify([v.coins, v.box.length, n]));
-    console.log('18 obtain with full boxes: sold on arrival for the sell price, the Pokedex counts it, a reload keeps it'); }
+    if (v.coins !== c0 + 915 || v.box.length !== n || !v.shiny[150]) bad('the sale on arrival survives a reload ' + JSON.stringify([v.coins, v.box.length, n])); }
 
   // 19. lock and favorite (3b-1, map D1 and D2). Compact form: l and f are 1 when on, the key is absent when off.
   { const s = { coins: 0, boxCount: 2, box: [], owned: {}, shiny: {}, team: [null, null, null, null, null, null] };
@@ -388,8 +368,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     C.setLocked(s, a, true);
     let r = C.sell(s, a); if (r.ok || r.error !== 'locked' || !C.get(s, a)) bad('a locked copy cannot be sold (D1) ' + JSON.stringify(r));
     if (C.move(s, a, 1) !== 'ok' || C.get(s, a).box !== 1 || !C.get(s, a).isLocked) bad('a locked copy still moves between boxes, still locked (D1)');
-    C.setFavorite(s, b, true); r = C.sell(s, b); if (!r.ok || r.coins !== 30) bad('a favorite can still be sold on its own (D2) ' + JSON.stringify(r));
-    console.log('19 lock and favorite: on writes 1, off removes the key; a locked copy cannot be sold but moves; a favorite still sells'); }
+    C.setFavorite(s, b, true); r = C.sell(s, b); if (!r.ok || r.coins !== 30) bad('a favorite can still be sold on its own (D2) ' + JSON.stringify(r)); }
 
   // 19b. both flags survive a commit and a reload through the real db.js.
   put('ps.session', K); load('js/core/db.js', 'PB_DB'); await G.DB.ready();
@@ -397,8 +376,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     if (!c) bad('section 19b needs a Caterpie copy on the tester save');
     else { C.setLocked(t, c.pokemonUUID, true); C.setFavorite(t, c.pokemonUUID, true); G.DB.commit(true);
       load('js/core/db.js', 'PB_DB'); await G.DB.ready(); const v = C.get(G.DB.save, c.pokemonUUID);
-      if (!v || !v.isLocked || !v.isFavorite) bad('lock and favorite survive a reload'); }
-    console.log('19b lock and favorite survive a commit and a reload'); }
+      if (!v || !v.isLocked || !v.isFavorite) bad('lock and favorite survive a reload'); } }
 
   // 20. nicknames (3b-2 D6, E1, E2). Expected strings worked out by hand from the rules: the font's Latin set only, no < > & " ' ` \ = { },
   //     no-break space to space, soft hyphen dropped, spaces squeezed and trimmed, 16 at most.
@@ -424,8 +402,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
       { u: 'EEEEEEEEEEEEEEEEEEEEEE', d: 25, t: 1, m: 'w', n: 1, i: 'AAAAAA', g: 0, x: 1, y: 1, a: 1, k: '\u202e\u200b' },
       { u: 'FFFFFFFFFFFFFFFFFFFFFF', d: 25, t: 1, m: 'w', n: 1, i: 'AAAAAA', g: 0, x: 1, y: 1, a: 1, k: 'Twelve chars' }] };
     C.clean(h);
-    if (h.box[0].k !== 'img onerrorx' || 'k' in h.box[1] || h.box[2].k !== 'Twelve chars') bad('clean() cleans a hand-edited save the same way, old names untouched ' + JSON.stringify(h.box.map(c => c.k)));
-    console.log('20 nicknames: the font set only, markup characters dropped, spaces squeezed, 16 max; setNickname and clean() share the rule'); }
+    if (h.box[0].k !== 'img onerrorx' || 'k' in h.box[1] || h.box[2].k !== 'Twelve chars') bad('clean() cleans a hand-edited save the same way, old names untouched ' + JSON.stringify(h.box.map(c => c.k))); }
 
   // 20b. a nickname survives a commit and a reload through the real db.js, cleaned on the way in.
   put('ps.session', K); load('js/core/db.js', 'PB_DB'); await G.DB.ready();
@@ -433,8 +410,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     if (!c) bad('section 20b needs a Caterpie copy on the tester save');
     else { C.setNickname(t, c.pokemonUUID, 'Wormy  McWormface'); G.DB.commit(true);
       load('js/core/db.js', 'PB_DB'); await G.DB.ready(); const v = C.get(G.DB.save, c.pokemonUUID);
-      if (!v || v.nickname !== 'Wormy McWormface') bad('a nickname survives a reload, got ' + (v && JSON.stringify(v.nickname))); }
-    console.log('20b a nickname survives a commit and a reload'); }
+      if (!v || v.nickname !== 'Wormy McWormface') bad('a nickname survives a reload, got ' + (v && JSON.stringify(v.nickname))); } }
 
   // 21. bulk sell and "Select repeats" (3b-3, map D10 to D12). Prices by hand: Caterpie 1 star 15, Pikachu 2 star 30.
   { const s = { coins: 0, boxCount: 2, box: [], owned: {}, shiny: {}, team: [null, null, null, null, null, null] };
@@ -469,8 +445,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
       const rec = id => q.box.find(c => C.longId(c.u) === id);
       want(C.repeatsIn(q, 0), [hiIv, plain], 'the copy with 4 EVs is kept over one with 31 in every IV (F9)');
       rec(hiIv).e = [0, 0, 4, 0, 0, 0]; want(C.repeatsIn(q, 0), [evd, plain], 'equal EVs (4 and 4): the better IVs are kept');
-      rec(hiIv).i = 'AAAAAA'; want(C.repeatsIn(q, 0), [evd, plain], 'equal EVs and IVs: the oldest is kept'); }
-    console.log('21 bulk sell: each once, team / pending / locked / favorite skipped; Select repeats keeps team, locked, favorite, most EVs, best IVs, oldest, per box, shinies apart'); }
+      rec(hiIv).i = 'AAAAAA'; want(C.repeatsIn(q, 0), [evd, plain], 'equal EVs and IVs: the oldest is kept'); } }
   console.log(fail ? fail + ' FAILED' : 'pokebox-copies harness: all passed');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('FAIL', e && e.stack); process.exit(1); });

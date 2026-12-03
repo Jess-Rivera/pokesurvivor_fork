@@ -16,7 +16,7 @@ const DEX_BY = { 1: { name: 'Normie', types: ['normal'] }, 2: { name: 'Flamer', 
 global.window = global; global.location = { search: '?dev' };
 let seed = 12345; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;   // deterministic Math.random
 Math.random = rnd;
-const base = { U: { TYPE_COLOR: tc, TYPE_NAME: tc, clamp: (v, a, b) => Math.max(a, Math.min(b, v)), rand: (a, b) => a + (b - a) * rnd(), pickN: a => a,
+const base = { U: { TYPE_COLOR: tc, TYPE_NAME: tc, clamp: (v, a, b) => Math.max(a, Math.min(b, v)), rand: (a, b) => a + (b - a) * Math.random(), pickN: a => a,
     norm: (x, y) => { const n = Math.hypot(x, y) || 1; return [x / n, y / n]; } },
   DEX_BY, DEX: [], Sprites: { Animator: class { update() { } loop() { } play() { } busy() { return false; } }, bodyRadius: () => 10, bodyHeight: () => 20, hovers: () => false } };
 global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
@@ -39,14 +39,13 @@ const tickN = (h, secs, dt = 0.05) => { for (let i = 0; i < Math.round(secs / dt
 // 1. table
 if (!(CT.paralysis.dur === 10 && CT.freeze.dur === 2 && CT.sleep.dur[0] === 2 && CT.sleep.dur[1] === 6 && CT.confusion.dur[1] === 8 && CT.trap.dur === 8)) bad('CONTROL table values');
 if (!(St.STRONG.cut === 0.25 && St.STRONG.window === 10 && CT.freeze.window === 4)) bad('STRONG / window values');
-console.log('1 CONTROL table: paralysis 10 s, freeze 2 s (+4 s window), sleep 2-6 s, confusion 2-8 s, trap 8 s swap lock (player only, slice E1); strong cut x0.25, 10 s window');
 
 // 2. immunities
 { const out = {};
   out.elec = St.apply(mk(3), 'paralysis'); out.ice = St.apply(mk(4), 'freeze'); out.ghost = St.apply(mkp(['ghost']), 'trap');
   if (out.elec !== 'immune' || out.ice !== 'immune' || out.ghost !== 'immune') bad('immunities ' + JSON.stringify(out));
   if (St.apply(mk(3), 'freeze') !== 'ok' || St.apply(mk(4), 'paralysis') !== 'ok' || St.apply(mk(5), 'paralysis') !== 'ok') bad('non-immune types must take it');
-  console.log('2 immunities: Electric vs paralysis, Ice vs freeze, Ghost vs trap; others take them', JSON.stringify(out)); }
+}
 
 // 3. one major status at a time, through the real Enemy methods
 { const e = mk(); e.applyBurn(1); if (e.applyStatus('paralysis') !== 'blocked' || e.stMajor) bad('paralysis over burn must be blocked');
@@ -56,7 +55,7 @@ console.log('1 CONTROL table: paralysis 10 s, freeze 2 s (+4 s window), sleep 2-
   const f = mk(); f.applyStatus('freeze'); if (f.applyStatus('paralysis') !== 'blocked') bad('paralysis over freeze');
   const c = mk(); c.applyBurn(1); c.applyStatus('confusion'); const cp = mkp(); St.applyDot(cp, 'burn'); St.apply(cp, 'trap'); if (!c.stCnf || !cp.stTrap) bad('confusion and trap are not major: they ride on top of burn'); if (c.applyStatus('trap') !== 'ok' || !c.stTrap) bad('trap on an enemy is a root that rides on top of burn (move schema slice 4a)');
   const t = mk(); t.applyPoison(1); t.applyPoison(2); if (t.poison !== 2) bad('poison -> toxic upgrade must still work');
-  console.log('3 one major at a time: burn / poison / paralysis / sleep / freeze exclude each other; confusion and trap stack on top; poison -> toxic still upgrades'); }
+}
 
 // 4. paralysis: x0.5 speed, 10 s, refreshes, fizzle 25%
 { const e = mk(); e.applyStatus('paralysis'); if (!near(St.speedMul(e), 0.5)) bad('paralysis speed');
@@ -64,37 +63,41 @@ console.log('1 CONTROL table: paralysis 10 s, freeze 2 s (+4 s window), sleep 2-
   e.applyStatus('paralysis'); tickN(e, 6); e.applyStatus('paralysis'); tickN(e, 6); if (!e.stMajor) bad('re-hit should refresh paralysis');
   const q = mk(); q.applyStatus('paralysis'); let f = 0; const N = 40000; for (let i = 0; i < N; i++) if (St.fizzle(q)) f++;
   if (Math.abs(f / N - 0.25) > 0.01) bad('paralysis fizzle ' + f / N);
-  console.log('4 paralysis: speed x0.5, ends at 10 s, a re-hit refreshes it, fizzle rate', (f / N).toFixed(3)); }
+}
 
 // 5. freeze: wild 2 s then 4 s window; sleep 2-6 s; neither extends
 { const e = mk(); e.applyStatus('freeze'); if (!St.stunned(e)) bad('frozen must be stunned');
   e.applyStatus('freeze'); tickN(e, 1.9); if (!e.stMajor) bad('freeze ended early'); tickN(e, 0.2); if (e.stMajor) bad('freeze outlasted 2 s (re-apply must not extend)');
   if (e.applyStatus('freeze') !== 'window') bad('no 4 s refreeze window'); tickN(e, 3.8); if (e.applyStatus('freeze') !== 'window') bad('window ended early');
   tickN(e, 0.3); if (e.applyStatus('freeze') !== 'ok') bad('window did not end at 4 s');
-  const ds = []; for (let i = 0; i < 200; i++) { const s = mk(); s.applyStatus('sleep'); ds.push(s.stMajor.t); }
-  if (Math.min(...ds) < 2 - 1e-9 || Math.max(...ds) > 6 + 1e-9) bad('sleep range ' + Math.min(...ds) + '-' + Math.max(...ds));
+  // sleep length with the roll fixed low, then high (G.U.rand reads Math.random): exactly the ends of CONTROL.sleep.dur
+  const r0 = Math.random, sleepAt = v => { const s = mk(); Math.random = () => v; s.applyStatus('sleep'); Math.random = r0; return s.stMajor.t; };
+  const [sLo, sHi] = CT.sleep.dur, dLo = sleepAt(0), dHi = sleepAt(1 - 1e-9);
+  if (!near(dLo, sLo) || !near(dHi, sHi)) bad('sleep length at the lowest and highest roll: ' + dLo + ', ' + dHi + ' want ' + sLo + ', ' + sHi);
   const w = mk(); w.applyStatus('sleep'); w.stMajor.t = 0.1; tickN(w, 0.2); if (w.applyStatus('sleep') !== 'ok') bad('wild sleep has no window');
-  console.log('5 freeze: 2 s then a 4 s window, never extended; sleep', Math.min(...ds).toFixed(2) + '-' + Math.max(...ds).toFixed(2), 's, no window'); }
+}
 
 // 6. strong hosts: freeze / sleep at 25% then a 10 s window; paralysis, trap, confusion at full strength
 { for (const tag of ['boss', 'strongStatus', 'gym']) { // strongStatus: the rule G.Elite turns on (elite-class-harness pins that)
     const b = mk(1, 1e6, { [tag]: true });
     b.applyStatus('freeze'); if (!near(b.stMajor.t, 0.5)) bad(tag + ' freeze ' + b.stMajor.t);
-    tickN(b, 0.6); if (b.stMajor) bad(tag + ' freeze did not end'); if (b.applyStatus('freeze') !== 'window' || b.applyStatus('sleep') !== 'ok') { /* sleep has its own window */ }
+    tickN(b, 0.6); if (b.stMajor) bad(tag + ' freeze did not end');
+    const again = b.applyStatus('freeze'); if (again !== 'window') bad(tag + ' freeze right after the cut freeze: ' + again + ' want window');
+    const other = b.applyStatus('sleep'); if (other !== 'ok') bad(tag + ' sleep right after the cut freeze: ' + other + ' want ok (sleep has its own window)');
     const s = mk(1, 1e6, { [tag]: true }); s.applyStatus('sleep'); if (s.stMajor.t > 1.5 + 1e-9 || s.stMajor.t < 0.5 - 1e-9) bad(tag + ' sleep ' + s.stMajor.t);
     s.stMajor.t = 0.05; tickN(s, 0.1); if (s.applyStatus('sleep') !== 'window') bad(tag + ' no sleep window');
     tickN(s, 9.8); if (s.applyStatus('sleep') !== 'window') bad(tag + ' window ended before 10 s'); tickN(s, 0.3); if (s.applyStatus('sleep') !== 'ok') bad(tag + ' window did not end at 10 s');
     const f = mk(1, 1e6, { [tag]: true }); f.applyStatus('paralysis'); if (!near(f.stMajor.t, 10)) bad(tag + ' paralysis must be full strength');
     f.applyStatus('confusion'); if (!f.stCnf) bad(tag + ' confusion'); }
   const p = mkp(); St.apply(p, 'freeze'); if (!near(p.stMajor.t, 2)) bad('player freeze (full timer, slice E1) ' + p.stMajor.t);
-  console.log('6 boss / elite / gym / player: freeze 0.5 s, sleep 0.5-1.5 s, then a 10 s window; paralysis 10 s and confusion full; the player now gets FULL timers (freeze 2 s)'); }
+}
 
 // 7. thaw: a Fire hit ends freeze, but not the instant it froze
 { const e = mk(); e.applyStatus('freeze'); St.onHit(e, 'fire'); if (!e.stMajor) bad('thawed in the same instant');
   St.onHit(e, 'water'); tickN(e, 0.3); if (!e.stMajor) bad('a non-fire hit must not thaw'); St.onHit(e, 'fire'); if (e.stMajor) bad('a fire hit did not thaw');
   const s = mk(); s.applyStatus('sleep'); tickN(s, 0.3); St.onHit(s, 'fire'); if (!s.stMajor) bad('fire must not wake a sleeper (damage never wakes)');
   const d = mk(1, 1000); d.applyStatus('sleep'); d.stMajor.t = 5; d.hp -= 200; if (!d.stMajor) bad('damage woke the sleeper');
-  console.log('7 thaw: Fire after 0.2 s ends freeze; same-instant, other types and sleepers are left alone'); }
+}
 
 // 8. trap (slice E1): on the player no damage, no slow; a swap lock that runs out. On an enemy (move schema slice 4a): a 2 s root.
 { const e = mk(1, 1600); if (e.applyStatus('trap') !== 'ok' || !near(e.stTrap.t, 2) || St.speedMul(e) !== 0) bad('an enemy trap is a 2 s root');
@@ -102,13 +105,14 @@ console.log('1 CONTROL table: paralysis 10 s, freeze 2 s (+4 s window), sleep 2-
   const p = mkp(['normal'], 1600); if (St.apply(p, 'trap') !== 'ok' || !St.swapLocked(p)) bad('player trap should lock swaps');
   if (!near(St.speedMul(p), 1)) bad('trap must not slow'); tickN(p, 7.9); if (!St.swapLocked(p)) bad('trap ended early'); tickN(p, 0.3);
   if (St.swapLocked(p) || p.taken.length) bad('trap should end after 8 s with no damage');
-  console.log('8 trap: an enemy is rooted for 2 s, the player gets an 8 s swap lock, no damage, no slow'); }
+}
 
-// 10. real Enemy.update: a frozen / asleep enemy stands still and takes knockback decay only
-{ for (const k of ['freeze', 'sleep']) { const e = mk(); e.x = 100; e.y = 100; e.applyStatus(k); e.stMajor.t = 1.5; const x0 = e.x, y0 = e.y; run(e, 1.0);
-    if (e.x !== x0 || e.y !== y0) bad(k + ' enemy moved while stunned: ' + e.x + ',' + e.y); }
-  const e = mk(); e.x = 100; e.y = 100; run(e, 1); const moved = Math.hypot(e.x - 100, e.y - 100);
-  console.log('10 Enemy.update: frozen and asleep enemies do not move', moved ? '' : '(movement is stubbed here)'); }
+// 10. real Enemy.update: a frozen / asleep enemy does not walk (the player is down and to the right, so a step would change y);
+// it only slides on the knockback it already had, decayed by G.Enemy.KNOCK_DECAY ^ dt each frame (worked out here frame by frame)
+{ const dt = 0.05, secs = 1.0, kick = 100, D = Enemy.KNOCK_DECAY;
+  for (const k of ['freeze', 'sleep']) { const e = mk(); e.x = 100; e.y = 100; e.kx = kick; e.ky = 0; e.applyStatus(k); e.stMajor.t = 1.5; run(e, secs, dt);
+    let wantX = 100, kx = kick; for (let i = 0; i < Math.round(secs / dt); i++) { wantX += kx * dt; kx *= Math.pow(D, dt); }
+    if (!(D > 0 && D < 1) || !near(e.x, wantX) || e.y !== 100 || !near(e.kx, kx)) bad(k + ' enemy while stunned: at ' + e.x + ', ' + e.y + ' kx ' + e.kx + ', want ' + wantX + ', 100 kx ' + kx + ' (decay ' + D + ')'); } }
 
 // 13. the player as a host: the DoT path and its numbers match the enemies'
 { const p = mkp(['normal'], 1600); if (St.applyDot(p, 'burn') !== 'ok') bad('player burn'); tickN(p, 10);
@@ -118,16 +122,22 @@ console.log('1 CONTROL table: paralysis 10 s, freeze 2 s (+4 s window), sleep 2-
   const f = mkp(['fire']); if (St.applyDot(f, 'burn') !== 'immune') bad('fire-type player must be immune to burn'); const s = mkp(['steel']); if (St.applyDot(s, 'toxic') !== 'immune') bad('steel-type player vs toxic');
   const b = mkp(); St.apply(b, 'paralysis'); if (St.applyDot(b, 'burn') !== 'blocked') bad('burn over paralysis on the player');
   const l = St.list(b); if (!l.length || l[0].k !== 'paralysis' || !(l[0].t > 9)) bad('HUD list ' + JSON.stringify(l));
-  console.log('13 player host: burn 4 x 1/16, poison 4 x 1/8, toxic 8 turns N/16; Fire vs burn and Steel vs toxic immune; one major rule holds; HUD list', JSON.stringify(l.map(x => x.k))); }
+}
 
-// 14. stun-lock guard on the player (slice E1: full timers, no Shake off here, 2.5 s grace after any hard CC): freeze + sleep chained stay under ~60% of the time
-{ const p = mkp(); let stunned = 0; const dt = 0.05, T = 60;
-  for (let i = 0; i < T / dt; i++) { St.apply(p, 'freeze'); St.apply(p, 'sleep'); St.tick(p, dt); if (St.stunned(p)) stunned += dt; }
-  if (stunned > T * 0.62) bad('player stun-lock: ' + stunned.toFixed(1) + ' s of ' + T);   // freeze and sleep each have their own window: at most ~2 s in 10.5
-  console.log('14 stun-lock guard: freeze + sleep reapplied every frame for 60 s stun the player', stunned.toFixed(1), 's in total (about half at worst, with no Shake off; without the 2.5 s grace it would be 60 s)'); }
+// 14. stun-lock guard on the player (slice E1: full timers, no Shake off here, the GRACE after any hard CC). Freeze and sleep are
+// reapplied every frame, with every sleep rolled at its longest. The worst cycle, from the game's own constants: a freeze, the grace,
+// a sleep (the freeze window holds the next freeze back), the grace. The run lasts whole cycles, so the stunned time may be at most
+// the cycle's stunned share of it, plus one frame of slack.
+{ const p = mkp(), dt = 0.05, F = CT.freeze.dur, S = CT.sleep.dur[1], cycle = F + S + 2 * St.GRACE, T = 4 * cycle;
+  let stunned = 0, starts = 0, was = false;
+  const r0 = Math.random; Math.random = () => 1 - 1e-9;
+  for (let i = 0; i < Math.round(T / dt); i++) { St.apply(p, 'freeze'); St.apply(p, 'sleep'); St.tick(p, dt); const now = St.stunned(p); if (now) stunned += dt; if (now && !was) starts++; was = now; }
+  Math.random = r0;
+  const allowed = (T * (F + S)) / cycle + dt;
+  if (!starts || stunned > allowed) bad('player stun-lock: ' + stunned.toFixed(2) + ' s stunned of ' + T.toFixed(1) + ' (' + starts + ' hard CCs landed), want at least 1 CC and at most ' + allowed.toFixed(2) + ' s'); }
 
 // 15. clear
-{ const e = mk(); e.applyStatus('freeze'); e.applyStatus('trap'); e.applyStatus('confusion'); St.clear(e); if (e.stMajor || e.stCnf || e.stTrap || e.stWin) bad('clear'); console.log('15 clear: resets every field'); }
+{ const e = mk(); e.applyStatus('freeze'); e.applyStatus('trap'); e.applyStatus('confusion'); St.clear(e); if (e.stMajor || e.stCnf || e.stTrap || e.stWin) bad('clear'); }
 
-console.log(fail ? ('\n' + fail + ' FAILURES') : '\nALL PASS');
+console.log(fail ? fail + ' FAILURES' : 'ALL PASS');
 process.exit(fail ? 1 : 0);

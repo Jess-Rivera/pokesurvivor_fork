@@ -1,9 +1,9 @@
-// #43 step A: the movement trace (Node only). Usage from the repo root:
-//   node docs/proposals/player-move-trace-harness.js             replay every scenario against the recorded trace
-//   PM_RECORD=1 node docs/proposals/player-move-trace-harness.js record the trace from the code as it is (before the split)
+// #43 step A: the movement scenarios (Node only). Usage from the repo root:
+//   node docs/proposals/player-move-trace-harness.js
 // Issue #43 (movement split: the Body accepts, the SimPass moves) and decision 2026-11-09-43-movement-split-opening. Written at the
-// slice's start as its end-goal test (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"), recorded on the code before any
-// game edit. Step A is behavior-neutral, so every scenario must replay frame for frame after the split.
+// slice's start as its end-goal test (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"). #213: the golden recorded-trace
+// replay and its record mode are cut (a recorded trace turns red on every retune); each scenario is checked against the hand facts
+// it claims (the sanity block below), and the step B block checks a leader's frame live.
 // Two Player entities run every scenario on a scripted controller:
 //   you    a real G.HumanPlayer (Bulbasaur), stepped in game.js order (slot keys, body, slot lock, G.MoveRoute.tick)
 //   leader Misty's lead (loop 1) in a real gym fight, stepped as the game steps it (G.EnemyMgr.update, then G.GymArena.update);
@@ -15,8 +15,6 @@ const fs = require('fs'),
   vm = require('vm'),
   path = require('path');
 const R = path.resolve(__dirname, '..', '..');
-const RECORD = !!process.env.PM_RECORD;
-const TRACE = path.join(__dirname, 'player-move-trace.json');
 const load = (p) => vm.runInThisContext(fs.readFileSync(process.env[OVERRIDE[p]] || path.join(R, p), 'utf8'), { filename: p });
 const noop = new Proxy(function () {}, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 global.window = global;
@@ -147,7 +145,7 @@ try {
 } catch (e) {
   /* it reads the DOM at the end; G.U is set before that */
 }
-// dev.html order. A file the split adds is listed in OPTIONAL and loads only when it exists, so the record run works on the code before.
+// dev.html order. A file listed in OPTIONAL loads only when it exists.
 const FILES = ['js/core/stats.js', 'js/data/pokedex.js', 'js/data/types.js', 'js/data/enemy-classes.js', 'js/data/enemies.js', 'js/systems/status.js', 'js/systems/stages.js', 'js/entities/enemy.js', 'js/entities/elite.js', 'js/entities/player.js', 'js/entities/player-sim-pass.js', 'js/entities/gym-leader.js', 'js/core/simbus.js', 'js/systems/move-geom.js', 'js/data/move-attributes.js', 'js/data/moves-generated.js', 'js/data/move-overrides.js', 'js/data/move-handler.js', 'js/data/move-resolver.js', 'js/data/moves.js', 'js/systems/team-cards.js', 'js/systems/team.js', 'js/systems/move-sim.js', 'js/systems/move-route.js', 'js/systems/move-effects.js', 'js/data/gyms.js', 'js/entities/boss-ai.js', 'js/systems/leader-memory.js', 'js/systems/leader-info.js', 'js/systems/leader-belief.js', 'js/systems/leader-planner.js', 'js/data/leader-ai-settings.js', 'js/entities/leader-ai.js', 'js/systems/combat.js', 'js/systems/gym.js', 'js/systems/gym-arena.js'];
 const OPTIONAL = ['js/entities/player-sim-pass.js'];
 for (const p of FILES) {
@@ -159,11 +157,8 @@ for (const p of FILES) {
     process.exit(1);
   }
 }
-// the AI player's own decisions off (as leader-ai-harness trace5): the trace is about the body, not the AI's choices.
-// Re-recorded on #51 (2026-11-09, decision 2026-11-09-51-opening-stance-traces-and-set-trigger): the planner replaced the old slot
-// choice and stance clock, so the leader rows changed for two named reasons only: the old stance setup's random draws are gone (the
-// seeded rolls after it shift: daze, confusion, the flinch hold), and with the planner off she keeps her first slot (the old slot
-// choice pressed others). Your rows are unchanged.
+// the AI player's own decisions off (as leader-ai-harness trace5): the scenarios are about the body, not the AI's choices.
+// #51: the planner is off too, so she keeps her first slot.
 Object.assign(G.LeaderAI.off, { planner: true, swaps: true, dodges: true, confidence: true, triggers: true, memory: true }); // #51: the planner too
 
 let fail = 0,
@@ -394,19 +389,10 @@ for (const who of Object.keys(HOSTS)) {
 }
 
 // ---------------- #43 step B: a leader's frame runs in your order ----------------
-// Decision 2026-11-09-42-one-swap-clock-and-one-swap-point. Yours, read from js/game.js (the slot keys in handleKeys, before update):
-// the swap point (handleSwap), the shake, the body, the slot hold, your sim pass. A leader's frame is logged live and must run the same
-// steps in the same order, after its Decider. The step B checks run only once the steps exist (the record run is on the old code).
+// Decision 2026-11-09-42-one-swap-clock-and-one-swap-point. Your frame: the slot keys, the swap point, the shake, the body, the slot
+// hold, your sim pass. A leader's frame is logged live and must run the same steps in the same order, after its Decider. The step B
+// checks run only once the steps exist.
 if (G.PlayerEntity.prototype.tickSlotLock && G.GymArena.swapStep) {
-  const g = fs.readFileSync(process.env.PM_GAME || path.join(R, 'js/game.js'), 'utf8'),
-    u0 = g.indexOf('  function update(dt) {'),
-    upd = g.slice(u0, g.indexOf('\n  function ', u0 + 10)),
-    yours = [];
-  for (const k of ['handleSwap();', 'pl.shakeStep(dt);', 'pl.update(dt);', 'pl.tickSlotLock(dt);', 'G.MoveRoute.tick(dt, pl, time);'])
-    yours.push(upd.indexOf(k, yours.length ? yours[yours.length - 1] : 0)); // each after the last (the death beat runs its own pl.update first)
-  ok(yours.every((i, k) => i > 0 && (k === 0 || i > yours[k - 1])), 'game.js: your frame runs swap, shake, body, slot hold, sim pass in that order (' + yours.join(' ') + ')');
-  ok(g.indexOf('pl.takeSlotInput();') > 0 && g.indexOf('pl.takeSlotInput();') < u0, 'game.js: your slot keys are read before your frame (handleKeys)');
-
   const log = [],
     PE = G.PlayerEntity.prototype,
     wrap = (obj, k, tag) => {
@@ -471,27 +457,5 @@ if (G.PlayerEntity.prototype.tickSlotLock && G.GymArena.swapStep) {
   }
 }
 
-if (RECORD) {
-  const out = {};
-  for (const k of Object.keys(got)) out[k] = { rows: got[k].rows, casts: got[k].casts };
-  fs.writeFileSync(TRACE, JSON.stringify(out) + '\n');
-  console.log('recorded ' + Object.keys(out).length + ' scenarios to ' + path.relative(R, TRACE));
-} else {
-  const want = JSON.parse(fs.readFileSync(TRACE, 'utf8'));
-  ok(Object.keys(want).join() === Object.keys(got).join(), 'the same scenarios as the recording');
-  for (const k of Object.keys(want)) {
-    const a = want[k],
-      b = got[k];
-    if (!b) continue;
-    let first = -1;
-    for (let i = 0; i < Math.max(a.rows.length, b.rows.length); i++)
-      if (JSON.stringify(a.rows[i]) !== JSON.stringify(b.rows[i])) {
-        first = i;
-        break;
-      }
-    ok(first < 0, k + ': every frame as recorded' + (first < 0 ? '' : ' (first difference at frame ' + first + ': want ' + JSON.stringify(a.rows[first]) + ', got ' + JSON.stringify(b.rows[first]) + ')'));
-    ok(JSON.stringify(a.casts) === JSON.stringify(b.casts), k + ': the casts as recorded (' + a.casts.length + ' want, ' + b.casts.length + ' got)');
-  }
-}
 console.log('player-move-trace: ' + (fail ? fail + ' FAILED of ' + n : 'all ' + n + ' passed'));
 if (fail) process.exit(1);

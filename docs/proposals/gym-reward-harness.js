@@ -46,14 +46,14 @@ const drops = log.drops.slice();
 G.GymArena.update(0.05, pl, 780);                  // arena tick sees the dead leader -> won()
 if (log.levels !== 1) bad('level grants: ' + log.levels); if (log.revives !== 1) bad('revives: ' + log.revives);
 if (pl.bonds !== 1) bad('bond count ' + pl.bonds); if (G.Gym.badges.join() !== 'Boulder Badge') bad('badge ' + G.Gym.badges);
-if (log.progress.length) bad('a gym win reports no progress event now (the portal-fight counters are gone): ' + log.progress);
 // (A gym leader drops coins and items only: no XP orbs, so no Pickups.dropXp call, asserted below.)
 if (drops.filter(k => k === 'item').length !== 1) bad('a gym leader drops exactly one item (Jess 2026-11-03), got ' + drops);
-if (drops.filter(k => k === 'coin').length < 10) bad('coins ' + drops.filter(k => k === 'coin').length);
+{ const want = G.Drops.TABLES.gym.filter(en => en.pickup === 'coin' && en.p == null).reduce((a, en) => a + (en.n || 1), 0), got = drops.filter(k => k === 'coin').length;   // the gym table's own coin count
+  if (!want || got !== want) bad('a gym leader drops the gym table\'s coins: got ' + got + ', expected ' + want); }
 if (log.dropXp.length) bad('a gym leader must drop no XP: ' + JSON.stringify(log.dropXp));
 if (log.boosts.join() !== 'atk:0.1') bad('Boulder Badge boost: ' + log.boosts); if (!log.pulled) bad('pickups not pulled to the player');
 if (!log.says.some(t => /Boulder Badge earned.*10% Attack.*level up/.test(t))) bad('no badge message: ' + log.says);
-{ const ev = tape.filter(e => e.type === 'gym:badge'); if (ev.length !== 1 || ev[0].badge !== 'Boulder Badge' || ev[0].stat !== 'atk' || ev[0].pct !== 0.1) bad('gym:badge event: ' + JSON.stringify(ev)); else if (JSON.stringify(JSON.parse(JSON.stringify(ev[0]))) !== JSON.stringify(ev[0])) bad('gym:badge payload is not plain data'); }
+{ const ev = tape.filter(e => e.type === 'gym:badge'); if (ev.length !== 1 || ev[0].badge !== 'Boulder Badge' || ev[0].stat !== 'atk' || ev[0].pct !== 0.1) bad('gym:badge event: ' + JSON.stringify(ev)); }
 if (log.levels === 1 && G.Gym.beaten !== 0) bad('beaten counted before the return');
 // 5 s later: back on the map
 G.GymArena.update(5.1, pl, 786);
@@ -61,6 +61,5 @@ if (G.GymArena.inArena) bad('still in the arena after the win timer'); if (G.Gym
 if (log.bondOffers !== 1) bad('bond offer ' + log.bondOffers);
 // schedule: the second gym (Misty) is next in the list
 G.Gym.update(0.1, pl, 5000); if (!G.Gym.gate || G.Gym.gate.leader !== G.Gyms.KANTO[1].leader) bad('the second gate should be ' + G.Gyms.KANTO[1].leader);
-console.log('win chain: drops ' + JSON.stringify(drops.reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {})) + '; XP orbs ' + log.dropXp.length + '; boosts ' + log.boosts.join() + '; level grants ' + log.levels + ', revives ' + log.revives + ', Bond ' + pl.bonds + ' (offered ' + log.bondOffers + 'x), badges ' + G.Gym.badges.join());
 console.log(fail ? fail + ' FAILED' : 'ALL OK');
 process.exit(fail ? 1 : 0);

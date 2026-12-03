@@ -96,11 +96,5 @@ ok(hasRate && speeds.every((b) => rate(b) > S.DODGE_RATE_MIN - 1e-12 && rate(b) 
   ok(waiting.dodges.cd[0] === D.cd, '5: charges still wait while a dodge runs');
 }
 
-// 6. Enemies: a wild enemy's walking speed comes from the same movement function.
-{
-  const text = fs.readFileSync(R + '/js/data/enemies.js', 'utf8');
-  ok(/spd:\s*G\.Stats\.speedToPx\(/.test(text), '6: wild enemy speed reads G.Stats.speedToPx');
-}
-
 console.log(fail ? 'speed-band-harness: ' + fail + ' of ' + n + ' FAILED' : 'speed-band-harness: all ' + n + ' passed');
 process.exit(fail ? 1 : 0);

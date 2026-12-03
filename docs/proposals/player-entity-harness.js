@@ -1,7 +1,8 @@
 // G.PlayerEntity and G.HumanPlayer offline checks (Node only), entity model slice 3. Usage from the repo root:
 //   node docs/proposals/player-entity-harness.js
-// Under test: js/entities/player.js (the base class, the human subclass, the IDLE and KEYBOARD controllers) and, as text, the
-// controller reads in js/game.js, the NEED entry in js/main.js and the 14 isPlayer sites (js/systems/status.js, move-effects.js; the 14th is slice 4a's target routing).
+// Under test: js/entities/player.js (the base class, the human subclass, the IDLE and KEYBOARD controllers) and
+// js/entities/player-sim-pass.js (the movement steps). #213: the source-text checks (class layout, game.js controller reads, the NEED
+// entry, the isPlayer site counts) and the co-op follow check are cut; what is left runs the entities.
 // Plan: docs/proposals/host-model-plan.md slice 3; map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 3 - PlayerEntity and HumanPlayer.txt.
 // Real util.js and stats.js; the engine around the entity is stubbed, and the input, camera and sound stubs record every call.
 // Expected values are worked out by hand (DODGE 150 px in 0.5 s, Medium Fast XP 3L^2 + 3L + 1, the pre-slice field values),
@@ -12,11 +13,6 @@ const fs = require('fs'),
 const R = path.resolve(__dirname, '..', '..');
 const SRC = {
   'js/entities/player.js': 'PE3_PLAYER',
-  'js/game.js': 'PE3_GAME',
-  'js/main.js': 'PE3_MAIN',
-  'js/systems/status.js': 'PE3_STATUS',
-  'js/systems/move-effects.js': 'PE3_FX',
-  'js/systems/team.js': 'PE3_TEAM', // LEADER-AI slice 1: the swap input is read by G.Team.requested
   'js/entities/player-sim-pass.js': 'PE3_SIMPASS', // #43: the movement steps
 };
 const read = (p) => fs.readFileSync(process.env[SRC[p]] || path.join(R, p), 'utf8');
@@ -113,32 +109,15 @@ const script = (o = {}) =>
 const PE = G.PlayerEntity,
   HP = G.HumanPlayer;
 
-// 1. structure
-ok(typeof PE === 'function' && typeof HP === 'function', 'G.PlayerEntity and G.HumanPlayer exist');
-ok(G.Player === HP, 'G.Player names the human class');
-ok(Object.getPrototypeOf(HP.prototype) === PE.prototype, 'HumanPlayer extends PlayerEntity');
+// 1. the class constants (#213: the class, prototype and method-list layout checks are cut). The rule values are read, not pinned:
+// each is set and the human sees the same one; xpFor is the XP formula on made-up levels, worked out by hand.
+ok(PE.DODGE && PE.DODGE.dist > 0 && PE.DODGE.dur > 0 && JSON.stringify(HP.DODGE) === JSON.stringify(PE.DODGE), 'DODGE is set and the human has the same one (' + JSON.stringify(PE.DODGE) + ', human ' + JSON.stringify(HP.DODGE) + ')');
 {
-  const h = new HP(MON),
-    e = new PE(MON);
-  ok(h instanceof PE && h instanceof HP && e instanceof PE && !(e instanceof HP), 'a human is a Player entity; a bare entity is not a human');
-  ok(h.isPlayer === true && e.isPlayer === true, 'isPlayer (follows Player entity rules) is true on both');
+  const K = ['SWAP_LOCK', 'BOND_MAX', 'REVIVE_TIME'],
+    bad = K.filter((k) => !(PE[k] > 0) || HP[k] !== PE[k]);
+  ok(!bad.length, 'slot hold, moves per bond and revive time are set and the same on both' + (bad.length ? ' (' + bad.map((k) => k + ' ' + PE[k] + ' / ' + HP[k]).join(', ') + ')' : ''));
 }
-const want = ['aimFallback', 'aimTargets', 'autoShakeOn', 'constructor', 'controller', 'dmgTakenScale', 'gainXp', 'netUpdate', 'onHurtFeel', 'onSwitchFeel', 'syncLevel']; // dmgTakenScale: slice 4a (H2); onSwitchFeel: slice 8 (Q8)
-const own = Object.getOwnPropertyNames(HP.prototype).sort();
-ok(JSON.stringify(own) === JSON.stringify(want), 'HumanPlayer adds only the human parts: ' + own.join(' '));
-ok(PE.prototype.gainXp === undefined && PE.prototype.netUpdate === undefined, 'gainXp and the co-op follow are the human only');
-{
-  const h = new HP(MON),
-    e = new PE(MON);
-  ok(!('foes' in h) && !('foes' in e), "no foes on a Player entity: G.MoveSim reads foes() as an enemy owner (a gym leader's mon)");
-}
-ok(['aimTargets', 'aimFallback', 'onHurtFeel', 'hurt', 'update', 'acceptHeading', 'acceptDodge', 'acceptsCast', 'setActive', 'cycle', 'syncLevel'].every((k) => typeof PE.prototype[k] === 'function'), 'the rules stay on the base');
-// #43 (LEADER-AI FRAME): the Body only accepts or refuses; its SimPass steps carry the movement out, for every Player entity
-ok(['tick', 'overTime', 'cancelDodge', 'startDodge', 'move', 'aim'].every((k) => PE.SimPass && typeof PE.SimPass[k] === 'function'), 'G.PlayerEntity.SimPass holds the movement steps');
-ok(PE.DODGE.dist === 150 && PE.DODGE.dur === 0.5 && HP.DODGE.dist === 150, 'DODGE (150 px in 0.5 s) on both classes');
-ok(PE.SWAP_LOCK === 0.4 && HP.SWAP_LOCK === 0.4 && PE.BOND_MAX === 4 && HP.BOND_MAX === 4 && PE.REVIVE_TIME === 3 && HP.REVIVE_TIME === 3, 'slot hold 0.4 s, 4 moves per bond, 3 s revive, on both');
-ok(PE.xpFor(1) === 7 && HP.xpFor(1) === 7 && PE.xpFor(5) === 91, 'xpFor: 7 to level 2, 91 from 5 to 6, on both');
-ok(!['DODGE', 'SWAP_LOCK', 'BOND_MAX', 'REVIVE_TIME', 'xpFor'].some((k) => Object.getOwnPropertyNames(HP).includes(k)), 'the statics live on the base, the human inherits them');
+ok(PE.xpFor(1) === 7 && HP.xpFor(1) === 7 && PE.xpFor(5) === 91, 'xpFor: 7 to level 2, 91 from 5 to 6, on both (' + [PE.xpFor(1), HP.xpFor(1), PE.xpFor(5)] + ')');
 
 // 2. the human fields: on the human only, with the pre-slice values
 const HUMAN = ['magnet', 'itemMagnet', 'xpMul', 'coinMul', 'xp', 'xpNext', 'kills', 'bosses', 'rerollBonus', 'coins'];
@@ -282,50 +261,7 @@ ok(HP.prototype.controller === HP.KEYBOARD, 'the human defaults to the KEYBOARD 
   ok(bh.hp === b0 - 10 && !rec.sfx.length && !rec.cam.length, 'a benched human takes it silently');
 }
 
-// 8. text: the base never reads the keyboard, camera or enemy list; game.js asks the controller; NEED; isPlayer sites
-{
-  const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
-  const ps = read('js/entities/player.js'),
-    a = ps.indexOf('G.PlayerEntity = class PlayerEntity {'),
-    z = ps.indexOf('G.PlayerEntity.IDLE = {'),
-    baseBody = strip(ps.slice(a, z));
-  ok(a >= 0 && z > a, 'player.js: the base class comes first, then IDLE');
-  {
-    // #43 done-condition: the body's update holds only acceptance checks and state; the SimPass moves, ticks and aims
-    const u0 = baseBody.indexOf('  update(dt) {'),
-      upd = baseBody.slice(u0, baseBody.indexOf('\n  }\n', u0)),
-      moves = ['G.World', '.x +=', '.y +=', '.svx =', 'G.Status.tick', 'this.hp =', 'aimTargets()', 'dodgeT -='].filter((k) => upd.includes(k));
-    ok(u0 >= 0 && !moves.length, "the base update moves, ticks and aims nothing itself (#43)" + (moves.length ? ' (' + moves.join(' ') + ')' : ''));
-  }
-  const leaks = ['G.Input', 'G.Camera', 'G.EnemyMgr', 'nearestBreakable', "sfx('hurt')"].filter((k) => baseBody.includes(k));
-  ok(!leaks.length, 'the base class never reads the keyboard, camera, enemy list, rocks or the hurt sound' + (leaks.length ? ' (' + leaks.join(' ') + ')' : ''));
-  ok(/if \(!this\.benched\) \{\s*this\.onHurtFeel\(\);/.test(baseBody), 'hurt calls the hook only while on the field');
-  ok(ps.indexOf('G.HumanPlayer = class HumanPlayer extends G.PlayerEntity {') > z, 'HumanPlayer is defined after the base');
-  const g = read('js/game.js'),
-    body = (name) => {
-      const i = g.indexOf(name);
-      return i < 0 ? '' : g.slice(i, g.indexOf('\n  }\n', i));
-    };
-  const hs = strip(body('function handleSwap('));
-  ok(hs.length > 100 && !hs.includes('G.Input'), 'handleSwap reads no keys itself');
-  // LEADER-AI slice 1: the controller's swap input is read by G.Team.requested, the same for a leader's AI player
-  const tm = read('js/systems/team.js');
-  ok(/const j = runTeam\.requested\(pl\.controller\);/.test(hs) && /n = c\.swapSlot\(\);/.test(tm) && /const dir = c\.swapDir\(\);/.test(tm), 'handleSwap asks the controller for the slot key and the direction (through G.Team.requested)');
-  // #43 step B: the shake is one Player entity step (shakeStep), called by game.js at your swap point
-  ok(/pl\.shakeStep\(dt\);/.test(g) && /if \(this\.controller\.shake\(\) && G\.Status\.shake\(this\)\)/.test(ps) && !g.includes("G.Input.action('shake_off')"), 'Shake off asks the controller');
-  // LEADER-AI slice 1: the slot and cycle presses are PlayerEntity.takeSlotInput, the same for a leader's AI player
-  const pe = read('js/entities/player.js');
-  ok(/if \(state !== 'playing' \|\| !pl\) return;\s*(\/\/[^\n]*\n\s*)*pl\.takeSlotInput\(\);\s*\}/.test(g) && /takeSlotInput\(\) \{\s*const c = this\.controller;\s*for \(const i of c\.slots\(\)\) this\.setActive\(i\);\s*for \(const d of c\.cycles\(\)\) this\.cycle\(d\);\s*\}/.test(pe), 'in play, the slot and cycle keys come from the controller, each once, then the handler ends');
-  ok(/if \(G\.Input\.action\('attack_' \+ \(i \+ 1\)\)\) G\.RunUI\.itemKey\(i\);/.test(g), 'the menus still read the attack keys themselves (D4)');
-  ok(/'Pickups',\s*'PlayerEntity',\s*'Player',/.test(read('js/main.js')), 'the NEED array lists PlayerEntity before Player');
-  const count = (t) => (strip(t).match(/\bisPlayer\b/g) || []).length;
-  ok(count(read('js/systems/status.js')) === 11, 'status.js: the 11 isPlayer rules are unchanged (' + count(read('js/systems/status.js')) + ')');
-  // 3 since slice 4a (H3, Jess 2026-11-06): Fissure's no-KO and the push rule from slice 3, plus applyHit's routing by target
-  const fxText = read('js/systems/move-effects.js');
-  ok(count(fxText) === 3, 'move-effects.js: 3 isPlayer rules (' + count(fxText) + ')');
-  ok(/if \(e\.isPlayer\) return hitPlayer\(inst, e, hop, rng\);/.test(strip(fxText)), 'move-effects.js: the third is the target routing in applyHit (slice 4a, H3)');
-  ok(count(ps) === 1 && /this\.isPlayer = true;/.test(baseBody), 'player.js: isPlayer is set once, on the base');
-}
+// 8. cut (#213): the text checks (the base update and class layout, game.js controller reads, the NEED array, the isPlayer counts).
 
 // #97 slice C2: the copy's upgrades travel in statProf. Profiles are built by hand here (G.Upgrades.summary has its own
 // checks in upgrades-harness.js); the relations are the design's: a raised base never lowers a stat, Critical Hit adds

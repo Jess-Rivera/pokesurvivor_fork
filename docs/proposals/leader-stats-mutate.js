@@ -59,9 +59,8 @@ const M = [
   ['the EV total is not checked', GY, 'v.reduce((a, b) => a + b, 0) > 510)', 'v.reduce((a, b) => a + b, 0) > 9999)'],
   ['any nature passes', GY, "key === 'nature' &&\n            !(typeof v === 'string' && G.SpeciesTraits && G.SpeciesTraits.NATURES.some((x) => x[0] === v))", 'false'],
   ['a build on the wild body passes', GY, "        if (!g.playerEntity) {\n          bad.push(who + ': ' + key + ' needs playerEntity", "        if (false) {\n          bad.push(who + ': ' + key + ' needs playerEntity"],
-  // Q5, N5: the budget
-  ['the budget never warns', GY, 'return n > level - 1\n', 'return false\n'],
-  ['makeDef never warns', GM, "    if (warn) console.warn('[Gym] ' + warn);\n", ''],
+  // #213 (2026-12-02): the card budget mutants ('the budget never warns', 'makeDef never warns') went with the harness's card
+  // budget section (a fight-start warning that never blocks, cut by Jess's ruling)
 ];
 
 require('../../tools/mutate-runner.js')({

@@ -2,7 +2,7 @@
 // Slice 7b-2a (2026-11-01): the legacy-path sections (G.Combat procs, legacy move fields and cards) were cut with the legacy code; the engine checks stay.
 // Loads the REAL stats.js, enemies.js, moves.js, status.js, stages.js, enemy.js and combat.js with stubbed engine globals and checks: the flinch
 // data, the proc roll (chance, one roll per 0.5 s), the lost action per unit kind (wild melee, ranged, charger, boss cast), the recoil (half a sprite
-// radius back at 2.0x speed, then 0.2 to 0.3 s still), no immunity and no window, and that frozen / dead / remote units cannot flinch.
+// radius back at 2.0x speed, then 0.2 to 0.3 s still), no immunity and no window, and that frozen / dead / asleep units cannot flinch.
 // Section 6 (#141 D5) adds taunt: a taunted foe rushes you and holds its ranged and status attacks.
 // Rendering, input and the live game loop are NOT covered (no browser).
 const fs = require('fs'), vm = require('vm');
@@ -39,11 +39,11 @@ const mk = (behavior = 'plain') => { const e = new Enemy({ dex: 1, baseHp: 50, s
   b.brain.tell = { slot: s, id: 'tackle', form: 'melee', t: 0.3, wind: 0.45, after: 0.35, ang: 0, fired: false }; b.applyFlinch();
   if (b.brain.tell !== null || !near(s.t, 0.5) || !near(b.brain.wait, 0.35)) bad('gym leader tell cancelled: its cooldown is spent (0.5) and the next attack waits one recovery (0.35): ' + [s.t, b.brain.wait]);
   const b2 = mk(); b2.boss = true; b2.gym = gl(); b2.brain = brain(b2); b2.applyFlinch(); if (!near(b2.brain.wait, 0.35)) bad('gym leader between attacks: the next attack waits one recovery');
-  const dead = mk(); dead.dead = true; if (dead.applyFlinch()) bad('dead units do not flinch'); const rem = mk(); rem.remote = true; if (rem.applyFlinch()) bad('remote copies do not flinch (co-op deferred)');
+  const dead = mk(); dead.dead = true; if (dead.applyFlinch()) bad('dead units do not flinch');
   const fz = mk(); fz.applyStatus('freeze'); if (fz.applyFlinch()) bad('frozen units do not flinch'); const sl = mk(); sl.applyStatus('sleep'); if (sl.applyFlinch()) bad('sleeping units do not flinch');
   const el = mk(); el.elite = { hp: 10 }; el.fsp = 0; if (!el.applyFlinch()) bad('elites flinch (no immunity)'); const bb = mk(); bb.boss = true; bb.gym = gl(); bb.brain = brain(bb); if (!bb.applyFlinch()) bad('gym leaders flinch (no immunity)');
   let n = 0; const f = mk(); f.fsp = 0; for (let i = 0; i < 5; i++) { if (f.applyFlinch()) n++; } if (n !== 5) bad('no window: five flinches in a row all apply ' + n);
-  console.log('3 lost action: wild melee contact timer, ranged shot timer, charger aim and dash, gym leader cast; no immunity, no window; dead, remote, frozen and asleep units cannot flinch'); }
+}
 
 // 4. recoil: half a sprite radius back at 2.0x speed, then 0.2 to 0.3 s still
 { const holds = []; let worstDist = 0;
@@ -59,18 +59,17 @@ const mk = (behavior = 'plain') => { const e = new Enemy({ dex: 1, baseHp: 50, s
   }
   const mn = Math.min(...holds), mx = Math.max(...holds); if (mn < 0.199 || mx > 0.302) bad('hold range ' + mn + ' .. ' + mx); if (worstDist > 0.5) bad('recoil distance off by ' + worstDist);
   const still = mk(); still.fsp = 0; still.applyFlinch(); if (!still.stFl || still.stFl.ph !== 'hold' || still.stFl.t < 0.2 || still.stFl.t > 0.3) bad('a stationary unit freezes 0.2 to 0.3 s without recoil: ' + JSON.stringify(still.stFl));
-  console.log('4 recoil: ' + (10).toFixed(0) + ' px back (half a r of 20) at 160 px/s (2.0x of 80), then still ' + mn.toFixed(2) + ' to ' + mx.toFixed(2) + ' s; a stationary unit has no recoil but freezes the same 0.2 to 0.3 s'); }
+}
 
 // 5. real Enemy.update: records the heading, runs the recoil, ends it, and a freeze clears it
 { const pl = { level: 5, x: 3000, y: 0, hp: 100, r: 10, dead: false };
   const run = (e, secs, dt = 0.05) => { for (let i = 0; i < Math.round(secs / dt); i++) { e.update(dt, pl); } };
   const e = mk(); run(e, 0.2); e.stFl = { ph: 'hold', dx: 0, dy: 0, sp: 0, t: 0.25 }; run(e, 0.2); if (!e.stFl) bad('flinch hold ended too early through Enemy.update'); run(e, 0.2); if (e.stFl) bad('flinch hold did not end through Enemy.update');
   const z = mk(); z.stFl = { ph: 'back', dx: 1, dy: 0, sp: 100, t: 0.5 }; z.applyStatus('freeze'); run(z, 0.1); if (z.stFl) bad('a freeze clears the recoil');
-  const src = fs.readFileSync(R + '/js/entities/enemy.js', 'utf8'); if (!/if \(this\.stFl\) \[vx, vy\] = this\.flinchMove\(dt\);/.test(src)) bad('movement does not read the recoil');
   // the contact timer does not run during the flinch, and runs normally after it
   const t = mk(); t.fsp = 0; t.applyFlinch(); const hold = t.stFl.t; run(t, hold - 0.06); if (!(t.stFl && near(t.touchCd, 0.55))) bad('the contact timer must not tick during the freeze: ' + t.touchCd + ' ' + !!t.stFl);
   run(t, 0.2); if (t.stFl) bad('flinch should be over'); if (t.touchCd > 0.55 || t.touchCd < 0.55 - 0.2 - 1e-6) bad('the contact timer starts after the freeze: ' + t.touchCd); run(t, 0.7); if (t.touchCd > 0) bad('the contact timer should finish ticking after the freeze');
-  console.log('5 Enemy.update: the recoil runs and ends, a freeze clears it, and the contact timer waits out the flinch'); }
+}
 
 const ok6 = (c, m) => { if (!c) bad(m); };
 // 6. taunt (#141 D5, MOVE-INTENT taunt): a taunted foe rushes you and uses no ranged or status attack for the taunt's length (2 s from
@@ -99,7 +98,7 @@ const ok6 = (c, m) => { if (!c) bad(m); };
   const s0 = sh(false), s1 = sh(true); run(s0, 0.5); run(s1, 0.5);
   ok6(s0.casts > 0 && s1.casts === 0, 'a taunted shielder casts no shields, a status move (control ' + s0.casts + ', taunted ' + s1.casts + ')');
   St.clear(angry); ok6(!St.taunted(angry), 'clear() ends a taunt');
-  console.log('6 taunt: a taunted ranged unit rushes you and holds its fire, carriers and shielders hold their status moves, 2 s, then back to normal'); }
+}
 
-console.log(fail ? '\n' + fail + ' FAILED' : '\nALL PASS');
+console.log(fail ? fail + ' FAILED' : 'ALL PASS');
 process.exit(fail ? 1 : 0);

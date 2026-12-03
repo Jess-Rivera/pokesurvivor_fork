@@ -8,7 +8,7 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "format": "prettier --write \"js/**/*.js\" \"tools/*.js\" \"css/**/*.css\" dev.html sw.js eslint.config.js",
-    "format:check": "prettier --list-different \"js/**/*.js\" \"tools/*.js\" \"css/**/*.css\" dev.html sw.js eslint.config.js"
+    "format": "prettier --write \"js/**/*.js\" \"tools/*.js\" \"tools/smokes/**/*.js\" \"css/**/*.css\" dev.html sw.js eslint.config.js",
+    "format:check": "prettier --list-different \"js/**/*.js\" \"tools/*.js\" \"tools/smokes/**/*.js\" \"css/**/*.css\" dev.html sw.js eslint.config.js"
   }
 }

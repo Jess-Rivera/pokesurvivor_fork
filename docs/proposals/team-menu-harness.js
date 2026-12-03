@@ -55,7 +55,7 @@ const rosterOk = (team, save, why) => {
   const result = Draft.revert(draft, opened, save); Draft.commit(draft, save);
   if (!result.ok || result.missing.length || JSON.stringify(save.team) !== saved) bad('revert did not restore the opened roster');
   if (!Copies.get(save, all[9]).isLocked || Copies.get(save, all[10]).nickname !== 'Nick' || Copies.get(save, all[11]).box !== 1 || Copies.get(save, all[12]) || save.coins !== price) bad('a sale, lock, rename or box move was lost on revert');
-  console.log('1 revert restores the roster and keeps what else was saved'); }
+}
 
 // 1b. revert goes by copy: an evolved copy comes back as it is now, a sold one leaves its slot empty, a sold lead moves one up
 { const rebuilt = soldSlots => {
@@ -79,7 +79,7 @@ const rosterOk = (team, save, why) => {
   Draft.revert(draft, opened, save); Draft.commit(draft, save);
   if (save.team[1].uid !== uid || save.team[1].dex !== 143) bad('an evolved copy did not come back as it is now');
   rosterOk(save.team, save, 'a revert after evolving');
-  console.log('1b revert goes by copy'); }
+}
 
 // 2. no path empties slot 1, duplicates a copy or loses one: a long random walk over every key and drag path
 { const save = freshSave(), draft = Draft.open(save), before = uids(save), every = Copies.all(save).map(c => c.pokemonUUID);
@@ -94,7 +94,7 @@ const rosterOk = (team, save, why) => {
   }
   Draft.commit(draft, save); rosterOk(save.team, save, 'commit');
   if (Draft.differs(draft, save) || save.partner !== save.team[0].dex) bad('commit did not save the roster and its lead');
-  console.log('2 no path empties slot 1, duplicates a copy or loses one'); }
+}
 
 // 2b. a swap keeps both copies; freeing slot 1 is refused with its reason; an unknown copy is refused
 { const save = freshSave(), draft = Draft.open(save), [a, b] = draft.team;
@@ -104,7 +104,7 @@ const rosterOk = (team, save, why) => {
   if (Draft.drop(draft, save, { uid: draft.team[0].uid, fromSlot: 0 }, { kind: 'slot', slot: 5 }).error !== 'lead') bad('the lead left for an empty slot');
   if (Draft.drop(draft, save, { uid: Copies.uuid(), fromSlot: null }, { kind: 'slot', slot: 3 }).error !== 'none') bad('a copy the save lacks was placed');
   Draft.commit(draft, save); if (save.partner !== b.dex || save.team[0].uid !== b.uid) bad('commit kept the old lead');
-  console.log('2b swaps keep both, the lead stays, unknown copies are refused'); }
+}
 
 // 3. selling: protected copies never sell, coins rise by exactly the prices
 { const save = freshSave(), draft = Draft.open(save), all = Copies.all(save).map(c => c.pokemonUUID);
@@ -121,7 +121,7 @@ const rosterOk = (team, save, why) => {
   for (const uid of protectedUids) if (!Draft.sellRefusal(draft, save, Copies.get(save, uid)) || Copies.sell(save, uid, Draft.uids(draft)).ok) bad('a team, pending or locked copy sold on its own');
   const fav = Copies.get(save, all[8]), price = Copies.sellPrice(save, all[8]), had = save.coins;
   if (Draft.sellRefusal(draft, save, fav) || !Copies.sell(save, all[8], Draft.uids(draft)).ok || save.coins - had !== price) bad('a single favorite did not sell for its price');
-  console.log('3 protected copies never sell; coins rise by the prices'); }
+}
 
 // 4. a full or unbought box refuses a move and changes nothing
 { const save = freshSave(), draft = Draft.open(save), uid = Copies.all(save)[9].pokemonUUID;
@@ -130,7 +130,7 @@ const rosterOk = (team, save, why) => {
     const was = JSON.stringify(save), result = Draft.drop(draft, save, { uid, fromSlot: null }, { kind: 'box', box });
     if (result.ok || result.error !== error || JSON.stringify(save) !== was) bad('box ' + box + ' did not refuse cleanly: ' + JSON.stringify(result));
   }
-  console.log('4 a full or unbought box refuses and changes nothing'); }
+}
 
 // 5. the list: filters only narrow, every sort is a permutation, its direction reverses, ties go by dex number
 { const save = freshSave(40), all = Copies.all(save);
@@ -159,7 +159,7 @@ const rosterOk = (team, save, why) => {
   const own = List.filtered(dexEntries, { ...none, own: 'own' }, save).length, miss = List.filtered(dexEntries, { ...none, own: 'miss' }, save).length;
   if (own + miss !== dexEntries.length || !miss) bad('owned and unowned do not split the Pokedex');
   if (List.filtered(dexEntries, { ...none, query: 'spark' }, save).length) bad('a name search finds a species you do not own');
-  console.log('5 filters narrow, sorts permute, ties go by dex'); }
+}
 
 console.log(fail ? 'team menu harness: ' + fail + ' FAIL' : 'team menu harness: all passed');
 process.exit(fail ? 1 : 0);
