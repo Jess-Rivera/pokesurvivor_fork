@@ -79,6 +79,7 @@ positioner/ToastPositioner.tsx, 2026-12-03):
 1. Ruled (Jess, 2026-12-03): the default timeout is Base UI's 5000 ms (was 2200 ms; 60 of 87 callers pass no time).
    Callers that pass a time keep it.
 2. Ruled (Jess, 2026-12-03): pausing the game does not pause toast timers.
+4. Ruled (Jess, 2026-12-03): the stack sits bottom left.
 3. Ruled (Jess, 2026-12-03): anchored toasts are built this slice, and some toasts move next to their button.
 
 ## Anchored toasts: which callers move

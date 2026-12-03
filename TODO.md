@@ -13,9 +13,11 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (Jess 2026-12-01, #213 closed 2026-12-03)
-0. #209 toasts (look at Base UI's toast first), on its own branch off feature/126-ui-work-2. Triage #215 (mutation
-   run speed), #216 (post-build check), #183 #184 #185 #203. From #213: #214 held move list into game data (ready),
+## Next (Jess 2026-12-01, updated 2026-12-03)
+0. #209 toasts on feature/209-toasts: opened, board Toast page approved. Next: Jess answers the two decisions in
+   docs/AI Outputs/Issue-209/209 - Blast Radius.md (stack in a run, done-when wording), then the build plan (STATE).
+   Triage #215 (mutation run speed), #216 (post-build check), #183 #184 #185 #203. From #213: #214 held move list
+   into game data (ready),
    #110 has the untouched-harness list and the behaviors left with no check. Later: #158 pin and nested (with
    keyboard into a tooltip), #210 online tips (deferred), #211 name tables to English, #212 touch code removal.
    Run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later: #207, #208.

@@ -12,6 +12,7 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until th
   styling are ours, worked out on the board's Toast page.
 - Toasts are interactive, not click-through (that was the old CSS's choice, never a ruling); a click on one stops there.
 - Default timeout 5000 ms (was 2200 ms). Callers that pass a time keep it. Pausing the game does not pause toasts.
+- The stack sits bottom left (was bottom centre).
 - Anchored toasts last 1500 ms and sit by the button or card refused: shop Unable to Afford and You cannot buy that,
   upgrade refusals, Enter on a dimmed button, Evolve, Bag and Sell refusals, keep-or-sell refusals, settings' bad key.
   An anchor that is redrawn or gone follows Base UI (marked anchor-hidden, timer runs on).

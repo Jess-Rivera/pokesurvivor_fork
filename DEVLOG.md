@@ -424,3 +424,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   plus 3 harnesses and 4 check.js steps with reasons, bugs found). Jess reviewed the deletes and closed #213.
 - Filed #216 (post-build check for the built index.html, replacing hud-overlay 152 to 154). No game code changed.
   Stopped at: the --no-ff merge into feature/126-ui-work-2, then #209 toasts.
+
+## 2026-12-03 (work, Quick): #209 toasts opened, board Toast page approved
+- Read Base UI's toast docs and source (store.ts, ToastRoot, ToastProvider, ToastPositioner). Decision
+  2026-12-03-209-toasts-replicate-base-ui: Base UI's behavior, our look, interactive, 5000 ms, bottom left, anchored
+  refusals 1500 ms. Opening agreed and posted on #209. Reference: docs/AI Outputs/Issue-209/.
+- Board: tools/library toast-draft.js and .css (Look and Live tabs); placeTooltip takes an optional behaviour.
+- Blast Radius written (coding-principles plan check): 2 new files, ~10 refusal sites change, ~10 smokes move to one
+  reader. No js/ game code changed; check.js not run. Stopped at: Jess's two decisions, then the build plan (home).
