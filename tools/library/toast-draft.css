@@ -42,8 +42,15 @@
   margin: 8px 0;
 }
 .lib-toast-fire {
-  padding: 4px 10px;
+  padding: 4px 12px;
+  border: 1px solid var(--lib-line);
+  border-radius: 4px;
+  background: var(--lib-panel);
+  color: var(--lib-text);
   cursor: pointer;
+}
+.lib-toast-fire:hover {
+  border-color: var(--lib-accent);
 }
 .lib-toast-readout {
   min-height: 4.4em;
@@ -58,6 +65,23 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 24px;
+}
+/* button.glitch is absolutely placed on the shop boards; here the cards, the anchored sample's card and a toast's
+   action sit in the flow */
+.lib-toast-cards .lib-shop-button,
+.lib-toast-anchor-sample .lib-shop-button,
+.lib-toast-content .lib-shop-button {
+  position: relative;
+}
+/* the action: centred on the words, clear of the close X (its bar is a 6 px shadow to the right) */
+.lib-toast-content [data-toast-action] {
+  flex: none;
+  align-self: center;
+  margin-right: 6px;
+  line-height: 0;
+}
+.lib-toast-content [data-toast-action] .lib-shop-button {
+  cursor: pointer;
 }
 
 /* ---------- Live: the stack (Base UI's Viewport and Root) ---------- */

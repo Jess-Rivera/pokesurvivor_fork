@@ -67,8 +67,9 @@ function toastContentHtml(toast) {
 }
 
 // ---------- samples: today's messages (js/ui callers) ----------
-const TOAST_CARDS = ['Box 4: 2,000', 'Berry slot 3: 1,500', 'Team item slot 2: 3,000']; // unaffordable buys
-const TOAST_CARD_WIDTH = 220;
+const TOAST_CARDS = ['Box 4: 2,000', 'Berry slot 3: 1,500', 'Item slot 2: 3,000']; // unaffordable buys
+// wide enough for the longest label at the card font (button.glitch's 18 px with 3 px letter spacing runs wide)
+const TOAST_CARD = { width: 320, fontSize: 14 };
 const TOAST_SAMPLES = [
   { id: 'news', caption: "News: the teal edge (today's)", toast: { description: 'Box 3 unlocked!' } },
   {
@@ -108,8 +109,8 @@ function toastSampleHtml(toast) {
   return `<div class="lib-toast-anchor-sample" style="gap:${px(TOOLTIP_BEHAVIOUR.gap)}">${frame}${shopButton(
     TOAST_CARDS[0],
     'Positive',
-    TOAST_CARD_WIDTH,
-    { disabled: true }
+    TOAST_CARD.width,
+    { disabled: true, fontSize: TOAST_CARD.fontSize }
   )}</div>`;
 }
 function toastLookSection() {
@@ -158,7 +159,7 @@ const TOAST_BEHAVIOUR = {
   limit: 3, // Base UI's limit (default 3): past it the oldest are marked limited, kept but hidden and inert
   timeout: 5000, // Base UI's timeout (default 5000 ms; Jess 2026-12-03, was 2200); 0 stays until closed
   anchoredTimeout: 1500, // the anchored refusals (Jess 2026-12-03)
-  place: 'bottom center', // Base UI leaves the place to the CSS; today's toast sits bottom centre, 30 px up
+  place: 'bottom left', // Base UI leaves the place to the CSS; bottom left (Jess 2026-12-03; today bottom centre)
   edge: 30, // from the window's edge (today's 30)
   gap: 10, // between toasts while the stack is spread out
   peek: 10, // how far each older toast shows past the front one while the stack is collapsed
@@ -595,7 +596,7 @@ function startToastDemo(demo) {
 function toastCardsHtml() {
   return TOAST_CARDS.map(
     (label, index) => `<span class="lib-toast-card" data-toast-card="${index}"
-      >${shopButton(label, 'Positive', TOAST_CARD_WIDTH, { disabled: true })}</span>`
+      >${shopButton(label, 'Positive', TOAST_CARD.width, { disabled: true, fontSize: TOAST_CARD.fontSize })}</span>`
   ).join('');
 }
 function toastInputHtml({ table, key, label, step, choices }) {
