@@ -1,7 +1,7 @@
 # #213 check ledger
 
-**Closed 2026-12-03.** Jess reviewed the deletes table in Close comment.md and closed #213. The hud-overlay 152 to 154
-(`--built`) deletes are replaced by #216.
+**Closed 2026-12-03.** Jess reviewed the deletes table in the close comment on #213 (comment 7378153372) and
+closed it. The hud-overlay 152 to 154 (`--built`) deletes are replaced by #216.
 
 Every check in the old smokes, the harnesses and check.js, judged against the four rules (#213 body). Verdicts: **keep** (moved as it is), **rewrite** (moved, reshaped), **fold** (covered by another test or by the runner, named), **delete** (reason against the rules). Filled per area as it migrates; Jess reviews the deletes at the close. `[x]` marks a value the message builds at run time. Generated from the code on 2026-12-01, then filled by hand.
 

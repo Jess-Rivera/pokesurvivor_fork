@@ -420,7 +420,7 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 ## 2026-12-03 (work, Quick): #213 closed
 - run-smokes 307 / 307 twice (laptop, 4 lanes, 273.2 s, slowest 9.0 s; the look test skipped here). --failed
   self-test green; check-runner.js now prints only failures. TEST-FIRST names the new runner.
-- Close comment written and posted (docs/AI Outputs/Issue-213/Close comment.md: end-goal results, 82 smoke deletes
+- Close comment posted on #213 (comment 7378153372: end-goal results, 82 smoke deletes
   plus 3 harnesses and 4 check.js steps with reasons, bugs found). Jess reviewed the deletes and closed #213.
 - Filed #216 (post-build check for the built index.html, replacing hud-overlay 152 to 154). No game code changed.
   Stopped at: the --no-ff merge into feature/126-ui-work-2, then #209 toasts.
