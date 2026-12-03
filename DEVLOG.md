@@ -416,3 +416,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   team-harness reads SWAP_LOCK and SWAP_IFRAME (retune test). Mutation pass: 7 MISSED, 22 STALE; 8 removed, 21
   refreshed, all 41 scripts clean. New unchecked behaviors listed on #110; redundant move-sim branches on #204.
 - Filed #215 (mutation pass is 9 min, leader-ai 424 s). Stopped at: Jess running run-smokes.js.
+
+## 2026-12-03 (work, Quick): #213 closed
+- run-smokes 307 / 307 twice (laptop, 4 lanes, 273.2 s, slowest 9.0 s; the look test skipped here). --failed
+  self-test green; check-runner.js now prints only failures. TEST-FIRST names the new runner.
+- Close comment written and posted (docs/AI Outputs/Issue-213/Close comment.md: end-goal results, 82 smoke deletes
+  plus 3 harnesses and 4 check.js steps with reasons, bugs found). Jess reviewed the deletes and closed #213.
+- Filed #216 (post-build check for the built index.html, replacing hud-overlay 152 to 154). No game code changed.
+  Stopped at: the --no-ff merge into feature/126-ui-work-2, then #209 toasts.

@@ -13,15 +13,12 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (Jess 2026-12-01)
-0. #213 smoke rebuild (mid-slice, STATE.md START HERE): rewrites run and green, mutation pass clean (2026-12-02);
-   left: the run-smokes result, the --failed self-test, docs, the close comment. #215 (mutation run speed) needs
-   triage. New issue drafted:
-   held move list into game data (from #213). #110 has the untouched-harness list. Then #209 toasts (look at Base UI's toast
-   first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
-   English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
-   Triage #183 #184 #185 #203; run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid
-   (ready). Later: #207, #208.
+## Next (Jess 2026-12-01, #213 closed 2026-12-03)
+0. #209 toasts (look at Base UI's toast first), on its own branch off feature/126-ui-work-2. Triage #215 (mutation
+   run speed), #216 (post-build check), #183 #184 #185 #203. From #213: #214 held move list into game data (ready),
+   #110 has the untouched-harness list and the behaviors left with no check. Later: #158 pin and nested (with
+   keyboard into a tooltip), #210 online tips (deferred), #211 name tables to English, #212 touch code removal.
+   Run 3's Silver pile feeds #131. #174 and #175 need slice openings. #179 Items Bag grid (ready). Later: #207, #208.
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).

@@ -1,5 +1,9 @@
 # Plan #213: smoke testing rebuilt (runner, pilot, check ledger)
 
+**Status: closed 2026-12-03.** Every step built; results, deletions and bugs found are in Close comment.md (posted on
+#213). Final suite 307 / 307 (273.2 s on the laptop at 4 lanes). Follow-ups: #110, #204, #214, #215, #216. The
+progress notes below are the history.
+
 Issue: #213. Slice opening agreed with Jess 2026-12-01 (goal, four rules, done-when and end-goal test are in the
 issue body). This plan covers build steps 1 to 3 (the runner, the pilot migration, the check ledger); steps 4 to 6
 (area migrations, harness and check.js review, cleanup) follow the same shape and are planned per area in the ledger.
