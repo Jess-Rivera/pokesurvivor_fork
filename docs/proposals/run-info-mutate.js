@@ -25,7 +25,7 @@ const M = [
   ['behind reads as ahead', 'panel', [['value: "You\'re behind by " + clock', 'value: "You\'re ahead by " + clock']]],
   ['the badges keep " Badge"', 'panel', [["String(badge).replace(/ Badge$/, '')", 'String(badge)']]],
   // ---- #91-3: the Run Stats box ----
-  ['compact starts at 1,000', 'util', [['if (size < 10000) return', 'if (size < 1000) return']]],
+  ['compact starts at 1,000', 'util', [['compact(n, shortFrom = 10000)', 'compact(n, shortFrom = 1000)']]],
   ['compact drops the decimal', 'util', [['Math.round((value / step) * 10) / 10', 'Math.round(value / step)']]],
   ['Share divides by its own damage', 'pokemon', [['percent(numbers.damage, numbers.teamDamage)', 'percent(numbers.damage, numbers.damage)']]],
   ['Super eff. counts ticks', 'pokemon', [['const hitDamage = numbers.damage - numbers.dotDamage;', 'const hitDamage = numbers.damage;']]],

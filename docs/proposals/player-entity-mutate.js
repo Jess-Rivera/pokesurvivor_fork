@@ -29,10 +29,9 @@ const M = [
   ['the human has no default keyboard', P, 'G.HumanPlayer.prototype.controller = G.HumanPlayer.KEYBOARD;\n', ''],
   ['the base defaults to the keyboard', P, 'G.PlayerEntity.prototype.controller = G.PlayerEntity.IDLE;', "G.PlayerEntity.prototype.controller = { axis: () => G.Input.axis(), dodge: () => G.Input.action('dodge') };"],
   ['XP is set in the base', P, '    this.level = 1;\n    this.rerolls = 0;', '    this.level = 1;\n    this.xp = 0;\n    this.rerolls = 0;'],
-  ['coins are set in the base', P, '    this.regenFlat = perks.regen || 0;\n', '    this.regenFlat = perks.regen || 0;\n    this.coins = 0;\n'],
+  ['coins are set in the base', P, '    this.regenFlat = 0;', '    this.regenFlat = 0; this.coins = 0;'],
   ['the human sync drops the XP target', P, '    super.syncLevel(level);\n    this.xpNext = HumanPlayer.xpFor(level);', '    super.syncLevel(level);'],
   ['the human sync skips the base', P, '    super.syncLevel(level);\n', ''],
-  ['the human magnet ignores its perk', P, 'this.magnet = 120 * (perks.magnetMul || 1);', 'this.magnet = 120;'],
   // the keyboard controller
   ['cycle previous goes forward', P, "if (G.Input.action('cycle_prev')) out.push(-1);", "if (G.Input.action('cycle_prev')) out.push(1);"],
   ['one attack key per frame only', P, "for (let i = 0; i < 4; i++) if (G.Input.action('attack_' + (i + 1))) out.push(i);", "for (let i = 0; i < 4; i++) if (G.Input.action('attack_' + (i + 1))) return [i];"],

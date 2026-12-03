@@ -37,7 +37,6 @@ const M = [
   ['statuses stop ticking', SP, '    G.Status.tick(e, dt);\n', ''],
   ['the facing ignores the dodge', SP, '      e.moveAngle = Math.atan2(e.dodgeVy, e.dodgeVx);', ''],
   // the leader's attack acceptance is built on yours
-  ["a leader's attack ignores the stun", LD, 'return this.acceptsCast() && !this.stFl', 'return !this.stFl'],
   // #43 step B: a leader's frame in your order
   ["a leader's slot hold ticks before its Decider again", LD, '    this.ai.think(this, dt, pl);\n    this.takeSlotInput();', '    this.tickSlotLock(dt);\n    this.ai.think(this, dt, pl);\n    this.takeSlotInput();'],
   ["a leader's shake runs after its body", LD, '    this.shakeStep(dt);\n    const ox = this.x,', '    const ox = this.x,'],

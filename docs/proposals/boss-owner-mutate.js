@@ -35,7 +35,7 @@ const M = [
   ['burn and poison go through the control table', 'fx', [['if (DOT.has(fx.id)) {', 'if (false) {']]],
   ['foe drops skip the player', 'fx', [['    flinch: flinchPlayer,\n    stat,', '    flinch: flinchPlayer,\n    stat: inDamage,']]],
   ['the leader drain heals nothing', 'brain', [['e.hp = Math.min(e.maxHp, e.hp + n);', '']]],
-  ['Hex ignores your ailment', 'fx', [['(sb && G.Status.majorKind(e) ? sb.multiplier : 1)', '1']]],
+  ['Hex ignores your ailment', 'fx', [['(statusBonusHolds(sb, e) ? sb.multiplier : 1)', '1']]],
   ['leader crits deal no extra damage', 'fx', [['critMul: CRIT_MUL * (o.critDmgMul || 1),', 'critMul: 1,']]],
   ['leader hits get a base crit chance', 'fx', [['crit: c > 0 && rng() < c,', 'crit: rng() < c + 0.05,']]],
   ['no flinch roll gap', 'fx', [['now - last[inst.spec.id] < FLINCH_GAP - EPS', 'false']]],

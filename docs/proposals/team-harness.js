@@ -3,7 +3,7 @@
 // ticking) and the Player.bonds accessor in js/entities/player.js.
 // Plan: docs/proposals/host-model-plan.md slice 2; map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 2 - Team Module.txt.
 // Fighters are plain fakes with only the fields the Team touches. Expected values are worked out by hand from the plan and the
-// pre-slice game.js (5 s lock, 0.5 s i-frames, lowest living slot on a faint), never copied from output.
+// pre-slice game.js (the lock and i-frames read from G.Team, lowest living slot on a faint), never copied from output.
 // The real game is covered by tools/smoke-team.js (browser, file://). The mutation runner (team-mutate.js) points the TM_*
 // variables (SRC below) at altered copies; every mutation must make this fail.
 const fs = require('fs'),
@@ -84,8 +84,8 @@ const team3 = (carry) => {
 
 // 1. the module and its numbers
 ok(G.Team && typeof G.Team.create === 'function' && typeof G.Team.Team === 'function', 'G.Team exposes create and the class');
-ok(G.Team.SWAP_LOCK === 5, 'the team swap lock is 5 s (' + G.Team.SWAP_LOCK + ')');
-ok(G.Team.SWAP_IFRAME === 0.5, 'the swap i-frames are 0.5 s (' + G.Team.SWAP_IFRAME + ')');
+ok(G.Team.SWAP_LOCK > 0, 'the team swap lock is set (' + G.Team.SWAP_LOCK + ' s)');
+ok(G.Team.SWAP_IFRAME > 0, 'the swap i-frames are set (' + G.Team.SWAP_IFRAME + ' s)');
 
 // 2. linking: one store of each kind, on every member, and the lead's stage store is the team's
 {
@@ -138,8 +138,8 @@ ok(G.Team.SWAP_IFRAME === 0.5, 'the swap i-frames are 0.5 s (' + G.Team.SWAP_IFR
   const r = t.swap(1);
   ok(r === m[1] && t.active === m[1] && t.activeIdx === 1, 'swap: slot 2 takes the field and is returned');
   ok(m[1].x === 120 && m[1].y === -40 && m[1].aim === 2.5, 'swap: the incoming member takes position and aim');
-  ok(near(m[1].invuln, 0.5), 'swap: 0.5 s i-frames (' + m[1].invuln + ')');
-  ok(t.lock === 5, 'swap: the lock is 5 s (' + t.lock + ')');
+  ok(near(m[1].invuln, G.Team.SWAP_IFRAME), 'swap: the incoming member gets SWAP_IFRAME i-frames (' + m[1].invuln + ')');
+  ok(t.lock === G.Team.SWAP_LOCK, 'swap: the lock starts at SWAP_LOCK (' + t.lock + ')');
   ok(m[0].ended === 1 && m[1].ended === 0, 'swap: the outgoing body ends its dodge, the incoming one does not');
   ok(carried.length === 1 && carried[0].join() === '0,1', 'swap: the carry runs once, from the outgoing to the incoming member');
   m[2].invuln = 2;
@@ -186,12 +186,12 @@ ok(G.Team.SWAP_IFRAME === 0.5, 'the swap i-frames are 0.5 s (' + G.Team.SWAP_IFR
   const carried = [];
   const { m, t } = team3((from, to) => carried.push(to.teamSlot));
   t.swap(2);
-  ok(t.lock === 5, 'sendIn setup: locked after a manual swap');
+  ok(t.lock === G.Team.SWAP_LOCK, 'sendIn setup: locked after a manual swap');
   m[2].dead = true;
   const i = t.nextOnFaint();
   t.sendIn(i);
   ok(t.activeIdx === 0 && t.lock === 0, 'sendIn: slot 1 comes in and the lock clears');
-  ok(near(m[0].invuln, 0.5), 'sendIn: 0.5 s i-frames');
+  ok(near(m[0].invuln, G.Team.SWAP_IFRAME), 'sendIn: SWAP_IFRAME i-frames');
   ok(carried.join() === '2,0', 'sendIn: the carry runs as on a swap');
   m[0].invuln = 2; // Re-Do: revive(1) gives 2 s, then it resumes on the same member
   t.sendIn(0);

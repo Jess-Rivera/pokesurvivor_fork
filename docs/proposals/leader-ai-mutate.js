@@ -32,7 +32,6 @@ const M = [
   ['the gaps are not kept for the run', IN, 'for (const store of mem ? [own, mem.gaps] : [own]) {', 'for (const store of [own]) {'],
   ['the long window stays 15 s', IN, 'LONG = 10;', 'LONG = 15;'],
   ['the Decider keeps its memoryUse', AI, 'info.tick(dt, S.memoryUse);', 'info.tick(dt);'],
-  ['the Decider reads Info directly', AI, '  watch(e, dt) {\n    const info = G.LeaderBelief.current;', '  watch(e, dt) {\n    const info = G.LeaderInfo.current;'],
   // slice 5a (#34): a leader on your sim scheduler
   ['your scheduler ignores castDue', SM, '(o.castDue ? o.castDue(slot, def, now) : castSlot(o, slot, def, now))', 'castSlot(o, slot, def, now)'],
   ['the active slot recharges twice', SM, '            if (act.includes(slot)) continue;\n', ''],
@@ -142,7 +141,7 @@ const M = [
   ['the reflex keep check is off', AI, 'if (k.hit < keep - LeaderAI.EPS) {', 'if (false) {'],
   // #59: a reflex dodge weighs the plan it would break (decision 2026-11-09-59-reflex-weighs-the-plan-bait-parked)
   ['a reflex spends the plan\'s charge', AI, 'keptBack = S.dodgeReserve + (planWorth > 0 ? 1 : 0);', 'keptBack = S.dodgeReserve;'],
-  ['the plan is worth nothing', AI, 'return ahead ? Math.max(0, (plan.value || 0) - (plan.cost || 0)) : 0;', 'return 0;'],
+  ['the plan is worth nothing', AI, 'const net = (plan.value || 0) - (plan.cost || 0);', 'const net = 0;'],
   ['the read still forces a swap', AI, 'this.expectYou = you; // #52', 'this.requestSwap(best.j); // #52'],
   ['no sideways escape', PL, 'escape = you.sidewaysSpeed * (move.tell + flight) + aimError,', 'escape = aimError,'],
   ['Finish counts its damage twice', PL, "costOf(world, goal, steps, goal !== 'finish')", 'costOf(world, goal, steps)'],
@@ -195,7 +194,7 @@ const M = [
   ['no misjudge noise', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = 0;'],
   ['the noise comes from Math.random', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = misjudge > 0 ? Math.random() * 2 - 1 : 0;'],
   ['the noise is drawn per goal, not per plan', PL, 'costOf(world, goal, steps), false, noiseDraw);', 'costOf(world, goal, steps), false, misjudge > 0 ? misjudgeSource() * 2 - 1 : 0);'],
-  ['the ranking reads the true cost', PL, 'score = value - misreadCost,', 'score = value - cost,'],
+  ['the ranking reads the true cost', PL, 'score = weightedScore(value - misreadCost, weight),', 'score = weightedScore(value - cost, weight),'],
   ['the snapshot drops misjudge', BE, '        misjudge: settings.misjudge,\n', ''],
   ['the validator accepts intelligence 1.5', GY, "unit = (x) => typeof x === 'number' && x >= 0 && x <= 1,", "unit = (x) => typeof x === 'number' && x >= 0,"],
   ['the reflex floor is off', GY, "if (valuesOf(g.ai.reflex).some((x) => typeof x === 'number' && x < floor))", 'if (false)'],

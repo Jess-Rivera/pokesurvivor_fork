@@ -111,7 +111,7 @@ const PE = G.PlayerEntity,
 
 // 1. the class constants (#213: the class, prototype and method-list layout checks are cut). The rule values are read, not pinned:
 // each is set and the human sees the same one; xpFor is the XP formula on made-up levels, worked out by hand.
-ok(PE.DODGE && PE.DODGE.dist > 0 && PE.DODGE.dur > 0 && HP.DODGE === PE.DODGE, 'DODGE is set and the human has the same one (' + JSON.stringify(PE.DODGE) + ', human ' + JSON.stringify(HP.DODGE) + ')');
+ok(PE.DODGE && PE.DODGE.dist > 0 && PE.DODGE.dur > 0 && JSON.stringify(HP.DODGE) === JSON.stringify(PE.DODGE), 'DODGE is set and the human has the same one (' + JSON.stringify(PE.DODGE) + ', human ' + JSON.stringify(HP.DODGE) + ')');
 {
   const K = ['SWAP_LOCK', 'BOND_MAX', 'REVIVE_TIME'],
     bad = K.filter((k) => !(PE[k] > 0) || HP[k] !== PE[k]);

@@ -20,10 +20,10 @@ const M = [
   ['the price of the box you have is charged', 'copies', [['const price = boxPrice(n + 1);', 'const price = boxPrice(n);']]],
   // ---- step 3a-2: copies at the source ----
   ['fill is back in normalizeTeam (a sold copy returns)', 'db', [['  function normalizeTeam(s) {\n', "  function normalizeTeam(s) {\n    if (G.Copies) for (const k of Object.keys(s.owned || {})) if (G.SpeciesTraits.SPECIES[+k] && !(s.box || []).some((c) => c.d === +k)) G.Copies.add(s, { dex: +k, from: 'other' });\n"]]],
-  ['obtain makes no copy on a repeat', 'db', [['    const c = G.Copies.add(s, { dex, shiny: !!shiny, from, at: now });', '    if (!isNew) return { isNew, uid: null, box: null };\n    const c = G.Copies.add(s, { dex, shiny: !!shiny, from, at: now });']]],
-  ['obtain also gives a normal copy with a shiny', 'db', [['    const c = G.Copies.add(s, { dex, shiny: !!shiny, from, at: now });', '    if (shiny) G.Copies.add(s, { dex, from, at: now });\n    const c = G.Copies.add(s, { dex, shiny: !!shiny, from, at: now });']]],
+  ['obtain makes no copy on a repeat', 'db', [['    const c = rolled ? G.Copies.place', '    if (!isNew) return { isNew, uid: null, box: null };\n    const c = rolled ? G.Copies.place']]],
+  ['obtain also gives a normal copy with a shiny', 'db', [['    const c = rolled ? G.Copies.place', '    if (shiny) G.Copies.add(s, { dex, from, at: now });\n    const c = rolled ? G.Copies.place']]],
   ['obtain writes no Pokedex record', 'db', [['    if (!s.owned[dex]) s.owned[dex] = { at: now, from };\n', '']]],
-  ['obtain drops the method (every copy is other)', 'db', [['G.Copies.add(s, { dex, shiny: !!shiny, from, at: now });', 'G.Copies.add(s, { dex, shiny: !!shiny, at: now });']]],
+  ['obtain drops the method (every copy is other)', 'db', [['G.Copies.add(s, { dex, shiny: !!shiny, from, at: now, nature });', 'G.Copies.add(s, { dex, shiny: !!shiny, at: now, nature });']]],
   ['obtain overwrites the first date on a repeat', 'db', [['    if (!s.owned[dex]) s.owned[dex] = { at: now, from };\n', '    s.owned[dex] = { at: s.owned[dex] ? 1 : now, from };\n']]],
   // ---- ride-along fix: top bar coins ----
   ['a save write no longer redraws the coins', 'db', [['guests play with a team too\n    redrawCoins();\n', 'guests play with a team too\n']]],

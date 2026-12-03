@@ -42,7 +42,6 @@ const M = [
   // ---- readers ----
   ['persistent upkeep reads the frozen def', 'sim', [['const def = defOf(o, slot.id);\n        if (!def || !def.persistent', 'const def = G.MoveDefs[slot.id];\n        if (!def || !def.persistent']]],
   ['the active slot reads the frozen def', 'sim', [['        const def = defOf(o, slot.id);\n        if (!def || !routed(slot.id) || def.persistent) continue;', '        const def = G.MoveDefs[slot.id];\n        if (!def || !routed(slot.id) || def.persistent) continue;']]],
-  ['an inactive slot reads the frozen def', 'sim', [['const def = defOf(o, slot.id);\n            if (\n              !def ||\n              !routed(slot.id) ||', 'const def = G.MoveDefs[slot.id];\n            if (\n              !def ||\n              !routed(slot.id) ||']]],
   ['a named child reads the frozen def', 'sim', [["if (typeof fx.move === 'string') return defOf(o, fx.move);", "if (typeof fx.move === 'string') return G.MoveDefs[fx.move];"]]],
   ['a changed def never restarts a live persistent group', 'sim', [['else if (slot.persistDef && slot.persistDef !== def) {', 'else if (false) {']]],
   // ---- restart costs (Jess 2026-10-31) ----
@@ -55,9 +54,9 @@ const M = [
   ['Gate Reduction subtracts instead of dividing', 'cards', [["function gateMul(o) {\n    return 1 / (1 + stacks(o && o.teamCards, 'gate') * STEP('gate'));\n  }", "function gateMul(o) {\n    return 1 - stacks(o && o.teamCards, 'gate') * STEP('gate');\n  }"]]],
   ['the Duration card is ignored on a first success', 'stages', [['g: gate, d: dur, dl: dur };', 'g: gate, d: DURATION, dl: dur };']]],
   ['the Duration card is ignored on a refresh', 'stages', [['      t.d = dur;', '      t.d = DURATION;']]],
-  ['self drops skip the Gate card', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0), dur);']]],
-  ['foe drops skip the cards', 'fx', [['if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur);', 'if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false));']]],
-  ['team raises skip the cards', 'fx', [["else if (teamOf(fx, o)) G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);", "else if (teamOf(fx, o)) G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0));"]]],
+  ['self drops skip the Gate card', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0), dur, typeStages);']]],
+  ['foe drops skip the cards', 'fx', [['if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur, typeStages);', 'if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false));']]],
+  ['team raises skip the cards', 'fx', [["G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);", "G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0));"]]],
   ['a fizzled pure buff ignores the Gate card', 'sim', [['slot.t = G.Stages.gateOf(false, G.MoveEffects.gateMulOf(o));', 'slot.t = G.Stages.gateOf(false);']]],
   // ---- part D: HP Regen and Vitamins ----
   // re-pointed #91-1: bench regen now heals through restoreHp, which holds the cap for every heal

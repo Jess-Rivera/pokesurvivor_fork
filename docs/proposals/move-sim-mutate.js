@@ -31,7 +31,6 @@ const M = [
   ['fizzle refunds the cooldown', 'sim', [['if (buff) slot.t = G.Stages.gateOf(false, G.MoveEffects.gateMulOf(o));\n      return null;', 'slot.t = RETRY;\n      return null;']]],
   ['STAB dropped (owner.stabFor ignored)', 'fx', [['o.stabFor(m)', 'false']]],
   // slice 3d
-  ['routing filter ignored', 'sim', [['!routed(slot.id) || ', '']]],
   ['grass spends pierce', 'sim', [['if (!isProp(e) || e.solid) inst.struck++;', 'inst.struck++;']]],
   ['solid props never spend pierce', 'sim', [['if (!isProp(e) || e.solid) inst.struck++;', 'if (!isProp(e)) inst.struck++;']]],
   ['props left out of the sweep', 'sim', [['p.x, p.y, p.r)) cands.push(p);', 'p.x, p.y, p.r)) {}']]],

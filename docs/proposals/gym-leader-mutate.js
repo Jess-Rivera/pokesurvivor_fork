@@ -31,7 +31,7 @@ const M = [
   ['hpMult does not carry forward', GY, 'if (k <= loop) at = m[k];', 'if (k === loop) at = m[k];'],
   // hit parity
   ['hit i-frames stay on', LD, "get hitIframes() {\n    const v = this.rule('hitIframes');", "get hitIframes() {\n    return 0.45;\n    const v = this.rule('hitIframes');"], // slice 6 retarget
-  ['the melee cushion is off for a leader', PL, 'const close = this.activeGroup().some(', 'const close = !this.isRival && this.activeGroup().some('], // slice 8 retarget
+  ['the melee cushion is off for a leader', PL, 'const close = this.meleeCushion();', 'const close = this.isRival ? 1 : this.meleeCushion();'], // slice 8 retarget
   ['the attacker items are dropped', FX, 'b.itemMul = G.Stats.itemDmgMul(b.owner, def.type, typeK(b.owner, def.type, pl));', 'b.itemMul = 1;'],
   ['takeHit ignores the items', PL, '* (b.itemMul || 1);', ';'],
   ['Power Stone is dropped', FX, 'b.stone = b.owner.stoneType === def.type;', 'b.stone = false;'],

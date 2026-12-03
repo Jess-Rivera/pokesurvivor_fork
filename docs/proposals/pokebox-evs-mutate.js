@@ -31,11 +31,11 @@ const M = [
   ["the EV cap ignores 252 (clean, setEvs)", "copies", [["wholeUpTo(Array.isArray(six) ? six[k] : 0, EV_MAX)", "wholeUpTo(Array.isArray(six) ? six[k] : 0, Infinity)"]]],
   ["setEvs skips the cap", "copies", [["    const e = cappedEvs(six);", "    const e = six.slice();"]]],
   ["setEvs keeps an all-zero field", "copies", [["    if (e.some((v) => v > 0)) c.e = e;\n    else delete c.e;", "    c.e = e;"]]],
-  ["constructor HP ignores EVs", "player", [["G.Stats.hpForLevel(this.baseHpStat, 1, this.statIv(0), this.statEv(0))", "G.Stats.hpForLevel(this.baseHpStat, 1, this.statIv(0))"]]],
-  ["maxHpAt ignores EVs", "player", [["G.Stats.hpForLevel(this.baseHpStat, level, this.statIv(0), this.statEv(0))", "G.Stats.hpForLevel(this.baseHpStat, level, this.statIv(0))"]]],
+  ["constructor HP ignores EVs", "player", [["this.statProf, 0), 1, this.statIv(0), this.statEv(0))", "this.statProf, 0), 1, this.statIv(0))"]]],
+  ["maxHpAt ignores EVs", "player", [["level,\n      this.statIv(0),\n      this.statEv(0)\n", "level,\n      this.statIv(0),\n      0\n"]]],
   ["movement ignores EVs", "player", [["this.statNat(5), this.statEv(5))", "this.statNat(5))"]]],
-  ["damage dealt ignores EVs", "stats", [[": attack(atkBase, level, p.iv[1], p.ev[1], p.nat[1]);", ": attack(atkBase, level, p.iv[1], 0, p.nat[1]);"]]],
-  ["damage taken ignores EVs", "stats", [[": defense(playerDefBase, playerLevel, p.iv[2], p.ev[2], p.nat[2]);", ": defense(playerDefBase, playerLevel, p.iv[2], 0, p.nat[2]);"]]],
+  ["damage dealt ignores EVs", "stats", [[": attack(raisedBase(atkBase, p, 1), level, p.iv[1], p.ev[1], p.nat[1]);", ": attack(raisedBase(atkBase, p, 1), level, p.iv[1], 0, p.nat[1]);"]]],
+  ["damage taken ignores EVs", "stats", [[": defense(raisedBase(playerDefBase, p, 2), playerLevel, p.iv[2], p.ev[2], p.nat[2]);", ": defense(raisedBase(playerDefBase, p, 2), playerLevel, p.iv[2], 0, p.nat[2]);"]]],
 ];
 
 require('../../tools/mutate-runner.js')({
