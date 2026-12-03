@@ -23,9 +23,11 @@ const EXPECTED = Object.freeze({
 const expectedFailures = Object.keys(EXPECTED).filter((name) => EXPECTED[name] !== true);
 
 let failureCount = 0;
+// Prints only failures (Jess: no pass spam); a clean run is the one summary line at the end.
 const verify = (condition, message) => {
-  console.log((condition ? 'ok    ' : 'FAIL  ') + message);
-  if (!condition) failureCount++;
+  if (condition) return;
+  console.log('FAIL  ' + message);
+  failureCount++;
 };
 
 /** Runs the runner over the fixtures; returns { exitCode, reasons by failed name, summary line }. */

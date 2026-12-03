@@ -1,6 +1,6 @@
 # TEST-FIRST, how a slice is built test-first (say "tdd")
 
-Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic: combat, moves, stats, gyms, items, shops, saves. UI and feel changes are NOT test-first: use the headless smokes (file:// and http) plus Jess's feel test.
+Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic: combat, moves, stats, gyms, items, shops, saves. UI and feel changes are NOT test-first: use the headless smokes (`node tools/run-smokes.js`; tests tagged for file:// run there, the rest on the runner's in-memory origin) plus Jess's feel test.
 
 ## Where tests live
 - Harnesses: docs/proposals/*-harness.js (node; tools/check.js finds them by name and fails on a nonzero exit or any FAIL line).
