@@ -408,3 +408,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   Deleted catchup, hooks, debug-movechecker harnesses. Applied rewrites to about 60 harnesses (about 110 mutants cut).
 - NOT RUN: the harness rewrites and the last check.js edit. No js/ game code changed all session.
   Stopped at: run check.js, the risky harnesses and every mutate file (STATE START HERE).
+
+## 2026-12-02 (home, Claude Code): #213 rewrites run, mutation pass, CLAUDE.md trim
+- CLAUDE.md trimmed (repeats and who-and-when tags out); the old "Spanish messages stay G.T() keys" line removed, and
+  the 2026-10-21 dialogs decision notes the 2026-12-01 Spanish decision supersedes it. Memory files trimmed to match.
+- check.js: one red, player-entity compared the DODGE getter by identity (a new object each read); now by value.
+  team-harness reads SWAP_LOCK and SWAP_IFRAME (retune test). Mutation pass: 7 MISSED, 22 STALE; 8 removed, 21
+  refreshed, all 41 scripts clean. New unchecked behaviors listed on #110; redundant move-sim branches on #204.
+- Filed #215 (mutation pass is 9 min, leader-ai 424 s). Stopped at: Jess running run-smokes.js.

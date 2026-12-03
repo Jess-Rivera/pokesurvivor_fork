@@ -1,28 +1,24 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-02, work (Quick). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2).
+Last updated: 2026-12-02, home (Claude Code). Branch: chore/213-split-smoke-ui (off feature/126-ui-work-2).
 
 ## START HERE
-The #213 harness rewrites (about 60 docs/proposals files and their mutate files) are written but NOT run; they came
-from parallel Quick batches, 12 of them rewritten whole by hand. Before anything else at home:
-1. `npm run format`, then `node tools/check.js` (it now FAILS on lint errors and format drift).
-2. The riskiest harnesses first: boss-owner, team-cards, player-move-trace, player-entity, pokebox-copies, gym-leader,
-   leader-stats, status-sliceC, gyms-only, items-f1, item-batch1, status-sliceE1, shops, move-selfcast, leader-ai.
-3. Every docs/proposals/*-mutate.js: remove any mutant now MISSED (only a cut check caught it); refresh STALE ones.
-   Expect leader-ai "the Decider reads Info directly" and team "the lock is 4 s / 0 s", "the i-frames are 1 s".
-4. `node tools/run-smokes.js` (was 307 / 307 on the laptop before the rewrites).
-What each batch changed, and what it was least sure of: docs/AI Outputs/Issue-213/Harness rewrite reports.md. The
-verdicts and rulings: Check ledger.md in the same folder.
+#213 harness rewrites are run and green: check.js passed after one fix (player-entity compared the DODGE getter by
+identity), and all 41 docs/proposals/*-mutate.js catch every mutant (8 dead ones removed, 21 stale ones refreshed;
+commit f0582821). Jess was running `node tools/run-smokes.js` at session end (was 307 / 307): if it came back bad,
+that is the first job.
 
 ## Then, to close #213
-Mutation pass plan; the `--failed` self-test; TEST-FIRST's old "file:// and http" line; the close comment (ledger
-deletes, lane count, bugs found); then the --no-ff merge into feature/126-ui-work-2 (Jess). Then #209 toasts.
+The `--failed` self-test; TEST-FIRST's old "file:// and http" line; the close comment (ledger deletes, lane count,
+bugs found, the mutation pass numbers); then the --no-ff merge into feature/126-ui-work-2 (Jess). Then #209 toasts.
 
 ## Watch
-- team-harness still pins SWAP_LOCK 5 and SWAP_IFRAME 0.5 (the retune decision's own example): fix it.
-- player-move-trace lost its golden replay: 11 movement rules (push, stun, confusion, daze, dodge, ice glide...) and
-  player-entity's takeSlotInput and shakeStep have no check now (#110).
+- No check now (listed on #110): 11 movement rules from player-move-trace's lost golden replay, a leader attacking
+  while stunned, an inactive slot reading the card-changed def, the Decider reading Belief not Info; player-entity's
+  takeSlotInput and shakeStep.
+- #215: a full mutation pass is about 9 min, 424 s of it leader-ai-mutate.
+- #204 now also holds two redundant move-sim branches (upkeepPersistent stun and faint, routed in flinch).
 - gym/misty-win took 9.0 s on the laptop (limit 10 s). weather-end-clear-sky still reads from Node and pins card
   timings (left as is, Jess).
 - Re-Do revives with a bare `invuln = 2` in player.js (no named constant).
@@ -33,4 +29,4 @@ deletes, lane count, bugs found); then the --no-ff merge into feature/126-ui-wor
 #174 shiny catches; #164 sidegrades; #165; #163 type-to-material map and shop price; "last Elite Four beaten"
 wording; #131, #49, #107, #86, #99, #93, #60; #158 pin and close icons; #156.
 
-Rules: CLAUDE.md. Tests: decision 2026-12-02-213-the-retune-test.
+Rules: CLAUDE.md (trimmed 2026-12-02). Tests: decision 2026-12-02-213-the-retune-test.

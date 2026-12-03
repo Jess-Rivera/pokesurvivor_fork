@@ -14,8 +14,9 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01)
-0. #213 smoke rebuild (mid-slice, STATE.md START HERE): review done and rewrites applied 2026-12-02 but not yet run;
-   run and fix them, then the mutation pass, the --failed self-test, docs, the close comment. New issue drafted:
+0. #213 smoke rebuild (mid-slice, STATE.md START HERE): rewrites run and green, mutation pass clean (2026-12-02);
+   left: the run-smokes result, the --failed self-test, docs, the close comment. #215 (mutation run speed) needs
+   triage. New issue drafted:
    held move list into game data (from #213). #110 has the untouched-harness list. Then #209 toasts (look at Base UI's toast
    first). Later: #158 pin and nested (with keyboard into a tooltip), #210 online tips (deferred), #211 name tables to
    English, #212 touch code removal. Work machine: `git config merge.ff false` and `git config pull.ff only` once.
