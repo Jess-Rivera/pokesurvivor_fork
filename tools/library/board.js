@@ -80,22 +80,25 @@ const NAV = [
       // 2026-11-21-155-board-ends-at-primitives); #126 builds the pause screens in the game
     ],
   },
+  {
+    // whole screens put together from the composites (Jess 2026-12-04; replaced the Basic Editor stub)
+    title: 'Full Screen Mockups',
+    items: [{ id: 'mockups/in-run-active', title: 'In Run - Active' }],
+  },
 ];
-const EDITOR = { id: 'editor', title: 'Basic Editor', later: 'its own slice, after #155' };
 const pages = new Map();
 const addPages = (items) => items.forEach((item) => pages.set(item.id, item));
 NAV.forEach((group) => {
   if (group.items) addPages(group.items);
   (group.groups || []).forEach((sub) => addPages(sub.items));
 });
-pages.set(EDITOR.id, EDITOR);
 
-const navItem = (item, extra = '') =>
-  `<button type="button" class="nav-item${item.later ? ' is-later' : ''}${extra}" data-page="${esc(item.id)}">${esc(item.title)}</button>`;
+const navItem = (item) =>
+  `<button type="button" class="nav-item${item.later ? ' is-later' : ''}" data-page="${esc(item.id)}">${esc(item.title)}</button>`;
 const navGroup = (group) => `<details class="nav-group" open><summary>${esc(group.title)}</summary>
   ${(group.items || []).map((item) => navItem(item)).join('')}
   ${(group.groups || []).map(navGroup).join('')}</details>`;
-$('sidebar').innerHTML = NAV.map(navGroup).join('') + navItem(EDITOR, ' is-top');
+$('sidebar').innerHTML = NAV.map(navGroup).join('');
 
 // ---------- copy a name ----------
 function copyName(name) {

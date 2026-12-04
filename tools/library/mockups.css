@@ -1,0 +1,12 @@
+/* tools/library/mockups.css: the Full Screen Mockups pages (mockups.js). Board only. */
+.lib-screen {
+  position: relative;
+  overflow: hidden;
+}
+.lib-screen-piece {
+  position: absolute;
+}
+/* the screen draws the one stand-in map; each composite's crop drops its own so the crops can meet or overlap */
+.lib-screen .lib-area {
+  background: transparent !important;
+}

@@ -35,6 +35,7 @@ const DRAW = {
   'main.shop.tms': shopPage('main.shop.tms'),
   'catch.window': catchPage,
   'main.keepOrSell': keepSellPage,
+  'mockups/in-run-active': runActivePage,
 };
 // the shared fills the pixel shapes paint with (G.Lib.Pixels.PixelPatterns), once for the whole board
 const patternHost = document.createElement('div');
