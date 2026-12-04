@@ -12,7 +12,7 @@ build with the tests written first.
 ## #209 rulings so far (decisions 2026-12-03 and 2026-12-04, #209)
 Replicate Base UI's toast behavior, our look; interactive (a click stops on the toast); timeout 5000 ms (callers that
 pass one keep it); any stop of the run holds the toasts showing, new ones run; no swipe; bottom left on every screen (the run HUD moves under
-#218); anchored refusals 1500 ms by their button; an anchor redrawn or gone follows Base UI (hidden, timer runs on).
+#218); anchored refusals by their button, 1500 ms unless the caller passes a time; an anchor redrawn or gone follows Base UI (hidden, timer runs on).
 From mui/base-ui (store.ts, ToastRoot, ToastProvider, ToastPositioner): limit 3, pause on hover, focus and a
 background window.
 

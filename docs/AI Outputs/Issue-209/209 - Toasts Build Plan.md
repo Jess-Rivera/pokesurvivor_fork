@@ -51,7 +51,8 @@ flowchart LR
 - Pause rules from Base UI: hover and focus pause the stack, a background window pauses it; leaving resumes with the
   time left. F6 moves focus to the stack; Escape on a focused toast closes it. A click on a toast stops there.
 - Anchored: placed the way a tooltip is (side top, the tooltip's gap) with Tooltip Layer's placement and stage scale,
-  1500 ms. An anchor redrawn or gone while it shows: hidden, timer runs on (Base UI).
+  1500 ms unless its caller passes a time (decision 2026-12-04-209-anchored-refusals-keep-caller-time; the settings
+  bad key keeps its 2000 ms). An anchor redrawn or gone while it shows: hidden, timer runs on (Base UI).
 - No Preact: `ready: false` and toasts do nothing, as the tooltip layer does (the failed-to-load screen already
   covers a missing vendor script).
 
@@ -67,8 +68,9 @@ flowchart LR
 - Removed: the one toast element, its timer and the `toastEl` and `toastT` variables.
 
 ## Part F: js/game.js
-- readyToasts fires every "is ready to evolve!" toast at once, without the per-toast stagger or the starting delay
-  (see Decision 2). Each keeps its 3000 ms (READY_TOAST_MS).
+- readyToasts fires every "is ready to evolve!" toast at once, without the per-toast stagger or the starting delay,
+  as the stacking ruling has it: toasts fired together all show, and past the limit of 3 the oldest wait hidden
+  (limited). Each keeps its 3000 ms (READY_TOAST_MS).
 - frame(): at the end of each frame, the run counts as stopped while the state is paused, levelup or choice. When that
   changes from the frame before, it calls G.UI.holdToasts with the new value. One spot, so none of the ~20 state
   changes in the file is touched. The co-op hold state (held) is left out: local-first, and it is only reached in a
@@ -128,12 +130,9 @@ flowchart LR
   (505 lines now). No file crosses 1000.
 - **Touched-code cleanups:** the updater's Spanish line to English; the two 1 ms hacks removed.
 
-## Decisions for Jess (behavior changes the rulings do not spell out)
-1. **An anchored refusal always lasts 1500 ms**, even where the caller passed a time. The only one today is the
-   settings bad key, which passes 2000 ms; it becomes 1500.
-2. **Ready-to-evolve notices show with the catch notice**, not after it. readyToasts waited for the catch notice
-   because one toast replaced another. Stacked, the catch notice and up to two ready notices show together; any more
-   wait hidden (limited) and appear as the first ones close.
+## Decisions for Jess
+None open. Recorded 2026-12-04: an anchored refusal keeps a time its caller passes, else 1500 ms
+(decision 2026-12-04-209-anchored-refusals-keep-caller-time).
 
 ## Engineering rulings (for veto)
 - The store is its own file so the harness can test it without Preact (Part A).
@@ -183,13 +182,14 @@ lib/evolve.js and team/bench-poison-faints.js (they wrap G.UI.toast, which keeps
 **New harness:** docs/proposals/toast-store-harness.js loads only toast-store.js in Node with a fake clock. It checks:
 the limit and the limited flags; upsert restarts the timer and adds no second toast; the stack's pause keeps the time
 left; the run's hold keeps the time left; a toast added during the hold runs; releasing the hold leaves a
-hover-paused toast paused; a 0 timeout stays; an anchored toast whose anchor was gone at add goes to the stack.
+hover-paused toast paused; a 0 timeout stays; an anchored toast whose anchor was gone at add goes to the stack; an
+anchored toast takes 1500 ms with no time passed and keeps a time its caller passes.
 Needed: the smokes cannot cheaply fake time, and no harness covers the toast today. tools/check.js picks it up by name
 (every `*harness*.js` under docs/), so check.js does not change.
 
 **New mutation runner:** docs/proposals/toast-store-mutate.js breaks each rule above (limit off by one, upsert adds a
 second toast, pause loses the time left, the hold also stops toasts added during it, releasing the hold resumes a
-hover-paused toast, 0 closes at once, a gone anchor hides the refusal) and every break must make the harness fail.
+hover-paused toast, 0 closes at once, a gone anchor hides the refusal, an anchored toast ignores its caller's time) and every break must make the harness fail.
 Its name does not match `harness`, so check.js does not run it as one, as with ui-readers-mutate.js.
 
 **No change:** tools/check.js, intent scenarios (no move touched), debug sets (the feel test is in the menus and a
