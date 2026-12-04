@@ -18,18 +18,19 @@ flowchart LR
 ## Files the build touches
 | File | What changes | Why |
 |---|---|---|
-| js/ui/lib/behavior/toast-layer.js (new) | The manager and the two viewports (stack, anchored): add, upsert by id, close, limit, timers that pause on hover, focus and a background window, swipe, F6, Escape on a focused toast, the CSS variables the stack reads | Base UI's behavior; behavior layer, beside tooltip-layer.js (decision 2026-11-30-126-ui-behaviour-layer) |
+| js/ui/lib/behavior/toast-layer.js (new) | The manager and the two viewports (stack, anchored): add, upsert by id, close, limit, timers that pause on hover, focus, a background window and the run's pause, F6, Escape on a focused toast, the CSS variables the stack reads | Base UI's behavior; behavior layer, beside tooltip-layer.js (decision 2026-11-30-126-ui-behaviour-layer) |
 | js/ui/lib/primitives/toast/toast.js (new) | The look: Title, Description, Action, Close on panel.clean with the tone's edge | The tooltip's look and layer split (tooltip.js and tooltip-layer.js) |
 | js/ui/lib/primitives/toast/toast.css | Rewritten to the board's look and stack motion; stays in its dev.html link | The approved board look |
 | js/ui/ui.js | toast() becomes a thin hand-off that keeps its signature, adds an optional anchor, and returns the toast's id; a closeToast(id) beside it; the old one element and its timer go | Every caller keeps working; check.js slices ui.js from function ask( to function toast(, so toast() stays after ask() |
 | js/ui/lib/behavior/tooltip-layer.js | Exports its placement and its screen-scale read (both exist, private today) | Anchored toasts place the way tooltips do, at a fitted menu stage's scale; no copy of the placement code |
 | dev.html | Two script lines after tooltip-layer.js | New files; build.js picks them up from the scripts block |
-| js/game.js | readyToasts drops its stagger and fires its toasts together | The stack shows them all |
+| js/game.js | readyToasts drops its stagger and fires its toasts together; pausing and resuming the run hold and resume the toast timers | The stack shows them all; decision 2026-12-04-209-no-swipe-pause-holds-toasts |
 | js/core/updater.js | The countdown upserts one toast by id instead of re-firing, the toast('', 1) hack becomes closeToast; its Spanish line becomes its lang-en.js English | 1 ms hack; touched Spanish goes (decision 2026-12-01-spanish-goes-as-we-touch-it) |
 | js/ui/menu-team-sell.js | The standing prompt is one toast by id, closed with closeToast instead of toast(PROMPT, 1); its refuse() passes the anchor | 1 ms hack; anchored refusal |
 | Refusal sites (anchor passed where the button is in hand) | menu-cursor.js refuse (Enter or Space on a data-refusal button: the element is atElement), menu-upgrades.js refuse, menu-team.js refuseUpgradeSlot, shop-balls.js settle, menu-team-evolve.js refuse, menu-team-bag.js refuse, keep-sell-ui.js refuse and flip, settings-ui.js the bad key | The six groups Jess picked |
 | js/ui/lib/tokens/tokens.js | layer.toast's usedBy text | Accuracy |
 | js/data/changelog.js | Today's entry (free edit) | Changelog rule |
+| tools/library/toast-draft.js, toast-draft.css | The Live tab drops its swipe control and code | The board keeps matching the rulings (tools, free edit) |
 | Docs at the close | HUD-STYLE.md "Toasts" (canonical), the decision, STATE, TODO, DEVLOG, the #209 close comment | Slice close |
 
 Not touched: js/main.js NEED (it lists G.Lib, not its pieces; the new files register under G.Lib), tools/build.js,
@@ -41,7 +42,7 @@ tools/check.js, js/data/lang-en.js, the other ~70 callers, and everything in js/
   G.UI.toast's signature.
 - **New:** two files (toast.js look, toast-layer.js behavior), closeToast(id), an optional anchor on toast(). Nothing
   existing manages several notices at once; the old toast is one element by design.
-- **Not built:** promise toasts (Base UI's promise(): no caller), priority high and alertdialog (no urgent toast yet),
+- **Not built:** swipe to dismiss (decision 2026-12-04-209-no-swipe-pause-holds-toasts), promise toasts (Base UI's promise(): no caller), priority high and alertdialog (no urgent toast yet),
   titles and actions on real callers (the board shows them; no caller uses one yet), a shared toast for co-op (js/net,
   deferred). A Spanish sweep of untouched callers is not this slice.
 - **Where it lives:** the UI library's behavior and primitives layers, the owner of every shared UI piece; callers only
@@ -77,6 +78,7 @@ tools/check.js, js/data/lang-en.js, the other ~70 callers, and everything in js/
    Answered 2026-12-04: bottom left on every screen (decision 2026-12-04-209-toasts-bottom-left-everywhere); the run
    HUD moves out of the bottom left (decision 2026-12-04-126-run-hud-corners-layout).
 2. **The done-when wording** in Finding 1.
+   Answered 2026-12-04: agreed as proposed; #209's body carries it.
 
 ## Tests (named before approval)
 **New smokes**, one small test per file (decision 2026-12-01-213-smoke-tests-four-rules), written first as the
@@ -90,6 +92,8 @@ end-goal test:
 - tools/smokes/toast/anchored-refusal.js: Enter on an unaffordable Team Items card places "Unable to Afford" against
   that card, gone after its 1500 ms; a click stops on the toast and does not reach the card.
 - tools/smokes/toast/bottom-left.js: the stack sits at the agreed corner (replaces centred-pop-in.js).
+- tools/smokes/toast/pause-holds.js: pausing a run holds every timer and resuming continues with the time left
+  (decision 2026-12-04-209-no-swipe-pause-holds-toasts).
 
 **Changed smokes and helpers** (each reads `.toast` and its inline display, or its border colour, today):
 - tools/smokes/lib/toast.js (new helper): reads the shown toasts (text, tone, anchored or stacked) from the page. The
@@ -103,7 +107,7 @@ end-goal test:
 
 **Harness and mutation runner** (for veto: the smokes cannot cheaply fake time):
 - docs/proposals/toast-layer-harness.js: the manager's rules with a fake clock: limit and limited flags, upsert
-  restarts, pause keeps the time left, a 0 timeout stays, an anchor gone at add goes to the stack.
+  restarts, pause keeps the time left (hover and the run's pause), a 0 timeout stays, an anchor gone at add goes to the stack.
 - docs/proposals/toast-layer-mutate.js: breaks each of those (limit off by one, upsert adds a second toast, pause loses
   the time left, 0 closes at once, a gone anchor hides the refusal) to prove the harness catches them.
 

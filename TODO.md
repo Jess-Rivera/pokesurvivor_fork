@@ -14,8 +14,8 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-03)
-0. #209 toasts on feature/209-toasts: opened, board Toast page approved. Next: Jess answers the two decisions in
-   docs/AI Outputs/Issue-209/209 - Blast Radius.md (stack in a run, done-when wording), then the build plan (STATE).
+0. #209 toasts on feature/209-toasts: board Toast page approved, done-when agreed 2026-12-04. Next: the pause scope
+   answer, then the build plan (STATE). #218 run HUD layout (ready, under #126) frees the bottom left for the toasts.
    Triage #215 (mutation run speed), #216 (post-build check), #183 #184 #185 #203. From #213: #214 held move list
    into game data (ready),
    #110 has the untouched-harness list and the behaviors left with no check. Later: #158 pin and nested (with
