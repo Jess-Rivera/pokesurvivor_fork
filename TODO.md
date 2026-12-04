@@ -14,9 +14,11 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-04)
-0. #209 toasts built 2026-12-04: commit, the close comment and close, then the --no-ff merge into
-   feature/126-ui-work-2 (STATE). Next slice: #218 run HUD layout (ready, under #126; in a run, toasts cover the
-   lower roster rows until it lands) or #219 renames (ready, area:engine).
+0. #209 toasts done and merged into feature/126-ui-work-2. Next slice: #218 run HUD layout (ready, under #126; in a
+   run, toasts cover the lower roster rows until it lands), #220 pixelfx move visuals (lab under tools/ first), or
+   #219 renames (ready, area:engine).
+   UI review 2026-12-04 (STATE "Found this session"): #105 already built (close or narrow to the dim); the old
+   item choice screen (#scr-item) needs an issue, overlapping #183; #95's blocked label is stale.
    Triage #215 (mutation run speed), #216 (post-build check), #183 #184 #185 #203. #214 held move list into game
    data (ready),
    #110 has the untouched-harness list and the behaviors left with no check. Later: #158 pin and nested (with

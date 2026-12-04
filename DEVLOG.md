@@ -449,3 +449,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Broke and fixed: an unbound clearTimeout, markup in a behavior file, a hover before slide-in, frame-averaged timing.
   Split ball-sell (4 tests) and ball-arrows-reach-all (2). check.js all passed; toast 19/19; full suite 326/328.
 - Jess feel-tested. Stopped at: commit, the #209 close comment and close, the --no-ff merge into feature/126-ui-work-2.
+
+## 2026-12-04 evening (work, Quick): UI issue review, pixelfx move visuals (#220)
+- Catch-up: #209 merged and pushed. Reviewed the 25 open area:ui issues. #105 is already built (G.UI.ask draws
+  modal.dialog); the old yellow ask Jess still sees is the item choice (#scr-item), which has no issue yet.
+- Talked pixelfx (MIT): upgrade the vfx.js move effects, ported top-down, sized from the hitbox fields, rebaked on
+  an upgrade pick, canvas sized by measuring with a kept pivot. Jess filed #220 with the porting rules.
+- No js/ or tools/ change; check.js not run. Stopped at: picking #218, the #220 lab, or #219.
