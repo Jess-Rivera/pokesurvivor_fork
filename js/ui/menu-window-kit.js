@@ -106,7 +106,7 @@ G.MenuWindowKit = (() => {
     fontSize,
   }) {
     const focused = cursor.cursorOn() === id,
-      pressNow = () => (refusal ? refuse(refusal) : !disabled && onPress()),
+      pressNow = () => (refusal ? refuse(refusal, cursor.elementOf(id)) : !disabled && onPress()), // by its box
       glitch = look === 'glitch';
     return html`<div
       class=${'shop-button' + (refusal ? ' refused' : '') + (className ? ' ' + className : '')}

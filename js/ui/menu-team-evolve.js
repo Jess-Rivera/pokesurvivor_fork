@@ -85,9 +85,10 @@ G.MenuTeamEvolve = (() => {
   // ---------- the flow: press, pick, confirm, evolve, play ----------
   /**
    * One Team menu's Evolve. evolved(uid, result) is called once the evolve is saved (the menu follows the new species);
-   * revealed(dex) when the sequence shows the new species (the starburst); redraw() after any other change.
+   * revealed(dex) when the sequence shows the new species (the starburst); redraw() after any other change;
+   * refusalAnchor() the element a refusal's toast sits by (the cursor's; an item dropped passes its own, #209).
    */
-  function create({ evolved, revealed, redraw }) {
+  function create({ evolved, revealed, redraw, refusalAnchor }) {
     let popup = null, // { uid, choices: the ready branches }
       playing = null; // { from, to, fromName, toName }
 
@@ -126,17 +127,15 @@ G.MenuTeamEvolve = (() => {
     }
     /**
      * An evolution item put on copy `uid` from the Items Bag (#139 8c part 2): Evolve pressed over only the evolutions
-     * that spend that item. None spends it, or none of those is ready: refused with the reason.
+     * that spend that item. None spends it, or none of those is ready: refused with the reason, by `element` (where a
+     * drag let the item go), else by the cursor's element (#209).
      */
-    function pressWithItem(uid, itemId) {
+    function pressWithItem(uid, itemId, element) {
       if (playing) return;
       const copy = G.Copies.get(G.DB.save, uid),
         using = G.Evolution.branches(G.DB.save, uid).filter((branch) => branch.spends.includes(itemId)),
         ready = using.filter((branch) => branch.ready);
-      const refuse = (text) => {
-        G.Audio.sfx('error');
-        G.UI.toast(text);
-      };
+      const refuse = (text) => G.Lib.MenuCursor.refuse(text, element || refusalAnchor());
       if (!using.length)
         return refuse(`${copy ? nameOf(copy) : 'That Pokemon'} does not evolve with ${withArticle(itemName(itemId))}.`);
       if (!ready.length) return refuse(using[0].missing[0]);

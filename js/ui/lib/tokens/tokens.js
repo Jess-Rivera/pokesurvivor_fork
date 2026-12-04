@@ -333,7 +333,12 @@ G.Tokens = (() => {
       job: 'A dragged item; the sound panel',
       usedBy: '.shop-carry-ghost, .pm-carry-ghost, .sound-panel',
     },
-    { name: 'layer.toast', value: 60, job: 'Toasts; the support screen', usedBy: '.toast, #scr-support' },
+    {
+      name: 'layer.toast',
+      value: 60,
+      job: 'Toasts; the support screen',
+      usedBy: '.toast-layer (the toast stack and the anchored toasts), #scr-support',
+    },
     { name: 'layer.ask', value: 62, job: 'The shared ask dialog (G.UI.ask)', usedBy: '#scr-ask' },
     { name: 'layer.legal', value: 65, job: 'The legal screen', usedBy: '#scr-legal' },
     { name: 'layer.layoutEditor', value: 66, job: 'The touch layout editor', usedBy: '#scr-layout' },

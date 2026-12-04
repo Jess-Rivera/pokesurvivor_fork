@@ -315,5 +315,16 @@ G.Lib.TooltipLayer = (() => {
     if (anchor && !anchor.contains(event.relatedTarget)) leaveTooltip(event.relatedTarget);
   });
 
-  return { ready: true, TOOLTIP, showTooltip, hideTooltip, leaveTooltip, tooltipHandlers };
+  // placeTooltip, anchorScale and anchorHidden are G.Lib.ToastLayer's too: it places anchored toasts the same way (#209)
+  return {
+    ready: true,
+    TOOLTIP,
+    showTooltip,
+    hideTooltip,
+    leaveTooltip,
+    tooltipHandlers,
+    placeTooltip,
+    anchorScale,
+    anchorHidden,
+  };
 })();

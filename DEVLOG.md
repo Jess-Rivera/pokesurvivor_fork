@@ -424,3 +424,28 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   plus 3 harnesses and 4 check.js steps with reasons, bugs found). Jess reviewed the deletes and closed #213.
 - Filed #216 (post-build check for the built index.html, replacing hud-overlay 152 to 154). No game code changed.
   Stopped at: the --no-ff merge into feature/126-ui-work-2, then #209 toasts.
+
+## 2026-12-03 (work, Quick): #209 toasts opened, board Toast page approved
+- Read Base UI's toast docs and source (store.ts, ToastRoot, ToastProvider, ToastPositioner). Decision
+  2026-12-03-209-toasts-replicate-base-ui: Base UI's behavior, our look, interactive, 5000 ms, bottom left, anchored
+  refusals 1500 ms. Opening agreed and posted on #209. Reference: docs/AI Outputs/Issue-209/.
+- Board: tools/library toast-draft.js and .css (Look and Live tabs); placeTooltip takes an optional behaviour.
+- Blast Radius written (coding-principles plan check): 2 new files, ~10 refusal sites change, ~10 smokes move to one
+  reader. No js/ game code changed; check.js not run. Stopped at: Jess's two decisions, then the build plan (home).
+
+## 2026-12-04 (work, Quick): #209 build plan, run HUD layout ruled
+- Board: Full Screen Mockups replaces the Basic Editor stub; In Run - Active has six tabs (today, roster right,
+  compact row, column, full on demand, roster top left with a selectable DPS place). HUD comparables research saved.
+- Decided: the run HUD corners layout (#218 filed); toasts bottom left everywhere; no swipe, any stop holds them;
+  anchored refusals keep a caller's time; English-only toast box, no F6, focus by a click. Five decision files.
+- #209 build plan written, checked twice by a fresh plan-checker (Check.md, Recheck.md), now revision 4.
+- No js/ game code changed (tools/library only); check.js and format not run here. Stopped at: Jess's approval of
+  plan revision 4, then the build with tests first.
+
+## 2026-12-04 (work, Quick): #209 toasts built
+- Built plan parts A to L, tests first: G.Lib.ToastStore (26-test harness, 12/12 mutants caught), ToastLayer, Toast;
+  any stop of the run holds toasts; refusals sit by their button (MenuCursor.refuse); three Spanish toast lines English.
+- Decided: anchored toasts run on under the stack's pause, close then remove; smoke timing judged at home (2 files).
+- Broke and fixed: an unbound clearTimeout, markup in a behavior file, a hover before slide-in, frame-averaged timing.
+  Split ball-sell (4 tests) and ball-arrows-reach-all (2). check.js all passed; toast 19/19; full suite 326/328.
+- Jess feel-tested. Stopped at: commit, the #209 close comment and close, the --no-ff merge into feature/126-ui-work-2.

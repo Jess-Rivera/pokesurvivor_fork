@@ -91,7 +91,7 @@
             btn.onclick = () => {
               if (G.Progress.claim(m, weekly)) {
                 G.Audio.sfx('buy');
-                G.UI.toast('¡Premio recogido!');
+                G.UI.toast('Reward claimed!');
                 render();
               }
             };

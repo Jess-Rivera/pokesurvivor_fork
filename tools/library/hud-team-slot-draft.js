@@ -262,8 +262,15 @@ function teamPocketPanel(contentWidth, contentHeight, ramp = berryRamp()) {
 /** A bag pocket: a panel.pixel in a pocket's ramp holding its bought slots as circles two to a row, as the move slot's
  *  wells hold moves. contents is one entry per bought slot ({ at } holds an item, {} is empty); the berry pocket's by
  *  default. The team items pocket (hud-team-items-draft.js) uses it too. */
-function teamPocket(left, bottom, contents = TEAM_SLOT_BERRIES, ramp = berryRamp()) {
-  const { wellSize, wellGap, columns } = TEAM_SLOT.berries,
+// columns: the wells to a row, two by default (mockups.js lays a pocket in one row for the Full Screen Mockups trial)
+function teamPocket(
+  left,
+  bottom,
+  contents = TEAM_SLOT_BERRIES,
+  ramp = berryRamp(),
+  columns = TEAM_SLOT.berries.columns
+) {
+  const { wellSize, wellGap } = TEAM_SLOT.berries,
     rows = Math.ceil(contents.length / columns),
     panel = teamPocketPanel(columns * wellSize + (columns - 1) * wellGap, rows * wellSize + (rows - 1) * wellGap, ramp),
     wells = contents.map((held, index) => {

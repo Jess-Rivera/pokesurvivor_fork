@@ -122,14 +122,6 @@ body.sidebar-closed nav#sidebar {
 .nav-item.is-later {
   color: var(--lib-dim);
 }
-.nav-item.is-top {
-  margin-left: 0;
-  width: 100%;
-  font-weight: 600;
-  padding: 6px 8px;
-  border-radius: 6px;
-  margin-top: 8px;
-}
 
 /* ---------- main area ---------- */
 main {

@@ -105,6 +105,9 @@ combat docs; subsystem specs beat GDD; archives are history; CLAUDE.md is the on
 
 ## Coding conventions
 - Descriptive names that say what a thing is for on their own; never one letter or an unclear abbreviation.
+  An abbreviation is allowed only when it is an industry-wide or mainline Pokemon term (HUD, UI, DB, Lib, DEX, TM,
+  HP), means that standard thing where it is used, and does not blur with a neighbouring name. Decision
+  2026-12-04-219-abbreviation-rule.
 - Use G.UI.ask, never confirm/alert/prompt.
 - Combat-stat formulas and their constants (HP_SCALAR, SPEED_MEDIAN) live in G.Stats, never per entity.
 

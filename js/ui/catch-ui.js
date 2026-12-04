@@ -86,7 +86,7 @@ G.CatchUI = (() => {
     WOBBLE_FRAME_MS = 60, // each shake is half the wobble strip (six frames, alternating sides), about a third of a second
     RESULT_MS = 900, // a caught or fled catch closes this long after the result
     BREAK_OUT_MS = 260, // a miss: the ball stays open while the portrait comes back
-    RESULT_TOAST_MS = 2200, // the result's toast (G.UI.toast's own default)
+    RESULT_TOAST_MS = 2200, // the result's toast (the old default, kept; G.UI.toast's is now the store's 5000, #209)
     BAD_NEWS = 'bad'; // G.UI.toast's tone for bad news (the red edge)
 
   const BALL_SPRITES = G.BALL_SPRITES;

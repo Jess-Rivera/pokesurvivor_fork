@@ -436,16 +436,8 @@ Built from the UI library's pieces (js/ui/catch-ui.js, css/bw-catch.css; board t
 | Pokemon owned | panel.clean on grey.raised; 48 px portrait.round faces, grey.ink stroke |
 | Cursor | cursor.ring (yellow.base) on wells and faces, with the keys only; buttons show their own focus |
 | Buttons | button.glitch 280 x 54: Throw positive, Let It Go negative |
-| Result | a toast (below): caught is news, a miss, a flee and out of balls bad news |
+| Result | a toast (the board's Toast page, #209): caught is news, a miss, a flee and out of balls bad news |
 | Let It Go ask | modal.dialog, negative: opens on Keep trying (neutral), Let it go red |
-
----
-
-#### `[Approved]` Toasts (G.UI.toast, every screen; the UI library's toast, js/ui/lib/primitives/toast/toast.css, #128)
-- panel.clean's grey.panel body with a 1 px edge: teal.base for news, red.base for bad news (`tone 'bad'`), and a
-  2 px grey.ink outline round it (decision 2026-11-20-155-catch-result-is-a-toast-and-the-window-is-shorter). Before
-  #128: a `#181818` body with a 2 px `#29ceff` rim (#104c), bad news `#c8141c`.
-- Text: Michroma (`HudModule`) 20 px on 30 px lines, grey.white; long messages wrap at about 720 px. Bottom centre.
 
 ## Shapes
 

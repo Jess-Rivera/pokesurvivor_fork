@@ -2,6 +2,7 @@
 // (docs/TEST-FIRST.md): names and natures are read from the game's own copies, never typed here.
 'use strict';
 const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
+const { NEWEST_TOAST } = require('./toast.js');
 
 const CATCH = Object.freeze({
   eeveeDex: 133,
@@ -140,11 +141,12 @@ const forceRandom = (page, value) =>
   }, value);
 const restoreRandom = (page) => page.evaluate(() => (Math.random = window.realRandom || Math.random));
 
-/** The shown toast's text and its edge colour against the bad (red) and news (teal) tokens, or null when none. */
+/** The newest shown toast's text and its edge colour against the bad (red) and news (teal) tokens, or null when
+ *  none shows. */
 const readToastTone = (page) =>
-  page.evaluate(() => {
-    const toast = document.querySelector('.toast');
-    if (!toast || toast.style.display === 'none') return null;
+  page.evaluate((newest) => {
+    const toast = document.querySelector(newest);
+    if (!toast) return null;
     const probe = document.createElement('span');
     document.body.appendChild(probe);
     const tokenColour = (name) => {
@@ -156,12 +158,12 @@ const readToastTone = (page) =>
     probe.remove();
     const edge = getComputedStyle(toast).borderTopColor;
     return {
-      text: toast.textContent.trim(),
+      text: toast.querySelector('.toast-description').textContent.trim(),
       bad: toast.classList.contains('bad'),
       red: edge === red,
       teal: edge === teal,
     };
-  });
+  }, NEWEST_TOAST);
 
 /** Rescue copies (method r) in the Pokebox. */
 const rescuedInBox = (page) => page.evaluate(() => G.DB.save.box.filter((copy) => copy.m === 'r').length);

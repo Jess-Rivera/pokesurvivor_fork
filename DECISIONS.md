@@ -6,6 +6,14 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-04, #209 smoke timing is judged on the home machine; a full-run timeout on the work laptop is not a known failure (Jess)](docs/decisions/2026-12-04-209-smoke-timing-on-the-home-machine.md)
+- [2026-12-04, #209 anchored toasts run on under the stack's pause; a closed toast ends, then is removed (Jess)](docs/decisions/2026-12-04-209-anchored-run-on-close-then-remove.md)
+- [2026-12-04, #209 the toast box is English-only, its local Spanish callers become English; no toast key (Jess)](docs/decisions/2026-12-04-209-toast-box-english-only-no-f6.md)
+- [2026-12-04, #209 an anchored refusal keeps a time its caller passes, else 1500 ms (Jess)](docs/decisions/2026-12-04-209-anchored-refusals-keep-caller-time.md)
+- [2026-12-04, #209 toasts drop swipe to dismiss; pausing the run holds their timers (Jess)](docs/decisions/2026-12-04-209-no-swipe-pause-holds-toasts.md)
+- [2026-12-04, #126 run HUD layout: compact roster top left, the DPS panel at a chosen place, bags bottom right, the bottom left kept for toasts (Jess)](docs/decisions/2026-12-04-126-run-hud-corners-layout.md)
+- [2026-12-04, #209 the toast stack sits bottom left on every screen, a run included (Jess)](docs/decisions/2026-12-04-209-toasts-bottom-left-everywhere.md)
+- [2026-12-03, #209 toasts replicate Base UI's toast behavior, the look is ours; interactive, 5000 ms, anchored refusals at 1500 ms (Jess)](docs/decisions/2026-12-03-209-toasts-replicate-base-ui.md)
 - [2026-12-02, #213 the retune test: relations first, a hard number only as the last resort and never a retunable one (Jess)](docs/decisions/2026-12-02-213-the-retune-test.md)
 - [2026-12-02, #213 look tests are approved and compared on the home machine only; other machines skip them (Jess)](docs/decisions/2026-12-02-213-looks-on-the-home-machine-only.md)
 - [2026-12-01, #213 smoke tests: one small test of game functionality that knows what right looks like, one parallel runner, no known failures (Jess)](docs/decisions/2026-12-01-213-smoke-tests-four-rules.md)
