@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-04, #209 the toast box is English-only, its local Spanish callers become English; no toast key (Jess)](docs/decisions/2026-12-04-209-toast-box-english-only-no-f6.md)
 - [2026-12-04, #209 an anchored refusal keeps a time its caller passes, else 1500 ms (Jess)](docs/decisions/2026-12-04-209-anchored-refusals-keep-caller-time.md)
 - [2026-12-04, #209 toasts drop swipe to dismiss; pausing the run holds their timers (Jess)](docs/decisions/2026-12-04-209-no-swipe-pause-holds-toasts.md)
 - [2026-12-04, #126 run HUD layout: compact roster top left, the DPS panel at a chosen place, bags bottom right, the bottom left kept for toasts (Jess)](docs/decisions/2026-12-04-126-run-hud-corners-layout.md)
