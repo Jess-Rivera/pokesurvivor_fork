@@ -6,6 +6,7 @@ const { waitUntil } = require('../lib/setup.js');
 const { MENU } = require('../lib/pause-menu.js');
 const { openEvScreen, readEvScreen, evStep, readSavedEvs, pressAndWaitForAsk } = require('../lib/ev-screen.js');
 const { expectState } = require('../lib/expect.js');
+const { NEWEST_TOAST } = require('../lib/toast.js');
 
 const HP = 0;
 const HOME_AFTER_MS = 2000;
@@ -23,11 +24,14 @@ module.exports = {
     await pressAndWaitForAsk(page, 'learn');
     const learnedAt = Date.now();
     await page.click('#ask-ok');
-    await waitUntil(page, () => !!document.querySelector('.toast'), undefined, TOAST_SHOWN_LIMIT_MS);
-    const toast = await page.evaluate(() => {
-      const element = document.querySelector('.toast');
-      return { text: element.textContent, font: getComputedStyle(element).fontFamily };
-    });
+    await waitUntil(page, (newest) => !!document.querySelector(newest), NEWEST_TOAST, TOAST_SHOWN_LIMIT_MS);
+    const toast = await page.evaluate((newest) => {
+      const element = document.querySelector(newest);
+      return {
+        text: element.querySelector('.toast-description').textContent,
+        font: getComputedStyle(element).fontFamily,
+      };
+    }, NEWEST_TOAST);
     const during = await readEvScreen(page);
     const saved = await readSavedEvs(page, uids);
     const deaf = await page.evaluate(

@@ -1,34 +1,30 @@
-// The shared toast (G.UI.toast, toast.css): the plain tone has the grey.panel body and the teal.base rim, and the bad
-// tone keeps that shape with the red.base edge. The colours are read off the Unified tokens, not copied.
+// The shared toast (G.UI.toast, G.Lib.Toast): the plain tone has the grey.panel body and the teal.base edge, and the
+// bad tone keeps that shape with the red.base edge. The colours are read off the Unified tokens, not copied.
 'use strict';
 const { MENU } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
-const SHOWN_MS = 400;
-
 /** Shows a toast in `tone` and reads its body and edge, with the token colours they should be. */
 const readToast = (page, tone) =>
-  page.evaluate(
-    ({ shownMs, toastTone }) => {
-      G.UI.toast('Smoke check', shownMs, toastTone);
-      const probe = document.createElement('div');
-      probe.style.cssText =
-        'position: absolute; background: var(--color-grey-panel); border: 1px solid var(--color-teal-base);' +
-        ' color: var(--color-red-base)';
-      document.body.appendChild(probe);
-      const tokens = getComputedStyle(probe),
-        style = getComputedStyle(document.querySelector('.toast'));
-      const reading = {
-        body: style.backgroundColor === tokens.backgroundColor,
-        edge: style.borderTopColor,
-        teal: tokens.borderTopColor,
-        red: tokens.color,
-      };
-      probe.remove();
-      return reading;
-    },
-    { shownMs: SHOWN_MS, toastTone: tone }
-  );
+  page.evaluate(async (toastTone) => {
+    const id = G.UI.toast('Smoke check', 0, toastTone);
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const probe = document.createElement('div');
+    probe.style.cssText =
+      'position: absolute; background: var(--color-grey-panel); border: 1px solid var(--color-teal-base);' +
+      ' color: var(--color-red-base)';
+    document.body.appendChild(probe);
+    const tokens = getComputedStyle(probe),
+      style = getComputedStyle(document.querySelector('.toast[data-toast-id="' + CSS.escape(id) + '"]'));
+    const reading = {
+      body: style.backgroundColor === tokens.backgroundColor,
+      edge: style.borderTopColor,
+      teal: tokens.borderTopColor,
+      red: tokens.color,
+    };
+    probe.remove();
+    return reading;
+  }, tone);
 
 module.exports = {
   viewport: MENU.viewport,

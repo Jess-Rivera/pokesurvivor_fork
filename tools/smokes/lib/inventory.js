@@ -2,6 +2,7 @@
 // only: what the save holds against what is drawn.
 'use strict';
 const { waitUntil, tapKey } = require('./setup.js');
+const { NEWEST_TOAST_TEXT } = require('./toast.js');
 
 /** Every team item unlocked, `runSlots` slots bought and the loadout set, then the Inventory opened over the Main
  *  Menu. Returns the team item ids: plain (no group) and stones. */
@@ -28,11 +29,11 @@ async function openInventory(page, runSlots, loadout) {
 
 /** What the Inventory shows: its cards and slot panels, the keys' cursor, the swap line and toast, and the save. */
 function readInventory(page) {
-  return page.evaluate(() => {
+  return page.evaluate((newestText) => {
     const corner = document.querySelector('#scr-inventory .hud-cursor'),
       cornerHost = corner && corner.closest('[data-cursor-id]'),
       swapLine = document.querySelector('#scr-inventory .inv-swap-line'),
-      toast = document.querySelector('.toast');
+      toast = document.querySelector(newestText);
     return {
       inventory: G.UI.isOpen('scr-inventory'),
       shop: G.UI.isOpen('scr-gacha'),
@@ -51,11 +52,11 @@ function readInventory(page) {
       })),
       cursorOn: (cornerHost && cornerHost.dataset.cursorId) || '',
       swapLine: swapLine ? swapLine.textContent.trim() : '',
-      toast: toast && toast.style.display !== 'none' ? toast.textContent : '',
+      toast: toast ? toast.textContent : '',
       unlocked: G.Items.LIST.filter((item) => item.tier === 'run' && G.Items.unlocked(G.DB.save, item.id)).length,
       slotCap: G.Items.RUN_SLOTS_MAX,
     };
-  });
+  }, NEWEST_TOAST_TEXT);
 }
 
 /** A card's button, by its item id. */

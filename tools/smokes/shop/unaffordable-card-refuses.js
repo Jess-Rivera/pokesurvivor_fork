@@ -2,19 +2,21 @@
 // Afford", asks nothing, spends nothing and unlocks nothing.
 'use strict';
 const { openTeamItems, readTeamItems, useKeys, cursorTo } = require('../lib/shop.js');
-const { tapKey } = require('../lib/setup.js');
+const { tapKey, waitFrames } = require('../lib/setup.js');
+const { NEWEST_TOAST_TEXT, closeShownToasts } = require('../lib/toast.js');
 const { expectState } = require('../lib/expect.js');
 
 async function pressForRefusal(page, press) {
-  await page.evaluate(() => {
-    const toast = document.querySelector('.toast');
-    if (toast) toast.textContent = '';
-  });
+  await closeShownToasts(page);
   await press();
-  const result = await page.evaluate(() => ({
-    toast: (document.querySelector('.toast') || { textContent: '' }).textContent.trim(),
-    asked: G.UI.isOpen('scr-ask'),
-  }));
+  await waitFrames(page, 1); // the layer draws the toast on the next frame
+  const result = await page.evaluate(
+    (newestText) => ({
+      toast: (document.querySelector(newestText) || { textContent: '' }).textContent.trim(),
+      asked: G.UI.isOpen('scr-ask'),
+    }),
+    NEWEST_TOAST_TEXT
+  );
   if (result.asked) await page.click('#ask-no');
   const items = await readTeamItems(page);
   return { ...result, coins: items.coins, owned: items.ownedInSave };

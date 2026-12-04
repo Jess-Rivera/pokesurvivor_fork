@@ -293,10 +293,10 @@ G.KeepSellUI = (() => {
     G.Audio.sfx('confirm');
     shown.value = null;
     G.UI.hide('scr-keepsell');
-    G.UI.toast(noticeOf(result), NOTICE_MS);
     const done = onDone;
     onDone = null;
-    if (done) done();
+    if (done) done(); // the ready notices go first, so this notice is the newest and shows (#209)
+    G.UI.toast(noticeOf(result), NOTICE_MS);
   }
 
   /** "A, B and C" */

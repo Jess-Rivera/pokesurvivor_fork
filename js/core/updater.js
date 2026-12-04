@@ -20,6 +20,7 @@
 G.Updater = (() => {
   const EVERY = 5 * 60 * 1000,
     COUNTDOWN = 5;
+  const COUNTDOWN_TOAST_ID = 'updater-countdown'; // one toast, updated in place each second (#209)
   const tag = document.querySelector('script[src*="app.min.js?v="]');
   const mine = tag ? (tag.getAttribute('src').match(/v=([0-9a-f]+)/) || [])[1] : null;
   let pending = false,
@@ -71,14 +72,14 @@ G.Updater = (() => {
     const tick = () => {
       if (!safe()) {
         counting = false;
-        G.UI.toast('', 1);
+        G.UI.closeToast(COUNTDOWN_TOAST_ID);
         return;
       } // a game has started: it waits
       if (n <= 0) {
         reload();
         return;
       }
-      G.UI.toast('Hay una versión nueva del juego: actualizando en ' + n + ' s…', 1500);
+      G.UI.toast('A new version of the game is out: updating in ' + n + ' s…', 1500, '', { id: COUNTDOWN_TOAST_ID });
       n--;
       setTimeout(tick, 1000);
     };

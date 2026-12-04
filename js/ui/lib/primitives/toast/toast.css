@@ -1,40 +1,166 @@
-/* toast.css: the toast (#128 catch.window; decision 2026-11-20-155-catch-result-is-a-toast-and-the-window-is-shorter).
-   G.UI.toast (js/ui/ui.js) draws one element with the class toast, plus bad for bad news; this is its look, moved from
-   css/style.css (decision 2026-11-13-104c-learn-toast-and-shared-toast-look) into the Unified pieces: panel.clean's
-   grey.panel body with a 1 px edge, teal.base for news and red.base for bad news, a 2 px grey.ink outline round it,
-   Michroma 20 on 30 px lines in grey.white, at the bottom centre. CSS only: the element is G.UI.toast's.
-   Board: tools/library/catch-draft.js (catchToast). */
-.toast {
+/* toast.css: the toast's look (G.Lib.Toast) and the page's toast layer (G.Lib.ToastLayer; #209). The approved board
+   look and motion: tools/library, Toast page (decision 2026-12-03-209-toasts-replicate-base-ui), without the swipe.
+   The sizes are CSS variables: the look's from G.Lib.Toast TOAST_LOOK (on each toast), the layer's from
+   G.Lib.ToastLayer TOAST (on the layer). The stack's motion follows Base UI's toast example: each toast reads
+   --toast-index, --toast-offset-y and --toast-height, and the stack --toast-frontmost-height, which the layer sets the
+   way Base UI's Root does. */
+
+/* ---------- the layer: over every screen at layer.toast, never catching the pointer itself ---------- */
+.toast-layer {
   position: fixed;
-  left: 50%;
-  bottom: 30px;
-  transform: translateX(-50%);
+  inset: 0;
   z-index: var(--layer-toast);
-  box-sizing: border-box;
-  max-width: min(720px, calc(100vw - 40px));
-  padding: 12px 24px;
-  background: var(--color-grey-panel);
-  border: 1px solid var(--color-teal-base);
-  box-shadow: 0 0 0 2px var(--color-grey-ink);
-  font-family: 'HudModule', sans-serif;
-  font-size: 20px;
-  line-height: 30px;
-  color: var(--color-grey-white);
-  text-align: center;
-  pointer-events: none; /* it lies over buttons, which still take the click */
-  white-space: normal;
-  animation: toast-pop 0.2s ease-out;
+  pointer-events: none;
 }
-.toast.bad {
+
+/* ---------- the toast: panel.clean with the tone's edge and the grey.ink ring, Michroma in grey.white ---------- */
+.toast.panel-clean {
+  box-sizing: border-box;
+  border-color: var(--color-teal-base);
+  box-shadow: 0 0 0 var(--toast-outline) var(--color-grey-ink);
+  padding: var(--toast-padding);
+  color: var(--color-grey-white);
+  font-family: 'HudModule', sans-serif;
+  font-synthesis: none;
+  pointer-events: auto; /* the toasts take the pointer (interactive, Jess 2026-12-03) */
+  cursor: default;
+  user-select: none;
+  outline: none;
+}
+.toast.panel-clean.bad {
   border-color: var(--color-red-base);
 }
-@keyframes toast-pop {
-  from {
-    transform: translateX(-50%) scale(0.94);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(-50%);
-    opacity: 1;
-  }
+.toast:focus-visible {
+  outline: 2px solid var(--color-grey-white);
+  outline-offset: 2px;
+}
+.toast-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--toast-close-gap);
+  transition: opacity var(--toast-fade-ms);
+}
+.toast-words {
+  flex: 1;
+  min-width: 0;
+}
+.toast-title {
+  margin-bottom: var(--toast-title-gap);
+  color: var(--color-teal-base);
+  font-size: var(--toast-title-size);
+  line-height: var(--toast-title-line);
+}
+.toast.bad .toast-title {
+  color: var(--color-red-base);
+}
+.toast-description {
+  font-size: var(--toast-text-size);
+  line-height: var(--toast-text-line);
+}
+/* the action: centred on the words, clear of the close X (button.glitch's 6 px bar sits outside its body) */
+.toast-action {
+  flex: none;
+  align-self: center;
+  margin-right: 6px;
+  line-height: 0;
+}
+.toast-close {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.toast-icon {
+  display: block;
+}
+.toast-icon-outline {
+  fill: var(--color-grey-ink);
+}
+.toast-icon-fill {
+  fill: var(--color-grey-white);
+}
+
+/* ---------- the stack (Base UI's Viewport and Root): bottom left, the toasts hang off it ---------- */
+.toast-stack {
+  position: absolute;
+  left: var(--toast-edge);
+  bottom: var(--toast-edge);
+  width: min(var(--toast-width), calc(100% - 2 * var(--toast-edge)));
+  height: 0; /* no empty area takes the pointer */
+}
+.toast-stack > .toast {
+  --toast-scale: max(0, 1 - var(--toast-index) * var(--toast-scale-step));
+  --toast-clamped: var(--toast-frontmost-height, var(--toast-height));
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--toast-clamped);
+  z-index: calc(1000 - var(--toast-index));
+  transform-origin: bottom center;
+  /* collapsed: an older toast is scaled from its bottom, then lifted so its top peeks out */
+  transform: translateY(
+      calc(-1 * var(--toast-index) * var(--toast-peek) - (1 - var(--toast-scale)) * var(--toast-clamped))
+    )
+    scale(var(--toast-scale));
+  transition:
+    transform var(--toast-move-ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--toast-move-ms),
+    height 150ms;
+}
+/* a bridge over the gap below, so the pointer moving between spread toasts keeps the stack spread */
+.toast-stack > .toast::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(var(--toast-gap) + 1px);
+}
+.toast-stack > .toast[data-expanded] {
+  height: var(--toast-height);
+  transform: translateY(calc(-1 * var(--toast-offset-y) - var(--toast-index) * var(--toast-gap)));
+}
+.toast-stack > .toast[data-starting-style],
+.toast-stack > .toast[data-ending-style] {
+  transform: translateY(150%);
+}
+.toast-stack > .toast[data-ending-style],
+.toast-stack > .toast[data-limited] {
+  opacity: 0;
+}
+.toast-stack .toast-content[data-behind] {
+  opacity: 0;
+}
+.toast-stack .toast-content[data-expanded] {
+  opacity: 1;
+}
+
+/* ---------- anchored toasts (Base UI's Positioner): window pixels from the layer, scaled to the anchor's screen ---------- */
+.toast-anchored-layer {
+  position: absolute;
+  inset: 0;
+}
+.toast-anchored-place {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.toast-anchored-place[data-anchor-hidden] {
+  visibility: hidden;
+}
+.toast-anchored-place > .toast {
+  width: max-content;
+  max-width: var(--toast-width);
+  transition:
+    opacity var(--toast-fade-ms),
+    transform var(--toast-fade-ms);
+}
+.toast-anchored-place > .toast[data-starting-style],
+.toast-anchored-place > .toast[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
 }

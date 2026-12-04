@@ -667,9 +667,12 @@ G.Game = (() => {
         pl = null;
         G.Flow.afterRun();
         // #146: catches that did not all fit wait for the keep-or-sell list; otherwise the short notice. The ready
-        // toasts follow either (#139 8c part 4).
-        if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore, 0));
-        else readyToasts(readyBefore, catchNotice(settled));
+        // toasts go first either way (#139 8c part 4), so the catch notice is the newest and shows (#209).
+        if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore));
+        else {
+          readyToasts(readyBefore);
+          catchNotice(settled);
+        }
       }
     );
   }
@@ -677,21 +680,19 @@ G.Game = (() => {
   const CATCH_TOAST_MS = 5000,
     READY_TOAST_MS = 3000;
 
-  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list, #146).
-   *  Returns how long its toast shows (0 for none). */
+  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list,
+   *  #146). */
   function catchNotice(settled) {
-    if (!settled.placed.length) return 0;
-    G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', CATCH_TOAST_MS);
-    return CATCH_TOAST_MS;
+    if (settled.placed.length) G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', CATCH_TOAST_MS);
   }
 
-  /** #139 8c part 4 (F13): one "is ready to evolve!" toast after another, from `delay` ms, for each copy that became
-   *  ready since `readyBefore` (kept catches included, so it is read after the keep-or-sell list). */
-  function readyToasts(readyBefore, delay) {
+  /** #139 8c part 4 (F13): an "is ready to evolve!" toast for each copy that became ready since `readyBefore` (kept
+   *  catches included, so it is read after the keep-or-sell list), all at once: the toasts stack (#209), and past the
+   *  stack's limit the oldest wait hidden until newer ones close. */
+  function readyToasts(readyBefore) {
     const save = G.DB.save;
-    G.Evolution.newlyReady(save, readyBefore).forEach((uid, index) =>
-      setTimeout(() => G.UI.toast(G.Evolution.readyNotice(save, uid), READY_TOAST_MS), delay + index * READY_TOAST_MS)
-    );
+    for (const uid of G.Evolution.newlyReady(save, readyBefore))
+      G.UI.toast(G.Evolution.readyNotice(save, uid), READY_TOAST_MS);
   }
 
   /*
@@ -1112,6 +1113,17 @@ G.Game = (() => {
   // the HTML HUD (hidden by pause-menu.css) is not read; frozenRedraw asks for one more frame (a resize, a setting).
   let frozenRedraw = false;
   const heldByPauseMenu = () => state === 'paused' && !!pl && G.PauseMenu.ready && G.PauseMenu.isFullyOpen();
+  // #209: any stop of the run (the pause menu, the level-up draft, the choice screens) holds the toasts showing, and
+  // resuming lets them run on (decision 2026-12-04-209-no-swipe-pause-holds-toasts). Read once a frame, so none of
+  // the state changes is touched; the co-op hold state ('held') is left out (local-first, reached only in a group).
+  const RUN_STOPPED_STATES = new Set(['paused', 'levelup', 'choice']);
+  let toastsHeld = false;
+  function syncToastHold() {
+    const stopped = RUN_STOPPED_STATES.has(state);
+    if (stopped === toastsHeld) return;
+    toastsHeld = stopped;
+    G.UI.holdToasts(stopped);
+  }
   // The next frame is requested BEFORE anything else: if something fails midway, the
   // game continues (before it would freeze forever and you had to reload;
   // that is how a huge game was lost once).
@@ -1132,7 +1144,7 @@ G.Game = (() => {
         try {
           G.UI.hideAll();
           quitRun(true); // a crash is not the player's choice: the run's EVs are kept
-          G.UI.toast('El juego ha fallado: tu partida se ha guardado hasta aquí', 5000);
+          G.UI.toast('The game crashed: your run has been saved up to this point', 5000);
         } catch (e2) {
           console.error('[Game] could not close the game:', e2);
         }
@@ -1172,6 +1184,7 @@ G.Game = (() => {
     frozenRedraw = false;
     if (!held) G.HudOverlay.sync(!!pl && state !== 'ui'); // #64: the HTML HUD reads the frame just drawn
     G.UI.tick(dt);
+    syncToastHold();
 
     G.Input.endFrame();
   }

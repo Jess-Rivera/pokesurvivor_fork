@@ -3,6 +3,7 @@
 'use strict';
 const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
 const { expectState } = require('./expect.js');
+const { NEWEST_TOAST_TEXT } = require('./toast.js');
 
 const CATCHES = Object.freeze([
   { dex: 147, name: 'Dratini', nature: 3, natureName: 'Adamant' },
@@ -42,7 +43,7 @@ async function openListAfterFall(page, freePlaces) {
 
 /** The list as the tests see it: rows and their Keep marks, the free-places counter, the save, the last toast. */
 function readList(page) {
-  return page.evaluate(() => {
+  return page.evaluate((newestText) => {
     const rows = [...document.querySelectorAll('#ks-window .ks-row')];
     return {
       open: G.KeepSellUI.isOpen(),
@@ -55,9 +56,9 @@ function readList(page) {
       box: G.DB.save.box.length,
       coins: G.DB.save.coins,
       teamMenuOpen: G.UI.isOpen('scr-roster'),
-      toast: (document.querySelector('.toast') || {}).textContent || '',
+      toast: (document.querySelector(newestText) || {}).textContent || '',
     };
-  });
+  }, NEWEST_TOAST_TEXT);
 }
 
 /** Waits until the list view meets isDone, and returns it. */
@@ -98,7 +99,7 @@ async function openCompareList(page) {
 
 /** The compare scene as seen: owned faces, the side panels' copies, the counter, the toast, the dialog, Detail. */
 function readPanels(page) {
-  return page.evaluate(() => {
+  return page.evaluate((newestText) => {
     const windowBox = document.getElementById('ks-window').getBoundingClientRect();
     const side = (left) =>
       [...document.querySelectorAll('#scr-keepsell .ks-side .tm-short')].find((element) => {
@@ -115,11 +116,11 @@ function readPanels(page) {
       counter: [...document.querySelectorAll('#ks-window .ks-text')]
         .map((text) => text.textContent.trim())
         .find((text) => /free place/.test(text)),
-      toast: (document.querySelector('.toast') || {}).textContent || '',
+      toast: (document.querySelector(newestText) || {}).textContent || '',
       asking: G.UI.isOpen('scr-ask'),
       detail: G.Settings.get('keepSellDetail'),
     };
-  });
+  }, NEWEST_TOAST_TEXT);
 }
 
 /** Waits until the compare view meets isDone, and returns it. */

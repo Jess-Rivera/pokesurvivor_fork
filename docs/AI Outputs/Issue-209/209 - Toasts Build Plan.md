@@ -1,5 +1,9 @@
 # #209 Toasts: Build Plan
 
+APPROVED by Jess 2026-12-04 as written (revision 4). Build order: Part A (store, harness, mutation runner) first.
+Built Part A 2026-12-04, with two rulings made during it (decision 2026-12-04-209-anchored-run-on-close-then-remove):
+anchored toasts run on under the stack's pause, and close marks a toast ending while remove drops it after its exit.
+
 Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
 Check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4
 answers the targeted recheck ("209 - Toasts Build Plan Recheck.md": 1 blocker, 4 should-fix, 5 nits) and Jess's

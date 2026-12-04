@@ -5,6 +5,7 @@
 const { openTms, readTms, chooseBuyer, tmButton } = require('../lib/shop-tms.js');
 const { shortPrices, showsPrice } = require('../lib/shop.js');
 const { waitUntil, waitFrames } = require('../lib/setup.js');
+const { NEWEST_TOAST_TEXT, closeShownToasts } = require('../lib/toast.js');
 const { expectState } = require('../lib/expect.js');
 
 module.exports = {
@@ -27,17 +28,17 @@ module.exports = {
     );
     const bought = await readTms(page);
     const spent = before.coins - bought.coins;
-    await page.evaluate(() => {
-      const toast = document.querySelector('.toast');
-      if (toast) toast.textContent = '';
-    });
+    await closeShownToasts(page);
     await page.click(tmButton(target));
     await waitFrames(page, 2);
-    const again = await page.evaluate(() => ({
-      toast: (document.querySelector('.toast') || { textContent: '' }).textContent.trim(),
-      asked: G.UI.isOpen('scr-ask'),
-      coins: G.DB.save.coins,
-    }));
+    const again = await page.evaluate(
+      (newestText) => ({
+        toast: (document.querySelector(newestText) || { textContent: '' }).textContent.trim(),
+        asked: G.UI.isOpen('scr-ask'),
+        coins: G.DB.save.coins,
+      }),
+      NEWEST_TOAST_TEXT
+    );
     expectState(
       {
         labelShowedSpent: showsPrice(label, await shortPrices(page, [spent]), spent),

@@ -1,6 +1,7 @@
 // tools/smokes/lib/shop.js: steps the Shop (G.GachaUI, #scr-gacha) tests share (#213).
 'use strict';
 const { waitUntil, waitFrames, tapKey } = require('./setup.js');
+const { NEWEST_TOAST_TEXT, closeShownToasts } = require('./toast.js');
 
 const SHOP = Object.freeze({
   rich: 10000000, // PokeCoins for any purchase a test makes
@@ -150,18 +151,18 @@ async function cursorToFirstOwned(page) {
   return shopKey(page, 'ArrowDown');
 }
 
-/** Clears the toast, presses Enter on the item under the cursor, and returns the toast it shows and whether a dialog
- *  asked (answered No if it did). */
+/** Closes the shown toasts, presses Enter on the item under the cursor, and returns the toast it shows and whether a
+ *  dialog asked (answered No if it did). */
 async function enterForRefusal(page) {
-  await page.evaluate(() => {
-    const toast = document.querySelector('.toast');
-    if (toast) toast.textContent = '';
-  });
+  await closeShownToasts(page);
   await tapKey(page, 'Enter');
-  const result = await page.evaluate(() => ({
-    toast: (document.querySelector('.toast') || { textContent: '' }).textContent.trim(),
-    asked: G.UI.isOpen('scr-ask'),
-  }));
+  const result = await page.evaluate(
+    (newestText) => ({
+      toast: (document.querySelector(newestText) || { textContent: '' }).textContent.trim(),
+      asked: G.UI.isOpen('scr-ask'),
+    }),
+    NEWEST_TOAST_TEXT
+  );
   if (result.asked) await page.click('#ask-no');
   return result;
 }

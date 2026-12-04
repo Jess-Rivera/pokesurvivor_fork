@@ -9,6 +9,7 @@ G.MenuTeamSell = (() => {
   const PROMPT = 'Select a Pokemon to sell.',
     BULK_PROMPT = 'Select Pokemon, then press Sell again.';
   const PROMPT_MS = 60 * 60 * 1000; // the prompt stays until a Pokemon is picked or the mode ends
+  const PROMPT_TOAST_ID = 'team-sell-prompt'; // one standing toast: a new prompt updates it, end() closes it (#209)
   const coinText = (coins) => Math.floor(coins).toLocaleString('en-US');
 
   const { modifiers } = G.MenuWindowKit;
@@ -43,12 +44,12 @@ G.MenuTeamSell = (() => {
     let mode = null; // null, 'single' or 'bulk'
     const picked = new Set();
 
-    const prompt = (text) => G.UI.toast(text, PROMPT_MS);
+    const prompt = (text) => G.UI.toast(text, PROMPT_MS, '', { id: PROMPT_TOAST_ID });
     function end() {
       if (!mode) return;
       mode = null;
       picked.clear();
-      G.UI.toast(PROMPT, 1); // takes the standing prompt away
+      G.UI.closeToast(PROMPT_TOAST_ID); // takes the standing prompt away
       redraw();
     }
     function start(bulk) {
