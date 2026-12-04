@@ -18,13 +18,13 @@ flowchart LR
 ## Files the build touches
 | File | What changes | Why |
 |---|---|---|
-| js/ui/lib/behavior/toast-layer.js (new) | The manager and the two viewports (stack, anchored): add, upsert by id, close, limit, timers that pause on hover, focus, a background window and the run's pause, F6, Escape on a focused toast, the CSS variables the stack reads | Base UI's behavior; behavior layer, beside tooltip-layer.js (decision 2026-11-30-126-ui-behaviour-layer) |
+| js/ui/lib/behavior/toast-layer.js (new) | The manager and the two viewports (stack, anchored): add, upsert by id, close, limit, timers that pause on hover, focus and a background window, a hold while the run is stopped, F6, Escape on a focused toast, the CSS variables the stack reads | Base UI's behavior; behavior layer, beside tooltip-layer.js (decision 2026-11-30-126-ui-behaviour-layer) |
 | js/ui/lib/primitives/toast/toast.js (new) | The look: Title, Description, Action, Close on panel.clean with the tone's edge | The tooltip's look and layer split (tooltip.js and tooltip-layer.js) |
 | js/ui/lib/primitives/toast/toast.css | Rewritten to the board's look and stack motion; stays in its dev.html link | The approved board look |
 | js/ui/ui.js | toast() becomes a thin hand-off that keeps its signature, adds an optional anchor, and returns the toast's id; a closeToast(id) beside it; the old one element and its timer go | Every caller keeps working; check.js slices ui.js from function ask( to function toast(, so toast() stays after ask() |
 | js/ui/lib/behavior/tooltip-layer.js | Exports its placement and its screen-scale read (both exist, private today) | Anchored toasts place the way tooltips do, at a fitted menu stage's scale; no copy of the placement code |
 | dev.html | Two script lines after tooltip-layer.js | New files; build.js picks them up from the scripts block |
-| js/game.js | readyToasts drops its stagger and fires its toasts together; pausing and resuming the run hold and resume the toast timers | The stack shows them all; decision 2026-12-04-209-no-swipe-pause-holds-toasts |
+| js/game.js | readyToasts drops its stagger and fires its toasts together; a stop of the run (pause menu, level-up draft, choice screens) holds the toasts showing | The stack shows them all; decision 2026-12-04-209-no-swipe-pause-holds-toasts |
 | js/core/updater.js | The countdown upserts one toast by id instead of re-firing, the toast('', 1) hack becomes closeToast; its Spanish line becomes its lang-en.js English | 1 ms hack; touched Spanish goes (decision 2026-12-01-spanish-goes-as-we-touch-it) |
 | js/ui/menu-team-sell.js | The standing prompt is one toast by id, closed with closeToast instead of toast(PROMPT, 1); its refuse() passes the anchor | 1 ms hack; anchored refusal |
 | Refusal sites (anchor passed where the button is in hand) | menu-cursor.js refuse (Enter or Space on a data-refusal button: the element is atElement), menu-upgrades.js refuse, menu-team.js refuseUpgradeSlot, shop-balls.js settle, menu-team-evolve.js refuse, menu-team-bag.js refuse, keep-sell-ui.js refuse and flip, settings-ui.js the bad key | The six groups Jess picked |
@@ -92,7 +92,7 @@ end-goal test:
 - tools/smokes/toast/anchored-refusal.js: Enter on an unaffordable Team Items card places "Unable to Afford" against
   that card, gone after its 1500 ms; a click stops on the toast and does not reach the card.
 - tools/smokes/toast/bottom-left.js: the stack sits at the agreed corner (replaces centred-pop-in.js).
-- tools/smokes/toast/pause-holds.js: pausing a run holds every timer and resuming continues with the time left
+- tools/smokes/toast/pause-holds.js, levelup-holds.js, raised-while-paused-runs.js: see the build plan's Tests
   (decision 2026-12-04-209-no-swipe-pause-holds-toasts).
 
 **Changed smokes and helpers** (each reads `.toast` and its inline display, or its border colour, today):
