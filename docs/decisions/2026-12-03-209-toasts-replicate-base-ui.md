@@ -3,7 +3,7 @@ title: "#209 toasts replicate Base UI's toast behavior; the look is ours (Jess)"
 date: 2026-12-03
 issues: [209]
 area: ui
-canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until the slice closes into docs/HUD-STYLE.md \"Toasts\")."
+canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look)."
 ---
 # 2026-12-03: #209 toasts replicate Base UI's toast behavior; the look is ours (Jess)
 
@@ -18,4 +18,4 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until th
   An anchor that is redrawn or gone follows Base UI (marked anchor-hidden, timer runs on).
 - Supersedes the one-element toast of 2026-11-13-104c-learn-toast-and-shared-toast-look (its look stands until the board).
 
-Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md.
+Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look).

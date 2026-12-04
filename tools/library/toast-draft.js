@@ -164,12 +164,10 @@ const TOAST_BEHAVIOUR = {
   gap: 10, // between toasts while the stack is spread out
   peek: 10, // how far each older toast shows past the front one while the stack is collapsed
   scaleStep: 0.1, // each older toast this much smaller while collapsed (Base UI's example: 0.1)
-  swipe: 'down right', // Base UI's swipeDirection (default ['down', 'right']); anchored toasts never swipe
   moveMs: 500, // the stack's slide (Base UI's example: 0.5 s)
   fadeMs: 250, // a hidden toast's text fading in, an anchored toast appearing
   anchoredSide: 'top', // an anchored toast's side, placed the way a tooltip is (Base UI's Positioner, default 'top')
 };
-const TOAST_SWIPE_THRESHOLD = 40; // Base UI's SWIPE_THRESHOLD: px past which letting go dismisses
 const TOAST_TABLES = { look: TOAST_LOOK, behaviour: TOAST_BEHAVIOUR };
 const TOAST_INPUTS = [
   { table: 'behaviour', key: 'limit', label: 'Limit', step: 1 },
@@ -185,12 +183,6 @@ const TOAST_INPUTS = [
   { table: 'behaviour', key: 'gap', label: 'Gap, spread (px)', step: 1 },
   { table: 'behaviour', key: 'peek', label: 'Peek, collapsed (px)', step: 1 },
   { table: 'behaviour', key: 'scaleStep', label: 'Shrink per toast', step: 0.05 },
-  {
-    table: 'behaviour',
-    key: 'swipe',
-    label: 'Swipe to dismiss',
-    choices: ['down right', 'down', 'right', 'up right', 'up', 'left right', 'none'],
-  },
   { table: 'behaviour', key: 'moveMs', label: 'Slide (ms)', step: 50 },
   { table: 'behaviour', key: 'fadeMs', label: 'Fade (ms)', step: 50 },
   { table: 'behaviour', key: 'anchoredSide', label: 'Anchored side', choices: ['top', 'bottom', 'left', 'right'] },
@@ -227,13 +219,6 @@ function naturalHeight(element) {
   element.style.height = previous;
   return height;
 }
-/** Base UI's getDismissDirection: the allowed direction the pointer went furthest in, past the threshold. */
-function swipeDismissDirection(directions, { x, y }) {
-  const pulls = { right: x, left: -x, down: y, up: -y },
-    passed = directions.filter((direction) => pulls[direction] > TOAST_SWIPE_THRESHOLD);
-  passed.sort((first, second) => pulls[second] - pulls[first]);
-  return passed[0] || null;
-}
 /** One toast manager's state (Base UI's ToastStore): the stack is one, the anchored toasts another. */
 const newToastGroup = (root, stacked) => ({
   root,
@@ -258,7 +243,6 @@ function startToastDemo(demo) {
     groups = [stack, anchored],
     now = () => performance.now();
   let windowFocused = document.hasFocus(),
-    returnFocus = null,
     clicksReached = 0,
     nextId = 1,
     lastNote = '';
@@ -300,7 +284,7 @@ function startToastDemo(demo) {
   function buildElement(group, toast) {
     toast.el = document.createElement('div');
     toast.el.className = 'lib-clean ' + (group.stacked ? 'lib-toast' : 'lib-toast-anchored');
-    toast.el.tabIndex = 0; // Base UI's Root is focusable, so F6 and Tab reach it
+    toast.el.tabIndex = -1; // focusable by a click only, out of the tab order (Jess 2026-12-04; Tab stays the game's)
     toast.el.setAttribute('role', 'dialog'); // Base UI: 'dialog', or 'alertdialog' for priority high
     toast.el.setAttribute('aria-modal', 'false');
     toast.el.toggleAttribute('data-toast-root', true);
@@ -397,10 +381,7 @@ function startToastDemo(demo) {
       lastNote = `${toast.action} pressed on "${toast.description}"`;
       closeToast(group, toast);
     });
-    element.addEventListener('pointerdown', (event) => {
-      event.stopPropagation();
-      if (group.stacked) startSwipe(group, toast, event);
-    });
+    element.addEventListener('pointerdown', (event) => event.stopPropagation());
     element.addEventListener('pointerenter', () => setHovering(group, true));
     element.addEventListener('pointerleave', (event) => {
       const goingTo = event.relatedTarget,
@@ -415,42 +396,6 @@ function startToastDemo(demo) {
     group.hovering = hovering;
     layout(group);
   }
-  /** Base UI's swipe: drag in a swipe direction past the threshold and let go to dismiss; otherwise it springs back. */
-  function startSwipe(group, toast, down) {
-    const directions = TOAST_BEHAVIOUR.swipe === 'none' ? [] : TOAST_BEHAVIOUR.swipe.split(' '),
-      element = toast.el;
-    if (down.button !== 0 || !directions.length || down.target.closest('button')) return;
-    // a pull the toast cannot be swiped in is damped (Base UI's applyDirectionalDamping; the square root is ours)
-    const follow = (delta, positive, negative) =>
-        (delta > 0 && directions.includes(positive)) || (delta < 0 && directions.includes(negative))
-          ? delta
-          : Math.sign(delta) * Math.sqrt(Math.abs(delta)),
-      moved = (event) => ({
-        x: follow(event.clientX - down.clientX, 'right', 'left'),
-        y: follow(event.clientY - down.clientY, 'down', 'up'),
-      }),
-      setMovement = ({ x, y }) => {
-        element.style.setProperty('--toast-swipe-movement-x', px(x));
-        element.style.setProperty('--toast-swipe-movement-y', px(y));
-      },
-      move = (event) => setMovement(moved(event)),
-      end = (event) => {
-        element.removeEventListener('pointermove', move);
-        element.removeEventListener('pointerup', end);
-        element.removeEventListener('pointercancel', end);
-        element.removeAttribute('data-swiping');
-        const direction = event.type === 'pointercancel' ? null : swipeDismissDirection(directions, moved(event));
-        if (!direction) return setMovement({ x: 0, y: 0 });
-        element.dataset.swipeDirection = direction;
-        closeToast(group, toast);
-      };
-    element.setPointerCapture(down.pointerId);
-    element.toggleAttribute('data-swiping', true);
-    element.addEventListener('pointermove', move);
-    element.addEventListener('pointerup', end);
-    element.addEventListener('pointercancel', end);
-  }
-
   // ---- anchored toasts: placed the way a tooltip is, following the anchor; a gone anchor hides the toast ----
   function placeAnchored() {
     const stageBox = stage.getBoundingClientRect(),
@@ -497,7 +442,7 @@ function startToastDemo(demo) {
     requestAnimationFrame(tick);
   }
 
-  // ---- the window, F6 and the page ----
+  // ---- the window and the page (no toast key: F6 is not built, Jess 2026-12-04) ----
   const onWindowFocus = () => {
       windowFocused = true;
       groups.forEach(layout);
@@ -505,26 +450,11 @@ function startToastDemo(demo) {
     onWindowBlur = () => {
       windowFocused = false;
       groups.forEach(layout);
-    },
-    // Base UI: F6 jumps into the toast region and F6 again returns focus to where it was
-    onKey = (event) => {
-      if (event.key !== 'F6') return;
-      event.preventDefault();
-      if (stack.root.contains(document.activeElement)) return leaveToasts();
-      const front = stack.toasts.find((toast) => toast.status !== 'ending' && !toast.limited);
-      if (!front) return;
-      returnFocus = document.activeElement;
-      front.el.focus();
     };
-  function leaveToasts() {
-    if (returnFocus && returnFocus.isConnected) returnFocus.focus();
-    else document.activeElement.blur();
-  }
   function stop() {
     groups.forEach((group) => group.toasts.forEach((toast) => clearTimeout(toast.timer)));
     removeEventListener('focus', onWindowFocus);
     removeEventListener('blur', onWindowBlur);
-    document.removeEventListener('keydown', onKey);
   }
   function applyVars() {
     const behaviour = TOAST_BEHAVIOUR;
@@ -579,7 +509,6 @@ function startToastDemo(demo) {
   });
   addEventListener('focus', onWindowFocus);
   addEventListener('blur', onWindowBlur);
-  document.addEventListener('keydown', onKey);
   stack.root.addEventListener('focusin', () => {
     stack.focused = true;
     layout(stack);
@@ -633,13 +562,12 @@ function toastLiveSection() {
         stack and it spreads out (Base UI's data-expanded)</dd>
       <dt>Limit</dt><dd>Past the limit the oldest are kept but hidden and inert (data-limited), never closed early</dd>
       <dt>Timers</dt><dd>Each toast its own. Paused while the stack is hovered or focused and while the window is out of
-        focus, then resumed with the time left. Pausing the game does not pause them (Jess 2026-12-03)</dd>
+        focus, then resumed with the time left. In the game, any stop of the run holds the toasts showing and a toast
+        raised during the stop runs (Jess 2026-12-04); the board has no run</dd>
       <dt>Same again</dt><dd>A toast added with the id of one showing updates it in place, restarts its timer and pulses
         (Base UI's upsert and updateKey)</dd>
-      <dt>Swipe</dt><dd>Drag a toast in a swipe direction past ${TOAST_SWIPE_THRESHOLD} px and let go to dismiss (Base
-        UI's default: down and right); anchored toasts never swipe</dd>
-      <dt>Keys</dt><dd>F6 jumps to the front toast and back; Tab moves between toasts; Escape closes the focused
-        one</dd>
+      <dt>Keys</dt><dd>No toast key (F6 is not built) and no Tab (it stays the game's): a click gives a toast focus,
+        and Escape closes the focused one. No swipe (Jess 2026-12-04)</dd>
       <dt>Clicks</dt><dd>A click on a toast stops there; the counter above counts only clicks that reached the
         window</dd>
       <dt>Anchored</dt><dd>Click a dimmed Buy: Unable to Afford sits by that button for the anchored timeout, placed the
@@ -648,7 +576,8 @@ function toastLiveSection() {
       <dt>Source</dt><dd>Base UI's toast source, read 2026-12-03: store.ts, root/ToastRoot.tsx,
         provider/ToastProvider.tsx, positioner/ToastPositioner.tsx</dd>
       <dt>Window</dt><dd>Drag the stage's bottom right corner to try a small window</dd>
-      <dt>Decided</dt><dd>2026-12-03-209-toasts-replicate-base-ui</dd>
+      <dt>Decided</dt><dd>2026-12-03-209-toasts-replicate-base-ui, 2026-12-04-209-no-swipe-pause-holds-toasts,
+        2026-12-04-209-toast-box-english-only-no-f6</dd>
     </dl></section>`;
 }
 const TOAST_TABS = [

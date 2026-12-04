@@ -3,7 +3,7 @@ title: "#209 toasts drop swipe to dismiss; pausing the run holds their timers (J
 date: 2026-12-04
 issues: [209]
 area: ui
-canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until the slice closes into docs/HUD-STYLE.md \"Toasts\")."
+canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look)."
 ---
 # 2026-12-04: #209 toasts drop swipe to dismiss; pausing the run holds their timers (Jess)
 
@@ -16,4 +16,4 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until th
 - Supersedes two lines of 2026-12-03-209-toasts-replicate-base-ui: swipe in its behavior list, and "Pausing the game
   does not pause toasts".
 
-Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md.
+Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look).

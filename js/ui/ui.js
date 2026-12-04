@@ -1,5 +1,5 @@
 /* ============ ui.js — common interface utilities ============
- * - Mostrar / ocultar pantallas.
+ * - Showing and hiding screens.
  * - Animated PMD sprites inside DOM <canvas> (menu, collection,
  *   shop...). They are registered here and the main loop animates them with tick().
  * - Interface sounds (by delegation: any button plays on its own).
@@ -343,7 +343,7 @@ G.UI = (() => {
     };
   }
 
-  // ---------------- sprites en canvas del DOM ----------------
+  // ---------------- sprites in DOM canvases ----------------
 
   const live = new Set();
   // Only the canvases in view are animated (the collection has hundreds).
@@ -357,11 +357,11 @@ G.UI = (() => {
 
   /**
    * Animates a Pokemon inside a <canvas>.
-   * opts: { anim='Idle', dir=0, shiny, silhouette, lively (ataca de vez en
-   *         when), spin (keeps spinning), still (first frame only), shadow=true,
+   * opts: { anim='Idle', dir=0, shiny, silhouette, lively (attacks now and
+   *         then), spin (keeps spinning), still (first frame only), shadow=true,
    *         scale=2   FIXED pixel size (x2 as in the game): all the
    *                   Pokemon in a view come out with the same pixel, even though
-   *                   los gigantes no quepan enteros
+   *                   the giants do not fit whole
    *         hero      single-Pokemon view: it can reduce the scale so
    *                   it fits, because there it is not compared with anything }
    */
@@ -383,7 +383,7 @@ G.UI = (() => {
         if (io) io.unobserve(s.cv);
         continue;
       }
-      if (s.cv.offsetParent === null) continue; // pantalla oculta
+      if (s.cv.offsetParent === null) continue; // its screen is hidden
       // Out of view, or not reported yet: nothing drawn, so its sheets only load once the canvas scrolls near the view.
       if (io && seen.get(s.cv) !== true) continue;
       if (!s.opts.still) s.a.update(dt);

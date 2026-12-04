@@ -20,6 +20,8 @@
 // A look test also exports look: true. This machine's own settings live in tools/cache/smokes-machine.json (gitignored,
 // optional): { "lanes": N } replaces the default lane count, { "looks": false } skips the look tests here, since they
 // are approved and compared on the home machine only (decision 2026-12-02-213-looks-on-the-home-machine-only).
+// Timing is judged on the home machine too: a test that times out only in a full run on the work laptop and passes
+// alone is not a known failure (decision 2026-12-04-209-smoke-timing-on-the-home-machine).
 'use strict';
 const fs = require('fs'),
   os = require('os'),

@@ -112,8 +112,6 @@
 .lib-toast {
   --toast-scale: max(0, 1 - var(--toast-index) * var(--toast-scale-step));
   --toast-clamped: var(--toast-frontmost-height, var(--toast-height));
-  --toast-swipe-x: var(--toast-swipe-movement-x, 0px);
-  --toast-swipe-y: var(--toast-swipe-movement-y, 0px);
   position: absolute;
   left: 0;
   right: 0;
@@ -140,9 +138,6 @@
   right: 0;
   height: calc(var(--toast-gap) + 1px);
 }
-.lib-toast[data-swiping] {
-  transition: none;
-}
 .lib-toast[data-limited] {
   opacity: 0;
 }
@@ -165,12 +160,8 @@
 .lib-toast-viewport[data-place^='bottom'] .lib-toast {
   bottom: 0;
   transform-origin: bottom center;
-  transform: translateX(var(--toast-swipe-x))
-    translateY(
-      calc(
-        var(--toast-swipe-y) - var(--toast-index) * var(--toast-peek) - (1 - var(--toast-scale)) *
-          var(--toast-clamped)
-      )
+  transform: translateY(
+      calc(-1 * var(--toast-index) * var(--toast-peek) - (1 - var(--toast-scale)) * var(--toast-clamped))
     )
     scale(var(--toast-scale));
 }
@@ -179,24 +170,17 @@
 }
 .lib-toast-viewport[data-place^='bottom'] .lib-toast[data-expanded] {
   height: var(--toast-height);
-  transform: translateX(var(--toast-swipe-x))
-    translateY(calc(var(--toast-swipe-y) - var(--toast-offset-y) - var(--toast-index) * var(--toast-gap)));
+  transform: translateY(calc(-1 * var(--toast-offset-y) - var(--toast-index) * var(--toast-gap)));
 }
 .lib-toast-viewport[data-place^='bottom'] .lib-toast[data-starting-style],
-.lib-toast-viewport[data-place^='bottom'] .lib-toast[data-ending-style]:not([data-swipe-direction]) {
+.lib-toast-viewport[data-place^='bottom'] .lib-toast[data-ending-style] {
   transform: translateY(150%);
 }
 /* top: the same, mirrored */
 .lib-toast-viewport[data-place^='top'] .lib-toast {
   top: 0;
   transform-origin: top center;
-  transform: translateX(var(--toast-swipe-x))
-    translateY(
-      calc(
-        var(--toast-swipe-y) + var(--toast-index) * var(--toast-peek) + (1 - var(--toast-scale)) *
-          var(--toast-clamped)
-      )
-    )
+  transform: translateY(calc(var(--toast-index) * var(--toast-peek) + (1 - var(--toast-scale)) * var(--toast-clamped)))
     scale(var(--toast-scale));
 }
 .lib-toast-viewport[data-place^='top'] .lib-toast::after {
@@ -204,28 +188,15 @@
 }
 .lib-toast-viewport[data-place^='top'] .lib-toast[data-expanded] {
   height: var(--toast-height);
-  transform: translateX(var(--toast-swipe-x))
-    translateY(calc(var(--toast-swipe-y) + var(--toast-offset-y) + var(--toast-index) * var(--toast-gap)));
+  transform: translateY(calc(var(--toast-offset-y) + var(--toast-index) * var(--toast-gap)));
 }
 .lib-toast-viewport[data-place^='top'] .lib-toast[data-starting-style],
-.lib-toast-viewport[data-place^='top'] .lib-toast[data-ending-style]:not([data-swipe-direction]) {
+.lib-toast-viewport[data-place^='top'] .lib-toast[data-ending-style] {
   transform: translateY(-150%);
 }
-/* closing: it fades; a swiped one carries on the way it was swiped (Base UI's data-swipe-direction) */
+/* closing: it fades as it slides out (no swipe, Jess 2026-12-04) */
 .lib-toast[data-ending-style] {
   opacity: 0;
-}
-.lib-toast-viewport .lib-toast[data-ending-style][data-swipe-direction='down'] {
-  transform: translateX(var(--toast-swipe-x)) translateY(calc(var(--toast-swipe-y) + 150%));
-}
-.lib-toast-viewport .lib-toast[data-ending-style][data-swipe-direction='up'] {
-  transform: translateX(var(--toast-swipe-x)) translateY(calc(var(--toast-swipe-y) - 150%));
-}
-.lib-toast-viewport .lib-toast[data-ending-style][data-swipe-direction='right'] {
-  transform: translateX(calc(var(--toast-swipe-x) + 150%)) translateY(var(--toast-swipe-y));
-}
-.lib-toast-viewport .lib-toast[data-ending-style][data-swipe-direction='left'] {
-  transform: translateX(calc(var(--toast-swipe-x) - 150%)) translateY(var(--toast-swipe-y));
 }
 
 /* ---------- Live: anchored toasts (Base UI's Positioner), placed by placeTooltip ---------- */

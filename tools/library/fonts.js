@@ -106,12 +106,12 @@ const FONT_FOLDS = [
   },
   {
     place: 'Toasts',
-    where: 'style.css .toast',
+    where: 'toast.css .toast-title, .toast-description',
     today: ['font.hudModule'],
-    size: '20',
+    size: '16, 14',
     to: 'font.michroma',
-    toSize: '20',
-    how: 'scheme: toasts',
+    toSize: '16, 14',
+    how: 'scheme: toasts (#209)',
   },
   {
     place: 'Dialog title',

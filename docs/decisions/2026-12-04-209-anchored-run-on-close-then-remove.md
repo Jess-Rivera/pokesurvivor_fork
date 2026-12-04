@@ -3,7 +3,7 @@ title: "#209 anchored toasts run on under the stack's pause; a closed toast ends
 date: 2026-12-04
 issues: [209]
 area: ui
-canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until the slice closes into docs/HUD-STYLE.md \"Toasts\")."
+canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look)."
 ---
 # 2026-12-04: #209 anchored toasts run on under the stack's pause; a closed toast ends, then is removed (Jess)
 
@@ -13,4 +13,4 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (until th
   close and remove, js/ui/lib/behavior/toast-store.js). An id that is ending can open again as a new toast.
 - Why: both were built into the #209 store before a ruling and are kept as built.
 
-Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md.
+Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look).

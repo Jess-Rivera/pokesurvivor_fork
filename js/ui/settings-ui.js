@@ -110,7 +110,7 @@ G.SettingsUI = (() => {
           try {
             screen.orientation.lock('landscape').catch(() => {});
           } catch (e) {
-            /* nada */
+            /* nothing to do */
           }
         }).catch(() => {});
     }

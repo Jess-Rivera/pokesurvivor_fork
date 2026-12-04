@@ -9,6 +9,9 @@ are red); MenuCursor.refusalId is exported so the settings row's id uses the sam
 shop-balls finds the button pressed by its cursor id in its pane (it holds no cursor; the same element); settings calls
 G.UI.toast with the anchor, not refuse, since it never played the error sound. Left in the stack, as not in Part I's
 table: the Team menu's Pokemon drop refusal, the Inventory's, and the post-ask Shop buys.
+Parts K and L built 2026-12-04. Beyond the plan: two more Spanish comments in ui.js (its header line and "pantalla
+oculta") and changelog.js's header became English; the board's Timers fact now names the run's hold. Timing ruling
+made at the close: decision 2026-12-04-209-smoke-timing-on-the-home-machine.
 
 Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
 Check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4

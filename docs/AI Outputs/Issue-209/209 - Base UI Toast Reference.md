@@ -1,5 +1,21 @@
 # #209: Base UI's toast as reference (slice opening research)
 
+Canonical for the toast's behavior since #209 closed (2026-12-04); the look is the board's Toast page. The sections
+below "Rules in force" are the 2026-12-03 research and are history where they differ.
+
+## Rules in force (Jess, 2026-12-03 and 2026-12-04)
+| Rule | Ruling |
+|---|---|
+| Behavior | Base UI's toast, rebuilt in Preact: G.Lib.ToastStore (rules), G.Lib.ToastLayer (the two viewports), G.Lib.Toast (look). Interactive: a click on a toast stops there. |
+| Times | No time passed: 5000 ms stacked, 1500 ms anchored. A caller's time always wins; 0 stays until closed (2026-12-04-209-anchored-refusals-keep-caller-time). |
+| Stack | Bottom left, 30 px in, on every screen (2026-12-04-209-toasts-bottom-left-everywhere). Limit 3, counted on the stack only; past it the oldest are limited (kept, hidden), their timers run on. |
+| Pauses | Hover, focus and a background window pause the stack only; anchored toasts run on (2026-12-04-209-anchored-run-on-close-then-remove). Any stop of the run (pause menu, level-up draft, choice screens) holds the toasts showing; a toast raised during the stop runs (2026-12-04-209-no-swipe-pause-holds-toasts). |
+| Not built | Swipe to dismiss; F6 and Tab into the toasts. A toast takes focus by a click only; Escape on it closes it (2026-12-04-209-toast-box-english-only-no-f6). |
+| Close | A closed toast ends (its exit plays), then is removed; the same id again updates in place and restarts its time. |
+| Text | The toast box is English-only (translate="no"). The updater countdown, the crash notice and "Reward claimed!" became English; toasts on deferred screens keep their Spanish until their phase. |
+| Refusals | MenuCursor.refuse(text, anchor, time, tone) puts a refusal by the element refused, id "refusal:<screen>:<cursor id>". Refusals after a dialog stay in the stack. |
+| Callers | Changed: the two 1 ms hacks (closeToast by id), readyToasts (all in one frame, the catch and keep-or-sell notices last), the refusal sites, the three Spanish lines. Every other caller is unchanged. |
+
 ## Slice opening (agreed, Jess 2026-12-03)
 - Goal: G.UI.toast rebuilt on Base UI's toast behavior with our look, and the picked refusals anchored at their button.
 - Done when: toasts fired together all show (up to 3) and none replaces another; the six refusal groups show by their
@@ -62,28 +78,31 @@ positioner/ToastPositioner.tsx, 2026-12-03):
 - Anchored toasts default to the anchor's top side, centred, and flip to avoid the window edge. They follow the anchor
   while it moves. When the anchor is gone or hidden the toast stays mounted and is marked anchor-hidden (for our CSS
   to hide it); its timer keeps running.
-- Still to read: the default swipe directions (Viewport and Root).
+- Swipe is not built (2026-12-04-209-no-swipe-pause-holds-toasts), so its default directions were not read.
 
 ## Where Base UI's behavior meets our engine (rulings for veto)
 - Built in Preact with htm and Signals like G.Lib.TooltipLayer; Base UI is React, so this is a rebuild, not an import.
 - Look and behavior split like the tooltip: G.Lib.Toast (look), G.Lib.ToastLayer in js/ui/lib/behavior/, both in
   dev.html and NEED.
 - G.UI.toast(msg, ms, tone) keeps its signature and adds a toast through the manager: msg is the description, ms the
-  timeout, tone the type. No caller changes in this slice.
+  timeout, tone the type. No caller changes in this slice (superseded: see "Rules in force", Callers).
 - A click on a toast stops there and never reaches the game or the button under it.
 - readyToasts' stagger goes; it fires its toasts together.
-- Callers' strings are not touched (the as-we-touch-it rule); a sweep is its own issue.
+- Callers' strings are not touched (the as-we-touch-it rule); a sweep is its own issue. Superseded for three local
+  lines, which became English (2026-12-04-209-toast-box-english-only-no-f6).
 - The library board gets a Toast page first, as the Tooltip page came before #102's build.
 
 ## Decisions that change behavior (asked plainly, no default)
 1. Ruled (Jess, 2026-12-03): the default timeout is Base UI's 5000 ms (was 2200 ms; 60 of 87 callers pass no time).
    Callers that pass a time keep it.
-2. Ruled (Jess, 2026-12-03): pausing the game does not pause toast timers.
+2. Ruled (Jess, 2026-12-03): pausing the game does not pause toast timers. Superseded 2026-12-04: any stop of the
+   run holds them (see "Rules in force").
 4. Ruled (Jess, 2026-12-03): the stack sits bottom left.
 3. Ruled (Jess, 2026-12-03): anchored toasts are built this slice, and some toasts move next to their button.
 
 ## Anchored toasts: which callers move
-Ruled (Jess, 2026-12-03): anchored toasts last 1500 ms. These move next to the button or card that was refused:
+Ruled (Jess, 2026-12-03): anchored toasts last 1500 ms (amended 2026-12-04: a caller's time wins). These move next to
+the button or card that was refused:
 - "Unable to Afford" and "You cannot buy that" in every shop (gacha-ui buyItem, buyCountedItem, buyBerrySlot, buySlot;
   menu-team buyBox; shop-balls settle; shop-tms buy).
 - The upgrade refusals (menu-upgrades refuse, menu-team refuseUpgradeSlot).

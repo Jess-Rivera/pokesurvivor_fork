@@ -1,4 +1,4 @@
-/* ============ changelog.js — novedades del juego ============
+/* ============ changelog.js: the game's news ============
  * What people see in the "News" button of the top bar: changes
  * game changes and fixed bugs (nothing about servers or databases).
  * The newest date, on top. In each date, by sections:
@@ -6,6 +6,28 @@
  * Each line in Spanish and English.
  */
 G.CHANGELOG = [
+  {
+    d: '2026-12-04',
+    title: ['Toasts', 'Toasts'],
+    chg: [
+      [
+        'Notices (toasts) are smaller, stay a little longer (5 s) and sit at the bottom left on every screen. Several can show at once: they stack with the newest in front, and none replaces another. Hover the stack to spread it out and keep it from going away. Click a toast to keep it open, press Escape to close it, or use its X.',
+        'Notices (toasts) are smaller, stay a little longer (5 s) and sit at the bottom left on every screen. Several can show at once: they stack with the newest in front, and none replaces another. Hover the stack to spread it out and keep it from going away. Click a toast to keep it open, press Escape to close it, or use its X.',
+      ],
+      [
+        'Pausing, the level-up cards and the other choice screens hold the toasts that were showing, and they carry on when the run resumes. A toast raised while you are paused still runs.',
+        'Pausing, the level-up cards and the other choice screens hold the toasts that were showing, and they carry on when the run resumes. A toast raised while you are paused still runs.',
+      ],
+      [
+        'A refusal such as Unable to Afford, an item a Pokemon cannot use or a key that cannot be bound now shows next to the button or Pokemon you pressed, for 1.5 s. Pressing it again restarts that one toast.',
+        'A refusal such as Unable to Afford, an item a Pokemon cannot use or a key that cannot be bound now shows next to the button or Pokemon you pressed, for 1.5 s. Pressing it again restarts that one toast.',
+      ],
+      [
+        'Back at the menu after a run, every "ready to evolve" notice shows at once, with the catch or keep-or-sell notice in front.',
+        'Back at the menu after a run, every "ready to evolve" notice shows at once, with the catch or keep-or-sell notice in front.',
+      ],
+    ],
+  },
   {
     d: '2026-11-30',
     title: ['The Items Bag', 'The Items Bag'],
