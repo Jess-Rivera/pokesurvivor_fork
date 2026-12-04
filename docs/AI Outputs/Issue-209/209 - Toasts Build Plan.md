@@ -1,8 +1,10 @@
 # #209 Toasts: Build Plan
 
-Date: 2026-12-04, work (Quick). Revision 3: revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
-Check.md", not ready: 1 blocker, 10 should-fix, 8 nits; every finding is listed at the end), and revision 3 takes
-Jess's two answers on it (the toast box is English-only, no F6). For Jess's approval. No code.
+Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
+Check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4
+answers the targeted recheck ("209 - Toasts Build Plan Recheck.md": 1 blocker, 4 should-fix, 5 nits) and Jess's
+answer on it (a toast takes focus by a click only). Both checks' findings are listed at the end. For Jess's approval.
+No code.
 Rulings: 2026-12-03-209-toasts-replicate-base-ui, 2026-12-04-209-toasts-bottom-left-everywhere,
 2026-12-04-209-no-swipe-pause-holds-toasts, 2026-12-04-209-anchored-refusals-keep-caller-time,
 2026-12-04-209-toast-box-english-only-no-f6. Behavior reference:
@@ -26,7 +28,11 @@ flowchart LR
   none, id, whether it is anchored and whether its anchor was there). An id that is already open updates in place and
   restarts its timer (upsert). Close by id. A 0 time stays until closed.
 - Default time: the store picks it when the caller passed none, 5000 ms for a stacked toast and 1500 ms for an
-  anchored one; a time the caller passed always wins (decision 2026-12-04-209-anchored-refusals-keep-caller-time).
+  anchored one; a time the caller passed always wins (decision 2026-12-04-209-anchored-refusals-keep-caller-time). An
+  anchored toast that falls back to the stack (its anchor gone at add) keeps the anchored default, since it is a
+  refusal.
+- Order: newest first by when each toast was added, across both managers. An upsert updates in place: it keeps its
+  place in that order and only restarts its timer (Base UI's update).
 - Two managers, as Base UI has: stacked toasts and anchored toasts are kept apart. The limit (3) and the limited
   flags apply to the stack only; past it the oldest stacked toasts are kept but hidden and come back as newer ones
   close (Base UI's applyLimited, and the board runs it only in the stack's layout). An anchored toast whose anchor was
@@ -63,7 +69,9 @@ flowchart LR
   The CSS variables each toast reads are set as Base UI's Root sets them. No swipe (ruling 2026-12-04).
 - Pause rules from Base UI: hover and focus pause the stack, a background window pauses it; leaving resumes with the
   time left. A click on a toast stops there.
-- Keys: no toast key (Base UI's F6 is not built; ruling 2026-12-04). A toast takes focus by Tab or the mouse, and
+- Keys: no toast key (Base UI's F6 is not built) and no Tab (the game keeps Tab: input.js cancels it outside a text
+  field, and in a run it is cycle-next). A toast takes focus only by a click: each toast is focusable but out of the
+  tab order (tabindex -1), so a click gives it focus (decision 2026-12-04-209-toast-box-english-only-no-f6, amended).
   Escape on a focused toast closes it. Escape listens on window in the capture phase, registered at load, and stops
   the event (stopImmediatePropagation) only when it acts, which is the tooltip layer's own Escape pattern
   (tooltip-layer.js). It runs before the menu cursors and input.js (bubble listeners), so Escape on a toast never also
@@ -91,6 +99,9 @@ flowchart LR
   front; with three or more ready notices the oldest ready ones are the ones limited (Base UI: the newest show).
   Touched-code cleanups that follow: catchNotice no longer returns a time, readyToasts loses its delay parameter, and
   its two callers (after the keep-or-sell list and after the short notice) change to match.
+- js/ui/keep-sell-ui.js confirm(): the same rule on the keep-or-sell path. Today it fires its notice and then runs
+  its done callback (readyToasts), so with three or more ready notices its own notice would be the limited one. The
+  two lines swap: the callback runs first, then the notice, so the notice is the newest and shows.
 - frame(): at the end of each frame, the run counts as stopped while the state is paused, levelup or choice. When that
   changes from the frame before, it calls G.UI.holdToasts with the new value. loop() calls frame() in every state, so
   the hold is also released on the menu. One spot; none of the ~25 state assignments is touched. The co-op hold state
@@ -110,37 +121,53 @@ flowchart LR
 - The standing sell prompt is one toast by id; end() closes it with closeToast instead of the 1 ms toast.
 
 ## Part I: the refusal sites (the six groups)
-Each site gets its anchor, or stays in the stack with the reason. A refusal's id comes from its anchor, so a second
-refusal on the same button while the first shows updates that one toast and restarts its time, instead of stacking
-two in one spot.
+**One refusal call.** G.Lib.MenuCursor.refuse(text, anchor, time) plays the error sound and raises the anchored toast
+(time optional, the caller's wins). Every site below that today plays the error sound and calls G.UI.toast itself
+switches to it, so the sound and the toast stay together in one place.
 
-| Site | Anchor | Why |
+**Where the anchor comes from.** A screen's refusal anchors to the element its menu cursor is on at that moment:
+`cursor.elementOf(cursor.cursorOn())`. cursorOn() is, by keys, the item the cursor sits on and, by mouse, the item
+under the pointer (menu-cursor.js:77-82), so for a key press and for a click it is the element pressed. No site needs
+a new parameter for this. The sell and evolve flows have no cursor today (their create() options), so menu-team.js
+passes each one more option, `refusalAnchor`, that returns that element; the bag already reads menu.cursor. The
+exceptions pass the element they hold instead, or go to the stack, as the table says.
+
+**The id.** An anchored refusal's id is the screen plus the anchor's cursor id (data-cursor-id; the settings row's
+data-rebind), for example "refusal:scr-team:slot-2". A repeat on the same element while the first shows updates that
+one toast and restarts its time, and two screens that share a short id (sell, back) never collide.
+
+| Site | Anchor | How it arrives |
 |---|---|---|
-| menu-cursor.js refuse, Enter or Space on a data-refusal button | the element the cursor is on (atElement) | already in hand |
-| menu-window-kit.js CursorButton, a click on a refused button | its own box | the mouse path; missing from the Blast Radius |
-| menu-upgrades.js refuse (a buy of a card's next level) | that card's button | the press came from it |
-| menu-team.js refuseUpgradeSlot, a click on a slot's Upgrade | that Upgrade button | the press came from it |
+| menu-cursor.js, Enter or Space on a data-refusal button | the element the cursor is on | atElement, already in hand |
+| menu-window-kit.js CursorButton, a click on a refused button | its own box | cursorOn() is the hovered box |
+| menu-upgrades.js refuse (buying a card's next level) | that card's Buy button | the cursor's element (menu.cursor) |
+| menu-team.js refuseUpgradeSlot, a click on a slot's Upgrade | that Upgrade button | the cursor's element |
 | menu-team.js refuseUpgradeSlot, a number key in the Upgrade popup | stack | the cursor sits on an unrelated card |
-| shop-balls.js settle, a refused buy | the card's button | in hand when the press settles |
-| menu-team-evolve.js pressWithItem refuse (an item dropped on a copy) | the copy dropped on | the drop's target |
-| menu-team-evolve.js "cannot evolve right now" (after the ask) | stack | post-ask: the ask closed and the screen redrew |
-| menu-team-bag.js refuse from take (a row) | that row | the press came from it |
-| menu-team-bag.js refuse from give, giveCandy, giveFatigueItem (a drop on a copy) | the copy dropped on | the drop's target |
-| menu-team-bag.js refuse from levelUp | the Level Up button | the press came from it |
-| menu-team-sell.js refuse, a sell refusal before the ask | the Sell button | the press came from it |
+| shop-balls.js settle's refusal, a ball, unlock or belt Buy | the button pressed | the cursor's element |
+| shop-balls.js sellHeld by the Sell button | the Sell button | the cursor's element |
+| shop-balls.js sellHeld by dragging a ball onto Sell | the Sell button | elementOf(SELL_ID), the drop's own target |
+| menu-team-evolve.js pressWithItem refuse, an item dropped by drag | the copy dropped on | the drop's element, passed on (below) |
+| menu-team-evolve.js pressWithItem refuse, an item given by a click | the slot, cell or detail clicked | refusalAnchor |
+| menu-team-evolve.js "cannot evolve right now" (after the ask) | stack | post-ask: the ask closed, the screen redrew |
+| menu-team-bag.js refuse from take (Enter, a Ctrl click or the start of a drag) | that row | the cursor's element (the row) |
+| menu-team-bag.js refuse from give, giveCandy, giveFatigueItem by a drag | the copy dropped on | up()'s target.element, passed on |
+| menu-team-bag.js refuse from give by a click on a slot, cell or detail | the element clicked | the cursor's element |
+| menu-team-bag.js refuse from levelUp (a slot's Level Up or the detail's) | the Level Up button pressed | the cursor's element |
+| menu-team-sell.js refuse before the ask (from pressCopy) | the slot or cell pressed | refusalAnchor |
 | menu-team-sell.js "Nothing was sold." (both, after the ask) | stack | post-ask |
-| keep-sell-ui.js refuse before the ask, and flip's NO_ROOM | the row or the Sell button pressed | the press came from it |
+| keep-sell-ui.js refuse before the ask, and flip's NO_ROOM | the row or the Sell button pressed | the cursor's element |
 | keep-sell-ui.js "Nothing was sold." (after the ask) | stack | post-ask |
-| keep-sell-ui.js confirm's NO_ROOM (Confirm or Esc) | the Confirm button | on screen in both cases |
+| keep-sell-ui.js confirm's NO_ROOM (Confirm or Esc) | the Confirm button | elementOf(CONFIRM_ID); on screen in both cases |
 | settings-ui.js the bad key | the rebuilt binding row | see below |
 
-- Settings: the refusal fires today before render(true), which rebuilds the tab with innerHTML, so its row would be
-  gone in the same tick and the toast hidden. The toast is raised after render(true) and anchored to the new row,
-  found again by its data-rebind action. It keeps its 2000 ms (the caller's time wins).
-- The menu cursor's current element is reached with its existing elementOf and cursorOn; nothing new is added to
-  MenuCursor beyond refuse() taking the element.
-- No button in hand, no anchor (ruled for veto 2026-12-03): the post-ask Shop buys (gacha-ui, menu-team buyBox,
-  shop-tms buy) stay in the stack, as do the post-ask sites in the table.
+- **Drags.** A drop's target is in hand only in the bag's up() handler (target.element). bag.give(uid) gets an
+  optional element argument that only up() passes; give passes it on to evolveWith(uid, itemId, element), and
+  menu-team.js's evolveWith to pressWithItem(uid, itemId, element). With no element (a click), they use the cursor's.
+- **Settings.** The refusal fires today before render(true), which rebuilds the tab with innerHTML, so its row would
+  be gone in the same tick and the toast hidden. The toast is raised after render(true), anchored to the new row found
+  by its data-rebind action. It keeps its 2000 ms (the caller's time wins).
+- **No button in hand, no anchor** (ruled for veto 2026-12-03): the post-ask Shop buys (gacha-ui, menu-team buyBox,
+  shop-tms buy) stay in the stack, as do the post-ask rows above.
 
 ## Part J: js/ui/lib/primitives/toast/toast.css, dev.html, tokens
 - toast.css rewritten to the board's look and stack motion, no swipe rules; it keeps its dev.html link.
@@ -149,19 +176,21 @@ two in one spot.
 - js/ui/lib/tokens/tokens.js: layer.toast's usedBy text names the new viewports.
 
 ## Part K: the board (tools, free edit)
-- tools/library/toast-draft.js and toast-draft.css drop the swipe control, its code and its fact line.
+- tools/library/toast-draft.js and toast-draft.css drop the swipe control, its code and its fact line, and the F6
+  key, its code and its fact line, so the board shows only what the game has.
 - tools/library/fonts.js: its Toasts row ("style.css .toast" at 20) becomes the new sizes (16 and 14).
 - tools/library_doc_colours.js rerun after HUD-STYLE's Toasts section goes (it generates tools/library/doc-colours.js).
 
 ## Part L: changelog and docs
 - js/data/changelog.js: today's entry, checked to parse.
 - At the close (decision 2026-11-30-126-hud-style-retires-slice-by-slice, with its dependents): HUD-STYLE.md's
-  "Toasts" section removed; the four rulings' Canonical lines and 2026-11-13-104c-learn-toast-and-shared-toast-look's
-  point at the Base UI reference and the board's Toast page; the reference brought up to the four rulings (pause
-  holds, no swipe, anchored time, the callers that change, and the stack-only limit); a comment on #158 about the
-  close X; STATE, TODO, DEVLOG and the #209 close comment.
-- Touched-code cleanup: catch-ui.js's RESULT_TOAST_MS comment "(G.UI.toast's own default)" becomes false at 5000;
-  the one comment line is corrected.
+  "Toasts" section removed; the five rulings' Canonical lines and 2026-11-13-104c-learn-toast-and-shared-toast-look's
+  point at the Base UI reference and the board's Toast page; the reference brought up to the five rulings (pause
+  holds, no swipe, anchored time, English-only box, no F6 and focus by a click, the callers that change, and the
+  stack-only limit); a comment on #158 about the close X; STATE, TODO, DEVLOG and the #209 close comment.
+- Touched-code cleanups: catch-ui.js's RESULT_TOAST_MS comment "(G.UI.toast's own default)" becomes false at 5000
+  and is corrected; the Spanish comments in the touched files become English (ui.js:338, :352 and :356, the sprite
+  section and the canvas options; settings-ui.js:113, an empty catch).
 
 ## Plan check (coding principles)
 - **Reuses:** panel.clean, button.glitch for Action, Tooltip Layer's placement, stage scale and anchor-hidden test
@@ -169,34 +198,46 @@ two in one spot.
   MenuCursor's elementOf and cursorOn, the layer.toast token, G.UI.toast's signature, lang-en.js's English for the
   updater line.
 - **New:** three files (store, look, layer); the close X (a port of the board's); closeToast and holdToasts; the
-  options argument; an element argument on MenuCursor.refuse. Nothing existing holds several notices at once.
+  options argument; MenuCursor.refuse's anchor and time arguments; a `refusalAnchor` option on the sell and evolve
+  flows; an optional element argument on bag.give, evolveWith and pressWithItem (the drag path only). Nothing
+  existing holds several notices at once.
 - **Not built:** swipe; F6 (ruled); Base UI's promise toasts and priority high (no caller); a co-op shared toast
   (js/net, deferred); the Spanish toasts on deferred screens (below); a board control for the run's hold.
 - **Where it lives:** the UI library's behavior and primitives layers, the owner of shared UI pieces; game.js only
   says when the run stops; each screen only says what was refused.
 - **Size:** the layer about tooltip-layer.js's 319 lines, the store about 150, the look under 120; ui.js shrinks
-  (505 lines now). No file crosses 1000.
+  (505 lines now); the refusal sites change a line or two each, menu-team.js and the bag a few more for the drag path.
+  No file crosses 1000.
 - **Touched-code cleanups:** the updater's, the crash notice's and the reward toast's Spanish lines to English, with
   their lang-en.js entries; the two 1 ms hacks removed; catchNotice's return, readyToasts' delay and its two callers;
-  catch-ui.js's stale comment. None of the touched files has a Spanish comment.
+  catch-ui.js's stale comment; the four Spanish comment lines in ui.js and settings-ui.js; keep-sell confirm's two
+  lines swapped (Part F).
 
 ## Decisions for Jess
-None open. Recorded 2026-12-04 (decision 2026-12-04-209-toast-box-english-only-no-f6): the toast box is English-only
-and the local Spanish callers become English; no toast key (F6 stays bindable).
+None open. Recorded 2026-12-04 (decision 2026-12-04-209-toast-box-english-only-no-f6, amended): the toast box is
+English-only and the local Spanish callers become English; no toast key (F6 stays bindable); a toast takes focus only
+by a click (Tab stays the game's).
 
 ## Known and accepted
-- Toasts raised on deferred or retiring screens show their Spanish until their phase: the co-op host's end notice
-  (game.js), the account deletion notice (ui.js), login and ranking (js/ui/login.js, js/ui/ranking-ui.js), and the touch
-  layout's notice (js/ui/layout-ui.js, removed by #212). None is reachable in a local single-player run.
+- Toasts raised on deferred or retiring screens show their Spanish until their phase, all in the ruling's
+  categories: co-op (game.js's host end notice and lost(msg)), account (ui.js's deletion notice), login
+  (js/ui/login.js), ranking and moderation (js/ui/ranking-ui.js, js/ui/mod-ui.js, js/net/ranking.js), friends and rooms
+  (js/ui/social-ui.js), and the touch layout (js/ui/layout-ui.js, removed by #212). One is reachable locally: deleting
+  a local-mode account shows "Cuenta borrada" before the login screen.
 - In a run, toasts cover the lower roster rows until #218.
 
 ## Engineering rulings (for veto)
 - The store is its own file so the harness can test it without Preact (Part A).
 - The limit counts stacked toasts only; anchored toasts are a separate manager (Base UI).
 - An unset time stays unset to the store, so anchored and stacked defaults both work through G.UI.toast (Part E).
-- A refusal's id comes from its anchor: a repeat on the same button restarts that toast (Part I).
+- One refusal call, MenuCursor.refuse(text, anchor, time); the anchor is the menu cursor's element, an exception
+  passes its own (Part I).
+- A refusal's id is the screen plus the anchor's cursor id: a repeat on the same element restarts that toast, and
+  short ids shared by two screens never collide (Part I).
+- An upsert keeps its place in the order; an anchored toast that falls back to the stack keeps 1500 ms (Part A).
 - Title and Action are reachable through the options (the ruling names Close and Action); no caller uses them yet.
-- The catch notice fires last in readyToasts' frame, so it is the newest and shows (Part F).
+- The catch notice, and the keep-or-sell notice, fire after the ready notices, so they are the newest and show
+  (Part F).
 - The run's stop is read once per frame; leaving a hover never resumes a held toast, and releasing the hold never
   resumes a hover-paused one.
 - The co-op hold state is not a stop for toasts (Part F).
@@ -206,7 +247,7 @@ and the local Spanish callers become English; no toast key (F6 stays bindable).
   roster until #218 lands.
 - **A screen that re-keys its cards on redraw** would hide an anchored toast the way settings would have. Only
   settings was found to rebuild with innerHTML; the Preact screens are checked by the anchored smokes below.
-- **Timing load:** the full suite runs near the #213 limits (273.2 s at 4 lanes). Fourteen new small smokes add to it.
+- **Timing load:** the full suite runs near the #213 limits (273.2 s at 4 lanes). Seventeen new small smokes add to it.
 
 ## Tests (written first, named before approval)
 **New smokes**, one small test per file (decision 2026-12-01-213-smoke-tests-four-rules), in tools/smokes/toast/:
@@ -226,9 +267,15 @@ and the local Spanish callers become English; no toast key (F6 stays bindable).
 - pause-holds.js: a toast showing when the pause menu opens keeps its time left until the run resumes.
 - levelup-holds.js: the same for the level-up draft.
 - raised-while-paused-runs.js: a toast raised with the pause menu open counts down and closes while still paused.
-- escape-closes-only-toast.js: a toast focused by Tab, then Escape, closes it and does not open the pause menu.
+- escape-closes-only-toast.js: in a run, a click on a toast gives it focus; Escape then closes it and does not open
+  the pause menu.
+- focus-pauses.js: a click gives a toast focus; with the pointer moved off it, its timer stays stopped until it loses
+  focus.
+- close-button.js: a click on a toast's Close closes it at once.
+- title-and-action.js: a toast raised with a title and an action through G.UI.toast's options shows both, and a click
+  on the action runs its handler once.
 - sell-prompt-closes.js: starting a sell shows its prompt; ending it closes the prompt.
-(Fifteen files; bottom-left.js replaces centred-pop-in.js, so the suite gains fourteen.)
+(Eighteen files; bottom-left.js replaces centred-pop-in.js, so the suite gains seventeen.)
 
 **New smoke helper:** tools/smokes/lib/toast.js. Its contract: the list of shown toasts, newest first, each with its
 text, tone, whether it is anchored and whether it is limited; plus the newest text. Smokes that "cleared" the toast
@@ -239,7 +286,9 @@ not be written to).
 lib/keep-sell.js (two readers, now the newest text), lib/shop.js (its clear step), shop/tm-buy-learns.js,
 shop/unaffordable-card-refuses.js (its clear step), ev-screen/learn-saves.js: switch to the helper.
 toast/tones.js: reads the tone's edge from the new look. toast/centred-pop-in.js: deleted. Rechecked because they
-compare the keep-sell reader's text: keep-sell/unanswered-sold-on-load.js, keep-sell/escape-confirms.js. Unchanged:
+compare the toast text the changed readers return: keep-sell/unanswered-sold-on-load.js, keep-sell/escape-confirms.js,
+keep-sell/sell-refusals.js (two refusals on one Sell button: now one toast, updated in place),
+keep-sell/keep-past-free-refused.js, inventory/one-stone-rule.js. Unchanged:
 lib/evolve.js and team/bench-poison-faints.js (they pass every argument through); gyms-only-harness.js (stubs
 toast()).
 
@@ -247,20 +296,25 @@ toast()).
 the stack's limit and limited flags; anchored toasts outside the limit; upsert restarts and adds no second toast; the
 default times (5000 stacked, 1500 anchored, a passed time wins); the stack's pause keeps the time left; the run's
 hold keeps the time left; a toast added during the hold runs; releasing the hold leaves a hover-paused toast paused;
-a 0 time stays; an anchored toast whose anchor was gone at add goes to the stack. tools/check.js picks it up by name.
+a limited toast's timer keeps running; an upsert keeps its place in the order; a 0 time stays; an anchored toast whose
+anchor was gone at add goes to the stack and keeps 1500 ms. tools/check.js picks it up by name.
 
 **New mutation runner:** docs/proposals/toast-store-mutate.js breaks each rule above (limit off by one, anchored
 toasts counted in the limit, upsert adds a second toast, a passed time ignored, an anchored toast given 5000, pause
-loses the time left, the hold stops toasts added during it, releasing the hold resumes a hover-paused toast, 0 closes
-at once, a gone anchor hides the refusal); every break must make the harness fail. Its name does not match
+loses the time left, the hold stops toasts added during it, releasing the hold resumes a hover-paused toast, a
+limited toast's timer stops, an upsert moves to newest, 0 closes at once, a gone anchor hides the refusal); every
+break must make the harness fail. Its name does not match
 `harness`, so check.js does not run it as one, as with ui-readers-mutate.js.
 
 **No change:** tools/check.js, intent scenarios (no move touched), debug sets.
 
-**What nothing covers:** the choice screens' hold (the same state check as the level-up draft); the updater's
+**What nothing covers:** the background-window pause (a headless browser's window focus is unreliable; the store's
+pause it sets is covered by the harness); the choice screens' hold (the same state check as the level-up draft); the
+updater's
 countdown (it runs only over http on its own host); the two Spanish lines turned English (plain literals now, the crash
 notice reached only by a crash); the anchored placement of the upgrade, bag, evolve item drop,
-sell, keep-sell and settings refusals (one shared path, checked through Team Items); the look itself (Jess's feel
+sell, keep-sell and settings refusals, the Shop's, and the drag path (one shared refusal call, checked through Team
+Items); the keep-or-sell notice's order; the look itself (Jess's feel
 test; looks are compared on the home machine only).
 
 ## How Jess feel-tests it (dev.html, hard reload, no fresh save needed)
@@ -270,9 +324,10 @@ test; looks are compared on the home machine only).
 - Drop an item on a copy that cannot use it: the refusal sits by that copy.
 - Catch something with a Pokemon ready to evolve: the catch notice in front, the ready notices behind it.
 - In a run, pause with a toast showing, wait, resume: it continues where it was. Same with a level-up.
-- Tab to a toast, press Escape: only the toast closes.
+- Click a toast, press Escape: only the toast closes.
+- Drag an item onto a copy that cannot use it: the refusal sits by that copy.
 
-## Plan-checker findings, answered
+## First check's findings, answered
 | # | Answer |
 |---|---|
 | 1 blocker | Part I: settings raises after render(true), anchored to the rebuilt row |
@@ -293,3 +348,16 @@ test; looks are compared on the home machine only).
 | 16 | Header: four rulings |
 | 17 | Part C: the claim dropped; the accepted behavior named |
 | 18 | Part C: the root takes no pointer events; catch-ui's comment corrected |
+
+## Recheck's findings, answered
+| # | Answer |
+|---|---|
+| 1 blocker | Jess: focus by a click only, Tab stays the game's (Part C); toasts out of the tab order; the Escape smoke clicks first |
+| 2 | Part I: sell's pre-ask refusals anchor to the slot or cell pressed, through refusalAnchor |
+| 3 | Part I: one refusal call, the anchor from the menu cursor's element, the drag path's element passed on, belt and Sell rows of their own; New and Size updated |
+| 4 | Tests: close-button.js, title-and-action.js, focus-pauses.js; limited timers as a harness case and a mutation; the background-window pause under "What nothing covers" |
+| 5 | Part L: the four Spanish comment lines become English |
+| 6 | Part K and L: five rulings, the board's F6 removed |
+| 7 | Part F: keep-sell confirm fires its notice after the ready notices |
+| 8 | Known: social-ui, mod-ui, net/ranking and lost(msg) added; the local account deletion named |
+| 9 | Part A and I: the id rule, the stack fallback's 1500 ms, the order on upsert; three more smokes rechecked |
