@@ -10,3 +10,91 @@
 .lib-screen .lib-area {
   background: transparent !important;
 }
+/* the trial's mirrored roster: the cursor bar on the box's left instead of its right */
+.lib-screen-mirrored .lib-cursor-bar {
+  left: auto !important;
+  right: calc(100% + var(--mirror-cursor-gap));
+}
+
+/* the compact roster trials: circles in a row or a column, each with its bar, chip, key and swap wipe */
+.lib-compact {
+  position: absolute;
+  display: flex;
+}
+.lib-compact-unit {
+  position: relative;
+  flex: none;
+}
+.lib-compact-face,
+.lib-compact-bar-at,
+.lib-compact-chip {
+  position: absolute;
+}
+.lib-compact-face {
+  left: 0;
+  top: 0;
+}
+.lib-compact-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.lib-compact-chip {
+  z-index: 4;
+}
+.lib-compact-unit .lib-area-text {
+  z-index: 5;
+}
+.lib-compact-bar {
+  position: relative;
+}
+
+/* the DPS place picker (the corners trial): every place's panel is drawn, only the picked one shows (the show rules
+   are written per place by mockups.js) */
+[data-dps-place] {
+  display: none;
+}
+.lib-screen-places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 8px;
+  color: var(--lib-dim);
+}
+.lib-screen-places label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--lib-text);
+  cursor: pointer;
+}
+
+/* the toast stack: collapsed, the newest in front, older ones scaled from their bottom and lifted to peek over it */
+.lib-screen-toasts {
+  position: absolute;
+  z-index: 10;
+}
+.lib-screen-toast {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform-origin: bottom center;
+}
+.lib-screen-toast.is-older .lib-toast-content {
+  opacity: 0;
+}
+.lib-screen-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--lib-dim);
+  cursor: pointer;
+}
+.lib-screen-toggle:has(input:not(:checked)) + .lib-area-scroll .lib-screen-toasts {
+  display: none;
+}

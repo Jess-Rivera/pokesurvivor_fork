@@ -1,16 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-03, work (Quick). Branch: feature/209-toasts (off feature/126-ui-work-2). No game code changed.
+Last updated: 2026-12-04, work (Quick). Branch: feature/209-toasts (off feature/126-ui-work-2). No game code changed.
 
 ## START HERE
 #209 toasts: the slice is opened and the board's Toast page is approved (tools/library, Primitives > Toast). Next is
-the build plan (game code, propose-and-approve), written from docs/AI Outputs/Issue-209/209 - Blast Radius.md. Before
-the plan, Jess answers its two decisions:
-1. Where the stack sits during a run: bottom left covers the team roster, held items and berry bag
-   (.hud-roster). Options: bottom left everywhere, top left in a run, or bottom left raised above the roster.
-2. The done-when wording: "callers unchanged except the two 1 ms hacks, readyToasts and the refusal sites, which pass
-   their button" (an anchored toast needs its button). Update #209's body once agreed.
+the build plan (game code, propose-and-approve), written from docs/AI Outputs/Issue-209/209 - Blast Radius.md.
+Decision 1 is answered (2026-12-04): bottom left on every screen; the run HUD moves out of the bottom left under a new
+#126 issue (decision 2026-12-04-126-run-hud-corners-layout, board page Full Screen Mockups > In Run - Active). Still
+open before the plan: the done-when wording, "callers unchanged except the two 1 ms hacks, readyToasts and the refusal
+sites, which pass their button" (an anchored toast needs its button). Update #209's body once agreed.
 Then the plan, plan-checker on it, then the build with tests written first (the Blast Radius names them).
 
 ## #209 rulings so far (decision 2026-12-03-209-toasts-replicate-base-ui)

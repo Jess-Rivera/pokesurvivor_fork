@@ -74,6 +74,8 @@ tools/check.js, js/data/lang-en.js, the other ~70 callers, and everything in js/
 1. **Bottom left in a run covers the team roster.** The run HUD's roster, held items and berry bag are placed from the
    screen's bottom left (css/hud-overlay.css .hud-roster), and in-run toasts (bench faint, berry guard, Exp Candy) would
    sit over them for 5 s each, three at a time. Bottom left suits the menus. Where should the stack sit during a run?
+   Answered 2026-12-04: bottom left on every screen (decision 2026-12-04-209-toasts-bottom-left-everywhere); the run
+   HUD moves out of the bottom left (decision 2026-12-04-126-run-hud-corners-layout).
 2. **The done-when wording** in Finding 1.
 
 ## Tests (named before approval)
