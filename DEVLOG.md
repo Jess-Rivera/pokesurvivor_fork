@@ -441,3 +441,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - #209 build plan written, checked twice by a fresh plan-checker (Check.md, Recheck.md), now revision 4.
 - No js/ game code changed (tools/library only); check.js and format not run here. Stopped at: Jess's approval of
   plan revision 4, then the build with tests first.
+
+## 2026-12-04 (work, Quick): #209 toasts built
+- Built plan parts A to L, tests first: G.Lib.ToastStore (26-test harness, 12/12 mutants caught), ToastLayer, Toast;
+  any stop of the run holds toasts; refusals sit by their button (MenuCursor.refuse); three Spanish toast lines English.
+- Decided: anchored toasts run on under the stack's pause, close then remove; smoke timing judged at home (2 files).
+- Broke and fixed: an unbound clearTimeout, markup in a behavior file, a hover before slide-in, frame-averaged timing.
+  Split ball-sell (4 tests) and ball-arrows-reach-all (2). check.js all passed; toast 19/19; full suite 326/328.
+- Jess feel-tested. Stopped at: commit, the #209 close comment and close, the --no-ff merge into feature/126-ui-work-2.

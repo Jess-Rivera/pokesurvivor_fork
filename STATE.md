@@ -1,32 +1,27 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-04, work (Quick). Branch: feature/209-toasts (off feature/126-ui-work-2). No game code changed.
+Last updated: 2026-12-04, work (Quick). Branch: feature/209-toasts, merging into feature/126-ui-work-2.
 
 ## START HERE
-#209 toasts: the build plan is written and waits for Jess's approval:
-docs/AI Outputs/Issue-209/209 - Toasts Build Plan.md, revision 4. It answers plan-checker's first check (Check.md: 1
-blocker, 10 should-fix, 8 nits) and the targeted recheck (Recheck.md: 1 blocker, 4 should-fix, 5 nits); both reports
-sit beside it. Next, in order:
-1. If not done: the #209 body edit that adds "the keep-or-sell notice order" to the done-when's caller list.
-2. Jess approves revision 4 (or edits it).
-3. The build, tests first (18 smokes, toast-store harness and mutation runner, all named in the plan).
+#209 toasts is built (plan parts A to L), checks are clean and Jess has feel-tested it. If not done yet, in order:
+1. Commit and push (`git status` first; the commands are in this session's chat).
+2. Post docs/AI Outputs/Issue-209/209 - Close Comment.md on #209, remove `ready`, close #209. Post the #158 note
+   about the close X.
+3. `git checkout feature/126-ui-work-2`, `git merge --no-ff feature/209-toasts -m "Merge #209: ..."`, push.
+4. Next slice, picked at catch-up: #218 run HUD layout (ready; until it lands, toasts cover the lower roster rows in
+   a run), #219 renames (ready), #214 held move list (ready). Triage #215 #216 #183 #184 #185 #203.
 
-## #209 rulings (five decisions, 2026-12-03 and 2026-12-04)
-Base UI's behavior, our look; interactive (a click stops on the toast); 5000 ms default, a caller's time wins; any stop
-of the run (pause menu, level-up draft, choice screens) holds the toasts showing, new ones run; no swipe, no F6; focus
-by a click only (Tab stays the game's); the toast box English-only (three local Spanish lines become English);
-bottom left, 30 px in, on every screen; anchored refusals by their button, 1500 ms unless the caller passes a time;
-limit 3 on the stack only.
-
-## Also from 2026-12-04
-- #218 run HUD layout (ready, under #126): compact roster top left, DPS panel place setting, bags bottom right.
-  Decision 2026-12-04-126-run-hud-corners-layout; [Open] the default DPS place. Board: tools/library, Full Screen
-  Mockups > In Run - Active (six tabs).
-- Research: docs/AI Outputs/Issue-209/209 - HUD Layout Comparables.html (thin evidence; input only).
+## #209 as built
+G.Lib.ToastStore, ToastLayer and Toast in js/ui/lib. Rules in force: docs/AI Outputs/Issue-209/209 - Base UI Toast
+Reference.md; the look is the board's Toast page. Refusals go through G.Lib.MenuCursor.refuse(text, anchor, time,
+tone). Still in the stack, not in the plan's table: the Team menu's Pokemon drop refusal and the Inventory's.
 
 ## Watch
-- Laptop timing near the #213 limits (full suite 273.2 s at 4 lanes); #209 adds 17 smokes.
+- Smoke timing is judged at home (decision 2026-12-04-209-smoke-timing-on-the-home-machine). If
+  shop/ball-arrows-reach-cards is slow at home too, split it at card 10.
+- pause-menu.js finishedOnTime averages frame times, so one stall reads as many late frames. toast/default-times
+  counts frames instead (lib/toast.js endedOnTime).
 - No check now (on #110): movement rules from player-move-trace, a stunned leader attacking, and others listed there.
 - Re-Do revives with a bare `invuln = 2` in player.js. EnemyMgr.separate ignores immovable (Elites get pushed).
 - Still stubbed: Ninjask, Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie, Melmetal, Feebas.
