@@ -4,7 +4,8 @@
  * corners (cornersIf), which are a look.
  *   create  keys, mouse, arrows to the nearest item, areas, search stops, scrolling into view, refusals, the delayed
  *           cursor tooltip
- *   refuse  a press a button turns down: the error sound and its toast
+ *   refuse  a press a button turns down: the error sound and its toast, by the element refused (#209)
+ *   refusalId  a refused button's toast id: its screen and its cursor id, so a repeat updates its one toast
  * Reads G.Input, G.Audio and G.UI only when called (this file loads before js/core).
  */
 G.Lib = G.Lib || {};
@@ -32,10 +33,22 @@ G.Lib.MenuCursor = (() => {
     return action ? [action[1], action[2]] : null;
   }
 
-  /** A press the button turns down (#151): the error sound and the refusal's toast; nothing else happens. */
-  function refuse(refusal) {
+  /**
+   * A press a button turns down (#151): the error sound and the refusal's toast; nothing else happens. anchor: the
+   * element refused, which the toast sits by (#209; none puts it in the stack); time: the caller's, else the store's
+   * anchored default; tone: 'bad' for a red one.
+   */
+  function refuse(refusal, anchor, time, tone) {
     G.Audio.sfx('error');
-    G.UI.toast(refusal);
+    G.UI.toast(refusal, time, tone, { anchor, id: refusalId(anchor) });
+  }
+  /** A refused button's toast id: its screen and its cursor id (a settings row: its data-rebind), so a repeat on the
+   *  same button updates its one toast and restarts its time; undefined with no anchor, or one outside a screen. */
+  function refusalId(anchor) {
+    const screen = anchor && anchor.closest('[id^="scr-"]'),
+      item = anchor && anchor.closest('[data-cursor-id], [data-rebind]');
+    if (!screen || !item) return undefined;
+    return 'refusal:' + screen.id + ':' + (item.dataset.cursorId || item.dataset.rebind);
   }
 
   /**
@@ -203,7 +216,7 @@ G.Lib.MenuCursor = (() => {
           atElement = at && elementOf(at),
           refusal = atElement && atElement.dataset.refusal;
         if (at) keyPress.value = { id: at, count: keyPress.value.count + 1 };
-        if (refusal) refuse(refusal);
+        if (refusal) refuse(refusal, atElement);
         else if (at) press(at);
       } else if (extraKey) extraKey();
       else if (direction) stepFocus(direction[0], direction[1]);
@@ -243,5 +256,5 @@ G.Lib.MenuCursor = (() => {
     };
   }
 
-  return { ready: true, create, refuse };
+  return { ready: true, create, refuse, refusalId };
 })();

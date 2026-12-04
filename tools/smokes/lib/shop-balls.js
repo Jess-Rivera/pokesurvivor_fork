@@ -65,6 +65,34 @@ const centreOf = (page, selector) =>
   }, selector);
 const slotCentre = (page, position) => centreOf(page, '#shop-balls [data-ball-slot="' + position + '"]');
 
+// ---- selling (#137c): each sale test sells one ball off the same belt ----
+/** The sale tests' start: a Great, a Poke and an Ultra Ball in the first three slots of a 12-slot belt (Great and
+ *  Ultra unlocked), and the coins before any sale. */
+const SALE = Object.freeze({
+  coins: 100,
+  belt: { size: 12, slots: ['great', 'poke', 'ultra', ...Array(9).fill(null)], unlocked: ['great', 'ultra'] },
+});
+/** Opens the Pokeballs tab on the sale belt, keys in use. */
+const openSaleBelt = (page) => openBalls(page, SALE.coins, SALE.belt);
+/** The coins and the belt layout, to compare before and after a sale. */
+const readSale = async (page) => ({
+  coins: await page.evaluate(() => G.DB.save.coins),
+  layout: await readLayout(page),
+});
+/** Each ball's sell share by ball id: G.BALL_SELL_SHARE of its price, rounded down (read off the game). */
+const readSellShares = (page) =>
+  page.evaluate(() =>
+    Object.fromEntries(G.Catch.BALLS.map((ball) => [ball.id, Math.floor(ball.price * G.BALL_SELL_SHARE)]))
+  );
+/** What readSale should show once the ball in slot `position` is sold: its share added, only its slot emptied. */
+function saleAfter(position, shares) {
+  const slots = SALE.belt.slots;
+  return {
+    coins: SALE.coins + shares[slots[position]],
+    layout: slots.map((ball, index) => (index === position ? null : ball)).join(),
+  };
+}
+
 /** Drags with the mouse from one point to another in steps, as a hand does. */
 async function dragBetween(page, from, to) {
   await page.mouse.move(from.x, from.y);
@@ -74,4 +102,17 @@ async function dragBetween(page, from, to) {
   await page.mouse.up();
 }
 
-module.exports = { readBalls, openBalls, setBallSave, readLayout, centreOf, slotCentre, dragBetween };
+module.exports = {
+  readBalls,
+  openBalls,
+  setBallSave,
+  readLayout,
+  centreOf,
+  slotCentre,
+  dragBetween,
+  SALE,
+  openSaleBelt,
+  readSale,
+  readSellShares,
+  saleAfter,
+};

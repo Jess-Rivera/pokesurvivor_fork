@@ -144,6 +144,13 @@ async function cursorTo(page, cursorId) {
   return (await readShop(page)).cursorOn === cursorId;
 }
 
+/** The controls of `ids` the keys' cursor cannot reach by cursorTo, in order (none: every one was reached). */
+async function controlsNotReached(page, ids) {
+  const missed = [];
+  for (const id of ids) if (!(await cursorTo(page, id))) missed.push(id);
+  return missed;
+}
+
 /** Team Items by keys, from a fresh tab (cursor on Exit): Up to the owned panel's search bar, Down into its first
  *  square. Returns where the cursor ends. */
 async function cursorToFirstOwned(page) {
@@ -213,6 +220,18 @@ async function openTeamItems(page, coins, ownedCount = 0) {
   await openShopTab(page, 'items', coins);
 }
 
+/** Team Items with no coins (#151), by keys, the cursor walked onto the first sale card's Buy (a Buy that refuses
+ *  with "Unable to Afford"). Returns that Buy's cursor id; its box is #scr-gacha [data-cursor-id="<id>"]. */
+async function openRefusedCard(page) {
+  await openTeamItems(page, 0);
+  await useKeys(page);
+  const buyId = await page.evaluate(
+    () => document.querySelector('#shop-items .shop-card:not(.shop-evo-card) [data-cursor-id]').dataset.cursorId
+  );
+  if (!(await cursorTo(page, buyId))) throw new Error('the keys cursor did not reach the first card Buy ' + buyId);
+  return buyId;
+}
+
 /** The Character Upgrades pockets (#149b): per pocket the slots owned and the cap, the grid's lit and total squares,
  *  and its Buy's label and refusal look; and the save's coins. */
 function readPockets(page) {
@@ -273,10 +292,12 @@ module.exports = {
   useKeys,
   mouseOnto,
   cursorTo,
+  controlsNotReached,
   cursorToFirstOwned,
   enterForRefusal,
   readTeamItems,
   openTeamItems,
+  openRefusedCard,
   readPockets,
   openUpgrades,
   shortPrices,

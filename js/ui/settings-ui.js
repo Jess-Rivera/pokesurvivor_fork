@@ -238,8 +238,10 @@ G.SettingsUI = (() => {
         return;
       } // cancel
       if (G.Input.isReserved(code)) {
-        G.UI.toast('That key cannot be used', 2000);
         render(true);
+        // by the rebuilt row: raised after the redraw, which replaced the row pressed (#209)
+        const row = document.querySelector('#scr-settings [data-rebind="' + CSS.escape(action) + '"]');
+        G.UI.toast('That key cannot be used', 2000, '', { anchor: row, id: G.Lib.MenuCursor.refusalId(row) });
         return;
       }
       G.Input.rebind(action, code);

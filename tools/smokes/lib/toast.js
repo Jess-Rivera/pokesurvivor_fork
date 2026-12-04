@@ -10,6 +10,7 @@ const { waitFrames, pollUntil, waitUntil } = require('./setup.js');
 const TOAST_TEST = Object.freeze({
   madeUpMs: 2000, // a caller's time no rule sets, past the stack's 500 ms slide in, for toasts that must run out
   timingLimitMs: 8000, // under the runner's 10 s per test, past the longest default toast
+  pixelSlack: 1, // a box edge rounds to the pixel
 });
 // for reads inside a page.evaluate, passed in as its argument: the newest shown toast (only shown toasts carry
 // data-toast-order) and its words
@@ -53,6 +54,34 @@ const waitForToastSettled = (page) =>
     },
     NEWEST_TOAST
   );
+
+/**
+ * The newest shown toast read against an anchor (a selector): its text, whether it is an anchored toast, and whether
+ * it sits by that anchor: lined up with it on one axis, and on the other its nearest edge no further than the
+ * tooltip's gap (G.Lib.TooltipLayer TOOLTIP.gap, read off the game; a screen drawn smaller makes it less). Null when
+ * none shows. Wait for waitForToastSettled first, since an anchored toast grows in from smaller.
+ */
+function readToastByAnchor(page, anchorSelector) {
+  return page.evaluate(
+    ({ newest, anchorAt, slack }) => {
+      const toast = document.querySelector(newest),
+        anchor = document.querySelector(anchorAt);
+      if (!toast || !anchor) return null;
+      const toastBox = toast.getBoundingClientRect(),
+        anchorBox = anchor.getBoundingClientRect();
+      const gapAcross = Math.max(0, anchorBox.left - toastBox.right, toastBox.left - anchorBox.right),
+        gapAlong = Math.max(0, anchorBox.top - toastBox.bottom, toastBox.top - anchorBox.bottom);
+      return {
+        text: toast.querySelector('.toast-description').textContent.trim(),
+        anchored: !!toast.closest('[data-toast-anchored]'),
+        byAnchor:
+          Math.min(gapAcross, gapAlong) === 0 &&
+          Math.max(gapAcross, gapAlong) <= G.Lib.TooltipLayer.TOOLTIP.gap + slack,
+      };
+    },
+    { newest: NEWEST_TOAST, anchorAt: anchorSelector, slack: TOAST_TEST.pixelSlack }
+  );
+}
 
 /** Waits until no toast shows (each has run out or been closed); `what` names the wait in a timeout's reason. */
 const waitForNoToasts = (page, what) =>
@@ -143,6 +172,7 @@ module.exports = {
   readToasts,
   newestToastText,
   waitForToastSettled,
+  readToastByAnchor,
   waitForNoToasts,
   closeShownToasts,
   readToastRules,

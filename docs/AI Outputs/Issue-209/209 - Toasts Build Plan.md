@@ -3,6 +3,12 @@
 APPROVED by Jess 2026-12-04 as written (revision 4). Build order: Part A (store, harness, mutation runner) first.
 Built Part A 2026-12-04, with two rulings made during it (decision 2026-12-04-209-anchored-run-on-close-then-remove):
 anchored toasts run on under the stack's pause, and close marks a toast ending while remove drops it after its exit.
+Part I as built differs in six small ways: MenuCursor.refuse takes a fourth argument, the tone (keep-or-sell's refusals
+are red); MenuCursor.refusalId is exported so the settings row's id uses the same rule; the bag gets refusalAnchor too
+(its flow had no cursor, only its drawn pieces); MenuUpgrades.buy takes the anchor (its flow has no cursor either);
+shop-balls finds the button pressed by its cursor id in its pane (it holds no cursor; the same element); settings calls
+G.UI.toast with the anchor, not refuse, since it never played the error sound. Left in the stack, as not in Part I's
+table: the Team menu's Pokemon drop refusal, the Inventory's, and the post-ask Shop buys.
 
 Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
 Check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4

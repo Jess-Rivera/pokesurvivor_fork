@@ -38,9 +38,10 @@ G.MenuTeamSell = (() => {
 
   /**
    * The sell mode of one Team menu. draft() is its roster, shownUids() the copies the grid shows now, sold(uids) is
-   * called after a sale, redraw() after any other change.
+   * called after a sale, redraw() after any other change, refusalAnchor() the element a refusal before the dialog
+   * sits by (the slot or cell pressed, #209).
    */
-  function create({ draft, shownUids, sold, redraw }) {
+  function create({ draft, shownUids, sold, redraw, refusalAnchor }) {
     let mode = null; // null, 'single' or 'bulk'
     const picked = new Set();
 
@@ -57,9 +58,9 @@ G.MenuTeamSell = (() => {
       prompt(bulk ? BULK_PROMPT : PROMPT);
       redraw();
     }
-    function refuse(why) {
-      G.Audio.sfx('error');
-      G.UI.toast(why);
+    /** A refusal: by `anchor`, or in the stack with none (after the dialog the screen has redrawn; #209). */
+    function refuse(why, anchor) {
+      G.Lib.MenuCursor.refuse(why, anchor);
     }
 
     /** The Sell Pokemon button. */
@@ -74,10 +75,10 @@ G.MenuTeamSell = (() => {
     /** A Pokemon was pressed while the mode is on. */
     function pressCopy(uid) {
       const copy = uid && G.Copies.get(G.DB.save, uid);
-      if (!copy) return refuse('Only a Pokemon in a box can be sold.');
+      if (!copy) return refuse('Only a Pokemon in a box can be sold.', refusalAnchor());
       if (mode === 'single') return sellOne(copy);
       const why = G.TeamDraft.bulkSellRefusal(draft(), G.DB.save, copy);
-      if (why) return refuse(why);
+      if (why) return refuse(why, refusalAnchor());
       if (!picked.delete(uid)) picked.add(uid);
       G.Audio.sfx('select');
       redraw();
@@ -87,7 +88,7 @@ G.MenuTeamSell = (() => {
       const save = G.DB.save,
         uid = copy.pokemonUUID,
         why = G.TeamDraft.sellRefusal(draft(), save, copy);
-      if (why) return refuse(why);
+      if (why) return refuse(why, refusalAnchor());
       const name = copy.nickname || G.DEX_BY[copy.speciesID].name;
       end();
       if (!(await askToSell(copy, name))) return;
