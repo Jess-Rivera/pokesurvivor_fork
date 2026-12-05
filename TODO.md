@@ -14,6 +14,9 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-05)
+STE first (Jess 2026-12-05): run the #223 home self-test (STATE.md "Home self-test for #223"). A pass closes
+#223 and frees #224 and #225.
+
 0. Next slice: #218 run HUD layout (ready, under #126; in a run, toasts cover the lower roster rows until it
    lands), #220 pixelfx move visuals (lab under tools/ first), or #219 renames (ready, area:engine).
    Old choice screens: #105 umbrella, #221 item choice (overlaps #183), #222 bond pick. #95 ready (smoke check only).

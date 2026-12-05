@@ -2,156 +2,9 @@
 
 Log of each working session. Append new entries at the END (the file is no longer reverse-chronological).
 Keep each entry to about 6 lines: what changed, what was decided, what broke, where we stopped. Details go in DECISIONS or the harness.
-Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29). Rotate again when this file passes about 40 KB.
+Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05). Rotate again when this file passes about 40 KB.
 
 ---
-
-## 2026-11-22 (home), branch recovery; #139 8a candy designed
-- Changed: moved from the stale feature/128-acquisition to feature/138-146-lost-and-full-box (dashboard commits
-  cherry-picked, format pass and doc-colours regenerated, check.js passes). Lost-pokemon mutate: 10/10 caught.
-  Wrote the candy decision file, the opening-doc revision and docs/AI Outputs/Issue-139/139a - Candy Build Plan.md.
-  Filed #163 (materials shop tab).
-- Decided: target 40,007 XP (3-stage fully level-based median; Quick's 33,084 was the 25th percentile); canon candy
-  sizes; base 44,100 XP a full run; a drop ladder (Common to Jackpot) in G.Drops; elite floor weights; materials
-  separate ladders, derived from the leader's type, one roll per source per loop, shop stock of one per beating.
-- Broke: nothing. No game code touched.
-- Stopped at: the 8a build plan awaiting Jess's OK on the fixed tier-to-size rule and two open items (elite berry
-  and ground item beside the ladder; UberElite and elite counts). Part A is next.
-
-## 2026-11-22 (home, Claude Code, evening): working-process cleanup
-- Built tools/catchup.js (one command prints the whole catch-up briefing with issue titles, writes gitignored
-  catchup-latest.md) and its harness. CONTEXT.md session start runs it; Quick reads the file Jess generates.
-- Renamed docs/ASCII Concept Maps to docs/AI Outputs, sorted 132 files into Issue-N and topic folders, rewrote every
-  path reference (153 files), updated the CLAUDE.md output-format rule (chat first, Mermaid file only for real plans).
-- Merged the STATE and TODO overlap, dropped the stale issues-by-area list, refreshed the memory files.
-- Broke: nothing. check.js passes. Stopped at: #139 8a awaiting the three candy plan answers.
-
-## 2026-11-22 (home, Claude Code, night): #139 8a built except the Team menu (Part F)
-- Replanned 139a: "upgrade" had been read literally. Now ONE drop function for every loot drop (tiers rarest first,
-  stop at the first hit, Common otherwise, unnamed tiers fall to Common, weighted lists, roll count per source); candy
-  is its own table. Fixed tier-to-size rule rejected. Candy tables, berries off elites, elite coins (4 to 7 worth 3)
-  and Pokemon item approved. Built Parts A to E and G: G.Drops tiered entries, G.Candy, growth-curves.js, save key c.
-- Tests: candy-harness (floor vs the pokeapi median), drops-harness cases, candy-mutate 13/13, smoke-gym banks candy.
-- Broke: nothing. Stopped at: Part F, three questions logged in the decision file and STATE.
-
-## 2026-11-23 (home, Claude Code): #97 upgrade numbers drafted in #131, telemetry issue
-- Drafted the #97 numbers with Jess: exponential prices per level (x1.6 base stat, x2 crit/cooldown/regen), every
-  per-copy price scaled by BST stars / 3, bands at OOR 1/10/20/40/80. Shape [Approved], numbers [Proposed] until real
-  PokeCoin income exists (no trace has reached gym 1). Decision 2026-11-23-97-upgrade-price-shape-bst-and-bands.
-- Opened #166 (PokeCoins in the run trace, a traces folder, an HTML telemetry dashboard), on the board in Triage.
-- Fixed two Mermaid labels in the #97 design doc (a % sign breaks the parser).
-- Broke: nothing. Stopped at: Jess designs the Team menu and Upgrade tab; next session builds them, then #97, then #139.
-
-## 2026-11-23 (home, Claude Code): Team menu and Upgrade popup ruled on, mosaic background tuned
-- Reviewed Jess's two sketches against the gap review; rulings in decision 2026-11-23-97-139-team-menu-and-upgrade-popup-rulings.
-  Three slices with openings agreed: A #167 (new), B #139 Part F, C #97. The evolution tick and Give until control are gone.
-- Opened #168 and built its tuning page (tools/library, Backgrounds): teal mosaic, level-up starburst, water waves in the
-  light. Settings and rulings in decision 2026-11-23-168-mosaic-background-look-and-settings. Mounts with #167.
-- CLAUDE.md: a commit with no code skips check.js and format.
-- Broke: nothing. Stopped at: the slice A (#167) prose plan is next.
-
-## 2026-11-23 (home, Claude Code): the new Team menu (#167) and its mosaic (#168) built
-- Plan approved with six rulings (decision 2026-11-23-167-slice-a-plan-rulings). Rules first: G.TeamDraft and G.TeamList
-  with the end-goal test (team-menu-harness, 18 mutations caught), then the library pieces (portrait states, field,
-  toggle, chip.type, row.stat, cursor.bar, scroll.bar look, mosaic), the screen, and the old Team screen removed.
-- Mosaic is a library piece the tuning page runs too; two settings; mosaic-harness; 60 fps at 1440p headless with GPU.
-- Broke: nothing found. smoke-ui has 15 failures that were there before (same list on the commit before the screen).
-- Stopped at: Jess's feel test of #167 and #168; then slice B (#139 Part F).
-
-## 2026-11-24 (home, Claude Code): Team menu feel test, round 1 (#167)
-- Roster saves at once, Back and Revert (by UUID), held Sell and tab buttons (button.glitch held), still silhouettes, the
-  detail panel's equal bars with Moves in the lower one, no teal box on a selected Pokemon.
-- Layout follows the window: fixed 30 px bars (round 2, was 48), side panels anchored, the grid fills; a small window scales the panels.
-- Headless software rendering shows a see-through strip over the mosaic; not with a GPU or in a headed window.
-- Jess approved rounds 1 and 2. Empty wells show in boxes (drawn only; autosort kept, no saved spots). Next: slice B.
-- Closed #167 and #168. Stopped at: slice B (#139 Part F) prose plan, next session.
-
-## 2026-11-24 (home, Claude Code): candy in the Team menu (#139 Part F)
-- Jess ruled on eight open points (decision 2026-11-24-139-part-f-candy-in-the-team-menu). Rules first: candy-harness, 18 of 18
-  mutants caught. Then the XP bar, Level Up on slots and the detail panel, the EXP Bag popup, pointer-dragged candy, bursts.
-- Chromium starts no browser drag while Shift is down, so candy is dragged by pointer. Toasts no longer take clicks.
-- Driven headless on file:// at 1920x1080 and 1280x720 (drags scaled down too). smoke-ui: the same 15 old failures.
-- Jess feel-tested it: all good; the popup's position waits for drag windows (#158). Stopped at: slice C (#97 popup).
-
-## 2026-11-26 (Claude Code, home), #97 slice C: Upgrade popup grilled and built
-- Grilled the plan's eight open questions (decision 2026-11-26-97-upgrade-popup-open-questions); #169 leaders split out.
-- C1 catalog, BST-star prices (3-star floor), OOR bands, per-upgrade save caps; old upgrades and save.pupg unread.
-- C2 raised bases in G.Stats (attackFactor, applyPlayerDefense, Player HP/Speed/dodge), crit, Cooldown, Regeneration++.
-- C3 the popup as a Team menu piece, sketch names, hover preview; old B/W screen removed; attack colour tokens added.
-- Found: smoke-pause-menu throws in the EV section before this slice too (#170). Stopped at: Jess's feel test of #97.
-
-## 2026-11-26 (Claude Code, home, later), #97 slice C review and follow-ups
-- Reviewed C1 to C3 (report: docs/AI Outputs/Issue-97/97 - Slice C Review.md). Rules, stats and saves match the plan.
-- Fixed: buying a card out by keys dropped the cursor onto the Team menu behind the popup (Enter lifted slot 1).
-- Built from the sketch (the plan had missed it): switch arrows by the portrait, wrapping, hidden with one member, Q / E
-  and 1 to 6; E is a mirrored glitch button. Card shine dropped (it was in the sketch; I first said it was not). #171 filed.
-- Team menu arrow keys follow the cursor bar (slot buttons, slot, grid). Up from the box tabs left as is (Jess).
-- Stopped at: Jess's feel test of the whole slice, then close #97 slice C.
-
-## 2026-11-26 (Claude Code, home, afternoon), #97 and #145 closed, #172 filed, #146 opened
-- #97 slice C feel test passed; the only bug, "Needs Lv N" running past the buy button, now reads "Lv N". #97 closed;
-  the account-wide remainder is #172 (Character Upgrades).
-- #145 built test first: the damage class badge (Jess chose assets/icons/category over a text pill) beside the move name
-  in every move tooltip. Feel-tested, closed. Found: smoke-pause-menu's hex check fails with #97 upgrades (on #170).
-- Explained thin Gen 8 and 9 learnsets: the imported moves are all Gen 1 to 6, and the bake unions every game.
-- Stopped at: #146 slice opening written, four open decisions wait for Jess.
-
-## 2026-11-26 to 27 (Claude Code, home), #146 keep-or-sell list built and closed
-- Jess answered the four opening decisions (decision 2026-11-26-146-keep-or-sell-open-decisions); the look was sketched
-  on the library board first (main.keepOrSell) and approved with three fixes.
-- Built: overflow catches wait in save.heldCatches; the Main Menu list (fitting catches start as Keep, Keep refused past
-  the free places), Make Room round trip through the Team menu, Confirm or Esc places and sells; unanswered sells on load.
-- Tests: keep-sell-harness, smoke-keep-sell. Feel test passed 2026-11-27; #146 closed. Follow-up filed: #173.
-- Stopped at: #173 next; the branch stays open for #139 8b and 8c, #140, #141, #142, #143 before the merge to main.
-
-## 2026-11-27 (Claude Code, home), #146 closed, #173 opened
-- #146 feel test passed; closed. Corrected the handoff: the branch stays open for #139 8b and 8c, #140 to #143.
-- #173 opening written; Jess ruled (decision 2026-11-27-173-held-catch-fully-rolled-and-owned-box): the whole copy rolls
-  when the catch window opens, both the catch screen and the keep-or-sell list show it, the list gains an owned box
-  (team copies included) the cursor can enter; the look is sketched first from Jess's mockup. Filed #174 (shiny catches).
-- Stopped at: Jess agrees #173's goal, done and test and drafts the mockup.
-
-## 2026-11-27 (Claude Code, home), #173 built
-- Jess's two mockups ruled (decision 2026-11-27-173-mockup-short-detail-panels): short detail panels either side of the
-  catch window and the keep-or-sell list, hover previews and a click pins, Esc unpins first, owned Sell by Team rules.
-- Built: held catches carry the copy rolled at the catch window (G.Copies.place, obtain takes it, held copies cleaned
-  on load); the Team detail panel split into shared pieces; catch window 948 px; keep-or-sell 948 x 600 with owned box.
-- Tests: keep-sell-harness +6 sections, smoke-keep-sell #173 part, new smoke-catch-detail; all pass. Jess felt it once.
-- Stopped at: fuller feel test, then close #173.
-
-## 2026-11-27 (Claude Code, home), #173 closed
-- Jess's fuller feel test of the held catch compare passed; #173 closed with a comment.
-- Smokes rerun: smoke-ui had one new failure, a stale check expecting the hover tooltip #173 replaced with side panels;
-  the check now looks for the right side panel, back to the 15 old failures. smoke-pause-menu: the known #170 only.
-- Drift: TODO and STATE no longer cite closed #97 or #173.
-- Stopped at: branch work (#141 and #140, then #139 8b), and the #174 slice opening.
-
-## 2026-11-27 (Claude Code, home, evening), #141 opened and built up to the rulings
-- Slice opened (goal, done, test on the issue); mouse aim split to #175. Plan: docs/AI Outputs/Issue-141/.
-- Built (tools only, no game code): Move Review page and helper server, tools/move_import.js with Kanto's patterns shared
-  (byte-identical Kanto output), batch file 141, smoke-move-review.js (passes). 5 moves in the catalog, held from learnsets;
-  Mimic, Taunt, Dragon Cheer wait for rulings. Six scenario rows; four harness counts updated. check.js green.
-- Found: kanto_batch1.js --apply is stale and reverts retuned rings; reverted by hand, script now warns.
-- Round R answered (6 MOVE-INTENT entries, one decision; a batch joins the learnsets when fully signed off, built in the
-  server). Part D plan written. Launcher tools/Move Review.cmd added (tested: server up, page and API answer).
-- Stopped at: Jess's walk through the page, Part D approval and its four open numbers (next session, clean context).
-
-## 2026-11-28 (Claude Code, home), #141 Move Review page fixes
-- Hyper Drill's save had wiped its pattern (dropdown slipped to "none"), dropping it from the catalog; restored. A move with
-  a pattern no longer offers "none" and the server refuses clearing one.
-- Built (tools only): grammar-driven dropdowns and number ranges, live arena preview of typed fields, pattern and options
-  switches rebuilt in memory (POST /api/build) and previewed, Copy batch as JSON, every option per pattern listed, plain
-  messages for multi without n/on and for patterns that give no effects (Taunt). smoke-move-review grew to cover them.
-- Jess signed off 6 moves. Found: Rollout saved as skill (that is Fly), Mimic as self with power 1 (no damage lands);
-  move-intent and ui-readers harness counts fail on Mimic's addition. Stopped at: Jess's answer on those two.
-
-## 2026-11-29 (Claude Code, home), #141 Part D built
-- Jess kept Rollout (flight placeholder until the Quick Attack and Aerial Ace move skill family) and Mimic; D3 dropped.
-  Rulings: crit stages 10% each, cap 3; Dragon Cheer on the Gate; Taunt 2 s, cd 6, a ring around you; Mimic real moves
-  only, 60 s. Decision 2026-11-29-141-part-d-rulings.
-- Built test first: statusBonus statuses (D1), breaksGuard (D2), crit stage tracker and Dragon Cheer (D4), taunt status
-  on wild foes and leaders (D5), mimic copy and turn-back (D6). Harnesses gained dmgVs and basePower; five mutants retargeted.
-- Stopped at: Jess's feel test and Move Review sign-off of Dragon Cheer, Taunt and Mimic.
 
 ## 2026-11-29 (Claude Code, home), #141 closed: Part D signed off
 - Jess signed off Dragon Cheer, Taunt and Mimic in chat (official sign-off; the page's Sign off clicks had not saved).
@@ -464,3 +317,13 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
   art_test_mockups/ (Jess ran the git rm; the hook blocks it), the empty _delete_/ and ignored local leftovers.
 - Decided: out/telemetry/ stays (decision 2026-11-30-166-telemetry-rulings). No game code; check.js not run.
 - Stopped at: Jess's picks on the audit findings; DEVLOG is past 40 KB and wants a rotation.
+
+## 2026-12-05 (Quick, work): #223 STE structure linter
+- Changed: built `tools/ste/` for #223 (`lint.py`, `rules.md`, fixtures and the danyuchn MIT notice).
+  `eslint.config.js` now ignores `.ste/`. Filed #224 (Issue 9 dictionary, P15) and #225 (rewrite fidelity).
+- Decided: grill rounds give no recommended answer. An `_Avoid_` word MUST NOT name the term above it. Two
+  decision files. The Quick agent gained the Mode 2 rules P17 to P19.
+- Broke: P9 missed a noun stack, because spaCy read "stat" as a verb. R47 counts runs of adjacent nouns instead.
+- `tools/` changed and `js/` did not. Jess ran the self-test and `node tools/check.js` at work, and both passed.
+- Stopped at: an early merge of `chore/223-ste-lint-structure` into `feature/126-ui-work-2`. #223 waits on the
+  home self-test.
