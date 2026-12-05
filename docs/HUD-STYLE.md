@@ -570,8 +570,9 @@ DPS selectable".
   circle's foot (one major status at a time, COMBAT-RULES); the exhausted arrow, as portrait.round draws it;
   cursor.ring on the active one.
 - `[Approved]` **The circle's chip:** chip.status (G.Lib.Chip StatusChip), 40 x 17 at 1 px per art pixel, Silver 10:
-  today's capsule, fill over shade, glow and timer at half size, in today's status colours (Jess, 2026-12-05). The
-  other HUD chips stay 70 x 24 until their own slice.
+  today's capsule, fill over shade, glow and timer at half size (Jess, 2026-12-05), in the Unified status colours of
+  decision 2026-11-18-155-status-chip-colours (`color.statusParalysis` and the rest in tokens.js). The other HUD
+  chips keep their size and today's colours until their own slice.
 - `[Approved]` **Circles shown:** only filled slots, key 1 on top, stacked with no gap for an empty slot, each keeping
   its own key, never reordered. A team of one shows no roster.
 - `[Approved]` **Not on the run screen:** names, held items and a hover tooltip. The pause menu shows the names and held

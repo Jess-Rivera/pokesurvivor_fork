@@ -140,6 +140,58 @@ G.Tokens = (() => {
         ['pocketBerries.dark', '#15682F', 'The Berry Pocket (the Berries pocket colours), shade'],
       ],
     },
+    // the status chips on the canon type ramps (decision 2026-11-18-155-status-chip-colours; the board's
+    // STATUS_TYPE_SWATCHES): fill the type's base, shade its dark. First on chip.status (the run HUD roster, #218)
+    {
+      id: 'statusParalysis',
+      title: 'Paralysis status',
+      job: 'The PAR chip: the Electric ramp (from Generation VIII the paralysis icon matches the Electric type icon)',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.electric.base', 'Paralysis, fill'],
+        ['shade', 'color.type.electric.dark', 'Paralysis, shade'],
+      ],
+    },
+    {
+      id: 'statusFreeze',
+      title: 'Freeze status',
+      job: 'The FRZ chip: the Ice ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.ice.base', 'Freeze, fill'],
+        ['shade', 'color.type.ice.dark', 'Freeze, shade'],
+      ],
+    },
+    {
+      id: 'statusBurn',
+      title: 'Burn status',
+      job: 'The BRN chip: the Fire ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.fire.base', 'Burn, fill'],
+        ['shade', 'color.type.fire.dark', 'Burn, shade'],
+      ],
+    },
+    {
+      id: 'statusPoison',
+      title: 'Poison status',
+      job: 'The PSN chip: the Poison ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.poison.base', 'Poison, fill'],
+        ['shade', 'color.type.poison.dark', 'Poison, shade'],
+      ],
+    },
+    {
+      id: 'statusToxic',
+      title: 'Bad poison status',
+      job: "The bad PSN chip: darker than poison (from Generation V bad poison's flag is darker)",
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES: the shade is the ramp rule, 55% of the fill',
+      colours: [
+        ['fill', 'color.type.poison.dark', 'Bad poison, fill'],
+        ['shade', '#341749', 'Bad poison, shade'],
+      ],
+    },
     {
       id: 'statusSleep',
       title: 'Sleep status',

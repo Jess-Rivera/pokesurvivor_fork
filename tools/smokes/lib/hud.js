@@ -278,6 +278,10 @@ function readRoster(page) {
           const box = chip.getBoundingClientRect();
           return [box.width, box.height];
         }),
+        // each chip's shape colours, sorted (its fill and its shade)
+        chipColours: [...circle.querySelectorAll('.chip-status')].map((chip) =>
+          [...new Set([...chip.querySelectorAll('rect')].map((rect) => rect.getAttribute('fill').toLowerCase()))].sort()
+        ),
         shade: shade ? +shade.dataset.shade : 0,
         shadeFrom: shade ? shade.style.getPropertyValue('--shade-from') : null,
         fainted: circle.classList.contains('is-fainted'),

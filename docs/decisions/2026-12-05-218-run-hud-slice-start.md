@@ -14,7 +14,7 @@ canonical: "this file and 2026-12-04-126-run-hud-corners-layout until #218 close
 - An empty slot leaves no gap, and each circle keeps its key. A circle with two types keeps the split rim of
   2026-11-20-155-two-type-team-slot-rim-dithered-middle-band. A circle keeps the exhausted arrow.
 - A circle has no hover tooltip, because mouse aim (#175) takes the cursor later. Its status chip is the library's
-  chip.status at 1 px per art pixel (40 x 17), in today's status colours.
+  chip.status at 1 px per art pixel (40 x 17), in the colours of 2026-11-18-155-status-chip-colours.
 - Each pocket of 2026-11-20-155-team-items-and-berries-stacked-pixel-pockets-lower-right holds its bought wells in one
   row, icons only. The live trackers wait for the pause menu rework, so no screen shows them until it lands.
 - The checks run at 1920 x 1080 only.
