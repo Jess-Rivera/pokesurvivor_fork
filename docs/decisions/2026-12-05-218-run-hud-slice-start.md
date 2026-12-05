@@ -12,10 +12,10 @@ canonical: "this file and 2026-12-04-126-run-hud-corners-layout until #218 close
 - Below Roster sits under the last circle, so the panel drops one circle lower for each new team member.
 - The swap shade is a clock wipe. The wipe uncovers the face clockwise from 12 o'clock.
 - An empty slot leaves no gap, and each circle keeps its key. A circle with two types keeps the split rim of
-  2026-11-20-155-two-type-team-slot-rim-dithered-middle-band.
+  2026-11-20-155-two-type-team-slot-rim-dithered-middle-band. A circle keeps the exhausted arrow.
 - A circle has no hover tooltip, because mouse aim (#175) takes the cursor later.
 - Each pocket of 2026-11-20-155-team-items-and-berries-stacked-pixel-pockets-lower-right holds its bought wells in one
-  row. #218 adds the live tracker of each team item to the pause inventory tooltip.
+  row, icons only. The live trackers wait for the pause menu rework, so no screen shows them until it lands.
 - The checks run at 1920 x 1080 only.
 - This file answers the two `[Open]` items of 2026-12-04-126-run-hud-corners-layout. docs/AI Outputs/Issue-218/218 -
   Slice Start.md holds the rulings and the end-goal test.

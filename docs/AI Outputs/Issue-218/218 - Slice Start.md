@@ -16,7 +16,7 @@ The slice MUST apply decision 2026-12-04-126-run-hud-corners-layout to the run H
 | 7 | A circle with two types keeps the split rim: the first type on the left half, the second type on the right half. | [Approved] |
 | 8 | A circle has no hover tooltip, because mouse aim (#175) takes the cursor later. | [Approved] |
 | 9 | The two pockets follow decision 2026-11-20-155, with the bought wells of each pocket in one row. | [Approved] |
-| 10 | The pause inventory tooltip shows the live tracker of each team item, for example the Amulet Coin coins. | [Approved] |
+| 10 | The run HUD shows each team item as an icon only. The pause menu rework shows the live trackers. | [Approved] |
 | 11 | The settings label is "DPS Panel Position". | [Approved] |
 
 ## Rulings
@@ -42,8 +42,7 @@ The slice MUST apply decision 2026-12-04-126-run-hud-corners-layout to the run H
 3. Each of the four positions MUST work from the `DPS Panel Position` row in Settings.
 4. A settings store with no position key MUST load Next to Roster.
 5. Each circle MUST show its HP bar and its status chip. A benched circle MUST show the swap shade. The active circle MUST show the cursor ring.
-6. The pause inventory tooltip MUST show the live tracker of each team item.
-7. `node tools/check.js` and the HUD smokes MUST pass.
+6. `node tools/check.js` and the HUD smokes MUST pass.
 
 ## End-goal test (written before the build)
 
@@ -59,7 +58,6 @@ The slice MUST apply decision 2026-12-04-126-run-hud-corners-layout to the run H
 | `hud/roster/team-of-one.js` | Rewrite | A team of one shows no circle. The berry pocket is in the bottom right. |
 | `hud/roster/berry-bag-and-run-items.js` | Rewrite | The team items pocket sits at the exposed corner. The berry pocket sits above it, at the exposed gap. |
 | `hud/roster/berry-bag-and-run-items.js` | Rewrite | Each pocket shows one well for each bought slot, in one row, with no names. |
-| `pause-inventory/run-item-tracker-tip.js` | New | The Amulet Coin tooltip shows the same coin count as `G.Items.runHud`. |
 | `pause-inventory/run-screen-berry-bag.js` | Rewrite | The run screen berry pocket matches the new pocket. |
 | `pause-detail/exhausted-arrow.js` | Change | The roster check reads the circles. |
 | `tools/smokes/lib/hud.js` | Change | `readRoster` reads the circles in place of the rows. |
