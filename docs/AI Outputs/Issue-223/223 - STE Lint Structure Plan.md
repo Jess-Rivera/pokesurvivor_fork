@@ -48,7 +48,7 @@ flowchart TD
   E -- yes --> F["Read GLOSSARY.md terms and _Avoid_ entries"]
   F --> G["Parse the draft: skip code, split paragraphs (R29)"]
   G --> H["spaCy checks: P2, P3, P9, P10, P12"]
-  G --> P["Pattern checks: P4, P13, DASH and decision 1 checks"]
+  G --> P["Pattern checks: P4, P13, P17, P18, P19 and DASH"]
   G --> I["Note checks: P5 _Avoid_ words and synonym groups"]
   H --> J["Write .ste/lint-latest.txt and print the same lines (R23)"]
   P --> J
@@ -113,12 +113,12 @@ flowchart LR
 | P10 | Tense and "-ing" forms | Tag `VBG`, or `have` plus `VBN`, or `be` plus `VBG` | ours | finding |
 | P12 | Paragraph size | More than 6 sentences in one paragraph | ours | finding |
 | P13 | Open list item | A list item that ends with "and" or "or" | `ste-lint.py` dangling-conjunction rule | finding |
-| D1-A | Phrasal verbs | The 6 verbs in the danyuchn list | `ste-lint.py:RULES` phrasal-verb | finding |
-| D1-B | Action nouns | "perform", "conduct" or "carry out", an article, then a `-tion`, `-ment` or `-ysis` noun | `ste-lint.py:RULES` nominalization | finding |
-| D1-C | Marketing adjectives | The 8 words in the danyuchn list | `ste-lint.py:RULES` marketing-adjective | finding |
+| P17 | Phrasal verbs | The 6 verbs in the danyuchn list | `ste-lint.py:RULES` phrasal-verb | finding |
+| P18 | Action nouns | "perform", "conduct" or "carry out", an article, then a `-tion`, `-ment` or `-ysis` noun | `ste-lint.py:RULES` nominalization | finding |
+| P19 | Marketing adjectives | The 8 words in the danyuchn list | `ste-lint.py:RULES` marketing-adjective | finding |
 | DASH | Em-dash and en-dash | U+2014 or U+2013 at any place in the text | ours | finding |
 
-The IDs D1-A, D1-B and D1-C wait for Decisions Needed item 1. P15 and the dictionary index belong to #224.
+P17, P18 and P19 are new Mode 2 prose rules (Q7). P15 and the dictionary index belong to #224.
 
 ## 7. Output
 
@@ -145,6 +145,7 @@ The IDs D1-A, D1-B and D1-C wait for Decisions Needed item 1. P15 and the dictio
 | Q4 | [Approved] A P5 match prints as a note and does not count in the result line. Jess judges each note. |
 | Q5 | [Approved] Slice 1 also ports the semicolon, open list item, phrasal verb, action noun and marketing adjective checks. |
 | Q6 | [Approved] The rewrite fidelity check from meiluosi/rewrite-fidelity-skill gets its own issue. |
+| Q7 | [Approved] The Mode 2 prose rules gain P17, P18 and P19. The linter uses those IDs. Jess edits the agent instructions. |
 
 D6 and D7 belong to #224. D11 keeps `CLAUDE.md` and Claude Code at home out of scope.
 
@@ -226,19 +227,14 @@ The `bad` fixture holds "has run" for P10 (R45) and "validate" with "check" for 
 | Notes do not count in the result line. | A draft can read clean and still hold a wrong term. Read each note. |
 | The phrasal verb list holds 6 verbs, and the marketing list holds 8 words. | Other phrasal verbs and marketing words pass. P4 and P13 also stay partly manual (R9). |
 
-## 14. Decisions Needed
+## 14. New Mode 2 prose rules (Q7)
 
-1. Rules for the three new checks
+| ID | Rule |
+|---|---|
+| P17 | You MUST NOT use a phrasal verb when one verb has the same meaning. |
+| P18 | Use a verb for an action. You MUST NOT put an action in a noun after "perform", "conduct" or "carry out". |
+| P19 | You MUST NOT use a marketing adjective. Give the measurement instead. |
 
-   The phrasal verb, action noun and marketing adjective checks match no rule in P1 to P16.
+## 15. Decisions Needed
 
-   - Option A: Add P17, P18 and P19 to the Mode 2 prose rules, and the linter uses those IDs. Jess edits the agent instructions, and each finding then points to a stated rule.
-   - Option B: Add no Mode 2 rule, and the linter uses the IDs `PV`, `NOUN` and `MKT`. The agent instructions stay the same, and the linter then enforces three rules that no instruction states.
-
-   Text for Option A:
-
-   | ID | Rule |
-   |---|---|
-   | P17 | You MUST NOT use a phrasal verb when one verb has the same meaning. |
-   | P18 | Use a verb for an action. You MUST NOT put an action in a noun after "perform", "conduct" or "carry out". |
-   | P19 | You MUST NOT use a marketing adjective. Give the measurement instead. |
+None open.
