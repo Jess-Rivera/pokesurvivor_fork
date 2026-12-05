@@ -61,3 +61,54 @@ The slice MUST apply decision 2026-12-04-126-run-hud-corners-layout to the run H
 | `pause-inventory/run-screen-berry-bag.js` | Rewrite | The run screen berry pocket matches the new pocket. |
 | `pause-detail/exhausted-arrow.js` | Change | The roster check reads the circles. |
 | `tools/smokes/lib/hud.js` | Change | `readRoster` reads the circles in place of the rows. |
+
+## Part 2: the bottom panel (Jess, 2026-12-05)
+
+### Goal
+The slice MUST also apply the approved #155 look of `run.hud.playerActive.area` to `js/ui/hud-player-panel.js`. The bottom panel MUST then match the Unified tab of that board page.
+
+### Settled answers
+
+| # | Answer | Tag |
+|---|---|---|
+| 12 | The enemy name bar takes the new HP part of `bar.life`, its Unified colours and its hit motion (decisions 2026-11-19-155-bar-life-keeps-the-b2-background-with-the-new-hp-part and 2026-11-19-155-bars-unified-and-the-hit-flash). | [Approved] |
+| 13 | The active portrait splits its stroke for two types, with the second type on the right half. | [Approved] |
+| 14 | Each chip band keeps a fixed place, with two lines always reserved. | [Approved] |
+| 15 | The slice applies the five #155 decisions for the bottom panel as they stand. | [Approved] |
+
+Answers 13 and 14 close the two `[Open]` items of decision 2026-11-19-155-player-active-area-aligns-to-the-slots.
+
+### Rules
+
+| ID | Rule | Tag |
+|---|---|---|
+| R20 | The player bar is a new `bar.js` export, from `tools/library/hud-exp-draft.js`. It shares the HP letters with `bar.life`. | [Approved] |
+| R21 | Each chip in the panel is `StatusChip`. The chip styles take their colours from tokens at the Fold Map landings. | [Approved] |
+| R22 | The ten `hud/player` smokes read the layout tables of the panel. The `PANEL` numbers in `tools/smokes/lib/hud.js` go. | [Approved] |
+| R23 | The family badge square keeps #2b3454 as a named constant, because no Unified colour exists for it yet. | [Approved] |
+| R24 | The order stays: board copy, then smokes, then code. The plan goes in `218 - Build Plan Part 2.md`. | [Approved] |
+
+### Done when (added)
+7. The bottom panel at 1920 x 1080 MUST match the Unified tab of `run.hud.playerActive.area`.
+8. Each chip in the bottom panel MUST be `chip.status` in the Fold Map colours.
+9. The enemy name bar MUST show the new HP part and the grey cut piece.
+
+### End-goal test (added)
+
+| Smoke | Change | Check |
+|---|---|---|
+| `hud/player/panel-layout.js` | Rewrite | The 88 px portrait, the bar on the slot edges, the 8 px stack, and Lv and Silver mirrored. |
+| `hud/player/two-type-portrait.js` | New | A Bulbasaur on the field splits the portrait stroke, Grass left and Poison right. |
+| `hud/player/exp-strip.js` | New | The EXP strip on the bar shows the EXP fraction of the active Pokemon. |
+| `hud/player/move-slots.js` | Rewrite | The 32 px wells sit 6 px down, the badge sits in the well, and the three other slots are dim. |
+| `hud/player/status-chips-and-prompt.js` | Rewrite | The PAR chip is `chip.status` in `color.statusParalysis`. The prompt sits at the centre of the slots. |
+| `hud/player/bad-poison-chip.js` | Rewrite | The PSN chip takes `color.statusToxic`. |
+| `hud/player/bad-band.js` | Rewrite | The chips are `chip.status`, at the fixed band place. |
+| `hud/player/good-band.js` | Rewrite | The chips are `chip.status`, at the fixed band place. |
+| `hud/player/net-stage-and-altar.js` | Rewrite | The chips are `chip.status`, at the fixed band place. |
+| `hud/player/shake-off-bar.js` | Check | The timer drains on the new prompt. |
+| `hud/player/level-rattle.js` | Check | The Lv number rattles at its new place. |
+| `hud/player/level-up-cards-confetti.js` | Check | The Lv number rattles at its new place. |
+| `hud/boss/hit-cuts-piece.js` | Rewrite | A cut piece flashes white, goes grey and falls with no hold. |
+| `hud/boss/brock-name-bar.js` | Change | The bar reads the new HP part. |
+| `hud/boss/heal-grows-fill.js` | Change | The bar reads the new HP part. |
