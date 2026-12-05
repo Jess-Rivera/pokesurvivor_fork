@@ -11,7 +11,9 @@ CLAUDE.md, CONTEXT.md, docs/AGENT-RULES-REFERENCE.md, .claude/hooks and .claude/
   (both lean on running node).
 - C1 to C3: covered by the "Stand-ins for the hooks" section of the new instructions.
 - D1, D3: fixed (rules.js lang-en text; AGENT-RULES-REFERENCE design-reference line). Also fixed: grilling SKILL.md
-  wrap-up pointed rulings at DECISIONS.md "after the split slice". D2 and D4 still open.
+  wrap-up pointed rulings at DECISIONS.md "after the split slice".
+- D2: closed, no change (Jess). The plan is talked through in chat until agreed, then written once as the file.
+- D4: closed, no change (Jess). DECISIONS.md and BALANCE.md stay as they are.
 - E1: output-format memory now points at docs/AI Outputs.
 
 ## How rules reach each tool
