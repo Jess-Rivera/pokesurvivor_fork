@@ -13,13 +13,12 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (Jess 2026-12-01, updated 2026-12-04)
-0. #209 toasts done and merged into feature/126-ui-work-2. Next slice: #218 run HUD layout (ready, under #126; in a
-   run, toasts cover the lower roster rows until it lands), #220 pixelfx move visuals (lab under tools/ first), or
-   #219 renames (ready, area:engine).
-   UI review 2026-12-04 (STATE "Found this session"): #105 already built (close or narrow to the dim); the old
-   item choice screen (#scr-item) needs an issue, overlapping #183; #95's blocked label is stale.
-   Triage #215 (mutation run speed), #216 (post-build check), #183 #184 #185 #203. #214 held move list into game
+## Next (Jess 2026-12-01, updated 2026-12-05)
+0. Next slice: #218 run HUD layout (ready, under #126; in a run, toasts cover the lower roster rows until it
+   lands), #220 pixelfx move visuals (lab under tools/ first), or #219 renames (ready, area:engine).
+   Old choice screens: #105 umbrella, #221 item choice (overlaps #183), #222 bond pick. #95 ready (smoke check only).
+   Folder audit (docs/AI Outputs/Repo-Structure): Jess picks which findings to act on.
+   Triage #215 (mutation run speed), #216 (post-build check), #183 #184 #185 #203 #220. #214 held move list into game
    data (ready),
    #110 has the untouched-harness list and the behaviors left with no check. Later: #158 pin and nested (with
    keyboard into a tooltip), #210 online tips (deferred), #211 name tables to English, #212 touch code removal.
@@ -27,7 +26,7 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
    then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
    (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
-2. #126 UI work (standing tracker; #105 #180 #181 under it), then #127 Main Menu v3.0. #129 architecture review
+2. #126 UI work (standing tracker; #105 #156 #158 #179 #180 #181 #218 under it), then #127 Main Menu v3.0. #129 architecture review
    (standing tracker): run 1 combat loop filed #187 to #204 (suggested order in #129's run comment); run 2 is Leader AI.
    Triage #203 (suspected HUD cooldown bug). #130 regions and map selection.
    Parked: #111, then #122.

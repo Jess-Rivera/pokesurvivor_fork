@@ -456,3 +456,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-11-29
 - Talked pixelfx (MIT): upgrade the vfx.js move effects, ported top-down, sized from the hitbox fields, rebaked on
   an upgrade pick, canvas sized by measuring with a kept pivot. Jess filed #220 with the porting rules.
 - No js/ or tools/ change; check.js not run. Stopped at: picking #218, the #220 lab, or #219.
+
+## 2026-12-05 early (home, Claude Code): tracker cleanup, folder audit
+- Tracker: #95 unblocked (#97 closed, perksHp gone). #105 rescoped (Jess) as the umbrella for choice screens that
+  bypass G.UI.ask; filed #221 item choice and #222 bond pick under it. #126 sub-issues and list fixed.
+- Folder audit written (docs/AI Outputs/Repo-Structure). Removed ohmyposh transfer/, landing-skills/, quick skills/,
+  art_test_mockups/ (Jess ran the git rm; the hook blocks it), the empty _delete_/ and ignored local leftovers.
+- Decided: out/telemetry/ stays (decision 2026-11-30-166-telemetry-rulings). No game code; check.js not run.
+- Stopped at: Jess's picks on the audit findings; DEVLOG is past 40 KB and wants a rotation.
