@@ -94,7 +94,7 @@ This skill does not hold the ASD dictionary of about 900 approved words, so thes
 
 1. Find the mode for the text in the Modes table.
 2. Write the draft in STE from the start. Do not write normal English and convert it later.
-3. Run `python .claude/skills/asd-ste100/scripts/ste-lint.py <file>` on the draft.
+3. Run `python tools/ste-lint.py <file>` on the draft.
 4. Correct each hard finding.
 5. Judge each advisory finding.
 6. Check these items by hand: noun clusters, "-ing" forms, pronouns, and the rules L1 to L5.
@@ -126,7 +126,7 @@ Give the text, then the result line of the linter, then each `Kept as-is:` line.
 
 ## Linter
 
-`scripts/ste-lint.py` uses only the Python standard library. It reads files or stdin.
+`tools/ste-lint.py` uses only the Python standard library. It reads files or stdin.
 
 | Option | Result |
 |---|---|

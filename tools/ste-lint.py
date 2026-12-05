@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Vendored from danyuchn/asd-ste100-skill v0.4.1, MIT license. License text: .claude/skills/asd-ste100/LICENSE.
 """Deterministic linter for the structural STE rules in SKILL.md.
 
 Checks only rules verifiable without ASD's dictionary. Deliberately never
@@ -28,8 +29,8 @@ import sys
 import tempfile
 import unicodedata
 
-# ponytail: regex heuristics, not a parser. No noun-cluster rule — needs POS
-# tagging to avoid constant false positives; add spaCy-backed rule if ever needed.
+# ponytail: regex heuristics, not a parser. No noun-cluster rule (needs POS
+# tagging to avoid constant false positives); add spaCy-backed rule if ever needed.
 # No ellipsis rule by owner's choice: technical writing sometimes earns one.
 # Irregular past participles used by the present-perfect heuristic.
 IRREGULAR_PARTICIPLES = "given|taken|made|done|found|seen|known|shown|written|built|sent|set|run|read|kept|held|left|put|cut|hit|let|shut|split|spread|begun|become|come|gone|got|gotten|lost|met|paid|said|sold|told|thought|brought|bought|caught|taught|won|worn|torn|born|drawn|grown|thrown|flown|driven|risen|chosen|broken|spoken|frozen|hidden|ridden|forgotten|fallen|eaten|beaten|understood|stood|struck|stuck|swung|hung|led|fed|bled|fled|sped|bound|wound|dug|spun|slid|bit|lit|quit"
@@ -68,8 +69,8 @@ RULES = [
 ]
 
 # One word, one meaning: groups of verbs commonly rotated for the same action.
-# Only pairs where the members are genuinely interchangeable — error/fault/failure
-# are distinct concepts and stay out.
+# Only pairs where the members are genuinely interchangeable (error/fault/failure
+# are distinct concepts and stay out).
 SYNONYM_GROUPS = [
     ("check", "verify", "confirm", "validate"),
     ("delete", "remove", "erase"),
