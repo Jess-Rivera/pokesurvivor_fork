@@ -1,140 +1,152 @@
 ---
 name: asd-ste100
-description: "Use when English text must be parsed without a human to resolve ambiguity — tool descriptions, error messages, inter-agent instructions, system prompts, status reports — and misreading has a real cost, or when text reads as dense, hedged, or easy to misparse. Triggers: disambiguate, STE100 rewrite, apply Simplified Technical English, plain-language rewrite, controlled-language rewrite, rewrite so an agent cannot misread this. Not for creative or marketing copy."
+description: "Write and lint text in ASD-STE100 Simplified Technical English (STE). On the PokeSurvivor fork, use it for every Mode 2 text. Mode 2 text is plans, specs, audits, reviews, docs/decisions files, commit messages, DEVLOG, STATE, TODO, and issue and comment drafts. Only for development text between Jess and the AI agents. Not for any text in the game."
 metadata:
-  version: 0.4.1
+  version: 0.4.1-pokesurvivor
+  upstream: "danyuchn/asd-ste100-skill v0.4.1, MIT (LICENSE). This file is a trimmed fork with the PokeSurvivor rules. Rule numbers refer to ASD-STE100 Issue 9."
 ---
 
 # Simplified Technical English (ASD-STE100)
 
-ASD-STE100 is a controlled-language standard built by the aerospace and defense industry (ASD, the AeroSpace and Defense Industries Association of Europe) to stop maintenance technicians from misreading English instructions. The standard removes the two biggest sources of misreading: words with more than one meaning, and sentences with more than one possible structure.
+STE removes two causes of misreading: words with more than one meaning, and sentences with more than one possible structure.
 
-This skill borrows that same discipline for a different reader: an **AI agent or a downstream system** that has to parse an English string — an error message, a tool description, an inter-agent instruction, a status report — without a human in the loop to resolve ambiguity. If a maintenance technician can misread "close the valve" as an adjective ("the valve that is near") instead of a command, so can a language model.
+## Modes
 
-## When to Use This Skill
+| Text | Mode |
+|---|---|
+| Plans, specs, audits and reviews in `docs/AI Outputs/` | Strict |
+| Procedure steps and command lists for Jess | Strict |
+| `docs/decisions/` files | Strict |
+| Issue drafts and comment drafts | Strict |
+| Commit messages | STE-flavored |
+| `DEVLOG.md`, `STATE.md` and `TODO.md` | STE-flavored |
 
-- An agent's output (explanation, instruction, log message, tool description) reads as dense, jargon-heavy, or ambiguous.
-- Text will be consumed by another agent, a translation pipeline, or a non-native English reader, and misparsing has a real cost.
-- You are writing a prompt, system message, or tool description and want to remove ambiguity before a model ever sees it.
-- You want a **before/after** comparison showing exactly which rule was violated and how the rewrite fixes it. Ask for it — the default output is the rewritten text alone (see Output Format).
+- Strict: apply every rule in this file.
+- STE-flavored: apply the structural rules, the spelling rule and the project rules. Use the other lexical rules as advice.
 
-This skill is not for creative or marketing copy — STE is deliberately flat and literal. Do not apply it to text where voice, nuance, or persuasion is the point.
+This skill applies only to the development text in the Modes table, between Jess and the AI agents. It does not apply to text in the game, for example `lang-en.js` strings, `js/data/changelog.js` entries and UI labels. Game text keeps a natural voice and its current spelling.
 
-## Two Modes
+## Structural rules
 
-Pick a mode before rewriting. If the user does not say which, infer it from the text type. Keep the choice internal unless the user asks for the rule table (see Output Format).
-
-**Strict** — procedures, error messages, tool and function descriptions, inter-agent instructions, safety text. Anywhere a wrong reading has a cost. Apply every rule below, including the hard length caps and one-word-one-meaning discipline.
-
-**STE-flavored** — READMEs, PR descriptions, changelogs, explanatory prose. Apply the structural rules in full and treat the lexical rules as advisory (see Core Rewrite Rules for that split). In practice that means keeping the sentence length caps, active voice, simple tenses, no phrasal verbs, no semicolons, no nominalization and no marketing adjectives, while dropping the one-word-one-meaning lockdown: prose needs some range, and a strict rewrite of prose reads as a personality transplant rather than a clarification.
-
-The two modes and the structural/lexical split are the same distinction seen from two directions. The split says which rules this skill can verify without ASD's dictionary. The modes say which of them to enforce for a given kind of text.
-
-## Source and Scope
-
-This skill encodes the **rule categories** of ASD-STE100 Issue 9 (Jan 2025): 53 writing rules across 9 sections covering word choice, grammar, sentence structure, and style, backed by a dictionary of ~900 approved words (one meaning, one part of speech each) and ~1,200 words to avoid with suggested replacements. See `references/writing-rules.md` for the full rule summary and citations.
-
-It does **not** reproduce ASD's ~900-word approved dictionary verbatim. ASD-STE100 is free to obtain, but it is not free to redistribute: Issue 9, page 2 states that "no reproduction or publication of it, in whole or in part, shall be made without the written authority of an officer of ASD," and grants free reproduction rights only to eight listed categories (ASD/AIA/AIAC member associations and their member companies and customers, member-state defence ministries, A4A, airworthiness authorities, and universities and research institutes for educational purposes). This project is in none of them, so the dictionary stays out of this repo.
-
-Instead, this skill applies the *underlying principle* (pick the plainest, most common word available and use it the same way every time) rather than checking against a fixed word list. When exact ASD-approved wording matters (e.g. actual aircraft maintenance documentation), get the standard and check word-by-word against the real dictionary. Request it from the [official downloads page](https://www.asd-ste100.org/STE_downloads.html) — note that this is a request form that emails you a link, not a direct download.
-
-## Core Rewrite Rules
-
-STE's rules divide into two kinds, and this skill can only fully deliver one of them. **Structural rules** are self-contained: they describe sentence shape, and you can apply them from the description alone. **Lexical rules** are defined entirely by the official ~900-word dictionary, which this skill deliberately does not reproduce (see Source and Scope). Without that dictionary, the lexical rules degrade from a checkable standard into a preference for plain words.
-
-Apply the structural rules with confidence. Apply the lexical rules as a direction of travel, and say so in your output rather than implying dictionary compliance you cannot verify.
-
-### Structural rules — apply these
-
-| Rule | Do | Don't |
+| Rule | Do | Do not |
 |---|---|---|
-| Active voice | "The agent deletes the file." | "The file is deleted (by the agent)." — unless the actor is genuinely unknown or irrelevant |
-| No phrasal verbs (Rule 9.3) | "Remove the panel." / "Start the job." | "Take off the panel." / "Spin up the job." — a two-word verb has meanings the parts do not predict |
-| One instruction per sentence | "Open the file. Read line 3." | "Open the file and read line 3, then check if it matches." |
-| Sentence length | ≤20 words for instructions/procedures, ≤25 words for descriptions | Long compound/subordinate-clause sentences |
-| No semicolons (Rule 8.1) | Split into separate sentences | Any semicolon at all — STE bans the mark outright, not only as a clause join. (Rule 8.1 permits every other standard punctuation mark. The em dash is *not* banned by STE, though it often signals a sentence that should be split.) |
-| Noun clusters | ≤3 words stacked as a noun phrase ("fuel pump valve") | 4+ word noun stacks ("high pressure fuel pump inlet valve assembly") |
-| No ellipsis | Keep the subject, verb, and article explicit even if it reads longer | Drop words to save space ("Files not backed up will be lost" → ambiguous which files) |
-| Keep modality | "The request **may have** failed." stays "may have" | Promote a hedge to a fact ("The request failed.") or invent a certainty the source did not state |
-| Paragraph limits | One topic per paragraph, ≤6 sentences | Multi-topic paragraphs |
-| Lists for sequences | Use a numbered or bulleted list for 3+ steps or conditions | Bury a sequence inside one prose sentence |
+| Active voice (3.6) | "The agent opens the file." | "The file is opened." Use the passive only in descriptive text, and only when the actor is unknown. |
+| No phrasal verbs (9.3) | "Remove the panel." | "Take off the panel." |
+| One instruction for each sentence (5.2) | "Open the file. Read line 3." | "Open the file and read line 3, then check it." |
+| Imperative instructions (5.3) | "Run the check." | "The check is run next." |
+| Condition first (5.4) | "If the save is old, run the migration." | "Run the migration if the save is old." |
+| Sentence length (5.1, 6.3) | 20 words or fewer for a procedure step. 25 words or fewer for a description. | A long compound sentence |
+| No semicolons (8.1) | Two sentences | A semicolon |
+| Noun clusters (2.1) | 3 words or fewer. Code identifiers do not count. | "high pressure fuel pump inlet valve" |
+| No omitted words (4.2) | Keep the subject, the verb and the articles. Write "do not". | "Files not backed up will be lost." A contraction such as "don't". |
+| Connecting words (4.4) | Connect related sentences with a word such as "then", "but" or "thus". | Short sentences that lose the logic between them |
+| Pronouns (GR-3, GR-4) | Make sure that each pronoun refers to one item. If "this" can refer to two items, write the noun again. | "Close the cover before the test. This can cause damage." |
+| The word "that" (GR-1) | "Make sure that the test passes." | "Make sure the test passes." |
+| The word "with" (GR-2) | "Install the panel that has the green fasteners." | "Install the panel with the green fasteners." |
+| No Latin abbreviations (GR-6) | "for example", "that is", "and so on" | "e.g.", "i.e.", "etc." |
+| Keep modality | "The request may have failed." | A hedge that changes into a fact |
+| Paragraphs (6.5, 6.6) | One topic and 6 sentences or fewer | A paragraph with two topics |
+| Verb for an action (3.7) | "Analyze the log." | A noun for the action after "perform", "conduct" or "carry out" |
+| No marketing adjectives | Give the measurement. | An adjective that claims quality and gives no measurement |
 
-### Lexical rules — direction of travel only
+### Word count (8.4 to 8.7)
 
-| Rule | Do | Don't | Why it is weaker here |
-|---|---|---|---|
-| One word, one meaning | Pick one verb for one action and reuse it every time (e.g. always "check", never mix "check"/"verify"/"confirm" for the same action) | Rotate synonyms for the same idea across a document | Consistency within a document is checkable. Which word is the *approved* one is not, without the dictionary. |
-| One part of speech per word | "Apply oil to the valve" (oil = noun) | "Oil the valve" (oil = verb) | Whether "oil" is approved as a noun only is a dictionary fact. Prefer the noun form when both read equally well. Do not claim compliance. |
-| Verb, not noun (Rule 3.7) | "Analyze the log." | "Perform an analysis of the log." — a noun form of an action makes the sentence longer and hides who acts | Rule 3.7 says "use an **approved** verb to describe an action." Preferring the verb form is safe to apply anywhere. Knowing which verb is the approved one needs the dictionary. |
-| Domain terms | Keep necessary technical nouns/verbs, but define them once if not common English (STE allows a project-specific glossary beyond its base dictionary) | Use jargon without ever defining it | The glossary allowance is real STE, but the base dictionary it extends is absent. |
+Each of these items counts as one word:
 
-### Simple tenses — apply with one exception
+- A number, or a number with its unit
+- An abbreviation or an identifier
+- Quoted text, and the text in parentheses
+- A title, a heading or a label
+- A proper noun
+- A hyphenated word
 
-STE permits infinitive, imperative, simple present, simple past, simple future, and past participle as adjective. It excludes present perfect and other compound forms: "we received the report", not "we have received the report".
+In a vertical list, a colon ends a sentence for the word count.
 
-Aircraft manuals never need present perfect, so the exclusion costs the standard nothing. Other text is not always so lucky. "The job has completed" (and its output is available now) and "the job completed" (at some past point) are different statements, and status text frequently needs the first. **Where the compound form carries information the simple form cannot — current relevance, or a hedge as in "may have failed" — keep it and flag the departure.** Elsewhere, follow the rule.
+## Tenses
 
-## Scan Checklist
+Use the infinitive, the imperative, the simple present, the simple past and the simple future. You can use a past participle as an adjective (3.3). Do not use the present perfect or other compound forms (3.4). Write "we received", not "we have received".
 
-These six habits cover most of what makes machine-written English hard to parse. Each one is mechanical: you can point at the exact word or punctuation mark that breaks the rule, with no judgment call. Scan for all six before you rewrite anything.
+Use an "-ing" form only as a technical noun or in a technical noun, such as "loading screen" (3.5). Do not use an "-ing" form as a verb. The linter does not check this rule.
 
-1. **Synonym rotation** — the same thing gets several names in one document ("the user", "the customer", "the client"). The reader cannot tell whether they are one thing or three. Fix: pick one name, use it every time.
-2. **Hedge stacking** — helper verbs and qualifiers pile up until the sentence asserts nothing ("it is important to note that this may potentially help to improve"). Fix: state the claim, or delete it.
-3. **Nominalization** — an action frozen into a noun ("perform an analysis of", "provides assistance to"). Fix: use the verb ("analyze", "helps").
-4. **Marketing adjectives** — words that claim quality instead of showing it: seamless, robust, powerful, cutting-edge, effortless, blazing-fast. Fix: delete, or replace with the measurement that earns the claim.
-5. **Run-on sentences** — several ideas joined by semicolons or em dashes. Fix: one idea per sentence.
-6. **Soft phrasal verbs** — spin up, reach out, dive into, kick off. Fix: use the single plain verb (start, contact, read, begin).
+Exception: keep a compound form when it gives information that the simple form cannot give. Examples are current relevance ("the job has completed") and a hedge ("may have failed").
 
-## Process
+## Lexical rules
 
-1. Pick the mode (Strict or STE-flavored). Say which only when the user asked for the rule table — see Output Format.
-2. Read the input text once for meaning — do not start rewriting before you understand what it must still say afterward.
-3. Walk it sentence by sentence. Flag every rule violation from the Core Rewrite Rules tables and every habit from the Scan Checklist. In STE-flavored mode, flag the lexical rules but do not enforce them. That choice is for the rewrite. The linter has no flavored mode, and synonym rotation stays a hard finding. Pass `--disable synonym-rotation` to drop it. For a mechanical first pass over the structural rules, run `scripts/ste-lint.py` (stdin or file args, `--json` for structured output); it checks semicolons, sentence length, phrasal verbs, nominalization, marketing adjectives, synonym rotation, dangling-conjunction in supported list items, passive voice, and compound tenses, and by design never flags hedges or modality. `--baseline N` tolerates N hard violations (for adopting on existing docs); `--disable rule1,rule2` silences named rules.
-4. Rewrite each flagged sentence to fix the violation while preserving the original meaning exactly. If a rewrite would drop necessary precision (a safety condition, a scope qualifier, a number), keep the longer phrasing and flag it instead of silently simplifying.
-   - **Check modality before you commit to a rewrite.** Hedges ("may", "could", "sometimes", "is likely to") carry the author's confidence, and confidence is content. A shorter sentence that upgrades a hedge to a fact is not a simplification — it is a different claim. This is the most common way a well-intentioned STE rewrite goes wrong, because hedges are exactly what a length cap tempts you to cut.
-   - Never add a fact the source did not state. A rewrite that reads better because it supplies a cause, a frequency, or a mechanism has stopped being a rewrite.
-5. Output the rewritten text (see Output Format). Keep the mode choice and the rule analysis internal unless the user asked to see them.
-6. If the input already complies, say so — do not force changes onto compliant text.
+This skill does not hold the ASD dictionary of about 900 approved words, so these rules are advice.
 
-## Output Format
+- Plain words: use the plainest common word that keeps the meaning.
+- One word for one meaning: use one word for one action in a document. Do not use two synonyms for the same action.
+- One part of speech for each word: write "Apply oil to the valve", not "Oil the valve". A technical noun stays a noun, and a technical verb stays a verb (1.7, 1.13).
+- Technical terms: keep a necessary technical term. Take it from `GLOSSARY.md` (rule L2).
+- Spelling (1.14): use American English, for example "color" and "behavior". This rule applies in both modes. Change a British spelling when you edit a text from the Modes table. Do not change the spelling of game text or of code identifiers.
 
-**Default: the rewritten text, and nothing else.** Most callers want a result they can paste straight into a tool description, an error string, or a prompt. Print the simplified text on its own. Do not add a preamble about this skill, a mode announcement, a violation count, a summary of what changed, a rule table, or a closing offer to explain further.
+## Project rules
 
-The one permitted addition: if step 4 kept a longer phrasing on purpose, add a single line after the text, prefixed `Kept as-is:`, naming the phrase and the precision that would have been lost. Omit the line when there is nothing to report.
+| ID | Rule |
+|---|---|
+| L1 | Use RFC 2119 keywords (`MUST`, `MUST NOT`, `SHOULD`, `MAY`) for each requirement, constraint and edge case. |
+| L2 | Use one term for each concept. Take the term from `GLOSSARY.md`. Do not use an `_Avoid_` word as the name of the term it sits under. The word is correct in its other meanings (decision `2026-12-05-avoid-words-name-only-their-term`). |
+| L3 | Give the exact identifier, string literal or `file:function` location. Do not use a group label, such as "the X refusals". |
+| L4 | Put each group of 3 or more items in a table or a list. |
+| L5 | When you refer to a file or an earlier message, give the facts that the reader needs from it. |
 
-**On request: the rule table.** When the user asks to see the reasoning — "show the diff", "which rules did it break", "explain the changes", "before/after" — output this table instead:
+## Procedure
 
-```markdown
-| Rule violated | Original | Simplified |
+1. Find the mode for the text in the Modes table.
+2. Write the draft in STE from the start. Do not write normal English and convert it later.
+3. Run `python .claude/skills/asd-ste100/scripts/ste-lint.py <file>` on the draft.
+4. Correct each hard finding.
+5. Judge each advisory finding.
+6. Check these items by hand: noun clusters, "-ing" forms, pronouns, and the rules L1 to L5.
+7. Give the text with the result line of the linter.
+
+Keep the meaning of the source text:
+
+- Keep each fact, number, condition and identifier.
+- Keep the strength of each hedge. The confidence of the author is content.
+- Use one hedge for one claim. If a sentence holds two or more hedges, keep the one that gives the confidence of the author and remove the others.
+- Do not add a fact that the source does not give.
+- If a rule removes necessary precision, keep the longer text. Add a `Kept as-is:` line that names the phrase and the precision.
+- Stop when the sentence has one meaning. The shortest sentence is not the goal.
+- STE corrects form, not content. If the text has nothing to say, tell Jess.
+
+## Examples
+
+| Rule | Before | After |
 |---|---|---|
-| Present perfect tense | "We have received your request." | "We received your request." |
-| Noun cluster (4+ words) | "the agent task queue priority handler" | "the handler that sets task-queue priority" |
+| "-ing" forms, passive voice, compound tense | "Closing a toast marks it ending, so its exit plays, and it is removed once the exit has played." | "When a toast closes, the store sets it to the end state, and its exit plays. The store removes the toast after the exit." |
+| Pronoun "this" (GR-4) | "Run the harness after the save migration. This can fail on an old save." | "Run the harness after the save migration. The migration can fail on an old save." |
+| Keep the hedge, add no fact | "The spawn rate may be too high in loop 3, which is probably why the frame rate drops." | "The spawn rate may be too high in loop 3. The high rate may cause the frame drop." |
 
-Mode: Strict. 7 violations found.
-```
+In the last row, "The spawn rate is too high, and it causes the drop" is not correct. That rewrite changes two hedges into facts.
 
-Follow the table with a one-line note on anything you deliberately did **not** simplify, and why (usually: simplifying would lose required precision).
+## Output
 
-## Boundaries
+Give the text, then the result line of the linter, then each `Kept as-is:` line. Do not add a preamble or a summary of changes. If Jess asks for the reasons, give a table with the columns Rule, Original and Rewrite.
 
-**Will:**
-- Rewrite ambiguous or dense English into short, single-meaning, active-voice sentences.
-- Return the rewritten text alone by default, and name the rules it applied when the user asks.
-- Preserve every fact, condition, and scope qualifier in the original.
-- Preserve the strength of every hedge, and add no claim the source did not make.
-- Suggest a one-line glossary entry for domain terms that must stay.
+## Linter
 
-**Will not:**
-- Reproduce ASD's official ~900-word dictionary as if it were memorized verbatim — always treat the official download as the source of truth for exact approved wording.
-- Simplify creative, marketing, or persuasive copy where voice and nuance are the point.
-- Silently drop a safety condition, exception, or scope qualifier to shorten a sentence — it will flag the trade-off instead.
-- Convert "may have failed" into "failed", or "could be caused by X" into "X is the cause" — losing a hedge changes the claim.
-- Guarantee an aerospace/defense-grade STE-compliant document. This is a general-purpose clarity tool inspired by STE, not a certified STE authoring tool.
-- Make weak content true or useful. STE fixes the *form* of a text, not its substance. A hollow paragraph rewritten under these rules becomes a clean, short, well-punctuated hollow paragraph. If the text has nothing to say, no rewrite fixes that — say so instead of polishing it.
-- Shorten past the point of clarity. Cutting words is not the goal. Removing ambiguity is the goal. Past a certain point compression starts costing the reader time rather than saving it, so stop when the sentence is unambiguous, not when it is shortest.
+`scripts/ste-lint.py` uses only the Python standard library. It reads files or stdin.
 
-## Additional Resources
+| Option | Result |
+|---|---|
+| `--json` | The linter prints the findings as JSON. |
+| `--baseline N` | The run passes when the hard findings are N or fewer. |
+| `--disable a,b` | The linter does not report the rules a and b. |
+| `--selftest` | The linter runs its built-in tests. |
 
-- **`references/writing-rules.md`** — fuller summary of the 9 rule sections and dictionary structure, with citations to the official standard and secondary sources.
-- **`examples/before-after.md`** — worked examples: rule illustrations, and agent-output examples built for this skill.
-- **`scripts/ste-lint.py`** — deterministic, stdlib-only linter for the structural rules, including dangling-conjunction in supported list items, plus a synonym-rotation check (one word, one meaning) scoped per file. Exit 1 when hard violations exceed `--baseline` (default 0); advisory findings (passive voice, compound tenses) never fail the run; `--disable` silences named rules. It never flags hedges or modality: those are content, not style, and `--selftest` asserts that "may have failed" passes clean.
+The linter reports these hard findings:
+
+- Semicolons
+- Long sentences
+- Phrasal verbs from a short list
+- Nominalization
+- Marketing adjectives
+- Synonym rotation. A `GLOSSARY.md` term pair can cause this finding. Judge each one.
+- A list item that ends in a conjunction
+
+Passive voice and compound tenses are advisory findings. They do not change the exit code. The passive message permits an actor that is not relevant, but rule 3.6 applies on this fork.
+
+The linter counts each token between spaces as a word. Thus it can report a long sentence that the word count rules permit. Count the sentence again with those rules. If the count is in the limit, keep the sentence.
+
+The linter does not check noun clusters, "-ing" forms, pronouns, or phrasal verbs outside its list. It does not report hedges.
