@@ -1,5 +1,5 @@
-// A team copy at 85% fatigue shows the down arrow (#139 8c part 3, F9) on the HUD's active portrait and its roster row,
-// and in the pause menu on its team card and the detail portrait; no other portrait has one.
+// A team copy at 85% fatigue shows the down arrow (#139 8c part 3, F9) on the HUD's active portrait and its roster
+// circle (#218), and in the pause menu on its team card and the detail portrait; no other portrait has one.
 'use strict';
 const { pollUntil, openPauseMenu } = require('../lib/setup.js');
 const { MENU, startMenuRun } = require('../lib/pause-menu.js');

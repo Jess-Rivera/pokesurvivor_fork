@@ -327,3 +327,13 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - `tools/` changed and `js/` did not. Jess ran the self-test and `node tools/check.js` at work, and both passed.
 - Stopped at: an early merge of `chore/223-ste-lint-structure` into `feature/126-ui-work-2`. #223 waits on the
   home self-test.
+
+## 2026-12-05 afternoon (Quick, work): #218 run HUD layout and the bottom panel
+- Changed: built #218 on `feature/218-run-hud-layout`. The roster moved to the top left, both pockets to the
+  bottom right, and the DPS panel took the new `DPS Panel Position` option. The bottom panel took the #155 board
+  look, with `bar.hpExp`, the new `bar.life` and `chip.status`. The shared HP, track, Lv and badge colours moved
+  to the Unified palette. Filed #226 and #227.
+- Decided: two decision files (the #218 slice start and the bottom panel fold-in).
+- Broke: `bar.js` asked the tokens for a colour for each blank art cell, so each bar threw and every run test
+  failed. A blank cell now takes no paint. `js/`, `css/` and `tools/` changed. Jess ran check.js and the smokes.
+- Stopped at: #218 in Needs Playtest after the first feel test. The pause look image needs approval at home.

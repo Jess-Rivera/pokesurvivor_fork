@@ -102,7 +102,7 @@
     'HudBossPanel',
     'HudPlayerPanel',
     'HudRosterPanel',
-    'HudRunItemsPanel',
+    'HudBagsPanel',
     'PauseInventory',
     'PausePokemon',
     'PauseMenu',

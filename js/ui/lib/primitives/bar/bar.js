@@ -1,13 +1,20 @@
-/* ============ bar.js: the bars (G.Lib.Bar; #155 155c-3) ============
+/* ============ bar.js: the bars (G.Lib.Bar; #155 155c-3, #218) ============
  * The library's bars, named as Jess chose (2026-11-18):
- *   bar.life   the B2 dark HP bar (b2-upper A1 to L3, HUD-STYLE "Enemy name bar"): the tab, the italic "HP" label, the
- *              track, a fill in the HP band's colours, and the cut-and-fall pieces a hit leaves. Drawn as LifeBarShape,
- *              LifeBarLabel, LifeBarFill and LifeBarPiece, or all at once as LifeBar
+ *   bar.life   the B2 dark HP bar (b2-upper A1 to L3, HUD-STYLE "Enemy name bar"): the B2 background (outline,
+ *              checker, body row, drop shadow), the HP tab (3 x 5 pixel letters on an ink plate) and a 5-row track
+ *              with a fill in the HP band's colours (decision
+ *              2026-11-19-155-bar-life-keeps-the-b2-background-with-the-new-hp-part): any width, 14 art rows. The
+ *              enemy name bar and the pause menu's Pokemon detail
+ *   bar.hpExp  run.hud.playerActive.bar (decision 2026-11-19-155-hud-bar-one-bar-for-hp-and-exp): B2's EXP version of
+ *              the dark bar, one holder with the HP track on top and a two-row EXP strip under it, 215 x 17 art
+ *              pixels. The character info panel
  *   bar.timer  TimerBar: a thin strip that drains as time runs out (the chips, the Shake Off prompt, the weather card)
  *   bar.exp    ExpBar: the 4 px line of a Pokemon's Exp Candy XP, two rows full and two empty (#139 Part F)
- * Props only, never game state. The HUD kit's createLifeBar (js/ui/hud-kit-hp-bars.js) keeps the per-frame reading and
- * the falling pieces' list, and draws these pieces. Style: bar.css. Board: tools/library.html, Primitives, Bars
- * (bar.story.js). Plan: docs/AI Outputs/Issue-155/155c-3 - Bars Plan.md. Look and motion: docs/HUD-STYLE.md "Motion".
+ * A hit cuts the lost piece off the life and hpExp tracks: it flashes white and hops up, goes grey and falls (decision
+ * 2026-11-19-155-bars-unified-and-the-hit-flash; BAR_MOTION). Props only, never game state. The HUD kit's
+ * createLifeBar (js/ui/hud-kit-hp-bars.js) keeps the per-frame reading and the falling pieces' list, and draws these
+ * pieces. Style: bar.css. Board: tools/library.html, Bars (bars-draft.js) and run.hud.playerActive.bar
+ * (hud-exp-draft.js); Primitives, Bars (bar.story.js). Look and motion: docs/HUD-STYLE.md "Motion".
  */
 G.Lib = G.Lib || {};
 G.Lib.Bar = (() => {
@@ -17,15 +24,53 @@ G.Lib.Bar = (() => {
   if (!preact || !htmFactory || !pixels || !pixels.ready) return { ready: false };
   const html = htmFactory.bind(preact.h),
     { PATTERNS } = pixels;
-  const HUD_COLOUR = (key) => G.Tokens.color('color.hud.' + key);
+  const colour = (name) => G.Tokens.color(name);
   const HP_COLOURS = {};
   for (const band of ['high', 'middle', 'low'])
-    HP_COLOURS[band] = {
-      fill: G.Tokens.color('color.hp.' + band + '.fill'),
-      shade: G.Tokens.color('color.hp.' + band + '.shade'),
-    };
+    HP_COLOURS[band] = { fill: colour('color.hp.' + band + '.fill'), shade: colour('color.hp.' + band + '.shade') };
 
-  // ---------- bar.life: the B2 dark HP bar, at any art-pixel size ----------
+  // ---------- the art's letters ----------
+  // o outline, b and c the checker (c on odd x + y), d the drop shadow, s and l the track's shade and light, W the HP
+  // letters, E the EXP letters, m and p the empty EXP strip's dark and light
+  const LETTER_TOKENS = {
+    o: 'color.hud.outline',
+    b: 'color.hud.body',
+    c: 'color.hud.checker',
+    d: 'color.hud.checker',
+    s: 'color.hud.trackShade',
+    l: 'color.hud.trackLight',
+    W: 'color.grey.white',
+    E: 'color.blue.base',
+    m: 'color.grey.mid',
+    p: 'color.grey.paper',
+  };
+  /** A cell's paint: none for an empty cell ('.'), the checker pattern where the cell is in the pattern's phase, else
+   *  the letter's colour. */
+  function cellPaint(letter, x, y) {
+    if (!LETTER_TOKENS[letter]) return null;
+    if ((letter === 'c' && (x + y) % 2 === 1) || (letter === 'b' && (x + y) % 2 === 0)) return PATTERNS.barChecker;
+    return colour(LETTER_TOKENS[letter]);
+  }
+  const runsCache = new Map();
+  /** Rows of letters as [x, width, paint] runs per row, for PixelShape (kept per rows array). */
+  function letterRuns(rows) {
+    if (runsCache.has(rows)) return runsCache.get(rows);
+    const runs = rows.map((row, y) => {
+      const rowRuns = [];
+      let start = 0;
+      for (let x = 1; x <= row.length; x++) {
+        if (x < row.length && cellPaint(row[x], x, y) === cellPaint(row[start], start, y)) continue;
+        const paint = cellPaint(row[start], start, y);
+        if (paint) rowRuns.push([start, x - start, paint]);
+        start = x;
+      }
+      return rowRuns;
+    });
+    runsCache.set(rows, runs);
+    return runs;
+  }
+
+  // ---------- bar.life: the B2 background with the new HP part, at any width ----------
   // Each span: [rip row, left offset, right offset from the bar's right edge R]. R is the top row's last pixel.
   const SHADOW_SPANS = [
     [14, 4, 2],
@@ -56,129 +101,190 @@ G.Lib.Bar = (() => {
     [16, 3, -1],
   ];
   const SOLID_BODY_SPANS = [[17, 4, -1]];
+  // the HP tab's ink plate and letters (bar.hpExp's rows 4 to 8, its columns 5 to 13), one row per track row
+  const HP_PLATE = ['oWoWoWWoo', 'oWoWoWoWo', 'oWWWoWWoo', 'oWoWoWooo', 'oWoWoWooo'];
+  const TRACK_LETTERS = ['s', 'l', 'l', 's', 's']; // the empty track: a shade row, two light rows, two shade rows
   const LIFE_BAR = {
-    artRows: 12, // rip rows 9 to 20: the HP tab, the bar and its drop shadow
-    labelLeft: 4, // art columns from the bar's left edge to the "HP" label
-    labelPixels: 24, // "HP" is 11 font pixels of ink (22 px at 20 px text) plus a 2 px outline, less one shared
-    trackRightInset: 3, // the fill ends where the EXP track ends on the EXP version of the bar (b2-upper L6)
+    ripRows: 12, // rip rows 9 to 20: the tab, the bar and its drop shadow
+    artRows: 14, // the background's fourth row repeats twice, so the edges keep their slant
+    plateLeft: 8, // the HP plate's left column
+    trackLeft: 17, // the track's first column, right after the plate
+    trackTop: 2,
+    trackRightInset: 3, // the track ends where the EXP track ends on the EXP version of the bar (b2-upper L6)
   };
-
-  /** Where the track starts, in art columns: right after the label and the track's left outline. */
-  const lifeBarTrackLeft = (artPixel) => LIFE_BAR.labelLeft + Math.ceil(LIFE_BAR.labelPixels / artPixel) + 1;
+  const LIFE_ROW_ORDER = [0, 1, 2, 3, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11];
   /** The bar's right edge R, in art columns: the top row's last pixel. */
   const lifeBarRightEdge = (artWidth) => artWidth - 4;
-  /** A bar artWidth art pixels wide: its right edge and the track's inside, in art pixels. */
-  function lifeBarLayout(artPixel, artWidth) {
-    const trackLeft = lifeBarTrackLeft(artPixel),
-      rightEdge = lifeBarRightEdge(artWidth);
-    return { trackLeft, rightEdge, innerArt: rightEdge - LIFE_BAR.trackRightInset - trackLeft };
-  }
-  /** The fill in screen pixels for a fraction of HP: whole art pixels, one while alive, none once fainted. */
-  function lifeBarFill(artPixel, artWidth, fraction, alive) {
-    const innerArt = lifeBarLayout(artPixel, artWidth).innerArt,
-      artUnits = alive ? Math.max(1, Math.round(fraction * innerArt)) : 0;
-    return artUnits * artPixel;
-  }
-
-  function barRectangles(barArtWidth, trackLeft) {
-    const right = lifeBarRightEdge(barArtWidth),
-      rectangles = [];
-    const addSpans = (spans, fill) => {
+  const lifeRowsCache = new Map();
+  /** bar.life's rows of letters for a bar artWidth art pixels wide (the board's bars-draft.js lifeRows). */
+  function lifeRows(artWidth) {
+    if (lifeRowsCache.has(artWidth)) return lifeRowsCache.get(artWidth);
+    const right = lifeBarRightEdge(artWidth),
+      rip = Array.from({ length: LIFE_BAR.ripRows }, () => Array(artWidth).fill('.'));
+    const paint = (spans, letter) => {
       for (const [ripRow, leftOffset, rightOffset] of spans)
-        rectangles.push({ x: leftOffset, y: ripRow - 9, width: right + rightOffset - leftOffset + 1, height: 1, fill });
+        for (let x = leftOffset; x <= right + rightOffset; x++) rip[ripRow - 9][x] = letter;
     };
-    addSpans(SHADOW_SPANS, HUD_COLOUR('checker'));
-    addSpans(OUTLINE_SPANS, HUD_COLOUR('outline'));
-    addSpans(CHECKER_SPANS, PATTERNS.barChecker);
-    addSpans(SOLID_BODY_SPANS, HUD_COLOUR('body'));
-    // the empty track: outline below and on both ends, shade, light, shade inside
-    const trackRight = right - LIFE_BAR.trackRightInset;
-    rectangles.push({
-      x: trackLeft - 1,
-      y: 14 - 9,
-      width: trackRight - trackLeft + 2,
-      height: 1,
-      fill: HUD_COLOUR('outline'),
+    paint(SHADOW_SPANS, 'd');
+    paint(OUTLINE_SPANS, 'o');
+    paint(CHECKER_SPANS, 'c');
+    paint(SOLID_BODY_SPANS, 'b');
+    const rows = LIFE_ROW_ORDER.map((index) => [...rip[index]]),
+      trackFrame = right - LIFE_BAR.trackRightInset;
+    HP_PLATE.forEach((plate, row) => {
+      const y = LIFE_BAR.trackTop + row;
+      [...plate].forEach((letter, index) => (rows[y][LIFE_BAR.plateLeft + index] = letter));
+      for (let x = LIFE_BAR.trackLeft; x < trackFrame; x++) rows[y][x] = TRACK_LETTERS[row];
+      rows[y][trackFrame] = 'o';
     });
-    rectangles.push({ x: trackLeft - 1, y: 11 - 9, width: 1, height: 3, fill: HUD_COLOUR('outline') });
-    rectangles.push({ x: trackRight, y: 11 - 9, width: 1, height: 3, fill: HUD_COLOUR('outline') });
-    [HUD_COLOUR('trackShade'), HUD_COLOUR('trackLight'), HUD_COLOUR('trackShade')].forEach((fill, row) =>
-      rectangles.push({ x: trackLeft, y: 11 - 9 + row, width: trackRight - trackLeft, height: 1, fill })
+    for (let x = LIFE_BAR.plateLeft; x <= trackFrame; x++) rows[LIFE_BAR.trackTop + HP_PLATE.length][x] = 'o';
+    // the checker in step with the pattern: c on odd x + y, b on even
+    rows.forEach((row, y) =>
+      row.forEach((letter, x) => {
+        if (letter === 'c') row[x] = (x + y) % 2 ? 'c' : 'b';
+      })
     );
-    return rectangles;
+    const done = rows.map((row) => row.join(''));
+    lifeRowsCache.set(artWidth, done);
+    return done;
   }
 
-  /** The fill's three rows in the band's colours: shade, fill, shade. */
-  const stripes = (band, artPixel) => {
-    const colours = HP_COLOURS[band],
-      row = artPixel;
-    return (
-      `linear-gradient(${colours.shade} 0 ${row}px, ${colours.fill} ${row}px ${2 * row}px, ` +
-      `${colours.shade} ${2 * row}px ${3 * row}px)`
-    );
+  // ---------- bar.hpExp: the B2 EXP bar (the board's hud-exp-draft.js EXP_ROWS) ----------
+  // Each row as [its first 40 columns, a two-column unit repeated 77 times, its last 21 columns]: 215 columns
+  const HP_EXP_ROWS = [
+    ['........................................', '..', '.....................'],
+    ['...ooooooooooooooooooooooooooooooooooooo', 'oo', 'ooooooooooooooo......'],
+    ['..ocbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbcbc', 'bc', 'bcbcbcbcbcbcbcbo.....'],
+    ['..obcooooooooocbcbcbcbcbcbcbcbcbcbcbcbcb', 'cb', 'cbcbcbcbcbcbcbcbo....'],
+    ['.obcboWoWoWWoossssssssssssssssssssssssss', 'ss', 'ssssssssssssocbcbo...'],
+    ['.ocbcoWoWoWoWollllllllllllllllllllllllll', 'll', 'llllllllllllobcbcbo..'],
+    ['ocbcboWWWoWWoollllllllllllllllllllllllll', 'll', 'llllllllllllocbcbbo..'],
+    ['obcbcoWoWoWooossssssssssssssssssssssssss', 'ss', 'ssssssssssssobcbbod..'],
+    ['.obcboWoWoWooossssssssssssssssssssssssss', 'ss', 'ssssssssssssocbbbodd.'],
+    ['..obcooooooooooooooooooooooooooooooooooo', 'oo', 'ooooooooooooobcboddd.'],
+    ['...obcbcbcbcbcbcbcbcoooooooooooooooooooo', 'oo', 'oooooooooobcbcbbodd..'],
+    ['....obcbcbcbcbcbcbcboEEEoEoEoEEooppppppp', 'pp', 'pppppppppocbcbboddd..'],
+    ['.....obcbcbcbcbcbcbcoEoooEoEoEoEommmmmmm', 'mm', 'mmmmmmmmmobbbbbodd...'],
+    ['......oooooooooooooooEEoooEooEEooooooooo', 'oo', 'oooooooooooooooddd...'],
+    ['........ddddddddddddoEoooEoEoEoooddddddd', 'dd', 'ddddddddddddddddd....'],
+    ['.........dddddddddddoEEEoEoEoEoooddddddd', 'dd', 'ddddddddddddddddd....'],
+    ['....................ooooooooooooo.......', '..', '.....................'],
+  ].map(([left, unit, right]) => left + unit.repeat(77) + right);
+  /** A row's first and last cell of the given letters, as { left, width } in art pixels. */
+  const spanOf = (row, letters) => {
+    const cells = [...HP_EXP_ROWS[row]].map((cell, x) => (letters.includes(cell) ? x : -1)).filter((x) => x >= 0);
+    return { left: cells[0], width: cells[cells.length - 1] - cells[0] + 1 };
   };
-  const trackStyle = (artPixel, left, width, band) => ({
-    left: lifeBarTrackLeft(artPixel) * artPixel + left + 'px',
-    top: 2 * artPixel + 'px',
-    width: width + 'px',
-    height: 3 * artPixel + 'px',
-    background: stripes(band, artPixel),
+  const HP_EXP_BAR = Object.freeze({
+    artWidth: HP_EXP_ROWS[0].length,
+    artRows: HP_EXP_ROWS.length,
+    firstInkRow: HP_EXP_ROWS.findIndex((row) => /[^.]/.test(row)), // the bar's top row is empty
+    hpTop: 4,
+    track: spanOf(5, 'l'), // the HP track's first light row
+    stripTop: 11,
+    strip: spanOf(11, 'mp'), // the EXP strip
   });
 
-  /** The bar's shape: tab, body, track and shadow. */
-  function LifeBarShape({ artPixel, artWidth }) {
-    const rectangles = barRectangles(artWidth, lifeBarTrackLeft(artPixel)).map(
-      (rect) => html`<rect x=${rect.x} y=${rect.y} width=${rect.width} height=${rect.height} fill=${rect.fill} />`
-    );
-    return html`<svg
-      class="hud-pixels"
-      width=${artWidth * artPixel}
-      height=${LIFE_BAR.artRows * artPixel}
-      viewBox=${'0 0 ' + artWidth + ' ' + LIFE_BAR.artRows}
-    >
-      ${rectangles}
-    </svg>`;
+  // ---------- the tracks both bars share: 5 rows, a fill and its cut pieces ----------
+  /** Where a bar's track sits, in art pixels: { left, top, innerArt }. kind: 'life' (any width) or 'hpExp'. */
+  function barTrack(kind, artWidth) {
+    if (kind === 'hpExp')
+      return { left: HP_EXP_BAR.track.left, top: HP_EXP_BAR.hpTop, innerArt: HP_EXP_BAR.track.width };
+    const innerArt = lifeBarRightEdge(artWidth) - LIFE_BAR.trackRightInset - LIFE_BAR.trackLeft;
+    return { left: LIFE_BAR.trackLeft, top: LIFE_BAR.trackTop, innerArt };
   }
-  /** The italic "HP" label on the tab; labelTop places it (each panel sets its own). */
-  const LifeBarLabel = ({ artPixel, labelTop }) =>
-    html`<span class="hud-hp-label" style=${{ left: LIFE_BAR.labelLeft * artPixel + 'px', top: labelTop + 'px' }}
-      >HP</span
-    >`;
-  /** The fill: fillPixels of the track in the band's colours (from lifeBarFill); growing eases a heal in. */
-  function LifeBarFill({ artPixel, artWidth, fillPixels, band, growing }) {
-    const innerPixels = lifeBarLayout(artPixel, artWidth).innerArt * artPixel;
-    const style = trackStyle(artPixel, 0, innerPixels, band);
+  /** The fill in screen pixels for a fraction of HP: whole art pixels, one while alive, none once fainted. */
+  function barFill(kind, artPixel, artWidth, fraction, alive) {
+    const artUnits = alive ? Math.max(1, Math.round(fraction * barTrack(kind, artWidth).innerArt)) : 0;
+    return artUnits * artPixel;
+  }
+  /** bar.life's fill (the board and the stories): barFill for a life bar. */
+  const lifeBarFill = (artPixel, artWidth, fraction, alive) => barFill('life', artPixel, artWidth, fraction, alive);
+  /** bar.life's right edge in art columns (the enemy name line ends there): { rightEdge }. */
+  const lifeBarLayout = (artPixel, artWidth) => ({ rightEdge: lifeBarRightEdge(artWidth) });
+
+  // the track's five rows: one shade row, two fill rows, two shade rows
+  const stripes = (fill, shade, artPixel) =>
+    `linear-gradient(${shade} 0 ${artPixel}px, ${fill} ${artPixel}px ${3 * artPixel}px, ${shade} ${3 * artPixel}px)`;
+  const trackStyle = (artPixel, track, left, width, background) => ({
+    left: track.left * artPixel + left + 'px',
+    top: track.top * artPixel + 'px',
+    width: width + 'px',
+    height: TRACK_LETTERS.length * artPixel + 'px',
+    background,
+  });
+  // the cut piece (decision 2026-11-19-155-bars-unified-and-the-hit-flash): white for flashMs while it hops up hopPx,
+  // then grey, falling fallPx over fallMs and drifting driftPx right the whole way (bar.css keeps the keyframes)
+  const BAR_MOTION = Object.freeze({ flashMs: 80, fallMs: 400, hopPx: 4, fallPx: 40, driftPx: 8 });
+  const PIECE = {
+    fill: colour('color.grey.paper'),
+    shade: colour('color.grey.mid'),
+    flash: colour('color.grey.white'),
+  };
+
+  /** A bar's shape. kind: 'life' (artWidth art pixels wide) or 'hpExp'. */
+  function BarShape({ kind, artPixel, artWidth }) {
+    const rows = kind === 'hpExp' ? HP_EXP_ROWS : lifeRows(artWidth),
+      runs = letterRuns(rows);
+    return html`<${pixels.PixelShape}
+      artWidth=${rows[0].length}
+      artRows=${rows.length}
+      artPixel=${artPixel}
+      paintRow=${(row) => runs[row]}
+    />`;
+  }
+  /** The fill: fillPixels of the track in the band's colours (from barFill); growing eases a heal in. */
+  function BarFill({ kind, artPixel, artWidth, fillPixels, band, growing }) {
+    const track = barTrack(kind, artWidth),
+      innerPixels = track.innerArt * artPixel,
+      colours = HP_COLOURS[band];
+    const style = trackStyle(artPixel, track, 0, innerPixels, stripes(colours.fill, colours.shade, artPixel));
     style.transform = `scaleX(${innerPixels ? fillPixels / innerPixels : 0})`;
     return html`<div class=${'hud-lifebar-fill' + (growing ? ' is-growing' : '')} style=${style}></div>`;
   }
-  /** One lost piece of a hit (left and width in px along the track, the band it had): it holds 1 s, then falls. */
-  function LifeBarPiece({ artPixel, left, width, band, onFallen }) {
+  /** One lost piece of a hit (left and width in px along the track): it flashes, hops, goes grey and falls. */
+  function BarPiece({ kind, artPixel, artWidth, left, width, onFallen }) {
+    const grey = stripes(PIECE.fill, PIECE.shade, artPixel),
+      style = trackStyle(artPixel, barTrack(kind, artWidth), left, width, grey);
+    style['--bar-flash'] = PIECE.flash;
+    style['--bar-flash-ms'] = BAR_MOTION.flashMs + 'ms';
+    style['--bar-fall-ms'] = BAR_MOTION.flashMs + BAR_MOTION.fallMs + 'ms';
+    style['--bar-hop'] = BAR_MOTION.hopPx + 'px';
+    style['--bar-fall'] = BAR_MOTION.fallPx + 'px';
+    style['--bar-drift'] = BAR_MOTION.driftPx + 'px';
+    const fallen = (event) => event.animationName === 'hud-piece-fall' && onFallen && onFallen();
+    return html`<div class="hud-lifebar-piece" style=${style} onAnimationEnd=${fallen}></div>`;
+  }
+  /** bar.hpExp's EXP strip: fraction (0 to 1) of the strip, light over dark, in whole art pixels. */
+  function HpExpStrip({ artPixel, fraction }) {
+    const { strip, stripTop } = HP_EXP_BAR,
+      width = Math.round(Math.max(0, Math.min(1, fraction)) * strip.width) * artPixel,
+      light = colour('color.blue.base'),
+      dark = colour('color.blue.dark');
     return html`<div
-      class="hud-lifebar-piece"
-      style=${trackStyle(artPixel, left, width, band)}
-      onAnimationEnd=${onFallen}
+      class="hud-lifebar-exp"
+      style=${{
+        left: strip.left * artPixel + 'px',
+        top: stripTop * artPixel + 'px',
+        width: width + 'px',
+        height: 2 * artPixel + 'px',
+        background: `linear-gradient(${light} 0 ${artPixel}px, ${dark} ${artPixel}px)`,
+      }}
     ></div>`;
   }
-  /** The whole bar from values (the board, a new screen): pieces [{ id, left, width, band }]. */
-  function LifeBar({ artPixel, artWidth, labelTop, fillPixels, band, growing, pieces = [], onPieceFallen }) {
+  /** bar.life whole, from values (the board, the stories): pieces [{ id, left, width }]. */
+  function LifeBar({ artPixel, artWidth, fillPixels, band, growing, pieces = [], onPieceFallen }) {
+    const common = { kind: 'life', artPixel, artWidth };
     return html`<div class="hud-lifebar">
-      <${LifeBarShape} artPixel=${artPixel} artWidth=${artWidth} />
-      <${LifeBarLabel} artPixel=${artPixel} labelTop=${labelTop} />
-      <${LifeBarFill}
-        artPixel=${artPixel}
-        artWidth=${artWidth}
-        fillPixels=${fillPixels}
-        band=${band}
-        growing=${growing}
-      />
+      <${BarShape} ...${common} />
+      <${BarFill} ...${common} fillPixels=${fillPixels} band=${band} growing=${growing} />
       ${pieces.map(
         (piece) =>
-          html`<${LifeBarPiece}
+          html`<${BarPiece}
             key=${piece.id}
-            artPixel=${artPixel}
+            ...${common}
             left=${piece.left}
             width=${piece.width}
-            band=${piece.band}
             onFallen=${onPieceFallen && (() => onPieceFallen(piece.id))}
           />`
       )}
@@ -212,12 +318,16 @@ G.Lib.Bar = (() => {
   return {
     ready: true,
     LIFE_BAR,
-    lifeBarLayout,
+    HP_EXP_BAR,
+    BAR_MOTION,
+    barTrack,
+    barFill,
     lifeBarFill,
-    LifeBarShape,
-    LifeBarLabel,
-    LifeBarFill,
-    LifeBarPiece,
+    lifeBarLayout,
+    BarShape,
+    BarFill,
+    BarPiece,
+    HpExpStrip,
     LifeBar,
     TimerBar,
     ExpBar,

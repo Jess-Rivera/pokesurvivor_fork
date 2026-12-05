@@ -51,12 +51,12 @@
   position: relative;
 }
 
-/* the DPS place picker (the corners trial): every place's panel is drawn, only the picked one shows (the show rules
-   are written per place by mockups.js) */
-[data-dps-place] {
+/* the DPS position picker (the corners trial): every position's panel is drawn, only the picked one shows (the show
+   rules are written per position by mockups.js) */
+[data-dps-position] {
   display: none;
 }
-.lib-screen-places {
+.lib-screen-positions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -64,7 +64,7 @@
   margin: 0 0 8px;
   color: var(--lib-dim);
 }
-.lib-screen-places label {
+.lib-screen-positions label {
   display: inline-flex;
   align-items: center;
   gap: 4px;

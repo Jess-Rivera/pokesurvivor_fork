@@ -94,7 +94,7 @@ G.PausePokemon = (() => {
     NAME_BAND = 64, // the top bar's name band
     LEVEL_BOX = { left: 500, depth: 104, stepLeft: 468 }, // the level box drops below the band, a diagonal step down to it
     BOTTOM_BAR = { top: 980, tabTop: 948, tabRight: 170, stepRight: 196 }, // the bottom bar and its raised arrow tab
-    LIFE = { left: 10, top: 70, artWidth: 160, labelTop: -6 },
+    LIFE = { left: 10, top: 70, artWidth: 160 },
     HP_TEXT = { left: 340, top: 72 },
     COLUMN_LEFT = { x: 16, width: 200 },
     COLUMN_RIGHT = { x: 230, width: 390 },
@@ -134,7 +134,7 @@ G.PausePokemon = (() => {
     readOnly = signal(false); // #92 Run Review: the end of run's look back, where nothing accepts an item
   /** Held items can be moved here: the pause menu, not the Run Review. */
   const movesItems = () => !!inventory && !readOnly.value;
-  const life = createLifeBar({ artPixel: 2, artWidth: signal(LIFE.artWidth), labelTop: LIFE.labelTop });
+  const life = createLifeBar({ artPixel: 2, artWidth: signal(LIFE.artWidth) });
 
   const team = () => (G.Game && G.Game.roster) || [];
   const memberIn = (slot) => team().find((member) => member.teamSlot === slot) || null;

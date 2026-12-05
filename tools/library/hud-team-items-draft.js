@@ -2,8 +2,8 @@
 // items pocket with the berry pocket stacked above it (Jess 2026-11-20). Both are bags, so both take the berry
 // pocket's set up: panel.pixel in the pocket's ramp holding its bought slots as wells two to a row (teamPocket,
 // hud-team-slot-draft.js). The team items pocket sits in the corner at today's run item column's place; the berry
-// pocket moved here from above the roster to balance the run screen. Today's game: js/ui/hud-run-items-panel.js (one
-// B2 box per slot with the name and the live tracker) and js/ui/hud-roster-panel.js (the berries). A plain script
+// pocket moved here from above the roster to balance the run screen. The game draws both since #218:
+// js/ui/hud-bags-panel.js, each pocket's bought wells in one row. A plain script
 // sharing the board's globals; it loads after hud-team-slot-draft.js and shop-draft.js (pocketRamp). A board copy:
 // nothing here reads the game.
 'use strict';

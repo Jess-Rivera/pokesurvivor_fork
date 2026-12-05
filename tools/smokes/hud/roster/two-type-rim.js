@@ -1,43 +1,33 @@
-// Roster row rims (#128, decision 2026-11-20-155-two-type-team-slot-rim-dithered-middle-band): a two-type row
-// (Bulbasaur, Grass and Poison) takes its first type's colour on the left rim and its second's on the right, never a
-// gradient; a one-type row's rim is its own type on both sides. Read off a straight rim row (art row 10).
+// Roster circle rims (#218, decision 2026-12-05-218-run-hud-slice-start): a two-type circle (Bulbasaur, Grass and
+// Poison) splits its stroke, its first type's base on the left half and its second's on the right; a one-type circle's
+// stroke is its own type's base. Read off portrait.round's two rim colours.
 'use strict';
-const { HUD_VIEWPORT, startRosterRun } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startRosterRun, readRoster } = require('../../lib/hud.js');
 const { expectState } = require('../../lib/expect.js');
 
 module.exports = {
   viewport: HUD_VIEWPORT,
   async run(page) {
     await startRosterRun(page);
-    const rims = await page.evaluate(() =>
-      [...document.querySelectorAll('.hud-roster-row:not(.pm-team-card)')].map((row) => {
-        const name = row.querySelector('.hud-roster-name').textContent.trim(),
-          member = G.Game.roster.find((each) => each.mon && each.mon.name === name),
-          svg = row.querySelector(':scope > svg'),
-          artWidth = +svg.getAttribute('viewBox').split(' ')[2],
-          rects = [...svg.querySelectorAll('rect')];
-        const fillAt = (x) => {
-          const rect = rects.find((each) => each.getAttribute('y') === '10' && +each.getAttribute('x') === x);
-          return rect ? rect.getAttribute('fill').toLowerCase() : null;
-        };
-        const bases = member.mon.types.map((type) => G.U.TYPE_COLOR[type].toLowerCase());
-        return {
-          name,
-          // the rim's base column on the left ('oBoLLo') and on the right
-          rim: [fillAt(1), fillAt(artWidth - 2)],
-          wanted: [bases[0], bases[bases.length - 1]],
-          types: bases.length,
-          gradient: !!row.querySelector('linearGradient'),
-        };
-      })
+    const { circles } = await readRoster(page);
+    const wanted = await page.evaluate(
+      (dexList) =>
+        dexList.map((dex) => {
+          const member = G.Game.roster.find((each) => each.dex === dex);
+          return member.mon.types.map((type) => G.U.TYPE_COLOR[type].toLowerCase());
+        }),
+      circles.map((unit) => unit.dex)
     );
     expectState(
       {
-        twoTypeRow: rims.some((row) => row.types === 2),
-        rims: rims.map((row) => [row.name, row.rim, row.gradient]),
+        twoTypeCircle: wanted.some((bases) => bases.length === 2),
+        rims: circles.map((unit) => [unit.dex, unit.splitRim, unit.splitRim ? unit.rims : unit.rims.slice(0, 1)]),
       },
-      { twoTypeRow: true, rims: rims.map((row) => [row.name, row.wanted, false]) },
-      'the row rims'
+      {
+        twoTypeCircle: true,
+        rims: circles.map((unit, index) => [unit.dex, wanted[index].length === 2, wanted[index]]),
+      },
+      'the circle rims'
     );
   },
 };

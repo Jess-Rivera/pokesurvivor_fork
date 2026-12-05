@@ -954,7 +954,11 @@ G.Icons = (() => {
     fairy: ['...#....', '...#....', '..###...', '#######.', '..###...', '..#.#...', '.#...#..', '........'],
   };
 
-  // Move family badge (5x5).
+  // Move family badge (5x5), drawn on a 7x7 badge: the outline, the square and the glyph. The glyph takes yellow.base
+  // (#218, decision 2026-11-20-155-move-slots-dim-the-inactive-and-wells-clear-the-bands); the square keeps its own
+  // colour, since no Unified colour holds it yet.
+  const BADGE_SQUARE = '#2b3454';
+  const badgeGlyph = () => G.Tokens.color('color.yellow.base');
   const KIND_GLYPH = {
     projectile: ['..#..', '...#.', '#####', '...#.', '..#..'],
     melee: ['....#', '...#.', '..#..', '.#...', '#....'],
@@ -2033,9 +2037,9 @@ G.Icons = (() => {
         const c = cv.getContext('2d', { willReadFrequently: true });
         c.fillStyle = K;
         c.fillRect(11, 11, 7, 7);
-        c.fillStyle = '#2b3454';
+        c.fillStyle = BADGE_SQUARE;
         c.fillRect(12, 12, 5, 5);
-        c.fillStyle = '#ffd23f';
+        c.fillStyle = badgeGlyph();
         KIND_GLYPH[kind].forEach((row, y) =>
           [...row].forEach((ch, x) => {
             if (ch === '#') c.fillRect(x + 12, y + 12, 1, 1);
@@ -2081,9 +2085,9 @@ G.Icons = (() => {
     if (kind && KIND_GLYPH[kind]) {
       c.fillStyle = K;
       c.fillRect(9, 9, 7, 7);
-      c.fillStyle = '#2b3454';
+      c.fillStyle = BADGE_SQUARE;
       c.fillRect(10, 10, 5, 5);
-      c.fillStyle = '#ffd23f';
+      c.fillStyle = badgeGlyph();
       KIND_GLYPH[kind].forEach((row, y) =>
         [...row].forEach((ch, x) => {
           if (ch === '#') c.fillRect(x + 10, y + 10, 1, 1);
@@ -2155,9 +2159,9 @@ G.Icons = (() => {
       const c = cv.getContext('2d', { willReadFrequently: true }); // read in svgOf()
       c.fillStyle = K;
       c.fillRect(0, 0, 7, 7);
-      c.fillStyle = '#2b3454';
+      c.fillStyle = BADGE_SQUARE;
       c.fillRect(1, 1, 5, 5);
-      c.fillStyle = '#ffd23f';
+      c.fillStyle = badgeGlyph();
       KIND_GLYPH[kind].forEach((row, y) =>
         [...row].forEach((ch, x) => {
           if (ch === '#') c.fillRect(x + 1, y + 1, 1, 1);

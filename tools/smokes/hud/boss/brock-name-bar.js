@@ -1,6 +1,7 @@
-// The enemy name bar in a gym (#64, HUD-STYLE): Brock at loop 2 fields 2 Pokemon. The bar reads "Brock's <name>" and
-// "Lv. <level>", starts at y 43, is 696 px wide and centred; one 48 px circle per member, 54 px apart, the first on
-// the bar's left edge; the active circle is solid Rock colour with its portrait, the benched one has a black stroke.
+// The enemy name bar in a gym (#64, #218, HUD-STYLE): Brock at loop 2 fields 2 Pokemon. The bar reads "Brock's <name>"
+// and "Lv. <level>", starts at y 43, is 696 px wide and centred, as tall as bar.life's rows at 3 px, with its HP drawn
+// as pixels (no italic label); one 48 px circle per member, 54 px apart, the first on the bar's left edge; the active
+// circle is solid Rock colour with its portrait, the benched one has a black stroke.
 'use strict';
 const { HUD_VIEWPORT, enterGymFar, readBossBar } = require('../../lib/hud.js');
 const { expectState } = require('../../lib/expect.js');
@@ -10,7 +11,8 @@ const ROCK_BASE = 'rgb(175, 169, 129)', // #AFA981
   BAR_WIDTH = 696,
   BAR_TOP = 43,
   CIRCLE_SIZE = 48,
-  CIRCLE_PITCH = 54;
+  CIRCLE_PITCH = 54,
+  ART_PIXEL = 3; // the enemy name bar's art pixel (hud-boss-panel.js)
 
 module.exports = {
   viewport: HUD_VIEWPORT,
@@ -21,6 +23,7 @@ module.exports = {
     );
     expectState(team.length, 2, 'Brock at loop 2: Pokemon fielded');
     const bar = await readBossBar(page);
+    const barRows = await page.evaluate(() => G.Lib.Bar.LIFE_BAR.artRows);
     const [active, benched] = bar.circles;
     expectState(
       {
@@ -28,6 +31,8 @@ module.exports = {
         level: bar.level,
         panelTop: bar.panelTop,
         barWidth: bar.barWidth,
+        barHeight: bar.barHeight,
+        label: bar.label,
         centred: Math.abs(bar.barLeft - bar.barRightGap) <= 1,
         circleCount: bar.circles.length,
         sizes: bar.circles.map((circle) => circle.size),
@@ -41,6 +46,8 @@ module.exports = {
         level: 'Lv. ' + team[0].level,
         panelTop: BAR_TOP,
         barWidth: BAR_WIDTH,
+        barHeight: barRows * ART_PIXEL,
+        label: false,
         centred: true,
         circleCount: 2,
         sizes: [CIRCLE_SIZE, CIRCLE_SIZE],

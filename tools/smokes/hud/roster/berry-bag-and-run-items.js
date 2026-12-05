@@ -1,12 +1,11 @@
-// The berry bag and run items in a run (#63, #90, #94): 3 berry slots for 3 bought, and a stored Cheri Berry fills
-// one; 2 run item boxes for 2 unlocked, and the Amulet Coin shows its name and icon. Slot 1 is the lowest box, 280 px
-// wide, 24 px from the right and 42 px from the bottom, with the name inside its card above the icon.
+// The bags in a run (#63, #90, #94, #218; decision 2026-12-05-218-run-hud-slice-start): the team items pocket in the
+// bottom right corner at its own places (G.HudBagsPanel.POCKETS), one well per unlocked slot (2), and the Amulet Coin
+// fills one with its icon; the berry pocket stacked above it, right-aligned, one well per bought slot (3), and a
+// stored Cheri Berry fills one. Each pocket holds its wells in one row, icons only (no text).
 'use strict';
 const { HUD_VIEWPORT, startRosterRun, readRoster } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
-
-const RUN_BOX = Object.freeze({ width: 280, rightGap: 24, bottomGap: 42 });
 
 module.exports = {
   viewport: HUD_VIEWPORT,
@@ -16,37 +15,27 @@ module.exports = {
       G.Game.player.berries.push('cheri');
       G.Game.player.runItems.push('amuletcoin');
     });
-    const state = await pollUntil(
+    const { items, berries } = await pollUntil(
       page,
       () => readRoster(page),
-      (read) => read.berriesFilled > 0 && read.runIcons > 0,
-      'the berry and the run item'
+      (read) => read.items && read.berries && read.items.filled > 0 && read.berries.filled > 0,
+      'the berry and the team item'
     );
-    const nameInCard = await page.evaluate(() => {
-      const card = document.querySelector('.hud-run-item'),
-        box = card.getBoundingClientRect(),
-        name = card.querySelector('.hud-run-name span').getBoundingClientRect(),
-        icon = card.querySelector('.hud-run-icon').getBoundingClientRect();
-      return name.left >= box.left && name.right <= box.right && name.top >= box.top && name.bottom <= icon.top;
-    });
+    const pockets = await page.evaluate(() => G.HudBagsPanel.POCKETS);
     expectState(
       {
-        berries: [state.berries, state.berriesFilled],
-        runItems: [state.runBoxes.length, state.runNames, state.runIcons],
-        lowestBox: state.runBoxes[0],
-        nameInCard,
+        items: [items.wells, items.filled, items.icons, items.rows, items.text],
+        berries: [berries.wells, berries.filled, berries.icons, berries.rows, berries.text],
+        corner: [HUD_VIEWPORT.width - items.right, HUD_VIEWPORT.height - items.bottom],
+        stacked: [HUD_VIEWPORT.width - berries.right, items.top - berries.bottom],
       },
       {
-        berries: [3, 1],
-        runItems: [2, ['Amulet Coin'], 1],
-        lowestBox: {
-          right: HUD_VIEWPORT.width - RUN_BOX.rightGap,
-          bottom: HUD_VIEWPORT.height - RUN_BOX.bottomGap,
-          width: RUN_BOX.width,
-        },
-        nameInCard: true,
+        items: [2, 1, 1, 1, ''],
+        berries: [3, 1, 1, 1, ''],
+        corner: [pockets.right, pockets.bottom],
+        stacked: [pockets.right, pockets.gap],
       },
-      'the berry bag and run items'
+      'the two pockets'
     );
   },
 };

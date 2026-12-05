@@ -12,6 +12,14 @@
   overflow: hidden;
   background: var(--portrait-back);
 }
+/* two types (decision 2026-12-05-218-run-hud-slice-start): the first type's base on the stroke's left half, the
+   second's on its right half, a hard line between them; the face's own background inside the stroke */
+.lib-portrait.is-split-rim {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--portrait-back), var(--portrait-back)) padding-box,
+    linear-gradient(to right, var(--portrait-rim) 50%, var(--portrait-rim-right) 50%) border-box;
+}
 .lib-portrait img {
   display: block;
   width: 100%;

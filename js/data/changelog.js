@@ -7,6 +7,46 @@
  */
 G.CHANGELOG = [
   {
+    d: '2026-12-05',
+    title: ['The run screen', 'The run screen'],
+    new: [
+      [
+        'Settings > DPS Panel Position puts the DPS panel Below Roster, Next to Roster (the default), Below Weather Notice or Centered Right. The panel is also a little smaller.',
+        'Settings > DPS Panel Position puts the DPS panel Below Roster, Next to Roster (the default), Below Weather Notice or Centered Right. The panel is also a little smaller.',
+      ],
+    ],
+    chg: [
+      [
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+      ],
+      [
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+      ],
+      [
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+      ],
+      [
+        'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
+        'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
+      ],
+      [
+        "A benched Pokémon's swap cooldown now clears off its circle clockwise, like a clock hand.",
+        "A benched Pokémon's swap cooldown now clears off its circle clockwise, like a clock hand.",
+      ],
+      [
+        'Both bags now sit in the bottom right, each as one row of icons: team items in the corner, berries above them. Their names and descriptions are in the pause menu.',
+        'Both bags now sit in the bottom right, each as one row of icons: team items in the corner, berries above them. Their names and descriptions are in the pause menu.',
+      ],
+      [
+        'The bottom left of the run screen is now free, so notices no longer cover your team.',
+        'The bottom left of the run screen is now free, so notices no longer cover your team.',
+      ],
+    ],
+  },
+  {
     d: '2026-12-04',
     title: ['Toasts', 'Toasts'],
     chg: [

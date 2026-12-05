@@ -68,6 +68,19 @@ G.HudMapPanel = (() => {
     EFFECT_PLACE = { left: 48, top: 99 }, // px: 20 px text in the body
     TIMER = { artLeft: 16, artRow: 41, artRows: 2 }, // two art rows just inside the lower rim: Light over Base
     RIGHT_PADDING = 6; // art pixels between the longest text and the screen edge
+  // Where the weather card ends at its full height, px from the screen's top: the panel's top, World Level, three
+  // 20 px HUD text lines (World Level's label, Region, Map) and the column's four 6 px gaps, then the card's margin
+  // and its rows (css/hud-overlay.css .hud-map, .hud-text and .hud-weather; keep the two in step). The Region line
+  // counts even when it is hidden, so a panel placed under the card never moves. The DPS panel's Below Weather Notice
+  // place reads it (#218).
+  const MAP_COLUMN = Object.freeze({ top: 24, worldLevel: 48, textLine: 20, textLines: 3, gap: 6, cardMargin: 12 }),
+    WEATHER_CARD_BOTTOM =
+      MAP_COLUMN.top +
+      MAP_COLUMN.worldLevel +
+      MAP_COLUMN.textLines * MAP_COLUMN.textLine +
+      (MAP_COLUMN.textLines + 1) * MAP_COLUMN.gap +
+      MAP_COLUMN.cardMargin +
+      ART_ROWS * ART_PIXEL;
 
   const tabRightAt = (row) => (row === 0 ? TAB_RIGHT - 2 : TAB_RIGHT + 12 - LEFT_EDGE[row]);
 
@@ -296,5 +309,5 @@ G.HudMapPanel = (() => {
   }
 
   overlay.addPanel({ id: 'map', View: MapPanel, sync });
-  return { ready: true };
+  return { ready: true, WEATHER_CARD_BOTTOM };
 })();

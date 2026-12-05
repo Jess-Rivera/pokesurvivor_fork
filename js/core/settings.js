@@ -8,8 +8,11 @@
  *   fps         true/false                        FPS counter
  *   vignette    true/false                        darkened screen edges, run and menu world (default off, 2026-11-12)
  *   autoShake   true/false                        accessibility: Shake off taps itself at 3 taps/s (status slice E2e)
- *   showDpsPanel true/false                       the HUD's DPS-Upgrades panel, top left during a run (#66; default on)
+ *   showDpsPanel true/false                       the HUD's DPS-Upgrades panel during a run (#66; default on)
  *   dpsPanelOpacity 0.2 .. 1                      that whole panel's opacity, box, text and graph together (default 0.6)
+ *   dpsPanelPosition 'BelowRoster' | 'NextToRoster' | 'BelowWeatherNotice' | 'CenteredRight'
+ *                                                 where that panel sits (#218; default 'NextToRoster'; an unknown value
+ *                                                 reads as the default)
  *   cursorTooltipDelay 0 .. 2 (0.05 steps)        seconds the pointer or the selection cursor rests on something before
  *                                                 its tooltip shows (default 0.4; #149c, #102 slider)
  *   tooltipDelayMoved true/false                  a saved 1 s (the old default) was moved to 0.4 s once (#102); absent
@@ -37,6 +40,7 @@ G.Settings = (() => {
     autoShake: false,
     showDpsPanel: true,
     dpsPanelOpacity: 0.6,
+    dpsPanelPosition: 'NextToRoster',
     cursorTooltipDelay: 0.4,
     tooltipDelayMoved: false,
     teamBackgroundMoves: true,

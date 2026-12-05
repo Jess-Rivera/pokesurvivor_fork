@@ -298,7 +298,7 @@ G.SettingsUI = (() => {
       boolRow(
         'showDpsPanel',
         'DPS Panel',
-        "The damage per second graph and your run's upgrade cards, top left during a run.",
+        "The damage per second graph and your run's upgrade cards, during a run.",
         'Yes',
         'No'
       ) +
@@ -310,6 +310,12 @@ G.SettingsUI = (() => {
         100,
         5
       ) +
+      choiceRow('dpsPanelPosition', 'DPS Panel Position', 'Where the DPS panel sits during a run.', [
+        ['BelowRoster', 'Below Roster'],
+        ['NextToRoster', 'Next to Roster'],
+        ['BelowWeatherNotice', 'Below Weather Notice'],
+        ['CenteredRight', 'Centered Right'],
+      ]) +
       (canFull()
         ? optRow('Fullscreen', 'Fullscreen hides the browser bars.', [
             ['data-full="1"', 'Fullscreen', isFull()],
