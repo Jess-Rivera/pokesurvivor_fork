@@ -109,7 +109,7 @@ flowchart LR
 | P4 | Semicolon | A `;` in prose | `ste-lint.py:RULES` semicolon | finding |
 | P5 | `_Avoid_` words | A whole-word match of an `_Avoid_` entry. The note names the term and the qualifier. | ours | note |
 | P5 | Synonym groups | Two members of one group in one draft. The note names the first member. | `ste-lint.py:SYNONYM_GROUPS` | note |
-| P9 | Noun clusters | More than 3 words in a run of `compound` and `amod` tokens before a noun head | ours | finding |
+| P9 | Noun clusters | More than 3 words in a run of adjacent `NOUN`, `PROPN` and `ADJ` tokens that ends in a noun (R47) | ours | finding |
 | P10 | Tense and "-ing" forms | Tag `VBG`, or `have` plus `VBN`, or `be` plus `VBG` | ours | finding |
 | P12 | Paragraph size | More than 6 sentences in one paragraph | ours | finding |
 | P13 | Open list item | A list item that ends with "and" or "or" | `ste-lint.py` dangling-conjunction rule | finding |
@@ -187,6 +187,7 @@ Jess saw these rulings on 2026-12-05. Jess can veto each one.
 | R44 | [Proposed] The port skips the danyuchn exemption for "may have" and "could have", because P10 allows only simple tenses. |
 | R45 | [Proposed] The port skips the danyuchn participle list. spaCy tags `VBN` after `have` cover "has run", and the `bad` fixture proves it. |
 | R46 | [Proposed] Synonym groups give notes, not findings. A group member can name a real thing, for example `gyms.js:validate`. |
+| R47 | [Proposed] P9 counts a run of adjacent `NOUN`, `PROPN` and `ADJ` tokens that ends in a noun. The dependency parse split the `bad` fixture cluster at a false verb. |
 
 Withdrawn: R6, R15, R17, R18, R20, R21 and R34.
 
