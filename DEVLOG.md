@@ -337,3 +337,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Broke: `bar.js` asked the tokens for a colour for each blank art cell, so each bar threw and every run test
   failed. A blank cell now takes no paint. `js/`, `css/` and `tools/` changed. Jess ran check.js and the smokes.
 - Stopped at: #218 in Needs Playtest after the first feel test. The pause look image needs approval at home.
+
+## 2026-12-05 late afternoon (Quick, work): #217 and #218 closed, #228 filed
+- Changed: Jess feel-tested #217 and #218, and both passed. Jess closed both and merged #218 into
+  `feature/126-ui-work-2` with `--no-ff` (dca34b23). Filed #228 under #126 for the Move Trainer and TR Shop screens.
+- Decided: the second in-run shop is the `TR Shop` (decision 2026-12-05-228-tr-shop-name). GLOSSARY.md holds the term.
+- Another Quick chat replaced the #223 linter with `.claude/skills/asd-ste100` (54a2cf74). #223, #224 and #225 closed as not planned.
+- No `js/` or `tools/` change in this chat. The commit is docs only, so check.js did not run for it.
+- Stopped at: the pause look image waits for approval at home. Next: pick a #126 slice.

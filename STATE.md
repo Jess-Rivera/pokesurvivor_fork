@@ -1,34 +1,30 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-05 afternoon (Quick, work). Branch: feature/218-run-hud-layout (pushed, c245753).
+Last updated: 2026-12-05 late afternoon (Quick, work). Branch: feature/126-ui-work-2 (push needed).
 
 ## START HERE
-#218 sits in Needs Playtest. Jess passed the first feel test.
-1. Finish the #218 feel test on dev.html (the list in the last #218 comment).
-2. At home, run `node tools/run-smokes.js --update-looks pause/pause-menu-look` and approve the new image.
-3. On a pass, close #218 and merge `feature/218-run-hud-layout` into `feature/126-ui-work-2` with `--no-ff`.
-4. At home, run the #223 self-test (`tools/ste/rules.md` "Setup on each machine"). A pass frees #224 and #225.
+Jess closed #217 and #218. #218 merged into `feature/126-ui-work-2` (dca34b23).
+1. At home, run `node tools/run-smokes.js --update-looks pause/pause-menu-look` and approve the new image. The stored image is from 09:24, before the bottom panel rebuild.
+2. Pick the next #126 slice: #228, #227, #221, #222, #179, #181 or #180. #227 and #221 need triage first.
 
 ## Done this session
-- #218 run HUD: roster circles top left, two pockets bottom right, and the `DPS Panel Position` option.
-- #218 also rebuilt the bottom panel to the #155 board look, with `bar.hpExp`, the new `bar.life` and `chip.status`.
-- The HP, track, Lv and badge colours now use the Unified palette on each screen.
-- Filed #226 (deferred co-op corner) and #227 (pause menu bags and the live trackers).
-- Two decisions: 2026-12-05-218-run-hud-slice-start and 2026-12-05-218-bottom-panel-joins-the-slice.
+- Jess feel-tested #217 and #218. Both passed and closed. Jess merged #218 with `--no-ff`.
+- Filed #228 (Move Trainer and TR Shop screens from the UI library) under #126.
+- Decided: the second in-run shop is the `TR Shop` (decision 2026-12-05-228-tr-shop-name).
+- Another Quick chat replaced the #223 linter with `.claude/skills/asd-ste100` (54a2cf74). #223, #224 and #225 closed as not planned.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
-- Feel risks: the 40 x 17 chips beside the 2 px art, the dimmed slots, and the new HP green.
 - Below Weather Notice sits at y 322 in `js/` and y 310 on the board. The board draws 16 px text lines.
 - The pause detail keeps its EXP ring. The board takes it away. #227 or the pause rework owns it.
 - `gacha-ui.js` still holds the berry pocket colours as hex. The token `color.rim.pocketBerries` exists now.
-- The lint reads some nouns as "-ing" verbs (P10). P9 counts a code span as a word.
 - No new #218 smoke ran red on the old HUD first.
 - #110 lists the behaviors with no check. Re-Do revives with a bare `invuln = 2` in `player.js`.
+- The linter swap (54a2cf74) has no DEVLOG entry or decision file of its own.
 - DECISIONS.md and BALANCE.md are each 64 KB. Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions
