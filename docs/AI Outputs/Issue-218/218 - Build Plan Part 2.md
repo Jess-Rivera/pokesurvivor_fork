@@ -108,12 +108,12 @@ The end-goal test in `218 - Slice Start.md` "Part 2" names each smoke. Jess MUST
 - A hit piece MUST flash white for 80 ms and hop up 4 px. It MUST then go grey and fall 40 px over 400 ms, with an 8 px drift to the right.
 - `bar.js` MUST export the motion numbers, so the smokes read them (R22).
 - `createLifeBar` MUST serve both bars. The piece takes no band colour.
-- `pause-pokemon.js` also draws `LifeBar` in the pause detail panel. Decision 2 sets what that bar does.
+- `pause-pokemon.js` also draws `LifeBar` in the pause detail panel. That bar takes the new look (R32). It grows from 24 to 28 px tall and stays 26 px clear of the portrait.
 
 | Check | Answer |
 |---|---|
 | Reuses | `PixelShape`, `lifeBarFill`, `createLifeBar`, `hpBand` and the 3 x 5 letters of the board. |
-| New | One bar export (Decision 3) and the shape grids. No bar in `js/` holds EXP today. |
+| New | One bar export (Decision 2) and the shape grids. No bar in `js/` holds EXP today. |
 | Not built | No change to `bar.timer` or `bar.exp`. |
 | Where | `bar.js` owns the bars. `hud-kit-hp-bars.js` owns the frame read. |
 | Size | `bar.js` grows from 225 to about 340 lines. |
@@ -168,16 +168,30 @@ The end-goal test in `218 - Slice Start.md` "Part 2" names each smoke. Jess MUST
 | R29 | Both bars share one piece and one fall animation in `bar.css`. | [Proposed] |
 | R30 | The B2 corner cursor stays in the kit, because the pause menu and the menu windows use it. | [Proposed] |
 | R31 | The badge square keeps `#2b3454` as a named constant (R23). | [Proposed] |
+| R32 | The bar in the pause detail panel takes the new `bar.life`. Decision 2026-11-19-155-bar-life-keeps-the-b2-background-with-the-new-hp-part makes `bar.life` one piece, and the board lists `pause.pokemonDetail.lifeBar` as one of its places. | [Approved] |
 
 ## Decisions Needed
 
-1. **Scope of the colour fold.** These shared values have users outside #218: the `color.hp` bands, `color.hud.trackShade`, `color.hud.trackLight`, `color.hud.lvFill`, `color.hud.lvShade` and the badge glyph in `icons.js`.
-   - Option A: Fold the shared values to Unified. The team cards and detail of the pause menu, the Run Info panel, `square.item`, `card.horizontal` and each move icon change too.
-   - Option B: Give the #218 pieces their own Unified values. The other screens keep the colours of today, so two greens and two yellows show on screen.
-   - Either option fixes the roster bar of Part 4, which reads `color.hp` today.
-2. **The bar in the pause detail panel.** `pause-pokemon.js` draws the same `bar.life` as the enemy name bar.
-   - Option A: The pause detail bar takes the new shape and colours too. One primitive keeps one look.
-   - Option B: The pause detail bar keeps the shape of today. `bar.js` then holds two shapes until the pause menu rework.
-3. **The library name of the new bar.**
-   - Option A: `bar.hpExp`. This name tells the look of the piece, as decision 2026-11-18-155-library-pieces-named-by-look asks.
-   - Option B: `bar.player`. This name tells the one place of the piece, as the board set name `run.hud.playerActive.bar` does.
+1. **Scope of the colour fold.** Decision 2026-11-18-155-unified-palette already sets the end colours for the whole UI. The open choice is when the other screens take them. The values below have users outside #218.
+
+| Value | Today | Unified | Other places that show it |
+|---|---|---|---|
+| `color.hp.high` fill and shade | `#00fb49`, `#008a28` | `green.base` `#38d030`, `green.dark` `#1f721a` | the team cards of the pause menu (`RosterCard`) |
+| `color.hp.middle` fill and shade | `#f3b200`, `#9a6110` | Electric `#fac000`, `#a37d00` | the team cards of the pause menu |
+| `color.hp.low` | `red.base`, `red.dark` | no change | none |
+| `color.hud.trackShade`, `color.hud.trackLight` | `#464646`, `#7f7f7f` | `grey.slate` `#495151`, `grey.mid` `#828282` | the EXP ring of the pause detail portrait, the light tone of the fainted rim, the scroll thumb rim in Run Info |
+| `color.hud.lvFill`, `lvShade`, `lvDark` | `#f3b200`, `#9a6110`, `#6d5000` | Electric `#fac000`, `#a37d00`, `#a37d00` | `square.item` (the pause inventory, the pause detail, the item grids of the Main Menu Shop), `card.horizontal` (the team item slots of the Main Menu Inventory) |
+| The glyph of the family badge | `#ffd23f` | `yellow.base` `#fff000` | each move icon from `icons.js`: the Team menu detail, the moves box of the pause menu, the Move Shop, the level-up cards, the Pokedex |
+
+- The fainted rim has three more users:
+  - a locked ball belt
+  - an empty slot in the Team menu
+  - a fainted card in the pause menu
+- Decision 2026-11-19-157-held-item-keeps-square-item already moves the filled rim of `square.item` to `#fac000`.
+- The HP green moves the most. The Electric fill moves 4.0 in CIEDE2000, so it looks almost the same. The track greys move less than 4.
+- Option A: #218 folds the shared values. Each place in the table changes now, so the later #126 slices for those screens skip the colour step.
+- Option B: #218 folds only its own pieces. The places in the table keep the colours of today until their own slice. A pause team card and a roster circle then show two greens.
+
+2. **The library name of the new bar.** The bar primitives today are `bar.life`, `bar.timer` and `bar.exp`. `bar.exp` is the 4 px line of Exp Candy XP (#139 Part F), a different piece.
+   - Option A: `bar.hpExp`. The name tells the look, as decision 2026-11-18-155-library-pieces-named-by-look asks, and it sits next to the different `bar.exp`.
+   - Option B: `bar.player`. The name tells the one place, as `run.hud.playerActive.bar` does, and it shares no word with `bar.exp`.
