@@ -345,3 +345,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Another Quick chat replaced the #223 linter with `.claude/skills/asd-ste100` (54a2cf74). #223, #224 and #225 closed as not planned.
 - No `js/` or `tools/` change in this chat. The commit is docs only, so check.js did not run for it.
 - Stopped at: the pause look image waits for approval at home. Next: pick a #126 slice.
+
+## 2026-12-05 evening (Quick, work): #228 slice opening
+- Changed: Jess opened #228 on `feature/228-run-shops`, cut from `feature/126-ui-work-2`. Two grill rounds and one follow-up set the goal, the done-condition and the end-goal test. The new #228 body holds rulings R1 to R12.
+- Decided: decision 2026-12-05-228-shop-refusals-and-key-overlays. A refused shop pick takes the cursor and shows a toast. Each pick target shows its key as a corner overlay. Reroll gets a `reroll` action that the player can bind (default R), in both shops and on the level-up screen.
+- The forget-move look file points at the new decision. The tree check at the start found no uncommitted work. The three "Trim the asd-ste100 skill" commits each change different files, so they stay.
+- No `js/` or `tools/` change. The commits are docs only, so check.js did not run.
+- Stopped at: the 3 board pages in `run-shops-draft.js` are the first build step.
