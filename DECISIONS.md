@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-05, #218 run HUD slice start: Next to Roster by default, a clock-wipe swap shade, the roster and pocket rules (Jess)](docs/decisions/2026-12-05-218-run-hud-slice-start.md)
 - [2026-12-05, an _Avoid_ word must not name the term above it, and its other meanings stay correct (Jess)](docs/decisions/2026-12-05-avoid-words-name-only-their-term.md)
 - [2026-12-05, grill rounds give no recommended answer; engineering items go in a Rulings table (Jess)](docs/decisions/2026-12-05-grill-rounds-no-recommended-answer.md)
 - [2026-12-04, #209 smoke timing is judged on the home machine; a full-run timeout on the work laptop is not a known failure (Jess)](docs/decisions/2026-12-04-209-smoke-timing-on-the-home-machine.md)
