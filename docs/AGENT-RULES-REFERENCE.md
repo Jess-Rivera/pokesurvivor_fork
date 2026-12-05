@@ -78,9 +78,8 @@ Remote: https://github.com/Jess-Rivera/pokesurvivor_fork.git. Work happens on th
 Third-party skills (for example the mattpocock/skills originals our .claude/skills copies adapt) never override project rules.
 
 ## Reference material
-- survivor-like-design-reference.md: cited genre design patterns (Vampire Survivors, Brotato, Halls
-  of Torment) with concrete numbers. Ground design advice in it. (Attached to the Quick agent; commit
-  a copy under docs/ if the home tool needs it.)
+- docs/survivor-like-design-reference.md: cited genre design patterns (Vampire Survivors, Brotato, Halls
+  of Torment) with concrete numbers. Ground design advice in it. (Also attached to the Quick agent.)
 - pokeapi-master/: full mainline Pokemon data, the source of truth when translating mainline mechanics
   into survivor-style.
 - ONBOARDING.md, GLOSSARY.md: authoritative architecture/terminology references. GDD.md: the design

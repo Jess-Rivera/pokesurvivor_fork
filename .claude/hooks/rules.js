@@ -36,8 +36,9 @@ const RULES = [
     id: 'lang-en',
     matches: (rel) => rel === 'js/data/lang-en.js',
     text:
-      '[rule:lang-en] lang-en.js is the Spanish-to-English dictionary for inherited text. Spanish literals are the keys: do not ' +
-      'translate them in place. Do NOT add entries for our own new English strings; they render English-only on purpose.',
+      '[rule:lang-en] lang-en.js maps inherited Spanish literals (the keys) to English. A slice that touches one ' +
+      'replaces it with its English and removes the entry once nothing else uses it; untouched ones stay. Do NOT add ' +
+      'entries for our own new English strings; they render English-only on purpose (CLAUDE.md i18n).',
   },
   {
     id: 'moves',
