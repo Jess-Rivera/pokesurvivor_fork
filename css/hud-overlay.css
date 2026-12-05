@@ -54,9 +54,7 @@
     -2px -2px 0 #101010;
 }
 /* 30 px text: a 3 px font pixel */
-.hud-text-30,
-.hud-prompt-text,
-.hud-silver-count {
+.hud-text-30 {
   font-size: 30px;
   line-height: 30px;
   text-shadow:
@@ -68,6 +66,32 @@
     -3px 3px 0 #101010,
     3px -3px 0 #101010,
     -3px -3px 0 #101010;
+}
+/* the Unified faces (#218, the board's run.hud.playerActive.area): a face at --face-size with eight hard ink shadows
+   one font pixel (--face-pixel) out; hud-player-panel.js sets both inline */
+.hud-face {
+  font-synthesis: none;
+  font-size: var(--face-size);
+  line-height: var(--face-size);
+  white-space: nowrap;
+  text-shadow:
+    var(--face-pixel) 0 0 var(--color-grey-ink),
+    calc(-1 * var(--face-pixel)) 0 0 var(--color-grey-ink),
+    0 var(--face-pixel) 0 var(--color-grey-ink),
+    0 calc(-1 * var(--face-pixel)) 0 var(--color-grey-ink),
+    var(--face-pixel) var(--face-pixel) 0 var(--color-grey-ink),
+    calc(-1 * var(--face-pixel)) var(--face-pixel) 0 var(--color-grey-ink),
+    var(--face-pixel) calc(-1 * var(--face-pixel)) 0 var(--color-grey-ink),
+    calc(-1 * var(--face-pixel)) calc(-1 * var(--face-pixel)) 0 var(--color-grey-ink);
+}
+.hud-face-silver {
+  font-family: 'Silver 10px', monospace; /* font.silver: the Pokemon tier (names, Lv, HP, keys) */
+}
+.hud-face-digits {
+  font-family: 'HudDigits', monospace; /* font.boldPixels: world numbers (Silver, the run timer) */
+}
+.hud-face-module {
+  font-family: 'HudModule', sans-serif; /* font.michroma: the game talking (the Shake Off prompt) */
 }
 
 /* the B2 life bar and its HP label (.hud-lifebar, .hud-hp-label; bar.life): js/ui/lib/primitives/bar/bar.css (#155
@@ -128,7 +152,7 @@
   transition: opacity 0.3s linear; /* the fainted dim fades in */
 }
 
-/* ---------- character info panel (#62): pieces placed from the screen's bottom centre ---------- */
+/* ---------- character info panel (#62, #218): pieces placed from the screen's bottom centre ---------- */
 .hud-player {
   position: fixed;
   bottom: 0;
@@ -139,72 +163,26 @@
   position: absolute;
 }
 
-/* portrait with the EXP ring (.hud-portrait, .hud-exp-ring, .hud-portrait-face; portrait.round with its ring):
+/* the 88 px portrait (.hud-portrait, portrait.round, no ring since #218: EXP is on the bar):
    js/ui/lib/primitives/portrait/portrait.css (#155 155c-5) */
 
-/* held item: the B2 bag button with the item's icon at 1x (the kit's ItemSquare; the roster and berry bag use it too) */
+/* held item: square.item with the item's icon at 1x (the kit's ItemSquare) */
 .hud-item {
   width: 40px;
   height: 40px;
 }
 /* the item square (.hud-item-square, square.item): js/ui/lib/primitives/square/square.css (#155 155c-2) */
 
-/* status chips: the B2 capsule buttons (b2-lower Y17 to Z17), the fill inside a 4 px stepped shade rim drawn as pixels,
-   with a timer bar and a sliding glow; the timer's place and the glow's clip come from the shape (hud-player-panel.js) */
+/* the chip bands (#76): chip.status (G.Lib.Chip, js/ui/lib/primitives/chip/chip.css) in two lines of 6, the lower line
+   filled first; each band keeps its place (#218) */
 .hud-chips {
   display: flex;
-  gap: 6px;
 }
-/* #76: a band of up to 12 chips in two lines of 6, the lower line filled first */
 .hud-chip-band {
   flex-wrap: wrap-reverse;
 }
-.hud-chip {
-  position: relative;
-  width: 70px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hud-chip-shape {
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-.hud-chip .hud-text {
-  position: relative;
-  top: -1px;
-}
-/* .hud-chip-timer (bar.timer): js/ui/lib/primitives/bar/bar.css (#155 155c-3) */
-.hud-chip-glow {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.hud-chip-glow::after {
-  /* the sliding glow: a pre-made light band moved by transform only (HUD-STYLE "Performance") */
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -20px;
-  width: 12px;
-  background: rgba(255, 255, 255, 0.45);
-  transform: translateX(0) skewX(-20deg);
-  animation: hud-chip-glow 1.6s linear infinite;
-}
-@keyframes hud-chip-glow {
-  0% {
-    transform: translateX(0) skewX(-20deg);
-  }
-  40%,
-  100% {
-    transform: translateX(110px) skewX(-20deg);
-  }
-}
 
-/* Shake Off prompt: the B2 "FIGHT!" badge in the Lv yellow, flashing to white 3 times a second */
+/* Shake Off prompt: the B2 "FIGHT!" badge in the Electric ramp, flashing to white 3 times a second */
 .hud-prompt {
   height: 48px;
 }
@@ -227,51 +205,39 @@
 }
 /* .hud-prompt-timer, the draining bar (Jess, 2026-11-11), steady while the badge flashes: bar.timer (bar.css) */
 .hud-prompt-text {
+  /* Michroma 20 (font.michroma, the game talking), centred on the badge's 48 px */
   position: absolute;
   left: 28px;
-  top: 9px;
+  top: 14px;
 }
 
-/* move slots: the B2 move button, four wells, the key on the left point, the B2 selection cursor on the active one */
+/* move slots (#218): panel.slanted, four 32 px wells (well.js), the key on the left point; the slots the keys are not
+   on are dimmed inline (hud-player-panel.js) */
 /* .hud-slot's frame (panel.slanted): js/ui/lib/primitives/panel/panel.css (#155 155c-5) */
 .hud-well {
   position: absolute;
-  top: 4px;
-  width: 36px;
-  height: 36px;
-}
-.hud-well-disc {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #181818; /* an empty well; a move fills it with its type colour */
-  box-shadow: inset 0 0 0 2px #101010;
-}
-.hud-well-disc img {
-  /* the type glyph, 64 px art at exactly half size (smooth art, so smooth scaling) */
-  position: absolute;
-  left: 2px;
-  top: 2px;
   width: 32px;
   height: 32px;
 }
+.hud-well img {
+  /* the type glyph inside the well's 2 px ring (64 px smooth art, so smooth scaling) */
+  left: 2px;
+  top: 2px;
+  width: 28px;
+  height: 28px;
+}
 .hud-well-shade {
   /* the cooldown as a clock wipe: the shade covers what is left, shrinking clockwise from the top */
-  position: absolute;
   inset: 0;
   background: conic-gradient(transparent 0 var(--wipe), rgba(16, 16, 16, 0.6) var(--wipe) 360deg);
 }
 .hud-well-flash {
-  position: absolute;
   inset: 0;
-  background: #ffffff;
+  background: var(--color-grey-white);
 }
 .hud-well-badge {
-  /* the move family badge (7 art px) at 2x on the well's bottom right */
+  /* the move family badge (7 art px at 2x) in the well's bottom right corner, clear of the slot's bottom band */
   position: absolute;
-  right: -2px;
-  bottom: -2px;
   width: 14px;
   height: 14px;
   image-rendering: pixelated;
@@ -307,10 +273,18 @@
   transform: scale(-1, -1);
 }
 
-/* Lv: the label in the Lv yellow, the number in BoldPixels at 48 px (3 px font pixel) */
-.hud-lv-label {
-  color: #f3b200;
+/* Lv on the character info panel (#218): "Lv." Silver 20 in the Electric base, the number Silver 40; it rattles on a
+   level-up */
+.hud-level-label {
+  color: var(--color-hud-lvFill);
 }
+.hud-level {
+  transform-origin: 50% 100%; /* held from below, like a sign on a stick: the top swings further than the bottom */
+}
+.hud-level.is-rattling {
+  animation: hud-lv-rattle 0.6s ease-out;
+}
+/* the pause menu's Lv number: BoldPixels at 48 px (3 px font pixel) */
 .hud-lv-number {
   transform-origin: 50% 100%; /* held from below, like a sign on a stick: the top swings further than the bottom */
   font-family: 'HudDigits', 'HudText', monospace;
@@ -369,12 +343,17 @@
   image-rendering: pixelated;
 }
 
-/* Silver: the spinning coin at 2x and the count at 30 px, popping from its bottom right on each gain */
+/* Silver: the spinning coin at 2x and the count in BoldPixels 32, popping from its bottom right on each gain */
 .hud-silver-coin {
   width: 32px;
   height: 32px;
   background-repeat: no-repeat;
   image-rendering: pixelated;
+}
+/* the HP numbers: the current HP right-aligned in a box as wide as the max's digits, so only a new max moves them */
+.hud-hp-current {
+  display: inline-block;
+  text-align: right;
 }
 .hud-silver-count {
   transform-origin: 100% 100%;
@@ -467,7 +446,7 @@
   image-rendering: pixelated;
 }
 
-/* run timer: dim text, centred under the move slots */
+/* run timer: BoldPixels 16, dim, centred under the move slots */
 .hud-timer {
   width: 200px;
   margin-left: -100px;

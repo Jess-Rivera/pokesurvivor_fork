@@ -1,7 +1,7 @@
 // Net stages and the altar chip (#76): a team Speed +2 and an own Speed -3 are one SPE chip on the bad band's lower
 // line, and the Fury altar power shows as FRY; while the character panel is up the canvas buff stack draws nothing.
 'use strict';
-const { HUD_VIEWPORT, PANEL, startPanelRun, readPlayerPanel, chipLabels } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startPanelRun, readPlayerPanel, chipLabels, readPanelLayout } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
 
@@ -37,9 +37,10 @@ module.exports = {
         }, watchMs)
       );
     }, CANVAS_WATCH_MS);
+    const { layout, chip, height } = await readPanelLayout(page);
     expectState(
       { labels: chipLabels(panel.chips), speedTop: panel.chips[0].top, canvasDrewBuffs },
-      { labels: 'SPE FRY', speedTop: PANEL.chipLineTops.bad[0], canvasDrewBuffs: false },
+      { labels: 'SPE FRY', speedTop: height - layout.bands.badY - chip.height, canvasDrewBuffs: false },
       'Speed +2 and -3 with the Fury power'
     );
   },

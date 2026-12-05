@@ -21,7 +21,7 @@ G.HudRosterPanel = (() => {
   const { html, signal, typeColours, hpBand } = overlay.kit;
   const { createChipReader, RoundPortrait, portraitSource, portraitFallback } = overlay.kit;
   const { CursorRing } = cursor,
-    { StatusChip, STATUS_COLOURS } = chips;
+    { StatusChip } = chips;
 
   // ---------- sizes and places (the board's COMPACT: run.hud.gymLeader's 48 px circle and its 4 px stroke) ----------
   const CIRCLE = Object.freeze({ size: 48, stroke: 4, left: 16, top: 24, barGap: 4, stackGap: 10 }),
@@ -156,8 +156,7 @@ G.HudRosterPanel = (() => {
       hpFraction: member.hp > 0 && !fainted ? Math.round(fraction * CIRCLE.size) / CIRCLE.size : 0,
       band: hpBand(fraction),
       cooldown: !isActive && !fainted ? swapShade : 0,
-      // the active Pokemon's chips are on the bottom panel; a benched one's take chip.status's Unified colours
-      chips: isActive || fainted ? [] : chipRead.chips.map((chip) => ({ ...chip, ...STATUS_COLOURS[chip.key] })),
+      chips: isActive || fainted ? [] : chipRead.chips, // the active Pokemon's chips are on the bottom panel
       chipsKey: isActive || fainted ? '' : chipRead.key,
     };
   }

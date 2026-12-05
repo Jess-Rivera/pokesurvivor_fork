@@ -75,6 +75,8 @@ The slice MUST also apply the approved #155 look of `run.hud.playerActive.area` 
 | 13 | The active portrait splits its stroke for two types, with the second type on the right half. | [Approved] |
 | 14 | Each chip band keeps a fixed place, with two lines always reserved. | [Approved] |
 | 15 | The slice applies the five #155 decisions for the bottom panel as they stand. | [Approved] |
+| 16 | The shared HP, track, Lv and badge colours fold to Unified on each screen that uses them. | [Approved] |
+| 17 | The library name of the new bar is `bar.hpExp`. | [Approved] |
 
 Answers 13 and 14 close the two `[Open]` items of decision 2026-11-19-155-player-active-area-aligns-to-the-slots.
 

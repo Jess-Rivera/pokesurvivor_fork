@@ -15,6 +15,7 @@ canonical: "this file until #218 closes, then docs/HUD-STYLE.md \"Character info
   2026-11-19-155-bars-unified-and-the-hit-flash too, so both bars share one look and one hit motion.
 - A two-type active portrait splits its stroke, the second type on the right half, as the roster circles do.
 - Each chip band keeps its fixed place, with two lines always reserved, as today.
+- The shared HP, track, Lv and badge colours fold to Unified on every screen. The new bar is bar.hpExp.
 - The last two points close the two open items of 2026-11-19-155-player-active-area-aligns-to-the-slots.
 - docs/AI Outputs/Issue-218/218 - Slice Start.md "Part 2" holds the rules and the end-goal test.
 

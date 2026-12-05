@@ -13,7 +13,6 @@ G.HudBossPanel = (() => {
     BAR_FULL_ART_WIDTH = 232, // 696 px
     WINDOW_MARGIN = 40, // a narrow window shrinks the bar to keep this much space each side
     NAME_LINE_TOP = 43,
-    HP_LABEL_TOP = -4, // the label's outline top one bar row above the bar, as B2's tab
     CIRCLE = { size: 48, stroke: 4 }; // a 4 px stroke around the 40 px portrait (Jess, 2026-11-10)
 
   // ---------- state the page shows (signals) ----------
@@ -24,7 +23,7 @@ G.HudBossPanel = (() => {
     levelText = signal(''),
     circles = signal([]), // { key, dex, shiny, active, fainted, pulsing }
     ringBase = signal(typeColours('normal').base);
-  const lifeBar = createLifeBar({ artPixel: ART_PIXEL, artWidth: barArtWidth, labelTop: HP_LABEL_TOP });
+  const lifeBar = createLifeBar({ artPixel: ART_PIXEL, artWidth: barArtWidth });
 
   function layout() {
     const widthArt = Math.min(BAR_FULL_ART_WIDTH, Math.floor((innerWidth - 2 * WINDOW_MARGIN) / ART_PIXEL));

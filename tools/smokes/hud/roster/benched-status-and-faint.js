@@ -1,5 +1,5 @@
 // Benched members in the roster (#63, #218): with slot 2 on the field, a benched burn shows a BRN chip on its circle,
-// at chip.status's own size and in its Unified burn colours (G.Lib.Chip, the tokens' color.statusBurn), while the
+// at chip.status's own size and in its Unified burn colours (the tokens' color.statusBurn), while the
 // active Pokemon's paralysis stays off its circle (it shows on the bottom panel); a fainted circle is dimmed and
 // takes no swap shade. The burn is a real one (G.Status.applyDot), so it ticks on the bench.
 'use strict';
@@ -26,11 +26,8 @@ module.exports = {
       'the chip and the dimmed circle'
     );
     const wanted = await page.evaluate(() => {
-      const burn = G.Lib.Chip.STATUS_COLOURS.burn;
-      return {
-        size: [G.Lib.Chip.STATUS_CHIP.width, G.Lib.Chip.CHIP.rows],
-        colours: [burn.fill, burn.shade].map((hex) => hex.toLowerCase()).sort(),
-      };
+      const burn = ['fill', 'shade'].map((part) => G.Tokens.color('color.statusBurn.' + part).toLowerCase());
+      return { size: [G.Lib.Chip.STATUS_CHIP.width, G.Lib.Chip.CHIP.rows], colours: burn.sort() };
     });
     expectState(
       {

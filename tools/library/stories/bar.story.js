@@ -6,8 +6,8 @@ G.Lib = G.Lib || {};
 G.Lib.BarStories = (() => {
   const bar = G.Lib.Bar;
   if (!bar || !bar.ready) return [];
-  // the character info panel's bar (231 art pixels at 2 px)
-  const LIFE = { artPixel: 2, artWidth: 231, labelTop: -6 };
+  // the pause detail panel's bar at 2 px (bar.life is any width; the enemy name bar draws it at 3 px)
+  const LIFE = { artPixel: 2, artWidth: 231 };
   const fillAt = (fraction, alive = true) => bar.lifeBarFill(LIFE.artPixel, LIFE.artWidth, fraction, alive);
   const lifeProps = (fraction, band, extra) => ({
     ...LIFE,
@@ -23,8 +23,9 @@ G.Lib.BarStories = (() => {
     component: 'LifeBar',
     stageClass: 'lib-stage-bar',
     job:
-      'The B2 dark HP bar: the tab and its italic HP, the track, and a fill in the HP band colours. A hit cuts the ' +
-      'lost piece off; it holds a second, then falls. A heal grows the fill.',
+      'The B2 dark HP bar: the B2 background, the HP tab in 3 x 5 pixel letters, a 5-row track, and a fill in the HP ' +
+      'band colours. A hit cuts the lost piece off: it flashes white, hops, goes grey and falls. A heal grows ' +
+      'the fill.',
     files: 'js/ui/lib/primitives/bar/bar.js, bar.css; the per-frame state: js/ui/hud-kit-hp-bars.js createLifeBar',
     tokens: [
       'color.hp.high.fill',
@@ -35,10 +36,11 @@ G.Lib.BarStories = (() => {
       'color.hud.checker',
       'color.hud.trackShade',
       'color.hud.trackLight',
+      'color.grey.paper',
+      'color.grey.mid',
     ],
-    font: { name: 'font.hudText', size: '20 px italic HP' },
-    size: 'artWidth x 12 art rows at 2 px (462 x 24 on the character panel)',
-    places: ['run.hud.lifeMeter', 'run.boss.lifeBar', 'pause.pokemonDetail.lifeBar'],
+    size: 'artWidth x 14 art rows (462 x 28 at 2 px; the enemy name bar 696 x 42 at 3 px)',
+    places: ['run.boss.lifeBar', 'pause.pokemonDetail.lifeBar'],
     states: [
       { id: 'high', title: 'Over half (green)', props: lifeProps(0.75, 'high') },
       { id: 'middle', title: 'From a fifth to half (yellow)', props: lifeProps(0.35, 'middle') },
@@ -46,9 +48,9 @@ G.Lib.BarStories = (() => {
       { id: 'empty', title: 'Fainted (no fill)', props: lifeProps(0, 'low', { fillPixels: fillAt(0, false) }) },
       {
         id: 'cut',
-        title: 'A hit just taken: the lost piece holds, then falls (once, as the page opens)',
+        title: 'A hit just taken: the lost piece flashes, goes grey and falls (once, as the page opens)',
         props: lifeProps(0.4, 'middle', {
-          pieces: [{ id: 1, left: fillAt(0.4), width: fillAt(0.75) - fillAt(0.4), band: 'high' }],
+          pieces: [{ id: 1, left: fillAt(0.4), width: fillAt(0.75) - fillAt(0.4) }],
         }),
       },
     ],
@@ -56,15 +58,14 @@ G.Lib.BarStories = (() => {
       {
         name: 'artPixel, artWidth',
         values: 'px per art pixel, art pixels',
-        does: 'Its size: the boss bar shrinks its width with a small window',
+        does: 'Its size: the enemy name bar shrinks its width with a small window',
       },
-      { name: 'labelTop', values: 'px', does: "The HP label's height on the tab (each panel sets its own)" },
       { name: 'fillPixels', values: 'px (from lifeBarFill)', does: 'How much of the track the fill covers' },
       { name: 'band', values: 'high, middle, low', does: 'Shows the HP band states (above)' },
       { name: 'growing', values: 'true or false', does: 'A heal: the fill eases to its new length' },
       {
         name: 'pieces, onPieceFallen',
-        values: '[{ id, left, width, band }], a function',
+        values: '[{ id, left, width }], a function',
         does: 'The lost pieces falling; called when one has fallen',
       },
     ],

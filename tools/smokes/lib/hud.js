@@ -1,61 +1,11 @@
 // tools/smokes/lib/hud.js: steps the HTML HUD tests share (#213, from smoke-hud-overlay.js; docs/HUD-STYLE.md). The HUD
-// has fixed pixel sizes measured at 1080p, so every HUD test runs in a 1920 x 1080 window (HUD_VIEWPORT). The older
-// panels' expected numbers are hand-copied from HUD-STYLE; the roster, the bags and the DPS panel's place read their
-// panel's own layout tables (#218, decision 2026-12-02-213-the-retune-test).
+// has fixed pixel sizes measured at 1080p, so every HUD test runs in a 1920 x 1080 window (HUD_VIEWPORT). The roster,
+// the bags, the DPS panel and the character info panel read their panel's own layout tables (G.HudPlayerPanel.LAYOUT
+// and the rest), never hand-copied numbers (#218, decision 2026-12-02-213-the-retune-test).
 'use strict';
 const { startTestRun, waitUntil } = require('./setup.js');
 
 const HUD_VIEWPORT = Object.freeze({ width: 1920, height: 1080 });
-// #62 character info panel, HUD-STYLE "Panel sizes at 1080p" hand-copied: x from the screen centre (960), y from the
-// bottom edge (1080) to the piece's bottom. Screen top = 1080 - y - height.
-const PANEL = Object.freeze({
-  life: { left: 960 - 252, top: 1080 - 140 - 24, width: 462 },
-  portrait: { left: 960 - 281 - 58, top: 1080 - 36 - 116, size: 116 },
-  slots: [
-    { left: 744, top: 1080 - 84 - 44 },
-    { left: 960, top: 1080 - 84 - 44 },
-    { left: 744, top: 1080 - 36 - 44 },
-    { left: 960, top: 1080 - 36 - 44 },
-  ],
-  slotWidth: 210,
-  slotHeight: 44, // the rip's 44 rows (Jess, 2026-11-10)
-  well: 36,
-  chip: { left: 960 - 244, top: 1080 - 172 - 24, width: 70, height: 24 },
-  prompt: { top: 1080 - 304 - 48, height: 48, centre: 960 - 21 }, // above the four chip lines (#76)
-  // #76: chip lines, as tops: the bad band at y 172 and 202, the good band at 238 and 268
-  chipLineTops: { bad: [1080 - 172 - 24, 1080 - 202 - 24], good: [1080 - 238 - 24, 1080 - 268 - 24] },
-  item: { left: 960 + 222, top: 1080 - 74 - 40, size: 40 }, // right of the slots (swapped with Lv, 2026-11-10)
-  coin: { right: 960 - 260, top: 1080 - 160 - 32, size: 32 }, // 12 px below the chips' line
-  levelRight: 960 - 351, // left of the portrait, right-aligned (swapped with the held item)
-  hpTextLeft: 960 + 218,
-  timerCentre: 960 - 3,
-  bondPink: '#ff8ad8',
-  slotGrid: 'url(#hud-slot-grid)', // the B2 grid, dark squares 50% larger (Jess, 2026-11-10)
-  parFill: 'rgb(239, 173, 0)', // #efad00
-  badPoisonShade: 'rgb(57, 16, 66)', // #391042
-  attackFill: 'rgb(239, 204, 24)', // the Attack stat colour
-  // SV Base, as computed colours (HUD-STYLE "Type colours")
-  typeBase: {
-    normal: 'rgb(159, 161, 159)',
-    fire: 'rgb(230, 40, 41)',
-    water: 'rgb(41, 128, 239)',
-    grass: 'rgb(63, 161, 41)',
-    electric: 'rgb(250, 192, 0)',
-    ice: 'rgb(61, 206, 243)',
-    fighting: 'rgb(255, 128, 0)',
-    poison: 'rgb(145, 65, 203)',
-    ground: 'rgb(145, 81, 33)',
-    flying: 'rgb(129, 185, 239)',
-    psychic: 'rgb(239, 65, 121)',
-    bug: 'rgb(145, 161, 25)',
-    rock: 'rgb(175, 169, 129)',
-    ghost: 'rgb(112, 65, 112)',
-    dragon: 'rgb(80, 96, 225)',
-    dark: 'rgb(98, 77, 78)',
-    steel: 'rgb(96, 161, 184)',
-    fairy: 'rgb(239, 112, 239)',
-  },
-});
 const HUD = Object.freeze({
   keepEveryMs: 20,
   unfaintableHp: 1e6,
@@ -112,6 +62,8 @@ function readBossBar(page) {
       barWidth: bar.width,
       barRightGap: innerWidth - bar.right,
       // a test's own hit is 30% of the bar; a leader's Life Orb costs (1% a cast) cut small pieces of their own
+      barHeight: bar.height,
+      label: !!panel.querySelector('.hud-hp-label'), // the old italic HP label (bar.life draws its HP as pixels)
       bigPieces: pieces.filter((piece) => piece.offsetWidth > 100).length,
       growing: !!panel.querySelector('.hud-lifebar-fill.is-growing'),
       circles: [...panel.querySelectorAll('.hud-circle')].map((circle) => {
@@ -158,80 +110,142 @@ async function startPanelRun(page) {
   }, HUD.keepEveryMs);
 }
 
-/** The character info panel (.hud-player): boxes, move slots, chips, the Shake Off prompt, item, Silver, level and
- *  timer; null when it is not shown. */
+/** The character info panel (.hud-player, #218): boxes, the bar and its EXP strip, move slots and wells, chips, the
+ *  Shake Off prompt, item, Silver, Lv, bond and timer, with the faces they use; null when it is not shown. Every box is
+ *  in screen pixels. */
 function readPlayerPanel(page) {
   return page.evaluate(() => {
     const panel = document.querySelector('.hud-player');
     if (!panel) return null;
-    const box = (selector) => {
-      const element = panel.querySelector(selector);
+    const rectOf = (element) => {
       if (!element) return null;
       const rect = element.getBoundingClientRect();
-      return { left: rect.left, top: rect.top, right: rect.right, width: rect.width, height: rect.height };
+      const { left, top, right, bottom, width, height } = rect;
+      return { left, top, right, bottom, width, height };
     };
+    const box = (selector) => rectOf(panel.querySelector(selector));
     const text = (selector) => {
       const element = panel.querySelector(selector);
-      return element ? element.textContent.trim() : null;
+      return element ? element.textContent.trim().replace(/\s+/g, ' ') : null;
     };
+    const fontOf = (selector) => {
+      const element = panel.querySelector(selector);
+      return element ? getComputedStyle(element).fontFamily.split(',')[0].replace(/['"]/g, '').trim() : null;
+    };
+    const fillsOf = (element) =>
+      [...element.querySelectorAll('rect')].map((rect) => rect.getAttribute('fill').toLowerCase());
     const slots = [...panel.querySelectorAll('.hud-slot')].map((slot) => {
-      const rect = slot.getBoundingClientRect();
+      const rect = slot.getBoundingClientRect(),
+        wells = [...slot.querySelectorAll('.hud-well')];
       return {
         left: rect.left,
         top: rect.top,
         width: rect.width,
         height: rect.height,
         active: slot.classList.contains('is-active'),
-        cursors: slot.querySelectorAll('.hud-cursor').length,
-        wells: [...slot.querySelectorAll('.hud-well')].map((well) => well.getBoundingClientRect().width),
-        icons: slot.querySelectorAll('.hud-well-disc img').length,
-        glyphs: [...slot.querySelectorAll('.hud-well-disc img')].map((image) => image.getAttribute('src')),
-        discs: [...slot.querySelectorAll('.hud-well-disc')].map((disc) => getComputedStyle(disc).backgroundColor),
-        badges: slot.querySelectorAll('.hud-well-badge').length,
+        filter: slot.style.filter || 'none',
+        wells: wells.map((well) => {
+          const wellRect = well.getBoundingClientRect();
+          return { size: wellRect.width, top: wellRect.top - rect.top, right: wellRect.right, bottom: wellRect.bottom };
+        }),
+        icons: slot.querySelectorAll('.hud-well img').length,
+        glyphs: [...slot.querySelectorAll('.hud-well img')].map((image) => image.getAttribute('src')),
+        discs: wells.map((well) => getComputedStyle(well.querySelector('.well')).backgroundColor),
+        badges: [...slot.querySelectorAll('.hud-well-badge')].map(rectOf),
         wipes: [...slot.querySelectorAll('.hud-well-shade')].map((shade) => shade.style.getPropertyValue('--wipe')),
         key: slot.querySelector('.hud-slot-key').textContent,
-        fills: [...slot.querySelectorAll('rect')].map((shapeRect) => shapeRect.getAttribute('fill').toLowerCase()),
+        fills: fillsOf(slot),
       };
     });
-    const chips = [...panel.querySelectorAll('.hud-chip')].map((chip) => {
+    const chips = [...panel.querySelectorAll('.chip-status')].map((chip) => {
       const rect = chip.getBoundingClientRect(),
-        pixels = [...chip.querySelectorAll('.hud-chip-shape rect')],
-        shade = pixels[0] ? getComputedStyle(pixels[0]).fill : null,
-        fillPixel = pixels.find((pixel) => getComputedStyle(pixel).fill !== shade);
+        pixels = [...chip.querySelectorAll('rect')],
+        shade = pixels[0] ? pixels[0].getAttribute('fill').toLowerCase() : null,
+        fillPixel = pixels.find((pixel) => pixel.getAttribute('fill').toLowerCase() !== shade);
       return {
         label: chip.textContent.trim(),
+        band: chip.closest('.hud-chip-band').classList.contains('is-good') ? 'good' : 'bad',
         left: rect.left,
         top: rect.top,
+        bottom: rect.bottom,
         width: rect.width,
         height: rect.height,
-        fill: fillPixel ? getComputedStyle(fillPixel).fill : null,
+        fill: fillPixel ? fillPixel.getAttribute('fill').toLowerCase() : null,
         shade,
-        cornerCut: !!pixels[0] && Number(pixels[0].getAttribute('x')) > 0, // the top row starts in from the side
-        timer: !!chip.querySelector('.hud-chip-timer'),
+        text: getComputedStyle(chip.querySelector('.chip-status-text')).color,
+        timer: !!chip.querySelector('.chip-status-timer'),
       };
     });
+    const face = panel.querySelector('.hud-portrait'),
+      faceStyle = face && getComputedStyle(face);
     return {
-      life: box('.hud-life svg'),
+      life: box('.hud-life'),
+      barSvg: box('.hud-life svg'),
+      expStrip: box('.hud-lifebar-exp'),
       portrait: box('.hud-portrait'),
-      face: panel.querySelector('.hud-portrait-face img')?.getAttribute('src'),
-      exp: panel.querySelector('.hud-portrait').style.getPropertyValue('--exp'),
+      ringed: !!panel.querySelector('.portrait-ringed'),
+      face: face && face.querySelector('img') ? face.querySelector('img').getAttribute('src') : null,
+      splitRim: !!face && face.classList.contains('is-split-rim'),
+      rims: faceStyle
+        ? ['--portrait-rim', '--portrait-rim-right'].map((name) =>
+            faceStyle.getPropertyValue(name).trim().toLowerCase()
+          )
+        : [],
       slots,
+      cursors: panel.querySelectorAll('.hud-cursor').length,
       chips,
       prompt: box('.hud-prompt'),
       promptText: text('.hud-prompt-text'),
+      promptFont: fontOf('.hud-prompt-text'),
       item: box('.hud-item'),
       itemName: text('.hud-item-name'),
+      itemNameBox: box('.hud-item-name'),
+      itemNameFont: fontOf('.hud-item-name'),
       coin: box('.hud-silver-coin'),
       silver: text('.hud-silver-count'),
-      level: text('.hud-lv-number'),
-      rattling: !!panel.querySelector('.hud-lv-number.is-rattling'),
-      levelBox: box('.hud-lv-number'),
+      silverBox: box('.hud-silver-count'),
+      silverFont: fontOf('.hud-silver-count'),
+      level: text('.hud-level'),
+      rattling: !!panel.querySelector('.hud-level.is-rattling'),
+      levelBox: box('.hud-level'),
+      levelFont: fontOf('.hud-level'),
+      levelLabel: text('.hud-level-label'),
+      levelLabelColour: panel.querySelector('.hud-level-label')
+        ? getComputedStyle(panel.querySelector('.hud-level-label')).color
+        : null,
+      bond: box('.hud-bond'),
       hpText: text('.hud-hp-text'),
       hpTextBox: box('.hud-hp-text'),
+      hpTextFont: fontOf('.hud-hp-text'),
       timer: box('.hud-timer'),
       timerText: text('.hud-timer'),
+      timerFont: fontOf('.hud-timer'),
     };
   });
+}
+
+/** The character info panel's places and the pieces' sizes from the game (#218, the retune test): the panel's LAYOUT,
+ *  the bar's art, chip.status's size, the screen's centre line and the colours the tokens hold, by name. */
+function readPanelLayout(page, colourNames = []) {
+  return page.evaluate((names) => {
+    const toRgb = (hex) => {
+      const value = parseInt(hex.slice(1, 7), 16);
+      return 'rgb(' + [(value >> 16) & 255, (value >> 8) & 255, value & 255].join(', ') + ')';
+    };
+    const colours = {};
+    for (const name of names) {
+      const hex = G.Tokens.color(name);
+      colours[name] = { hex: hex.toLowerCase(), rgb: toRgb(hex) };
+    }
+    return {
+      layout: G.HudPlayerPanel.LAYOUT,
+      bar: G.Lib.Bar.HP_EXP_BAR,
+      chip: { width: G.Lib.Chip.STATUS_CHIP.width, height: G.Lib.Chip.CHIP.rows },
+      centre: Math.floor(innerWidth / 2),
+      height: innerHeight,
+      colours,
+    };
+  }, colourNames);
 }
 
 const chipLabels = (chips) => chips.map((chip) => chip.label).join(' ');
@@ -414,12 +428,12 @@ const finishedDpsSeconds = (page) => page.evaluate(() => G.DpsHistory.finishedSe
 
 module.exports = {
   HUD_VIEWPORT,
+  readPanelLayout,
   startDpsRun,
   readDpsPanel,
   finishedDpsSeconds,
   readMapPanel,
   startMapRun,
-  PANEL,
   enterGymFar,
   readBossBar,
   startPanelRun,

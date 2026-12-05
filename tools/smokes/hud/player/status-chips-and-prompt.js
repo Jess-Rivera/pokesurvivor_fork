@@ -1,10 +1,15 @@
-// Status chips and the Shake Off prompt (#62, #76, HUD-STYLE): paralysis and burn show as "PAR BRN" (the status list's
-// order); the PAR chip is 70 x 24 at its place, in the PAR fill, with cut corners and a timer bar; the Shake Off prompt
-// ("... to Shake Off!") is 48 px tall at its place, centred over the life meter.
+// Status chips and the Shake Off prompt (#62, #76, #218): paralysis and confusion show as "PAR CNF" (the major first);
+// each is chip.status at its own size on the bad band's lower line from the slots' left edge; PAR in the Unified
+// paralysis fill with a timer, CNF hollow with its text in the confusion colour; the Shake Off prompt ("... to Shake
+// Off!", Michroma) is 48 px tall at its place over the good band, centred on the slots.
 'use strict';
-const { HUD_VIEWPORT, PANEL, startPanelRun, readPlayerPanel, chipLabels } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startPanelRun, readPlayerPanel, chipLabels, readPanelLayout } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
+
+const PAR_FILL = 'color.statusParalysis.fill',
+  CNF_TEXT = 'color.statusMinor.confusion',
+  PROMPT_HEIGHT = 48; // the B2 badge's 24 art rows at 2 px
 
 module.exports = {
   viewport: HUD_VIEWPORT,
@@ -13,31 +18,41 @@ module.exports = {
     await page.evaluate(() => {
       const player = G.Game.player;
       player.stMajor = { k: 'paralysis', t: 6 };
-      player.burn = 1;
+      player.stCnf = { t: 6 };
     });
     const panel = await pollUntil(
       page,
       () => readPlayerPanel(page),
-      (state) => !!state && state.prompt,
-      'the prompt'
+      (state) => !!state && state.prompt && state.chips.length === 2,
+      'the prompt and two chips'
     );
-    const par = panel.chips[0];
+    const { layout, chip, centre, height, colours } = await readPanelLayout(page, [PAR_FILL, CNF_TEXT]);
+    const [par, cnf] = panel.chips;
     expectState(
       {
         labels: chipLabels(panel.chips),
-        par: [par.left, par.top, par.width, par.height, par.fill, par.cornerCut, par.timer],
+        par: [par.left, par.bottom, par.width, par.height, par.fill, par.timer],
+        cnfText: cnf.text,
         prompt: [panel.prompt.top, panel.prompt.height],
-        promptCentred: Math.abs(panel.prompt.left + panel.prompt.width / 2 - PANEL.prompt.centre) <= 2,
-        promptReads: /to Shake Off!$/.test(panel.promptText),
+        promptCentred: Math.abs(panel.prompt.left + panel.prompt.width / 2 - (centre + layout.prompt.centreX)) <= 2,
+        promptReads: [/to Shake Off!$/.test(panel.promptText), panel.promptFont],
       },
       {
-        labels: 'PAR BRN',
-        par: [PANEL.chip.left, PANEL.chip.top, PANEL.chip.width, PANEL.chip.height, PANEL.parFill, true, true],
-        prompt: [PANEL.prompt.top, PANEL.prompt.height],
+        labels: 'PAR CNF',
+        par: [
+          centre + layout.bands.x,
+          height - layout.bands.badY,
+          chip.width,
+          chip.height,
+          colours[PAR_FILL].hex,
+          true,
+        ],
+        cnfText: colours[CNF_TEXT].rgb,
+        prompt: [height - layout.prompt.y - PROMPT_HEIGHT, PROMPT_HEIGHT],
         promptCentred: true,
-        promptReads: true,
+        promptReads: [true, 'HudModule'],
       },
-      'paralysis and burn'
+      'paralysis and confusion'
     );
   },
 };

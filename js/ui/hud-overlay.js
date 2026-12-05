@@ -119,7 +119,6 @@ G.HudOverlay = (() => {
     'letterRows',
     'rosterFill',
     'hasChip',
-    'Chip',
     'createChipReader',
     'createEffectChipReader',
     'createLifeBar',

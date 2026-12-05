@@ -422,11 +422,17 @@ function areaSection() {
         band and centred on the slots (moved from today’s 18 px left of centre), one stack gap up. The text in
         ${nameButton('font.michroma')} ${AREA.prompt.textSize} (the game talking, Jess 2026-11-20; today HudText 30); the
         draining bar is ${nameButton('bar.timer')}</dd>
+      <dt>Two types</dt><dd>The portrait’s stroke splits for a two-type Pokemon: the first type’s base on the left
+        half, the second’s on the right, as the roster circles (Jess 2026-12-05, decision
+        2026-12-05-218-bottom-panel-joins-the-slice)</dd>
+      <dt>Chip bands</dt><dd>Each band keeps its place with both lines reserved, so the good band and the prompt never
+        move as effects come and go (Jess 2026-12-05, the same decision)</dd>
       <dt>Run timer</dt><dd>${nameButton('font.boldPixels')} ${AREA.timer.size} (the Fonts page’s row), dim at
         ${AREA.timer.opacity * 100}%, centred under the slots ${AREA.timer.y} px up, as today</dd>
       <dt>Not shown</dt><dd>Motion the game plays: the Lv rattle on a level-up, Silver’s pop on a gain, the flash
         fading</dd>
-      <dt>Board copy</dt><dd>Every value lives in tools/library/hud-area-draft.js; changing one changes only the board</dd>
+      <dt>Game</dt><dd>Built at #218 (js/ui/hud-player-panel.js LAYOUT); every value here is a board copy, so changing
+        one changes only the board</dd>
     </dl></section>`;
 }
 const AREA_TABS = [

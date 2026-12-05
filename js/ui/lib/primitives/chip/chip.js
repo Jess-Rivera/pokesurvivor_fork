@@ -5,8 +5,8 @@
  *                dark body, the text in the rim's colour), its tag (Silver 10), a sliding glow clipped to the fill and
  *                a 1 px timer along the lowest fill row while the status runs out. First on the run HUD's roster
  *                circles (decision 2026-12-05-218-run-hud-slice-start); the board's chip.status. Props only: the chip
- *                is the HUD kit's chip read ({ label, fill, shade, text, timer }, js/ui/hud-kit-chips.js) with its
- *                colours from STATUS_COLOURS (the Unified status colours, decision 2026-11-18-155-status-chip-colours).
+ *                is the HUD kit's chip read ({ label, fill, shade, text, timer }, js/ui/hud-kit-chips.js), which holds
+ *                the Unified colours (decision 2026-11-18-155-status-chip-colours).
  * Style: chip.css.
  */
 G.Lib = G.Lib || {};
@@ -18,16 +18,6 @@ G.Lib.Chip = (() => {
   const html = htmFactory.bind(preact.h);
   const CHIP = { width: 60, rows: 17, rim: 2, corner: [2, 2, 1, 1] };
   const STATUS_CHIP = { width: 40, timer: 1 }; // px at 1 px per art pixel; the board's CHIP_SCALES.one tag and timer
-  // a major status's fill and shade, by the game's status key (G.Status.majorKind), from the tokens
-  const statusTone = (token) => ({ fill: G.Tokens.color(token + '.fill'), shade: G.Tokens.color(token + '.shade') });
-  const STATUS_COLOURS = Object.freeze({
-    paralysis: statusTone('color.statusParalysis'),
-    freeze: statusTone('color.statusFreeze'),
-    burn: statusTone('color.statusBurn'),
-    poison: statusTone('color.statusPoison'),
-    toxic: statusTone('color.statusToxic'),
-    sleep: statusTone('color.statusSleep'),
-  });
   const EDGES = [...CHIP.corner, ...Array(CHIP.rows - 2 * CHIP.corner.length).fill(0), ...[...CHIP.corner].reverse()];
   /** Per row: how far the fill sits in from the sides, or null for a row all rim. */
   const FILLS = EDGES.map((edge, row) => {
@@ -107,5 +97,5 @@ G.Lib.Chip = (() => {
     </span>`;
   }
 
-  return { ready: true, CHIP, STATUS_CHIP, STATUS_COLOURS, TypeChip, StatusChip };
+  return { ready: true, CHIP, STATUS_CHIP, TypeChip, StatusChip };
 })();

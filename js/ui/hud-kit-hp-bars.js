@@ -158,27 +158,29 @@ G.HudKitHpBars = (() => {
     </div>`;
   }
 
-  // ---------- the B2 life bar: the UI library's bar.life (155c-3); this keeps what changes frame to frame ----------
+  // ---------- the HP bars: the library's bar.life and bar.hpExp (155c-3, #218); what changes frame to frame ----------
   /**
-   * One B2 life bar: the shape, the italic "HP" label, the fill and the cut-and-fall pieces (HUD-STYLE "Motion").
-   * artWidth is a signal (a panel may narrow it for a small window). update() runs once per frame from the panel's sync.
+   * One HP bar: the shape, the fill and the cut-and-fall pieces (HUD-STYLE "Motion"). kind: 'life' (bar.life, the enemy
+   * name bar and the pause detail) or 'hpExp' (bar.hpExp, the character info panel; its width is fixed, and the panel
+   * draws its EXP strip). artWidth is a signal (a panel may narrow a life bar for a small window). update() runs once
+   * per frame from the panel's sync.
    */
-  function createLifeBar({ artPixel, artWidth, labelTop }) {
-    const { LifeBarShape, LifeBarLabel, LifeBarFill, LifeBarPiece, lifeBarFill, lifeBarLayout } = bars;
+  function createLifeBar({ artPixel, artWidth, kind = 'life' }) {
+    const { BarShape, BarFill, BarPiece, barFill, lifeBarLayout } = bars;
     const fillPixels = signal(0),
       fillBand = signal('high'),
       fillGrowing = signal(false),
-      pieces = signal([]); // { id, left, width, band }
+      pieces = signal([]); // { id, left, width }
     let lastIdentity = null,
       lastFillPixels = 0,
-      lastBand = 'high',
       lastWidth = 0,
       nextPieceId = 1;
 
     // each part reads only its own signals, so a hit redraws the fill and the pieces, never the shape
-    const Shape = () => html`<${LifeBarShape} artPixel=${artPixel} artWidth=${artWidth.value} />`;
+    const Shape = () => html`<${BarShape} kind=${kind} artPixel=${artPixel} artWidth=${artWidth.value} />`;
     const Fill = () =>
-      html`<${LifeBarFill}
+      html`<${BarFill}
+        kind=${kind}
         artPixel=${artPixel}
         artWidth=${artWidth.value}
         fillPixels=${fillPixels.value}
@@ -189,44 +191,38 @@ G.HudKitHpBars = (() => {
       const removePiece = (id) => (pieces.value = pieces.value.filter((piece) => piece.id !== id));
       return pieces.value.map(
         (piece) =>
-          html`<${LifeBarPiece}
+          html`<${BarPiece}
             key=${piece.id}
+            kind=${kind}
             artPixel=${artPixel}
+            artWidth=${artWidth.value}
             left=${piece.left}
             width=${piece.width}
-            band=${piece.band}
             onFallen=${() => removePiece(piece.id)}
           />`
       );
     }
 
     function View() {
-      return html`<div class="hud-lifebar">
-        <${Shape} /><${LifeBarLabel} artPixel=${artPixel} labelTop=${labelTop} /><${Fill} /><${Pieces} />
-      </div>`;
+      return html`<div class="hud-lifebar"><${Shape} /><${Fill} /><${Pieces} /></div>`;
     }
 
     /** identity: who the bar shows; a change (a swap) or a resize restarts the bar with no piece. */
     function update(hp, maxHp, dead, identity) {
       const widthArt = artWidth.value,
         fraction = maxHp > 0 ? Math.min(1, Math.max(0, hp / maxHp)) : 0,
-        pixels = lifeBarFill(artPixel, widthArt, fraction, hp > 0 && !dead); // whole art pixels, one while alive
+        pixels = barFill(kind, artPixel, widthArt, fraction, hp > 0 && !dead); // whole art pixels, one while alive
       if (identity !== lastIdentity || widthArt !== lastWidth) {
         lastIdentity = identity;
         lastWidth = widthArt;
         fillGrowing.value = false;
       } else if (pixels < lastFillPixels) {
-        // cut and fall: the lost segment, in the colour the fill had before the hit
-        pieces.value = pieces.value.concat({
-          id: nextPieceId++,
-          left: pixels,
-          width: lastFillPixels - pixels,
-          band: lastBand,
-        });
+        // cut and fall: the lost segment (grey, whatever band it was in)
+        pieces.value = pieces.value.concat({ id: nextPieceId++, left: pixels, width: lastFillPixels - pixels });
         fillGrowing.value = false;
       } else if (pixels > lastFillPixels) fillGrowing.value = true;
       fillPixels.value = pixels;
-      fillBand.value = lastBand = hpBand(fraction);
+      fillBand.value = hpBand(fraction);
       lastFillPixels = pixels;
     }
 

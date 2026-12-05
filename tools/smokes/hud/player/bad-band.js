@@ -1,10 +1,12 @@
-// The bad chip band at its worst (#76, HUD-STYLE): five statuses and five stat drops are 10 chips, statuses first;
-// the band fills its lower line (6 chips) first, then the line above. The Shake Off prompt sits above the four chip
-// lines and below your Pokemon's feet; the good band stays empty.
+// The bad chip band at its worst (#76, #218): five statuses and five stat drops are 10 chips, statuses first; the band
+// fills its lower line (6 chips) first from the slots' left edge, then the line above, one line gap up. The Shake Off
+// prompt sits at its place over the bands and below your Pokemon's feet; the good band stays empty.
 'use strict';
-const { HUD_VIEWPORT, PANEL, startPanelRun, readPlayerPanel, chipLabels } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startPanelRun, readPlayerPanel, chipLabels, readPanelLayout } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
+
+const PROMPT_HEIGHT = 48;
 
 module.exports = {
   viewport: HUD_VIEWPORT,
@@ -31,8 +33,10 @@ module.exports = {
         canvas = document.querySelector('canvas');
       return (player.y - camera.top()) * camera.scale * (canvas.clientHeight / canvas.height);
     });
-    const goodChips = await page.evaluate(() => document.querySelectorAll('.hud-chip-band.is-good .hud-chip').length);
-    const place = (chip) => [chip.left, chip.top, chip.width];
+    const { layout, chip, centre, height } = await readPanelLayout(page);
+    const lowerTop = height - layout.bands.badY - chip.height,
+      upperTop = lowerTop - chip.height - layout.bands.lineGap;
+    const place = (state) => [state.left, state.top, state.width];
     expectState(
       {
         labels: chipLabels(panel.chips),
@@ -40,13 +44,13 @@ module.exports = {
         upperLine: place(panel.chips[6]),
         promptTop: panel.prompt.top,
         promptBelowFeet: panel.prompt.top > feetOnScreen,
-        goodChips,
+        goodChips: panel.chips.filter((state) => state.band === 'good').length,
       },
       {
         labels: 'PAR CNF DZE TRP DRW ATK DEF SPA SPD SPE',
-        lowerLine: [[PANEL.chip.left, PANEL.chipLineTops.bad[0], PANEL.chip.width], PANEL.chipLineTops.bad[0]],
-        upperLine: [PANEL.chip.left, PANEL.chipLineTops.bad[1], PANEL.chip.width],
-        promptTop: PANEL.prompt.top,
+        lowerLine: [[centre + layout.bands.x, lowerTop, chip.width], lowerTop],
+        upperLine: [centre + layout.bands.x, upperTop, chip.width],
+        promptTop: height - layout.prompt.y - PROMPT_HEIGHT,
         promptBelowFeet: true,
         goodChips: 0,
       },

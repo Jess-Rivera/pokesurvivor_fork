@@ -172,26 +172,7 @@ The end-goal test in `218 - Slice Start.md` "Part 2" names each smoke. Jess MUST
 
 ## Decisions Needed
 
-1. **Scope of the colour fold.** Decision 2026-11-18-155-unified-palette already sets the end colours for the whole UI. The open choice is when the other screens take them. The values below have users outside #218.
+Jess settled both open items on 2026-12-05:
 
-| Value | Today | Unified | Other places that show it |
-|---|---|---|---|
-| `color.hp.high` fill and shade | `#00fb49`, `#008a28` | `green.base` `#38d030`, `green.dark` `#1f721a` | the team cards of the pause menu (`RosterCard`) |
-| `color.hp.middle` fill and shade | `#f3b200`, `#9a6110` | Electric `#fac000`, `#a37d00` | the team cards of the pause menu |
-| `color.hp.low` | `red.base`, `red.dark` | no change | none |
-| `color.hud.trackShade`, `color.hud.trackLight` | `#464646`, `#7f7f7f` | `grey.slate` `#495151`, `grey.mid` `#828282` | the EXP ring of the pause detail portrait, the light tone of the fainted rim, the scroll thumb rim in Run Info |
-| `color.hud.lvFill`, `lvShade`, `lvDark` | `#f3b200`, `#9a6110`, `#6d5000` | Electric `#fac000`, `#a37d00`, `#a37d00` | `square.item` (the pause inventory, the pause detail, the item grids of the Main Menu Shop), `card.horizontal` (the team item slots of the Main Menu Inventory) |
-| The glyph of the family badge | `#ffd23f` | `yellow.base` `#fff000` | each move icon from `icons.js`: the Team menu detail, the moves box of the pause menu, the Move Shop, the level-up cards, the Pokedex |
-
-- The fainted rim has three more users:
-  - a locked ball belt
-  - an empty slot in the Team menu
-  - a fainted card in the pause menu
-- Decision 2026-11-19-157-held-item-keeps-square-item already moves the filled rim of `square.item` to `#fac000`.
-- The HP green moves the most. The Electric fill moves 4.0 in CIEDE2000, so it looks almost the same. The track greys move less than 4.
-- Option A: #218 folds the shared values. Each place in the table changes now, so the later #126 slices for those screens skip the colour step.
-- Option B: #218 folds only its own pieces. The places in the table keep the colours of today until their own slice. A pause team card and a roster circle then show two greens.
-
-2. **The library name of the new bar.** The bar primitives today are `bar.life`, `bar.timer` and `bar.exp`. `bar.exp` is the 4 px line of Exp Candy XP (#139 Part F), a different piece.
-   - Option A: `bar.hpExp`. The name tells the look, as decision 2026-11-18-155-library-pieces-named-by-look asks, and it sits next to the different `bar.exp`.
-   - Option B: `bar.player`. The name tells the one place, as `run.hud.playerActive.bar` does, and it shares no word with `bar.exp`.
+1. [Approved] #218 folds the shared values to Unified. The `color.hp` bands, the track greys, the Lv yellow and the badge glyph change on each screen that uses them.
+2. [Approved] The library name of the new bar is `bar.hpExp`.

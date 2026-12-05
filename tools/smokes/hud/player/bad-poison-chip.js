@@ -1,24 +1,27 @@
-// Bad poison (#62, HUD-STYLE): one PSN chip with the darker bad-poison shade, and no Shake Off prompt (nothing to
-// shake off).
+// Bad poison (#62, #218): one PSN chip in the Unified bad-poison fill and shade (darker than poison), and no Shake Off
+// prompt (nothing to shake off). The poison is a real one (G.Status.applyDot).
 'use strict';
-const { HUD_VIEWPORT, PANEL, startPanelRun, readPlayerPanel } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startPanelRun, readPlayerPanel, readPanelLayout } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
 const { expectState } = require('../../lib/expect.js');
+
+const TOXIC = ['color.statusToxic.fill', 'color.statusToxic.shade'];
 
 module.exports = {
   viewport: HUD_VIEWPORT,
   async run(page) {
     await startPanelRun(page);
-    await page.evaluate(() => (G.Game.player.poison = 2));
+    await page.evaluate(() => G.Status.applyDot(G.Game.player, 'toxic'));
     const panel = await pollUntil(
       page,
       () => readPlayerPanel(page),
       (state) => !!state && state.chips.length > 0,
       'a chip'
     );
+    const { colours } = await readPanelLayout(page, TOXIC);
     expectState(
-      { chips: panel.chips.map((chip) => [chip.label, chip.shade]), prompt: panel.prompt },
-      { chips: [['PSN', PANEL.badPoisonShade]], prompt: null },
+      { chips: panel.chips.map((chip) => [chip.label, chip.fill, chip.shade]), prompt: panel.prompt },
+      { chips: [['PSN', ...TOXIC.map((name) => colours[name].hex)]], prompt: null },
       'bad poison'
     );
   },

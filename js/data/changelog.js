@@ -17,6 +17,18 @@ G.CHANGELOG = [
     ],
     chg: [
       [
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+      ],
+      [
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+      ],
+      [
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+      ],
+      [
         'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
         'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
       ],
