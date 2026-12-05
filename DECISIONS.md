@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-05, grill rounds give no recommended answer; engineering items go in a Rulings table (Jess)](docs/decisions/2026-12-05-grill-rounds-no-recommended-answer.md)
 - [2026-12-04, #209 smoke timing is judged on the home machine; a full-run timeout on the work laptop is not a known failure (Jess)](docs/decisions/2026-12-04-209-smoke-timing-on-the-home-machine.md)
 - [2026-12-04, #209 anchored toasts run on under the stack's pause; a closed toast ends, then is removed (Jess)](docs/decisions/2026-12-04-209-anchored-run-on-close-then-remove.md)
 - [2026-12-04, #209 the toast box is English-only, its local Spanish callers become English; no toast key (Jess)](docs/decisions/2026-12-04-209-toast-box-english-only-no-f6.md)

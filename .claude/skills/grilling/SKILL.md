@@ -4,13 +4,12 @@ description: Grill the user relentlessly about a plan, decision, or idea. Use wh
 ---
 
 <!-- Adapted from mattpocock/skills (upstream grilling, the untouched original). Local changes: the round
-format block is replaced by a pointer, and the "This repo" section at the end overrides the rest where they differ. -->
+format block is replaced by a pointer, the recommended answer is removed (decision
+2026-12-05-grill-rounds-no-recommended-answer), and the "This repo" section at the end overrides the rest where they differ. -->
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
-Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the frontier in one round, each question with your recommended answer. Then wait for the user's answers before the next round. Format: see "This repo" below.
-
-Word each question so "yes" accepts your recommended answer.
+Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the frontier in one round, each question with its options and one factual trade-off per option. Give no recommended answer. Then wait for the user's answers before the next round. Format: see "This repo" below.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
@@ -32,13 +31,14 @@ These rules win over the text above wherever they differ.
 Round N
 
 1. **Short title**: the question, one or two sentences.
-   a) Option (Recommended)
-   b) Option
-   c) Option
+   - Option A: the option. One factual trade-off sentence.
+   - Option B: the option. One factual trade-off sentence.
 
 2. ...
 
-End every round with one line: "Reply with answers ('1 a, 2 b'), 'all yes' to accept every recommendation, 'good enough' to stop, or 'keep going' for another round." A reply may mix a letter, free text, and "rest yes". For a round of 4 questions or fewer, AskUserQuestion is fine and preferred, since clicking beats typing. No emoji.
+End every round with one line: "Reply with answers ('1 A, 2 B'), free text, 'good enough' to stop, or 'keep going' for another round." A reply may mix an option letter and free text. For a round of 4 questions or fewer, AskUserQuestion is fine and preferred, since clicking beats typing. No emoji.
+
+**No recommended answer (decision 2026-12-05-grill-rounds-no-recommended-answer).** Never mark, order or word an option as recommended, preferred or best. Label options neutrally (Option A, Option B) and give each one factual trade-off sentence. Never ask an engineering question (test engineering, code structure, tool choice) in a round. Put each engineering item in a Rulings table before the round, as a ruling the user can veto.
 
 **Round cap.** Default is 2 rounds, then summarize. Round 1 holds up to 10 questions and later rounds up to 8 (the most upstream first, the rest wait for the next round). There is no stop/continue question: the user decides by saying "good enough" or "keep going". A round beyond 2 happens only when the user asks for it ("keep going", "we need more", "grill me"). After round 2, stop and ask nothing further unless they ask for more; end with the wrap-up below.
 
@@ -48,4 +48,4 @@ End every round with one line: "Reply with answers ('1 a, 2 b'), 'all yes' to ac
 
 **Local-first.** If a branch of the tree drifts into Firebase, cloud saves, or the multiplayer stack, flag it and do not grill further down that branch (CLAUDE.md "Local-first").
 
-**Wrap-up.** When the grilling ends, list what was settled, each with its requirement tag (`[Approved]` for confirmed answers, `[Open]` for unsure ones, `[Proposed]` for recommendations the user did not confirm). Name where each belongs: a docs/decisions/ file (a ruling, ~10 lines), a GitHub issue (a task), or the relevant spec. Draft these in chat and write nothing until the user says OK. A ruling is one docs/decisions/ file with front matter (tools/decision-frontmatter.js) plus an index line in DECISIONS.md; new or changed game terms go in GLOSSARY.md, updated inline once the user resolves them.
+**Wrap-up.** When the grilling ends, list what was settled, each with its requirement tag (`[Approved]` for confirmed answers, `[Open]` for unsure ones, `[Proposed]` for rulings the user did not confirm). Name where each belongs: a docs/decisions/ file (a ruling, ~10 lines), a GitHub issue (a task), or the relevant spec. Draft these in chat and write nothing until the user says OK. A ruling is one docs/decisions/ file with front matter (tools/decision-frontmatter.js) plus an index line in DECISIONS.md; new or changed game terms go in GLOSSARY.md, updated inline once the user resolves them.
