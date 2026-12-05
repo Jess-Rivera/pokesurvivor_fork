@@ -1,6 +1,6 @@
-// Benched members in the roster (#63): with slot 2 on the field, a benched burn shows a BRN chip in its row while the
-// active Pokemon's paralysis stays off its row (it shows on the bottom panel); a fainted row is dimmed and takes no
-// swap cooldown shade.
+// Benched members in the roster (#63, #218): with slot 2 on the field, a benched burn shows a BRN chip on its circle,
+// at chip.status's own size (G.Lib.Chip: 1 px per art pixel), while the active Pokemon's paralysis stays off its
+// circle (it shows on the bottom panel); a fainted circle is dimmed and takes no swap shade.
 'use strict';
 const { HUD_VIEWPORT, startRosterRun, readRoster } = require('../../lib/hud.js');
 const { pollUntil } = require('../../lib/setup.js');
@@ -18,18 +18,20 @@ module.exports = {
       slotFour.dead = true;
       slotFour.hp = 0;
     });
-    const { rows } = await pollUntil(
+    const { circles } = await pollUntil(
       page,
       () => readRoster(page),
-      (state) => state.rows[0].chips.length > 0 && state.rows[2].fainted,
-      'the chip and the dimmed row'
+      (state) => state.circles[0].chips.length > 0 && state.circles[2].fainted,
+      'the chip and the dimmed circle'
     );
+    const size = await page.evaluate(() => [G.Lib.Chip.STATUS_CHIP.width, G.Lib.Chip.CHIP.rows]);
     expectState(
       {
-        chips: rows.map((row) => row.chips),
-        faintedRow: { fainted: rows[2].fainted, cooldown: rows[2].cooldown },
+        chips: circles.map((unit) => unit.chips),
+        chipSize: circles[0].chipSizes[0],
+        faintedCircle: { fainted: circles[2].fainted, shade: circles[2].shade },
       },
-      { chips: [['BRN'], [], [], []], faintedRow: { fainted: true, cooldown: false } },
+      { chips: [['BRN'], [], [], []], chipSize: size, faintedCircle: { fainted: true, shade: 0 } },
       'benched burn and a faint'
     );
   },

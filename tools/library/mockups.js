@@ -90,8 +90,10 @@ function bagsInARow() {
 
 // ---------- the compact roster (a mockup only, Jess 2026-12-04): what a swap needs, nothing more ----------
 // one circle per team slot in team order, never reordered (key 3 is always the third): portrait.round rimmed in the
-// first type's base (fainted: dimmed), the key at its top left, a short HP bar, a status chip, the swap shade as a
-// wipe; the one out now carries cursor.ring. No name and no held item (the pause menu shows both).
+// first type's base, a two-type Pokemon's stroke split with the second type on the right (fainted: dimmed, one rim),
+// the key at its top left, a short HP bar, a status chip, the swap shade as a clock wipe (the face comes back
+// clockwise from 12 o'clock; decision 2026-12-05-218-run-hud-slice-start); the one out now carries cursor.ring. No
+// name and no held item (the pause menu shows both).
 const COMPACT = {
   row: { size: 48, stroke: 4, gap: 8, barGap: 4 }, // circles in a row, the bar under each (run.hud.gymLeader's 48)
   column: { size: 40, stroke: 3, gap: 6, barGap: 6, barWidth: 72 }, // circles stacked, the bar beside each
@@ -129,9 +131,10 @@ function compactUnit(sample, shape, beside) {
       ? `left:${barLeft}px;top:${barTop - chipHeight - 2}px`
       : `left:${(size - chipWidth) / 2}px;top:${size - chipHeight + 4}px`,
     shade = sample.cooldown
-      ? `<div class="lib-compact-shade" style="background:conic-gradient(${TEAM_SLOT_COLOURS.cooldown} 0
-          ${Math.round(sample.cooldown * 360)}deg, transparent 0)"></div>`
+      ? `<div class="lib-compact-shade" style="background:conic-gradient(transparent 0
+          ${Math.round((1 - sample.cooldown) * 360)}deg, ${TEAM_SLOT_COLOURS.cooldown} 0)"></div>`
       : '';
+  const secondType = !sample.fainted && sample.types && sample.types[1];
   const unitHeight = beside ? size : barTop + COMPACT.barHeight,
     chip = sample.chip
       ? `<div class="lib-compact-chip" style="${chipPlace}">${chipHtml(chipByLabel(sample.chip))}</div>`
@@ -141,6 +144,7 @@ function compactUnit(sample, shape, beside) {
     stroke,
     sample: compactFace(sample),
     rim: sample.fainted ? undefined : typeRamp(sample.type).base,
+    rimRight: secondType ? typeRamp(secondType).base : undefined,
     fainted: sample.fainted,
   });
   return `<div class="lib-compact-unit" style="width:${barLeft + barWidth}px;height:${unitHeight}px">
@@ -195,9 +199,11 @@ const CORNERS = {
 };
 const dpsWidth = () => RUN_INFO.panel.width * CORNERS.dpsScale;
 const dpsRightX = () => SCREEN.width - CORNERS.dpsRight - dpsWidth();
-// the selectable places (Jess 2026-12-04, a future setting beside DPS Panel Opacity): where the panel's own top
-// left lands on the screen. The first is the one shown when the tab opens
-const DPS_PLACES = [
+// the DPS Panel Position setting's four positions (Jess 2026-12-04; decision 2026-12-05-218-run-hud-slice-start):
+// where the panel's own top left lands on the screen. Next to Roster is the default, shown when the tab opens. Below
+// Roster sits under the sample's last circle, so a smaller team lifts it
+const DPS_DEFAULT_POSITION = 'NextToRoster';
+const DPS_POSITIONS = [
   {
     id: 'BelowRoster',
     title: 'Below Roster',
@@ -224,27 +230,30 @@ const DPS_PLACES = [
     y: () => (SCREEN.height - RUN_INFO.stage.height * CORNERS.dpsScale) / 2 + RUN_INFO.panel.top * CORNERS.dpsScale,
   },
 ];
-/** The DPS panel at one place: the crop is scaled from its top left, so it is placed to land the panel's own top
- *  left (RUN_INFO.panel's left and top inside the crop) on the place. Hidden unless its place is picked. */
-function dpsPlaced(place) {
-  const left = place.x() - RUN_INFO.panel.left * CORNERS.dpsScale,
-    top = place.y() - RUN_INFO.panel.top * CORNERS.dpsScale;
-  return `<div class="lib-screen-piece" data-piece="run.hud.runInfo" data-dps-place="${place.id}"
+/** The DPS panel at one position: the crop is scaled from its top left, so it is placed to land the panel's own top
+ *  left (RUN_INFO.panel's left and top inside the crop) on the position. Hidden unless its position is picked. */
+function dpsPositioned(position) {
+  const left = position.x() - RUN_INFO.panel.left * CORNERS.dpsScale,
+    top = position.y() - RUN_INFO.panel.top * CORNERS.dpsScale;
+  return `<div class="lib-screen-piece" data-piece="run.hud.runInfo" data-dps-position="${position.id}"
     style="left:${left}px;top:${top}px"><div style="transform:scale(${CORNERS.dpsScale});transform-origin:0 0"
     >${runInfoHtml(sampleOf(RUN_INFO_STATES, 'mid'))}</div></div>`;
 }
-/** The place picker over the screen: one radio per place; CSS shows the picked place's panel (no script). */
-function dpsPlacePicker() {
-  const radios = DPS_PLACES.map(
-      (place, index) => `<label><input type="radio" name="dps-place" value="${place.id}"${index ? '' : ' checked'}>
-        ${esc(place.title)}</label>`
+/** The position picker over the screen: one radio per position, the default checked; CSS shows the picked
+ *  position's panel (no script). */
+function dpsPositionPicker() {
+  const radios = DPS_POSITIONS.map(
+      (position) => `<label><input type="radio" name="dps-position" value="${position.id}"${
+        position.id === DPS_DEFAULT_POSITION ? ' checked' : ''
+      }> ${esc(position.title)}</label>`
     ).join(''),
-    rules = DPS_PLACES.map(
-      (place) => `.lib-screen-places:has([value='${place.id}']:checked) ~ .lib-area-scroll
-        [data-dps-place='${place.id}'] { display: block; }`
+    rules = DPS_POSITIONS.map(
+      (position) => `.lib-screen-positions:has([value='${position.id}']:checked) ~ .lib-area-scroll
+        [data-dps-position='${position.id}'] { display: block; }`
     ).join('\n');
   return `<style>${rules}</style>
-    <div class="lib-screen-places" role="radiogroup" aria-label="DPS panel place">DPS panel: ${radios}</div>`;
+    <div class="lib-screen-positions" role="radiogroup" aria-label="DPS panel position"
+      >DPS Panel Position: ${radios}</div>`;
 }
 const RUN_MIDDLE_PIECES = RUN_TOP_PIECES.filter((piece) => piece.name !== 'run.hud.runInfo');
 /** Both bags in the bottom right, each with its four wells in one row: the team items pocket in the corner, the
@@ -265,7 +274,7 @@ const cornersScreen = (id) =>
   runScreen(
     id,
     RUN_MIDDLE_PIECES.map(pieceHtml).join('') +
-      DPS_PLACES.map(dpsPlaced).join('') +
+      DPS_POSITIONS.map(dpsPositioned).join('') +
       compactStack(COMPACT.columnLeft, COMPACT.top) +
       bagsStackedRight()
   );
@@ -385,28 +394,37 @@ const RUN_ACTIVE_TABS = [
     id: 'corners',
     title: 'Trial: roster top left, DPS selectable',
     note:
-      'Recorded (Jess 2026-12-04, decision 2026-12-04-126-run-hud-corners-layout; the default DPS place is open): ' +
-      'the compact roster stacked in the top left, the DPS panel at 75% at a place the player picks (try the four ' +
-      'above the screen), both bags stacked in the bottom right; the whole bottom left is left free for the toasts.',
+      'Recorded (Jess 2026-12-04 and 2026-12-05, decisions 2026-12-04-126-run-hud-corners-layout and ' +
+      '2026-12-05-218-run-hud-slice-start): the compact roster stacked in the top left, the DPS panel at 75% at the ' +
+      'position the player picks (Next to Roster by default; try the four above the screen), both bags stacked in ' +
+      'the bottom right; the whole bottom left is left free for the toasts.',
     draw: () => `<section class="lib-story" data-draft="mockups/in-run-active">
-      ${dpsPlacePicker()}
+      ${dpsPositionPicker()}
       ${cornersScreen('corners')}
       <dl class="lib-facts">
         <dt>Roster</dt><dd>The compact row\u2019s units (${COMPACT.row.size} px ${nameButton('portrait.round')}, the
           HP bar under it, ${nameButton('chip.status')} over the circle\u2019s foot, the key at its top left,
           ${nameButton('cursor.ring')} on the one out now) stacked with key 1 on top, ${COMPACT.stackGap} px apart:
-          ${COMPACT.row.size} x ${compactStackHeight()} px, ${COMPACT.columnLeft} px in and ${COMPACT.top} px down</dd>
+          ${COMPACT.row.size} x ${compactStackHeight()} px, ${COMPACT.columnLeft} px in and ${COMPACT.top} px down. An
+          empty slot leaves no gap, each circle keeping its key; a team of one shows no roster</dd>
+        <dt>Circle</dt><dd>The swap shade a clock wipe, the face coming back clockwise from 12 o\u2019clock; a
+          two-type Pokemon\u2019s stroke split, the first type\u2019s base on the left half and the second\u2019s on
+          the right (Bulbasaur, Gengar); the exhausted arrow as on today\u2019s roster (not drawn here); no hover
+          tooltip, since mouse aim will take the pointer (decision 2026-12-05-218-run-hud-slice-start)</dd>
         <dt>DPS panel</dt><dd>${nameButton('run.hud.runInfo')} as drawn today (the name and DPS line on top, the
           sparkline, the upgrades list growing down) at ${CORNERS.dpsScale * 100}% (${dpsWidth()} px wide), its
-          ${RUN_INFO.panel.opacity * 100}% opacity as today, at the picked place: Below Roster (its left edge on the
-          roster\u2019s, ${CORNERS.dpsGap} px under the last unit), Next to Roster (${CORNERS.dpsGap} px right of the
-          circles, level with key 1), Below Weather Notice (right-aligned ${CORNERS.dpsRight} px in, ${CORNERS.dpsGap}
+          ${RUN_INFO.panel.opacity * 100}% opacity as today, at the picked position: Below Roster (its left edge on
+          the roster\u2019s, ${CORNERS.dpsGap} px under the last unit, so it follows the team\u2019s size), Next to
+          Roster, the default (${CORNERS.dpsGap} px right of the circles, level with key 1), Below Weather Notice
+          (right-aligned ${CORNERS.dpsRight} px in, ${CORNERS.dpsGap}
           px under the weather card at its full height) or Centered Right (right-aligned, on the screen\u2019s middle
-          line)</dd>
-        <dt>Places stay put</dt><dd>Below Weather Notice holds its place when the weather card fades or no weather is
+          line). With no roster shown (a team of one), Below Roster and Next to Roster take the roster\u2019s
+          corner</dd>
+        <dt>Positions stay put</dt><dd>Below Weather Notice holds its place when the weather card fades or no weather is
           on, so the panel never jumps</dd>
-        <dt>Bags</dt><dd>${nameButton('run.hud.teamItems')}\u2019s two pockets, each with its four wells in one row,
-          stacked in the bottom right: the team items pocket in the corner (${TEAM_ITEMS.corner.right} px in,
+        <dt>Bags</dt><dd>${nameButton('run.hud.teamItems')}\u2019s two pockets, each with its bought wells in one row,
+          icons only (no names, no live trackers), stacked in the bottom right: the team items pocket in the corner
+          (${TEAM_ITEMS.corner.right} px in,
           ${TEAM_ITEMS.corner.bottom} px up), the berry pocket ${TEAM_ITEMS.bagGap} px above it</dd>
         <dt>Toasts</dt><dd>Bottom left, ${TOAST_BEHAVIOUR.edge} px in as on every screen, over nothing but the map:
           the bottom left corner holds no HUD piece. A long upgrades list grows the DPS panel down toward the
@@ -415,7 +433,7 @@ const RUN_ACTIVE_TABS = [
         <dt>Unchanged</dt><dd>${nameButton('run.hud.worldInfo')} top right and run.hud.playerActive.area bottom
           centre, at today\u2019s places</dd>
         <dt>Board copy</dt><dd>Only tools/library/mockups.js and mockups.css; the DPS panel is its own page\u2019s
-          drawing, scaled, drawn once per place with only the picked one shown</dd>
+          drawing, scaled, drawn once per position with only the picked one shown</dd>
       </dl></section>`,
   },
 ];

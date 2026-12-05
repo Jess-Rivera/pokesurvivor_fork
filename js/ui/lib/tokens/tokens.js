@@ -134,6 +134,10 @@ G.Tokens = (() => {
         ],
         ['pocketItems.base', '#C86890', 'The Team Items Pocket and the Items Bag (the Items pocket colours)'],
         ['pocketItems.dark', '#82445E', 'The Team Items Pocket and the Items Bag (the Items pocket colours), shade'],
+        // the board's color.pocketBerries (tools/library/colours-canon.js), first on the run HUD's berry pocket (#218)
+        ['pocketBerries.light', '#6EC188', 'The Berry Pocket (the Berries pocket colours), highlight'],
+        ['pocketBerries.base', '#20A048', 'The Berry Pocket (the Berries pocket colours)'],
+        ['pocketBerries.dark', '#15682F', 'The Berry Pocket (the Berries pocket colours), shade'],
       ],
     },
     {

@@ -16,6 +16,14 @@
   height: 100%;
   image-rendering: pixelated;
 }
+/* two types (decision 2026-12-05-218-run-hud-slice-start): the first type on the stroke's left half, the second on its
+   right half, a hard line between them and no blend; the face keeps its outline background inside the stroke */
+.portrait-round.is-split-rim {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-hud-outline), var(--color-hud-outline)) padding-box,
+    linear-gradient(to right, var(--portrait-rim) 50%, var(--portrait-rim-right) 50%) border-box;
+}
 /* fainted: darkly dimmed */
 .portrait-round::after {
   content: '';

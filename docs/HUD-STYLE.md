@@ -557,7 +557,31 @@ B2 art pixel, half the enemy bar's scale.
 
 ### Roster, berry bag and run items (#63)
 
-Jess set these on 2026-11-10 (the #63 plan review). Everything is drawn at 2 px per B2 art pixel.
+Since #218 (Jess, 2026-12-05; decisions 2026-12-04-126-run-hud-corners-layout and 2026-12-05-218-run-hud-slice-start)
+the roster is a column of compact circles in the top left and both bags sit in the bottom right, so the bottom left
+holds no HUD piece and the #209 toasts own it. Board: Full Screen Mockups, In Run - Active, "Trial: roster top left,
+DPS selectable".
+
+- `[Approved]` **Roster circles:** portrait.round at 48 px with a 4 px stroke in the first type's SV Base. A two-type
+  Pokemon's stroke is split: the first type's Base on the left half, the second's on the right half, a hard line
+  between them. Fainted: the face darkly dimmed and the dark outline stroke.
+- `[Approved]` **In each unit:** the slot's key over the circle's top left; a 48 x 6 HP bar under the circle (the HP
+  band's fill over its shade, in an outline, whole pixels, one pixel while alive); a benched Pokemon's status chip on the
+  circle's foot (one major status at a time, COMBAT-RULES); the exhausted arrow, as portrait.round draws it;
+  cursor.ring on the active one.
+- `[Approved]` **The circle's chip:** chip.status (G.Lib.Chip StatusChip), 40 x 17 at 1 px per art pixel, Silver 10:
+  today's capsule, fill over shade, glow and timer at half size, in today's status colours (Jess, 2026-12-05). The
+  other HUD chips stay 70 x 24 until their own slice.
+- `[Approved]` **Circles shown:** only filled slots, key 1 on top, stacked with no gap for an empty slot, each keeping
+  its own key, never reordered. A team of one shows no roster.
+- `[Approved]` **Not on the run screen:** names, held items and a hover tooltip. The pause menu shows the names and held
+  items; mouse aim will take the pointer.
+- `[Approved]` **Bags:** two pockets, each a panel.pixel in its pocket ramp (`color.rim.pocketItems`,
+  `color.rim.pocketBerries`) holding one 36 px well per bought slot in one row. A well holding an item takes the
+  pocket's Base as its ring and shows the item's icon at 1x. No names and no live trackers: the pause menu rework shows
+  them. The team items pocket sits in the corner, the berry pocket above it, both right-aligned.
+
+**The pause menu's team cards** keep the old roster row look (RosterCard, js/ui/hud-kit-hp-bars.js):
 
 - `[Approved]` **Roster rows: the B2 long box** (`b2-lower` Y15 to AA16). The rip's corners are copied pixel for pixel
   (8 rows each, with the bump rising above the top edge); the straight sides are cut down so a row is 32 art rows. Left
@@ -579,17 +603,9 @@ Jess set these on 2026-11-10 (the #63 plan review). Everything is drawn at 2 px 
 - `[Approved]` **Active row:** the B2 selection cursor, as the active move slot. **Fainted:** the portrait darkly dimmed
   (as the leader circles), the name at half opacity, an empty bar, and the rim in the panel greys (`#7f7f7f`, `#495151`,
   `#303030` as Light, Base, Dark).
-- `[Approved]` **Berry bag:** the #62 held item square at 40 px, no name (Jess, 2026-11-11, #90: names live in the pause menu tooltips), a tight 2x2 with half a square (20 px) between squares, only the purchased
-  slots; an empty slot is the square with a slate rim and no name.
-- `[Approved]` **Run items: the B2 item box** (`b2-lower` AD4 to AG5), 32 art rows: slanted ends (flat for 6 rows in the
-  middle, then one pixel in for every three rows out), corner bumps, the same rim order as the roster rows, in the Lv
-  yellow ramp (`#f3b200` Light, `#9a6110` Base, `#6d5000` corner shade). The white patch (`#e7e7e7`, its top and right
-  edges `#848484`) runs from the box's flat middle down to its bottom outline, and holds the item's icon at 1x.
-  - The item's name sits inside the box, in the band above the patch: top and left aligned (lined up with the patch,
-    clear of the slanted end), 20 px, running across the band and squeezed sideways when longer (Jess, 2026-11-11, #94).
-  - Right of the patch, from the patch's top down (16 px lines): the live tracker in the EXP blue when the item has one, otherwise its short description in
-    white, at most two lines with an ellipsis.
-  - Only unlocked slots show, slot 1 at the bottom. An empty slot shows the box with an empty patch and no name.
+
+Superseded by #218 on the run screen: the roster rows, the held item squares, the berry bag's 2x2 grid and the run
+item boxes (the B2 item box stays the Main Menu Inventory's team item slot, card.horizontal).
 
 ### Map panel and kills line (#65)
 
@@ -622,8 +638,13 @@ Jess set these on 2026-11-10 (the #65 plan review). Built, waiting for the feel 
 
 Jess set these on 2026-11-10 (the #66 plan review); the look below is the build's, approved after the feel test (#66 closed).
 
-- `[Approved]` **Name and contents:** the DPS-Upgrades panel (not "Active Slot"), top left: a header, the DPS sparkline,
-  a divider, then the list of the run's team upgrade cards. It grows down with its list.
+- `[Approved]` **Name and contents:** the DPS-Upgrades panel (not "Active Slot"): a header, the DPS sparkline, a
+  divider, then the list of the run's team upgrade cards. It grows down with its list.
+- `[Approved]` **Position (#218):** Settings > DPS Panel Position, right after the opacity slider: Below Roster, Next to
+  Roster (the default; an old or unknown value reads as it), Below Weather Notice or Centered Right. The panel is drawn
+  at 75% (decision 2026-12-05-218-run-hud-slice-start). Below Roster follows the last circle, so it moves with the
+  team's size; with no roster shown, Below Roster and Next to Roster take the roster's corner. Below Weather Notice
+  holds its place whether a weather card shows or not. Toasts draw over the panel where they meet.
 - `[Approved]` **Settings toggle:** "DPS Panel" (Yes / No) under Show FPS, default on (Jess, 2026-11-10). Off hides the
   panel only; the DPS record keeps running.
 - `[Approved]` **Opacity slider:** Settings > DPS Panel Opacity sets one opacity for the whole panel (box, text, graph
@@ -771,8 +792,8 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
 
 ### Roster (#63)
 
-- `[Approved]` **Swap cooldown:** a 60% `#101010` shade over the whole box of every living benched row, clipped to the
-  box's outline. Its right edge moves left as the cooldown runs out (Jess, 2026-11-10).
+- `[Approved]` **Swap cooldown (#218):** a 60% `#101010` clock wipe over every living benched circle. As the cooldown
+  runs out the face comes back clockwise from 12 o'clock, in whole 2% steps (Jess, 2026-12-05).
 - `[Approved]` **Benched chips:** the #62 chip motion (sliding glow, timer bar).
 
 ### Weather card (#65)
@@ -862,31 +883,36 @@ about as low as it goes before the coin meets the portrait ring.
 
 ### Roster, berry bag and run items (#63)
 
-Placed from the screen's bottom edge, as the character info panel: the roster and berries from the left edge, the run
-items from the right edge.
+Since #218: the roster placed from the screen's top left, the bags from its bottom right. The numbers live in
+js/ui/hud-roster-panel.js (CIRCLE), js/ui/hud-kit-items.js (POCKET) and js/ui/hud-bags-panel.js (POCKETS).
 
-`[Approved]` from the build (Jess, 2026-11-10: feel test good, #63 closed).
-
-| Element           | Wireframe (at 1080p)            | Built                                                                          |
-| ----------------- | ------------------------------- | ------------------------------------------------------------------------------ |
-| Roster row        | 206 x 40, x 16, 51 px apart     | 278 x 64 (139 x 32 art), x 16, 68 px apart; the lowest row 42 px up            |
-| Row width         | (none)                          | the widest species name in the HUD font (116 px, measured) and one chip        |
-| Portrait circle   | about 30 px                     | 44 px, 14 px in from the row's left edge                                       |
-| Name              | inside the row                  | 20 px, x 66 in the row, top 17                                                 |
-| HP bar            | (red line under the name)       | "HP" at 20 px from x 66; track 4 art rows at art row 21, art columns 45 to 131; fill 85 art pixels |
-| Held item square  | about 32 px, right of the row   | 48 px (24 art), 8 px right of the row, centred on it                           |
-| Berry bag         | 2x2, 40 px squares              | 40 px squares, columns 128 px apart, rows 72 px apart, 12 px above the roster  |
-| Run item box      | 142 x 48, 39 px from the right  | 280 x 64 (140 x 32 art), 24 px from the right, slot 1 42 px up                 |
-| Run item name     | inside the box                  | 20 px, inside the top band (art rows 4 to 12), x 12; slots 72 px apart (#94)   |
-| Run item patch    | (none)                          | 22 art wide, from art row 13 to the bottom outline; icon 32 px                 |
+| Element           | Built (#218)                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| Roster circle     | 48 px, 4 px stroke; x 16, the first at y 24, 68 px apart (circle, 4 px, bar, 10 px)           |
+| Key               | 20 px HUD text, 4 px left of and 6 px above the circle's top left                             |
+| HP bar            | 48 x 6, 4 px under the circle: a 4 px fill over a 2 px shade, a 1 px outline                  |
+| Status chip       | chip.status, 40 x 17, centred, its bottom 4 px below the circle's foot                        |
+| Team items pocket | 24 px from the right, 42 px up                                                                |
+| Berry pocket      | 24 px from the right, 12 px above the team items pocket                                       |
+| Pocket            | 36 px wells 6 px apart in one row, a 12 px rim and 4 px padding, each side rounded up to an even number of art pixels (196 x 68 for four) |
 
 ### DPS-Upgrades panel (#66)
 
-Placed from the top left corner. `[Approved]` from the build (Jess, 2026-11-10: feel test good, #66 closed).
+`[Approved]` from the build (Jess, 2026-11-10: feel test good, #66 closed). Since #218 it is drawn at 75% from its top
+left, at the DPS Panel Position (js/ui/hud-dps-panel.js LAYOUT and POSITIONS):
+
+| Position             | The panel's top left                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| Below Roster         | the roster's left edge, 16 px under the last circle's HP bar                                |
+| Next to Roster       | 16 px right of the circles, level with key 1 (x 80, y 24)                                   |
+| Below Weather Notice | right-aligned 24 px in, 16 px under the weather card's full height (y 322)                  |
+| Centered Right       | right-aligned 24 px in, its top 138 px above the screen's middle line (y 402 at 1080p)      |
+
+The sizes below are the panel's own, before the 75% scale.
 
 | Element         | Wireframe (at 1080p)       | Built                                                       |
 | --------------- | -------------------------- | ----------------------------------------------------------- |
-| Panel           | 325 px wide, x 14, y 12    | 320 px wide, x 16, y 16, 12 px padding, 10 px between parts |
+| Panel           | 325 px wide, x 14, y 12    | 320 px wide, 12 px padding, 10 px between parts (#218: placed above) |
 | Header          | "Active Slot[DPS]", 30 px  | 24 px tall: name 16 px, number 24 px, "DPS" 14 px (Michroma) |
 | Sparkline strip | 278 x 44                   | 296 x 44 (a 292 x 40 canvas inside the 2 px outline)        |
 | List rows       | 42 px apart                | 14 px Michroma, 24 px apart                                 |

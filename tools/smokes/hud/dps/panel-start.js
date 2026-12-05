@@ -1,14 +1,13 @@
-// The DPS-Upgrades panel at a run's start (#66, HUD-STYLE "DPS-Upgrades panel"): 16 px in from the top left, 320 px
-// wide; the header names the active Pokemon (Squirtle) at 0 DPS; no divider and no card list before a card is picked;
-// the name, number and unit use HudModule, the Michroma file (a "module", Jess 2026-11-10).
+// The DPS-Upgrades panel at a run's start (#66, #218, HUD-STYLE "DPS-Upgrades panel"): a fresh settings store puts it
+// Next to Roster (the panel's gap right of the circles, level with key 1) at its own width and scale
+// (G.HudDpsPanel.LAYOUT); the header names the active Pokemon (Squirtle) at 0 DPS; no divider and no card list before
+// a card is picked; the name, number and unit use HudModule, the Michroma file (a "module", Jess 2026-11-10).
 'use strict';
 const fs = require('fs'),
   path = require('path');
-const { HUD_VIEWPORT, startDpsRun, readDpsPanel } = require('../../lib/hud.js');
+const { HUD_VIEWPORT, startDpsRun, readDpsPanel, readRoster } = require('../../lib/hud.js');
 const { expectState } = require('../../lib/expect.js');
 
-const CORNER_GAP = 16,
-  PANEL_WIDTH = 320;
 const hudCss = path.join(__dirname, '..', '..', '..', '..', 'css', 'hud-overlay.css');
 
 module.exports = {
@@ -16,6 +15,8 @@ module.exports = {
   async run(page) {
     await startDpsRun(page);
     const panel = await readDpsPanel(page);
+    const [keyOne] = (await readRoster(page)).circles;
+    const layout = await page.evaluate(() => G.HudDpsPanel.LAYOUT);
     expectState(
       {
         box: [panel.left, panel.top, panel.width],
@@ -27,7 +28,7 @@ module.exports = {
         hudModuleIsMichroma: /font-family: 'HudModule';[^}]*Michroma-Regular.ttf/.test(fs.readFileSync(hudCss, 'utf8')),
       },
       {
-        box: [CORNER_GAP, CORNER_GAP, PANEL_WIDTH],
+        box: [keyOne.left + keyOne.size + layout.gap, keyOne.top, Math.round(layout.width * layout.scale)],
         name: 'Squirtle',
         number: '0',
         divider: false,

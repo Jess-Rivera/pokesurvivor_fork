@@ -8,10 +8,11 @@
 G.HudKitItems = (() => {
   const coreKit = G.HudKit,
     square = G.Lib && G.Lib.Square, // the item squares are the UI library's square.item and grid.item (155c-2)
-    panel = G.Lib && G.Lib.Panel, // the run item box is its card.horizontal; the ball belt its panel.pixel
+    panel = G.Lib && G.Lib.Panel, // the run item box is its card.horizontal; the belt and the pocket its panel.pixel
     pixels = G.Lib && G.Lib.Pixels, // the ball belt's body is its Unified slot grid
+    well = G.Lib && G.Lib.Well, // the pocket's slots
     tooltipLayer = G.Lib && G.Lib.TooltipLayer; // every tooltip (#102)
-  if (!coreKit.ready || ![square, panel, pixels, tooltipLayer].every((piece) => piece && piece.ready))
+  if (!coreKit.ready || ![square, panel, pixels, well, tooltipLayer].every((piece) => piece && piece.ready))
     return { ready: false };
   const { html, hooks: preactHooks } = coreKit;
   const { showTooltip, hideTooltip, leaveTooltip, tooltipHandlers } = tooltipLayer;
@@ -294,6 +295,58 @@ G.HudKitItems = (() => {
       style=${{ left: BALL_BELT.ballAt + 'px', top: BALL_BELT.ballAt + 'px' }}
     />`;
 
+  // ---------- the bag pocket (run.hud.teamItems) ----------
+  // Decisions 2026-11-20-155-team-items-and-berries-stacked-pixel-pockets-lower-right and
+  // 2026-12-05-218-run-hud-slice-start.
+  // A panel.pixel in the pocket's ramp holding one 36 px well per bought slot in one row, 6 px apart, inside a 12 px
+  // rim and 4 px of padding (the board's TEAM_SLOT.berries); each side rounded up to an even number of art pixels.
+  // A well holding an item takes the pocket's base as its ring and shows the 32 px icon at 1x; no names.
+  const POCKET = Object.freeze({ well: 36, gap: 6, rim: 12, padding: 4, icon: 32 });
+  const evenArtPixels = (px) => {
+    const artPixel = panel.PIXEL_PANEL.artPixel;
+    return 2 * Math.ceil(Math.ceil(px / artPixel) / 2) * artPixel;
+  };
+  /** A pocket's size in px for count wells in one row, and where the first well sits inside it. */
+  function pocketSize(count) {
+    const inside = 2 * (POCKET.rim + POCKET.padding),
+      contentWidth = count * POCKET.well + Math.max(0, count - 1) * POCKET.gap,
+      width = evenArtPixels(contentWidth + inside),
+      height = evenArtPixels(POCKET.well + inside);
+    return { width, height, wellLeft: (width - contentWidth) / 2, wellTop: (height - POCKET.well) / 2 };
+  }
+  /**
+   * One pocket: slots [{ key, icon }] (icon null for an empty bought slot) in a row, rimmed in rim (a ramp); className
+   * adds the screen's class, style places it.
+   */
+  function Pocket({ slots, rim, className, style }) {
+    const size = pocketSize(slots.length),
+      iconAt = (POCKET.well - POCKET.icon) / 2;
+    return html`<div
+      class=${'hud-pocket' + (className ? ' ' + className : '')}
+      style=${{ ...style, width: size.width + 'px', height: size.height + 'px' }}
+    >
+      <${panel.PixelPanel} left=${0} top=${0} width=${size.width} height=${size.height} rim=${rim}>
+        ${slots.map(
+          (slot, index) => html`<div
+            key=${slot.key}
+            class="hud-pocket-well"
+            style=${{ left: size.wellLeft + index * (POCKET.well + POCKET.gap) + 'px', top: size.wellTop + 'px' }}
+          >
+            <${well.Well} size=${POCKET.well} ring=${slot.icon ? rim.base : null}>
+              ${
+                slot.icon
+                  ? html`<div style=${{ left: iconAt + 'px', top: iconAt + 'px' }}>
+                      <${IconCanvas} icon=${slot.icon} size=${POCKET.icon} className="hud-item-icon" />
+                    </div>`
+                  : null
+              }
+            </${well.Well}>
+          </div>`
+        )}
+      </${panel.PixelPanel}>
+    </div>`;
+  }
+
   return {
     ready: true,
     RunItemBox,
@@ -305,6 +358,8 @@ G.HudKitItems = (() => {
     IconCanvas,
     ItemSquare,
     ItemGrid,
+    Pocket,
+    pocketSize,
     ScrollBox,
     SearchBar,
     showTooltip,

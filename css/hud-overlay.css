@@ -380,17 +380,45 @@
   transform-origin: 100% 100%;
 }
 
-/* ---------- team roster, held items and berry bag (#63): pieces placed from the screen's bottom left ---------- */
+/* ---------- team roster (#63, #218): compact circles from the screen's top left (hud-roster-panel.js) ---------- */
 .hud-roster {
   position: fixed;
   left: 0;
-  bottom: 0;
+  top: 0;
   width: 0;
   height: 0;
 }
-.hud-roster > * {
+.hud-roster > *,
+.hud-roster-circle > *,
+.hud-roster-face-host > * {
   position: absolute;
 }
+.hud-roster-face-host,
+.hud-roster-face-host > .portrait-round,
+.hud-roster-bar {
+  left: 0;
+  top: 0;
+}
+/* the swap cooldown: a clock wipe over the circle, the face coming back clockwise from 12 o'clock (--shade-from) */
+.hud-roster-shade {
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 var(--shade-from), rgba(16, 16, 16, 0.6) var(--shade-from) 360deg);
+}
+.hud-roster-face-host > .cursor-ring {
+  z-index: 4;
+}
+/* a benched Pokemon's status chip, centred on the circle's foot (its top is the chip's bottom) */
+.hud-roster-chip {
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -100%);
+}
+.hud-roster-circle > .hud-roster-key {
+  z-index: 6;
+}
+/* the pause menu's team cards reuse the roster card (RosterCard, hud-kit-hp-bars.js) */
 .hud-roster-row > * {
   position: absolute;
 }
@@ -405,45 +433,28 @@
 .hud-roster-row.is-fainted .hud-roster-name {
   opacity: 0.5;
 }
-.hud-roster-chips {
-  display: flex;
-  justify-content: flex-end;
-}
-.hud-roster-cooldown {
-  /* the swap cooldown: a dark shade over the whole box, its right edge moving left as the cooldown runs out */
-  inset: 0;
-}
-.hud-roster-cooldown > div {
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 16, 16, 0.6);
-  transform-origin: 0 0;
-}
 .hud-roster-key {
   left: -2px;
   top: 0;
-}
-.hud-roster-held,
-.hud-berry-bag {
-  position: absolute;
 }
 
 /* the tight 2x2 item grid (.hud-item-grid, grid.item; #90): js/ui/lib/primitives/square/square.css (#155 155c-2) */
 
 /* the page's one tooltip layer and the tooltip: js/ui/lib/primitives/tooltip/tooltip.css (#102) */
 
-/* ---------- run items (#63): pieces placed from the screen's bottom right ---------- */
-.hud-run-items {
+/* ---------- the bags (#63, #218): two pockets placed from the screen's bottom right (hud-bags-panel.js) ---------- */
+.hud-bags {
   position: fixed;
   right: 0;
   bottom: 0;
   width: 0;
   height: 0;
 }
-.hud-run-items > * {
+.hud-bags > *,
+.hud-pocket > .pm-box,
+.hud-pocket-well {
   position: absolute;
 }
-/* the box itself (.hud-run-item, card.horizontal): js/ui/lib/primitives/panel/panel.css (#155 155c-2) */
 
 /* level-up confetti (js/ui/confetti.js): its own layer above the screens (.scr is 20), never catching the pointer */
 .confetti-layer {
@@ -556,13 +567,12 @@
   }
 }
 
-/* ---------- DPS-Upgrades panel, top left (#66) ----------
+/* ---------- DPS-Upgrades panel, at the DPS Panel Position (#66, #218) ----------
    Panel body at about 50% (the wireframe's "~50% transparent"), a Slate rim with 4 px stepped corners; it grows down with
    its list. HUD-STYLE "DPS-Upgrades panel". */
 .hud-dps {
-  position: fixed;
-  top: 16px;
-  left: 16px;
+  position: fixed; /* its place and its 75% scale come inline from hud-dps-panel.js (the DPS Panel Position setting) */
+  transform-origin: 0 0;
   width: 320px;
   box-sizing: border-box;
   padding: 12px;

@@ -41,6 +41,17 @@ G.Lib.PortraitStories = (() => {
         title: 'Exhausted: 80% fatigue or more (the down arrow, lower left)',
         props: { ...PIKACHU, exhausted: true },
       },
+      {
+        id: 'two-types',
+        title: 'Two types: the stroke split, the first type left and the second right (Bulbasaur)',
+        props: {
+          ...PIKACHU,
+          src: '../../assets/pokemon/1/Portrait.png',
+          dex: 1,
+          rim: G.Tokens.color('color.type.grass.base'),
+          rimRight: G.Tokens.color('color.type.poison.base'),
+        },
+      },
     ],
     props: [
       { name: 'size', values: 'px across', does: "Its size: 116 with the ring, 48, 44; or the screen's CSS sizes it" },
@@ -53,6 +64,11 @@ G.Lib.PortraitStories = (() => {
         name: 'rim',
         values: 'a colour (the outline by default)',
         does: "The stroke's colour: a type colour when active, the light grey of the catch and TMs faces",
+      },
+      {
+        name: 'rimRight',
+        values: 'a colour, or none',
+        does: "A two-type Pokemon's second type: the stroke's right half (the run HUD roster); a state ignores it",
       },
       {
         name: 'ring',

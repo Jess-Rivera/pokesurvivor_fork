@@ -30,19 +30,22 @@ const PORTRAIT_SIZES = [
   { id: 'roster', size: 44, stroke: 2, label: '44 px', places: ['run.hud.teamSlot.face', 'pause.team.face'] },
 ];
 /** One face: the circle, its stroke in the state's colour, the picture, the shimmer when selected, the veil fainted. */
-function portraitFace({ size, stroke, sample, rim, selected, fainted }) {
+// rimRight: a two-type Pokemon's second type, the stroke's right half (decision 2026-12-05-218-run-hud-slice-start)
+function portraitFace({ size, stroke, sample, rim, rimRight, selected, fainted }) {
+  const splitRim = !!rimRight && !selected;
   const style = [
     ['width', size + 'px'],
     ['height', size + 'px'],
     ['--portrait-stroke', stroke + 'px'],
     ['--portrait-rim', selected ? PORTRAIT_COLOURS.selected : rim || PORTRAIT_COLOURS.outline],
+    ...(splitRim ? [['--portrait-rim-right', rimRight]] : []),
     ['--portrait-back', PORTRAIT_COLOURS.outline],
     ['--portrait-shimmer', PORTRAIT_COLOURS.shimmer],
     ['--portrait-dim', fainted ? PORTRAIT_COLOURS.faintedDim : 0],
   ]
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
-  return `<div class="lib-portrait${selected ? ' is-selected' : ''}" style="${style}">
+  return `<div class="lib-portrait${selected ? ' is-selected' : ''}${splitRim ? ' is-split-rim' : ''}" style="${style}">
     <img src="${esc(sample.src)}" alt="" /></div>`;
 }
 /** The ringed face: a 2 px ink outline, the band filled clockwise to fraction, then the face inside. ring sets the

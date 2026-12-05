@@ -1,6 +1,6 @@
-/* ============ hud-dps-panel.js: the DPS-Upgrades panel (top left) (#66, on the HTML HUD) ============
- * A panel of js/ui/hud-overlay.js (the core and its kit). Layout: the wireframe's top left
- * (assets/excalidraw/run_screen_mockup.png). Look and numbers: docs/HUD-STYLE.md "DPS-Upgrades panel".
+/* ============ hud-dps-panel.js: the DPS-Upgrades panel (#66, #218, on the HTML HUD) ============
+ * A panel of js/ui/hud-overlay.js (the core and its kit). Place: below (#218). Look and numbers: docs/HUD-STYLE.md
+ * "DPS-Upgrades panel".
  *
  * Header: the active Pokemon's name, and the team's damage per second over the last 5 s (G.DpsHistory.averageDps).
  * Sparkline: one continuous team line, one point per second, the last 30 s, newest at the right edge. Each point is
@@ -13,6 +13,11 @@
  * Font: Michroma for everything in the panel, not the pixel HUD font: the panel is a "module", not part of the game
  * world (Jess, 2026-11-10). Hidden by the Settings toggle showDpsPanel (default on); the whole panel takes the
  * dpsPanelOpacity slider (default 60%).
+ *
+ * Place (#218, decisions 2026-12-04-126-run-hud-corners-layout and 2026-12-05-218-run-hud-slice-start): drawn at 75%
+ * from its top left, at the position the dpsPanelPosition setting names (POSITIONS). Below Roster and Next to Roster
+ * follow the roster column (G.HudRosterPanel.layout) and take its corner when no roster shows; Below Weather Notice
+ * sits under the weather card's full height (G.HudMapPanel.WEATHER_CARD_BOTTOM) whether a card shows or not.
  *
  * Read only: the record and the cards are read once per frame and the page only changes when a second finishes, the
  * active Pokemon changes or a card is picked. The timed buff and status chips are not here (#76).
@@ -29,12 +34,28 @@ G.HudDpsPanel = (() => {
     SWAP_TICK = 'rgba(255, 255, 255, 0.35)',
     DEFAULT_OPACITY = 0.6, // Settings > DPS Panel Opacity (Jess, 2026-11-10): the whole panel, 20% to 100%
     MIN_OPACITY = 0.2;
+  // the board's CORNERS: the panel's width (css/hud-overlay.css .hud-dps) at 75%, 16 px from the piece it sits by,
+  // 24 px from the screen's right edge; Centered Right puts its top this far above the screen's middle line (the
+  // board's 400 px crop at 75% centred, less the panel's own 16 px inset in it)
+  const LAYOUT = Object.freeze({ width: 320, scale: 0.75, gap: 16, right: 24, centredRise: 138 });
+  const scaledWidth = LAYOUT.width * LAYOUT.scale,
+    rightAligned = () => innerWidth - LAYOUT.right - scaledWidth;
+  /** Each position's top left in px, given the roster column (G.HudRosterPanel.layout). */
+  const POSITIONS = Object.freeze({
+    BelowRoster: (roster) =>
+      roster.shown ? { left: roster.left, top: roster.bottom + LAYOUT.gap } : { left: roster.left, top: roster.top },
+    NextToRoster: (roster) =>
+      roster.shown ? { left: roster.right + LAYOUT.gap, top: roster.top } : { left: roster.left, top: roster.top },
+    BelowWeatherNotice: () => ({ left: rightAligned(), top: G.HudMapPanel.WEATHER_CARD_BOTTOM + LAYOUT.gap }),
+    CenteredRight: () => ({ left: rightAligned(), top: innerHeight / 2 - LAYOUT.centredRise }),
+  });
 
   // ---------- state the page shows (signals) ----------
   const visible = signal(false),
     activeName = signal(''),
     dpsText = signal('0'),
     panelOpacity = signal(DEFAULT_OPACITY),
+    panelPlace = signal({ left: 0, top: 0 }),
     spark = signal({ teamDamage: [], outSlot: [], slotColours: [] }),
     cards = signal([]);
 
@@ -54,7 +75,16 @@ G.HudDpsPanel = (() => {
   function DpsPanel() {
     if (!visible.value) return null;
     const list = cards.value;
-    return html`<div class="hud-dps" style=${{ opacity: panelOpacity.value }}>
+    const place = panelPlace.value;
+    return html`<div
+      class="hud-dps"
+      style=${{
+        left: place.left + 'px',
+        top: place.top + 'px',
+        transform: `scale(${LAYOUT.scale})`,
+        opacity: panelOpacity.value,
+      }}
+    >
       <div class="hud-dps-header">
         <div class="hud-dps-name">${activeName.value}</div>
         <div class="hud-dps-rate">
@@ -153,6 +183,14 @@ G.HudDpsPanel = (() => {
     }));
   }
 
+  /** The panel's place from the position setting (an unknown value reads as the default) and the roster column. */
+  function readPlace() {
+    const placeOf = POSITIONS[G.Settings.get('dpsPanelPosition')] || POSITIONS[G.Settings.DEF.dpsPanelPosition],
+      next = placeOf(G.HudRosterPanel.layout()),
+      shown = panelPlace.value;
+    if (next.left !== shown.left || next.top !== shown.top) panelPlace.value = next;
+  }
+
   function sync(showing) {
     // the Settings toggle (default on) hides only the panel; the record keeps running for later screens
     const player = showing && G.Settings.get('showDpsPanel') !== false && G.Game.player;
@@ -160,6 +198,7 @@ G.HudDpsPanel = (() => {
     if (!player) return;
     const opacitySetting = +G.Settings.get('dpsPanelOpacity');
     panelOpacity.value = opacitySetting > 0 ? Math.min(1, Math.max(MIN_OPACITY, opacitySetting)) : DEFAULT_OPACITY;
+    readPlace();
     const history = player.team && player.team.dpsHistory;
     if (history !== lastHistory) {
       // a new run: read everything fresh
@@ -181,5 +220,5 @@ G.HudDpsPanel = (() => {
   }
 
   overlay.addPanel({ id: 'dps', View: DpsPanel, sync });
-  return { ready: true, SPARK_SECONDS };
+  return { ready: true, SPARK_SECONDS, LAYOUT, POSITION_IDS: Object.keys(POSITIONS) };
 })();

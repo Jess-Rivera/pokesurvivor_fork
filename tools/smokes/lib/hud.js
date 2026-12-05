@@ -1,6 +1,7 @@
 // tools/smokes/lib/hud.js: steps the HTML HUD tests share (#213, from smoke-hud-overlay.js; docs/HUD-STYLE.md). The HUD
-// has fixed pixel sizes measured at 1080p, so every HUD test runs in a 1920 x 1080 window (HUD_VIEWPORT) and its
-// expected numbers are hand-copied from HUD-STYLE, never read back from the overlay code.
+// has fixed pixel sizes measured at 1080p, so every HUD test runs in a 1920 x 1080 window (HUD_VIEWPORT). The older
+// panels' expected numbers are hand-copied from HUD-STYLE; the roster, the bags and the DPS panel's place read their
+// panel's own layout tables (#218, decision 2026-12-02-213-the-retune-test).
 'use strict';
 const { startTestRun, waitUntil } = require('./setup.js');
 
@@ -236,7 +237,7 @@ function readPlayerPanel(page) {
 const chipLabels = (chips) => chips.map((chip) => chip.label).join(' ');
 
 /** Starts a run for the roster (#63): Squirtle, Pikachu, slot 3 left empty, Bulbasaur, Charmander; 3 berry slots and 2
- *  run item slots bought; no wild spawns, and no member can be hurt. Resolves once the four rows show. */
+ *  run item slots bought; no wild spawns, and no member can be hurt. Resolves once the four circles show. */
 async function startRosterRun(page) {
   await page.evaluate(() => {
     const save = G.DB.save;
@@ -252,43 +253,58 @@ async function startRosterRun(page) {
     G.EnemyMgr.clear();
     for (const member of G.Game.roster) member.invuln = 1e9;
   });
-  await waitUntil(page, () => document.querySelectorAll('.hud-roster-row:not(.pm-team-card)').length === 4);
+  await waitUntil(page, () => document.querySelectorAll('.hud-roster-circle').length === 4);
 }
 
-/** The roster rows (the run screen's only: the pause menu's team cards reuse the row, #89), their held item squares,
- *  the berry bag and the run item column. */
+/** The roster circles (#218: the run screen's top left; the pause menu's team cards are another piece) and the two
+ *  bags' pockets (null when a pocket is not drawn). A circle's place is its face's box; bottom is its HP bar's. */
 function readRoster(page) {
   return page.evaluate(() => {
-    const rows = [...document.querySelectorAll('.hud-roster-row:not(.pm-team-card)')].map((row) => {
-      const rect = row.getBoundingClientRect();
+    const circles = [...document.querySelectorAll('.hud-roster-circle')].map((circle) => {
+      const face = circle.querySelector('.hud-roster-face'),
+        faceBox = face.getBoundingClientRect(),
+        faceStyle = getComputedStyle(face),
+        shade = circle.querySelector('.hud-roster-shade');
       return {
-        key: row.querySelector('.hud-roster-key').textContent.trim(),
-        left: rect.left,
-        top: rect.top,
-        width: rect.width,
-        height: rect.height,
-        cursors: row.querySelectorAll('.hud-cursor').length,
-        chips: [...row.querySelectorAll('.hud-chip')].map((chip) => chip.textContent.trim()),
-        cooldown: !!row.querySelector('.hud-roster-cooldown'),
-        fainted: row.classList.contains('is-fainted'),
+        key: circle.querySelector('.hud-roster-key').textContent.trim(),
+        dex: +face.querySelector('img').dataset.dex,
+        left: faceBox.left,
+        top: faceBox.top,
+        size: faceBox.width,
+        bottom: circle.getBoundingClientRect().bottom,
+        rings: circle.querySelectorAll('.cursor-ring').length,
+        chips: [...circle.querySelectorAll('.chip-status')].map((chip) => chip.textContent.trim()),
+        chipSizes: [...circle.querySelectorAll('.chip-status')].map((chip) => {
+          const box = chip.getBoundingClientRect();
+          return [box.width, box.height];
+        }),
+        shade: shade ? +shade.dataset.shade : 0,
+        shadeFrom: shade ? shade.style.getPropertyValue('--shade-from') : null,
+        fainted: circle.classList.contains('is-fainted'),
+        exhausted: !!face.querySelector('.portrait-exhausted'),
+        splitRim: face.classList.contains('is-split-rim'),
+        rims: ['--portrait-rim', '--portrait-rim-right'].map((name) =>
+          faceStyle.getPropertyValue(name).trim().toLowerCase()
+        ),
       };
     });
-    const runBox = (box) => {
-      const rect = box.getBoundingClientRect();
-      return { right: rect.right, bottom: rect.bottom, width: rect.width };
+    const pocket = (kind) => {
+      const element = document.querySelector('.hud-pocket.is-' + kind);
+      if (!element) return null;
+      const box = element.getBoundingClientRect(),
+        wells = [...element.querySelectorAll('.hud-pocket-well')];
+      return {
+        right: box.right,
+        top: box.top,
+        bottom: box.bottom,
+        wells: wells.length,
+        filled: element.querySelectorAll('.well.is-holding').length,
+        icons: element.querySelectorAll('canvas').length,
+        rows: new Set(wells.map((well) => Math.round(well.getBoundingClientRect().top))).size,
+        text: element.textContent.trim(),
+      };
     };
-    return {
-      rows,
-      held: [...document.querySelectorAll('.hud-roster-held')].map((square) => {
-        const rect = square.getBoundingClientRect();
-        return { left: rect.left, width: rect.width };
-      }),
-      berries: document.querySelectorAll('.hud-berry-bag .hud-grid-slot').length,
-      berriesFilled: document.querySelectorAll('.hud-berry-bag .hud-grid-slot.is-filled').length,
-      runBoxes: [...document.querySelectorAll('.hud-run-item')].map(runBox),
-      runNames: [...document.querySelectorAll('.hud-run-name')].map((name) => name.textContent.trim()),
-      runIcons: document.querySelectorAll('.hud-run-icon canvas').length,
-    };
+    return { circles, items: pocket('items'), berries: pocket('berries') };
   });
 }
 

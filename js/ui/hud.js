@@ -8,10 +8,10 @@ G.HUD = (() => {
   // Silver, run timer) is on the HTML overlay (js/ui/hud-player-panel.js). Set each frame in draw(); while false (the
   // overlay's libraries failed to load) the canvas keeps drawing its old pieces.
   let overlayDrawsPlayer = false;
-  // #63: the team roster, held items and berry bag (js/ui/hud-roster-panel.js) and the run item column
-  // (js/ui/hud-run-items-panel.js) are on the overlay too; the same fallback applies.
+  // #63, #218: the team roster (js/ui/hud-roster-panel.js) and the two bags (js/ui/hud-bags-panel.js) are on the
+  // overlay too; the same fallback applies.
   let overlayDrawsRoster = false,
-    overlayDrawsRunItems = false;
+    overlayDrawsBags = false;
   // #65: World Level, Region, Map, the weather card (top right) and the kills line (top centre) are on the overlay
   // (js/ui/hud-map-panel.js); the old biome, kills and coins line, ENEMY LV and the weather chip are the fallback only.
   let overlayDrawsMap = false;
@@ -692,7 +692,7 @@ G.HUD = (() => {
 
     overlayDrawsPlayer = !!(G.HudPlayerPanel && G.HudPlayerPanel.ready);
     overlayDrawsRoster = !!(G.HudRosterPanel && G.HudRosterPanel.ready);
-    overlayDrawsRunItems = !!(G.HudRunItemsPanel && G.HudRunItemsPanel.ready);
+    overlayDrawsBags = !!(G.HudBagsPanel && G.HudBagsPanel.ready);
     overlayDrawsMap = !!(G.HudMapPanel && G.HudMapPanel.ready);
 
     // ---------- barra de experiencia (borde superior; #62: the overlay's portrait ring replaces it) ----------
@@ -1188,7 +1188,7 @@ G.HUD = (() => {
 
     // ---------- run items (team-wide): a 1-wide column, bottom-right, mirroring the team column. ONLY unlocked slots are drawn
     // (G.Items.runSlots: 1 by default, up to 4). Slot 1 sits at the bottom and each unlocked slot stacks above it. ----------
-    if (!overlayDrawsRunItems) {
+    if (!overlayDrawsBags) {
       const nSlots = G.Items.runSlots(G.DB.save),
         GAPR = 10,
         list = pl.runItems || [];
