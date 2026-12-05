@@ -121,6 +121,13 @@ The end-of-region choice that goes back to the main menu with the completion bon
 
 Rule: BOSS-REWORK.md section 4a
 
+**TR Shop**:
+The in-run shop building that sells TRs for Silver. A TR stays with the Pokemon for that run only. The other in-run shop building is the Move Trainer.
+
+_Avoid_: TM Mart, TR Mart
+
+Rule: decision 2026-12-05-228-tr-shop-name
+
 ### Combat entities
 
 **Player entity**:
