@@ -3,7 +3,7 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-<!-- Adapted from mattpocock/skills (landing-skills/grilling, the untouched original). Local changes: the round
+<!-- Adapted from mattpocock/skills (upstream grilling, the untouched original). Local changes: the round
 format block is replaced by a pointer, and the "This repo" section at the end overrides the rest where they differ. -->
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.

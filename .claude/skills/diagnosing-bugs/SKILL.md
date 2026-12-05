@@ -4,7 +4,7 @@ description: 'Diagnosis loop for hard bugs and performance regressions: build a 
 disable-model-invocation: true
 ---
 
-<!-- Adapted from mattpocock/skills (landing-skills/diagnosing-bugs, the untouched original). Changes: loop options
+<!-- Adapted from mattpocock/skills (upstream diagnosing-bugs, the untouched original). Changes: loop options
 rewritten for this repo's harnesses, edit-boundary and cleanup rules added, HITL script and openai.yaml dropped,
 user-invoked only. -->
 

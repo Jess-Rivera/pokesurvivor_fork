@@ -4,7 +4,7 @@ description: Move GitHub issues through a state machine (needs-triage, needs-inf
 disable-model-invocation: true
 ---
 
-<!-- Adapted from mattpocock/skills (landing-skills/triage, the untouched original). Changes: labels and board mapped
+<!-- Adapted from mattpocock/skills (upstream triage, the untouched original). Changes: labels and board mapped
 to this repo, PR handling and the setup-skill dependency removed, domain-modeling step removed, out-of-scope moved to
 docs/out-of-scope/, disclaimer dropped. Hook and permission rules: CLAUDE.md "Git and GitHub". -->
 

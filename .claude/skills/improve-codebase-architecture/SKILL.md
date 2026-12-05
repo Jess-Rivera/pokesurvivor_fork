@@ -4,7 +4,7 @@ description: Scan one area of the game code for deepening opportunities (shallow
 disable-model-invocation: true
 ---
 
-<!-- Adapted from mattpocock/skills (landing-skills/improve-codebase-architecture, the untouched original) on
+<!-- Adapted from mattpocock/skills (upstream improve-codebase-architecture, the untouched original) on
 2026-12-01 for #28. Changes: the codebase-design vocabulary points at GLOSSARY.md "Design language" and
 docs/TEST-FIRST.md instead of a second skill; the temp-dir HTML report (Tailwind and Mermaid by CDN) becomes Markdown
 with Mermaid in docs/AI Outputs/Issue-129/ (CLAUDE.md "Output format"); ADRs are docs/decisions/ files; the

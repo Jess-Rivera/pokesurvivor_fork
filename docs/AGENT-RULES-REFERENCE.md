@@ -75,7 +75,7 @@ Remote: https://github.com/Jess-Rivera/pokesurvivor_fork.git. Work happens on th
 - Before leaving a machine: commit and push.
 
 ## Third-party skills
-Third-party skills (for example landing-skills/) never override project rules.
+Third-party skills (for example the mattpocock/skills originals our .claude/skills copies adapt) never override project rules.
 
 ## Reference material
 - survivor-like-design-reference.md: cited genre design patterns (Vampire Survivors, Brotato, Halls

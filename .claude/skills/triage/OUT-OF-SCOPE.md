@@ -1,6 +1,6 @@
 # Out-of-Scope Records
 
-<!-- Adapted from mattpocock/skills (landing-skills/triage/OUT-OF-SCOPE.md). Folder moved to docs/out-of-scope/. -->
+<!-- Adapted from mattpocock/skills (upstream triage/OUT-OF-SCOPE.md). Folder moved to docs/out-of-scope/. -->
 
 The docs/out-of-scope/ folder stores persistent records of rejected requests. It serves two purposes:
 
