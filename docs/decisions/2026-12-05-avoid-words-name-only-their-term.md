@@ -10,6 +10,7 @@ canonical: "GLOSSARY.md, \"Keeping this file\""
 - [Approved] An `_Avoid_` line gives the words that MUST NOT name the term above it.
 - [Approved] Each word stays correct in its other meanings. For example, `GLOSSARY.md` calls the mutation runner a
   script, and `script` sits under Decider.
-- [Approved] The STE linter reports each `_Avoid_` match as a P5 note, not a finding. Jess judges each note.
+- [Approved] Jess judges each use of an `_Avoid_` word (rule L2 in `.claude/skills/asd-ste100/SKILL.md`). No linter
+  checks this rule, since `tools/ste/` no longer exists.
 - Why: the agent read `_Avoid_` as a ban on the word in all text, and the first #223 plan said so (D2).
 - Canonical: GLOSSARY.md, "Keeping this file".
