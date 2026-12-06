@@ -4,19 +4,16 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 
 ## START HERE
-#228 is open on `feature/228-run-shops`. Jess approved the 3 board pages on 2026-12-06. The #228 body holds the spec.
-Decisions 2026-12-05-228-shop-refusals-and-key-overlays and 2026-12-06-228-shop-steps-and-learn-status hold the rules.
-1. Next step: the end-goal smokes (#228 "Done when" item 6). Each smoke MUST fail on the current code (R2).
-   - The item 6 table does not test the new flow. The new flow has the two steps, the TR price for each Pokemon,
-     the learn status icons and the anchored red refusals. Ask Jess which smokes to add for them.
-2. Then the build plan (prose, no code), then the build.
-   - `shops.js:reroll` changes: with no Pokemon chosen, the Move Trainer rerolls the offers of each Pokemon.
-   - The status icons are in `assets/icons/learn-status/` (`tools/make_learn_status_icons.py`).
+#228 is open on `feature/228-run-shops`. Jess approved the build plan on 2026-12-06. A new session does the build.
+- Plan: `docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md`. Its check: `228 - Run Shops Build Plan Check.md`.
+- Rulings: decision 2026-12-06-228-shop-step-rules-from-the-build-plan. The plan holds A1 to A7 (Jess agreed).
+1. Part 0 first: the 9 end-goal smokes. Each smoke MUST fail on the current code (R2).
+2. Then Parts 1 to 7 in the plan order. Part 6 (`game.js`) stops the key that closes the shop from reaching the
+   run (Esc to the pause menu, Space to a dodge).
+- The plan has 1 issue draft, "Move slot look and slot reader". Do not file it until Jess agrees.
 
 ## Done this session
-- #228 board pages: key overlays, the `TR Shop` title, the opening and default states, the status icons, the
-  anchored refusal demo and the dynamic TR price. The Tooltip page lost its Unified tab.
-- CREDITS.md credits the Noun Project icons. The pause look image is committed.
+- #228 build plan: version 1, the plan check (1 blocker, 11 should-fix), version 2, then Jess's rulings O1 to O10.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.

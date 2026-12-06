@@ -365,3 +365,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Decided: decision 2026-12-06-228-shop-steps-and-learn-status. Each shop has two steps. The shops show no tooltip. Each shop refusal is a red anchored toast.
 - Found: `G.Shops.price` depends only on the slots filled, not on the move. Thus the four cards always show one price.
 - Stopped at: the end-goal smokes. Jess approved the pages.
+
+## 2026-12-06 (Claude Code, home), #228 build plan approved
+- Wrote the #228 build plan (`docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md`) in STE.
+- The plan check found a blocker: a key that closes the shop at keydown also reaches the run (Esc pauses, Space dodges).
+  Version 2 adds Part 6 (`game.js` resumes the run one frame later) and answers each other finding.
+- Jess ruled O1 to O10 (decision 2026-12-06-228-shop-step-rules-from-the-build-plan) and agreed A1 to A7.
+- No code changed. Next: a new session builds #228, the end-goal smokes first.
