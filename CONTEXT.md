@@ -4,10 +4,11 @@ Rules: CLAUDE.md. Current handoff: STATE.md. This file is only the start and end
 
 ## Session start (do this first, every session)
 1. Read this file and STATE.md. Nothing else is required.
-2. Run `node tools/catchup.js` (it prints the briefing and writes the gitignored catchup-latest.md; where a tool cannot
-   run node, Jess runs it and points the tool at that file). Relay it with a line or two of judgment: which items
-   first, which drift matters. If the script is unavailable, build the briefing by hand per
-   docs/AGENT-RULES-REFERENCE.md "Manual catch-up briefing".
+2. Get the catch-up briefing. Jess normally runs `node tools/catchup.js` first and says "catchup is fresh": then read
+   the gitignored catchup-latest.md (in Claude Code the hook hands it over) and do not run the script. Otherwise run
+   the script (it prints the briefing and writes that file; a tool that cannot run node asks Jess to run it). Relay
+   the briefing with a line or two of judgment: which items first, which drift matters. If the script is unavailable,
+   build the briefing by hand per docs/AGENT-RULES-REFERENCE.md "Manual catch-up briefing".
 3. If the tree may be behind (a tool switch), give Jess the update commands from docs/AGENT-RULES-REFERENCE.md
    "Bringing a machine up to date".
 Search DEVLOG.md and BALANCE.md by keyword, never read them whole. DECISIONS.md is an index; open the one file in
