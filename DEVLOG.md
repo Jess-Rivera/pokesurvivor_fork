@@ -372,3 +372,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
   Version 2 adds Part 6 (`game.js` resumes the run one frame later) and answers each other finding.
 - Jess ruled O1 to O10 (decision 2026-12-06-228-shop-step-rules-from-the-build-plan) and agreed A1 to A7.
 - No code changed. Next: a new session builds #228, the end-goal smokes first.
+
+## 2026-12-06 (Claude Code, home), #228 build: Parts 0 to 7
+- Part 0: 9 end-goal smokes. Each one failed on the old code. The other shop smokes now use the new screen ids.
+- Parts 1 to 3: the `reroll` key action, the red refusal tone in `CursorButton`, and the team reroll in `G.Shops.reroll`.
+- Parts 4 to 6: `js/ui/run-shop-kit.js` (506 lines, the plan said about 300), the new `js/ui/shop-ui.js`, and the close flag in `game.js`.
+- Part 7: the `canonical:` lines, HUD-STYLE "TR Shop", ONBOARDING. Full smoke run: 337 of 337 passed. check.js passed.
+- Not committed: the 3 look images in `tools/smokes/looks/move-shop/`. They wait for Jess to approve them.
