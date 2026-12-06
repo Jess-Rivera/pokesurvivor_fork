@@ -5,8 +5,8 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 
 ## START HERE
 #228 is open on `feature/228-run-shops`. The build is done: Parts 0 to 7 of the build plan, one commit for each part.
-1. Jess opens the contact sheet: `node tools/run-smokes.js --update-looks move-shop/move-trainer-look move-shop/tr-shop-look move-shop/forget-move-look`.
-2. If Jess approves the 3 images, the agent commits `tools/smokes/looks/move-shop/`.
+1. Jess approved the 3 look images on 2026-12-06. They are committed.
+2. The shimmer clip and the badge layer are fixed. #231 holds the bag slot item size.
 3. Jess feel-tests both shops on dev.html after a hard reload (#228 item 8).
 4. Then the slice close: the doc-drift pass, the #228 issue update, and the merge commands for Jess.
 - #230 (the shared move slot piece) waits on #228.
@@ -19,7 +19,7 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 - `js/ui/run-shop-kit.js` is 506 lines. The plan said about 300.
 
 ## Owed by Jess
-- The 3 look images and the feel test (START HERE).
+- The feel test (START HERE).
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 

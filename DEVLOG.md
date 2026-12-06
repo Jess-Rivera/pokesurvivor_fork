@@ -379,3 +379,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Parts 4 to 6: `js/ui/run-shop-kit.js` (506 lines, the plan said about 300), the new `js/ui/shop-ui.js`, and the close flag in `game.js`.
 - Part 7: the `canonical:` lines, HUD-STYLE "TR Shop", ONBOARDING. Full smoke run: 337 of 337 passed. check.js passed.
 - Not committed: the 3 look images in `tools/smokes/looks/move-shop/`. They wait for Jess to approve them.
+- Later the same session: the shimmer clip and the move family badge layer are fixed, and #231 holds the bag slot item size. Jess approved the 3 look images, and the agent committed them.
