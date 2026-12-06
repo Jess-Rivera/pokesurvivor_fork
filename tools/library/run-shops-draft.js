@@ -16,7 +16,6 @@ const RUN_SHOP = {
   header: { titleTop: 18, lineTop: 50, dividerTop: 76 },
   contentTop: 92,
   cardGap: 12,
-  tipGap: 6, // the status tooltip's gap above its icon
   // both shops (Jess 2026-11-21): the team rows 3 x 2 and the four cards, one over the other; the window is as wide as
   // the team grid and as tall as its parts (runShopWidth, runShopHeight)
   stack: { columns: 3, columnGap: 12, rowGap: 10, sectionGap: 16 },
@@ -296,26 +295,48 @@ const trMartDisc = (picked) => (move, index) => {
     disc = `<div style="${place(0, 0)}">${itemIcon(2, move.disc)}</div>`;
   return picked && index === 0 ? withRing(0, 0, size, disc) : disc;
 };
-/** The status tooltip over the last row's icon (Gyarados, all bonds), as the cursor or the mouse resting on it shows
- *  it: the Tooltip page's look, its bottom right corner a gap above the icon. */
-function trMartStatusTip(teamTop) {
-  const row = RUN_SHOP.teamRow,
-    lastRowBottom = teamTop + runShopTeamHeight(),
-    iconTop = lastRowBottom - (runShopRowHeight() + row.statusSize) / 2,
-    status = RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[RUN_SHOP_TEAM.length - 1]];
-  return `<div style="position:absolute;z-index:5;right:${px(RUN_SHOP.inset + row.statusRight)};
-    bottom:${px(runShopHeight() - iconTop + RUN_SHOP.tipGap)}">${tooltipHtml({}, { text: status.words })}</div>`;
+// the refusal demo (Jess 2026-12-06): the TR Shop on a 1080p screen, the mouse on Gyarados (all bonds), its tooltip
+// open above the row and a pick's red toast in the toast stack, bottom left (decision
+// 2026-12-06-228-shop-steps-and-learn-status). The tooltip is the Tooltip page's Placement look: side top, centred, its
+// arrow on the row; the stack is the Toast page's place.
+const trMartTeamTop = () => RUN_SHOP.contentTop + SHOP.itemCard.height + RUN_SHOP.stack.sectionGap;
+/** The open status tooltip over the last row (Gyarados), in the window's frame. */
+function trMartStatusTip() {
+  const stack = RUN_SHOP.stack,
+    last = RUN_SHOP_TEAM.length - 1,
+    rowLeft = RUN_SHOP.inset + (last % stack.columns) * (teamSlotWidth() + stack.columnGap),
+    rowTop = trMartTeamTop() + Math.floor(last / stack.columns) * (runShopRowHeight() + stack.rowGap),
+    arrow = TOOLTIP_BEHAVIOUR.arrowSize,
+    status = RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[last]],
+    arrowStyle = `position:absolute;left:calc(50% - ${px(arrow)});top:calc(100% - ${px(CLEAN_PANEL.edgeWidth)});
+      transform:rotate(${TOOLTIP_ARROW_TURN.top}deg)`;
+  return `<div class="lib-tip-live" data-side="top" style="left:${px(rowLeft + teamSlotWidth() / 2)};
+    bottom:${px(runShopHeight() - rowTop + TOOLTIP_BEHAVIOUR.gap)};transform:translateX(-50%)">
+    ${tooltipHtml({}, { text: status.words })}
+    ${tooltipArrowSvg().replace('<svg ', `<svg style="${arrowStyle}" `)}</div>`;
+}
+/** The demo screen: the window centred, its tooltip open, the pick's red toast alone in the stack. */
+function trMartRefusalScreen() {
+  const words = RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[RUN_SHOP_TEAM.length - 1]].words,
+    left = (SCREEN.width - runShopWidth()) / 2,
+    top = (SCREEN.height - runShopHeight()) / 2,
+    edge = TOAST_BEHAVIOUR.edge;
+  return `<div class="lib-area-scroll"><div class="lib-screen" data-state="run.hud.trMart:refusal"
+    style="width:${px(SCREEN.width)};height:${px(SCREEN.height)};background:${AREA_COLOURS.stage}">
+    <div style="${place(left, top)};width:${px(runShopWidth())};height:${px(runShopHeight())}">${trMartWindow()}
+      ${trMartStatusTip()}</div>
+    <div class="lib-screen-toasts" style="left:${px(edge)};bottom:${px(edge)};width:${px(TOAST_LOOK.width)}">
+      <div class="lib-screen-toast">${toastSampleHtml({ type: 'bad', description: words })}</div></div></div></div>`;
 }
 /** picked: the first TR is picked and each row shows its status; not picked (on open), every row is dimmed with no
  *  status. */
 function trMartWindow(picked = true) {
-  const teamTop = RUN_SHOP.contentTop + SHOP.itemCard.height + RUN_SHOP.stack.sectionGap,
-    rowOptions = (index) => (picked ? { status: RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[index]] } : { dimmed: true });
+  const rowOptions = (index) =>
+    picked ? { status: RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[index]] } : { dimmed: true };
   return runShopWindow(
     'TR Shop',
     'Pick a TR, then the Pokemon that learns it.',
-    `${runShopCards(RUN_SHOP.contentTop, trMartDisc(picked))}${runShopTeam(teamTop, rowOptions)}
-    ${picked ? trMartStatusTip(teamTop) : ''}`
+    `${runShopCards(RUN_SHOP.contentTop, trMartDisc(picked))}${runShopTeam(trMartTeamTop(), rowOptions)}`
   );
 }
 
@@ -479,6 +500,9 @@ function trMartSection() {
   return `<section class="lib-story" data-draft="run.hud.trMart">
     <h3>${nameButton('run.hud.trMart')} ${draftTag('composite: the TR Shop (a board copy)')}</h3>
     ${runShopStates('run.hud.trMart', trMartWindow)}
+    <p>A pick on a Pokemon unable to learn it, on the 1080p screen: the mouse resting on Gyarados, its tooltip open
+      above the row, the pick’s red toast in the toast stack, bottom left</p>
+    ${trMartRefusalScreen()}
     <dl class="lib-facts">
       ${runShopFact(
         'Pieces',
@@ -499,8 +523,8 @@ function trMartSection() {
         already-knows, “${RUN_SHOP_STATUS.knows.words}”; red unable, for any other reason:
         “${RUN_SHOP_STATUS.cannot.words}” or “${RUN_SHOP_STATUS.full.words}”. Each Pokemon unable to learn it dims its
         row and key (not the icon), shows its words in the ${nameButton('tooltip')} (the shared tooltip rules: the
-        mouse or the cursor resting on it, shown above on Gyarados), and a pick on it shows the same words as a red
-        toast in the stack (see Refusals); the cursor moving onto it shows no toast. Decision
+        mouse or the cursor resting on it, shown on the 1080p screen above), and a pick on it shows the same words as a
+        red toast in the stack (see Refusals); the cursor moving onto it shows no toast. Decision
         2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${RUN_SHOP_COMMON}
