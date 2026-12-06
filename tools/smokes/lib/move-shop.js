@@ -122,10 +122,11 @@ async function openShopForLook(page, kind, { fullSlots = false } = {}) {
   await waitUntil(page, () => G.UI.isOpen('scr-shop'));
 }
 
-/** The look test's screenshot options: the map behind the shop hidden, the run clock masked. */
+/** The look test's screenshot options: the map behind the shop hidden; the run clock and the HUD's Silver count
+ *  (it counts up to the set amount) masked. */
 const shopLookOptions = (page) => ({
   style: '#game { visibility: hidden !important; }',
-  mask: [page.locator('.hud-timer')],
+  mask: [page.locator('.hud-timer'), page.locator('.hud-silver-count')],
 });
 
 module.exports = {
