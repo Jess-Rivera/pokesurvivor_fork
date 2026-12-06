@@ -3,7 +3,7 @@ title: "#155 the Move Shop's replace-a-move buy: pick, a popup to choose the mov
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it."
+canonical: "tools/library/run-shops-draft.js (run.hud.forgetMove)"
 ---
 # 2026-11-20: #155 the Move Shop's replace-a-move buy: pick, a popup to choose the move, then a Replace or Go Back ask (Jess)
 

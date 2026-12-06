@@ -394,7 +394,7 @@ The chevrons floating off the character toward an off-screen target. Adopted fro
 | Target                   | Set      | Fill (Base) | Outline (Dark) | Shine (Light) |
 | ------------------------ | -------- | ----------- | -------------- | ------------- |
 | Gym gate                 | Special  | `#375AB2`   | `#243B74`      | `#7D94CD`     |
-| Move Trainer and TM Mart | Physical | `#EB5628`   | `#99381A`      | `#F29173`     |
+| Move Trainer and TR Shop | Physical | `#EB5628`   | `#99381A`      | `#F29173`     |
 | Rescue (#135)            | Green    | `#3FAE5A`   | `#22703A`      | `#8FDDA5`     |
 
 - `[Proposed]` The Rescue green is a first pick by eye (#135), until Jess's feel test.
@@ -818,7 +818,7 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
   "Lv.5" (and "+2 Escalating" once it escalates) under it (an Elite Four gate will read "Elite Four Lance" once those
   exist); "Move Trainer·58s" over a shop, blinking for its last 10 s (Jess, 2026-11-10).
 - `[Approved]` **Off-screen labels**, compact: "Gym·Lv.5·10m·29s" (seconds only while the grace countdown runs; Lv
-  includes any escalation), "TM Mart·11m·34s", "Move Trainer·10m·15s" (Jess, 2026-11-10).
+  includes any escalation), "TR Shop·11m·34s", "Move Trainer·10m·15s" (Jess, 2026-11-10).
 
 ---
 

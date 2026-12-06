@@ -3,7 +3,7 @@ title: "#228 the build plan rulings: Esc, TR changes, rerolls, refused cards, em
 date: 2026-12-06
 issues: [228]
 area: ui
-canonical: "docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md (the Rulings table) until the build, then js/ui/shop-ui.js"
+canonical: "js/ui/shop-ui.js"
 ---
 # 2026-12-06: #228 shop step rules from the build plan (Jess)
 
@@ -19,4 +19,4 @@ canonical: "docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md (the Rulings
 - [Approved] When the TR Shop opens, the rows MUST show no status icon. An icon shows after the cursor or the mouse moves onto a TR.
 - Why: the plan check found these gaps between the decisions and the code (decision 2026-12-06-228-shop-steps-and-learn-status).
 
-Canonical: docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md (the Rulings table) until the build, then js/ui/shop-ui.js.
+Canonical: js/ui/shop-ui.js.
