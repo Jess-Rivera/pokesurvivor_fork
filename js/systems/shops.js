@@ -193,25 +193,33 @@ G.Shops = (() => {
   }
 
   /**
-   * Step 4c: re-rolls this shop's offers, free, one from the building's count (shared by the team, R3/R4). Trainer: member f's 4;
-   * Mart: the 4 TMs. The new ones never include a known move and avoid the 4 just shown while the pool has enough others; a small
-   * pool fills back up from them. False, and nothing spent, with none left or no one to shop for.
+   * Step 4c: re-rolls this shop's offers, free, one from the building's count (shared by the team, R3/R4). Mart: the 4
+   * TMs. Trainer: the member's 4; with no member (#228, the Move Trainer before a Pokemon is chosen), the 4 of each
+   * Pokemon in `team` that has not fainted, for one reroll. The new ones never include a known move and avoid the 4
+   * just shown while the pool has enough others; a small pool fills back up from them. False, and nothing spent, with
+   * none left or no one to shop for.
    */
-  function reroll(shop, f) {
+  function reroll(shop, member, team = []) {
     if (!(shop.rerolls > 0)) return false;
-    const mart = shop.kind === 'mart';
-    if (!mart && (!f || f.dead)) return false;
-    const shown = offers(shop, f),
-      pool = mart ? G.Moves.tmList() : trainerPool(f).filter((id) => !f.hasMove(id)),
+    if (shop.kind === 'mart') shop.tms = freshOffers(shop, null);
+    else {
+      const shoppers = (member ? [member] : team).filter((pokemon) => pokemon && !pokemon.dead);
+      if (!shoppers.length) return false;
+      for (const pokemon of shoppers) shop.stock.set(pokemon, freshOffers(shop, pokemon));
+    }
+    shop.rerolls--;
+    return true;
+  }
+  /** One reroll's new offers for a member (null in the Mart): see reroll. */
+  function freshOffers(shop, member) {
+    const shown = offers(shop, member),
+      pool = shop.kind === 'mart' ? G.Moves.tmList() : trainerPool(member).filter((id) => !member.hasMove(id)),
       next = G.U.pickN(
         pool.filter((id) => !shown.includes(id)),
         STOCK
       );
     if (next.length < STOCK) next.push(...G.U.pickN(shown, STOCK - next.length));
-    if (mart) shop.tms = next;
-    else shop.stock.set(f, next);
-    shop.rerolls--;
-    return true;
+    return next;
   }
   const rerollsLeft = (shop) => Math.max(0, shop.rerolls | 0);
 
