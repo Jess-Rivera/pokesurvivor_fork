@@ -5,13 +5,9 @@ the issue holds the detail, this file never copies it. Live backlog: `gh issue l
 (the board wins for "what's next"). Old long-form notes (frozen 2026-11-08): docs/TODO-notes-2026-11.md, search only.
 
 ## Getting up to date (either machine)
-Run `node tools/catchup.js` (prints the briefing and the exact sync commands, writes catchup-latest.md). Quick cannot run
-node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
-
-## Workflow (Jess 2026-11-30)
-Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, doc-drift, plan-checker, architecture-scout
-(CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
-2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
+Jess normally runs `node tools/catchup.js` before the session and tells the assistant "catchup is fresh". The assistant
+then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
+with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
 #233 (pause menu from the UI library, covers #227) has its board mockup approved (2026-12-06). Next: the #233 build on
@@ -53,6 +49,3 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
    - Region type maps (parked). Kanto T6 rolls no hordes.
    - `gacha-ui.js` berry pocket hex to the `color.rim.pocketBerries` token
 7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" becomes the gyms cleared on the final loop once #24 lands.
-
-## Deferred (cloud and multiplayer phase, do not start)
-Open an issue labeled `deferred`; old notes are in docs/TODO-notes-2026-11.md.
