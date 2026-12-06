@@ -56,33 +56,36 @@ const RUN_SHOP = {
 };
 // today's sample: Pikachu's roster and four moves, the Move Trainer's offers and the TR Shop's TRs alike. disc is the
 // TR Shop's placeholder TM disc, its cell in the item sheet (js/data/pokesprite-index.js, as main.shop.tms)
+// prices: what one move costs each Pokemon in each shop, by its slots filled (G.Shops.price in js/systems/shops.js,
+// worked out by hand: Pikachu and Gyarados are full, so they pay the full price; Charmander and Squirtle fill 1 slot,
+// Bulbasaur and Gengar 2). The price does not depend on the move, so every card shows the same one
 const RUN_SHOP_TEAM = [
-  { dex: 25, name: 'Pikachu', types: ['electric'] },
-  { dex: 4, name: 'Charmander', types: ['fire'] },
-  { dex: 7, name: 'Squirtle', types: ['water'] },
-  { dex: 1, name: 'Bulbasaur', types: ['grass', 'poison'] },
-  { dex: 94, name: 'Gengar', types: ['ghost', 'poison'] },
-  { dex: 130, name: 'Gyarados', types: ['water', 'flying'] },
+  { dex: 25, name: 'Pikachu', types: ['electric'], prices: { trainer: 300, mart: 450 } },
+  { dex: 4, name: 'Charmander', types: ['fire'], prices: { trainer: 60, mart: 150 } },
+  { dex: 7, name: 'Squirtle', types: ['water'], prices: { trainer: 60, mart: 150 } },
+  { dex: 1, name: 'Bulbasaur', types: ['grass', 'poison'], prices: { trainer: 120, mart: 300 } },
+  { dex: 94, name: 'Gengar', types: ['ghost', 'poison'], prices: { trainer: 120, mart: 300 } },
+  { dex: 130, name: 'Gyarados', types: ['water', 'flying'], prices: { trainer: 300, mart: 450 } },
 ];
 const RUN_SHOP_MOVES = [
   {
     name: 'Thunderbolt',
     type: 'electric',
-    price: 40,
     disc: [1394, 442],
     desc: 'Chains between foes: damage, 10% paralysis, hops to more foes.',
   },
-  { name: 'Flamethrower', type: 'fire', price: 40, disc: [1496, 442], desc: 'Cone: damage, 10% burn.' },
-  { name: 'Ice Beam', type: 'ice', price: 40, disc: [1666, 442], desc: 'Beam: damage, 10% freeze, foe Speed -1.' },
-  { name: 'Earthquake', type: 'ground', price: 60, disc: [1632, 442], desc: 'Burst around you: damage.' },
+  { name: 'Flamethrower', type: 'fire', disc: [1496, 442], desc: 'Cone: damage, 10% burn.' },
+  { name: 'Ice Beam', type: 'ice', disc: [1666, 442], desc: 'Beam: damage, 10% freeze, foe Speed -1.' },
+  { name: 'Earthquake', type: 'ground', disc: [1632, 442], desc: 'Burst around you: damage.' },
 ];
 // the TR Shop's status on each Pokemon for one TR (Jess's icons, tinted by tools/make_learn_status_icons.py): the
-// picked TR, or before a pick the TR under the cursor or the mouse. Every Pokemon shows its icon in both steps. A
-// Pokemon unable to learn it for any reason (every status but learn) dims in step 2; words(pokemon, tr) is its tooltip,
-// and the red toast in the stack that a pick on it shows (decision 2026-12-06-228-shop-steps-and-learn-status)
+// picked TR, or before a pick the TR under the cursor or the mouse. Every Pokemon shows its icon in both steps; one
+// unable to learn it (every status but learn) dims in step 2. The shops show no tooltip: the icon and the dimming say
+// whether it can learn it, and words(pokemon) is the red toast a pick on it shows, by its row (decision
+// 2026-12-06-228-shop-steps-and-learn-status)
 const RUN_SHOP_STATUS_ICONS = `${ROOT}assets/icons/learn-status/`;
 const RUN_SHOP_STATUS = {
-  learn: { icon: 'able', dimmed: false, words: (pokemon, tr) => `${pokemon} is able to learn ${tr}` },
+  learn: { icon: 'able', dimmed: false },
   knows: { icon: 'already-knows', dimmed: true, words: (pokemon, tr) => `${pokemon} already knows ${tr}` },
   cannot: { icon: 'unable', dimmed: true, words: (pokemon, tr) => `${pokemon} is unable to learn ${tr}` },
   full: { icon: 'unable', dimmed: true, words: (pokemon) => `${pokemon} already has all slots Bonded.` },
@@ -92,8 +95,8 @@ const RUN_SHOP_STATUS = {
 };
 // the toast a pick on a step-2 target shows before step 1 is done (decision 2026-12-06-228-shop-steps-and-learn-status)
 const RUN_SHOP_STEP_TOASTS = { moveMart: 'Pick a Pokemon first', trMart: 'Pick a TR first' };
-// the sample's Silver: 50, so the 60 Silver offer (Earthquake) is unaffordable and dimmed in the Move Trainer
-const RUN_SHOP_SILVER = 50;
+// the sample's Silver: enough for every price but the TR Shop's full price (450)
+const RUN_SHOP_SILVER = 320;
 // for Thunderbolt, by mainline TM learnsets: Pikachu knows it, Gengar learns it, Gyarados is all bonds
 const RUN_SHOP_ROSTER_STATUS = ['knows', 'cannot', 'cannot', 'cannot', 'learn', 'full'];
 // the Pokemon's four slots the popup shows, in the HUD's order (I and J on top, K and L under them), as
@@ -249,9 +252,11 @@ const moveTypeWell = (type, size, style = '') =>
     --well-fill:${typeRamp(type).base};--well-ring:${AREA_COLOURS.outline};${style}"><img src="${typeGlyph(type)}"
     alt="" /></div>`;
 /** The four cards in a centred row from a top, each with its key (I J K L); picture(move, index) draws each card's
- *  picture. With no picture (the Move Trainer before a Pokemon is picked) the cards are empty and dimmed. dimmed(move,
- *  index) dims a card (an unaffordable offer, or a TR not picked); a dimmed card dims its key too. */
-function runShopCards(top, picture, dimmed = () => false) {
+ *  picture. With no picture (the Move Trainer before a Pokemon is picked) the cards are empty and dimmed. price: the
+ *  Silver every card shows (one Pokemon's price), or none (the TR Shop before a Pokemon is under the cursor). dimmed
+ *  (move, index) dims a card (a TR not picked, or every card when the price is above the Silver); a dimmed card dims
+ *  its key too. */
+function runShopCards(top, picture, price, dimmed = () => false) {
   const card = SHOP.itemCard,
     rowWidth = RUN_SHOP_MOVES.length * (card.width + RUN_SHOP.cardGap) - RUN_SHOP.cardGap,
     left = (runShopWidth() - rowWidth) / 2;
@@ -262,7 +267,7 @@ function runShopCards(top, picture, dimmed = () => false) {
             picture: picture(move, index),
             name: move.name,
             description: move.desc,
-            button: runShopPrice(move.price, card),
+            button: price === undefined ? '' : runShopPrice(price, card),
           }
         : { picture: '', name: '', description: '', button: '' },
       cardLeft = left + index * (card.width + RUN_SHOP.cardGap);
@@ -272,76 +277,64 @@ function runShopCards(top, picture, dimmed = () => false) {
 }
 
 // ---------- run.hud.moveMart: the team on top, the chosen Pokemon's offers below ----------
-/** picked: the first Pokemon is chosen and its offers show, an unaffordable one dimmed; not picked (on open), no row
- *  is chosen and the cards are empty and dimmed. The other Pokemon never dim (Jess 2026-12-06). */
+/** picked: the first Pokemon (Pikachu) is chosen and its offers show at its price, all dimmed if it is above the
+ *  Silver; not picked (on open), no row is chosen and the cards are empty and dimmed. The other Pokemon never dim
+ *  (Jess 2026-12-06). */
 function moveMartWindow(picked = true) {
   const cardsTop = RUN_SHOP.contentTop + runShopTeamHeight() + RUN_SHOP.stack.sectionGap,
     offerWell = (move) => moveTypeWell(move.type, RUN_SHOP.typeWell.card),
-    unaffordable = (move) => move.price > RUN_SHOP_SILVER;
+    price = RUN_SHOP_TEAM[0].prices.trainer,
+    unaffordable = () => price > RUN_SHOP_SILVER;
   return runShopWindow(
     'Move Trainer',
     'Pick a Pokemon, then a move to learn.',
     `${runShopTeam(RUN_SHOP.contentTop, (index) => ({ chosen: picked && index === 0 }))}${runShopCards(
       cardsTop,
       picked ? offerWell : null,
+      price,
       unaffordable
     )}`
   );
 }
 
 // ---------- run.hud.trMart: the four TRs on top (the first picked), the team below with a status on each ----------
-/** A TR card's picture: the placeholder disc filling the picture box; the picked one carries cursor.ring (Jess
- *  2026-11-21: cursor.bar at the card's height looked wrong). picked: the first TR (Thunderbolt) is picked. */
-const trMartDisc = (picked) => (move, index) => {
-  const size = SHOP.itemCard.iconSize,
-    disc = `<div style="${place(0, 0)}">${itemIcon(2, move.disc)}</div>`;
-  return picked && index === 0 ? withRing(0, 0, size, disc) : disc;
-};
-// the refusal demo (Jess 2026-12-06): the TR Shop on a 1080p screen, the mouse on Gyarados (all bonds), its tooltip
-// open above the row and a pick's red toast in the toast stack, bottom left (decision
-// 2026-12-06-228-shop-steps-and-learn-status). The tooltip is the Tooltip page's Placement look: side top, centred, its
-// arrow on the row; the stack is the Toast page's place.
+/** A TR card's picture: the placeholder disc filling the picture box. The picked TR has no ring: the selection moves
+ *  down to the Pokemon, and the other TRs dim (Jess 2026-12-06). */
+const trMartDisc = (move) => `<div style="${place(0, 0)}">${itemIcon(2, move.disc)}</div>`;
 const trMartTeamTop = () => RUN_SHOP.contentTop + SHOP.itemCard.height + RUN_SHOP.stack.sectionGap;
-/** The open status tooltip over the last row (Gyarados), in the window's frame. */
-function trMartStatusTip() {
-  const stack = RUN_SHOP.stack,
-    last = RUN_SHOP_TEAM.length - 1,
-    rowLeft = RUN_SHOP.inset + (last % stack.columns) * (teamSlotWidth() + stack.columnGap),
-    rowTop = trMartTeamTop() + Math.floor(last / stack.columns) * (runShopRowHeight() + stack.rowGap),
-    arrow = TOOLTIP_BEHAVIOUR.arrowSize,
-    words = runShopStatusWords(last),
-    arrowStyle = `position:absolute;left:calc(50% - ${px(arrow)});top:calc(100% - ${px(CLEAN_PANEL.edgeWidth)});
-      transform:rotate(${TOOLTIP_ARROW_TURN.top}deg)`;
-  return `<div class="lib-tip-live" data-side="top" style="left:${px(rowLeft + teamSlotWidth() / 2)};
-    bottom:${px(runShopHeight() - rowTop + TOOLTIP_BEHAVIOUR.gap)};transform:translateX(-50%)">
-    ${tooltipHtml({}, { text: words })}
-    ${tooltipArrowSvg().replace('<svg ', `<svg style="${arrowStyle}" `)}</div>`;
-}
-/** The demo screen: the window centred, its tooltip open, the pick's red toast alone in the stack. */
-function trMartRefusalScreen() {
-  const words = runShopStatusWords(RUN_SHOP_TEAM.length - 1),
-    left = (SCREEN.width - runShopWidth()) / 2,
-    top = (SCREEN.height - runShopHeight()) / 2,
-    edge = TOAST_BEHAVIOUR.edge;
-  return `<div class="lib-area-scroll"><div class="lib-screen" data-state="run.hud.trMart:refusal"
-    style="width:${px(SCREEN.width)};height:${px(SCREEN.height)};background:${AREA_COLOURS.stage}">
-    <div style="${place(left, top)};width:${px(runShopWidth())};height:${px(runShopHeight())}">${trMartWindow()}
-      ${trMartStatusTip()}</div>
-    <div class="lib-screen-toasts" style="left:${px(edge)};bottom:${px(edge)};width:${px(TOAST_LOOK.width)}">
-      <div class="lib-screen-toast">${toastSampleHtml({ type: 'bad', description: words })}</div></div></div></div>`;
-}
-/** The words of a row's status for the sample TR (Thunderbolt), its tooltip and its refusal toast. */
+/** The words of a row's status for the sample TR (Thunderbolt): its refusal toast. */
 const runShopStatusWords = (index) =>
   RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[index]].words(RUN_SHOP_TEAM[index].name, RUN_SHOP_MOVES[0].name);
-/** Every row shows its status for Thunderbolt. picked: Thunderbolt is picked, the other TRs dim, and each row dims
- *  only when it cannot learn it; not picked (on open, the mouse on Thunderbolt), every row is dimmed. */
-function trMartWindow(picked = true) {
-  const rowOptions = (index) => ({ status: RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[index]], dimmed: !picked }),
-    otherTr = (move, index) => picked && index !== 0;
+/** The refusal toast by a row, as Base UI's anchored toast: red, no Close, side top, centred on the row, the
+ *  tooltip's gap (TOAST_BEHAVIOUR.anchoredSide, decision 2026-12-03-209-toasts-replicate-base-ui), in the window's
+ *  frame. */
+function trMartRefusalToast(index) {
+  const stack = RUN_SHOP.stack,
+    rowLeft = RUN_SHOP.inset + (index % stack.columns) * (teamSlotWidth() + stack.columnGap),
+    rowTop = trMartTeamTop() + Math.floor(index / stack.columns) * (runShopRowHeight() + stack.rowGap),
+    toast = { type: 'bad', anchored: true, description: runShopStatusWords(index) };
+  return `<div style="position:absolute;z-index:5;left:${px(rowLeft + teamSlotWidth() / 2)};
+    bottom:${px(runShopHeight() - rowTop + TOOLTIP_BEHAVIOUR.gap)};transform:translateX(-50%);width:max-content">
+    <div class="lib-clean lib-toast-static" style="${toastFrameStyle(toast)};max-width:${px(TOAST_LOOK.width)}"
+      >${toastContentHtml(toast)}</div></div>`;
+}
+/** picked: Thunderbolt is picked, the other TRs dim, the selection is on a Pokemon (cursorIndex) and the cards show its
+ *  price; each row dims only when it cannot learn it. Not picked (on open, the mouse on Thunderbolt): every row is
+ *  dimmed and the cards show no price. Every row shows its status for Thunderbolt. refused: a pick on the Pokemon
+ *  under the selection, its red toast by its row. */
+function trMartWindow(picked = true, { cursorIndex = 4, refused = false } = {}) {
+  const rowOptions = (index) => ({
+      status: RUN_SHOP_STATUS[RUN_SHOP_ROSTER_STATUS[index]],
+      dimmed: !picked,
+      chosen: picked && index === cursorIndex,
+    }),
+    otherTr = (move, index) => picked && index !== 0,
+    price = picked ? RUN_SHOP_TEAM[cursorIndex].prices.mart : undefined;
   return runShopWindow(
     'TR Shop',
     'Pick a TR, then the Pokemon that learns it.',
-    `${runShopCards(RUN_SHOP.contentTop, trMartDisc(picked), otherTr)}${runShopTeam(trMartTeamTop(), rowOptions)}`
+    `${runShopCards(RUN_SHOP.contentTop, trMartDisc, price, otherTr)}${runShopTeam(trMartTeamTop(), rowOptions)}
+    ${refused ? trMartRefusalToast(cursorIndex) : ''}`
   );
 }
 
@@ -480,11 +473,11 @@ const RUN_SHOP_COMMON = `
   )}
   ${runShopFact(
     'Refusals',
-    `Every shop refusal is a red toast (the bad tone) in the toast stack, bottom left, at the stack’s times (Base UI’s
-    defaults, the Toast page): one place for them in both shops, since a TR Shop row’s tooltip already sits above the
-    row. The words: “${RUN_SHOP_STEP_TOASTS.moveMart}”, “${RUN_SHOP_STEP_TOASTS.trMart}”, “No rerolls left” and the
-    status words (see the TR Shop page: “Not enough Silver.”, a fainted Pokemon, two buffs in bonds). Decision
-    2026-12-06-228-shop-steps-and-learn-status`
+    `Every shop refusal is a red toast (the bad tone), anchored by the refused piece (Base UI’s anchored toast, side
+    top, 1500 ms, the Toast page). The shops show no tooltip: the icons and the dimming say what you can do, and the
+    toast says why a pick you try is refused. The words: “${RUN_SHOP_STEP_TOASTS.moveMart}”,
+    “${RUN_SHOP_STEP_TOASTS.trMart}”, “No rerolls left”, “${RUN_SHOP_STATUS.silver.words()}” and the TR Shop’s status
+    words. Decision 2026-12-06-228-shop-steps-and-learn-status`
   )}`;
 function moveMartSection() {
   return `<section class="lib-story" data-draft="run.hud.moveMart">
@@ -495,15 +488,16 @@ function moveMartSection() {
         'Pieces',
         `On top, the team of six as ${RUN_SHOP_ROW_FACT}. The chosen one is selected with
         ${nameButton('cursor.ring')} and the portrait’s shimmer; the others never dim. Below, its four offered moves as
-        ${RUN_SHOP_CARD_FACT}: picking the card is the buy. An offer that costs more than your Silver dims (here
-        Earthquake, 60 of ${RUN_SHOP_SILVER}), and a pick on it shows “Not enough Silver.”`
+        ${RUN_SHOP_CARD_FACT}: picking the card is the buy. A move costs the same on all four cards (the price follows
+        the Pokemon’s slots filled, not the move; here Pikachu’s ${RUN_SHOP_TEAM[0].prices.trainer}). If it is above
+        your Silver, all four dim, and a pick shows “${RUN_SHOP_STATUS.silver.words()}”`
       )}
       ${runShopFact(
         'Steps',
         `1. On open no Pokemon is chosen: the four cards are empty and dimmed, their keys too. A pick on one shows
         “${RUN_SHOP_STEP_TOASTS.moveMart}”. 2. A click or Enter (Space) on a Pokemon chooses it: the cards fill with its
-        offers, and change each time the choice changes. 3. The cursor (keys) or the mouse then moves along the cards as
-        anywhere. A fainted Pokemon refuses the choice with
+        offers and its price, and change each time the choice changes. 3. The cursor (keys) or the mouse then moves
+        along the cards as anywhere. A fainted Pokemon refuses the choice with
         “${RUN_SHOP_STATUS.fainted.words('Pikachu')}”. Decision 2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${RUN_SHOP_COMMON}
@@ -513,39 +507,42 @@ function trMartSection() {
   return `<section class="lib-story" data-draft="run.hud.trMart">
     <h3>${nameButton('run.hud.trMart')} ${draftTag('composite: the TR Shop (a board copy)')}</h3>
     ${runShopStates('run.hud.trMart', trMartWindow)}
-    <p>A pick on a Pokemon unable to learn Thunderbolt, on the 1080p screen: the mouse resting on Gyarados, its tooltip
-      open above the row, the pick’s red toast in the toast stack, bottom left</p>
-    ${trMartRefusalScreen()}
+    <p>A pick on a Pokemon unable to learn Thunderbolt: the selection on Gyarados, the cards at its price, the red
+      toast by its row</p>
+    <div class="lib-area-scroll">${runShopStage(
+      'run.hud.trMart:refusal',
+      runShopWidth(),
+      runShopHeight(),
+      trMartWindow(true, { cursorIndex: RUN_SHOP_TEAM.length - 1, refused: true })
+    )}</div>
     <dl class="lib-facts">
       ${runShopFact(
         'Pieces',
         `On top, four TRs as ${RUN_SHOP_CARD_FACT}, the picture a placeholder TM disc in place of
-        the type well; the picked one has ${nameButton('cursor.ring')} on its disc. Below, the team of six as
-        ${RUN_SHOP_ROW_FACT}, with a status at the right end of each row: picking a Pokemon that can learn it is
-        the buy`
+        the type well. Below, the team of six as ${RUN_SHOP_ROW_FACT}, with a status at the right end of each row:
+        picking a Pokemon that can learn it is the buy`
       )}
       ${runShopFact(
         'Steps',
-        `1. On open no TR is picked: the six rows are dimmed, their keys too, and each shows its status for the TR
-        under the cursor or the mouse (here the mouse on Thunderbolt). A pick on a row shows
-        “${RUN_SHOP_STEP_TOASTS.trMart}”. 2. A click or Enter (Space) on a TR picks it: the other TRs dim, and each
-        Pokemon able to learn it is no longer dimmed. 3. The cursor or the mouse then moves along the Pokemon, each
-        status in its tooltip. Decision 2026-12-06-228-shop-steps-and-learn-status`
+        `1. On open no TR is picked: the six rows are dimmed, their keys too, each showing its status for the TR under
+        the cursor or the mouse (here the mouse on Thunderbolt), and the cards show no price. A pick on a row shows
+        “${RUN_SHOP_STEP_TOASTS.trMart}”. 2. A click or Enter (Space) on a TR picks it: the other TRs dim, the selection
+        (${nameButton('cursor.ring')} and the shimmer) moves down to the Pokemon, and each one able to learn it is no
+        longer dimmed. 3. As the selection or the mouse moves along the Pokemon, the cards show that Pokemon’s price
+        (here Gengar’s ${RUN_SHOP_TEAM[4].prices.mart}); a click or Enter (Space) gives it the TR and spends the Silver.
+        Decision 2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${runShopFact(
         'Status',
         `Jess’s icons at ${RUN_SHOP.teamRow.statusSize} px, tinted by tools/make_learn_status_icons.py, on every row in
-        both steps. The tooltip words name the Pokemon and the TR:
-        <br>green able: “${RUN_SHOP_STATUS.learn.words('{Pokemon}', '{TR}')}” (a Pokemon with four loose moves too:
-        the buy opens the forget popup)
-        <br>grey already-knows: “${RUN_SHOP_STATUS.knows.words('{Pokemon}', '{TR}')}”
-        <br>red unable, for any other reason: “${RUN_SHOP_STATUS.cannot.words('{Pokemon}', '{TR}')}”,
+        both steps: green able (a Pokemon with four loose moves too: the buy opens the forget popup), grey
+        already-knows, red unable for any other reason. In step 2 each Pokemon unable to learn it dims its row and key
+        (not the icon). A pick on it shows the red toast by its row, the words naming the Pokemon and the TR:
+        “${RUN_SHOP_STATUS.knows.words('{Pokemon}', '{TR}')}”, “${RUN_SHOP_STATUS.cannot.words('{Pokemon}', '{TR}')}”,
         “${RUN_SHOP_STATUS.full.words('{Pokemon}')}”, “${RUN_SHOP_STATUS.fainted.words('{Pokemon}')}”,
         “${RUN_SHOP_STATUS.buffs.words('{Pokemon}')}” (both its buffs sit in bonds) or
-        “${RUN_SHOP_STATUS.silver.words()}” (the price grows with the slots it has filled)
-        <br>In step 2 each Pokemon unable to learn it dims its row and key (not the icon), and a pick on it shows its
-        words as a red toast in the stack (see Refusals); the cursor moving onto it shows no toast. Decision
-        2026-12-06-228-shop-steps-and-learn-status`
+        “${RUN_SHOP_STATUS.silver.words()}” (its price is above the Silver). The cursor moving onto it shows no toast.
+        Decision 2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${RUN_SHOP_COMMON}
     </dl></section>`;
