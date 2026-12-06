@@ -10,7 +10,7 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 1. Part 0 first: the 9 end-goal smokes. Each smoke MUST fail on the current code (R2).
 2. Then Parts 1 to 7 in the plan order. Part 6 (`game.js`) stops the key that closes the shop from reaching the
    run (Esc to the pause menu, Space to a dodge).
-- The plan has 1 issue draft, "Move slot look and slot reader". Do not file it until Jess agrees.
+- #230 (the shared move slot piece) waits on #228.
 
 ## Done this session
 - #228 build plan: version 1, the plan check (1 blocker, 11 should-fix), version 2, then Jess's rulings O1 to O10.
