@@ -79,6 +79,9 @@ const NAV = [
           // the pause menu's Run Info panel and the shown Pokemon's run (#233, Jess 2026-12-06)
           { id: 'pause.runInfoDetailed', title: 'pause.runInfoDetailed' },
           { id: 'pause.pokemonRunStats', title: 'pause.pokemonRunStats' },
+          // Run Review's friendship and fatigue panel, and the EV screen's cell (#236, Jess 2026-12-06)
+          { id: 'pause.pokemonBond', title: 'pause.pokemonBond' },
+          { id: 'end.evCell', title: 'end.evCell' },
         ],
       },
       // no Pause group: the pause pieces sit under Menus; a full screen mockup is approved before its game code
@@ -92,6 +95,9 @@ const NAV = [
       { id: 'mockups/in-run-active', title: 'In Run - Active' },
       // the pause menu, for Jess's approval before its game code changes (#233)
       { id: 'mockups/pause', title: 'Pause' },
+      // the end of run screens, for Jess's approval before their game code changes (#236)
+      { id: 'mockups/end-run', title: 'End Run' },
+      { id: 'mockups/ev-screen', title: 'EV Screen' },
     ],
   },
 ];

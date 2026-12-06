@@ -9,6 +9,7 @@
 const PAUSE_PANELS = {
   runInfo: { width: 549, height: 975, pad: 18, headSize: 22, titleSize: 20, titleLine: 30, rowSize: 18, rowLine: 30 },
   runStats: { width: 250, height: 392, pad: 14, nameSize: 30, rowSize: 14, rowLine: 26 },
+  bond: { width: 250, height: 150, pad: 14, titleSize: 30, rowSize: 14, rowLine: 26, valueWidth: 54, valueGap: 12 },
   divider: { height: 2, gap: 8 },
   scroll: { fraction: 0.55 },
 };
@@ -67,7 +68,17 @@ const RUN_INFO_DETAILED_SAMPLE = {
         ['Caught this run', '3'],
       ],
     },
-    { title: 'EVs earned', evs: [['HP', '4'], ['Atk', '0'], ['Def', '2'], ['SpA', '12'], ['SpD', '0'], ['Spe', '6']] },
+    {
+      title: 'EVs earned',
+      evs: [
+        ['HP', '4'],
+        ['Atk', '0'],
+        ['Def', '2'],
+        ['SpA', '12'],
+        ['SpD', '0'],
+        ['Spe', '6'],
+      ],
+    },
     { title: 'Region best', rows: [['Best', 'Loop 1, Gym 3 cleared, lasted 24:05', 'word']] },
   ],
 };
@@ -142,6 +153,38 @@ function pokemonRunStatsHtml(sample = POKEMON_RUN_STATS_SAMPLE) {
   )}</div>`;
 }
 
+// ---------- pause.pokemonBond (#236, includes #181): the shown Pokemon's friendship and fatigue, before and after
+// the run (G.Friendship.settleRun). Run Review only. Friendship is its number (0 to 255), fatigue a whole percent
+// (menu-team-detail.js wholePercent); a dash where the run has no saved copy (a run that the dev tools start). ----------
+const POKEMON_BOND_SAMPLES = {
+  gain: { name: 'Charizard', friendship: ['112', '120'], fatigue: ['18%', '34%'] },
+  hardRun: { name: 'Gengar', friendship: ['120', '116'], fatigue: ['34%', '71%'] },
+  noCopy: { name: 'Pikachu', friendship: ['-', '-'], fatigue: ['-', '-'] },
+};
+/** pause.pokemonBond: the title "Bond" (font.silver, left), a divider, a Before and After head, two rows. */
+function pokemonBondHtml(sample = POKEMON_BOND_SAMPLES.gain) {
+  const { width, height, pad, titleSize, rowSize, rowLine, valueWidth, valueGap } = PAUSE_PANELS.bond,
+    cell = (text, colour = PAUSE_PANEL_COLOURS.text) =>
+      `<span style="width:${valueWidth}px;margin-left:${valueGap}px;text-align:right;color:${colour}">${esc(text)}</span>`,
+    row = (
+      label,
+      [before, after],
+      colour
+    ) => `<div style="display:flex;font-size:${rowSize}px;line-height:${rowLine}px">
+      <span style="flex:1;color:${colour || PAUSE_PANEL_COLOURS.text}">${esc(label)}</span>${cell(before, colour)}${cell(
+        after,
+        colour
+      )}</div>`;
+  return `<div data-piece="pause.pokemonBond">${pauseCleanPanel(
+    width,
+    height,
+    `<div style="padding:${pad}px">
+      <div style="font-family:'Silver 10px';font-size:${titleSize}px;line-height:${titleSize}px">Bond</div>
+      ${pauseDivider()}${row('', ['Before', 'After'], PAUSE_PANEL_COLOURS.title)}
+      ${row('Friendship', sample.friendship)}${row('Fatigue', sample.fatigue)}</div>`
+  )}</div>`;
+}
+
 // ---------- the pages ----------
 const pausePanelTile = (id, title, inner) => `<figure class="lib-state">
   <div class="lib-stage" data-state="${id}:draft" style="background:${CLEAN_STAGE}">${inner}</div>
@@ -172,13 +215,35 @@ const PAUSE_PANEL_SECTIONS = {
       <dt>Size</dt><dd>${PAUSE_PANELS.runStats.width} x ${PAUSE_PANELS.runStats.height} px: the middle column’s
         width, every row shown with no scroll</dd>
     </dl></section>`,
+  'pause.pokemonBond': () => `<section class="lib-story" data-draft="pause.pokemonBond">
+    <h3>${nameButton('pause.pokemonBond')} ${draftTag('composite: the shown Pokemon’s friendship and fatigue (#236)')}</h3>
+    <div class="lib-states">
+      ${pausePanelTile('pause.pokemonBond', 'A gain', pokemonBondHtml(POKEMON_BOND_SAMPLES.gain))}
+      ${pausePanelTile('pause.pokemonBond', 'A hard run: friendship down, fatigue up', pokemonBondHtml(POKEMON_BOND_SAMPLES.hardRun))}
+      ${pausePanelTile('pause.pokemonBond', 'No saved copy (dev runs only)', pokemonBondHtml(POKEMON_BOND_SAMPLES.noCopy))}
+    </div>
+    <dl class="lib-facts">
+      <dt>Pieces</dt><dd>${nameButton('panel.clean.rest')}; the title in ${nameButton('font.silver')}
+        ${PAUSE_PANELS.bond.titleSize}, left; a grey.slate divider; the rows in ${nameButton('font.michroma')}
+        ${PAUSE_PANELS.bond.rowSize}, as ${nameButton('pause.pokemonRunStats')}</dd>
+      <dt>Content</dt><dd>The Before and After head in the title yellow. Friendship as its number (0 to 255), fatigue
+        as a whole percent, before and after the run (G.Friendship.settleRun, #181 F14). A dash where the run has no
+        saved copy</dd>
+      <dt>Where</dt><dd>Run Review only: the middle column, under ${nameButton('pause.pokemonRunStats')} (the
+        ${nameButton('mockups/pause')} Run Review tab). Q, E and a roster click change it with the shown Pokemon</dd>
+      <dt>Size</dt><dd>${PAUSE_PANELS.bond.width} x ${PAUSE_PANELS.bond.height} px: the middle column’s width</dd>
+    </dl></section>`,
 };
 const pausePanelPage = (id) => (tab) =>
-  tabbedPage(id, [
-    {
-      id: 'draft',
-      title: 'Draft',
-      note: 'DRAFT (#233, decision 2026-12-06-233-pause-menu-mockup-rulings), for the pause menu mockup.',
-      draw: PAUSE_PANEL_SECTIONS[id],
-    },
-  ], tab);
+  tabbedPage(
+    id,
+    [
+      {
+        id: 'draft',
+        title: 'Draft',
+        note: 'DRAFT (#233, decision 2026-12-06-233-pause-menu-mockup-rulings), for the pause menu mockup.',
+        draw: PAUSE_PANEL_SECTIONS[id],
+      },
+    ],
+    tab
+  );

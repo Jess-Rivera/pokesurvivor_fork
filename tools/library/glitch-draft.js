@@ -95,6 +95,15 @@ const glitchButtons = (kind, look) =>
     }</button>`
     )
     .join('');
+/** One button.glitch at a set size: intent is 'Neutral', 'Negative' or 'Positive'; focused draws the focus swipe. */
+const glitchButtonHtml = ({ label, intent, width, height, focused = false }) => `<button type="button"
+  class="lib-glitch-button${focused ? ' focused' : ''}" tabindex="-1" data-label="${esc(label)}"
+  style="${glitchColours(
+    GLITCH_INTENTS.find((kind) => kind.intent === intent),
+    false,
+    false
+  )};width:${width}px;
+  height:${height}px;padding:0">${esc(label)}</button>`;
 const glitchTile = (kind, state, title, look) => `<figure class="lib-state">
   <div class="lib-stage" data-state="button.glitch:${state}"
     style="display:flex;gap:24px;background:${GLITCH_STAGE}">

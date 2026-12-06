@@ -4,15 +4,15 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-06 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
 
 ## START HERE
-Jess merged #233 (the pause menu from the UI library, covers #227) into feature/126-ui-work-2.
-1. Open #236. Its scope changed: the End Run screen from the UI library, plus the #181 friendship and fatigue
-   panel in Run Review. Run Review keeps the #233 design (decision 2026-12-06-236-run-review-stays-end-run-screen-review).
-- New shared piece: the kit `FieldBall` (js/ui/hud-kit-items.js) marks the Pokemon on the field on the pause roster
-  and the run HUD roster. Rulings: decision 2026-12-06-233-feel-test-rulings.
-- `G.MenuTeamDetail.Stats` now takes a `hexView` from the caller. #234 (Team menu chips) is still open for the
-  Team menu, the catch screen and the keep-or-sell list.
-- `tools/library/team-detail-draft.js` was not prettier-clean before this slice. It still is not.
-- `assets/screenshots/icon-example-pause-menu-roster.png` is untracked (Jess's reference image).
+#236 is open (End Run and EV screens from the UI library, the Bond panel in Run Review, includes #181).
+Opening: docs/AI Outputs/Issue-236/236 - Slice Opening.md. Jess agreed D1 to D8 and answered Q1 to Q5.
+1. Jess reviews the board pages: `pause.pokemonBond`, `end.evCell`, `mockups/pause` (Run Review tab),
+   `mockups/end-run` (A Row, B Panel) and `mockups/ev-screen` (A, B, C). Jess picks one of each.
+2. Jess answers: the panel title "Bond" also names a bonded move group (GLOSSARY). Keep it, or pick another?
+3. Then the agent writes the red end-goal tests (opening section 6), then the build plan.
+- The game code MUST NOT change before Jess approves the mockups.
+- `G.MenuTeamDetail.Stats` takes a `hexView` from the caller. #234 (Team menu chips) is still open.
+- `tools/library/team-detail-draft.js` is not prettier-clean (from before #233).
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.

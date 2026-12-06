@@ -58,32 +58,47 @@ const pausePocket = (contents, ramp) => {
   const pocket = teamPocket(0, 0, contents, ramp, BAG_ROW.bagColumns);
   return `<div style="position:relative;width:${pocket.width}px;height:${pocket.height}px">${pocket.html}</div>`;
 };
-function pauseButtons() {
+// the button panel's buttons: the pause menu's three, or Run Review's one (#92, PAUSE-MENU section 7)
+const PAUSE_BUTTONS = {
+  menu: [
+    { label: 'Resume', intent: 'Neutral' },
+    { label: 'End Run', intent: 'Negative' },
+    { label: 'Settings', intent: 'Neutral' },
+  ],
+  review: [{ label: 'Back', intent: 'Neutral' }],
+};
+function pauseButtons(list) {
   const { pad, width, height, gap } = PAUSE_SCREEN.buttons,
-    panelHeight = 3 * height + 2 * gap + 2 * pad,
-    button = (label, intent, focused) => `<button type="button" class="lib-glitch-button${focused ? ' focused' : ''}"
-      tabindex="-1" data-label="${esc(label)}" style="${glitchColours(intentOf(intent), false, false)};width:${width}px;
-      height:${height}px;padding:0">${esc(label)}</button>`;
+    panelHeight = list.length * height + (list.length - 1) * gap + 2 * pad,
+    buttons = list.map((button, index) => glitchButtonHtml({ ...button, width, height, focused: index === 0 }));
   return `<div class="lib-clean" style="width:${PAUSE_SCREEN.middle.width}px;height:${panelHeight}px;
     --clean-body:${CLEAN_PANEL.body};--clean-edge:${CLEAN_PANEL.edge};--clean-edge-width:${CLEAN_PANEL.edgeWidth}px">
     <div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      gap:${gap}px">${button('Resume', 'Neutral', true)}${button('End Run', 'Negative')}${button('Settings', 'Neutral')}
-    </div></div>`;
+      gap:${gap}px">${buttons.join('')}</div></div>`;
 }
-/** The middle column, top to bottom; each part is one CRT panel. */
-const pauseMiddleParts = () => [
-  ['heldItem', pauseHeldItem()],
-  ['berries', pausePocket(TEAM_SLOT_BERRIES, berryRamp())],
-  ['teamItems', pausePocket(sampleOf(TEAM_ITEM_STATES, 'four').items, pocketRamp('color.pocketItems'))],
-  ['trash', pausePocket(PAUSE_TRASH, attackStatusRamp())],
-  ['buttons', pauseButtons()],
-  ['runStats', pokemonRunStatsHtml()],
-];
+/** The middle column, top to bottom; each part is one CRT panel. Run Review (review) drops the three pockets, keeps
+ *  one button and adds pause.pokemonBond under the run stats (#236). */
+const pauseMiddleParts = (review) =>
+  review
+    ? [
+        ['heldItem', pauseHeldItem()],
+        ['buttons', pauseButtons(PAUSE_BUTTONS.review)],
+        ['runStats', pokemonRunStatsHtml()],
+        ['bond', pokemonBondHtml()],
+      ]
+    : [
+        ['heldItem', pauseHeldItem()],
+        ['berries', pausePocket(TEAM_SLOT_BERRIES, berryRamp())],
+        ['teamItems', pausePocket(sampleOf(TEAM_ITEM_STATES, 'four').items, pocketRamp('color.pocketItems'))],
+        ['trash', pausePocket(PAUSE_TRASH, attackStatusRamp())],
+        ['buttons', pauseButtons(PAUSE_BUTTONS.menu)],
+        ['runStats', pokemonRunStatsHtml()],
+      ];
 
 // ---------- the screen ----------
 const crtPanel = (id, inner) => `<div class="lib-pause-crt" data-crt="${id}">${inner}</div>`;
-function pauseMenuHtml() {
-  const middle = pauseMiddleParts()
+function pauseMenuHtml(review) {
+  const middle = pauseMiddleParts(review)
     .map(([id, inner]) => crtPanel(id, inner))
     .join('');
   return `<div style="position:absolute;inset:0;display:flex;justify-content:center;align-items:center;
@@ -115,7 +130,7 @@ const PAUSE_ASKS = {
     opensOn: 1,
   },
 };
-function pauseScreen(id, ask) {
+function pauseScreen(id, ask, review) {
   const veil = ask
     ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
         background:${PAUSE_SCREEN_COLOURS.veil}">${modalHtml(ask)}</div>`
@@ -124,7 +139,7 @@ function pauseScreen(id, ask) {
       <button type="button" data-pause-play="out">Play exit</button></div>
     <div class="lib-area-scroll"><div class="lib-screen" data-state="mockups/pause:${id}" data-pause-screen
       style="width:${SCREEN.width}px;height:${SCREEN.height}px;background:${PAUSE_SCREEN_COLOURS.backdrop}"
-      >${pauseMenuHtml()}${veil}</div></div>`;
+      >${pauseMenuHtml(review)}${veil}</div></div>`;
 }
 
 // ---------- the CRT entry and exit (decision 2026-12-06-233-pause-menu-mockup-rulings) ----------
@@ -178,11 +193,12 @@ const pauseFacts = () => `<dl class="lib-facts">
     <dt>Board copy</dt><dd>Only tools/library/pause-mockup.js and mockups.css; every piece is its composite’s own
       builder</dd>
   </dl>`;
-const pauseTab = (id, title, ask, note) => ({
+const pauseTab = (id, title, ask, note, review = false) => ({
   id,
   title,
   note,
-  draw: () => `<section class="lib-story" data-draft="mockups/pause">${pauseScreen(id, ask)}${pauseFacts()}</section>`,
+  draw: () =>
+    `<section class="lib-story" data-draft="mockups/pause">${pauseScreen(id, ask, review)}${pauseFacts()}</section>`,
 });
 const PAUSE_MOCKUP_TABS = [
   pauseTab('menu', 'Menu', null, 'Approved and built (#233, Jess 2026-12-06): the pause menu as the game draws it.'),
@@ -192,6 +208,14 @@ const PAUSE_MOCKUP_TABS = [
     'Destroy Items?',
     PAUSE_ASKS.destroyItems,
     'Resume with items in the Trash pocket opens modal.dialog.negative; the note lists the items. It opens on Cancel.'
+  ),
+  pauseTab(
+    'review',
+    'Run Review',
+    null,
+    'DRAFT (#236): Run Review, the menu read-only after a run. No pockets, one Back button, and pause.pokemonBond ' +
+      'under the run stats.',
+    true
   ),
 ];
 const pauseMockupPage = (tab) => tabbedPage('Pause', PAUSE_MOCKUP_TABS, tab);

@@ -428,3 +428,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Rulings: decision 2026-12-06-233-feel-test-rulings. docs/PAUSE-MENU.md sections 1 to 5 and 7 now describe #233.
 - Checks: check.js passed. The pause, pause-detail and HUD roster smokes passed. Jess approved the look image.
 - Stopped at: Jess merges the branch into feature/126-ui-work-2.
+
+## 2026-12-06 (Claude Code, home), #236 rescope and slice opening
+- Jess kept Run Review as #233 built it. #236 now rebuilds the End Run and EV screens and adds the Bond panel
+  (friendship and fatigue, before and after) to Run Review. #181 closed into #236. Decision
+  2026-12-06-236-run-review-stays-end-run-screen-review.
+- Opening: Jess agreed D1 to D8. F14 checks a fall, a crash and a quit. Fatigue shows as a whole percent.
+- Board: `pause.pokemonBond`, `end.evCell`, `mockups/end-run`, `mockups/ev-screen`, the Run Review tab on `mockups/pause`.
+- Stopped at: Jess picks the mockups and answers the "Bond" title question. No game code changed.
