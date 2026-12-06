@@ -46,13 +46,65 @@ MODAL_PERFECT_PREFIX = re.compile(
     re.I,
 )
 
+# Phrasal verbs (Rule 9.3) that this regex linter knows: each verb's forms, then the (verb, particle) pairs.
+# ste-lint-grammar.py finds any phrasal verb from the sentence structure, so this list only needs the common ones.
+PHRASAL_VERB_FORMS = {
+    "back": "back|backs|backed|backing", "break": "break|breaks|broke|broken|breaking",
+    "bring": "bring|brings|brought|bringing", "carry": "carry|carries|carried|carrying",
+    "circle": "circle|circles|circled|circling", "clean": "clean|cleans|cleaned|cleaning",
+    "come": "come|comes|came|coming", "dive": "dive|dives|dived|dove|diving", "end": "end|ends|ended|ending",
+    "figure": "figure|figures|figured|figuring", "fill": "fill|fills|filled|filling",
+    "find": "find|finds|found|finding", "follow": "follow|follows|followed|following",
+    "give": "give|gives|gave|given|giving", "go": "go|goes|went|gone|going", "hand": "hand|hands|handed|handing",
+    "kick": "kick|kicks|kicked|kicking", "look": "look|looks|looked|looking",
+    "point": "point|points|pointed|pointing", "put": "put|puts|putting", "reach": "reach|reaches|reached|reaching",
+    "roll": "roll|rolls|rolled|rolling", "rule": "rule|rules|ruled|ruling", "run": "run|runs|ran|running",
+    "set": "set|sets|setting", "sort": "sort|sorts|sorted|sorting", "spin": "spin|spins|spun|spinning",
+    "take": "take|takes|took|taken|taking", "think": "think|thinks|thought|thinking",
+    "touch": "touch|touches|touched|touching", "wrap": "wrap|wraps|wrapped|wrapping",
+    "write": "write|writes|wrote|written|writing",
+}
+PHRASAL_VERB_PAIRS = [
+    ("back", "up"), ("break", "down"), ("bring", "up"), ("carry", "on"), ("carry", "out"), ("circle", "back"),
+    ("clean", "up"), ("come", "up with"), ("dive", "into"), ("end", "up"), ("figure", "out"), ("fill", "in"),
+    ("fill", "out"), ("find", "out"), ("follow", "up"), ("give", "up"), ("go", "over"), ("go", "through"),
+    ("hand", "off"), ("hand", "over"), ("kick", "off"), ("look", "into"), ("look", "over"), ("point", "out"),
+    ("put", "off"), ("reach", "out"), ("roll", "back"), ("rule", "out"), ("run", "through"), ("set", "up"),
+    ("sort", "out"), ("spin", "up"), ("take", "off"), ("think", "through"), ("touch", "base"), ("wrap", "up"),
+    ("write", "down"),
+]
+PHRASAL_VERB = re.compile(
+    r"\b(?:" + "|".join(f"(?:{PHRASAL_VERB_FORMS[verb]}) {particle}" for verb, particle in PHRASAL_VERB_PAIRS)
+    + r")\b", re.I)
+
+# British spellings that change to American (Rule 1.14). Advisory while the fork's older docs still hold them.
+BRITISH_SPELLING = re.compile(
+    r"\b(?:(?:colou?r|behaviou?r|favou?r|honou?r|labou?r|neighbou?r|armou?r|harbou?r)(?<!or)(?:s|ed|ing|ful|ite|ites)?"
+    r"|(?:centre|metre|fibre|theatre|litre)s?|(?:defence|offence|licence|pretence)s?|catalogue[sd]?|programmes?"
+    r"|(?:organis|realis|recognis|prioritis|optimis|minimis|maximis|summaris|initialis|normalis|finalis|categoris"
+    r"|customis|visualis|serialis|standardis|authoris|synchronis|utilis|emphasis)(?:e|es|ed|ing|ation|ations)"
+    r"|analys(?:e|ed|ing)|grey|greys|greyed|whilst|amongst|learnt|spelt|judgement|judgements"
+    r"|(?:travell|cancell|modell|labell|levell|signall|fuell)(?:ed|ing|er|ers))\b", re.I)
+
 RULES = [
     ("semicolon", "advisory-free",
      re.compile(r";"),
      "STE bans the semicolon (Rule 8.1). Split into separate sentences."),
     ("phrasal-verb", "advisory-free",
-     re.compile(r"\b(spin(?:ning|s)? up|spun up|reach(?:ing|es|ed)? out|div(?:e|es|ing|ed) into|dove into|kick(?:ing|s|ed)? off|circl(?:e|es|ing|ed) back|touch(?:ing|es|ed)? base)\b", re.I),
-     "Soft phrasal verb. Use the single plain verb (start, contact, read, begin)."),
+     PHRASAL_VERB,
+     "Phrasal verb (Rule 9.3). Use one plain verb (start, contact, examine, find)."),
+    ("contraction", "advisory-free",
+     re.compile(r"\b(?:\w+n['’]t|\w+['’](?:re|ve|ll|d|m)|(?:it|that|there|here|what|let|who|he|she)['’]s)\b", re.I),
+     "Contraction (Rule 4.2). Write the full words (do not, it is)."),
+    ("latin-abbreviation", "advisory-free",
+     re.compile(r"(?<![\w.])(?:e\.\s?g\.|i\.\s?e\.|etc\b\.?|viz\.)", re.I),
+     "Latin abbreviation. Write \"for example\", \"that is\" or \"and so on\"."),
+    ("make-sure-that", "advisory-free",
+     re.compile(r"\b(?:make|makes|made)\s+sure\s+(?!that\b)[A-Za-z]+", re.I),
+     "Write \"make sure that\" (keep the word \"that\")."),
+    ("british-spelling", "advisory",
+     BRITISH_SPELLING,
+     "British spelling (Rule 1.14). Use the American spelling (color, behavior, center, organize)."),
     ("marketing-adjective", "advisory-free",
      re.compile(r"\b(seamless(?:ly)?|robust(?:ly)?|cutting-edge|effortless(?:ly)?|blazing[- ]fast|world-class|state-of-the-art|game-chang(?:ing|er))\b", re.I),
      "Marketing adjective. Delete, or replace with the measurement that earns the claim."),
@@ -190,12 +242,19 @@ def _word_re(base):
     return re.compile(r"\b" + base + r"(?:s|es|ed|d|ing)?\b", re.I)
 
 
+# The STE word count (Rules 8.4 to 8.7) counts each of these as one word: text in parentheses, quoted text,
+# and a number with its unit.
+ONE_WORD_SPANS = re.compile(r"\([^()]*\)|\"[^\"]*\"|“[^”]*”|\b\d+(?:\.\d+)?\s?(?:%|px|ms|s|fps|KB|MB|GB|x)(?!\w)")
+
+
 def _count_words(text):
-    """Count whitespace-separated tokens that contain a letter or a digit.
+    """Count words by the STE rules: whitespace-separated tokens that contain a letter or a digit, after each
+    ONE_WORD_SPANS match shrinks to one token.
 
     Bare punctuation is not a word: a comma left behind by a masked code
     span, or a spaced em dash, does not make a sentence longer.
     """
+    text = ONE_WORD_SPANS.sub(" w ", text)
     return sum(1 for token in text.split() if WORD_CHAR.search(token))
 
 
@@ -2412,12 +2471,20 @@ def report(findings, words_total, as_json, hard_count, baseline):
 def selftest():
     bad = ("The panel is removed; spin up the job. "
            "Perform an analysis of the seamless log. "
-           "We have received the report.")
+           "We have received the report. Don't change the colour, e.g. the rim. "
+           "Make sure the test passes.")
     bad_findings, _ = lint(bad)
     rules = {f["rule"] for f in bad_findings}
     for expected in ("semicolon", "phrasal-verb", "nominalization",
-                     "marketing-adjective", "passive-voice", "present-perfect"):
+                     "marketing-adjective", "passive-voice", "present-perfect",
+                     "contraction", "latin-abbreviation", "make-sure-that", "british-spelling"):
         assert expected in rules, (expected, bad_findings)
+    # Possessives, American spelling and "make sure that" are correct STE.
+    findings, _ = lint("Jess's color and the player's behavior stay. Make sure that the analyses pass.")
+    assert not findings, findings
+    # STE word count: text in parentheses, quoted text and a number with its unit are one word each.
+    findings, _ = lint("The panel (" + " ".join(["word"] * 20) + ") stays at 25 px for the \"quoted label text\" now.")
+    assert not any(f["rule"] == "long-sentence" for f in findings), findings
 
     # MkDocs admonition title variants, including multiple classes and no space.
     for title in (

@@ -1,11 +1,19 @@
 // Path to rule table for inject-rules.js. Each rule is injected once per session, the first time an edit touches a
 // matching path. The tag at the start of each text shows in the transcript and the hook log, so a fire is easy to spot.
-// `gate: true` means the first edit to a matching path is blocked until the coding-principles skill has been loaded.
+// `gate: true` means the first edit to a matching path is blocked until its skill has been loaded: `gateSkill`, or
+// coding-principles when the rule names none.
 // Rule text is a short reminder; CLAUDE.md and the named docs stay the real source.
 const isGameCode = (rel) =>
   (/^js\/.*\.js$/.test(rel) && !/^js\/(vendor\/|app\.min\.js$)/.test(rel) && rel !== 'js/data/changelog.js') ||
   rel === 'dev.html' ||
   /^css\/.*\.css$/.test(rel);
+
+// Development text that the asd-ste100 skill covers (its Modes table). Game text is never STE.
+const isSteDoc = (rel) =>
+  /^docs\/AI Outputs\/.*\.md$/.test(rel) ||
+  /^docs\/decisions\/[^/]+\.md$/.test(rel) ||
+  /^\.ste\/drafts\/.*\.md$/.test(rel) ||
+  ['DEVLOG.md', 'STATE.md', 'TODO.md'].includes(rel);
 
 const RULES = [
   {
@@ -64,10 +72,20 @@ const RULES = [
       'front matter (title, date, issues, area, canonical; see tools/decision-frontmatter.js, areas are the board labels) and ' +
       'keeps a `Canonical:` line naming the spec that holds the rule. DECISIONS.md gets an index line. The task it implies goes in an issue.',
   },
+  {
+    id: 'ste',
+    gate: true,
+    gateSkill: 'asd-ste100',
+    matches: isSteDoc,
+    text:
+      '[rule:ste] This file is STE text (asd-ste100 skill, Modes table). Write it in STE from the start. After each ' +
+      'write, a hook lints the edited lines (medium model) and lists hard findings to fix. Before Jess reads a build ' +
+      'plan or a plan check, run python tools/ste-lint-grammar.py --accurate --hard-only on it once.',
+  },
 ];
 
 function matchRules(rel) {
   return RULES.filter((rule) => rule.matches(rel));
 }
 
-module.exports = { RULES, matchRules };
+module.exports = { RULES, matchRules, isSteDoc };
