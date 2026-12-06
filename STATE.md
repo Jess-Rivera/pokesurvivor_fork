@@ -1,29 +1,30 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-05 evening (Quick, work). Branch: feature/228-run-shops (pushed at aa88d5c1).
+Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops (#229 merged at 2ccfd4bc).
 
 ## START HERE
-#228 is open on `feature/228-run-shops`. Jess agreed the goal, the done-condition and the end-goal test. The #228 body holds the spec, and decision 2026-12-05-228-shop-refusals-and-key-overlays holds the new rules.
-1. If the #228 body on GitHub still says "Done when [Open]", run the `gh issue edit 228` command from the session end. The new body is in `.ste/drafts/228-body.md`.
-2. First build step: the 3 board pages in `tools/library/run-shops-draft.js` get the key overlays and the title `TR Shop`. Jess approves the pages. Then the end-goal smokes (#228 "Done when" item 6), then the build plan.
-3. At home, run `node tools/run-smokes.js --update-looks pause/pause-menu-look` and approve the new image. The stored image is older than the bottom panel rebuild.
+#228 is open on `feature/228-run-shops`. The #228 body holds the spec. Decision 2026-12-05-228-shop-refusals-and-key-overlays holds the rules.
+1. First build step: the 3 board pages in `tools/library/run-shops-draft.js` get the key overlays and the title `TR Shop`. Jess approves the pages. Then the end-goal smokes (#228 "Done when" item 6), then the build plan.
+   - Keys on the default preset: team rows 1 to 6 (`swap_1` to `swap_6`). Offer cards, TR cards and popup slots I J K L (`attack_1` to `attack_4`). Reroll R. Leave has no key.
+   - Reuse the roster key look: `teamText` with `TEAM_SLOT.key` (left -2, top 0). For the popup slots, use the HUD slot call `areaText(key, 20, AREA_FONTS.silver, 'left:-2px;top:4px')`.
+   - Touch points: `runShopTeamRow`, `runShopCards`, `runShopButtons`, `forgetSlot`, the `trMartWindow` title, the page facts ("no keys", "key ... dropped") and the three page notes. No other draft calls these functions.
+   - Ask Jess: a refused (dimmed) team row dims its key too, or keeps it whole as the status symbol does.
+2. At home, run `node tools/run-smokes.js --update-looks pause/pause-menu-look` and approve the new image. The stored image is older than the bottom panel rebuild.
 
 ## Done this session
-- Jess opened #228 in two grill rounds and one follow-up. The #228 body holds rulings R1 to R12.
-- New decision 2026-12-05-228-shop-refusals-and-key-overlays. A refused shop pick takes the cursor and shows a toast. Each pick target shows its key as a corner overlay. Reroll gets a `reroll` action that the player can bind (default R), in both shops and on the level-up screen.
-- The forget-move look file points at the new decision, because the popup slots now show their keys.
+- #229 (closed): STE linters, hooks and chat work mode. Decision 2026-12-06-ste-linters-hooks-and-chat-work-mode. Skill `asd-ste100` sections "Chat" and "Linter" hold the rules.
+- Chat uses STE from `/asd-ste100` until Jess types `no-ste`. Hooks lint each STE doc write and each commit message.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
-- Below Weather Notice sits at y 322 in `js/` and y 310 on the board. The board draws 16 px text lines.
+- The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
+- Below Weather Notice sits at y 322 in `js/` and y 310 on the board.
 - The pause detail keeps its EXP ring. The board removes it. #227 or the pause rework owns it.
-- `gacha-ui.js` still holds the berry pocket colors as hex. The token `color.rim.pocketBerries` exists.
-- No new #218 smoke ran red on the old HUD first.
-- #110 lists the behaviors with no check. Re-Do revives with a bare `invuln = 2` in `player.js`.
+- #110 lists the behaviors with no check.
 - DECISIONS.md (65 KB) and BALANCE.md (64 KB): Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions

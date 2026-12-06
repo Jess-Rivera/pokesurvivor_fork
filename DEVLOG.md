@@ -352,3 +352,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - The forget-move look file points at the new decision. The tree check at the start found no uncommitted work. The three "Trim the asd-ste100 skill" commits each change different files, so they stay.
 - No `js/` or `tools/` change. The commits are docs only, so check.js did not run.
 - Stopped at: the 3 board pages in `run-shops-draft.js` are the first build step.
+
+## 2026-12-06 (Claude Code, home): #229 STE linters, hooks and chat work mode
+- Changed: `tools/ste-lint.py` gets more hard checks and the STE word count, and keeps only the standard library. New `tools/ste-lint-grammar.py` (spaCy and the ASD dictionary) and `tools/ste_dictionary_extract.py`. New hooks `ste-lint-after-write.js` and `ste-lint-commit.js`, and a gate for STE docs.
+- Decided: decision 2026-12-06-ste-linters-hooks-and-chat-work-mode. Chat uses STE from `/asd-ste100` until Jess types `no-ste`. The hooks use the medium model on the edited lines. Build plans get one transformer run.
+- Broke and fixed: the first commit hook stopped commands that only contain the words "git commit". It now uses the heredoc strip of `guard-git.js`, which moved to `lib.js`.
+- Merged #229 into `feature/228-run-shops` (2ccfd4bc). check.js passed.
+- Stopped at: the #228 board pages. No page edit started. STATE.md lists the keys and the touch points.

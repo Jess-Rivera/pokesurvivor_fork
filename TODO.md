@@ -13,8 +13,8 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (Jess 2026-12-01, updated 2026-12-05 evening)
-#228 is open on `feature/228-run-shops`: the board pages first (STATE.md "START HERE"). At home, approve the new pause look image.
+## Next (Jess 2026-12-01, updated 2026-12-06)
+#228 is open on `feature/228-run-shops`: the board pages first. STATE.md "START HERE" lists the keys, the helpers and the touch points. At home, approve the new pause look image. #229 (STE linters and hooks) is closed.
 
 0. Next slice:
    - #126 children:
