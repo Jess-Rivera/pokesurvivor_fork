@@ -89,6 +89,7 @@ const RUN_SHOP_STATUS = {
 };
 // the toast a pick on a dimmed step-2 target shows, before step 1 is done
 // (decision 2026-12-06-228-shop-steps-and-learn-status)
+// Reroll in the Move Trainer is refused the same way until a Pokemon is picked (Jess 2026-12-06)
 const RUN_SHOP_STEP_TOASTS = { moveMart: 'Pick a Pokemon first', trMart: 'Pick a TR first' };
 // for Thunderbolt, by mainline TM learnsets: Pikachu knows it, Gengar learns it, Gyarados is all bonds
 const RUN_SHOP_ROSTER_STATUS = ['knows', 'cannot', 'cannot', 'cannot', 'learn', 'full'];
@@ -142,8 +143,9 @@ const runShopSilver = (right, top, amount) =>
   `<div class="lib-area-piece lib-area-coin" style="${place(right.coinLeft, top)};
       background-image:url('${ROOT}assets/items/pickups/silver16.png')"></div>
     ${shopText(amount, 32, greyTone('white'), `right:${px(right.numberRight)};top:${px(top)}`, AREA_FONTS.counter)}`;
-/** The window: panel.clean, its title and Silver counter, the line under the title, a divider, Reroll and Leave. */
-function runShopWindow(title, line, inner) {
+/** The window: panel.clean, its title and Silver counter, the line under the title, a divider, Reroll and Leave.
+ *  rerollRefused: Reroll is refused (the Move Trainer before a Pokemon is picked). */
+function runShopWindow(title, line, inner, rerollRefused = false) {
   const width = runShopWidth(),
     height = runShopHeight(),
     inset = RUN_SHOP.inset,
@@ -160,16 +162,19 @@ function runShopWindow(title, line, inner) {
     ${runShopSilver({ coinLeft, numberRight: inset + silver.coin + silver.gap }, silver.top, '1,240')}
     ${divider(inset, inset, header.dividerTop)}
     ${inner}
-    ${runShopButtons(width, height)}`
+    ${runShopButtons(width, height, rerollRefused)}`
   );
 }
-const runShopButtons = (width, height) => {
+/** Reroll and Leave at the bottom right. A refused Reroll takes button.glitch's refused look, its key dimmed as a
+ *  dimmed row's. */
+const runShopButtons = (width, height, rerollRefused) => {
   const b = RUN_SHOP.buttons,
     top = height - RUN_SHOP.inset - SHOP.buttonHeight,
     leaveLeft = width - RUN_SHOP.inset - b.leave,
-    rerollLeft = leaveLeft - b.gap - b.reroll;
-  return `${shopButton('Reroll (1)', 'Positive', b.reroll, { style: place(rerollLeft, top) })}
-    ${runShopKey(RUN_SHOP_KEYS.reroll, rerollLeft, top)}
+    rerollLeft = leaveLeft - b.gap - b.reroll,
+    keyDim = rerollRefused ? `opacity:${SHOP.card.dimmed}` : '';
+  return `${shopButton('Reroll (1)', 'Positive', b.reroll, { style: place(rerollLeft, top), refused: rerollRefused })}
+    <div style="${keyDim}">${runShopKey(RUN_SHOP_KEYS.reroll, rerollLeft, top)}</div>
     ${shopButton('Leave', 'Neutral', b.leave, { style: place(leaveLeft, top) })}`;
 };
 const runShopStage = (state, width, height, inner, extra = '') =>
@@ -278,7 +283,8 @@ function moveMartWindow(picked = true) {
     `${runShopTeam(RUN_SHOP.contentTop, (index) => ({ chosen: picked && index === 0 }))}${runShopCards(
       cardsTop,
       picked ? offerWell : null
-    )}`
+    )}`,
+    !picked
   );
 }
 
@@ -443,6 +449,12 @@ const RUN_SHOP_COMMON = `
     'Layout',
     `What you choose from comes first, the answer after it, one over the other: the two shops
     mirror each other top to bottom (Jess 2026-11-21). Plan: docs/AI Outputs/Issue-155/155 - Run Shops Layout.md`
+  )}
+  ${runShopFact(
+    'Refusals',
+    `Every shop refusal is a red toast (the bad tone). It sits by the refused piece (an anchored toast), except on a
+    TR Shop row unable to learn the TR: that row’s tooltip already sits above it, so its toast goes to the stack, bottom
+    left. Decision 2026-12-06-228-shop-steps-and-learn-status`
   )}`;
 function moveMartSection() {
   return `<section class="lib-story" data-draft="run.hud.moveMart">
@@ -457,8 +469,8 @@ function moveMartSection() {
       )}
       ${runShopFact(
         'Steps',
-        `On open no Pokemon is chosen: the four cards are empty and dimmed, their keys too. A pick on one shows the
-        toast “${RUN_SHOP_STEP_TOASTS.moveMart}”. Decision 2026-12-06-228-shop-steps-and-learn-status`
+        `On open no Pokemon is chosen: the four cards and Reroll are dimmed (the cards empty), their keys too. A pick
+        on one shows the toast “${RUN_SHOP_STEP_TOASTS.moveMart}”. Decision 2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${RUN_SHOP_COMMON}
     </dl></section>`;
@@ -487,8 +499,9 @@ function trMartSection() {
         already-knows, “${RUN_SHOP_STATUS.knows.words}”; red unable, for any other reason:
         “${RUN_SHOP_STATUS.cannot.words}” or “${RUN_SHOP_STATUS.full.words}”. Each Pokemon unable to learn it dims its
         row and key (not the icon), shows its words in the ${nameButton('tooltip')} (the shared tooltip rules: the
-        mouse or the cursor resting on it, shown above on Gyarados), and a pick on it shows the same words as a toast;
-        the cursor moving onto it shows no toast. Decision 2026-12-06-228-shop-steps-and-learn-status`
+        mouse or the cursor resting on it, shown above on Gyarados), and a pick on it shows the same words as a red
+        toast in the stack (see Refusals); the cursor moving onto it shows no toast. Decision
+        2026-12-06-228-shop-steps-and-learn-status`
       )}
       ${RUN_SHOP_COMMON}
     </dl></section>`;
