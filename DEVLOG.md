@@ -380,3 +380,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Part 7: the `canonical:` lines, HUD-STYLE "TR Shop", ONBOARDING. Full smoke run: 337 of 337 passed. check.js passed.
 - Not committed: the 3 look images in `tools/smokes/looks/move-shop/`. They wait for Jess to approve them.
 - Later the same session: the shimmer clip and the move family badge layer are fixed, and #231 holds the bag slot item size. Jess approved the 3 look images, and the agent committed them.
+
+## 2026-12-06 (Claude Code, home), #228 slice close
+- Jess passed the feel test. Jess accepted the 5 build notes as they are.
+- #232 (a new child of #126) holds the level-up Reroll button, which goes away at 0 rerolls.
+- The doc-drift pass changed "TM Mart" to "TR Shop" in GDD.md and BALANCE.md. It added a #228 note to move-shop-plan.md, and it put the `reroll` action in FEATURES_GRAB.md.
+- The agent deleted the 2 bug screenshots that 05c31cf8 fixed. The #231 screenshot stays.
+- Stopped at: Jess merges into `main`. The next slice is #230.

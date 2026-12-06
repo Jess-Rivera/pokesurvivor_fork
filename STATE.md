@@ -4,19 +4,12 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 
 ## START HERE
-#228 is open on `feature/228-run-shops`. The build is done: Parts 0 to 7 of the build plan, one commit for each part.
-1. Jess approved the 3 look images on 2026-12-06. They are committed.
-2. The shimmer clip and the badge layer are fixed. #231 holds the bag slot item size.
-3. Jess feel-tests both shops on dev.html after a hard reload (#228 item 8).
-4. Then the slice close: the doc-drift pass, the #228 issue update, and the merge commands for Jess.
-- #230 (the shared move slot piece) waits on #228.
-
-## Build notes for the feel test
-- The Silver coins in the shop window and on the cards are still. The board shows a coin that turns on the window.
-- The TR disc draws up to 0.5 s late on the first open of a run, because the item sheet loads on first use.
-- In Move Trainer step 2, the keys cursor on a different row shows a second ring beside the ring of the chosen row.
-- The replace ask has no note line. The old ask showed the price and the Silver left.
-- `js/ui/run-shop-kit.js` is 506 lines. The plan said about 300.
+#228 passed the feel test on 2026-12-06. The slice close is done on `feature/228-run-shops`.
+1. Jess merges `feature/228-run-shops` into `main`. Then Jess closes #228.
+2. The next slice is #230 (the shared move slot piece). It waited on #228.
+- #232 (a new child of #126): the level-up Reroll button goes away at 0 rerolls.
+- #231: the size of the item icon in a bag slot.
+- Jess accepted the 5 build notes as they are: still coins, late TR disc, second ring, no note line, kit size.
 
 ## Owed by Jess
 - The feel test (START HERE).
