@@ -1,7 +1,7 @@
 // Move Trainer: a held bond that a purchase made usable stays back while the shop is open, and the bond screen
 // opens right after Leave.
 'use strict';
-const { openMoveShop, buyOffer } = require('../lib/move-shop.js');
+const { openMoveShop, buyOffer, leaveShop } = require('../lib/move-shop.js');
 const { waitUntil, waitFrames } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
 
@@ -14,7 +14,7 @@ module.exports = {
     await buyOffer(page, 0);
     await waitFrames(page, FRAMES_WITH_SHOP_OPEN);
     expectState(await page.evaluate(() => G.UI.isOpen('scr-bond')), false, 'the bond screen with the shop open');
-    await page.click('#mshop-leave');
+    await leaveShop(page);
     await waitUntil(page, () => G.UI.isOpen('scr-bond'));
   },
 };
