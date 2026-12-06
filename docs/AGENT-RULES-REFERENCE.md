@@ -55,6 +55,11 @@ blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev to
   tools/decision-frontmatter.js; the area words are the board's area: labels). check.js fails any file without it.
 - catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up".
 - guard-git.js is the git and gh allowlist below.
+- The STE docs (rules.js isSteDoc: docs/AI Outputs, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
+  the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with
+  tools/ste-lint-grammar.py (medium model) and reports the hard findings and British spellings on the edited lines only.
+  ste-lint-commit.js blocks a git commit whose message has a hard STE finding. Both fail open without Python or spaCy.
+  Decision 2026-12-06-ste-linters-hooks-and-chat-work-mode.
 
 ## Manual catch-up briefing (only when tools/catchup.js cannot run)
 Read-only (change nothing on GitHub; fixing things is /triage). Read TODO.md, then pull live state:

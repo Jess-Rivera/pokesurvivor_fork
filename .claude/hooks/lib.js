@@ -114,6 +114,47 @@ function skillWasLoaded(transcriptPath, skillName) {
   return false;
 }
 
+// Runs tools/ste-lint-grammar.py --json on a file, or on stdin text when filePath is null. Returns its findings
+// array, or null when Python, spaCy or the linter fails (the hooks then fail open).
+const STE_LINT_TIMEOUT_MS = 60000;
+function runSteLint(input, filePath, stdinText) {
+  const { spawnSync } = require('child_process');
+  const root = projectDir(input);
+  const args = [path.join(root, 'tools', 'ste-lint-grammar.py'), '--json'];
+  if (filePath) args.push(path.resolve(root, filePath));
+  const result = spawnSync('python', args, {
+    cwd: root,
+    input: stdinText || '',
+    encoding: 'utf8',
+    timeout: STE_LINT_TIMEOUT_MS,
+    env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+  });
+  try {
+    return JSON.parse(result.stdout).violations;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Drops heredoc bodies from a shell command, so words inside a commit message or a script never look like commands.
+// Only up to each heredoc's end marker: whatever follows the <<MARKER on its opening line, and every command after the
+// end marker, is still checked (the old pattern cut everything from the first << to the end, so a git push after a
+// heredoc went unchecked). The end marker line may end in \r (CRLF). A heredoc with no end marker keeps its body: a
+// false block is safer than a missed command.
+function stripHeredocs(command) {
+  return command.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2[ \t]*\r?(?=\n|$)/g, '$3');
+}
+function stripQuotes(text) {
+  return text.replace(/"[^"]*"|'[^']*'/g, '""');
+}
+
+// The command segments (split at && || ; | and line breaks) after heredoc bodies and quoted text are dropped.
+function commandSegments(command) {
+  return stripQuotes(stripHeredocs(command))
+    .split(/&&|\|\||;|\||\r?\n/)
+    .map((segment) => segment.trim());
+}
+
 module.exports = {
   HOOK_DIR,
   LOG_FILE,
@@ -126,4 +167,8 @@ module.exports = {
   cutWithNote,
   blockWith,
   skillWasLoaded,
+  runSteLint,
+  stripHeredocs,
+  stripQuotes,
+  commandSegments,
 };

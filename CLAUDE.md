@@ -56,8 +56,10 @@ Dividing line: "does this change what the game does when you run it?"
   smoke it touches.
 
 ## Project hooks
-.claude/hooks enforce: coding-principles loaded before the first game-code or tools edit, no em-dashes, no whole-file
-reads of heavy files, decision front matter, the git allowlist. Full text.
+.claude/hooks enforce: coding-principles loaded before the first game-code or tools edit, asd-ste100 loaded before the
+first edit of an STE doc, STE lint on each STE doc write and commit message, no em-dashes, no whole-file reads of heavy
+files, decision front matter, the git allowlist. A build plan or plan check also gets one
+`python tools/ste-lint-grammar.py --accurate --hard-only` run before Jess reads it (not a hook). Full text.
 
 ## Git and GitHub (what the assistant may do)
 - MAY: read git state; commit on Jess's checked-out branch at slice boundaries (once `node tools/check.js` and
