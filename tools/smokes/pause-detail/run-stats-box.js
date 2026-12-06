@@ -1,13 +1,13 @@
-// The Run Stats box on the detail panel (#91-3, runinfo('full') with a 40,000 Damage record): twelve rows in the 91d
-// order, Kills the shown Pokemon's own, a five digit Damage read compact, no row overflowing its 200 px column, and
-// the box keeping its 200 px height while its rows scroll (Jess, 2026-11-12).
+// The run stats panel (#91-3, pause.pokemonRunStats in the middle column since #233; runinfo('full') with a 40,000
+// Damage record): twelve rows in the 91d order, Kills the shown Pokemon's own, a five digit Damage read compact, no row
+// overflowing its 250 px panel, and every row inside the panel's 392 px with no scroll.
 'use strict';
 const { MENU, openMenuRun, reopenPauseMenu } = require('../lib/pause-menu.js');
 const { readRunStats } = require('../lib/pause-detail.js');
 const { expectState } = require('../lib/expect.js');
 
 const FIVE_DIGIT_DAMAGE = 40000;
-const BOX_HEIGHT_PX = 200;
+const BOX_HEIGHT_PX = 392;
 
 module.exports = {
   viewport: MENU.viewport,
@@ -47,10 +47,10 @@ module.exports = {
         kills: String(stats.kills),
         damageCompact: true,
         overflow: false,
-        scrolls: true,
+        scrolls: false,
         height: BOX_HEIGHT_PX,
       },
-      'the Run Stats box (Damage ' + stats.rows.Damage + ')'
+      'the run stats panel (Damage ' + stats.rows.Damage + ')'
     );
   },
 };

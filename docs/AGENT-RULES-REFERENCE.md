@@ -53,7 +53,8 @@ blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev to
   (a range read passes). doc-size.js reports STATE.md over 3 KB.
 - decision-frontmatter-guard.js blocks a new docs/decisions file without front matter (shape and area words in
   tools/decision-frontmatter.js; the area words are the board's area: labels). check.js fails any file without it.
-- catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up".
+- catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up". When the prompt
+  starts with "catchup is fresh" (or "catchup-latest.md is fresh"), it hands over catchup-latest.md and runs nothing.
 - guard-git.js is the git and gh allowlist below.
 - The STE docs (rules.js isSteDoc: docs/AI Outputs, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
   the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with

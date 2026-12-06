@@ -1,33 +1,20 @@
-// The ball's buttons take the green focus (#88): Resume first, its move-slot rim green and the others white; Down
-// moves it and wraps, Up wraps the other way, and hovering a button moves it there.
+// The button panel's buttons take the focus (#88, button.glitch since #233): Resume first and only it; Down moves the
+// focus and wraps, Up wraps the other way, and hovering a button moves it there.
 'use strict';
 const { tapKey } = require('../lib/setup.js');
-const { MENU, openMenuRun, readMenu } = require('../lib/pause-menu.js');
+const { MENU, menuButton, openMenuRun, readMenu } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
-const RIM = Object.freeze({ focused: '#38d030', plain: '#e7e7e7' });
-
-const readRims = (page) =>
-  page.evaluate(() => {
-    const fills = (button) => [...button.querySelectorAll('rect')].map((rect) => rect.getAttribute('fill'));
-    return {
-      focused: fills(document.querySelector('.pm-buttons > .pm-button.focused')),
-      others: [...document.querySelectorAll('.pm-buttons > .pm-button:not(.focused)')].map(fills),
-    };
-  });
+const focusedCount = (page) =>
+  page.evaluate(() => document.querySelectorAll('.pause-menu [data-crt="buttons"] .glitch-button.focused').length);
 
 module.exports = {
   viewport: MENU.viewport,
   async run(page) {
     await openMenuRun(page);
-    const rims = await readRims(page);
     expectState(
-      {
-        focus: (await readMenu(page)).focus,
-        focusedGreen: rims.focused.includes(RIM.focused),
-        othersWhiteNotGreen: rims.others.every((fills) => fills.includes(RIM.plain) && !fills.includes(RIM.focused)),
-      },
-      { focus: 'Resume', focusedGreen: true, othersWhiteNotGreen: true },
+      { focus: (await readMenu(page)).focus, focusedCount: await focusedCount(page) },
+      { focus: 'Resume', focusedCount: 1 },
       'on opening'
     );
     const seen = [];
@@ -35,7 +22,7 @@ module.exports = {
       await tapKey(page, key);
       seen.push((await readMenu(page)).focus);
     }
-    await page.hover('.pm-button[data-action="endRun"]');
+    await page.hover(menuButton('endRun'));
     seen.push((await readMenu(page)).focus);
     expectState(seen, ['End Run', 'Settings', 'Resume', 'Settings', 'End Run'], 'Down, Down, Down, Up, then hover');
   },

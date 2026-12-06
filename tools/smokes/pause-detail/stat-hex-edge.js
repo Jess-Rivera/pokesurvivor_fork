@@ -2,7 +2,7 @@
 // and Atk, a tiny level 1 stat is drawn at 10% of the radius, and the level 1 shape is in the first type colour. The
 // edge steps 300, 600, 1000 with HP read at mainline size, and past 1000 a value clamps to the rim.
 'use strict';
-const { MENU, openMenuRun, reopenPauseMenu, readHex } = require('../lib/pause-menu.js');
+const { MENU, openMenuRun, showStatHex, reopenPauseMenu, readHex } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
 const PLACE_TOLERANCE_PX = 1.5;
@@ -23,13 +23,14 @@ const readHpReach = (page) =>
         .querySelector('.pm-hex-run')
         .getAttribute('d')
         .match(/M[0-9.]+ ([0-9.]+)/)[1];
-    return (hexBox.offsetHeight / 2 + 4 - +tipY) / +hexBox.dataset.radius;
+    return (hexBox.offsetHeight / 2 + 2 - +tipY) / +hexBox.dataset.radius;
   });
 
 module.exports = {
   viewport: MENU.viewport,
   async run(page) {
     await openMenuRun(page);
+    await showStatHex(page);
     const hex = await readHex(page);
     expectState(
       {

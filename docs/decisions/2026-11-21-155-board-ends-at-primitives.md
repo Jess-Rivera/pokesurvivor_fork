@@ -17,4 +17,7 @@ canonical: "this file."
 - #155 closes. Its open primitive items (Inputs review, tooltip pin and close icons, colour names, the Tokens and
   Fonts feel test) move to #126.
 
+Superseded in part: the `pause.*` clause by 2026-12-06-233-full-screen-mockups-approved-before-code (full screen
+mockups are approved before code).
+
 Canonical: this file.

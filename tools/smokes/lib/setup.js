@@ -72,14 +72,14 @@ async function tapKey(page, key) {
   await waitFrames(page, 1);
 }
 
-/** Page-side condition: the pause menu is fully open and its panels have stopped sliding (under load the slide-in
- *  transitions can end a few frames after the opening's timer, and a slot aimed at mid-slide is missed). */
+/** Page-side condition: the pause menu is fully open and every CRT panel ([data-crt]) has finished its entry (under
+ *  load an animation can end a few frames after the entry's timer, and a slot aimed at mid-entry is missed). Only the
+ *  CRT counts: the shimmer of the selected portrait never stops (#233). */
 const isPauseMenuSettled = () =>
   G.PauseMenu.isFullyOpen() &&
-  !document
-    .querySelector('.pause-menu')
-    .getAnimations({ subtree: true })
-    .some((animation) => animation instanceof CSSTransition);
+  [...document.querySelectorAll('.pause-menu [data-crt]')].every((panel) =>
+    panel.getAnimations().every((animation) => animation.playState === 'finished')
+  );
 
 /** Escape opens the pause menu; resolves once its opening has finished and its panels have settled. */
 async function openPauseMenu(page) {

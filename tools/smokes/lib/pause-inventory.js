@@ -12,12 +12,13 @@ const INVENTORY = Object.freeze({
   awayPoint: { x: 2, y: 2 }, // a window corner with no slot and no tooltip
 });
 
+// each well and face by its place (#233: the pockets' wells, the held item square, the roster faces)
 const SLOT = Object.freeze({
-  berry: (number) => '.pm-inv-berries .hud-grid-slot:nth-child(' + number + ')',
-  runItem: (number) => '.pm-inv-run-items .hud-grid-slot:nth-child(' + number + ')',
-  pocket: (number) => '.pm-inv-pocket .hud-grid-slot:nth-child(' + number + ')',
-  held: '.pm-detail-held .hud-grid-slot',
-  secondCard: '.pm-team-card[data-drop="team:1"]',
+  berry: (number) => '.pause-menu [data-drop="berry:' + (number - 1) + '"]',
+  runItem: (number) => '.pause-menu [data-drop="run:' + (number - 1) + '"]',
+  pocket: (number) => '.pause-menu [data-drop="pocket:' + (number - 1) + '"]',
+  held: '.pause-menu .pm-held .hud-grid-slot',
+  secondCard: '.pause-menu .pm-roster-face[data-drop="team:1"]',
 });
 
 /** Starts the inventory run (menu shut). Returns the members' plain multipliers, read before any item went on. */
@@ -101,8 +102,7 @@ function readInventory(page) {
       secondPhys: second.physMul,
       secondCd: second.cdMul,
       pocket: team.pocket.map((entry) => (entry ? entry.id : null)),
-      asking: document.querySelector('.pm-buttons').classList.contains('pm-asking-pocket'),
-      pulsing: document.querySelector('.pause-menu').classList.contains('pm-pocket-asking'),
+      asking: G.PauseMenu.isAsking(),
       carrying: G.PauseInventory.isCarrying(),
       berries: team.berries.join(),
       runItems: team.runItems.join(),
@@ -111,9 +111,9 @@ function readInventory(page) {
   });
 }
 
-/** Page-side conditions for waitUntil: the pocket prompt is up, or gone. */
-const isPocketAsking = () => document.querySelector('.pm-buttons').classList.contains('pm-asking-pocket');
-const isPocketAnswered = () => !document.querySelector('.pm-buttons').classList.contains('pm-asking-pocket');
+/** Page-side conditions for waitUntil: the Destroy Items ask is up, or gone. */
+const isPocketAsking = () => G.PauseMenu.isAsking();
+const isPocketAnswered = () => !G.PauseMenu.isAsking();
 
 /** Whether every member's PokeCoin multiplier is the plain one times `multiplier` (1.5 with the Amulet Coin on). */
 const coinsAre = (coinMuls, plainCoinMul, multiplier) =>

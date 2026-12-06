@@ -386,8 +386,11 @@
   border-radius: 50%;
   background: conic-gradient(transparent 0 var(--shade-from), rgba(16, 16, 16, 0.6) var(--shade-from) 360deg);
 }
-.hud-roster-face-host > .cursor-ring {
+/* the field ball (hud-kit-items.js FieldBall): the Pokemon on the field, over the rim at the face's top right */
+.kit-field-ball {
+  position: absolute;
   z-index: 4;
+  pointer-events: none;
 }
 /* a benched Pokemon's status chip, centred on the circle's foot (its top is the chip's bottom) */
 .hud-roster-chip {

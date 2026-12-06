@@ -1,261 +1,131 @@
-/* ============ pause-menu.js: the in-run pause menu, the Poke Ball menu (#82, slice 1 #88) ============
- * Spec: docs/PAUSE-MENU.md (Jess's design, mockup assets/ui/In Run Menu Reduced.png). Solo pause only; co-op keeps
- * the old Team summary screen (scr-pause) while multiplayer is deferred.
+/* ============ pause-menu.js: the in-run pause menu (#82, slice 1 #88; rebuilt in the UI library, #233) ============
+ * Spec: docs/PAUSE-MENU.md. Layout: the board page mockups/pause (decisions 2026-12-06-233-pause-menu-mockup-rulings
+ * and 2026-12-06-233-build-plan-rulings). Solo pause only; co-op keeps the old Team summary screen (scr-pause) while
+ * multiplayer is deferred.
  *
- * Opening, in two steps (each a class on the layer, its look in css/pause-menu.css; Jess's feel test 2026-11-11):
- *   1. the screen dims and the grey circle fades in with the Poke Ball inside, closed                    (OPEN_MS[0])
- *   2. together: the ball opens (red cap up, dark cap down, cut inside the circle) and the four panels slide in
- *      (Run Info from the left, the Pokemon detail panel from the right, team from the bottom, Run Inventory from
- *      the top)                                                                                          (OPEN_MS[1])
- * The caps are a layer ABOVE the buttons, so the opening ball uncovers them. Closing runs the steps in reverse at about
- * twice the speed (CLOSE_MS). Asking for the other direction mid-step turns the step around where it is (CSS transitions
- * reverse from their current value). The game stays paused until the last step has closed: close(onClosed) calls
- * onClosed then.
+ * Four columns, centred on a 1920 x 1080 stage (scaled down to fit smaller windows, never up), over the dimmed run:
+ *   1. the roster (js/ui/pause-pokemon.js RosterColumn)
+ *   2. the detail panel (pause-pokemon.js PokemonDetail: the Team menu's panel with the pause props)
+ *   3. the middle column, top to bottom: the held item square, the berry pocket, the team items pocket, the Trash
+ *      pocket (js/ui/pause-inventory.js), the button panel (here), pause.pokemonRunStats (pause-pokemon.js)
+ *   4. pause.runInfoDetailed (js/ui/pause-run-info.js)
+ * Each of the 9 panels is one CRT panel ([data-crt]): entry, each panel plays the CRT (a dot, a line, then the panel)
+ * for CRT.panelMs, the button panel first and the rest in a random order, each starting CRT.overlapMs after the one
+ * before; exit, every panel plays it in reverse at once, and the game resumes when the exit ends (close(onClosed)).
+ * Esc during the exit does nothing.
  *
- * Buttons: Resume, End Run, Settings, in the run screen's move slot shape (the kit's moveSlotRow), flat body, no grid. White rim, a green rim
- * on the focused one (mouse hover or Up / Down); Enter presses the focused one. What they do is wired by G.Game (wire()).
+ * Buttons: the button panel (panel.clean) holds three button.glitch, Resume and Settings neutral, End Run negative. Up
+ * and Down move the focus, Enter presses the focused one. What they do is wired by G.Game (wire()).
+ * Asks (modal.dialog.negative through G.UI.ask, opening on Cancel): End Run asks "End Run?"; Resume with items in the
+ * Trash pocket asks "Destroy Items?" with their names in the note. G.Game asks blockResume() before every resume
+ * (Resume, Esc, P). While an ask is open the pause key does nothing (answerPauseKey); Esc is the dialog's back-out.
+ * Q and E show the previous and next Pokemon.
  *
- * End Run asks inside the ball, no popup (Jess, 2026-11-11): Resume slides off to a random side and Settings to the other,
- * each vanishing at the ball's inner edge (the button layer is clipped to it). End (red rim) and No (white rim), short
- * enough to share Settings' row, chase in behind Settings from the side Resume left by; focused, an answer keeps its rim
- * and its body turns the rim's dark shade. No has the focus first;
- * Move_Left / Move_Right switch, Enter presses, Esc or the pause key answer No. No sends End and No back out the way they
- * came and brings Resume and Settings back. End ends the run (G.Game's endRun).
- *
- * Resuming with items in the Temporary Pocket (#90, Jess 2026-11-11) asks inside the ball the same way: all three buttons
- * slide out to one side at random, chased in from the other by "Destroy Items in Pocket?" (in End Run's row) over a red
- * Destroy and a grey No, while the pocket's filled slots pulse white. Destroy empties the pocket and resumes; No (or Esc,
- * or the pause key) brings the buttons back. G.Game asks blockResume() before every resume (Resume, Esc, P).
- *
- * Run Review (#92, docs/PAUSE-MENU.md section 7): the end of run reopens this menu read-only (openReview): Run Info, the
- * detail and team panels with all their tooltips, no Run Inventory, nothing accepts an item, and the ball holds one
- * button, Back (Enter or Esc too), which closes the menu and returns to the end of run screen.
- *
- * Layout: a 1920x1080 stage (the mockup's pixels), scaled down to fit smaller windows, never up.
- * The detail and team panels are js/ui/pause-pokemon.js (#89), the Run Inventory and the held item moves
- * js/ui/pause-inventory.js (#90); Run Info is an empty frame until #91.
+ * Run Review (#92, docs/PAUSE-MENU.md section 7): the end of run reopens this menu read-only (openReview): no berry,
+ * team items or Trash pocket, the held item square with its tooltip only, nothing accepts an item, and one button,
+ * Back (Enter or Esc too), which closes the menu and returns to the end of run screen.
  */
 G.PauseMenu = (() => {
   const overlay = G.HudOverlay;
-  if (!overlay || !overlay.ready) return { ready: false };
-  const { html, signal, preact, PALETTE, SlantedPanel, hideTooltip, fitToStage } = overlay.kit;
-  const { SlantedButton, SLANTED_BUTTON, REST_RIM } = overlay.kit; // the shared menu button (also the End Run screen's)
+  if (!overlay || !overlay.ready || !G.Lib.Button.ready) return { ready: false };
+  const { html, signal, hooks, preact, hideTooltip, fitToStage } = overlay.kit;
+  const { GlitchButton } = G.Lib.Button;
 
-  // Step lengths in ms: dim and closed ball in, then ball opens with the panels sliding in. Open is about 0.23 s (Jess,
-  // 2026-11-11, third feel test: halfway between the 0.31 s open and the close) and close about 0.16 s. Each matches a
-  // transition in css/pause-menu.css.
-  const OPEN_MS = [55, 175],
-    CLOSE_MS = [38, 118],
-    STEPS = OPEN_MS.length;
-  // The buttons are the kit's SlantedButton: the run screen's move slot shape at 1.5x (315 x 66 px, Jess 2026-11-11),
-  // white rim at rest, green on focus (REST_RIM, FOCUS_RIM).
-  const BUTTON_ART_WIDTH = SLANTED_BUTTON.artWidth,
-    BUTTON_ART_ROWS = SLANTED_BUTTON.artRows,
-    BUTTON_ART_PIXEL = SLANTED_BUTTON.artPixel;
-  const END_RIM = { light: '#ff8a90', base: '#e8202a', dark: '#7c1016' }; // the End answer's red
-  const ANSWER_ART_WIDTH = 56; // End and No: 168 x 66 px each, side by side in Settings' row inside the ball
-  const ANSWERS = [
-    // Focused, each answer keeps its rim and its body turns the rim's dark shade (Jess, 2026-11-11)
-    { id: 'end', label: 'End', rim: END_RIM, focusRim: END_RIM, focusBody: END_RIM.dark },
-    { id: 'no', label: 'No', rim: REST_RIM, focusRim: REST_RIM, focusBody: REST_RIM.dark },
-  ];
-  const GREY_RIM = { light: '#c4c4c4', base: '#8c8c8c', dark: '#4c4c4c' }; // the pocket prompt's No (Jess, 2026-11-11)
-  const POCKET_ANSWERS = [
-    { id: 'destroy', label: 'Destroy', rim: END_RIM, focusRim: END_RIM, focusBody: END_RIM.dark },
-    { id: 'no', label: 'No', rim: GREY_RIM, focusRim: GREY_RIM, focusBody: GREY_RIM.dark },
-  ];
-  const POCKET_HEADER_ART_WIDTH = 130; // 390 px: "Destroy Items in Pocket?" fits inside the ball's inner circle
+  // the CRT (the board's PAUSE_SCREEN.crt): 9 panels end at 8 x 40 + 140 = 460 ms (Jess 2026-12-06: 400 to 500 ms)
+  const CRT = Object.freeze({ panelMs: 140, overlapMs: 40, first: 'buttons' });
+  // the button panel (the board's PAUSE_SCREEN.buttons): 210 x 54 px buttons, 14 px apart, 20 px from the panel's edge
+  const BUTTON = Object.freeze({ width: 210, height: 54, gap: 14, pad: 20 });
   const BUTTONS = [
-    { id: 'resume', label: 'Resume' },
-    { id: 'endRun', label: 'End Run' },
-    { id: 'settings', label: 'Settings' },
+    { id: 'resume', label: 'Resume', intent: 'neutral' },
+    { id: 'endRun', label: 'End Run', intent: 'negative' },
+    { id: 'settings', label: 'Settings', intent: 'neutral' },
   ];
+  const REVIEW_BUTTONS = [{ id: 'back', label: 'Back', intent: 'neutral' }];
+  // the two asks (decision 2026-12-06-233-pause-menu-mockup-rulings)
+  const END_RUN_ASK = {
+    title: 'End Run?',
+    ok: 'End Run',
+    cancel: 'Cancel',
+    note: 'You will lose any EVs earned and Pokemon caught, including the Poke Balls used.',
+  };
+  const DESTROY_ASK = {
+    message: 'Items in Trash Pocket will be destroyed.',
+    title: 'Destroy Items?',
+    ok: 'Destroy Items',
+    cancel: 'Cancel',
+  };
 
-  // #92 Run Review (docs/PAUSE-MENU.md section 7): the end of run reopens this menu read-only, the ball holding one
-  // button that goes back to the end of run screen.
-  const REVIEW_BUTTONS = [{ id: 'back', label: 'Back' }];
   const reviewing = signal(false);
   let reviewBack = null; // what Back runs once the menu has closed
   const buttonList = () => (reviewing.value ? REVIEW_BUTTONS : BUTTONS);
 
-  const focus = signal(0); // index into buttonList()
-  const answerFocus = signal(1); // index into ANSWERS while asking (No first)
-  const asking = signal(false);
-  const pocketAsking = signal(false), // the Temporary Pocket prompt (#90)
-    pocketFocus = signal(1); // index into POCKET_ANSWERS while it asks (No first)
-  let settingsSide = 1; // the side Settings leaves by while asking (+1 right, -1 left), picked at random each time
-  let level = 0, // how many opening steps are applied (0 closed, STEPS fully open)
-    target = 0,
-    stepTimer = null,
+  const focus = signal(0), // index into buttonList()
+    keyPress = signal({ index: -1, count: 0 }), // Enter pressed this button (it plays its press)
+    crtRun = signal(0); // bumped for each CRT play, so the menu plays it once its panels are on the page
+  let phase = 'closed', // closed, opening, open or closing
+    crtDirection = 'in',
+    phaseTimer = null,
     whenClosed = null,
+    asking = false, // one of this menu's asks is open in scr-ask
     actions = {};
 
-  // ---------- the Poke Ball (drawn here, after b2-lower A11 to E14 closed and F15 to J18 open) ----------
-  const BALL_SIZE = 510,
-    BALL_CENTRE = BALL_SIZE / 2,
-    INNER_RADIUS = 214;
-  // The caps' cut edges: a straight line with a chamfered notch in the middle. Closed, the caps meet at a thin black
-  // line and the two notches make the hole the centre button fills (Jess, 2026-11-11: it opens and closes like a Poke Ball).
-  const TOP_EDGE = [
-    [0, 252],
-    [200, 252],
-    [214, 226],
-    [296, 226],
-    [310, 252],
-    [BALL_SIZE, 252],
-  ];
-  const BOTTOM_EDGE = TOP_EDGE.map(([x, y]) => [x, BALL_SIZE - y]);
-  const points = (list) => list.map(([x, y]) => x + ',' + y).join(' ');
-  const topCap = points([[0, 0], ...TOP_EDGE, [BALL_SIZE, 0]]);
-  const bottomCap = points([[0, BALL_SIZE], ...BOTTOM_EDGE, [BALL_SIZE, BALL_SIZE]]);
-  // the centre button: the hole between the two notches, white with a black stroke; it rides on the top cap
-  const centreButton = points([...TOP_EDGE.slice(1, 5), ...BOTTOM_EDGE.slice(1, 5).reverse()]);
-  const band = points([...TOP_EDGE, ...BOTTOM_EDGE.slice().reverse()]); // the gap between the closed caps
+  const runInfo = G.PauseRunInfo && G.PauseRunInfo.ready ? G.PauseRunInfo : null;
+  const pokemon = G.PausePokemon && G.PausePokemon.ready ? G.PausePokemon : null;
+  const inventory = G.PauseInventory && G.PauseInventory.ready ? G.PauseInventory : null;
 
-  const svgBox = (className, children) =>
-    html`<svg class=${className} width=${BALL_SIZE} height=${BALL_SIZE} viewBox=${'0 0 ' + BALL_SIZE + ' ' + BALL_SIZE}>
-      ${children}
-    </svg>`;
-
-  /** Under the buttons: the grey ring and the black inside. */
-  function BallBack() {
-    return svgBox(
-      'pm-ball pm-ball-back',
-      html`<circle class="pm-ring-outer" cx=${BALL_CENTRE} cy=${BALL_CENTRE} r=${BALL_CENTRE - 2} />
-        <circle class="pm-ring" cx=${BALL_CENTRE} cy=${BALL_CENTRE} r=${BALL_CENTRE - 12} />
-        <circle class="pm-ring-inner" cx=${BALL_CENTRE} cy=${BALL_CENTRE} r=${INNER_RADIUS + 6} />
-        <circle class="pm-inside" cx=${BALL_CENTRE} cy=${BALL_CENTRE} r=${INNER_RADIUS} />`
-    );
-  }
-
-  /** Above the buttons: the two caps (the top one carries the white centre button, Jess 2026-11-11) and the closed
-   *  ball's thin black band, which fades as it opens. */
-  function BallCaps() {
-    return svgBox(
-      'pm-ball pm-ball-caps',
-      html`<defs>
-          <clipPath id="pm-ball-inside"><circle cx=${BALL_CENTRE} cy=${BALL_CENTRE} r=${INNER_RADIUS} /></clipPath>
-        </defs>
-        <g clip-path="url(#pm-ball-inside)">
-          <polygon class="pm-band" points=${band} />
-          <g class="pm-cap pm-cap-bottom">
-            <polygon class="pm-cap-slate" points=${bottomCap} />
-            <polyline class="pm-cap-edge" points=${points(BOTTOM_EDGE)} />
-          </g>
-          <g class="pm-cap pm-cap-top">
-            <polygon class="pm-cap-red" points=${topCap} />
-            <polyline class="pm-cap-edge" points=${points(TOP_EDGE)} />
-            <polygon class="pm-cap-button" points=${centreButton} />
-          </g>
-        </g>`
-    );
-  }
-
-  /** Either Enter key (the main one or the number pad's) on this frame. */
-  const enterTapped = () => G.Input.tap('enter') || G.Input.tap('numpadenter');
-
-  function PocketAsk() {
-    const isAsking = pocketAsking.value;
-    return html`<div class="pm-pocket-ask">
-      <${SlantedPanel}
-        artWidth=${POCKET_HEADER_ART_WIDTH}
-        artRows=${BUTTON_ART_ROWS}
-        artPixel=${BUTTON_ART_PIXEL}
-        rim=${REST_RIM}
-        body=${PALETTE.body}
-        className="pm-pocket-header"
-      >
-        <span class="hud-text">Destroy Items in Pocket?</span>
-      </${SlantedPanel}>
-      <div class="pm-pocket-ask-row">
-        ${POCKET_ANSWERS.map(
-          (answer, index) =>
-            html`<${SlantedButton}
-              key=${answer.id}
-              id=${'pocket-' + answer.id}
-              label=${answer.label}
-              rim=${answer.rim}
-              focusRim=${answer.focusRim}
-              focusBody=${answer.focusBody}
-              artWidth=${ANSWER_ART_WIDTH}
-              focused=${isAsking && pocketFocus.value === index}
-              onEnter=${() => {
-                if (pocketAsking.value) pocketFocus.value = index;
-              }}
-              onPress=${() => pressPocketAnswer(index)}
-            />`
-        )}
-      </div>
-    </div>`;
-  }
-
-  function Buttons() {
-    const isAsking = asking.value || pocketAsking.value;
-    return html`<div class="pm-buttons">
-      ${buttonList().map(
+  // ---------- the panels ----------
+  function ButtonPanel() {
+    const list = buttonList(),
+      height = list.length * BUTTON.height + (list.length - 1) * BUTTON.gap + 2 * BUTTON.pad;
+    return html`<div class="panel-clean pm-button-panel" style=${{ height: height + 'px', gap: BUTTON.gap + 'px' }}>
+      ${list.map(
         (button, index) =>
-          html`<${SlantedButton}
+          html`<${GlitchButton}
             key=${button.id}
             id=${button.id}
             label=${button.label}
-            rim=${REST_RIM}
-            artWidth=${BUTTON_ART_WIDTH}
-            focused=${!isAsking && focus.value === index}
+            intent=${button.intent}
+            width=${BUTTON.width}
+            height=${BUTTON.height}
+            focused=${focus.value === index}
+            pressCount=${keyPress.value.index === index ? keyPress.value.count : 0}
             onEnter=${() => {
-              if (!asking.value && !pocketAsking.value) focus.value = index;
+              if (phase === 'open') focus.value = index;
             }}
             onPress=${() => press(index)}
           />`
       )}
-      <div class="pm-answers">
-        ${ANSWERS.map(
-          (answer, index) =>
-            html`<${SlantedButton}
-              key=${answer.id}
-              id=${answer.id}
-              label=${answer.label}
-              rim=${answer.rim}
-              focusRim=${answer.focusRim}
-              focusBody=${answer.focusBody}
-              artWidth=${ANSWER_ART_WIDTH}
-              focused=${isAsking && answerFocus.value === index}
-              onEnter=${() => {
-                if (asking.value) answerFocus.value = index;
-              }}
-              onPress=${() => pressAnswer(index)}
-            />`
-        )}
-      </div>
-      <${PocketAsk} />
     </div>`;
   }
 
-  // The four panels at their mockup places. The detail and team panels are js/ui/pause-pokemon.js (#89), the Run
-  // Inventory js/ui/pause-inventory.js (#90), Run Info js/ui/pause-run-info.js (#91-2).
-  const runInfo = G.PauseRunInfo && G.PauseRunInfo.ready ? G.PauseRunInfo : null;
-  const pokemon = G.PausePokemon && G.PausePokemon.ready ? G.PausePokemon : null;
-  const inventory = G.PauseInventory && G.PauseInventory.ready ? G.PauseInventory : null;
-  function Panels() {
-    return html`<div class="pm-panel panel-flat pm-panel-info" data-panel="runInfo">
-        ${runInfo ? html`<${runInfo.Panel} />` : null}
-      </div>
-      <div class="pm-panel panel-flat pm-panel-detail" data-panel="detail">
-        ${pokemon ? html`<${pokemon.DetailPanel} />` : null}
-      </div>
-      <div class="pm-panel panel-flat pm-panel-team" data-panel="team">
-        ${pokemon ? html`<${pokemon.TeamPanel} />` : null}
-      </div>
-      <div class="pm-panel panel-flat pm-panel-inventory" data-panel="inventory">
-        ${inventory && !reviewing.value ? html`<${inventory.InventoryPanel} />` : null}
-      </div>`;
+  /** One CRT panel: the wrapper the entry and exit play on. */
+  const crtPanel = (id, content) => html`<div class="pm-crt" data-crt=${id} key=${id}>${content}</div>`;
+
+  function Columns() {
+    const review = reviewing.value,
+      middle = [
+        crtPanel('heldItem', inventory ? html`<${inventory.HeldItemSquare} readOnly=${review} />` : null),
+        review ? null : crtPanel('berries', inventory ? html`<${inventory.BerryPocket} />` : null),
+        review ? null : crtPanel('teamItems', inventory ? html`<${inventory.TeamItemsPocket} />` : null),
+        review ? null : crtPanel('trash', inventory ? html`<${inventory.TrashPocket} />` : null),
+        crtPanel('buttons', html`<${ButtonPanel} />`),
+        crtPanel('runStats', pokemon ? html`<${pokemon.PokemonRunStats} />` : null),
+      ];
+    return html`<div class="pm-columns">
+      ${crtPanel('roster', pokemon ? html`<${pokemon.RosterColumn} />` : null)}
+      ${crtPanel('detail', pokemon ? html`<${pokemon.PokemonDetail} />` : null)}
+      <div class="pm-middle">${middle}</div>
+      ${crtPanel('runInfo', runInfo ? html`<${runInfo.Panel} />` : null)}
+    </div>`;
   }
 
   function Menu() {
+    const run = crtRun.value;
+    hooks.useLayoutEffect(() => {
+      if (run) playCrt(crtDirection);
+    }, [run]);
     return html`<div class="pm-dim"></div>
-      <div class="pm-stage">
-        <div class="pm-centre"><${BallBack} /><${Buttons} /><${BallCaps} /></div>
-        <${Panels} />
-      </div>
+      <div class="pm-stage"><${Columns} /></div>
       ${inventory ? html`<${inventory.CarryGhost} />` : null}`;
   }
 
@@ -267,81 +137,97 @@ G.PauseMenu = (() => {
 
   const fitStage = fitToStage(root);
 
-  // ---------- the steps ----------
-  function applyLevel() {
-    for (let step = 1; step <= STEPS; step++) root.classList.toggle('pm-step' + step, level >= step);
-  }
-  function step() {
-    stepTimer = null;
-    if (level === target) {
-      if (level === 0) finishClose();
-      return;
+  // ---------- the CRT entry and exit ----------
+  /** A copy of list in a random order (presentation only, not the run's seeded random). */
+  function shuffled(list) {
+    const copy = [...list];
+    for (let index = copy.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [copy[index], copy[other]] = [copy[other], copy[index]];
     }
-    const opening = target > level;
-    const duration = opening ? OPEN_MS[level] : CLOSE_MS[level - 1];
-    level += opening ? 1 : -1;
-    applyLevel();
-    stepTimer = setTimeout(step, duration);
+    return copy;
   }
-  function aim(newTarget) {
-    target = newTarget;
-    if (stepTimer) clearTimeout(stepTimer);
-    step();
+  /** Plays every panel's CRT: 'in' staggered from the button panel in a random order, 'out' all at once in reverse. */
+  function playCrt(direction) {
+    const panels = [...root.querySelectorAll('[data-crt]')],
+      first = panels.filter((panel) => panel.dataset.crt === CRT.first),
+      order = direction === 'in' ? [...first, ...shuffled(panels.filter((panel) => !first.includes(panel)))] : panels;
+    order.forEach((panel, index) => {
+      panel.classList.remove('is-crt-in', 'is-crt-out');
+      void panel.offsetWidth; // restart the animation
+      panel.style.setProperty('--crt-ms', CRT.panelMs + 'ms');
+      panel.style.setProperty('--crt-delay', (direction === 'in' ? index * CRT.overlapMs : 0) + 'ms');
+      panel.classList.add('is-crt-' + direction);
+    });
+    const lastsMs = direction === 'in' ? (order.length - 1) * CRT.overlapMs + CRT.panelMs : CRT.panelMs;
+    clearTimeout(phaseTimer);
+    phaseTimer = setTimeout(direction === 'in' ? finishOpen : finishClose, lastsMs);
+  }
+  function startCrt(direction) {
+    crtDirection = direction;
+    crtRun.value = crtRun.value + 1;
+  }
+  function finishOpen() {
+    phaseTimer = null;
+    if (phase === 'opening') phase = 'open';
   }
   function finishClose() {
+    phaseTimer = null;
+    phase = 'closed';
     root.classList.add('pm-hidden');
+    root.classList.remove('is-closing');
     document.body.classList.remove('pm-open');
     const done = whenClosed;
     whenClosed = null;
     if (done) done();
   }
 
-  /** Show the menu and play the opening (or turn a closing around). */
+  /** Show the menu and play the entry. */
   function open() {
+    if (phase !== 'closed') return;
     whenClosed = null;
     hideTooltip();
-    if (root.classList.contains('pm-hidden')) {
-      focus.value = 0;
-      if (root.contains(document.activeElement)) document.activeElement.blur();
-      resetAsking();
-      if (runInfo) runInfo.read(); // #91-2: one snapshot of the run, the world is held still from here
-      if (pokemon) pokemon.read();
-      if (inventory) inventory.read();
-      fitStage();
-      root.classList.remove('pm-hidden');
-      document.body.classList.add('pm-open');
-      void root.offsetWidth; // start the first step's transitions from the closed look
-    }
-    aim(STEPS);
+    focus.value = 0;
+    if (root.contains(document.activeElement)) document.activeElement.blur();
+    if (runInfo) runInfo.read(); // #91-2: one snapshot of the run, the world is held still from here
+    if (pokemon) pokemon.read();
+    if (inventory) inventory.read();
+    fitStage();
+    phase = 'opening';
+    root.classList.remove('pm-hidden', 'is-closing');
+    document.body.classList.add('pm-open');
+    startCrt('in');
   }
-  /** Play the closing; onClosed runs once the menu is gone (the game resumes then). */
+  /** Play the exit; onClosed runs once the menu is gone (the game resumes then). */
   function close(onClosed) {
-    if (root.classList.contains('pm-hidden')) {
+    if (phase === 'closed') {
       if (onClosed) onClosed();
       return;
     }
+    if (phase === 'closing') return;
     whenClosed = onClosed || null;
     hideTooltip();
-    aim(0);
+    phase = 'closing';
+    root.classList.add('is-closing');
+    startCrt('out');
   }
   /** Gone at once, no animation, no callback (the run ended, or a new one starts). */
   function hideNow() {
     endReview();
     hideTooltip();
-    if (stepTimer) clearTimeout(stepTimer);
-    stepTimer = null;
-    level = target = 0;
+    clearTimeout(phaseTimer);
+    phaseTimer = null;
+    phase = 'closed';
     whenClosed = null;
-    applyLevel();
-    resetAsking();
     if (inventory) inventory.read(); // drops anything picked up
     root.classList.add('pm-hidden');
+    root.classList.remove('is-closing');
     document.body.classList.remove('pm-open');
   }
 
   // ---------- #92 Run Review: the end of run's read-only look back ----------
-  /** Open the menu read-only over the ended run: Run Info, detail and team panels, no Run Inventory, one Back button.
-   *  onBack runs once the menu has closed. False when it cannot (the menu is already showing, or no Pokemon panels). */
+  /** Open the menu read-only over the ended run: no pockets, one Back button. onBack runs once the menu has closed.
+   *  False when it cannot (the menu is already showing, or no Pokemon panels). */
   function openReview(onBack) {
     if (!pokemon || isOpen()) return false;
     reviewing.value = true;
@@ -351,9 +237,9 @@ G.PauseMenu = (() => {
     open();
     return true;
   }
-  /** Back (the button, Enter or Esc): play the closing, then run onBack. */
+  /** Back (the button, Enter or Esc): play the exit, then run onBack. */
   function leaveReview() {
-    if (!reviewing.value || target !== STEPS) return;
+    if (!reviewing.value || phase !== 'open') return;
     G.Audio.sfx('back');
     close(() => {
       const back = reviewBack;
@@ -371,173 +257,91 @@ G.PauseMenu = (() => {
   }
   const isReviewing = () => reviewing.value;
 
-  const isOpen = () => !root.classList.contains('pm-hidden');
-  const isClosing = () => isOpen() && target === 0;
-  const isFullyOpen = () => level === STEPS && target === STEPS && !stepTimer; // the last step has finished
+  const isOpen = () => phase !== 'closed';
+  const isClosing = () => phase === 'closing';
+  const isFullyOpen = () => phase === 'open'; // the entry has finished
+  /** One of this menu's asks (End Run, Destroy Items) is open. */
+  const isAsking = () => asking && G.UI.isOpen('scr-ask');
 
-  // ---------- End Run, asked inside the ball ----------
-  const buttonsLayer = () => root.querySelector('.pm-buttons');
-  /** Jump End and No to their waiting side (off the ball, opposite where Settings will leave) with no animation. */
-  function setSide(side) {
-    const layer = buttonsLayer();
-    layer.classList.add('pm-no-slide');
-    layer.classList.toggle('pm-settings-right', side > 0);
-    layer.classList.toggle('pm-settings-left', side < 0);
-    void layer.offsetWidth;
-    layer.classList.remove('pm-no-slide');
-    settingsSide = side;
+  // ---------- the asks (G.UI.ask, modal.dialog.negative) ----------
+  /** Opens an ask; onAnswer(confirmed) runs once it is answered while the menu is still open. */
+  function ask(message, options, onAnswer) {
+    asking = true;
+    G.UI.ask(message, { ...options, intent: 'negative' }).then((confirmed) => {
+      asking = false;
+      if (phase === 'open') onAnswer(confirmed);
+    });
   }
-  function startAsking() {
-    if (asking.value) return;
-    setSide(Math.random() < 0.5 ? -1 : 1); // presentation only, not the run's seeded random
-    answerFocus.value = 1; // No
-    asking.value = true;
-    buttonsLayer().classList.add('pm-asking');
+  function askEndRun() {
+    ask('', END_RUN_ASK, (confirmed) => {
+      if (confirmed && actions.endRun) actions.endRun();
+    });
   }
-  function stopAsking() {
-    if (!asking.value) return false;
-    asking.value = false;
-    buttonsLayer().classList.remove('pm-asking');
-    focus.value = BUTTONS.findIndex((button) => button.id === 'endRun');
-    return true;
-  }
-  function resetAsking() {
-    asking.value = false;
-    pocketAsking.value = false;
-    root.classList.remove('pm-pocket-asking');
-    const layer = buttonsLayer();
-    layer.classList.add('pm-no-slide');
-    layer.classList.remove('pm-asking', 'pm-asking-pocket');
-    void layer.offsetWidth;
-    layer.classList.remove('pm-no-slide');
-  }
-  /** Esc or the pause key while End Run or the pocket prompt is asking: answer No. True when it did (G.Game then keeps
-   *  the menu open). */
-  function answerNo() {
-    if (!stopAsking() && !stopPocketAsking()) return false;
-    G.Audio.sfx('back');
-    return true;
-  }
-
-  // ---------- the Temporary Pocket prompt, asked inside the ball (#90) ----------
-  function startPocketAsking() {
-    if (pocketAsking.value || asking.value) return;
-    const layer = buttonsLayer(),
-      side = Math.random() < 0.5 ? -1 : 1; // the side the buttons leave by; presentation only, not the run's seeded random
-    layer.classList.add('pm-no-slide');
-    layer.classList.toggle('pm-pocket-left', side < 0);
-    layer.classList.toggle('pm-pocket-right', side > 0);
-    void layer.offsetWidth;
-    layer.classList.remove('pm-no-slide');
-    pocketFocus.value = 1; // No
-    pocketAsking.value = true;
-    layer.classList.add('pm-asking-pocket');
-    root.classList.add('pm-pocket-asking');
-  }
-  function stopPocketAsking() {
-    if (!pocketAsking.value) return false;
-    pocketAsking.value = false;
-    buttonsLayer().classList.remove('pm-asking-pocket');
-    root.classList.remove('pm-pocket-asking');
-    focus.value = 0; // Resume
-    return true;
-  }
-  function pressPocketAnswer(index) {
-    if (!pocketAsking.value || target !== STEPS) return;
-    if (POCKET_ANSWERS[index].id === 'no') {
-      answerNo();
-      return;
-    }
-    G.Audio.sfx('confirm');
-    if (inventory) inventory.destroyPocket();
-    pocketAsking.value = false; // the menu closes from here: no slide back
-    root.classList.remove('pm-pocket-asking');
-    if (actions.resume) actions.resume();
+  function askDestroyItems() {
+    const { message, ...options } = DESTROY_ASK;
+    ask(message, { ...options, note: inventory.trashNames().join(', ') }, (confirmed) => {
+      if (!confirmed) return;
+      inventory.destroyPocket();
+      if (actions.resume) actions.resume();
+    });
   }
   /**
-   * G.Game asks before every resume (Resume, Esc, P). True keeps the menu open: an item picked up goes back first, then
-   * items in the Temporary Pocket ask inside the ball.
+   * G.Game asks before every resume (Resume, Esc, P). True keeps the menu open: an item picked up goes back first, an
+   * open ask stays, then items in the Trash pocket ask "Destroy Items?".
    */
   function blockResume() {
-    if (!isOpen() || target !== STEPS) return false;
+    if (phase !== 'open') return false;
     if (inventory && inventory.cancelCarry()) return true;
-    if (pocketAsking.value) return true;
+    if (isAsking()) return true;
     if (inventory && inventory.pocketCount() > 0) {
-      startPocketAsking();
+      askDestroyItems();
       return true;
     }
     return false;
   }
   /** The pause key (Esc or P) while G.Game is paused. False when the menu is not open (G.Game resumes on its own).
-   *  Open, in this order: End Run or the pocket prompt asking answers No; an item picked up goes back, or the
-   *  Temporary Pocket asks (#90); a closing turns around; else the closing plays and resume runs once it is gone. */
+   *  Open, in this order: an ask is open (Esc already went to the dialog), nothing; an item picked up goes back, or the
+   *  Trash pocket asks; the exit is playing, nothing; else the exit plays and resume runs once it is gone. */
   function answerPauseKey(resume) {
     if (!isOpen()) return false;
-    if (answerNo() || blockResume()) return true;
-    if (isClosing()) open();
-    else close(resume);
+    if (isAsking() || blockResume() || isClosing()) return true;
+    close(resume);
     return true;
-  }
-  function pressAnswer(index) {
-    if (!asking.value || target !== STEPS) return;
-    if (ANSWERS[index].id === 'no') {
-      answerNo();
-      return;
-    }
-    G.Audio.sfx('confirm');
-    if (actions.endRun) actions.endRun();
   }
 
   // ---------- buttons and keys ----------
   function press(index) {
-    if (target !== STEPS || asking.value || pocketAsking.value) return; // closing, or End Run or the pocket is asking
+    if (phase !== 'open' || isAsking()) return; // opening, closing, or an ask is open
     focus.value = index;
     G.Audio.sfx('confirm');
     const id = buttonList()[index].id;
-    if (id === 'endRun') startAsking();
+    if (id === 'endRun') askEndRun();
     else if (id === 'back') leaveReview();
     else if (actions[id]) actions[id]();
   }
-  /** Keys while paused (G.Game): Up / Down move the focus, Enter presses, Move_Left / Move_Right show the previous and
-   *  next Pokemon (while End Run asks they switch End and No instead).
-   *  Not while a dialog or Settings is on top. */
+  /** Either Enter key (the main one or the number pad's) on this frame. */
+  const enterTapped = () => G.Input.tap('enter') || G.Input.tap('numpadenter');
+  /** Keys while paused (G.Game): Q and E show the previous and next Pokemon, Up and Down move the focus, Enter presses
+   *  the focused button. Not while a dialog or Settings is on top. */
   function keys() {
-    if (!isOpen() || target !== STEPS || G.UI.isOpen('scr-ask') || G.SettingsUI.isOpen) return;
-    if (pocketAsking.value) {
-      const answerStep = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
-      if (answerStep) {
-        pocketFocus.value = Math.max(0, Math.min(POCKET_ANSWERS.length - 1, pocketFocus.value + answerStep));
-        G.Audio.sfx('hover');
-      }
-      if (enterTapped()) pressPocketAnswer(pocketFocus.value);
-      return;
-    }
-    if (asking.value) {
-      const step = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
-      if (step) {
-        answerFocus.value = Math.max(0, Math.min(ANSWERS.length - 1, answerFocus.value + step));
-        G.Audio.sfx('hover');
-      }
-      if (enterTapped()) pressAnswer(answerFocus.value);
-      return;
-    }
-    const side = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
-    if (side && pokemon) pokemon.step(side); // the detail panel: previous and next Pokemon
+    if (phase !== 'open' || G.UI.isOpen('scr-ask') || G.SettingsUI.isOpen) return;
+    const side = (G.Input.action('cycle_next') ? 1 : 0) - (G.Input.action('cycle_prev') ? 1 : 0);
+    if (side && pokemon) pokemon.step(side);
     const move = (G.Input.action('move_down') ? 1 : 0) - (G.Input.action('move_up') ? 1 : 0);
     const count = buttonList().length;
     if (move && count > 1) {
       focus.value = (focus.value + move + count) % count;
       G.Audio.sfx('hover');
     }
-    if (enterTapped()) press(focus.value);
+    if (enterTapped()) {
+      keyPress.value = { index: focus.value, count: keyPress.value.count + 1 };
+      press(focus.value);
+    }
   }
   /** G.Game hands in what the buttons do: { resume, endRun, settings }. */
   function wire(handlers) {
     actions = handlers || {};
   }
-
-  const isAsking = () => asking.value || pocketAsking.value;
-  const askedSide = () => settingsSide;
 
   return {
     ready: true,
@@ -548,8 +352,6 @@ G.PauseMenu = (() => {
     isClosing,
     isFullyOpen,
     isAsking,
-    askedSide,
-    answerNo,
     blockResume,
     answerPauseKey,
     keys,
@@ -557,7 +359,6 @@ G.PauseMenu = (() => {
     openReview,
     leaveReview,
     isReviewing,
-    OPEN_MS,
-    CLOSE_MS,
+    CRT,
   };
 })();

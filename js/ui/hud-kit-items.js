@@ -247,6 +247,32 @@ G.HudKitItems = (() => {
     ></div>`;
   }
 
+  // ---------- the field ball: the Pokemon on the field (Jess 2026-12-06, #233 feel test) ----------
+  // The open frame of the ball the copy was caught in, centred on the face's rim at its top right, over the rim. Drawn
+  // 1x on a 96 px face (the pause roster) and to the same proportion on any other (0.5x on the run HUD's 48 px).
+  const FIELD_BALL = Object.freeze({ fullScaleFace: 96, angle: Math.PI / 4, fallback: 'poke' });
+  /** The ball the copy `copyUid` was caught in: a Poke Ball for a copy that holds none (an old save, a starter). */
+  function caughtBall(copyUid) {
+    const copy = copyUid ? G.Copies.get(G.DB.save, copyUid) : null;
+    return (copy && copy.caughtIn) || FIELD_BALL.fallback;
+  }
+  /** The field ball on a round face of `faceSize` px; the caller places it in the face's own box (its top left). */
+  function FieldBall({ ball, faceSize }) {
+    const scale = faceSize / FIELD_BALL.fullScaleFace,
+      half = (G.BALL_SPRITES.size * scale) / 2,
+      radius = faceSize / 2;
+    return html`<${BallSprite}
+      ball=${ball}
+      frame=${G.BALL_SPRITES.animations.open[0]}
+      scale=${scale}
+      className="kit-field-ball"
+      style=${{
+        left: radius + Math.cos(FIELD_BALL.angle) * radius - half + 'px',
+        top: radius - Math.sin(FIELD_BALL.angle) * radius - half + 'px',
+      }}
+    />`;
+  }
+
   // ---------- the ball belt (main.shop.pokeball's, decision 2026-11-20-155-main-shop-pokeball-look; the catch screen
   // draws the same belt, decision 2026-11-20-155-catch-window-look; #128) ----------
   // A panel.pixel sized to six wells over the slot grid in the Unified greys, rimmed in the Poke Balls pocket ramp
@@ -302,6 +328,7 @@ G.HudKitItems = (() => {
   // rim and 4 px of padding (the board's TEAM_SLOT.berries); each side rounded up to an even number of art pixels.
   // A well holding an item takes the pocket's base as its ring and shows the 32 px icon at 1x; no names.
   const POCKET = Object.freeze({ well: 36, gap: 6, rim: 12, padding: 4, icon: 32 });
+  const ICON_BOX = { width: POCKET.icon + 'px', height: POCKET.icon + 'px' }; // the icon's holder, so it centres
   const evenArtPixels = (px) => {
     const artPixel = panel.PIXEL_PANEL.artPixel;
     return 2 * Math.ceil(Math.ceil(px / artPixel) / 2) * artPixel;
@@ -315,8 +342,10 @@ G.HudKitItems = (() => {
     return { width, height, wellLeft: (width - contentWidth) / 2, wellTop: (height - POCKET.well) / 2 };
   }
   /**
-   * One pocket: slots [{ key, icon }] (icon null for an empty bought slot) in a row, rimmed in rim (a ramp); className
-   * adds the screen's class, style places it.
+   * One pocket: slots [{ key, icon, tip, attrs, className }] (icon null for an empty bought slot) in a row, rimmed in
+   * rim (a ramp); className adds the screen's class, style places it. A slot's tip ({ name, lines }, the hover
+   * tooltip), attrs (data-*, handlers) and className are optional: the run screen passes none, the pause menu's pockets
+   * pass all three (#233).
    */
   function Pocket({ slots, rim, className, style }) {
     const size = pocketSize(slots.length),
@@ -329,13 +358,19 @@ G.HudKitItems = (() => {
         ${slots.map(
           (slot, index) => html`<div
             key=${slot.key}
-            class="hud-pocket-well"
-            style=${{ left: size.wellLeft + index * (POCKET.well + POCKET.gap) + 'px', top: size.wellTop + 'px' }}
+            class=${'hud-pocket-well' + (slot.icon ? ' is-filled' : '') + (slot.className ? ' ' + slot.className : '')}
+            style=${{
+              left: size.wellLeft + index * (POCKET.well + POCKET.gap) + 'px',
+              top: size.wellTop + 'px',
+              width: POCKET.well + 'px',
+              height: POCKET.well + 'px',
+            }}
+            ...${{ ...(slot.tip && slot.icon ? tooltipHandlers(slot.tip) : {}), ...(slot.attrs || {}) }}
           >
             <${well.Well} size=${POCKET.well} ring=${slot.icon ? rim.base : null}>
               ${
                 slot.icon
-                  ? html`<div style=${{ left: iconAt + 'px', top: iconAt + 'px' }}>
+                  ? html`<div style=${{ left: iconAt + 'px', top: iconAt + 'px', ...ICON_BOX }}>
                       <${IconCanvas} icon=${slot.icon} size=${POCKET.icon} className="hud-item-icon" />
                     </div>`
                   : null
@@ -352,6 +387,8 @@ G.HudKitItems = (() => {
     RunItemBox,
     RUN_BOX_ROWS,
     BallSprite,
+    FieldBall,
+    caughtBall,
     BALL_BELT,
     BallBelt,
     BeltBall,

@@ -395,3 +395,36 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Board: the Tooltip page lists its build facts (pieces, colors, font, padding, width, parts, arrow, layer), as the Toast page does.
 - HUD-STYLE.md stays as it is: it is retiring. The decisions and the code comments point at the "Current" tab.
 - Next: #230.
+
+## 2026-12-06 (Claude Code, home), #233 pause menu: board mockup approved
+- Filed #233 (pause menu from the UI library; covers #227, maybe #100) and #234 (Team menu type chips under the corner).
+- Decisions: full screen mockups are approved before code; the #233 mockup rulings (layout, CRT entry 50 ms apart and
+  560 ms in total, the selected roster look, the End Run and Destroy Items dialogs, the board copy is approximate).
+- Board: main.team.detail (each box a prop), pause.runInfoDetailed, pause.pokemonRunStats and mockups/pause.
+- Checks: headless renders only. check.js and npm run format did not run (Jess skipped them at wrap up).
+- Stopped at: the #233 build (done-condition, test and plan first).
+
+## 2026-12-06 (Claude Code, home), #233 opened: done-condition, end-goal tests, build plan approved
+- #233 holds the done-condition D1 to D14 and the end-goal tests. #236 filed (Run Review design, its own slice).
+- End-goal tests written and red: pause/opening-steps.js (layout, CRT entry and exit), pause-inventory/store-tooltips.js
+  (#227 tracker lines, no em-dash).
+- Plan check: 1 blocker, 11 should-fix, all valid; plan revised. Rulings: decision 2026-12-06-233-build-plan-rulings.
+- Stopped at: Jess approved the build plan. A new session builds it.
+
+## 2026-12-06 (Claude Code, home), #233 built: the pause menu from the UI library
+- Built P1 to P17: four columns, the CRT entry and exit, and `G.UI.ask` for End Run and Destroy Items. Also Q and E,
+  the pockets, the tracker lines (#227), `pause.runInfoDetailed` and the Run Review layout.
+- Both end-goal tests pass. The smokes changed in place. The agent removed the four in-ball End Run smokes (Q6).
+- Fixed in the kit Pocket: the icon sat on the corner of the well. The run screen pockets change too.
+- Checks: check.js and format passed. Full smokes: 332 of 333. The look image waits for Jess.
+- #230: the `blocked` label changed to `ready`. The card moved to Accepted.
+- Stopped at: the feel test by Jess, then the slice close.
+
+## 2026-12-06 (Claude Code, home), #233 feel test fixes and slice close
+- Entry 460 ms (140 ms CRT, 40 ms apart). The Team menu stats box (rows, foot, Hex toggle) holds the three-band hex
+  at the Team hex size. Each band has a 35% fill. Selection ring outside the type rim. Chips under the bar corner, HP bar 272 px.
+- New: the field ball (the open caught-in ball) marks the Pokemon on the field, on the pause roster and the run HUD
+  roster (replaces the yellow field rim and `cursor.ring`). Box titles yellow. Board pages match.
+- Rulings: decision 2026-12-06-233-feel-test-rulings. docs/PAUSE-MENU.md sections 1 to 5 and 7 now describe #233.
+- Checks: check.js passed. The pause, pause-detail and HUD roster smokes passed. Jess approved the look image.
+- Stopped at: Jess merges the branch into feature/126-ui-work-2.

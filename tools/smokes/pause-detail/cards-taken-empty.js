@@ -1,10 +1,10 @@
-// Cards Taken with no team cards yet (#83): its 400 px box holds the note "No cards yet." and no rows.
+// Cards Taken with no team cards yet (#83): its 448 px box holds the note "No cards yet." and no rows.
 'use strict';
 const { MENU, openMenuRun } = require('../lib/pause-menu.js');
 const { readCardsTaken } = require('../lib/pause-detail.js');
 const { expectState } = require('../lib/expect.js');
 
-const BOX_HEIGHT_PX = 400;
+const BOX_HEIGHT_PX = 448; // the Cards Taken box on the 975 px detail panel (#233)
 
 module.exports = {
   viewport: MENU.viewport,

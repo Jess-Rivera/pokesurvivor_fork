@@ -1,5 +1,5 @@
-// The open pause menu looks as approved (#88): the ball with Resume, End Run and Settings, the Run Info panel and
-// the team sheet. The map canvas (#game) is hidden (the map is random); every run clock is masked (timing).
+// The open pause menu looks as approved (#88, rebuilt #233): the roster, the detail panel, the middle column (held
+// item, the pockets, the button panel, the run stats) and Run Info. The map canvas (#game) is hidden (the map is random); every run clock is masked (timing).
 'use strict';
 const { startTestRun, waitUntil, isPauseMenuSettled } = require('../lib/setup.js');
 const { compareLook } = require('../lib/looks.js');

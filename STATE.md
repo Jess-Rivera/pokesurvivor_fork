@@ -1,14 +1,18 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-06 (Claude Code, home). Branch: feature/126-ui-work-2.
+Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-library (off feature/126-ui-work-2).
 
 ## START HERE
-#228 is merged into `feature/126-ui-work-2` and closed.
-1. The next slice is #230 (the shared move slot piece). Jess makes its branch off `feature/126-ui-work-2`.
-- #232 (a child of #126): the level-up Reroll button goes away at 0 rerolls.
-- #231: the size of the item icon in a bag slot.
-- The board keeps one tab ("Current") on In Run - Active, Portraits and Modal. The Tooltip page lists its build facts.
+#233 (the pause menu from the UI library, covers #227) is closed. Jess approved the feel test fixes and the look image.
+1. Jess merges the branch into feature/126-ui-work-2 (`--no-ff`, "Merge #233: ..."). Then Jess pushes.
+2. Pick the next #126 child from TODO.md. #236 (Run Review, its own design) follows #233.
+- New shared piece: the kit `FieldBall` (js/ui/hud-kit-items.js) marks the Pokemon on the field on the pause roster
+  and the run HUD roster. Rulings: decision 2026-12-06-233-feel-test-rulings.
+- `G.MenuTeamDetail.Stats` now takes a `hexView` from the caller. #234 (Team menu chips) is still open for the
+  Team menu, the catch screen and the keep-or-sell list.
+- `tools/library/team-detail-draft.js` was not prettier-clean before this slice. It still is not.
+- `assets/screenshots/icon-example-pause-menu-roster.png` is untracked (Jess's reference image).
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
@@ -16,8 +20,8 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/126-ui-work-2.
 
 ## Watch
 - The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
-- The pause detail keeps its EXP ring. The board removes it. #227 or the pause rework owns it.
 - DECISIONS.md (65 KB) and BALANCE.md (64 KB): Jess decides on a move of old entries to the archives.
+- docs/HUD-STYLE.md still says `cursor.ring` marks the active roster circle. HUD-STYLE will retire, so it stays.
 
 ## Open owner decisions
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
