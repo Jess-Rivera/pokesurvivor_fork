@@ -73,8 +73,9 @@ G.MenuWindowKit = (() => {
    * A button in a box the cursor can sit on. A disabled button never takes the cursor. refusal (#151, decision
    * 2026-11-17-unaffordable-buttons-take-the-cursor): the toast a press shows instead of acting ("Unable to Afford", or
    * a Full pocket's line); the button still takes the cursor and shows its refused look (this box keeps its refused
-   * class, which the smokes read). style places the box; area puts it in a cursor area; action is the button's
-   * data-action (the cursor id by default). look:
+   * class, which the smokes read). refusalTone: the toast's tone ('bad' for the red one, the run shops, #228); the box
+   * carries it as data-refusal-tone for the keys' press. style places the box; area puts it in a cursor area; action
+   * is the button's data-action (the cursor id by default). look:
    *   rounded  the team menu button at 3 px per art pixel, artWidth art pixels wide; the cursor's corners sit on the
    *            box; focusRim: the rim's colours under the cursor (the kit's green by default)
    *   glitch   button.glitch, width x height px (its bar included), label fontSize px, in its intent (#128 S6). It
@@ -93,6 +94,7 @@ G.MenuWindowKit = (() => {
     held = false,
     mirrored = false, // button.glitch only: the shape flipped left to right, the label not
     refusal = null,
+    refusalTone,
     onPress,
     className,
     style,
@@ -106,7 +108,8 @@ G.MenuWindowKit = (() => {
     fontSize,
   }) {
     const focused = cursor.cursorOn() === id,
-      pressNow = () => (refusal ? refuse(refusal, cursor.elementOf(id)) : !disabled && onPress()), // by its box
+      pressNow = () =>
+        refusal ? refuse(refusal, cursor.elementOf(id), undefined, refusalTone) : !disabled && onPress(), // by its box
       glitch = look === 'glitch';
     return html`<div
       class=${'shop-button' + (refusal ? ' refused' : '') + (className ? ' ' + className : '')}
@@ -114,6 +117,7 @@ G.MenuWindowKit = (() => {
       data-cursor-area=${area}
       data-cursor-right=${cursorRight}
       data-refusal=${refusal || undefined}
+      data-refusal-tone=${(refusal && refusalTone) || undefined}
       data-cursor-shown=${glitch && cursor.isShownOn(id) ? '' : undefined}
       style=${{
         ...style,

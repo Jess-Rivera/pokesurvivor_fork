@@ -216,7 +216,7 @@ G.Lib.MenuCursor = (() => {
           atElement = at && elementOf(at),
           refusal = atElement && atElement.dataset.refusal;
         if (at) keyPress.value = { id: at, count: keyPress.value.count + 1 };
-        if (refusal) refuse(refusal, atElement);
+        if (refusal) refuse(refusal, atElement, undefined, atElement.dataset.refusalTone);
         else if (at) press(at);
       } else if (extraKey) extraKey();
       else if (direction) stepFocus(direction[0], direction[1]);
