@@ -130,6 +130,7 @@
     <link rel="stylesheet" href="css/bw-settings.css" />
     <link rel="stylesheet" href="css/bw-catch.css" />
     <link rel="stylesheet" href="css/bw-shop.css" />
+    <link rel="stylesheet" href="css/bw-run-shops.css" />
     <link rel="stylesheet" href="css/hud-overlay.css" />
     <link rel="stylesheet" href="css/pause-menu.css" />
     <link rel="stylesheet" href="css/team-menu.css" />
@@ -668,7 +669,7 @@
         <p id="lvl-sub" class="sub">Choose a reward · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
         <div id="cards" class="cards"></div>
         <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top: 10px">
-          Reroll (<span id="lvl-rr-n">1</span>) · <kbd>R</kbd>
+          Reroll (<span id="lvl-rr-n">1</span>)<span id="lvl-reroll-key"></span>
         </button>
         <p id="lvl-wait" class="note hidden"></p>
       </div>
@@ -696,24 +697,9 @@
       </div>
     </section>
 
-    <!-- Move Shop step 4: the Move Trainer and TM Mart screens (js/ui/shop-ui.js, G.ShopUI) -->
-    <section id="scr-shop" class="scr dim hidden">
-      <div class="box center mshop-box">
-        <h2 id="mshop-title">Move Trainer</h2>
-        <p id="mshop-silver" class="sub mshop-silver"></p>
-        <p id="mshop-sub" class="sub"></p>
-        <div class="mshop-cols">
-          <div id="mshop-team" class="cards mshop-team"></div>
-          <div id="mshop-offers" class="cards mshop-offers"></div>
-        </div>
-        <p id="mshop-hint" class="sub mshop-hint"></p>
-        <div class="row" style="justify-content: center">
-          <button id="mshop-back" class="btn hidden">Cancel</button>
-          <button id="mshop-reroll" class="btn">Reroll</button>
-          <button id="mshop-leave" class="btn">Leave</button>
-        </div>
-      </div>
-    </section>
+    <!-- #228: the run shops, the Move Trainer and the TR Shop (js/ui/shop-ui.js, G.ShopUI, draws inside it from
+         js/ui/run-shop-kit.js; css/bw-run-shops.css) -->
+    <section id="scr-shop" class="scr dim hidden"></section>
 
     <!-- #136: the catch screen (js/ui/catch-ui.js, G.CatchUI, draws inside it from the HUD kit; css/bw-catch.css) -->
     <section id="scr-catch" class="scr dim hidden"></section>
@@ -974,6 +960,7 @@
     <script defer src="js/ui/gacha-ui.js"></script>
     <script defer src="js/ui/inventory-ui.js"></script>
     <script defer src="js/ui/run-ui.js"></script>
+    <script defer src="js/ui/run-shop-kit.js"></script>
     <script defer src="js/ui/shop-ui.js"></script>
     <script defer src="js/ui/catch-ui.js"></script>
     <script defer src="js/ui/keep-sell-ui.js"></script>

@@ -1,31 +1,24 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-05 late afternoon (Quick, work). Branch: feature/126-ui-work-2 (push needed).
+Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
 
 ## START HERE
-Jess closed #217 and #218. #218 merged into `feature/126-ui-work-2` (dca34b23).
-1. At home, run `node tools/run-smokes.js --update-looks pause/pause-menu-look` and approve the new image. The stored image is from 09:24, before the bottom panel rebuild.
-2. Pick the next #126 slice: #228, #227, #221, #222, #179, #181 or #180. #227 and #221 need triage first.
-
-## Done this session
-- Jess feel-tested #217 and #218. Both passed and closed. Jess merged #218 with `--no-ff`.
-- Filed #228 (Move Trainer and TR Shop screens from the UI library) under #126.
-- Decided: the second in-run shop is the `TR Shop` (decision 2026-12-05-228-tr-shop-name).
-- Another Quick chat replaced the #223 linter with `.claude/skills/asd-ste100` (54a2cf74). #223, #224 and #225 closed as not planned.
+#228 passed the feel test on 2026-12-06. The slice close is done on `feature/228-run-shops`.
+1. Jess merges `feature/228-run-shops` into `feature/126-ui-work-2`. Then Jess closes #228.
+2. The next slice is #230 (the shared move slot piece), on a branch off `feature/126-ui-work-2`.
+- #232 (a new child of #126): the level-up Reroll button goes away at 0 rerolls.
+- #231: the size of the item icon in a bag slot.
+- Jess accepted the 5 build notes as they are: still coins, late TR disc, second ring, no note line, kit size.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
-- Below Weather Notice sits at y 322 in `js/` and y 310 on the board. The board draws 16 px text lines.
-- The pause detail keeps its EXP ring. The board takes it away. #227 or the pause rework owns it.
-- `gacha-ui.js` still holds the berry pocket colours as hex. The token `color.rim.pocketBerries` exists now.
-- No new #218 smoke ran red on the old HUD first.
-- #110 lists the behaviors with no check. Re-Do revives with a bare `invuln = 2` in `player.js`.
-- The linter swap (54a2cf74) has no DEVLOG entry or decision file of its own.
-- DECISIONS.md and BALANCE.md are each 64 KB. Jess decides on a move of old entries to the archives.
+- The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
+- The pause detail keeps its EXP ring. The board removes it. #227 or the pause rework owns it.
+- DECISIONS.md (65 KB) and BALANCE.md (64 KB): Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.

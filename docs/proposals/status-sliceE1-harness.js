@@ -125,6 +125,13 @@ function N2(n) { return n; }
     if (bound(from).includes(key)) bad('rebind removes the key from the other action: ' + from + ' is ' + keys(from) + ', expected no ' + key);
     if (I.conflicts().length) bad('a rebind leaves conflicts ' + JSON.stringify(I.conflicts()) + ', expected none'); }
   I.resetBindings();
-  for (const a of I.actionList) if (keys(a) !== I.defaultsFor(a).join(',')) bad('reset ' + a + ': ' + keys(a) + ', expected the default ' + I.defaultsFor(a).join(',')); }
+  for (const a of I.actionList) if (keys(a) !== I.defaultsFor(a).join(',')) bad('reset ' + a + ': ' + keys(a) + ', expected the default ' + I.defaultsFor(a).join(','));
+  // #228 R12: a save from before the reroll action. Its default key comes back only when no saved action uses it.
+  const rerollKey = I.defaultsFor('reroll')[0], oldSave = {};
+  for (const a of I.actionList) if (a !== 'reroll') oldSave[a] = I.defaultsFor(a);
+  const reloadWith = (save) => { saved = save; load('js/core/input.js'); return G.Input.bindingsOf('reroll').join(','); };
+  if (reloadWith(oldSave) !== rerollKey) bad('an old save with ' + rerollKey + ' free: reroll is ' + G.Input.bindingsOf('reroll') + ', expected ' + rerollKey);
+  if (reloadWith({ ...oldSave, cycle_prev: [rerollKey] }) !== '') bad('an old save with ' + rerollKey + ' on cycle_prev: reroll is ' + G.Input.bindingsOf('reroll') + ', expected no key');
+  saved = undefined; load('js/core/input.js'); }
 
 if (fail) { console.log(fail + ' FAILURES'); process.exit(1); } else console.log('all slice E1 checks passed');

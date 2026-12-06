@@ -22,7 +22,7 @@ const M = [
   // ---- stock ----
   ['known moves are offered', 'shops', [['trainerPool(f).filter((id) => !f.hasMove(id)),\n          STOCK', 'trainerPool(f),\n          STOCK'], ['return ids.filter((id) => !f.hasMove(id));', 'return ids;']]],
   ['learned TMs never join the Trainer pool (#149 149f)', 'shops', [['return learned.length ? [...new Set([...pool, ...learned])] : pool;', 'return pool;']]],
-  ['a reroll ignores learned TMs (#149 149f)', 'shops', [['pool = mart ? G.Moves.tmList() : trainerPool(f).filter', 'pool = mart ? G.Moves.tmList() : G.Moves.poolFor(f.mon).filter']]],
+  ['a reroll ignores learned TMs (#149 149f)', 'shops', [["pool = shop.kind === 'mart' ? G.Moves.tmList() : trainerPool(member).filter", "pool = shop.kind === 'mart' ? G.Moves.tmList() : G.Moves.poolFor(member.mon).filter"]]],
   ['the stock rerolls on reopen', 'shops', [['if (!ids)\n      shop.stock.set(\n        f,', 'shop.stock.set(\n        f,']]],
   // ---- the rules ----
   ['a purchase switches the active slot', 'shops', [['} else if (!f.addMove(id, true)) return false;', '} else if (!f.addMove(id)) return false;']]],
@@ -37,9 +37,10 @@ const M = [
   // ---- step 4c: Shop Rerolls ----
   ['a reroll is free forever', 'shops', [['    shop.rerolls--;\n', '']]],
   ['a reroll can show the same 4', 'shops', [['pool.filter((id) => !shown.includes(id)),', 'pool,']]],
-  ['a reroll offers known moves', 'shops', [['pool = mart ? G.Moves.tmList() : trainerPool(f).filter((id) => !f.hasMove(id)),', 'pool = mart ? G.Moves.tmList() : trainerPool(f),']]],
-  ['the count is per member', 'shops', [['    if (!(shop.rerolls > 0)) return false;\n', "    const rk = f ? 'rr' + f.dex : 'rerolls';\n    if (shop[rk] == null) shop[rk] = shop.rerolls;\n    if (!(shop[rk] > 0)) return false;\n"], ['    shop.rerolls--;\n', '    shop[rk]--;\n']]],
+  ['a reroll offers known moves', 'shops', [["pool = shop.kind === 'mart' ? G.Moves.tmList() : trainerPool(member).filter((id) => !member.hasMove(id)),", "pool = shop.kind === 'mart' ? G.Moves.tmList() : trainerPool(member),"]]],
+  ['the count is per member', 'shops', [['    if (!(shop.rerolls > 0)) return false;\n', "    const rk = member ? 'rr' + member.dex : 'rerolls';\n    if (shop[rk] == null) shop[rk] = shop.rerolls;\n    if (!(shop[rk] > 0)) return false;\n"], ['    shop.rerolls--;\n', '    shop[rk]--;\n']]],
   ['a reroll costs Silver', 'shops', [['    shop.rerolls--;\n', '    shop.rerolls--;\n    G.Silver.spend(1);\n']]],
+  ['a team reroll changes only the first Pokemon (#228)', 'shops', [['for (const pokemon of shoppers) shop.stock.set(', 'for (const pokemon of shoppers.slice(0, 1)) shop.stock.set(']]],
 ];
 
 require('../../tools/mutate-runner.js')({

@@ -148,6 +148,19 @@ No longer used in the game, kept in `assets/fonts/`:
 license in `assets/fonts/OFL.txt`) and a modified version, "Pixelify PS", with the
 numbers redrawn to tell them apart better (`tools/make_font.py`).
 
+## Icons
+
+From [Noun Project](https://thenounproject.com/) (Creative Commons Attribution, CC BY 3.0). The attribution images
+are in `assets/icons/toggle/attribution files/`.
+
+| Icon | Creator | Noun Project id | Used as |
+| --- | --- | --- | --- |
+| Check | creative_visionary | 5627764 | `assets/icons/toggle/able.png` |
+| Block | shashank singh | 1957727 | `assets/icons/toggle/unable.png` |
+| Complete | Chehuna | 8372989 | `assets/icons/toggle/already-knows.png` |
+| Heart | il Capitano | 1742987 | `assets/icons/toggle/heart-empty.png`, `heart-full.png` |
+| Bookmark | Bryn Taylor | 101348 | `assets/icons/toggle/favorited.png`, `favorited-not.png` |
+
 ## Trademark
 
 Pokemon is property of Nintendo, Creatures Inc. and GAME FREAK.

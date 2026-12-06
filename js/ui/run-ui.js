@@ -58,15 +58,27 @@ G.RunUI = (() => {
       ico.style.fontWeight = '800';
       ico.style.fontSize = '15px';
     }
-    el.dataset.sfx = 'none'; // el juego pone su propio sonido al elegir
+    el.dataset.sfx = 'none'; // the game plays its own sound on a pick
     if (!o.dim && o.onclick) el.onclick = o.onclick;
     return el;
+  }
+
+  /** The reroll key after the Reroll count (" · R"), as bound in Settings (#228); nothing when the action has no key. */
+  function showRerollKey() {
+    const holder = $('lvl-reroll-key'),
+      label = G.Input.keyLabel('reroll');
+    holder.textContent = '';
+    if (!label) return;
+    const key = document.createElement('kbd');
+    key.textContent = label;
+    holder.append(' · ', key);
   }
 
   function renderCards(list, doneIdx = null) {
     offers = list;
     const left = rerollsLeft();
     $('lvl-rr-n').textContent = left;
+    showRerollKey();
     $('lvl-reroll').classList.toggle('hidden', left <= 0);
     const box = $('cards');
     box.innerHTML = '';
@@ -163,7 +175,8 @@ G.RunUI = (() => {
     cb(c, tgt);
   }
 
-  /** Keyboard for the level-up screen. Cards: slot keys 1-3, R reroll. Vitamins: 1-3 pick a stat, Backspace back. */
+  /** Keyboard for the level-up screen. Cards: the attack keys, the reroll key. Vitamins: the attack keys pick a stat,
+   *  Backspace back. */
   function levelKeys() {
     if (!offers) return;
     if (vit) {
@@ -177,7 +190,7 @@ G.RunUI = (() => {
       return;
     }
     for (let i = 0; i < 3; i++) if (G.Input.action('attack_' + (i + 1))) pick(i);
-    if (G.Input.tap('keyr')) reroll();
+    if (G.Input.action('reroll')) reroll();
   }
 
   /** Co-op: who still has to choose. */

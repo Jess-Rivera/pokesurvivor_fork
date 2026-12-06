@@ -190,6 +190,15 @@ game.player = lead; game.roster = [lead];
   ok(ko.length === 3 && !ko.includes(kp[0]) && ko.every(id => kp.includes(id)), 'Magikarp (pool of 4, knows 1): a reroll still shows its 3 others, never the known one: ' + ko);
   const d = mkF(25, [['thunder-shock']], { dead: true }), sd = open('trainer');
   ok(!S.reroll(sd, d) && S.rerollsLeft(sd) === 1, 'a fainted member: refused, nothing spent');
+  // #228: with no member chosen, the Trainer rerolls each living Pokemon of the team, for one reroll
+  const team = [p, mkF(4, [['ember']]), mkF(7, [['water-gun']], { dead: true })], st = open('trainer'),
+    shownBefore = team.slice(0, 2).map(member => S.offers(st, member));
+  ok(S.reroll(st, null, team) && S.rerollsLeft(st) === 0, 'a team reroll spends 1: ' + S.rerollsLeft(st) + ' left');
+  ok(team.slice(0, 2).every((member, i) => S.offers(st, member).length === 4 && !S.offers(st, member).some(id => shownBefore[i].includes(id))),
+    'a team reroll gives each living Pokemon 4 new offers: ' + shownBefore.join(' / ') + ' -> ' + team.slice(0, 2).map(member => S.offers(st, member)).join(' / '));
+  ok(!st.stock.has(team[2]), 'a team reroll skips the fainted Pokemon');
+  const sAllFainted = open('trainer');
+  ok(!S.reroll(sAllFainted, null, [team[2]]) && S.rerollsLeft(sAllFainted) === 1, 'a team reroll with only fainted Pokemon: refused, nothing spent');
   const m = open('mart'), t1 = S.offers(m);
   ok(S.reroll(m, null), 'the Mart rerolls its TMs');
   const t2 = S.offers(m), list = M.tmList();

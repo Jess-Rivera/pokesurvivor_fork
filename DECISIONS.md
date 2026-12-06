@@ -6,6 +6,10 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-06, #228 the build plan rulings: Esc, TR changes, rerolls, refused cards, empty cards, the buff popup line and the buy feedback (Jess)](docs/decisions/2026-12-06-228-shop-step-rules-from-the-build-plan.md)
+- [2026-12-06, #228 each run shop has two steps, the TR Shop shows a learn status on each Pokemon, and each shop refusal is a red anchored toast (Jess)](docs/decisions/2026-12-06-228-shop-steps-and-learn-status.md)
+- [2026-12-06, STE gets two linters, three hooks and a chat work mode that Jess starts and stops (Jess)](docs/decisions/2026-12-06-ste-linters-hooks-and-chat-work-mode.md)
+- [2026-12-05, #228 a refused shop pick shows a toast, each pick target shows its key, and Reroll gets a key that the player can bind (Jess)](docs/decisions/2026-12-05-228-shop-refusals-and-key-overlays.md)
 - [2026-12-05, STE applies only to development text, the passive follows rule 3.6, and development text uses American English (Jess)](docs/decisions/2026-12-05-ste-scope-passive-and-spelling.md)
 - [2026-12-05, #228 the second in-run shop is the TR Shop; TR Mart and TM Mart do not name it (Jess)](docs/decisions/2026-12-05-228-tr-shop-name.md)
 - [2026-12-05, #218 also rebuilds the bottom panel to the approved #155 look; the enemy bar takes the new bar.life (Jess)](docs/decisions/2026-12-05-218-bottom-panel-joins-the-slice.md)

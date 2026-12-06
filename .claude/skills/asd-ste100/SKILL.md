@@ -1,8 +1,8 @@
 ---
 name: asd-ste100
-description: "Write and lint text in ASD-STE100 Simplified Technical English (STE). On the PokeSurvivor fork, use it for every Mode 2 text. Mode 2 text is plans, specs, audits, reviews, docs/decisions files, commit messages, DEVLOG, STATE, TODO, and issue and comment drafts. Only for development text between Jess and the AI agents. Not for any text in the game."
+description: "Write and lint text in ASD-STE100 Simplified Technical English (STE). On the PokeSurvivor fork, use it for every Mode 2 text. Mode 2 text is plans, specs, audits, reviews, docs/decisions files, commit messages, DEVLOG, STATE, TODO, and issue and comment drafts. Only for development text between Jess and the AI agents. Not for any text in the game. When Jess types /asd-ste100, chat replies also use STE until Jess types no-ste."
 metadata:
-  version: 0.4.1-pokesurvivor
+  version: 0.5.0-pokesurvivor
   upstream: "danyuchn/asd-ste100-skill v0.4.1, MIT (LICENSE). This file is a trimmed fork with the PokeSurvivor rules. Rule numbers refer to ASD-STE100 Issue 9."
 ---
 
@@ -25,6 +25,18 @@ STE removes two causes of misreading: words with more than one meaning, and sent
 - STE-flavored: apply the structural rules, the spelling rule and the project rules. Use the other lexical rules as advice.
 
 This skill applies only to the development text in the Modes table, between Jess and the AI agents. It does not apply to text in the game, for example `lang-en.js` strings, `js/data/changelog.js` entries and UI labels. Game text keeps a natural voice and its current spelling.
+
+## Chat
+
+A file in the Modes table always uses STE. A chat reply uses STE only in work mode:
+
+| Event | Result |
+|---|---|
+| This skill loads (Jess types `/asd-ste100`, or the grilling skill loads it) | Work mode starts. A plan or a grill round in chat uses the Strict mode. Other chat replies use the STE-flavored mode. |
+| Jess types `no-ste`, or `-ste` as a separate word | Work mode stops. Chat replies use plain English again. Files keep STE. |
+| Jess types `/asd-ste100` again | Work mode starts again. |
+
+If the agent loads this skill only to write a file, work mode does not start. A skill stays in the conversation after it loads. Thus the off command is the only signal that work mode stopped. The linters do not check chat replies.
 
 ## Structural rules
 
@@ -66,13 +78,13 @@ In a vertical list, a colon ends a sentence for the word count.
 
 Use the infinitive, the imperative, the simple present, the simple past and the simple future. You can use a past participle as an adjective (3.3). Do not use the present perfect or other compound forms (3.4). Write "we received", not "we have received".
 
-Use an "-ing" form only as a technical noun or in a technical noun, such as "loading screen" (3.5). Do not use an "-ing" form as a verb. The linter does not check this rule.
+Use an "-ing" form only as a technical noun or in a technical noun, such as "loading screen" (3.5). Do not use an "-ing" form as a verb. Only `tools/ste-lint-grammar.py` checks this rule.
 
 Exception: keep a compound form when it gives information that the simple form cannot give. Examples are current relevance ("the job has completed") and a hedge ("may have failed").
 
 ## Lexical rules
 
-This skill does not hold the ASD dictionary of about 900 approved words, so these rules are advice.
+This skill does not hold the ASD dictionary of about 900 approved words, so these rules are advice. ASD permits no copy of the dictionary in the repo. On the home machine, `tools/ste_dictionary_extract.py` reads Jess's copy of the PDF in the gitignored `.ste/` folder into `.ste/ste-dictionary.json`. That file is private: never commit it, and never paste its content into a tracked file. `tools/ste-lint-grammar.py` uses it for advisory findings.
 
 - Plain words: use the plainest common word that keeps the meaning.
 - One word for one meaning: use one word for one action in a document. Do not use two synonyms for the same action.
@@ -94,11 +106,12 @@ This skill does not hold the ASD dictionary of about 900 approved words, so thes
 
 1. Find the mode for the text in the Modes table.
 2. Write the draft in STE from the start. Do not write normal English and convert it later.
-3. Run `python tools/ste-lint.py <file>` on the draft.
-4. Correct each hard finding.
-5. Judge each advisory finding.
-6. Check these items by hand: noun clusters, "-ing" forms, pronouns, and the rules L1 to L5.
-7. Give the text with the result line of the linter.
+3. Lint the draft (see "Linter"):
+   - In Claude Code, the hook lints each write. Correct each finding that it lists.
+   - In Amazon Quick, run `python tools/ste-lint.py <file>`. Correct each hard finding, and judge each advisory finding.
+4. Before Jess reads a build plan or a plan check, run `python tools/ste-lint-grammar.py --accurate --hard-only <file>` one time. Correct each hard finding.
+5. Check these items by hand: the word "with", pronouns, one instruction for each sentence, the meaning rules below, and the rules L1 to L5. In Quick, also check noun clusters and "-ing" forms.
+6. Give the text with the result line of the linter.
 
 Keep the meaning of the source text:
 
@@ -126,27 +139,47 @@ Give the text, then the result line of the linter, then each `Kept as-is:` line.
 
 ## Linter
 
-`tools/ste-lint.py` uses only the Python standard library. It reads files or stdin.
+There are two linters. Both read files or stdin. A hard finding makes the run fail. An advisory finding does not change the exit code.
+
+| Linter | Needs | Runs in |
+|---|---|---|
+| `tools/ste-lint.py` | The Python standard library (Python 3.12 or later) | Amazon Quick and Claude Code |
+| `tools/ste-lint-grammar.py` | spaCy, the models `en_core_web_md` and `en_core_web_trf`, and `.ste/ste-dictionary.json` | Claude Code on the home machine |
+
+`ste-lint-grammar.py` runs each check of `ste-lint.py`, then its own checks. If spaCy, a model or the dictionary is missing, it does not do the checks that need it, and it writes a note.
 
 | Option | Result |
 |---|---|
 | `--json` | The linter prints the findings as JSON. |
 | `--baseline N` | The run passes when the hard findings are N or fewer. |
 | `--disable a,b` | The linter does not report the rules a and b. |
-| `--selftest` | The linter runs its built-in tests. |
+| `--selftest` | `ste-lint.py` only. The linter runs its built-in tests. |
+| `--accurate` | `ste-lint-grammar.py` only. The linter uses the transformer model. It is slower, and it is more accurate. |
+| `--hard-only` | `ste-lint-grammar.py` only. The linter prints the hard findings and a count of the advisory findings. |
+| `--output FILE` | `ste-lint-grammar.py` only. The linter writes the report to FILE in UTF-8. Use it in PowerShell, because `>` can write UTF-16. |
 
-The linter reports these hard findings:
+| Finding | Linter | Level |
+|---|---|---|
+| Semicolon, long sentence, nominalization, marketing adjective, synonym rotation, list item that ends in a conjunction | Both | Hard |
+| Contraction, Latin abbreviation, "make sure" without "that", phrasal verb from a list | Both | Hard |
+| British spelling | Both | Advisory |
+| Passive voice, compound tense | `ste-lint.py` (regex) | Advisory |
+| Passive voice, compound tense | `ste-lint-grammar.py` (parser). These findings replace the regex findings. | Advisory |
+| Any phrasal verb, "-ing" form as a verb, noun cluster of more than 3 words, condition after the instruction | `ste-lint-grammar.py` | Hard |
+| Word that the dictionary does not approve, approved word in a different part of speech | `ste-lint-grammar.py` | Advisory |
 
-- Semicolons
-- Long sentences
-- Phrasal verbs from a short list
-- Nominalization
-- Marketing adjectives
-- Synonym rotation. A `GLOSSARY.md` term pair can cause this finding. Judge each one.
-- A list item that ends in a conjunction
+A synonym rotation finding can come from a `GLOSSARY.md` term pair. Judge each one. The dictionary findings do not include `GLOSSARY.md` words, proper nouns or code identifiers. The long-sentence check counts words with the word count rules above.
 
-Passive voice and compound tenses are advisory findings. They do not change the exit code. The passive message permits an actor that is not relevant, but rule 3.6 applies on this fork.
+The linters do not check the word "with", pronouns, one instruction for each sentence, or the meaning rules. They do not report hedges.
 
-The linter counts each token between spaces as a word. Thus it can report a long sentence that the word count rules permit. Count the sentence again with those rules. If the count is in the limit, keep the sentence.
+### Hooks (Claude Code only)
 
-The linter does not check noun clusters, "-ing" forms, pronouns, or phrasal verbs outside its list. It does not report hedges.
+| Hook | When | Result |
+|---|---|---|
+| `inject-rules.js` | The first edit of a file from the Modes table in a session | The edit stops until this skill loads. |
+| `ste-lint-after-write.js` | Each write to a file from the Modes table | `ste-lint-grammar.py` (medium model) lints the file. The hook lists the hard findings and the British spellings on the lines that the edit wrote. It gives only a count of the other advisory findings. |
+| `ste-lint-commit.js` | Each `git commit` | The commit stops while its message has a hard finding. |
+
+The hooks do not use the transformer model, because a large file takes 10 seconds or more with it. Step 4 of the procedure does the transformer run.
+
+To read the advisory findings, Jess runs `python tools/ste-lint-grammar.py --accurate --output .ste/lint-report.txt <file>` and gives the agent the lines to correct.

@@ -13,12 +13,13 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 (CLAUDE.md "Subagents"; the scout serves the improve-codebase-architecture skill). Run plan-checker only on game-code plans that go to Jess for approval, never on small or tools-only plans (Jess,
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
-## Next (Jess 2026-12-01, updated 2026-12-05 late afternoon)
-Jess closed #217 and #218. At home, approve the new pause look image (STATE.md "START HERE"). Then pick the next #126 slice.
+## Next (Jess 2026-12-01, updated 2026-12-06)
+#228 passed the feel test (2026-12-06). Jess merges `feature/228-run-shops` into `feature/126-ui-work-2` and closes #228. Next: #230. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #228 Move Trainer and TR Shop screens
+     - #230 the shared move slot piece (next, after the #228 merge)
+     - #232 the level-up Reroll button at 0 rerolls (triage first)
      - #227 pause menu bags (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
      - #179 Items Bag grid, #181 run-end friendship and fatigue, #180 top bar colours

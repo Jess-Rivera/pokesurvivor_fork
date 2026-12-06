@@ -345,3 +345,45 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Another Quick chat replaced the #223 linter with `.claude/skills/asd-ste100` (54a2cf74). #223, #224 and #225 closed as not planned.
 - No `js/` or `tools/` change in this chat. The commit is docs only, so check.js did not run for it.
 - Stopped at: the pause look image waits for approval at home. Next: pick a #126 slice.
+
+## 2026-12-05 evening (Quick, work): #228 slice opening
+- Changed: Jess opened #228 on `feature/228-run-shops`, cut from `feature/126-ui-work-2`. Two grill rounds and one follow-up set the goal, the done-condition and the end-goal test. The new #228 body holds rulings R1 to R12.
+- Decided: decision 2026-12-05-228-shop-refusals-and-key-overlays. A refused shop pick takes the cursor and shows a toast. Each pick target shows its key as a corner overlay. Reroll gets a `reroll` action that the player can bind (default R), in both shops and on the level-up screen.
+- The forget-move look file points at the new decision. The tree check at the start found no uncommitted work. The three "Trim the asd-ste100 skill" commits each change different files, so they stay.
+- No `js/` or `tools/` change. The commits are docs only, so check.js did not run.
+- Stopped at: the 3 board pages in `run-shops-draft.js` are the first build step.
+
+## 2026-12-06 (Claude Code, home): #229 STE linters, hooks and chat work mode
+- Changed: `tools/ste-lint.py` gets more hard checks and the STE word count, and keeps only the standard library. New `tools/ste-lint-grammar.py` (spaCy and the ASD dictionary) and `tools/ste_dictionary_extract.py`. New hooks `ste-lint-after-write.js` and `ste-lint-commit.js`, and a gate for STE docs.
+- Decided: decision 2026-12-06-ste-linters-hooks-and-chat-work-mode. Chat uses STE from `/asd-ste100` until Jess types `no-ste`. The hooks use the medium model on the edited lines. Build plans get one transformer run.
+- Broke and fixed: the first commit hook stopped commands that only contain the words "git commit". It now uses the heredoc strip of `guard-git.js`, which moved to `lib.js`.
+- Merged #229 into `feature/228-run-shops` (2ccfd4bc). check.js passed.
+- Stopped at: the #228 board pages. No page edit started. STATE.md lists the keys and the touch points.
+
+## 2026-12-06 (Claude Code, home): #228 board pages approved
+- Changed: the 3 pages in `run-shops-draft.js` show the key overlays, the `TR Shop` title and the opening and default states. They also show the status icons, an anchored refusal and the TR price for each Pokemon. New `tools/make_learn_status_icons.py`. The Tooltip page lost its Unified tab. CREDITS.md credits the Noun Project icons.
+- Decided: decision 2026-12-06-228-shop-steps-and-learn-status. Each shop has two steps. The shops show no tooltip. Each shop refusal is a red anchored toast.
+- Found: `G.Shops.price` depends only on the slots filled, not on the move. Thus the four cards always show one price.
+- Stopped at: the end-goal smokes. Jess approved the pages.
+
+## 2026-12-06 (Claude Code, home), #228 build plan approved
+- Wrote the #228 build plan (`docs/AI Outputs/Issue-228/228 - Run Shops Build Plan.md`) in STE.
+- The plan check found a blocker: a key that closes the shop at keydown also reaches the run (Esc pauses, Space dodges).
+  Version 2 adds Part 6 (`game.js` resumes the run one frame later) and answers each other finding.
+- Jess ruled O1 to O10 (decision 2026-12-06-228-shop-step-rules-from-the-build-plan) and agreed A1 to A7.
+- No code changed. Next: a new session builds #228, the end-goal smokes first.
+
+## 2026-12-06 (Claude Code, home), #228 build: Parts 0 to 7
+- Part 0: 9 end-goal smokes. Each one failed on the old code. The other shop smokes now use the new screen ids.
+- Parts 1 to 3: the `reroll` key action, the red refusal tone in `CursorButton`, and the team reroll in `G.Shops.reroll`.
+- Parts 4 to 6: `js/ui/run-shop-kit.js` (506 lines, the plan said about 300), the new `js/ui/shop-ui.js`, and the close flag in `game.js`.
+- Part 7: the `canonical:` lines, HUD-STYLE "TR Shop", ONBOARDING. Full smoke run: 337 of 337 passed. check.js passed.
+- Not committed: the 3 look images in `tools/smokes/looks/move-shop/`. They wait for Jess to approve them.
+- Later the same session: the shimmer clip and the move family badge layer are fixed, and #231 holds the bag slot item size. Jess approved the 3 look images, and the agent committed them.
+
+## 2026-12-06 (Claude Code, home), #228 slice close
+- Jess passed the feel test. Jess accepted the 5 build notes as they are.
+- #232 (a new child of #126) holds the level-up Reroll button, which goes away at 0 rerolls.
+- The doc-drift pass changed "TM Mart" to "TR Shop" in GDD.md and BALANCE.md. It added a #228 note to move-shop-plan.md, and it put the `reroll` action in FEATURES_GRAB.md.
+- The agent deleted the 2 bug screenshots that 05c31cf8 fixed. The #231 screenshot stays.
+- Stopped at: Jess merges into `feature/126-ui-work-2`. The next slice is #230, branched off `feature/126-ui-work-2`.

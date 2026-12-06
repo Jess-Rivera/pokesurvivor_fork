@@ -30,10 +30,6 @@ const TOOLTIP_COLOURS = {
   needle: greyTone('mid'),
 };
 const TOOLTIP_SAMPLE = { name: 'Leftovers', text: 'Recover 1.5% of your max HP per second.' }; // js/data/items.js
-const TOOLTIP_MOVE_SAMPLE = {
-  name: 'Thunder Shock',
-  text: 'Placeholder move text: what it does, then the Cards: line, cd 1.2 s to 0.92 s.',
-};
 
 // ---------- the icons: 12 x 12 character maps, the G.Icons style (js/ui/icons.js); k outline, w the icon's colour ----------
 const TOOLTIP_ICONS = {
@@ -146,66 +142,6 @@ function tooltipHtml(state, sample = TOOLTIP_SAMPLE) {
       )
       .join('');
   return `<div class="lib-clean lib-tip" style="${style}">${bar}${head}${text}</div>`;
-}
-function tooltipSection() {
-  const tiles = TOOLTIP_STATES.map(
-    (state) => `<figure class="lib-state">
-      <div class="lib-stage" data-state="tooltip:${state.id}" style="background:${CLEAN_STAGE}">${tooltipHtml(state)}</div>
-      <figcaption>${nameButton('tooltip.' + state.id)}<br>${esc(state.title)}</figcaption></figure>`
-  ).join('');
-  const moveTile = `<figure class="lib-state">
-      <div class="lib-stage" data-state="tooltip:hoverPokemon" style="background:${CLEAN_STAGE}">${tooltipHtml(
-        TOOLTIP_STATES[0],
-        TOOLTIP_MOVE_SAMPLE
-      )}</div>
-      <figcaption>${nameButton('tooltip.hover')}<br>On a move: still Michroma (placeholder text)</figcaption></figure>`;
-  const icons = Object.keys(TOOLTIP_ICONS)
-    .map(
-      (name) => `<figure class="lib-state">
-      <div class="lib-stage lib-tip-icons" data-state="tooltip.icon:${name}" style="background:${CLEAN_STAGE}">
-        ${tooltipIconSvg(name, name === 'pin' ? TOOLTIP_COLOURS.pinActive : TOOLTIP_COLOURS.close)}
-        <div style="transform:scale(3);transform-origin:0 0;width:72px;height:72px">${tooltipIconSvg(
-          name,
-          name === 'pin' ? TOOLTIP_COLOURS.pinActive : TOOLTIP_COLOURS.close
-        )}</div></div>
-      <figcaption>${nameButton('icon.' + name)}<br>12 x 12 art at ${TOOLTIP.iconPixel} px, and zoomed 3x</figcaption></figure>`
-    )
-    .join('');
-  return `<section class="lib-story" data-draft="tooltip">
-    <h3>${nameButton('tooltip')} ${draftTag('clean: a hover tooltip on panel.clean (a board copy)')}</h3>
-    <div class="lib-states">${tiles}</div>
-    <h4 class="lib-dim">One font for every tooltip: Michroma, here on a move (the longer text and numbers to check)</h4>
-    <div class="lib-states">${moveTile}</div>
-    <h4 class="lib-dim">The icons, new pixel icons in the G.Icons style</h4>
-    <div class="lib-states">${icons}</div>
-    <dl class="lib-facts">
-      <dt>Pieces</dt><dd>${nameButton('panel.clean')}<span>with the edge passed in yellow</span></dd>
-      ${cleanColour('Body', 'color.grey.panel', TOOLTIP_COLOURS.body)}
-      ${cleanColour('Frame', 'color.yellow.base', TOOLTIP_COLOURS.edge)}
-      ${cleanColour('Name', 'color.yellow.base', TOOLTIP_COLOURS.name)}
-      <dd class="lib-dim">The yellow frame and name (Jess 2026-11-20, keeping 2026-11-11). Today the frame is #f3b200 at
-        2 px with a 2 px ink ring outside, the name #ffd23f; here the frame is panel.clean's ${CLEAN_PANEL.edgeWidth} px edge
-        and both are the Unified yellow</dd>
-      ${cleanColour('Text', 'color.grey.white', TOOLTIP_COLOURS.text)}
-      ${cleanColour('Pin at hover', 'color.grey.mid', TOOLTIP_COLOURS.pinRest)}
-      ${cleanColour('Pin while pinning, the bar', 'color.yellow.base', TOOLTIP_COLOURS.pinActive)}
-      ${cleanColour('Close X', 'color.grey.white', TOOLTIP_COLOURS.close)}
-      <dt>Font</dt><dd>${nameButton(TOOLTIP.font.token)}<span>every tooltip: the name at ${TOOLTIP.font.size} px, the text at ${TOOLTIP.font.textSize} px (lines ${TOOLTIP.font.textLine} px apart)</span></dd>
-      <dd class="lib-dim">A tooltip is always the game talking, whatever it is about (Jess 2026-11-20); move and stat tooltips
-        were Silver in the 2026-11-18 scheme</dd>
-      <dt>Places</dt><dd>Today's item tooltip: padding ${TOOLTIP.padding.top} px top, ${TOOLTIP.padding.left} px sides, the
-        text ${TOOLTIP.textWidth} px wide, ${TOOLTIP.lineGap} px under the name; the icon at the name line's right end,
-        ${TOOLTIP.nameGap} px clear of the name at least</dd>
-      <dt>Pin bar</dt><dd>${TOOLTIP.pinBar.height} px along the top inside the edge, filling left to right while the anchor
-        is held (the idea file's 1.2 s); shown ${TOOLTIP.pinBar.sample * 100}% full</dd>
-      <dt>Icons</dt><dd>Open (Jess 2026-11-20: still working on them); these are placeholders. 12 x 12 character maps at
-        ${TOOLTIP.iconPixel} px (24 px), the G.Icons style; not in js/ui/icons.js (game code, on approval with the pin feature)</dd>
-      <dt>Decided</dt><dd>2026-11-20-155-tooltip-is-panel-clean-yellow-frame-three-states</dd>
-      <dt>Layer</dt><dd>${nameButton('layer.tooltip')}<span>the one tooltip layer, on top of everything (2026-11-16)</span></dd>
-      <dt>Not built</dt><dd>Pinning, closing, dragging and nested tooltips are the nested tooltip idea, not in the game; the
-        board shows the pictures only</dd>
-      <dt>Board copy</dt><dd>Every value lives in tools/library/tooltip-draft.js; changing one changes only the board</dd>
-    </dl></section>`;
 }
 // ---------- Placement: the live tooltip, modelled on Base UI's (decision 2026-12-01-102-tooltips-modelled-on-base-ui) ----------
 // The stage stands in for the game window: drag its bottom right corner to make it smaller. Every number and choice
@@ -526,12 +462,6 @@ function tooltipPlacementSection() {
     </dl></section>`;
 }
 const TOOLTIP_TABS = [
-  {
-    id: 'unified',
-    title: 'Unified',
-    note: 'The tooltip going forward: panel.clean with the yellow frame, three states (hover, pinning, pinned) and two new icons.',
-    draw: tooltipSection,
-  },
   {
     id: 'placement',
     title: 'Placement',

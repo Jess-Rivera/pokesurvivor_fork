@@ -5,8 +5,9 @@
  * not raw keys. Defaults match the classic layout (WASD/arrows, 1-4, Q/E, P/Esc).
  *
  * Only GAMEPLAY controls go through the action layer. The contextual menu keys
- * (1-3 to pick a level card, Esc to go back, Enter/Space to skip a cinematic)
- * stay as raw tap() checks: they are tied to on-screen labels, not remappable.
+ * (Esc to go back, Enter/Space to skip a cinematic) stay as raw tap() checks:
+ * they are tied to on-screen labels, not remappable. 'reroll' is the one menu
+ * key the player can bind (#228): the level-up cards and the run shops read it.
  *
  * Bindings are saved per device via G.Settings ('keybinds'), like the other
  * controls; they are not stored in the cloud account.
@@ -39,6 +40,7 @@ G.Input = (() => {
     swap_4: ['digit4'],
     swap_5: ['digit5'],
     swap_6: ['digit6'],
+    reroll: ['keyr'],
   };
   const PRESETS = {
     compact: Object.assign({}, COMMON, {
@@ -80,6 +82,7 @@ G.Input = (() => {
     'swap_5',
     'swap_6',
     'shake_off',
+    'reroll',
   ];
 
   // Keys that must never be bound (would soft-lock or fight the browser).
@@ -105,7 +108,7 @@ G.Input = (() => {
       const saved = G.Settings && G.Settings.get('keybinds');
       if (saved && typeof saved === 'object') {
         for (const a of ACTIONS) if (Array.isArray(saved[a])) b[a] = saved[a].slice();
-        // An action added after the player saved their keys (shake_off) takes its default key only if no saved binding already uses it.
+        // An action added after the player saved their keys (shake_off, reroll) takes its default key only if no saved binding already uses it.
         for (const a of ACTIONS) {
           if (Array.isArray(saved[a])) continue;
           b[a] = b[a].filter((k) => !ACTIONS.some((o) => o !== a && Array.isArray(saved[o]) && saved[o].includes(k)));
@@ -120,7 +123,7 @@ G.Input = (() => {
     try {
       G.Settings.set('keybinds', binds);
     } catch (e) {
-      /* nada */
+      /* no storage: the keys last this session only */
     }
   }
 

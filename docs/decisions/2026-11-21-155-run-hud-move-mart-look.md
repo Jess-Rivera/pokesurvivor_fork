@@ -3,7 +3,7 @@ title: "#155 run.hud.moveMart: the Move Trainer, stacked; approved (Jess)"
 date: 2026-11-21
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Move Shop\"."
+canonical: "tools/library/run-shops-draft.js (run.hud.moveMart)"
 ---
 # 2026-11-21: #155 run.hud.moveMart: the Move Trainer, stacked; approved (Jess)
 

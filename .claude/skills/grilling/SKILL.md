@@ -21,6 +21,8 @@ The session is done when the frontier is empty: every branch of the design tree 
 
 These rules win over the text above wherever they differ.
 
+**STE (decision 2026-12-06-ste-linters-hooks-and-chat-work-mode).** Before the opening, load the asd-ste100 skill with the Skill tool, unless it is already loaded and Jess has not typed `no-ste` since. The play-back, the rounds and the wrap-up then follow its "Chat" section.
+
 **Opening (before round 1, Jess 2026-11-09).** Every grilling session starts from the user's high-level overview of the topic, never from questions.
 1. Get the overview. If the user sent one with the grilling prompt, use it. Otherwise ask for it in one short message and wait, unless the conversation already gives you a good grasp of the topic (then say so and go to step 2).
 2. Play it back: give your understanding of the high-level overview in a few lines (the goal, what is in and out of scope, the constraints you see), then the biggest frontiers, meaning the top branches of the design tree, each in one line with why it matters. Flag anything in the overview you read as ambiguous.

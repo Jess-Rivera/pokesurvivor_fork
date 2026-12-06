@@ -1,6 +1,6 @@
-// Move Trainer offer cards (Move Shop step 5): every move but the one held shows as an offer, four at a time through
-// a stubbed pool, with its G.MoveInfo name, a text starting with its G.MoveInfo description, a type-coloured icon box
-// and an icon.
+// Move Trainer offer cards (Move Shop step 5, #228): every move but the one held shows as an offer, four at a time
+// through a stubbed pool, with its G.MoveInfo name, a line starting with its G.MoveInfo description and a type well
+// with its glyph.
 'use strict';
 const { startTestRun } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
@@ -25,20 +25,20 @@ module.exports = {
           const group = wanted.slice(start, start + perShop);
           G.Moves.poolFor = () => group.slice();
           G.ShopUI.open({ kind: 'trainer', stock: new Map(), tms: null, rerolls: 1 }, () => {});
-          const shown = [...document.querySelectorAll('#mshop-offers .card')];
+          G.ShopUI.pickMember(0);
+          const shown = [...document.querySelectorAll('#scr-shop .run-shop-card:not(.is-empty)')];
           for (const id of group) {
             const card = shown.find((element) => {
-              const name = element.querySelector('.nm');
-              return name && name.firstChild && name.firstChild.textContent === G.MoveInfo.name(id);
+              const name = element.querySelector('.run-shop-card-name');
+              return name && name.textContent === G.MoveInfo.name(id);
             });
             const description = G.MoveInfo.desc(id);
             cards++;
             const right =
               card &&
               description.length >= minDescription &&
-              card.querySelector('.ds').textContent.startsWith(description) &&
-              card.querySelector('.ico').style.background &&
-              card.querySelector('.ico canvas, .ico img, .ico i, .ico span');
+              card.querySelector('.run-shop-card-line').textContent.startsWith(description) &&
+              card.querySelector('.run-shop-card-picture img');
             if (!right)
               bad.push(id + ' "' + (card ? card.textContent.replace(/\s+/g, ' ').slice(0, 90) : 'missing') + '"');
           }

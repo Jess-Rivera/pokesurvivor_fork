@@ -4,6 +4,8 @@
 // Allowlist, not blocklist: an unknown git or gh subcommand is blocked until we decide about it.
 // Exit 2 + stderr = blocked (the assistant sees the message). Exit 0 = allowed.
 
+const { stripHeredocs, stripQuotes } = require('./lib');
+
 const GIT_ALLOWED = new Set([
   'status', 'diff', 'log', 'show', 'blame', 'ls-files', 'ls-tree', 'rev-parse', 'rev-list', 'cat-file',
   'show-ref', 'for-each-ref', 'merge-base', 'name-rev', 'describe', 'shortlog', 'grep', 'check-ignore',
@@ -72,20 +74,10 @@ function checkGh(command, args) {
   block(command, `gh ${a.split(/\s+/).slice(0, 2).join(' ')} is not on the allowed list (merge, delete, release, repo changes are Jess-only)`);
 }
 
-// Drop heredoc bodies and quoted text so words inside commit messages never trigger a rule.
-// Only up to each heredoc's end marker: whatever follows the <<MARKER on its opening line, and every command after the
-// end marker, is still checked (the old pattern cut everything from the first << to the end, so a git push after a
-// heredoc went unchecked). The end marker line may end in \r (CRLF). A heredoc with no end marker keeps its body: a
-// false block is safer than a missed command.
-function strip(command) {
-  return command.replace(/<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2[ \t]*\r?(?=\n|$)/g, '$3');
-}
-function stripQuotes(text) {
-  return text.replace(/"[^"]*"|'[^']*'/g, '""');
-}
-
+// Heredoc bodies and quoted text are dropped (lib.js stripHeredocs, stripQuotes), so words inside commit messages never
+// trigger a rule.
 function check(raw) {
-  const command = strip(raw);
+  const command = stripHeredocs(raw);
   // Coarse backstop for the destructive ones, wherever they hide (bash -c "...", aliases, pipes).
   if (/\bgit\b(\s+-\S+(\s+\S+)?)*\s+push\b/.test(command) || /\bgit\b[^\n;&|]*\breset\s+--hard\b/.test(command)) {
     block(command, 'git push / reset --hard is never allowed from here');

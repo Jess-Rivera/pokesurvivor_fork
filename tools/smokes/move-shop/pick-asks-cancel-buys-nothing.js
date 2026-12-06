@@ -1,19 +1,22 @@
-// Move Trainer (step 4b): picking an offer opens the confirm dialog and buys nothing yet; Cancel closes it and the
-// player's moves are as they were.
+// Move Trainer (#228, decision 2026-12-06-228-shop-steps-and-learn-status): a pick on an offer into a free slot buys at
+// once. No dialog opens, and the move takes a new slot. (The name stays from the old ask-first flow.)
 'use strict';
-const { openMoveShop, readSlots, answerAsk } = require('../lib/move-shop.js');
-const { waitUntil } = require('../lib/setup.js');
+const { openMoveShop, readSlots } = require('../lib/move-shop.js');
+const { waitFrames } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
+
+const FRAMES_AFTER_PICK = 3;
 
 module.exports = {
   async run(page) {
     await openMoveShop(page, 'trainer');
-    const before = await readSlots(page);
+    const slotsBefore = (await readSlots(page)).split(',').length;
     await page.evaluate(() => G.ShopUI.pickOffer(0));
-    await waitUntil(page, () => G.UI.isOpen('scr-ask'));
-    const asking = { asking: await page.evaluate(() => G.ShopUI.asking), slots: await readSlots(page) };
-    expectState(asking, { asking: true, slots: before }, 'a pick, before an answer');
-    await answerAsk(page, false);
-    expectState(await readSlots(page), before, 'the moves after Cancel');
+    await waitFrames(page, FRAMES_AFTER_PICK);
+    const after = {
+      dialog: await page.evaluate(() => G.UI.isOpen('scr-ask') || G.ShopUI.asking),
+      slotCount: (await readSlots(page)).split(',').length,
+    };
+    expectState(after, { dialog: false, slotCount: slotsBefore + 1 }, 'a pick into a free slot');
   },
 };

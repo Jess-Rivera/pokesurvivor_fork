@@ -123,6 +123,7 @@
     'MenuTeamEvolve',
     'MenuUpgrades',
     'RunUI',
+    'RunShopKit',
     'ShopUI',
     'CatchUI',
     'KeepSellUI',
