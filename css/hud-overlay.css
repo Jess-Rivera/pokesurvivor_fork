@@ -238,6 +238,7 @@
 .hud-well-badge {
   /* the move family badge (7 art px at 2x) in the well's bottom right corner, clear of the slot's bottom band */
   position: absolute;
+  z-index: 3; /* over the well's contents (z-index 2): the well makes no stacking context of its own */
   width: 14px;
   height: 14px;
   image-rendering: pixelated;

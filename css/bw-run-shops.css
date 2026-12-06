@@ -92,6 +92,10 @@
 .run-shop-face {
   height: 44px;
 }
+/* the selected shimmer (portrait.css ::before) is absolute: the face must hold it, or it escapes the round clip */
+.run-shop-face .portrait-round {
+  position: relative;
+}
 .run-shop-name {
   color: var(--color-grey-white);
 }
