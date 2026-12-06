@@ -797,12 +797,13 @@ G.Game = (() => {
    * goes on; a held bond that a purchase made usable opens on the next frame (offerBond, as today).
    */
   function openShop(shop) {
-    if (!pl || pl.dead || state !== 'playing' || G.Coop.active) return false;
+    if (!pl || pl.dead || state !== 'playing' || G.Coop.active || !G.ShopUI.ready) return false;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return false;
     state = 'choice';
     G.Audio.sfx('confirm');
+    // #228: the run resumes on the frame after the close, so the key that closed the shop (Esc, Space) is gone
     G.ShopUI.open(shop, () => {
-      if (state === 'choice') state = 'playing';
+      if (state === 'choice') shopJustClosed = true;
     });
     return true;
   }
@@ -1034,7 +1035,10 @@ G.Game = (() => {
   // ---------------- keyboard ----------------
 
   let settingsWasOpen = false; // Settings' own key listener closes it on Esc before this frame reads the same Esc
+  // #228: the shop closed on a keydown; this frame still holds that key, so it reads no key and the next resumes the run
+  let shopJustClosed = false;
   function handleKeys() {
+    if (shopJustClosed) return;
     if (G.SettingsUI.isOpen) {
       settingsWasOpen = true;
       if (G.Input.tap('escape')) G.SettingsUI.close();
@@ -1187,6 +1191,10 @@ G.Game = (() => {
     syncToastHold();
 
     G.Input.endFrame();
+    if (shopJustClosed) {
+      shopJustClosed = false;
+      if (state === 'choice') state = 'playing';
+    }
   }
 
   function update(dt) {
