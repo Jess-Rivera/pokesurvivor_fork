@@ -386,4 +386,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - #232 (a new child of #126) holds the level-up Reroll button, which goes away at 0 rerolls.
 - The doc-drift pass changed "TM Mart" to "TR Shop" in GDD.md and BALANCE.md. It added a #228 note to move-shop-plan.md, and it put the `reroll` action in FEATURES_GRAB.md.
 - The agent deleted the 2 bug screenshots that 05c31cf8 fixed. The #231 screenshot stays.
-- Stopped at: Jess merges into `main`. The next slice is #230.
+- Stopped at: Jess merges into `feature/126-ui-work-2`. The next slice is #230, branched off `feature/126-ui-work-2`.
