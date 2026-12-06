@@ -4,13 +4,14 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-library (off feature/126-ui-work-2).
 
 ## START HERE
-#233 (the pause menu rebuilt from the UI library; it covers #227) has an approved board mockup. Next: the build.
-1. Read decision 2026-12-06-233-pause-menu-mockup-rulings and the board page `mockups/pause` (tools/library).
-2. Agree the done-condition and the end-goal test with Jess. Then write them on #233.
-3. Write the prose build plan. The open items for the plan: the bag tooltips (#227), #100 (in or out), the held item
-   bag. The game build MUST match the in-game Team menu panel, not the board copy.
-- #234: the Team menu type chips end under the corner of the top bar (filed this session, ready).
-- Not run this session: `node tools/check.js` and `npm run format` on the board files (Jess skipped them at wrap up).
+#233 (the pause menu rebuilt from the UI library, covers #227): Jess approved the build plan. Next: the build.
+1. Read the plan: `docs/AI Outputs/Issue-233/233 - Pause Menu Build Plan.md` (parts P1 to P17, tests in section 4).
+2. The done-condition (D1 to D14) is on #233. Rulings: decision 2026-12-06-233-build-plan-rulings.
+3. The end-goal tests are written and red: `tools/smokes/pause/opening-steps.js` and
+   `tools/smokes/pause-inventory/store-tooltips.js`. Both MUST pass after the build.
+4. Build, then update the smokes in place (section 4). Remove the four smokes that test the End Run ask in the ball.
+- #236: Run Review gets its own design (filed this session, ready).
+- #234: the type chips of the Team menu end under the corner of the top bar (ready).
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
@@ -18,7 +19,6 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-lib
 
 ## Watch
 - The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
-- The pause detail keeps its EXP ring. The board removes it. #233 owns it.
 - DECISIONS.md (65 KB) and BALANCE.md (64 KB): Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions

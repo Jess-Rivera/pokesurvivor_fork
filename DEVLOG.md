@@ -403,3 +403,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Board: main.team.detail (each box a prop), pause.runInfoDetailed, pause.pokemonRunStats and mockups/pause.
 - Checks: headless renders only. check.js and npm run format did not run (Jess skipped them at wrap up).
 - Stopped at: the #233 build (done-condition, test and plan first).
+
+## 2026-12-06 (Claude Code, home), #233 opened: done-condition, end-goal tests, build plan approved
+- #233 holds the done-condition D1 to D14 and the end-goal tests. #236 filed (Run Review design, its own slice).
+- End-goal tests written and red: pause/opening-steps.js (layout, CRT entry and exit), pause-inventory/store-tooltips.js
+  (#227 tracker lines, no em-dash).
+- Plan check: 1 blocker, 11 should-fix, all valid; plan revised. Rulings: decision 2026-12-06-233-build-plan-rulings.
+- Stopped at: Jess approved the build plan. A new session builds it.

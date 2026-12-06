@@ -10,12 +10,13 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
-#233 (pause menu from the UI library, covers #227) has its board mockup approved (2026-12-06). Next: the #233 build on
+#233 (pause menu from the UI library, covers #227): Jess approved the build plan (2026-12-06). Next: the #233 build on
 `feature/233-pause-menu-library`. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #233 the pause menu build (next; covers #227, maybe #100)
+     - #233 the pause menu build (next, covers #227, #100 is out)
+     - #236 Run Review: its own design (after #233)
      - #234 Team menu type chips under the top bar corner (ready)
      - #230 the shared move slot piece
      - #232 the level-up Reroll button at 0 rerolls (triage first)
