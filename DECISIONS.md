@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-06, #236 Run Review keeps the #233 read-only pause menu, and #236 changes to the End Run screen review with #181 folded in (Jess)](docs/decisions/2026-12-06-236-run-review-stays-end-run-screen-review.md)
 - [2026-12-06, #233 feel test: the entry time, the stats box, the selection ring, the field ball, the chips and the box titles (Jess)](docs/decisions/2026-12-06-233-feel-test-rulings.md)
 - [2026-12-06, #233 the build plan rulings: the stat hex, the EXP ring, Run Review, Q and E, the pockets, the field mark, the dim (Jess)](docs/decisions/2026-12-06-233-build-plan-rulings.md)
 - [2026-12-06, #233 the pause menu mockup: the layout, the CRT entry, the selected roster look and the two dialogs (Jess)](docs/decisions/2026-12-06-233-pause-menu-mockup-rulings.md)

@@ -1,12 +1,12 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-library (off feature/126-ui-work-2).
+Last updated: 2026-12-06 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
 
 ## START HERE
-#233 (the pause menu from the UI library, covers #227) is closed. Jess approved the feel test fixes and the look image.
-1. Jess merges the branch into feature/126-ui-work-2 (`--no-ff`, "Merge #233: ..."). Then Jess pushes.
-2. Pick the next #126 child from TODO.md. #236 (Run Review, its own design) follows #233.
+Jess merged #233 (the pause menu from the UI library, covers #227) into feature/126-ui-work-2.
+1. Open #236. Its scope changed: the End Run screen from the UI library, plus the #181 friendship and fatigue
+   panel in Run Review. Run Review keeps the #233 design (decision 2026-12-06-236-run-review-stays-end-run-screen-review).
 - New shared piece: the kit `FieldBall` (js/ui/hud-kit-items.js) marks the Pokemon on the field on the pause roster
   and the run HUD roster. Rulings: decision 2026-12-06-233-feel-test-rulings.
 - `G.MenuTeamDetail.Stats` now takes a `hexView` from the caller. #234 (Team menu chips) is still open for the
