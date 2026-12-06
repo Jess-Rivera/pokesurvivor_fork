@@ -55,6 +55,17 @@ async function openMenuRun(page, options) {
   await openPauseMenu(page);
 }
 
+/** Turns the detail panel's stats box to the hex (it opens on the rows) and waits until its CRT ends. */
+async function showStatHex(page) {
+  await page.click('.pm-detail .tm-stats-foot .toggle-power');
+  await waitUntil(
+    page,
+    () =>
+      !!document.querySelector('.pm-detail .pm-hex') &&
+      !document.querySelector('.pm-detail .tm-stats-view[class*="crt-"]')
+  );
+}
+
 /** Shuts and reopens the menu at once (the game stays paused), so its panels read the run again. */
 async function reopenPauseMenu(page) {
   await page.evaluate(() => {
@@ -184,6 +195,11 @@ function readDetail(page) {
       topColour: topBar.getAttribute('fill'),
       bottomColour: bottomBar.getAttribute('fill'),
       layers: ['start', 'now', 'run'].filter((layer) => detail.querySelector('.pm-hex-' + layer)),
+      statsBox: {
+        rows: detail.querySelectorAll('.tm-stats .stat-row').length,
+        hex: !!detail.querySelector('.tm-stats .pm-hex'),
+        footToggle: !!detail.querySelector('.tm-stats-foot .toggle-power'),
+      },
       moveRows: detail.querySelectorAll('.pm-move').length,
       faces: faces.length,
       emptyFaces: document.querySelectorAll('.pm-roster-face.is-empty').length,
@@ -228,7 +244,7 @@ function readHex(page) {
               (1 + Math.max(0, member.incOf(incKey[index])))
           );
     const hexBox = detail.querySelector('.pm-hex'),
-      centreY = hexBox.offsetHeight / 2 + 4,
+      centreY = hexBox.offsetHeight / 2 + 2,
       radius = +hexBox.dataset.radius,
       edgeLabel = hexBox.querySelector('.pm-hex-edge');
     const probe = document.createElement('div');
@@ -308,6 +324,7 @@ module.exports = {
   stageScaleAt,
   readDetail,
   readHex,
+  showStatHex,
   filledSlots,
   giveAllMoveClasses,
   finishedOnTime,

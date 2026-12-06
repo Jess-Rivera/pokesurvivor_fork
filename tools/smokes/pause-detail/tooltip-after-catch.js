@@ -3,7 +3,7 @@
 // miss: a Timid Pokemon allows one, so it runs off and the screen closes.
 'use strict';
 const { waitUntil } = require('../lib/setup.js');
-const { MENU, openMenuRun, reopenPauseMenu } = require('../lib/pause-menu.js');
+const { MENU, openMenuRun, reopenPauseMenu, showStatHex } = require('../lib/pause-menu.js');
 const { hoverTooltip, tooltipProblems } = require('../lib/tooltip-checks.js');
 const { expectState } = require('../lib/expect.js');
 
@@ -14,6 +14,7 @@ module.exports = {
   viewport: MENU.viewport,
   async run(page) {
     await openMenuRun(page);
+    await showStatHex(page); // the hex's choice holds through the reopen below
     const catchOpened = await page.evaluate((missingRoll) => {
       G.PauseMenu.hideNow();
       const timid = G.SpeciesTraits.NATURES.findIndex((nature) => nature[0] === 'timid') + 1;

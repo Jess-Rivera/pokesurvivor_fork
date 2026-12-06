@@ -419,3 +419,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Checks: check.js and format passed. Full smokes: 332 of 333. The look image waits for Jess.
 - #230: the `blocked` label changed to `ready`. The card moved to Accepted.
 - Stopped at: the feel test by Jess, then the slice close.
+
+## 2026-12-06 (Claude Code, home), #233 feel test fixes and slice close
+- Entry 460 ms (140 ms CRT, 40 ms apart). The Team menu stats box (rows, foot, Hex toggle) holds the three-band hex
+  at the Team hex size. Each band has a 35% fill. Selection ring outside the type rim. Chips under the bar corner, HP bar 272 px.
+- New: the field ball (the open caught-in ball) marks the Pokemon on the field, on the pause roster and the run HUD
+  roster (replaces the yellow field rim and `cursor.ring`). Box titles yellow. Board pages match.
+- Rulings: decision 2026-12-06-233-feel-test-rulings. docs/PAUSE-MENU.md sections 1 to 5 and 7 now describe #233.
+- Checks: check.js passed. The pause, pause-detail and HUD roster smokes passed. Jess approved the look image.
+- Stopped at: Jess merges the branch into feature/126-ui-work-2.

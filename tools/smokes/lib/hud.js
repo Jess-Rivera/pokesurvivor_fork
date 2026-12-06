@@ -286,7 +286,8 @@ function readRoster(page) {
         top: faceBox.top,
         size: faceBox.width,
         bottom: circle.getBoundingClientRect().bottom,
-        rings: circle.querySelectorAll('.cursor-ring').length,
+        // the field ball (the one out now): its frame's width, or 0 when the circle has none
+        fieldBall: (circle.querySelector('.kit-field-ball') || { offsetWidth: 0 }).offsetWidth,
         chips: [...circle.querySelectorAll('.chip-status')].map((chip) => chip.textContent.trim()),
         chipSizes: [...circle.querySelectorAll('.chip-status')].map((chip) => {
           const box = chip.getBoundingClientRect();

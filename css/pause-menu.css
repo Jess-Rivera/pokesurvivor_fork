@@ -100,6 +100,7 @@ body.er-open .hud-overlay {
   flex-direction: column;
   gap: 16px;
 }
+.pm-roster-unit,
 .pm-roster-face {
   position: relative;
 }
@@ -192,11 +193,14 @@ body.er-open .hud-overlay {
   left: 16px;
   top: 16px;
   font-size: 13px;
-  color: var(--color-teal-base);
+  color: var(--color-yellow-base); /* the menus' title yellow (Jess 2026-12-06 feel test) */
 }
-/* the stat hex: type colour 60% = level 1, white = growth to its level now, yellow = what cards and run effects add */
+/* the stat hex, in the Team menu's stats box (.tm-hex centres it) at the Team hex's size and fonts (G.StatChart's team
+   look): the first type's colour = level 1, white = growth to its level now, yellow = what cards and run effects
+   add; each fill 35%, the Team hex's (Jess 2026-12-06 feel test) */
 .pm-hex {
-  position: absolute;
+  position: relative;
+  flex: none;
 }
 .pm-hex svg {
   position: absolute;
@@ -217,23 +221,25 @@ body.er-open .hud-overlay {
 }
 /* three bands growing out from each other: each band is the ring between its shape and the one inside it */
 .pm-hex-start {
-  fill-opacity: 0.6; /* fill and stroke: the first type's colour, set by pause-pokemon.js */
+  fill-opacity: 0.35; /* fill and stroke: the first type's colour, set by pause-pokemon.js */
   stroke-width: 2px;
   stroke-linejoin: round;
 }
 .pm-hex-now {
-  fill: rgba(244, 248, 255, 0.6);
+  fill: rgba(244, 248, 255, 0.35);
   fill-rule: evenodd;
   stroke: #f4f8ff;
   stroke-width: 2px;
   stroke-linejoin: round;
 }
 .pm-hex-run {
-  fill: rgba(255, 210, 63, 0.75);
+  fill: rgba(255, 210, 63, 0.35);
   fill-rule: evenodd; /* no outline: it would trace the white edge where nothing is added */
 }
 .pm-hex-label {
   position: absolute;
+  font-family: GameFont, 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
   cursor: default; /* hovering a corner: the copy's make-up, "Base: N, IV: N, EV: N" */
 }
 .pm-hex-label.is-middle {
@@ -244,10 +250,20 @@ body.er-open .hud-overlay {
   text-align: right;
 }
 .pm-hex-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 18px;
   color: #b9cbf0;
-  margin-bottom: 4px;
+}
+.pm-hex-value {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 20px;
+  color: #ffffff;
 }
 .pm-hex-bonus {
+  font-size: 15px;
+  font-weight: 700;
   color: #ffd23f;
 }
 /* the side corners' +X% on its own line under the number (#98) */

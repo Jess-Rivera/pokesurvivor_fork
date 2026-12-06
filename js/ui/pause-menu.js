@@ -31,8 +31,8 @@ G.PauseMenu = (() => {
   const { html, signal, hooks, preact, hideTooltip, fitToStage } = overlay.kit;
   const { GlitchButton } = G.Lib.Button;
 
-  // the CRT (the board's PAUSE_SCREEN.crt): 9 panels end at 8 x 50 + 160 = 560 ms (Jess 2026-12-06: 500 to 600 ms)
-  const CRT = Object.freeze({ panelMs: 160, overlapMs: 50, first: 'buttons' });
+  // the CRT (the board's PAUSE_SCREEN.crt): 9 panels end at 8 x 40 + 140 = 460 ms (Jess 2026-12-06: 400 to 500 ms)
+  const CRT = Object.freeze({ panelMs: 140, overlapMs: 40, first: 'buttons' });
   // the button panel (the board's PAUSE_SCREEN.buttons): 210 x 54 px buttons, 14 px apart, 20 px from the panel's edge
   const BUTTON = Object.freeze({ width: 210, height: 54, gap: 14, pad: 20 });
   const BUTTONS = [

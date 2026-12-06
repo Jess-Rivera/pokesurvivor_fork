@@ -6,6 +6,8 @@
  *                   HUD roster; decision 2026-12-05-218-run-hud-slice-start)
  *                   states (#167): selected (yellow.base and a sliding shimmer), cursor (the same stroke, no
  *                   shimmer), sale (picked for sale: red.dark and a dark shimmer)
+ *                   stateOutside (the pause roster, #233): selected and cursor draw their yellow as a ring of the
+ *                   stroke's width outside the rim, no gap, so the rim (split too) keeps its type colours
  *                   silhouette (a species not owned; a flag of its own, so it holds under any state, selected
  *                   included): no picture, the screen draws its shape as a child, since a portrait's own background is
  *                   solid
@@ -47,6 +49,7 @@ G.Lib.Portrait = (() => {
       silhouette,
       exhausted,
       state,
+      stateOutside,
       className,
       style,
       attrs,
@@ -56,14 +59,15 @@ G.Lib.Portrait = (() => {
     if (size) faceStyle.width = faceStyle.height = size + 'px';
     if (stroke != null) faceStyle['--portrait-stroke'] = stroke + 'px';
     if (rim) faceStyle['--portrait-rim'] = rim;
-    // a state's own stroke colour and a silhouette's body win over the split
-    const splitRim = !!rimRight && !state && !silhouette;
+    // a state's own stroke colour and a silhouette's body win over the split, unless the state sits outside the rim
+    const splitRim = !!rimRight && (!state || !!stateOutside) && !silhouette;
     if (splitRim) faceStyle['--portrait-rim-right'] = rimRight;
     const classes = [
       'portrait-round',
       fainted && 'is-fainted',
       silhouette && 'is-silhouette',
       state && 'is-' + state,
+      state && stateOutside && 'is-state-outside',
       splitRim && 'is-split-rim',
     ];
     return html`<div class=${[...classes, className].filter(Boolean).join(' ')} style=${faceStyle} ...${attrs || {}}>
@@ -77,10 +81,10 @@ G.Lib.Portrait = (() => {
    * outline by default); rimRight: a second colour for the stroke's right half (a two-type Pokemon; none: one colour,
    * and a state or a silhouette ignores it); src, dex, onError, lazy: the picture; fainted: dimmed; silhouette: a species not owned (above);
    * exhausted: the down arrow at the face's lower left (the screen asks G.Friendship.isExhausted);
-   * state: one of the states above, or none. ring: { fraction (0 to 1), fill,
-   * track } draws the band around the face (size is then the whole, ring included); ringClass and faceClass add the
-   * ring's and the face's classes, className the outer one's. style places it; attrs adds attributes; children are
-   * drawn on top (a selection cursor).
+   * state: one of the states above, or none; stateOutside: its yellow as a ring outside the rim. ring: { fraction
+   * (0 to 1), fill, track } draws the band around the face (size is then the whole, ring included); ringClass and
+   * faceClass add the ring's and the face's classes, className the outer one's. style places it; attrs adds
+   * attributes; children are drawn on top (a selection cursor).
    */
   function RoundPortrait(props) {
     const { ring, size, className, style, attrs, ringClass, faceClass, ...face } = props;

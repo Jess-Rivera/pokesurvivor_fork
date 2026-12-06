@@ -96,6 +96,8 @@ G.HudOverlay = (() => {
     'RunItemBox',
     'RUN_BOX_ROWS',
     'BallSprite',
+    'FieldBall',
+    'caughtBall',
     'BALL_BELT',
     'BallBelt',
     'BeltBall',

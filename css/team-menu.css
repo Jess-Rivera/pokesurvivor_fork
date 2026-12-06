@@ -411,7 +411,7 @@
   line-height: 24px;
 }
 .tm-pause-hp {
-  width: 200px; /* the HP bar's width: LIFE_ART_WIDTH in js/ui/pause-pokemon.js */
+  width: 272px; /* the HP bar's width: 2 x LIFE_ART_WIDTH in js/ui/pause-pokemon.js */
 }
 .tm-step-arrow {
   width: 40px;

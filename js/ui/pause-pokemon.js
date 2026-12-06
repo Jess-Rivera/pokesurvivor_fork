@@ -2,13 +2,16 @@
  * Spec: docs/PAUSE-MENU.md sections 4 and 5. Layout: the board page mockups/pause (decision
  * 2026-12-06-233-pause-menu-mockup-rulings). js/ui/pause-menu.js mounts three of these into its CRT panels:
  *   RosterColumn     the first column: the six team slots as portrait.round faces (96 px), each rimmed in its types
- *                    (split for two types). The shown Pokemon wears the `selected` state (the yellow rim and the
- *                    shimmer); the Pokemon on the field wears `cursor` when another one is shown. A click shows that
- *                    Pokemon; each face is also a place a held item can be dropped on ("team:<slot>", #90).
+ *                    (split for two types). The shown Pokemon wears the `selected` state (the yellow ring and the
+ *                    shimmer), outside the type rim (stateOutside: portrait, type rim, ring, from the inside out).
+ *                    The Pokemon on the field always shows the field ball (the kit's FieldBall: the open ball it was
+ *                    caught in, over the rim at the top right; Jess 2026-12-06), shown or not. A click shows
+ *                    that Pokemon; each face is also a place a held item can be dropped on ("team:<slot>", #90).
  *   PokemonDetail    the second column: the Team menu's panel with the pause props (G.MenuTeamDetail.PausePanel: the
  *                    type bars, name, run level, HP bar, type chips, the Q and E arrows), and as its children the
- *                    three-band stat hex (in the stats box's place), then Cards Taken and Moves (panel.pixel boxes in
- *                    the first type). No EXP ring.
+ *                    Team menu's stats box (G.MenuTeamDetail.Stats: the six rows or the hex, the foot row and its Hex
+ *                    toggle; the hex view is the three-band stat hex below), then Cards Taken and Moves (panel.pixel
+ *                    boxes in the first type). No EXP ring.
  *   PokemonRunStats  pause.pokemonRunStats in the middle column: the shown Pokemon's name, a divider, the twelve rows
  *                    of its run (#91-3).
  * Q and E (or the arrows) show the previous and next Pokemon (pause-menu.js keys()).
@@ -17,10 +20,12 @@
  * touch this Pokemon (G.TeamCards.takenBy). What a card does to a move is in that move's tooltip; the three team-only
  * cards show their real number on hover. Moves: bonded groups framed together, a type coloured scroll bar.
  *
- * Stat hex (Jess, 2026-11-11; kept by #233 D3): the real stats from the game's formula (G.Stats, HP at mainline size)
- * with the species' base stats and this copy's IVs, EVs and nature, as three bands growing out from each other: the
- * first type's colour at 60% = the stats at level 1 (every member starts the run there); white = the growth from level
- * 1 to its level now; yellow = what cards and run effects add (the bonus combat uses: incOf, and the real max HP). The
+ * Stat hex (Jess, 2026-11-11; kept by #233 D3; the Team hex's size, place and fonts since the #233 feel test, the
+ * G.StatChart team look): the real stats from the game's formula (G.Stats, HP at mainline size)
+ * with the species' base stats and this copy's IVs, EVs and nature, as three bands growing out from each other, each
+ * filled 35% as the Team hex (Jess 2026-12-06 feel test): the first type's colour = the stats at level 1 (every
+ * member starts the run there); white = the growth from level 1 to its level now; yellow = what cards and run effects
+ * add (the bonus combat uses: incOf, and the real max HP). The
  * edge is 300, 600 or 1000 (the smallest that holds the highest drawn stat), printed in a break of the outer line
  * between HP and Atk; every value is drawn between 10% and 100% of the radius. Each corner shows the final stat (HP as
  * the game has it) with the yellow "+X%"; hovering it shows the copy's make-up, "Base: N, IV: N, EV: N".
@@ -83,25 +88,25 @@ G.PausePokemon = (() => {
   if (!overlay || !overlay.ready || !teamDetail || !teamDetail.ready)
     return { ready: false, runStatsNumbers, runStatsRows };
   const { html, signal, hooks, typeColours, IconCanvas, ScrollBox, Box, createLifeBar } = overlay.kit;
-  const { portraitSource, portraitFallback, tooltipHandlers, hideTooltip } = overlay.kit;
+  const { portraitSource, portraitFallback, tooltipHandlers, hideTooltip, FieldBall, caughtBall } = overlay.kit;
   const { RoundPortrait } = G.Lib.Portrait;
   const inventory = G.PauseInventory && G.PauseInventory.ready ? G.PauseInventory : null; // held item moves (#90)
 
   // ---------- sizes and places (1080p pixels; the board's main.team.detail pause props and mockups/pause) ----------
-  // the three boxes inside the detail panel: the hex in the stats box's place, Cards Taken and Moves under it, 8 px
-  // apart, ending 13 px over the bottom bar's deep end
+  // Cards Taken and Moves under the stats box, 8 px apart, ending 13 px over the bottom bar's deep end
   const BOXES = {
-      hex: { left: 16, top: 102, width: 517, height: 334 },
       cards: { left: 16, top: 446, width: 200, height: 448 },
       moves: { left: 224, top: 446, width: 308, height: 448 },
     },
     BOX_PAD = 16, // inside a box, clear of its rim
     BOX_ROWS_TOP = 44, // the rows start under the box title
     SCROLL_ROOM = 14, // the scroll bar and a little air
-    LIFE_ART_WIDTH = 100, // the HP bar under the name: 200 px, clear of the type chips
-    // radius: as big as the box allows with room for the labels over and under the hex; pad: the hex uses the box out
-    // to its rim
-    HEX = { radius: 96, labelGap: 12, pad: 8, bonusLine: 20 }, // bonusLine: the side corners' own +X% line (#98)
+    // the HP bar under the name: 272 px, ending 12 px before two type chips (60 px each, 4 px apart, their right
+    // edge 123 px from the panel's; Jess 2026-12-06 feel test)
+    LIFE_ART_WIDTH = 136,
+    // the Team hex (G.StatChart's team look): the corner's name and number sit 1.3 radii out, pulled 10 px back toward
+    // the centre; the name line starts 16 px over that point. bonusLine: the side corners' own +X% line (#98)
+    HEX_LABEL = { reach: 1.3, pullBack: 10, nameAbove: 16, bonusLine: 20 },
     EDGE_LABEL = { charWidth: 10, pad: 10 }, // the edge number's gap in the outer line: 20 px text, a little air
     ROSTER = { size: 96, stroke: 4, slots: 6 },
     RUN_STATS_ROW = 26; // px per row of pause.pokemonRunStats
@@ -119,7 +124,9 @@ G.PausePokemon = (() => {
   // ---------- state ----------
   const shownSlot = signal(0), // the team slot the detail panel shows
     readCount = signal(0), // bumped on each read, so the panels redraw from the team as it is now
-    readOnly = signal(false); // #92 Run Review: the end of run's look back, where nothing accepts an item
+    readOnly = signal(false), // #92 Run Review: the end of run's look back, where nothing accepts an item
+    // the stats box's Hex toggle: rows first; like the Team menu's, the choice holds until the page reloads
+    hexOn = signal(false);
   /** Held items can be moved here: the pause menu, not the Run Review. */
   const movesItems = () => !!inventory && !readOnly.value;
   const life = createLifeBar({ artPixel: 2, artWidth: signal(LIFE_ART_WIDTH) });
@@ -194,18 +201,18 @@ G.PausePokemon = (() => {
   }
 
   // ---------- the stat hex ----------
-  /** The three-band stat hex filling a box of `box` ({ width, height }) px. */
-  function Hex({ member, box }) {
+  /** The three-band stat hex in the stats box's view, at the Team hex's size (G.MenuTeamDetail.HEX). */
+  function Hex({ member }) {
     const numbers = hexNumbers(member),
       rim = typeColours(typesOf(member)[0]);
     const edge = hexEdge(Math.max(...numbers.withRun));
-    const width = box.width - 2 * HEX.pad,
-      height = box.height - 2 * HEX.pad,
+    const { width, height } = teamDetail.HEX,
+      radius = Math.min(width, height) * teamDetail.HEX.radius,
       centreX = width / 2,
-      centreY = height / 2 + 4;
+      centreY = height / 2 + 2;
     const corner = (axis, fraction) => {
       const angle = -Math.PI / 2 + (axis * Math.PI) / 3;
-      return [centreX + Math.cos(angle) * HEX.radius * fraction, centreY + Math.sin(angle) * HEX.radius * fraction];
+      return [centreX + Math.cos(angle) * radius * fraction, centreY + Math.sin(angle) * radius * fraction];
     };
     const shapePoints = (values) =>
       HEX_AXES.map(([statIndex], axis) =>
@@ -226,20 +233,16 @@ G.PausePokemon = (() => {
     const ring = (fraction) => HEX_AXES.map((axisEntry, axis) => corner(axis, fraction).join(',')).join(' ');
     const anyBonus = numbers.bonus.some((value) => value > 0);
     const labels = HEX_AXES.map(([statIndex, label], axis) => {
-      const [x, y] = corner(axis, 1),
+      const [x, y] = corner(axis, HEX_LABEL.reach),
         side = Math.abs(x - centreX) < 4 ? 'middle' : x > centreX ? 'right' : 'left';
       const percent = Math.round(numbers.bonus[statIndex] * 100),
         bonusBelow = side !== 'middle' && percent > 0; // #98: the side corners carry the +X% on a line of its own
-      // the side corners centre their block on the corner: name and number, plus the +X% line when there is one
-      const sideTop = y - 22 - (bonusBelow ? HEX.bonusLine / 2 : 0);
-      const style =
-        side === 'middle'
-          ? { left: x + 'px', top: (y < centreY ? y - HEX.labelGap - 44 : y + HEX.labelGap) + 'px' }
-          : side === 'right'
-            ? { left: x + HEX.labelGap + 'px', top: sideTop + 'px' }
-            : { right: width - x + HEX.labelGap + 'px', top: sideTop + 'px' };
-      // the room a value line has before it squeezes: the whole width in the middle, else out to the box's edge
-      const room = side === 'middle' ? width : side === 'right' ? width - x - HEX.labelGap : x - HEX.labelGap;
+      // where the text starts: on the point in the middle, else pulled back toward the centre (G.StatChart)
+      const textX = side === 'middle' ? x : side === 'right' ? x - HEX_LABEL.pullBack : x + HEX_LABEL.pullBack,
+        top = y - HEX_LABEL.nameAbove + 'px';
+      const style = side === 'left' ? { right: width - textX + 'px', top } : { left: textX + 'px', top };
+      // the room a value line has before it squeezes: the whole width in the middle, else out to the view's edge
+      const room = side === 'middle' ? width : side === 'right' ? width - textX : textX;
       const sideOrigin = side === 'left' ? '100% 50%' : side === 'middle' ? '50% 50%' : '0 50%';
       const baseStat = ((member.mon && member.mon.stats) || [])[statIndex] || 0;
       // The corner shows the final stat (Jess, 2026-11-11): HP as the game has it (after HP_SCALAR, the HP bar's number)
@@ -255,19 +258,14 @@ G.PausePokemon = (() => {
         style=${style}
         ...${tooltipHandlers({ lines: [makeUp] })}
       >
-        <div class="hud-text pm-hex-name">
+        <div class="pm-hex-name">
           ${label}${percent > 0 && !bonusBelow ? html`<span class="pm-hex-bonus"> +${percent}%</span>` : null}
         </div>
-        <${FitText} text=${String(finalStat)} room=${room} className="hud-text pm-hex-value" origin=${sideOrigin} />
+        <${FitText} text=${String(finalStat)} room=${room} className="pm-hex-value" origin=${sideOrigin} />
         ${
           bonusBelow
             ? html`<div class="pm-hex-bonus-line">
-                <${FitText}
-                  text=${'+' + percent + '%'}
-                  room=${room}
-                  className="hud-text pm-hex-bonus"
-                  origin=${sideOrigin}
-                />
+                <${FitText} text=${'+' + percent + '%'} room=${room} className="pm-hex-bonus" origin=${sideOrigin} />
               </div>`
             : null
         }
@@ -277,7 +275,7 @@ G.PausePokemon = (() => {
     const [hpX, hpY] = corner(0, 1),
       [atkX, atkY] = corner(1, 1);
     const edgeText = String(edge),
-      gapHalf = (edgeText.length * EDGE_LABEL.charWidth + EDGE_LABEL.pad) / 2 / HEX.radius; // as a fraction of the side
+      gapHalf = (edgeText.length * EDGE_LABEL.charWidth + EDGE_LABEL.pad) / 2 / radius; // as a fraction of the side
     const along = (fraction) => [hpX + (atkX - hpX) * fraction, hpY + (atkY - hpY) * fraction];
     const edgeLine = [along(0.5 + gapHalf), ...[1, 2, 3, 4, 5, 0].map((axis) => corner(axis, 1)), along(0.5 - gapHalf)]
       .map((point) => point.map((value) => value.toFixed(1)).join(' '))
@@ -287,8 +285,8 @@ G.PausePokemon = (() => {
     return html`<div
       class="pm-hex"
       data-edge=${edge}
-      data-radius=${HEX.radius}
-      style=${{ left: HEX.pad + 'px', top: HEX.pad + 'px', width: width + 'px', height: height + 'px' }}
+      data-radius=${radius.toFixed(1)}
+      style=${{ width: width + 'px', height: height + 'px' }}
     >
       <svg width=${width} height=${height}>
         ${[0.25, 0.5, 0.75].map((fraction) => html`<polygon class="pm-hex-ring" points=${ring(fraction)} />`)}
@@ -410,6 +408,9 @@ G.PausePokemon = (() => {
       </div>`;
   }
 
+  // the stats box's toggle takes the mouse only: the pause menu has no keyboard cursor inside the detail panel
+  const STATS_CURSOR = { at: null, hover: () => {}, area: 'pause-detail' };
+
   function PokemonDetail() {
     readCount.value; // redraw on each read
     const member = memberIn(shownSlot.value);
@@ -425,7 +426,7 @@ G.PausePokemon = (() => {
         className=${className}
         >${children}<//
       >`;
-    const hexPlace = BOXES.hex;
+    const hex = { on: hexOn.value, toggle: () => (hexOn.value = !hexOn.value), id: 'pause-hex' };
     return html`<div class="pm-detail" data-slot=${member.teamSlot} data-dex=${member.dex}>
       <${teamDetail.PausePanel}
         species=${member.mon}
@@ -434,17 +435,13 @@ G.PausePokemon = (() => {
         hpBar=${html`<${HpBar} member=${member} />`}
         onStep=${step}
       >
-        <div
-          class="panel-clean pm-box-hex"
-          style=${{
-            left: hexPlace.left + 'px',
-            top: hexPlace.top + 'px',
-            width: hexPlace.width + 'px',
-            height: hexPlace.height + 'px',
-          }}
-        >
-          <${Hex} member=${member} box=${hexPlace} />
-        </div>
+        <${teamDetail.Stats}
+          species=${member.mon}
+          copy=${copyOf(member)}
+          hex=${hex}
+          cursor=${STATS_CURSOR}
+          hexView=${html`<div class="tm-hex"><${Hex} member=${member} /></div>`}
+        />
         ${box(BOXES.cards, 'pm-box-cards', html`<${CardsTakenBox} member=${member} rim=${rim} box=${BOXES.cards} />`)}
         ${box(BOXES.moves, 'pm-box-moves', html`<${MoveList} member=${member} rim=${rim} box=${BOXES.moves} />`)}
       </${teamDetail.PausePanel}>
@@ -452,16 +449,18 @@ G.PausePokemon = (() => {
   }
 
   // ---------- the roster column ----------
-  /** One team slot's face: the shown Pokemon `selected`, the one on the field `cursor` (when another is shown). */
+  /** One team slot's face: the shown Pokemon `selected`, the one on the field the field ball. */
   function RosterFace({ slot }) {
     const member = memberIn(slot);
     if (!member)
-      return html`<${RoundPortrait}
-        className="pm-roster-face is-empty"
-        size=${ROSTER.size}
-        stroke=${ROSTER.stroke}
-        attrs=${{ 'data-slot': slot }}
-      />`;
+      return html`<div class="pm-roster-unit">
+        <${RoundPortrait}
+          className="pm-roster-face is-empty"
+          size=${ROSTER.size}
+          stroke=${ROSTER.stroke}
+          attrs=${{ 'data-slot': slot }}
+        />
+      </div>`;
     const [firstType, secondType] = typesOf(member),
       shown = slot === shownSlot.value,
       onField = member === G.Game.player && !member.dead;
@@ -470,20 +469,24 @@ G.PausePokemon = (() => {
       onClick: () => select(slot),
       ...(movesItems() ? { 'data-drop': 'team:' + slot } : {}),
     };
-    return html`<${RoundPortrait}
-      className=${'pm-roster-face' + (onField ? ' is-field' : '')}
-      size=${ROSTER.size}
-      stroke=${ROSTER.stroke}
-      rim=${typeColours(firstType).base}
-      rimRight=${secondType ? typeColours(secondType).base : undefined}
-      src=${portraitSource(member.dex, member.shiny)}
-      dex=${member.dex}
-      onError=${portraitFallback}
-      fainted=${!!member.dead}
-      exhausted=${G.Friendship.isExhausted(G.DB.save, member.copyUid)}
-      state=${shown ? 'selected' : onField ? 'cursor' : undefined}
-      attrs=${attrs}
-    />`;
+    return html`<div class="pm-roster-unit">
+      <${RoundPortrait}
+        className=${'pm-roster-face' + (onField ? ' is-field' : '')}
+        size=${ROSTER.size}
+        stroke=${ROSTER.stroke}
+        rim=${typeColours(firstType).base}
+        rimRight=${secondType ? typeColours(secondType).base : undefined}
+        src=${portraitSource(member.dex, member.shiny)}
+        dex=${member.dex}
+        onError=${portraitFallback}
+        fainted=${!!member.dead}
+        exhausted=${G.Friendship.isExhausted(G.DB.save, member.copyUid)}
+        state=${shown ? 'selected' : undefined}
+        stateOutside=${true}
+        attrs=${attrs}
+      />
+      ${onField ? html`<${FieldBall} ball=${caughtBall(member.copyUid)} faceSize=${ROSTER.size} />` : null}
+    </div>`;
   }
 
   function RosterColumn() {

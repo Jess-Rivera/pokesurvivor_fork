@@ -23,6 +23,18 @@
   height: 100%;
   image-rendering: pixelated;
 }
+/* outside (the pause roster): the selected yellow as a ring outside the rim, no gap */
+.lib-portrait.is-outside {
+  box-shadow: 0 0 0 var(--portrait-stroke, 2px) var(--portrait-selected);
+}
+/* the field ball (portraits-draft.js fieldBall): over the rim at the face's top right */
+.lib-field-ball {
+  position: absolute;
+  z-index: 4;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
 /* fainted: an ink veil */
 .lib-portrait::after {
   content: '';

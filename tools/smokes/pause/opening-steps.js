@@ -1,19 +1,19 @@
 // The pause menu's opening and closing (#233, decision 2026-12-06-233-pause-menu-mockup-rulings; the end-goal test of
 // #233, written before the build). Escape opens four columns centred on the window, left to right: the roster, the
 // detail panel, the middle column (held item, berry pocket, team items pocket, Trash pocket, buttons, Pokemon run
-// stats, top to bottom) and the Run Info panel. Each of the 9 panels ([data-crt]) plays the CRT ease-in, 160 ms: the
-// button panel first, the rest in a random order, each starting 50 ms after the one before, so the entry ends between
-// 500 and 600 ms. No Poke Ball. Escape again plays every panel's CRT in reverse at once, and play resumes. A second
-// opening orders the panels anew. Serial: it reads the animations while they run.
+// stats, top to bottom) and the Run Info panel. Each of the 9 panels ([data-crt]) plays the CRT ease-in, 140 ms: the
+// button panel first, the rest in a random order, each starting 40 ms after the one before, so the entry ends between
+// 400 and 500 ms (Jess 2026-12-06 feel test). No Poke Ball. Escape again plays every panel's CRT in reverse at once,
+// and play resumes. A second opening orders the panels anew. Serial: it reads the animations while they run.
 'use strict';
 const { waitUntil, tapKey, isPauseMenuSettled } = require('../lib/setup.js');
 const { MENU, startMenuRun } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
 const CRT = Object.freeze({
-  panelMs: 160,
-  overlapMs: 50,
-  entryMs: { least: 500, most: 600 },
+  panelMs: 140,
+  overlapMs: 40,
+  entryMs: { least: 400, most: 500 },
   firstPanel: 'buttons',
 });
 const MIDDLE_COLUMN = ['heldItem', 'berries', 'teamItems', 'trash', 'buttons', 'runStats'];

@@ -7,21 +7,20 @@
  * key): portrait.round in a 48 px circle, its stroke the first type's base (a two-type Pokemon's split, the second
  * type on the right half), the key at its top left, a short HP bar under it, a benched Pokemon's status chip
  * (chip.status, 40 x 17) over the circle's foot, the swap cooldown as a clock wipe (the face comes back clockwise
- * from 12 o'clock) and cursor.ring on the one out now. No name and no held item: the pause menu shows both. A team of
- * one shows no roster, since the bottom panel already shows it. The bags are js/ui/hud-bags-panel.js. Reads the team
- * once per frame, never writes it.
+ * from 12 o'clock) and the field ball on the one out now (the open ball it was caught in, at the circle's top right;
+ * Jess 2026-12-06, the pause roster's marker at half its size). No name and no held item: the pause menu shows
+ * both. A team of one shows no roster, since the bottom panel already shows it. The bags are js/ui/hud-bags-panel.js.
+ * Reads the team once per frame, never writes it.
  *
  * Positions are fixed CSS pixels from the screen's top left. layout() tells the DPS panel where the column is.
  */
 G.HudRosterPanel = (() => {
   const overlay = G.HudOverlay,
-    cursor = G.Lib && G.Lib.Cursor, // cursor.ring on the one out now
     chips = G.Lib && G.Lib.Chip; // chip.status on a benched circle's foot
-  if (!overlay.ready || ![cursor, chips].every((piece) => piece && piece.ready)) return { ready: false };
+  if (!overlay.ready || !chips || !chips.ready) return { ready: false };
   const { html, signal, typeColours, hpBand } = overlay.kit;
-  const { createChipReader, RoundPortrait, portraitSource, portraitFallback } = overlay.kit;
-  const { CursorRing } = cursor,
-    { StatusChip } = chips;
+  const { createChipReader, RoundPortrait, portraitSource, portraitFallback, FieldBall, caughtBall } = overlay.kit;
+  const { StatusChip } = chips;
 
   // ---------- sizes and places (the board's COMPACT: run.hud.gymLeader's 48 px circle and its 4 px stroke) ----------
   const CIRCLE = Object.freeze({ size: 48, stroke: 4, left: 16, top: 24, barGap: 4, stackGap: 10 }),
@@ -106,7 +105,7 @@ G.HudRosterPanel = (() => {
               ></div>`
             : null
         }
-        ${row.active ? html`<${CursorRing} />` : null}
+        ${row.fieldBall ? html`<${FieldBall} ball=${row.fieldBall} faceSize=${CIRCLE.size} />` : null}
       </div>
       <${MiniHpBar} fraction=${row.hpFraction} band=${row.band} />
       ${
@@ -151,6 +150,7 @@ G.HudRosterPanel = (() => {
       rimRight: secondType ? typeColours(secondType).base : null,
       rimKey: fainted ? 'fainted' : type + (secondType ? '/' + secondType : ''),
       active: isActive && !fainted,
+      fieldBall: isActive && !fainted ? caughtBall(member.copyUid) : null, // read for the one out now only
       fainted,
       exhausted: G.Friendship.isExhausted(G.DB.save, member.copyUid), // fatigue is fixed for the run (#139 8c part 3)
       hpFraction: member.hp > 0 && !fainted ? Math.round(fraction * CIRCLE.size) / CIRCLE.size : 0,
@@ -182,6 +182,7 @@ G.HudRosterPanel = (() => {
           row.rimKey,
           +row.exhausted,
           +row.active,
+          row.fieldBall,
           row.hpFraction,
           row.band,
           row.cooldown,

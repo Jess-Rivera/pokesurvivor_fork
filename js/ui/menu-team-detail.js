@@ -131,7 +131,9 @@ G.MenuTeamDetail = (() => {
     }, [species, copy && copy.pokemonUUID]);
     return html`<div ref=${host} class="tm-hex"></div>`;
   }
-  function Stats({ species, copy, hex, cursor }) {
+  /** The stats box: the six rows or the hex, and the foot row with the Hex toggle. hexView: the caller's own hex (the
+   *  pause menu's three bands, #233); none draws the base stats and IVs (StatHex). */
+  function Stats({ species, copy, hex, cursor, hexView = null }) {
     const { pressMs, releaseMs } = lib.Button.GLITCH_TIMING;
     const [view, setView] = hooks.useState({ hex: hex.on, phase: '' });
     hooks.useEffect(() => {
@@ -150,7 +152,7 @@ G.MenuTeamDetail = (() => {
       >
         ${
           view.hex
-            ? html`<${StatHex} species=${species} copy=${copy} />`
+            ? hexView || html`<${StatHex} species=${species} copy=${copy} />`
             : html`<${StatRows} species=${species} copy=${copy} />`
         }
       </div>
@@ -507,7 +509,7 @@ G.MenuTeamDetail = (() => {
         <div class="tm-silver tm-run-level-value">${runLevel}</div>
       </div>
       <div class="tm-pause-hp" style=${{ left: px(PAUSE_HP.left), top: px(PAUSE_HP.top) }}>${hpBar}</div>
-      <div class="tm-detail-types">
+      <div class="tm-detail-types" style=${{ right: px(BARS.topEnd + BARS.step) }}>
         ${species.types.map((type) => html`<${lib.Chip.TypeChip} key=${type} type=${type} />`)}
       </div>
       ${children} ${arrow(-1, 'cycle_prev', STEP_ARROWS.prevTurn, STEP_ARROWS.left)}
@@ -619,5 +621,5 @@ G.MenuTeamDetail = (() => {
   /** The popup's cursor stops. */
   const movesItems = (species) => [...learnsetOf(species).map((id) => MOVE_ROW + id), 'moves-close'];
 
-  return { ready: true, Detail, MovesPopup, movesItems, ShortPanel, SHORT_PANEL, PausePanel, PAUSE_PANEL };
+  return { ready: true, Detail, MovesPopup, movesItems, ShortPanel, SHORT_PANEL, PausePanel, PAUSE_PANEL, Stats, HEX };
 })();

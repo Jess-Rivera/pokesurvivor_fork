@@ -1,8 +1,8 @@
 // The stat hex's labels are sized for the widest values (#89, #98): with 9999 HP and +100% on Atk and SpA every label
-// stays inside the hex box; on the side corners the +X% is its own line under the number, while HP keeps it on the name
-// line (Def, with no bonus, shows none).
+// stays inside the stats box; on the side corners the +X% is its own line under the number, while HP keeps it on the
+// name line (Def, with no bonus, shows none).
 'use strict';
-const { MENU, openMenuRun, reopenPauseMenu } = require('../lib/pause-menu.js');
+const { MENU, openMenuRun, showStatHex, reopenPauseMenu } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
 const WIDEST = Object.freeze({ maxHp: 9999, bonus: 1 }); // a four digit stat, and +100%
@@ -12,6 +12,7 @@ module.exports = {
   viewport: MENU.viewport,
   async run(page) {
     await openMenuRun(page);
+    await showStatHex(page);
     await page.evaluate((widest) => {
       const member = G.Game.player;
       member.maxHp = widest.maxHp;
@@ -20,7 +21,7 @@ module.exports = {
     }, WIDEST);
     await reopenPauseMenu(page);
     const fit = await page.evaluate((inset) => {
-      const box = document.querySelector('.pm-box-hex').getBoundingClientRect();
+      const box = document.querySelector('.pm-detail .tm-stats').getBoundingClientRect();
       const inside = [...document.querySelectorAll('.pm-hex-label')].every((label) =>
         [...label.querySelectorAll('.pm-hex-name, .pm-hex-value, .pm-hex-bonus')].every((line) => {
           const lineBox = line.getBoundingClientRect();

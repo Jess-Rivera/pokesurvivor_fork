@@ -341,7 +341,7 @@ function tdPixelBox(left, width, height, title, rowsHtml, ramp) {
     scrollHeight = height - 2 * pad - titleSize - 10;
   return `<div style="${tdAt(`left:${left}px;top:${top}px`)};width:${width}px;height:${height}px">
     ${pixelPanelCopySvg({ artPixel: 2, width, height }, tdPixelColours(ramp))}
-    ${tdText(esc(title), `left:${pad}px;top:${pad}px;font-size:${titleSize}px;color:${TEAM_DETAIL_COLOURS.label}`)}
+    ${tdText(`<span style="color:${TEAM_DETAIL_COLOURS.title}">${esc(title)}</span>`, `left:${pad}px;top:${pad}px;font-size:${titleSize}px`)}
     <div style="${tdAt(`left:${pad}px;right:${pad + 14}px;top:${pad + titleSize + 10}px`)};font-family:${TEAM_DETAIL_FONTS.michroma};
       color:${TEAM_DETAIL_COLOURS.text}">${rowsHtml}</div>
     ${scrollBar({ height: scrollHeight, fraction: 0.6, style: tdAt(`right:${pad}px;top:${pad + titleSize + 10}px`), thumbColour: ramp.base })}

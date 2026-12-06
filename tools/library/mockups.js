@@ -54,8 +54,8 @@ const BAG_ROW = {
 // one circle per team slot in team order, never reordered (key 3 is always the third): portrait.round rimmed in the
 // first type's base, a two-type Pokemon's stroke split with the second type on the right (fainted: dimmed, one rim),
 // the key at its top left, a short HP bar, a status chip, the swap shade as a clock wipe (the face comes back
-// clockwise from 12 o'clock; decision 2026-12-05-218-run-hud-slice-start); the one out now carries cursor.ring. No
-// name and no held item (the pause menu shows both).
+// clockwise from 12 o'clock; decision 2026-12-05-218-run-hud-slice-start); the one out now carries the field ball
+// (the open ball it was caught in, Jess 2026-12-06). No name and no held item (the pause menu shows both).
 const COMPACT = {
   row: { size: 48, stroke: 4, barGap: 4 }, // a circle and the bar under it (run.hud.gymLeader's 48)
   barHeight: 6, // the HP bar: fill over a 2 px shade, in an ink outline
@@ -102,7 +102,7 @@ function compactUnit(sample) {
   });
   return `<div class="lib-compact-unit" style="width:${size}px;height:${unitHeight}px">
     <div class="lib-compact-face" style="width:${size}px;height:${size}px;${cursorStyle()}">${face}${shade}
-      ${sample.active ? staticRing() : ''}</div>
+      ${sample.active ? fieldBall('poke', size) : ''}</div>
     <div class="lib-compact-bar-at" style="left:0;top:${barTop}px">${compactBar(sample.hp, size)}</div>
     ${chip}
     ${teamText(sample.key, 'left:-4px;top:-6px')}</div>`;
@@ -221,7 +221,8 @@ const RUN_ACTIVE_TABS = [
       <dl class="lib-facts">
         <dt>Roster</dt><dd>Six compact units (${COMPACT.row.size} px ${nameButton('portrait.round')}, the
           HP bar under it, ${nameButton('chip.status')} over the circle\u2019s foot, the key at its top left,
-          ${nameButton('cursor.ring')} on the one out now) stacked with key 1 on top, ${COMPACT.stackGap} px apart:
+          the field ball, the open ball it was caught in, at the top right of the one out now) stacked with key 1
+          on top, ${COMPACT.stackGap} px apart:
           ${COMPACT.row.size} x ${compactStackHeight()} px, ${COMPACT.columnLeft} px in and ${COMPACT.top} px down. An
           empty slot leaves no gap, each circle keeping its key; a team of one shows no roster</dd>
         <dt>Circle</dt><dd>The swap shade a clock wipe, the face coming back clockwise from 12 o\u2019clock; a

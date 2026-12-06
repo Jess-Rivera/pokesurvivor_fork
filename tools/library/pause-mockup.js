@@ -10,14 +10,15 @@ const PAUSE_SCREEN = {
   roster: { size: 96, stroke: 4, gap: 16 }, // portrait.round, stacked
   middle: { width: PAUSE_PANELS.runStats.width, gap: 12 },
   buttons: { pad: 20, width: 210, height: 54, gap: 14 },
-  // each panel's CRT, and the gap between starts: 9 panels end at 8 x 50 + 160 = 560 ms (Jess 2026-12-06: 500 to 600 ms)
-  crt: { panelMs: 160, overlapMs: 50 },
+  // each panel's CRT, and the gap between starts: 9 panels end at 8 x 40 + 140 = 460 ms (Jess 2026-12-06)
+  crt: { panelMs: 140, overlapMs: 40 },
 };
 const PAUSE_SCREEN_COLOURS = { backdrop: greyTone('ink'), veil: rgbaOf(greyTone('ink'), 0.7) };
 
-// ---------- the roster: six portraits, the shown one selected ----------
+// ---------- the roster: six portraits, the shown one selected (its yellow ring outside the type rim), the one on
+// the field with the field ball (here the same one) ----------
 const PAUSE_ROSTER = [
-  { dex: 6, types: ['fire', 'flying'], selected: true },
+  { dex: 6, types: ['fire', 'flying'], selected: true, field: 'poke' },
   { dex: 9, types: ['water'] },
   { dex: 3, types: ['grass', 'poison'] },
   { dex: 25, types: ['electric'] },
@@ -34,8 +35,11 @@ function pauseRoster() {
         rim: typeRamp(member.types[0]).base,
         rimRight: member.types[1] ? typeRamp(member.types[1]).base : undefined,
         selected: member.selected,
-      });
-  return `<div style="display:flex;flex-direction:column;gap:${gap}px">${PAUSE_ROSTER.map(face).join('')}</div>`;
+        outside: true,
+      }),
+    unit = (member) =>
+      `<div style="position:relative">${face(member)}${member.field ? fieldBall(member.field, size) : ''}</div>`;
+  return `<div style="display:flex;flex-direction:column;gap:${gap}px">${PAUSE_ROSTER.map(unit).join('')}</div>`;
 }
 
 // ---------- the middle column ----------
@@ -181,7 +185,7 @@ const pauseTab = (id, title, ask, note) => ({
   draw: () => `<section class="lib-story" data-draft="mockups/pause">${pauseScreen(id, ask)}${pauseFacts()}</section>`,
 });
 const PAUSE_MOCKUP_TABS = [
-  pauseTab('menu', 'Menu', null, 'DRAFT for approval (#233): the pause menu as Jess’s mockup lays it out.'),
+  pauseTab('menu', 'Menu', null, 'Approved and built (#233, Jess 2026-12-06): the pause menu as the game draws it.'),
   pauseTab('endRun', 'End Run?', PAUSE_ASKS.endRun, 'End Run opens modal.dialog.negative; it opens on Cancel.'),
   pauseTab(
     'destroyItems',

@@ -24,14 +24,18 @@ const PORTRAIT_COLOURS = {
 };
 const PORTRAIT_RING = { outline: 2, band: 12 }; // px, today's (js/ui/lib/primitives/portrait/portrait.js RING)
 /** One face: the circle, its stroke in the state's colour, the picture, the shimmer when selected, the veil fainted. */
-// rimRight: a two-type Pokemon's second type, the stroke's right half (decision 2026-12-05-218-run-hud-slice-start)
-function portraitFace({ size, stroke, sample, rim, rimRight, selected, fainted }) {
-  const splitRim = !!rimRight && !selected;
+// rimRight: a two-type Pokemon's second type, the stroke's right half (decision 2026-12-05-218-run-hud-slice-start).
+// outside: the selected yellow is a ring of the stroke's width outside the rim, no gap, and the rim keeps its type
+// colours (the pause roster, Jess 2026-12-06; the game's stateOutside).
+function portraitFace({ size, stroke, sample, rim, rimRight, selected, fainted, outside }) {
+  const yellowRim = selected && !outside,
+    splitRim = !!rimRight && !yellowRim;
   const style = [
     ['width', size + 'px'],
     ['height', size + 'px'],
     ['--portrait-stroke', stroke + 'px'],
-    ['--portrait-rim', selected ? PORTRAIT_COLOURS.selected : rim || PORTRAIT_COLOURS.outline],
+    ['--portrait-rim', yellowRim ? PORTRAIT_COLOURS.selected : rim || PORTRAIT_COLOURS.outline],
+    ['--portrait-selected', PORTRAIT_COLOURS.selected],
     ...(splitRim ? [['--portrait-rim-right', rimRight]] : []),
     ['--portrait-back', PORTRAIT_COLOURS.outline],
     ['--portrait-shimmer', PORTRAIT_COLOURS.shimmer],
@@ -39,7 +43,9 @@ function portraitFace({ size, stroke, sample, rim, rimRight, selected, fainted }
   ]
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
-  return `<div class="lib-portrait${selected ? ' is-selected' : ''}${splitRim ? ' is-split-rim' : ''}" style="${style}">
+  const classes =
+    (selected ? ' is-selected' : '') + (selected && outside ? ' is-outside' : '') + (splitRim ? ' is-split-rim' : '');
+  return `<div class="lib-portrait${classes}" style="${style}">
     <img src="${esc(sample.src)}" alt="" /></div>`;
 }
 /** The ringed face: a 2 px ink outline, the band filled clockwise to fraction, then the face inside. ring sets the
@@ -53,6 +59,21 @@ function portraitRinged(state, size, stroke, fraction, ring = {}) {
     <div class="lib-portrait-ring" style="inset:${PORTRAIT_RING.outline}px"></div>
     <div class="lib-portrait-ring-face" style="inset:${inset}px">${face}</div></div>`;
 }
+// ---------- the field ball (Jess 2026-12-06): the Pokemon on the field ----------
+// The open frame of the ball it was caught in, centred on the face's rim at its top right: 1x on a 96 px face (the
+// pause roster), the same proportion on any other (0.5x on the run HUD's 48 px). A board copy of the kit's FieldBall
+// (js/ui/hud-kit-items.js), without its per-ball centring shift.
+const FIELD_BALL = { fullScaleFace: 96, frame: 10, frames: 17, size: 32 };
+/** The field ball for a round face of faceSize px, placed in the face's own box (its top left). */
+function fieldBall(ball, faceSize) {
+  const drawn = (FIELD_BALL.size * faceSize) / FIELD_BALL.fullScaleFace,
+    radius = faceSize / 2,
+    centre = radius + radius * Math.SQRT1_2;
+  return `<div class="lib-field-ball" style="left:${centre - drawn / 2}px;top:${faceSize - centre - drawn / 2}px;
+    width:${drawn}px;height:${drawn}px;background-image:url('${ROOT}assets/icons/pokeball/balls/${ball}.png');
+    background-size:${drawn * FIELD_BALL.frames}px ${drawn}px;background-position:${-FIELD_BALL.frame * drawn}px 0"></div>`;
+}
+
 const PORTRAIT_TABS = [
   {
     id: 'current',

@@ -247,6 +247,32 @@ G.HudKitItems = (() => {
     ></div>`;
   }
 
+  // ---------- the field ball: the Pokemon on the field (Jess 2026-12-06, #233 feel test) ----------
+  // The open frame of the ball the copy was caught in, centred on the face's rim at its top right, over the rim. Drawn
+  // 1x on a 96 px face (the pause roster) and to the same proportion on any other (0.5x on the run HUD's 48 px).
+  const FIELD_BALL = Object.freeze({ fullScaleFace: 96, angle: Math.PI / 4, fallback: 'poke' });
+  /** The ball the copy `copyUid` was caught in: a Poke Ball for a copy that holds none (an old save, a starter). */
+  function caughtBall(copyUid) {
+    const copy = copyUid ? G.Copies.get(G.DB.save, copyUid) : null;
+    return (copy && copy.caughtIn) || FIELD_BALL.fallback;
+  }
+  /** The field ball on a round face of `faceSize` px; the caller places it in the face's own box (its top left). */
+  function FieldBall({ ball, faceSize }) {
+    const scale = faceSize / FIELD_BALL.fullScaleFace,
+      half = (G.BALL_SPRITES.size * scale) / 2,
+      radius = faceSize / 2;
+    return html`<${BallSprite}
+      ball=${ball}
+      frame=${G.BALL_SPRITES.animations.open[0]}
+      scale=${scale}
+      className="kit-field-ball"
+      style=${{
+        left: radius + Math.cos(FIELD_BALL.angle) * radius - half + 'px',
+        top: radius - Math.sin(FIELD_BALL.angle) * radius - half + 'px',
+      }}
+    />`;
+  }
+
   // ---------- the ball belt (main.shop.pokeball's, decision 2026-11-20-155-main-shop-pokeball-look; the catch screen
   // draws the same belt, decision 2026-11-20-155-catch-window-look; #128) ----------
   // A panel.pixel sized to six wells over the slot grid in the Unified greys, rimmed in the Poke Balls pocket ramp
@@ -361,6 +387,8 @@ G.HudKitItems = (() => {
     RunItemBox,
     RUN_BOX_ROWS,
     BallSprite,
+    FieldBall,
+    caughtBall,
     BALL_BELT,
     BallBelt,
     BeltBall,
