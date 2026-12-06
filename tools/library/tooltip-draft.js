@@ -447,18 +447,38 @@ function tooltipPlacementSection() {
     <p class="lib-dim lib-mono lib-tip-readout" data-tip-readout></p>
     <div class="lib-tip-stage" data-tip-stage style="background:${CLEAN_STAGE}">${anchors}</div>
     <dl class="lib-facts">
+      <dt>Pieces</dt><dd>${nameButton('panel.clean')}<span>with the edge passed in yellow, ${CLEAN_PANEL.edgeWidth} px,
+        and no ring outside it</span></dd>
+      ${cleanColour('Body', 'color.grey.panel', TOOLTIP_COLOURS.body)}
+      ${cleanColour('Edge', 'color.yellow.base', TOOLTIP_COLOURS.edge)}
+      ${cleanColour('Name', 'color.yellow.base', TOOLTIP_COLOURS.name)}
+      ${cleanColour('Text', 'color.grey.white', TOOLTIP_COLOURS.text)}
+      <dt>Font</dt><dd>${nameButton(TOOLTIP.font.token)}<span>the name at ${TOOLTIP.font.size}, the text at
+        ${TOOLTIP.font.textSize} on ${TOOLTIP.font.textLine}, ${TOOLTIP.lineGap} px under the name, for every kind of
+        tooltip</span></dd>
+      <dt>Padding</dt><dd>${TOOLTIP.padding.top} px top, ${TOOLTIP.padding.right} px right, ${TOOLTIP.padding.bottom}
+        px bottom, ${TOOLTIP.padding.left} px left (today's item tooltip)</dd>
+      <dt>Width</dt><dd>As wide as its words, the text up to ${TOOLTIP_BEHAVIOUR.maxWidth} px (today's item text);
+        narrower when the window is</dd>
+      <dt>Parts</dt><dd>Base UI's Popup and Arrow. The popup holds a name line (the name, then an optional icon after
+        it) and one text line or a list of lines; a tooltip with no name or no text leaves that part out</dd>
+      <dt>Later</dt><dd>The pin and close icons and the hold-to-pin bar (#158) are not drawn here</dd>
+      <dt>Layer</dt><dd>${nameButton('layer.tooltip')}<span>the top layer, over the toasts</span></dd>
       <dt>Place</dt><dd>Base UI's Positioner: the asked side and alignment; with no room on that side it flips to the
         other one (or slides, or does nothing); crossing an edge along the side it slides inside, kept the edge padding
         clear (or flips start and end, or does nothing). The readout says what happened, and OFF SCREEN if it still is</dd>
       <dt>Delay</dt><dd>One delay for the mouse and keys (Tab moves focus here, standing in for the selection cursor).
         Within the warm window after one closes, or while one is open, the next opens at once with no animation</dd>
       <dt>Closing</dt><dd>Leaving the anchor, Escape, or leaving the tooltip itself when the pointer may rest on it</dd>
-      <dt>Arrow</dt><dd>Points at the anchor, kept the arrow padding inside the corners; hidden when the tooltip had to
-        slide onto its anchor (Base UI does the same)</dd>
+      <dt>Arrow</dt><dd>${TOOLTIP_BEHAVIOUR.arrowSize} px deep, ${2 * TOOLTIP_BEHAVIOUR.arrowSize} px wide: the body
+        colour inside the yellow edge, ${TOOLTIP_BEHAVIOUR.gap} px from the anchor. Points at the anchor, kept the arrow
+        padding inside the corners; hidden when the tooltip had to slide onto its anchor (Base UI does the same)</dd>
       <dt>Shape</dt><dd>One shape for every kind (an item, full move details, a plain line, a name alone), as wide as
         its words up to the max text width or the window</dd>
       <dt>Window</dt><dd>Drag the stage's bottom right corner to try a small window</dd>
-      <dt>Decided</dt><dd>2026-12-01-102-tooltips-modelled-on-base-ui</dd>
+      <dt>Decided</dt><dd>2026-12-01-102-tooltips-modelled-on-base-ui, 2026-11-20-155-every-tooltip-is-michroma,
+        2026-11-20-155-tooltip-is-panel-clean-yellow-frame-three-states</dd>
+      <dt>Board copy</dt><dd>Every value lives in tools/library/tooltip-draft.js; changing one changes only the board</dd>
     </dl></section>`;
 }
 const TOOLTIP_TABS = [

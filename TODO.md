@@ -14,11 +14,11 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
-#228 passed the feel test (2026-12-06). Jess merges `feature/228-run-shops` into `feature/126-ui-work-2` and closes #228. Next: #230. STATE.md "START HERE" lists the steps.
+#228 is merged into `feature/126-ui-work-2` and closed (2026-12-06). Next: #230. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #230 the shared move slot piece (next, after the #228 merge)
+     - #230 the shared move slot piece (next)
      - #232 the level-up Reroll button at 0 rerolls (triage first)
      - #227 pause menu bags (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
@@ -34,7 +34,7 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
-2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #181 #227 #228. Then #127 Main Menu v3.0.
+2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #181 #227 #230 #232. Then #127 Main Menu v3.0.
    - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
      Leader AI.
    - Triage #203 (a possible HUD cooldown bug). #130 regions and map selection. Parked: #111, then #122.

@@ -387,3 +387,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - The doc-drift pass changed "TM Mart" to "TR Shop" in GDD.md and BALANCE.md. It added a #228 note to move-shop-plan.md, and it put the `reroll` action in FEATURES_GRAB.md.
 - The agent deleted the 2 bug screenshots that 05c31cf8 fixed. The #231 screenshot stays.
 - Stopped at: Jess merges into `feature/126-ui-work-2`. The next slice is #230, branched off `feature/126-ui-work-2`.
+
+## 2026-12-06 (Claude Code, home), board tabs and the tooltip facts
+- Jess merged #228 into `feature/126-ui-work-2` and closed it. #232 is linked under #126.
+- Board: In Run - Active keeps one tab, "Current" (the roster top left layout). The agent deleted the 5 other tabs and their helpers in `mockups.js`.
+- Board: Portraits and Modal keep only their Current tab. The face and dialog builders stay, because other pages use them.
+- Board: the Tooltip page lists its build facts (pieces, colors, font, padding, width, parts, arrow, layer), as the Toast page does.
+- HUD-STYLE.md stays as it is: it is retiring. The decisions and the code comments point at the "Current" tab.
+- Next: #230.

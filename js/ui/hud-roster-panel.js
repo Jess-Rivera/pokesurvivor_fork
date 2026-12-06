@@ -1,7 +1,7 @@
 /* ============ hud-roster-panel.js: the team roster, compact circles top left (#63, #218, on the HTML HUD) ============
  * A panel of js/ui/hud-overlay.js (the core and its kit). Layout: decisions 2026-12-04-126-run-hud-corners-layout and
- * 2026-12-05-218-run-hud-slice-start; the board's Full Screen Mockups, In Run - Active, "Trial: roster top left, DPS
- * selectable". Look and numbers: docs/HUD-STYLE.md "Roster, berry bag and run items".
+ * 2026-12-05-218-run-hud-slice-start; the board's Full Screen Mockups, In Run - Active, "Current". Look and
+ * numbers: docs/HUD-STYLE.md "Roster, berry bag and run items".
  *
  * One unit per filled team slot, stacked top to bottom in slot order with no gap for an empty slot (each keeps its
  * key): portrait.round in a 48 px circle, its stroke the first type's base (a two-type Pokemon's split, the second

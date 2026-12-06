@@ -17,7 +17,7 @@ canonical: "this file until the HUD layout slice under #126 applies it; the boar
 - What may cover what: nothing covers the active panel, the play space round the player or the roster. Toasts draw
   over the DPS panel and the bags, which are optional and shown in full in the pause menu.
 - Unchanged: run.hud.worldInfo top right, run.hud.playerActive.area bottom centre.
-- Board: tools/library/mockups.js, In Run - Active, "Trial: roster top left, DPS selectable". Research: docs/AI
+- Board: tools/library/mockups.js, In Run - Active, "Current" (the tab name was "Trial: roster top left, DPS selectable" until 2026-12-06). Research: docs/AI
   Outputs/Issue-209/209 - HUD Layout Comparables.html.
 
 Canonical: this file until the HUD layout slice under #126 applies it.

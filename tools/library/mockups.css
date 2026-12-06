@@ -10,13 +10,7 @@
 .lib-screen .lib-area {
   background: transparent !important;
 }
-/* the trial's mirrored roster: the cursor bar on the box's left instead of its right */
-.lib-screen-mirrored .lib-cursor-bar {
-  left: auto !important;
-  right: calc(100% + var(--mirror-cursor-gap));
-}
-
-/* the compact roster trials: circles in a row or a column, each with its bar, chip, key and swap wipe */
+/* the compact roster: circles in a column, each with its bar, chip, key and swap wipe */
 .lib-compact {
   position: absolute;
   display: flex;
@@ -51,7 +45,7 @@
   position: relative;
 }
 
-/* the DPS position picker (the corners trial): every position's panel is drawn, only the picked one shows (the show
+/* the DPS position picker: every position's panel is drawn, only the picked one shows (the show
    rules are written per position by mockups.js) */
 [data-dps-position] {
   display: none;

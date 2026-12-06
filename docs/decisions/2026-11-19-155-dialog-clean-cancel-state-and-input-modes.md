@@ -42,7 +42,7 @@ canonical: "js/ui/lib/primitives/modal/modal.js and js/ui/ui.js G.UI.ask headers
   the old move, mid-run).
 - Research: deep_research report "pokesurvivor_dialog_confirm_best_practices" (Quick session workspace, 2026-11-19);
   NN/g, Microsoft, GNOME and Material reserve dialogs for serious, irreversible losses and prefer no dialog for the rest.
-- Applied at #126 (G.UI.ask and menu-window-kit.js, a game change planned then). Board: Modal, Unified tab
-  (tools/library/modal-draft.js); Buttons, Glitch Draft (the cancel tiles).
+- Applied at #126 (G.UI.ask and menu-window-kit.js, a game change planned then). Board: Modal, Current tab (the
+  game's modal.js). Jess deleted the Unified tab on 2026-12-06. Also Buttons, Glitch Draft (the cancel tiles).
 
 Canonical: js/ui/lib/primitives/modal/modal.js and js/ui/ui.js G.UI.ask headers, once #126 applies it; until then this file.

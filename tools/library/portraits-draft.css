@@ -1,9 +1,6 @@
-/* tools/library/portraits-draft.css: the Portraits, Unified tab (portraits-draft.js). Board only. A copy of
-   js/ui/lib/primitives/portrait/portrait.css with the pause menu's shimmer (css/pause-menu.css .pm-face-shown). */
-.lib-portrait-stage {
-  display: flex;
-  align-items: center;
-}
+/* tools/library/portraits-draft.css: portrait.round's board copy, drawn by portraits-draft.js for the other pages.
+   Board only. A copy of js/ui/lib/primitives/portrait/portrait.css with the pause menu's shimmer
+   (css/pause-menu.css .pm-face-shown). */
 .lib-portrait {
   position: relative;
   box-sizing: border-box;
@@ -79,8 +76,4 @@
 .lib-portrait-ring-face .lib-portrait {
   width: 100% !important;
   height: 100% !important;
-}
-.lib-portrait-row {
-  display: flex;
-  gap: 16px;
 }

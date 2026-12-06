@@ -1,15 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-06 (Claude Code, home). Branch: feature/228-run-shops.
+Last updated: 2026-12-06 (Claude Code, home). Branch: feature/126-ui-work-2.
 
 ## START HERE
-#228 passed the feel test on 2026-12-06. The slice close is done on `feature/228-run-shops`.
-1. Jess merges `feature/228-run-shops` into `feature/126-ui-work-2`. Then Jess closes #228.
-2. The next slice is #230 (the shared move slot piece), on a branch off `feature/126-ui-work-2`.
-- #232 (a new child of #126): the level-up Reroll button goes away at 0 rerolls.
+#228 is merged into `feature/126-ui-work-2` and closed.
+1. The next slice is #230 (the shared move slot piece). Jess makes its branch off `feature/126-ui-work-2`.
+- #232 (a child of #126): the level-up Reroll button goes away at 0 rerolls.
 - #231: the size of the item icon in a bag slot.
-- Jess accepted the 5 build notes as they are: still coins, late TR disc, second ring, no note line, kit size.
+- The board keeps one tab ("Current") on In Run - Active, Portraits and Modal. The Tooltip page lists its build facts.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
