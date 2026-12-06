@@ -1,17 +1,10 @@
-// Enter, either key, presses the button with the green focus, never a button the mouse clicked before (#89: a page
+// Enter, either key, presses the focused button, never a button the mouse clicked before (#89: a page
 // button holding the browser's focus used to turn Enter into a click on itself). After a Settings click Settings has
 // the focus; main Enter on Resume resumes; number pad Enter on End Run asks once; after another Settings click main
 // Enter on End Run asks and Settings stays shut; no menu button keeps the page focus.
 'use strict';
 const { waitUntil, openPauseMenu, tapKey } = require('../lib/setup.js');
-const {
-  MENU,
-  openMenuRun,
-  readMenu,
-  moveMouseToRest,
-  openSettingsOverMenu,
-  waitButtonsSettled,
-} = require('../lib/pause-menu.js');
+const { MENU, openMenuRun, readMenu, moveMouseToRest, openSettingsOverMenu } = require('../lib/pause-menu.js');
 const { expectState } = require('../lib/expect.js');
 
 async function clickSettingsAndBack(page) {
@@ -28,10 +21,10 @@ async function pressAfterDown(page, steps, enterKey) {
   return readMenu(page);
 }
 
+/** Esc backs out of the End Run ask (G.UI.ask, #233). */
 async function answerNo(page) {
   await tapKey(page, 'Escape');
   await waitUntil(page, () => !G.PauseMenu.isAsking());
-  await waitButtonsSettled(page); // a click on a button still sliding back can land on End or No
 }
 
 module.exports = {

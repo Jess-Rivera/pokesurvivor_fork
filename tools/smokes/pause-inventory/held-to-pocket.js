@@ -9,7 +9,7 @@ module.exports = {
     const plain = await openInventory(page);
     await dragTo(page, SLOT.held, SLOT.pocket(1));
     const now = await readInventory(page);
-    const heldShown = await page.evaluate(() => !!document.querySelector('.pm-detail-held .hud-grid-slot.is-filled'));
+    const heldShown = await page.evaluate(() => !!document.querySelector('.pm-held .hud-grid-slot.is-filled'));
     expectState(
       {
         leadItem: now.leadItem,

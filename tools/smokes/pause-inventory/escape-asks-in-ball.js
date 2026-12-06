@@ -1,72 +1,48 @@
-// Escape with an item in the pocket (#90, PAUSE-MENU section 4) asks inside the ball instead of resuming: the menu
-// stays, the "Destroy Items in Pocket?" header and the Destroy and No buttons slide into the ball, the three main
-// buttons slide out, No has the focus, and only the filled pocket slots pulse (the glow is on the square, not the
-// slot, since a filter on the slot traps its tooltip under the next slot).
+// Escape with items in the Trash pocket (#90, #233 D8) asks instead of resuming: the menu stays and the game stays
+// paused while modal.dialog.negative asks "Destroy Items?", its note naming the items in well order, separated by
+// commas, its buttons Destroy Items (negative) and Cancel, and the focus on Cancel.
 'use strict';
-const { SLOT, openInventory, dragTo, readInventory } = require('../lib/pause-inventory.js');
-const { pollUntil } = require('../lib/setup.js');
+const { SLOT, openInventory, dragTo, readInventory, isPocketAsking } = require('../lib/pause-inventory.js');
+const { waitUntil } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
 
-// centre distances from the ball's middle, as fractions of its width: in the ball's middle half, or outside the ball
-// (measured 2026-12-01 at 1280 x 720: ball 340 px, the prompt 0 to 60 px off, the main buttons 280 px off)
-const PROMPT = Object.freeze({ inBallFraction: 0.25, outOfBallFraction: 0.5 });
-
-const IN_BALL = {
-  header: 'Destroy Items in Pocket?',
-  headerIn: true,
-  destroyIn: true,
-  noIn: true,
-  mainOut: true,
-  focus: 'No',
-  filledPulse: 'pm-pocket-pulse',
-  emptyPulse: 'none',
-};
-
-function readPrompt(page) {
-  return page.evaluate((limits) => {
-    const ball = document.querySelector('.pm-centre').getBoundingClientRect(),
-      middle = ball.left + ball.width / 2;
-    const offset = (element) => {
-      const box = element.getBoundingClientRect();
-      return Math.abs(box.left + box.width / 2 - middle);
-    };
-    const near = (selector) => offset(document.querySelector(selector)) < ball.width * limits.inBallFraction;
-    const focused = document.querySelector('.pm-pocket-ask .pm-button.focused');
-    const squareAnimation = (slotFilter) =>
-      getComputedStyle(document.querySelector('.pm-inv-pocket .hud-grid-slot' + slotFilter + ' .hud-item-square'))
-        .animationName;
+function readDialog(page) {
+  return page.evaluate(() => {
+    const text = (id) => document.getElementById(id).textContent.trim(),
+      button = (id) => document.querySelector('#' + id + ' .glitch-button');
     return {
-      header: document.querySelector('.pm-pocket-header').textContent.trim(),
-      headerIn: near('.pm-pocket-header'),
-      destroyIn: near('[data-action="pocket-destroy"]'),
-      noIn: near('[data-action="pocket-no"]'),
-      mainOut: [...document.querySelectorAll('.pm-buttons > .pm-button')].every(
-        (button) => offset(button) > ball.width * limits.outOfBallFraction
-      ),
-      focus: focused ? focused.textContent.trim() : null,
-      filledPulse: squareAnimation('.is-filled'),
-      emptyPulse: squareAnimation(':not(.is-filled)'),
+      title: text('ask-title'),
+      message: text('ask-msg'),
+      note: text('ask-note'),
+      buttons: [text('ask-ok'), text('ask-no')],
+      confirmNegative: button('ask-ok').classList.contains('glitch-negative'),
+      focus: ['ask-ok', 'ask-no'].filter((id) => button(id).classList.contains('focused')),
     };
-  }, PROMPT);
+  });
 }
 
 module.exports = {
   async run(page) {
     await openInventory(page);
-    await dragTo(page, SLOT.held, SLOT.pocket(1));
+    await dragTo(page, SLOT.berry(1), SLOT.pocket(1));
+    await dragTo(page, SLOT.held, SLOT.pocket(2));
     await page.keyboard.press('Escape');
-    // the slides are CSS transitions: read until they land, or fail with the last read
-    const prompt = await pollUntil(
-      page,
-      () => readPrompt(page),
-      (read) => read.headerIn && read.destroyIn && read.noIn && read.mainOut,
-      'the prompt slides'
-    );
+    await waitUntil(page, isPocketAsking);
     const now = await readInventory(page);
     expectState(
-      { open: now.open, game: now.game, asking: now.asking, ...prompt },
-      { open: true, game: 'paused', asking: true, ...IN_BALL },
-      'after Escape with the pocket filled'
+      { open: now.open, game: now.game, asking: now.asking, ...(await readDialog(page)) },
+      {
+        open: true,
+        game: 'paused',
+        asking: true,
+        title: 'Destroy Items?',
+        message: 'Items in Trash Pocket will be destroyed.',
+        note: 'Cheri Berry, Choice Band',
+        buttons: ['Destroy Items', 'Cancel'],
+        confirmNegative: true,
+        focus: ['ask-no'],
+      },
+      'after Escape with the Trash pocket filled'
     );
   },
 };

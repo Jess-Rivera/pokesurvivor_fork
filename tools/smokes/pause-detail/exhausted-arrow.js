@@ -1,5 +1,6 @@
 // A team copy at 85% fatigue shows the down arrow (#139 8c part 3, F9) on the HUD's active portrait and its roster
-// circle (#218), and in the pause menu on its team card and the detail portrait; no other portrait has one.
+// circle (#218), and in the pause menu on its roster face (#233: the detail panel has no portrait); no other portrait
+// has one.
 'use strict';
 const { pollUntil, openPauseMenu } = require('../lib/setup.js');
 const { MENU, startMenuRun } = require('../lib/pause-menu.js');
@@ -22,13 +23,12 @@ module.exports = {
     const menu = await page.evaluate(() => {
       const arrowIn = (element) => !!element && !!element.querySelector('.portrait-exhausted');
       return {
-        cards: [...document.querySelectorAll('.pm-team-card')].map(arrowIn),
-        detail: arrowIn(document.querySelector('.pm-detail-portrait')),
+        faces: [...document.querySelectorAll('.pm-roster-face:not(.is-empty)')].map(arrowIn),
       };
     });
     expectState(
       { hud, menu },
-      { hud: { active: true, roster: [true, false, false] }, menu: { cards: [true, false, false], detail: true } },
+      { hud: { active: true, roster: [true, false, false] }, menu: { faces: [true, false, false] } },
       'the down arrows'
     );
   },

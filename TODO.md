@@ -10,15 +10,15 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
-#233 (pause menu from the UI library, covers #227): Jess approved the build plan (2026-12-06). Next: the #233 build on
-`feature/233-pause-menu-library`. STATE.md "START HERE" lists the steps.
+#233 (pause menu from the UI library, covers #227): built and committed (2026-12-06). Next: Jess's feel test report,
+the new look image, then the slice close. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #233 the pause menu build (next, covers #227, #100 is out)
+     - #233 the pause menu: feel test, then the slice close (covers #227, #100 is out)
      - #236 Run Review: its own design (after #233)
      - #234 Team menu type chips under the top bar corner (ready)
-     - #230 the shared move slot piece
+     - #230 the shared move slot piece (ready since 2026-12-06)
      - #232 the level-up Reroll button at 0 rerolls (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
      - #179 Items Bag grid, #181 run-end friendship and fatigue, #180 top bar colours

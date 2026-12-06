@@ -410,3 +410,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
   (#227 tracker lines, no em-dash).
 - Plan check: 1 blocker, 11 should-fix, all valid; plan revised. Rulings: decision 2026-12-06-233-build-plan-rulings.
 - Stopped at: Jess approved the build plan. A new session builds it.
+
+## 2026-12-06 (Claude Code, home), #233 built: the pause menu from the UI library
+- Built P1 to P17: four columns, the CRT entry and exit, and `G.UI.ask` for End Run and Destroy Items. Also Q and E,
+  the pockets, the tracker lines (#227), `pause.runInfoDetailed` and the Run Review layout.
+- Both end-goal tests pass. The smokes changed in place. The agent removed the four in-ball End Run smokes (Q6).
+- Fixed in the kit Pocket: the icon sat on the corner of the well. The run screen pockets change too.
+- Checks: check.js and format passed. Full smokes: 332 of 333. The look image waits for Jess.
+- #230: the `blocked` label changed to `ready`. The card moved to Accepted.
+- Stopped at: the feel test by Jess, then the slice close.

@@ -1,18 +1,18 @@
-// tools/smokes/lib/pause-detail.js: reads the detail panel's boxes for the tests that share them (#213): the Run Stats
-// box (#91-3) and Cards Taken (#83), whose rows G.TeamCards.takenBy gives the shown Pokemon.
+// tools/smokes/lib/pause-detail.js: reads the Pokemon panels for the tests that share them (#213): the run stats panel
+// (#91-3, pause.pokemonRunStats in the middle column since #233) and Cards Taken (#83), whose rows G.TeamCards.takenBy
+// gives the shown Pokemon.
 'use strict';
 
-const AUTHORED_PANEL_HEIGHT_PX = 1028; // the detail panel's height on the 1920 x 1080 stage
+const AUTHORED_PANEL_HEIGHT_PX = 975; // the detail panel's height on the 1920 x 1080 stage
 
-/** The Run Stats box: its row labels in order, rows (label to value), the shown slot and that member's kills, whether a
- *  row overflows or the rows scroll, and the box height in stage pixels. */
+/** The run stats panel: its row labels in order, rows (label to value), the shown slot and that member's kills, whether
+ *  a row overflows or the rows pass the panel's foot, and the panel height in stage pixels. */
 function readRunStats(page) {
   return page.evaluate((authoredPanelHeight) => {
-    const box = document.querySelector('.pm-box-run-stats'),
+    const box = document.querySelector('.pm-run-stats'),
       rowElements = [...box.querySelectorAll('.pm-stats-row')],
-      scroller = box.querySelector('.hud-scroll-box'),
       slot = +document.querySelector('.pm-detail').dataset.slot,
-      scale = document.querySelector('.pm-panel-detail').getBoundingClientRect().height / authoredPanelHeight,
+      scale = document.querySelector('[data-crt="detail"]').getBoundingClientRect().height / authoredPanelHeight,
       rows = {};
     for (const row of rowElements)
       rows[row.querySelector('.pm-stats-label').textContent.trim()] = row
@@ -24,7 +24,7 @@ function readRunStats(page) {
       slot,
       kills: G.RunStats.member(G.Game.runStats, slot).kills,
       overflow: rowElements.some((row) => row.scrollWidth > row.clientWidth + 1),
-      scrolls: scroller.scrollHeight > scroller.clientHeight + 1,
+      scrolls: rowElements.some((row) => row.getBoundingClientRect().bottom > box.getBoundingClientRect().bottom + 1),
       height: Math.round(box.getBoundingClientRect().height / scale),
     };
   }, AUTHORED_PANEL_HEIGHT_PX);
@@ -40,7 +40,7 @@ function readCardsTaken(page) {
       member = G.Game.roster.find((each) => each.teamSlot === slot),
       moveIds = member.moves.map((move) => move.id),
       expectedRows = G.TeamCards.takenBy(member.teamCards, moveIds, G.Game.roster.length),
-      scale = document.querySelector('.pm-panel-detail').getBoundingClientRect().height / authoredPanelHeight;
+      scale = document.querySelector('[data-crt="detail"]').getBoundingClientRect().height / authoredPanelHeight;
     return {
       shown: rowElements.map(
         (row) =>

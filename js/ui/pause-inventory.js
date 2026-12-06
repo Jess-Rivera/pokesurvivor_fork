@@ -1,27 +1,37 @@
-/* ============ pause-inventory.js: the pause menu's Run Inventory and held item moves (#82, slice 3 #90) ============
- * Spec: docs/PAUSE-MENU.md section 3 (the Run Inventory) and section 4 (moving held items). js/ui/pause-menu.js mounts
- * the inventory into its top panel and the carried item's ghost over the stage; js/ui/pause-pokemon.js marks its held
- * slot and team cards as places an item can go.
+/* ============ pause-inventory.js: the pause menu's items and held item moves (#82, slice 3 #90; #233) ============
+ * Spec: docs/PAUSE-MENU.md section 3 (the bags) and section 4 (moving held items). Layout: the board page mockups/pause
+ * (decision 2026-12-06-233-pause-menu-mockup-rulings). js/ui/pause-menu.js mounts four panels into its middle column
+ * and the carried item's ghost over the stage; js/ui/pause-pokemon.js marks its roster faces as places an item can go.
  *
- * The Run Inventory: three of the kit's tight 2x2 grids in a row, no frame and no labels (every item's name and effect is
- * in its hover tooltip): the Berry Pocket (slots not bought dimmed), the run items (team item slots not bought dimmed)
- * and the Temporary Pocket (4 slots, always open). Berries and run items move only between their own grid and the
- * pocket (to set them aside and destroy them on resume, Jess 2026-11-12); places "berry:<index>", "run:<index>".
+ * The four panels, top to bottom: the held item square of the shown Pokemon (square.detail), the berry pocket, the
+ * team items pocket and the Trash pocket (the kit's Pocket, as the run screen's bags). Each pocket shows only its
+ * bought wells (G.Grounds.berrySlots, G.Items.runSlots; the run screen does the same); the Trash pocket shows 4 wells,
+ * always open, in the Status moves' greys. Every filled well has a hover tooltip: the name as the title and the
+ * description as the body; a team item with a live tracker (G.Items.runHud: Snowball Badge, Brass Knuckles, Sharp
+ * Scissors, Pikachu's Tear) adds the tracker line after the body in color.teal.base (#227). Berries and team items
+ * move only between their own pocket and the Trash pocket (to set them aside and destroy them on resume, Jess
+ * 2026-11-12); places "berry:<index>", "run:<index>".
  *
- * Moving held items (Jess, 2026-11-11): click, or drag and drop, between the detail panel's held slot, the Temporary
- * Pocket and the team cards. A click picks the item up and a second click puts it down; a drag puts it down where the
- * pointer lets go. Anywhere that is not a fitting place, Esc, or the item's own slot returns it; nothing highlights where
- * it can go. Onto a Pokemon holding an item, the two swap. Places carry data-drop: "held:<slot>", "team:<slot>",
- * "pocket:<index>". The moves themselves are the Team's (swapWithPocket, swapPocketSlots) and the Player's
- * (swapHeldItem), so every item's on / off effects stay exact.
+ * Moving held items (Jess, 2026-11-11): click, or drag and drop, between the held item square, the Trash pocket and the
+ * roster faces. A click picks the item up and a second click puts it down; a drag puts it down where the pointer lets
+ * go. Anywhere that is not a fitting place, Esc, or the item's own slot returns it; nothing highlights where it can go.
+ * Onto a Pokemon holding an item, the two swap. Places carry data-drop: "held:<slot>", "team:<slot>", "pocket:<index>".
+ * The moves themselves are the Team's (swapWithPocket, swapPocketSlots) and the Player's (swapHeldItem), so every
+ * item's on / off effects stay exact.
  */
 G.PauseInventory = (() => {
   const overlay = G.HudOverlay;
   if (!overlay || !overlay.ready) return { ready: false };
-  const { html, signal, ItemGrid, IconCanvas, hideTooltip } = overlay.kit;
+  const { html, signal, ItemGrid, IconCanvas, Pocket, hideTooltip } = overlay.kit;
 
-  const GRID_ART_SIZE = 20, // the berry bag's squares (40 px), Jess 2026-11-11: the same grid object
+  const HELD_ART_SIZE = 24, // square.detail: 48 px (the board's SQUARE_SIZES.detail)
+    TRASH_WELLS = 4, // the Trash pocket is always open
     DRAG_START_DISTANCE = 6; // px the pointer moves before a press becomes a drag
+  const RIMS = {
+    berries: G.Tokens.ramp('color.rim.pocketBerries'),
+    teamItems: G.Tokens.ramp('color.rim.pocketItems'),
+    trash: G.Tokens.ramp('color.attack.status'), // the board's color.attackStatus
+  };
 
   // ---------- state ----------
   const version = signal(0), // bumped on each read and after each move, so the inventory redraws from the team
@@ -35,7 +45,14 @@ G.PauseInventory = (() => {
   const save = () => (G.DB && G.DB.save) || null;
   const heldTip = (id) => {
     const item = G.Items.BY[id];
-    return item ? { name: item.name, desc: item.desc } : null;
+    return item ? { name: item.name, lines: [item.desc] } : null;
+  };
+  /** A team item's tooltip: its name, its description, then its live tracker line in teal when it has one (#227). */
+  const teamItemTip = (id) => {
+    const hud = G.Items.runHud(id, G.Game.player);
+    if (!hud) return null;
+    const tracker = hud.live ? html`<span class="pm-tracker">${hud.live}</span>` : null;
+    return { name: hud.name, lines: [hud.desc, tracker] };
   };
   const heldIcon = (id) => {
     const item = G.Items.BY[id];
@@ -43,7 +60,7 @@ G.PauseInventory = (() => {
   };
   const berryTip = (id) => {
     const berry = G.Grounds.BY[id];
-    return berry ? { name: berry.name, desc: berry.desc } : null;
+    return berry ? { name: berry.name, lines: [berry.desc] } : null;
   };
   const berryIcon = (id) => {
     const berry = G.Grounds.BY[id];
@@ -56,7 +73,7 @@ G.PauseInventory = (() => {
   const boughtSlots = (kind) =>
     !save() ? 0 : kind === 'berry' ? G.Grounds.berrySlots(save()) : kind === 'run' ? G.Items.runSlots(save()) : 0;
 
-  /** What sits at a place key: { icon } for an item that can be picked up, or null. Team cards only take items (a
+  /** What sits at a place key: { icon } for an item that can be picked up, or null. Roster faces only take items (a
    *  press on one picks which Pokemon the detail panel shows). */
   function itemAt(place) {
     const [kind, number] = place.split(':'),
@@ -194,70 +211,79 @@ G.PauseInventory = (() => {
   );
 
   // ---------- components ----------
-  /** One slot for the grids: `place` makes it a place items can go; `from` greys it while its item is carried. */
-  function slotOf({ key, icon, locked, tip, place, className }) {
+  /** One well: `place` makes it a place items can go; it greys while its item is carried; no tip while carrying. */
+  function wellOf({ key, icon, tip, place }) {
     const holding = carried.value;
-    const lifted = holding && place && holding.from === place;
     return {
       key,
       icon,
-      locked,
       tip: holding ? null : tip,
-      className: (className || '') + (lifted ? ' is-lifted' : ''),
-      attrs: place ? placeAttributes(place) : null,
+      className: holding && holding.from === place ? 'is-lifted' : '',
+      attrs: placeAttributes(place),
     };
   }
 
-  function InventoryPanel() {
+  /** The held item square (square.detail) of the Pokemon the detail panel shows. readOnly (the Run Review): its tooltip
+   *  only, not a place. */
+  function HeldItemSquare({ readOnly = false }) {
     version.value; // redraw on each read and move
-    const owner = team(),
-      saved = save();
-    if (!owner || !saved) return null;
-    const berryCount = G.Grounds.berrySlots(saved),
-      runCount = G.Items.runSlots(saved);
-    const berrySlots = [],
-      runSlots = [],
-      pocketSlots = [];
-    for (let index = 0; index < 4; index++) {
-      // bought berry and run item slots are places too (#90 feel test, Jess 2026-11-12: set them aside to destroy)
-      const berry = owner.berries[index];
-      berrySlots.push(
-        slotOf({
-          key: 'berry' + index,
-          icon: berry ? berryIcon(berry) : null,
-          locked: index >= berryCount,
-          tip: berry ? berryTip(berry) : null,
-          place: index < berryCount ? 'berry:' + index : null,
-          className: 'pm-store-slot',
+    const holding = carried.value,
+      slot = G.PausePokemon && G.PausePokemon.ready ? G.PausePokemon.shownSlot() : 0,
+      member = memberIn(slot),
+      held = member && member.item ? member.item : null,
+      place = 'held:' + slot;
+    const square = {
+      key: 'held',
+      icon: held ? heldIcon(held) : null,
+      tip: held && !holding ? heldTip(held) : null,
+      className: 'pm-held-slot' + (holding && holding.from === place ? ' is-lifted' : ''),
+      attrs: member && !readOnly ? placeAttributes(place) : null,
+    };
+    return html`<div class="pm-held"><${ItemGrid} slots=${[square]} artSize=${HELD_ART_SIZE} columns=${1} /></div>`;
+  }
+
+  /** A store's pocket (berries or team items): one well per bought slot. */
+  function StorePocket({ kind, rim, className, tipFor }) {
+    version.value;
+    const owner = team();
+    if (!owner) return null;
+    const wells = [];
+    for (let index = 0; index < boughtSlots(kind); index++) {
+      const id = owner.storeOf(kind)[index];
+      wells.push(
+        wellOf({
+          key: kind + index,
+          icon: id ? iconOf(kind, id) : null,
+          tip: id ? tipFor(id) : null,
+          place: kind + ':' + index,
         })
       );
-      const runItem = owner.runItems[index];
-      runSlots.push(
-        slotOf({
-          key: 'run' + index,
-          icon: runItem ? heldIcon(runItem) : null,
-          locked: index >= runCount,
-          tip: runItem ? heldTip(runItem) : null,
-          place: index < runCount ? 'run:' + index : null,
-          className: 'pm-store-slot',
-        })
-      );
+    }
+    return wells.length ? html`<${Pocket} slots=${wells} rim=${rim} className=${className} />` : null;
+  }
+  const BerryPocket = () =>
+    html`<${StorePocket} kind="berry" rim=${RIMS.berries} className="pm-berries" tipFor=${berryTip} />`;
+  const TeamItemsPocket = () =>
+    html`<${StorePocket} kind="run" rim=${RIMS.teamItems} className="pm-team-items" tipFor=${teamItemTip} />`;
+
+  /** The Trash pocket: 4 wells, always open; what is set aside here is destroyed on resume (pause-menu.js asks). */
+  function TrashPocket() {
+    version.value;
+    const owner = team();
+    if (!owner) return null;
+    const wells = [];
+    for (let index = 0; index < TRASH_WELLS; index++) {
       const entry = owner.pocket[index];
-      pocketSlots.push(
-        slotOf({
+      wells.push(
+        wellOf({
           key: 'pocket' + index,
           icon: entry ? iconOf(entry.kind, entry.id) : null,
           tip: entry ? tipOf(entry.kind, entry.id) : null,
           place: 'pocket:' + index,
-          className: 'pm-pocket-slot',
         })
       );
     }
-    return html`<div class="pm-inventory">
-      <${ItemGrid} slots=${berrySlots} artSize=${GRID_ART_SIZE} className="pm-inv-berries" />
-      <${ItemGrid} slots=${runSlots} artSize=${GRID_ART_SIZE} className="pm-inv-run-items" />
-      <${ItemGrid} slots=${pocketSlots} artSize=${GRID_ART_SIZE} className="pm-inv-pocket" />
-    </div>`;
+    return html`<${Pocket} slots=${wells} rim=${RIMS.trash} className="pm-trash" />`;
   }
 
   /** The carried item, following the pointer (over the stage, outside its scaling). */
@@ -278,9 +304,16 @@ G.PauseInventory = (() => {
     changed();
   }
 
-  /** How many items the Temporary Pocket holds (the resume gate). */
+  /** How many items the Trash pocket holds (the resume gate). */
   const pocketCount = () => (team() ? team().pocketCount() : 0);
-  /** Destroy the Temporary Pocket's items (the in-ball prompt's Destroy). */
+  /** The names of the Trash pocket's items, in well order (the Destroy Items ask's note). */
+  const trashNames = () =>
+    team()
+      ? team()
+          .pocket.filter(Boolean)
+          .map((entry) => (tipOf(entry.kind, entry.id) || { name: entry.id }).name)
+      : [];
+  /** Destroy the Trash pocket's items (the Destroy Items ask's confirm). */
   function destroyPocket() {
     const lost = team() ? team().emptyPocket() : 0;
     changed();
@@ -289,7 +322,10 @@ G.PauseInventory = (() => {
 
   return {
     ready: true,
-    InventoryPanel,
+    HeldItemSquare,
+    BerryPocket,
+    TeamItemsPocket,
+    TrashPocket,
     CarryGhost,
     placeAttributes,
     isCarried: (place) => !!carried.value && carried.value.from === place,
@@ -298,6 +334,7 @@ G.PauseInventory = (() => {
     cancelCarry,
     read,
     pocketCount,
+    trashNames,
     destroyPocket,
     move,
   };

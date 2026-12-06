@@ -1,6 +1,6 @@
-// Escape on the open menu closes it (#88): the game stays paused and the run clock stopped through the closing
-// (G.PauseMenu.CLOSE_MS, plus up to six of this machine's frames); once the menu is gone play resumes, the run HUD is
-// back and visible, and the world draws and the HUD reads again. Serial: it times the closing.
+// Escape on the open menu closes it (#88, #233): the game stays paused and the run clock stopped through the CRT exit
+// (G.PauseMenu.CRT.panelMs, every panel at once, plus up to six of this machine's frames); once the menu is gone play
+// resumes, the run HUD is back and visible, and the world draws and the HUD reads again. Serial: it times the exit.
 'use strict';
 const { waitUntil, tapKey } = require('../lib/setup.js');
 const { MENU, openMenuRun, readMenu, countRedraws, readRedrawsAfter, finishedOnTime } = require('../lib/pause-menu.js');
@@ -46,7 +46,7 @@ module.exports = {
     await waitUntil(page, () => window.__closing.goneAt !== null);
     const closing = await page.evaluate(() => ({
       ...window.__closing,
-      closeMs: G.PauseMenu.CLOSE_MS.reduce((sum, step) => sum + step, 0),
+      closeMs: G.PauseMenu.CRT.panelMs,
     }));
     const tookMs = closing.goneAt - closing.pressedAt;
     const timing = finishedOnTime(tookMs, closing.closeMs, closing.frames);

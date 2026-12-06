@@ -2,14 +2,14 @@
 // time; End Run then shows as it was (Run Review and Return Home).
 'use strict';
 const { tapKey, waitUntil } = require('../lib/setup.js');
-const { MENU } = require('../lib/pause-menu.js');
+const { MENU, menuButton } = require('../lib/pause-menu.js');
 const { quitToEndRun, openRunReview, readEndRun } = require('../lib/end-run.js');
 const { expectState } = require('../lib/expect.js');
 
 const WAYS_BACK = {
   Esc: (page) => tapKey(page, 'Escape'),
   'Enter on Back': (page) => tapKey(page, 'Enter'),
-  'a click on Back': (page) => page.click('.pm-button[data-action="back"]'),
+  'a click on Back': (page) => page.click(menuButton('back')),
 };
 
 module.exports = {

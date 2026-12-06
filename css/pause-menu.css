@@ -1,21 +1,19 @@
-/* ============ pause-menu.css: the in-run pause menu (#82, slice 1 #88), built by js/ui/pause-menu.js ============
- * Spec: docs/PAUSE-MENU.md. Places are 1080p pixels on a 1920x1080 stage that shrinks to fit a smaller window
- * (--pm-scale, never above 1). The ball sits at the screen's centre, Run Info and the Pokemon detail panel are the same
- * size at the same distance either side, team and Run Inventory are centred under and over it (Jess's feel test,
- * 2026-11-11).
- * Steps: .pm-step1 dim and closed ball in; .pm-step2 the ball opens and the panels slide in, together.
- * Each rule's transition is the OPENING length (OPEN_MS in pause-menu.js); the base rule's is the CLOSING length
- * (CLOSE_MS, about twice as fast), since a transition takes its length from the state it goes to.
- * Colours: docs/HUD-STYLE.md palette ("Pause menu").
+/* ============ pause-menu.css: the in-run pause menu (#82; library rebuild #233), js/ui/pause-menu.js ============
+ * Spec: docs/PAUSE-MENU.md. Layout: the board page mockups/pause. Places are 1080p pixels on a 1920x1080 stage that
+ * shrinks to fit a smaller window (--pm-scale, never above 1). Four columns, centred, 24 px apart: the roster, the
+ * detail panel, the middle column and Run Info. Each [data-crt] panel plays the CRT (the board's lib-pause-crt): its
+ * length and delay come from pause-menu.js (CRT), as --crt-ms and --crt-delay.
+ * Also here: .pm-stage (other screens place their stage with it), the End Run screen and the EV screen.
  */
 .pause-menu {
   position: fixed;
   inset: 0;
   z-index: 15; /* above the HUD overlay (5), below every screen (.scr is 20: Settings and the confirm dialog) */
   user-select: none;
+  font-family: 'HudModule', sans-serif;
+  font-synthesis: none;
+  color: var(--color-grey-white);
   --pm-scale: 1;
-  --pm-red: #c8141c;
-  --pm-slate: #313a46;
 }
 .pause-menu.pm-hidden {
   display: none;
@@ -37,17 +35,15 @@ body.er-open .hud-overlay {
     visibility 0s linear 0.075s;
 }
 
-/* ---------- step 1: dim and the closed ball (open 55 ms, close 38 ms) ---------- */
+/* ---------- the dim over the frozen run (Q7), gone with the exit ---------- */
 .pm-dim {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  transition: opacity 0.038s linear;
+  transition: opacity 0.16s linear; /* CRT.panelMs */
 }
-.pm-step1 .pm-dim {
-  opacity: 1;
-  transition-duration: 0.055s;
+.pause-menu.is-closing .pm-dim {
+  opacity: 0;
 }
 .pm-stage {
   position: absolute;
@@ -57,282 +53,95 @@ body.er-open .hud-overlay {
   height: 1080px;
   transform: translate(-50%, -50%) scale(var(--pm-scale));
 }
-.pm-centre {
-  position: absolute;
-  left: 705px; /* circle centre at (960, 530) */
-  top: 275px;
-  width: 510px;
-  height: 510px;
-  opacity: 0;
-  transform: scale(0.94);
-  transition:
-    opacity 0.038s linear,
-    transform 0.038s ease-in;
-}
-.pm-step1 .pm-centre {
-  opacity: 1;
-  transform: none;
-  transition-duration: 0.055s;
-  transition-timing-function: linear, ease-out;
-}
 
-/* ---------- the ball: back layer (ring, black inside), the buttons, then the caps on top ---------- */
-.pm-ball {
+/* ---------- the four columns (the board's PAUSE_SCREEN) ---------- */
+.pm-columns {
   position: absolute;
   inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
 }
-.pm-ball-caps {
-  pointer-events: none; /* the buttons under it take the clicks */
+.pm-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 250px;
+  height: 975px;
 }
-.pm-ring-outer {
-  fill: #747474;
+.pm-crt {
+  position: relative;
+  flex: none;
 }
-.pm-ring {
-  fill: #575757;
+/* each panel's CRT, as cursor.bar's (a dot, a line, then the panel); entry staggered, exit at once */
+.pm-crt.is-crt-in {
+  animation: pm-crt var(--crt-ms) ease-out var(--crt-delay) both;
 }
-.pm-ring-inner {
-  fill: #101010;
+.pm-crt.is-crt-out {
+  animation: pm-crt var(--crt-ms) ease-in var(--crt-delay) reverse both;
 }
-.pm-inside {
-  fill: #000000;
-}
-.pm-cap-red {
-  fill: var(--pm-red);
-}
-.pm-cap-slate {
-  fill: var(--pm-slate);
-}
-.pm-cap-edge {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 4;
-  stroke-linejoin: miter;
-}
-.pm-cap-button {
-  fill: #ffffff;
-  stroke: #101010;
-  stroke-width: 5;
-}
-
-/* ---------- step 2: the ball opens and the panels slide in (open 175 ms, close 118 ms) ---------- */
-.pm-cap {
-  transition: transform 0.118s ease-in-out;
-}
-.pm-step2 .pm-cap {
-  transition-duration: 0.175s;
-}
-.pm-step2 .pm-cap-top {
-  transform: translateY(-150px); /* clear of the top button: the centre button ends at 134 */
-}
-.pm-step2 .pm-cap-bottom {
-  transform: translateY(150px);
-}
-/* the closed ball's black band: gone as the caps part, back as they meet */
-.pm-band {
-  fill: #101010;
-  transition: opacity 0.025s linear 0.093s;
-}
-.pm-step2 .pm-band {
-  opacity: 0;
-  transition: opacity 0.045s linear;
+@keyframes pm-crt {
+  0% {
+    transform: scale(0.02, 0.01);
+  }
+  50% {
+    transform: scale(1.02, 0.01);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
 }
 
-/* ---------- the buttons: the run screen's move slot, white rim, green when focused ---------- */
-.pm-buttons {
-  position: absolute;
-  left: 0;
-  top: 148px; /* three 66 px buttons and two 8 px gaps, centred on the ball's middle (255) */
-  width: 510px;
+/* ---------- the roster (js/ui/pause-pokemon.js RosterColumn): six portrait.round faces ---------- */
+.pm-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pm-roster-face {
+  position: relative;
+}
+.pm-roster-face:not(.is-empty) {
+  cursor: pointer;
+}
+
+/* ---------- the button panel: panel.clean.rest holding the button.glitch column ---------- */
+.pm-button-panel {
+  position: relative;
+  width: 250px;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  pointer-events: none;
-}
-.pm-step2 .pm-buttons {
-  pointer-events: auto;
-}
-/* #92 Run Review: one button, Back, on the ball's middle; the held item is not a place to move items from */
-.pm-review .pm-buttons {
   justify-content: center;
+}
+.pm-button-panel > .glitch-button {
+  position: relative;
+}
+
+/* ---------- the held item square and the pockets (js/ui/pause-inventory.js) ---------- */
+.pm-held {
+  position: relative;
+}
+.pm-crt > .hud-pocket {
+  position: relative;
+}
+.hud-pocket-well.is-filled,
+.pm-held-slot.is-filled {
+  cursor: grab;
 }
 .pm-review .pm-held-slot.is-filled {
   cursor: default;
 }
-/* the button layer stops at the ball's inner edge: buttons sliding off vanish there (centre 255,255 in ball pixels) */
-.pm-buttons {
-  height: 214px;
-  clip-path: circle(214px at 255px 107px);
-}
-
-/* ---------- End Run asks inside the ball (Jess, 2026-11-11): snappy slides, 0.15 s, the chasers 0.05 s behind ---------- */
-.pm-buttons .pm-button {
-  transition: transform 0.15s ease-out 0.05s; /* coming back after No: a beat behind the answers leaving */
-}
-.pm-buttons.pm-asking .pm-button {
-  transition: transform 0.15s ease-in; /* leaving at once */
-}
-.pm-settings-right.pm-asking [data-action='resume'],
-.pm-settings-left.pm-asking [data-action='settings'] {
-  transform: translateX(-420px);
-}
-.pm-settings-right.pm-asking [data-action='settings'],
-.pm-settings-left.pm-asking [data-action='resume'] {
-  transform: translateX(420px);
-}
-/* End and No share Settings' row; they wait off the side Resume leaves by and chase Settings in */
-.pm-answers {
-  position: absolute;
-  left: 0;
-  top: 148px;
-  width: 510px;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  transform: translateX(-420px);
-  transition: transform 0.15s ease-in;
-}
-.pm-settings-left .pm-answers {
-  transform: translateX(420px);
-}
-.pm-buttons.pm-asking .pm-answers {
-  transform: none;
-  transition: transform 0.15s ease-out 0.05s;
-}
-.pm-answers .pm-button {
-  width: 168px;
-}
-.pm-buttons.pm-asking .pm-answers .pm-button {
-  transform: none;
-}
-/* ---------- the Temporary Pocket asks inside the ball (#90, Jess 2026-11-11): all three buttons slide out to one side,
-   chased in from the other by "Destroy Items in Pocket?" (where End Run sits) over red Destroy and grey No ---------- */
-.pm-pocket-left.pm-asking-pocket > .pm-button {
-  transform: translateX(-420px);
-}
-.pm-pocket-right.pm-asking-pocket > .pm-button {
-  transform: translateX(420px);
-}
-.pm-asking-pocket > .pm-button {
-  transition: transform 0.15s ease-in;
-}
-.pm-pocket-ask {
-  position: absolute;
-  left: 0;
-  top: 74px;
-  width: 510px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transform: translateX(420px);
-  transition: transform 0.15s ease-in;
-}
-.pm-pocket-right .pm-pocket-ask {
-  transform: translateX(-420px);
-}
-.pm-buttons.pm-asking-pocket .pm-pocket-ask {
-  transform: none;
-  transition: transform 0.15s ease-out 0.05s;
-}
-.pm-pocket-ask-row {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-}
-.pm-pocket-ask .pm-pocket-ask-row .pm-button {
-  width: 168px;
-  transform: none;
-}
-.pm-pocket-header {
-  position: relative;
-  height: 66px;
-}
-.pm-pocket-header .hud-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'HudText', monospace;
-  font-size: 24px;
-  line-height: 24px;
-  color: #ffffff;
-}
-.pm-no-slide,
-.pm-no-slide .pm-button,
-.pm-no-slide .pm-answers,
-.pm-no-slide .pm-pocket-ask {
-  transition: none !important;
-}
-/* the button itself (.pm-button, button.slanted): js/ui/lib/primitives/button/button.css (#155 155b) */
-
-/* ---------- the four panels (Run Info and the Run Inventory are empty frames until #91 and #90) ---------- */
-/* the look (.panel-flat, panel.flat): js/ui/lib/primitives/panel/panel.css (#155 155c-2) */
-.pm-panel {
-  position: absolute;
-  opacity: 0;
-  transition:
-    transform 0.118s ease-in,
-    opacity 0.118s linear;
-}
-.pm-step2 .pm-panel {
-  opacity: 1;
-  transform: none;
-  transition-duration: 0.175s;
-  transition-timing-function: ease-out, linear;
-}
-/* Run Info and the detail panel: the same size, 40 px either side of the ball (Jess, 2026-11-11) */
-.pm-panel-info {
-  left: 30px;
-  top: 25px;
-  width: 635px;
-  height: 1028px;
-  transform: translateX(-700px);
-}
-.pm-panel-detail {
-  left: 1255px;
-  top: 25px;
-  width: 635px;
-  height: 1028px;
-  transform: translateX(700px);
-}
-/* the team panel: 548 px holds three of the narrowed roster cards (#89), about 21 px clear of the side panels.
- * No frame: just the six cards (Jess, 2026-11-12; the frame was a placeholder until the cards existed). */
-.pm-panel-team {
-  left: 686px;
-  top: 855px;
-  width: 548px;
-  height: 160px;
-  transform: translateY(260px);
-}
-/* the Run Inventory (#90): no frame, three tight 2x2 grids (100 x 100 each) 60 px apart, centred over the ball */
-.pm-panel-inventory {
-  left: 750px;
-  top: 60px;
-  width: 420px;
-  height: 100px;
-  transform: translateY(-260px);
-}
-.pm-panel.pm-panel-inventory,
-.pm-panel.pm-panel-team {
-  background: none;
-  border: 0;
-  box-shadow: none;
-}
-.pm-inventory {
-  display: flex;
-  gap: 60px;
-}
-
-/* ---------- moving held items (#90, js/ui/pause-inventory.js): click or drag, the ghost follows the pointer ---------- */
-.pm-pocket-slot.is-filled,
-.pm-held-slot.is-filled,
-.pm-store-slot.is-filled {
-  cursor: grab;
-}
-.hud-grid-slot.is-lifted .hud-item-icon {
+.hud-grid-slot.is-lifted .hud-item-icon,
+.hud-pocket-well.is-lifted .hud-item-icon {
   opacity: 0.25;
+}
+/* a team item's live tracker line in its tooltip (#227) */
+.pm-tracker {
+  color: var(--color-teal-base);
 }
 .pm-carry-ghost {
   position: absolute;
@@ -342,87 +151,53 @@ body.er-open .hud-overlay {
   pointer-events: none;
   z-index: 30;
 }
-/* while the in-ball prompt asks, the pocket slots holding items pulse white */
-/* on the square only: a filter on the whole slot would trap its tooltip under the next slot */
-.pm-pocket-asking .pm-pocket-slot.is-filled .hud-item-square {
-  animation: pm-pocket-pulse 0.8s ease-in-out infinite alternate;
-}
-@keyframes pm-pocket-pulse {
-  from {
-    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
-  }
-  to {
-    filter: drop-shadow(0 0 6px #ffffff) drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
-  }
-}
-/* ---------- the Pokemon detail panel and the team panel (#89, js/ui/pause-pokemon.js; PAUSE-MENU sections 4 and 5) ---------- */
-.pm-panel-detail,
-.pm-panel-team {
-  font-family: 'HudText', monospace;
-  font-synthesis: none;
-  color: #ffffff;
-}
-.pm-detail,
-.pm-team {
-  position: absolute;
-  inset: 0;
-}
-.pm-detail > *,
-.pm-team > * {
-  position: absolute;
+
+/* ---------- the detail panel (js/ui/pause-pokemon.js PokemonDetail in G.MenuTeamDetail.PausePanel) ---------- */
+.pm-detail {
+  position: relative;
 }
 .pm-fit {
   display: inline-block;
   white-space: nowrap;
 }
-/* the two-tier bars: type colours with a 1 px frame */
-.pm-detail-bars {
-  left: 0;
-  top: 0;
-  pointer-events: none;
+.pm-detail-life {
+  position: relative;
 }
-.pm-detail-bars polygon {
-  stroke: #212121;
-  stroke-width: 1px;
-  shape-rendering: crispEdges;
+.pm-detail-hp-line {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 2px;
 }
-.pm-detail-name {
-  left: 16px;
-  top: 12px;
-  font-size: 40px;
-  line-height: 40px;
-  text-shadow:
-    4px 0 0 #101010,
-    -4px 0 0 #101010,
-    0 4px 0 #101010,
-    0 -4px 0 #101010,
-    4px 4px 0 #101010,
-    -4px 4px 0 #101010,
-    4px -4px 0 #101010,
-    -4px -4px 0 #101010;
+/* the board's sizes: the HP numbers 14 px, the boxes' rows 13 px (font.michroma), the run stats rows 14 px */
+.pm-detail-hp-line .hud-text,
+.pm-run-stats .hud-text {
+  font-size: 14px;
+  line-height: inherit;
 }
-.pm-detail-lv-label {
-  right: 82px;
-  top: 12px;
-  color: #f3b200;
+.pm-detail-hp-line .hud-text {
+  line-height: 16px;
 }
-.pm-detail-lv {
-  right: 16px;
-  top: 44px;
+.pm-box-cards .hud-text,
+.pm-box-moves .hud-text {
+  font-size: 13px;
+  line-height: 17px;
 }
 .pm-detail-fainted {
-  left: 16px;
-  top: 108px;
-  color: #fb3041;
+  color: var(--color-red-base);
 }
-/* boxes: the roster card's box with a flat body, rimmed in the first type (.pm-box, panel.pixel:
-   js/ui/lib/primitives/panel/panel.css, #155 155c) */
+/* the boxes: the hex in panel.clean, Cards Taken and Moves in panel.pixel (.pm-box: js/ui/lib/primitives/panel) */
 .pm-box-title {
+  position: absolute;
   left: 16px;
   top: 16px;
-  color: #7f7f7f;
+  font-size: 13px;
+  color: var(--color-teal-base);
 }
 /* the stat hex: type colour 60% = level 1, white = growth to its level now, yellow = what cards and run effects add */
+.pm-hex {
+  position: absolute;
+}
 .pm-hex svg {
   position: absolute;
   left: 0;
@@ -459,6 +234,7 @@ body.er-open .hud-overlay {
 }
 .pm-hex-label {
   position: absolute;
+  cursor: default; /* hovering a corner: the copy's make-up, "Base: N, IV: N, EV: N" */
 }
 .pm-hex-label.is-middle {
   transform: translateX(-50%);
@@ -485,11 +261,6 @@ body.er-open .hud-overlay {
   color: #3d8ee0;
   pointer-events: none;
 }
-/* hovering a corner: the copy's make-up, "Base: N, IV: N, EV: N" */
-.pm-hex-label {
-  cursor: default;
-}
-/* its tooltip is drawn in the page's one tooltip layer (js/ui/lib/primitives/tooltip/tooltip.css, #102) */
 /* the move list: bonded groups framed in the bond pink, a type coloured scroll bar (css/hud-overlay.css .hud-scroll-*) */
 .pm-move-group {
   margin-bottom: 8px;
@@ -535,79 +306,78 @@ body.er-open .hud-overlay {
 .pm-empty-note {
   color: #7f7f7f;
 }
-/* the detail panel's hover tooltips (moves, Run Stats, Cards Taken) are drawn in the page's one tooltip layer:
-   js/ui/lib/primitives/tooltip/tooltip.css (#102) */
-/* previous and next: dimmed at rest, bright on hover */
-.pm-arrow {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  opacity: 0.55;
+
+/* ---------- pause.pokemonRunStats: the name (font.silver 30), a divider, the twelve rows ---------- */
+.pm-run-stats {
+  position: relative;
+  width: 250px;
+  height: 392px;
+  box-sizing: border-box;
+  padding: 14px;
+  font-size: 14px;
 }
-.pm-arrow:hover {
-  opacity: 1;
+.pm-run-stats > * {
+  position: relative;
 }
-/* the team panel: the run screen's roster cards, narrowed */
-.pm-team-card {
-  cursor: pointer;
+.pm-run-stats-name {
+  font-family: 'Silver 10px', monospace;
+  font-size: 30px;
+  line-height: 30px;
+  white-space: nowrap;
 }
-.pm-team-card .hud-roster-key {
-  z-index: 1;
+.pm-run-stats-divider {
+  height: 2px;
+  margin: 8px 0 4px;
+  background: var(--color-grey-slate);
 }
-/* the shown Pokemon: a green stroke on its portrait and a shimmer sliding top left to bottom right */
-.hud-roster-face.pm-face-shown {
-  border-color: #38d030;
+.pm-stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
 }
-.hud-roster-face.pm-face-shown::before {
-  content: '';
-  position: absolute;
-  inset: -50%;
-  z-index: 1;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0) 40%,
-    rgba(255, 255, 255, 0.55) 50%,
-    rgba(255, 255, 255, 0) 60%
-  );
-  animation: pm-shimmer 1.5s linear infinite;
-  pointer-events: none;
+.pm-stats-value {
+  color: #b9cbf0;
 }
-@keyframes pm-shimmer {
-  0% {
-    transform: translate(-60%, -60%);
-  }
-  50%,
-  100% {
-    transform: translate(60%, 60%);
-  }
+/* the Cards Taken box (#83): the card's name left, "xN" right, rows at least 26 px; a long name wraps to a second
+   line instead of squeezing (Jess, 2026-11-12) */
+.pm-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.pm-card-label {
+  white-space: normal;
+  line-height: 22px;
+}
+.pm-card-picks {
+  flex: none;
+  white-space: nowrap;
 }
 
-/* ---------- the Run Info panel (#91-2, js/ui/pause-run-info.js; PAUSE-MENU section 6, map 91c) ----------
- * The DPS-Upgrades panel's family (css/hud-overlay.css .hud-dps-*): Michroma, a soft dark shadow, slate dividers, title
- * yellow and secondary cyan, at 24 px text on 36 px rows (91c R1). The header stays put; the body is the kit ScrollBox. */
+/* ---------- pause.runInfoDetailed (#91-2, js/ui/pause-run-info.js; PAUSE-MENU section 6) ----------
+ * panel.clean at the detail panel's size: a pinned header (run name and time in the title yellow) over the kit
+ * ScrollBox (the teal scroll.bar). Michroma, slate dividers, 18 px text on 30 px rows (the board's PAUSE_PANELS). */
 .pm-info {
+  position: relative;
+  box-sizing: border-box;
+  font-size: 18px;
+  line-height: 30px;
+}
+.pm-info > * {
   position: absolute;
-  inset: 0;
-  font-family: 'HudModule', sans-serif;
-  font-size: 24px;
-  line-height: 36px;
-  color: #ffffff;
-  text-shadow:
-    0 0 2px #101010,
-    1px 1px 0 #101010,
-    0 1px 2px #101010;
 }
 .pm-info-header {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  top: 0;
-  height: 56px;
+  left: 18px;
+  right: 18px;
+  top: 18px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid #495151; /* Slate divider */
+  font-size: 22px;
+  border-bottom: 2px solid var(--color-grey-slate);
 }
 .pm-info-run,
 .pm-info-clock {
@@ -623,14 +393,14 @@ body.er-open .hud-overlay {
 .pm-info-divider {
   height: 2px;
   margin: 8px 0 4px;
-  background: #495151;
+  background: var(--color-grey-slate);
 }
 .pm-info-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  min-height: 36px;
+  min-height: 30px;
 }
 .pm-info-row.is-indent {
   padding-left: 24px;
@@ -639,7 +409,7 @@ body.er-open .hud-overlay {
   flex: none;
 }
 .pm-info-value {
-  color: #8cfff7; /* Secondary text */
+  color: var(--color-teal-base);
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -667,35 +437,6 @@ body.er-open .hud-overlay {
 .pm-info-ev {
   display: flex;
   flex-direction: column;
-}
-
-/* the Run Stats box (#91-3, js/ui/pause-pokemon.js RunStatsBox): label left, number right, 26 px rows scrolling in the
-   box (Jess, 2026-11-12); the Statuses row's kinds show in the move tooltip on hover */
-.pm-stats-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  white-space: nowrap;
-}
-.pm-stats-value {
-  color: #b9cbf0;
-}
-
-/* the Cards Taken box (#83, js/ui/pause-pokemon.js CardsTakenBox): the card's name left, "xN" right, rows at least
-   26 px; a long name wraps to a second line instead of squeezing (Jess, 2026-11-12) */
-.pm-card-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.pm-card-label {
-  white-space: normal;
-  line-height: 22px;
-}
-.pm-card-picks {
-  flex: none;
-  white-space: nowrap;
 }
 
 /* ---------- the End Run screen (#103, js/ui/end-run.js; PAUSE-MENU section 7): the pause menu's stage and buttons ---------- */

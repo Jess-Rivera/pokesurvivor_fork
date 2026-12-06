@@ -1,5 +1,5 @@
 // After Run Review and Return Home, the next run's pause menu is the full one again (#92): not reviewing, Resume, End
-// Run and Settings, the Run Inventory, and drop places for items.
+// Run and Settings, the three pockets, and drop places for items.
 'use strict';
 const { tapKey, waitUntil, startTestRun, openPauseMenu } = require('../lib/setup.js');
 const { MENU, readMenu } = require('../lib/pause-menu.js');
@@ -20,7 +20,9 @@ module.exports = {
     const menu = await readMenu(page);
     const full = await page.evaluate(() => ({
       reviewing: G.PauseMenu.isReviewing(),
-      inventory: !!document.querySelector('.pm-panel-inventory .pm-inventory'),
+      inventory: ['berries', 'teamItems', 'trash'].every((panel) =>
+        document.querySelector('[data-crt="' + panel + '"]')
+      ),
       hasDropPlaces: document.querySelectorAll('.pause-menu [data-drop]').length > 0,
     }));
     expectState(

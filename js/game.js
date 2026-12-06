@@ -100,13 +100,13 @@ G.Game = (() => {
     }
   }
 
-  /** Solo pause screen: the Poke Ball menu (#82, js/ui/pause-menu.js); the old Team summary if its libraries failed to load. */
+  /** Solo pause screen: the pause menu (#82, #233, js/ui/pause-menu.js); the old Team summary if its libraries failed to load. */
   function showSoloPause() {
     if (G.PauseMenu.ready) G.PauseMenu.open();
     else G.RunUI.showPause();
   }
 
-  /** The pause menu's End answer (it asks inside the ball first, js/ui/pause-menu.js). */
+  /** The pause menu's End Run answer (it asks "End Run?" first, js/ui/pause-menu.js). */
   function endRunFromPause() {
     if (state !== 'paused') return;
     G.PauseMenu.hideNow();
@@ -137,7 +137,7 @@ G.Game = (() => {
       if (!G.Debug.quietPauseActive()) showSoloPause(); // ?dev quiet pause (#54): freeze the frame, no menu
       G.Audio.sfx('pause');
     } else if (state === 'paused') {
-      // The Poke Ball menu answers the key itself (G.PauseMenu.answerPauseKey) and plays its closing first; the game
+      // The pause menu answers the key itself (G.PauseMenu.answerPauseKey) and plays its exit first; the game
       // stays paused until it is gone.
       const resumeOnceClosed = () => {
         if (state !== 'paused') return;

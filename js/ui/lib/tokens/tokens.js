@@ -309,17 +309,19 @@ G.Tokens = (() => {
     ),
   });
 
-  // The two damaging move categories' ramps (the board's canon colours, tools/library/colours-canon.js): the Gym and
-  // Shop wayfinders and the Upgrade popup's starting move cards (#97).
+  // The move categories' ramps (the board's canon colours, tools/library/colours-canon.js): Physical and Special for the
+  // Gym and Shop wayfinders and the Upgrade popup's starting move cards (#97); Status for the pause menu's Trash pocket
+  // (#233, the board's color.attackStatus).
   const ATTACK_COLOURS = {
     physical: ['#F29173', '#EB5628', '#99381A'],
     special: ['#7D94CD', '#375AB2', '#243B74'],
+    status: ['#AEAEAE', '#828282', '#555555'], // the pause menu's Trash pocket (#233)
   };
   COLOUR_PALETTES.push({
     id: 'attack',
     title: 'Move category colours',
-    job: 'Physical and Special: the wayfinders, the starting move cards',
-    source: 'tools/library/colours-canon.js, Physical and Special',
+    job: 'Physical and Special: the wayfinders, the starting move cards. Status: the pause menu Trash pocket',
+    source: 'tools/library/colours-canon.js, Physical, Special and Status',
     colours: Object.entries(ATTACK_COLOURS).flatMap(([category, tones]) =>
       ['light', 'base', 'dark'].map((tone, index) => [category + '.' + tone, tones[index], category + ', ' + tone])
     ),

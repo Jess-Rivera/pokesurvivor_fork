@@ -1,6 +1,7 @@
-// tools/smokes/lib/pause-menu.js: steps the Poke Ball pause menu tests share (#213, from #88, #89, #91, #83; spec
-// docs/PAUSE-MENU.md). The run: Squirtle leads, Bulbasaur in slot 2, slot 3 empty, Charmander in slot 4 (the gap shows
-// an empty frame and makes the arrows skip it). The tests run at 1920 x 1080, the stage's authored size (scale 1).
+// tools/smokes/lib/pause-menu.js: steps the pause menu tests share (#213, from #88, #89, #91, #83; the library rebuild
+// #233; spec docs/PAUSE-MENU.md). The run: Squirtle leads, Bulbasaur in slot 2, slot 3 empty, Charmander in slot 4
+// (the gap shows an empty face and makes Q and E skip it). The tests run at 1920 x 1080, the stage's authored size
+// (scale 1).
 'use strict';
 const { startTestRun, waitUntil, pollUntil, waitFrames, isPauseMenuSettled, openPauseMenu } = require('./setup.js');
 
@@ -16,8 +17,11 @@ const MENU = Object.freeze({
   // frame being as long as this page draws them (#213: a fixed 100 ms, six 60 fps frames, failed on the work laptop)
   timerSlackFrames: 6,
   fastestFrameMs: 1000 / 60,
-  closingFrames: 15, // past the 0.16 s closing: a menu still open after these is staying open
+  closingFrames: 15, // past the 0.16 s exit: a menu still open after these is staying open
 });
+
+/** A pause menu button by its id (resume, endRun, settings, back), in the button panel. */
+const menuButton = (id) => '.pause-menu [data-crt="buttons"] [data-action="' + id + '"]';
 
 /**
  * Starts the menu run (menu shut). Options: exhaustedLead (the lead's copy at 85% fatigue) and upgradedLead (the
@@ -63,14 +67,9 @@ async function reopenPauseMenu(page) {
 /** Clicks Settings on the menu and waits until it is up for a frame or two: the game marks the Esc that closes
  *  Settings as spent only once a frame has run with Settings open, and no player presses Esc in that same frame. */
 async function openSettingsOverMenu(page) {
-  await page.click('.pm-button[data-action="settings"]');
+  await page.click(menuButton('settings'));
   await waitUntil(page, () => G.SettingsUI.isOpen);
   await waitFrames(page, MENU.settledFrames);
-}
-
-/** Waits until the ball's buttons have stopped sliding (End Run's question slides them in and out). */
-function waitButtonsSettled(page) {
-  return waitUntil(page, () => document.querySelector('.pm-buttons').getAnimations({ subtree: true }).length === 0);
 }
 
 /** Whether menu steps designed to take designedMs finished on time: no sooner, and at most timerSlackFrames frames
@@ -87,27 +86,26 @@ async function moveMouseToRest(page) {
   await page.mouse.move(MENU.restPoint.x, MENU.restPoint.y);
 }
 
-/** The menu as the tests see it: state, opening steps, the ball's buttons and focus, the panels shown, the HUD. */
+/** The menu as the tests see it: state, the buttons and focus, the CRT panels shown, the HUD. */
 function readMenu(page) {
   return page.evaluate(() => {
-    const layer = document.querySelector('.pause-menu');
     const visible = (element) => {
-      const box = element.getBoundingClientRect(),
-        style = getComputedStyle(element);
-      return box.width > 0 && box.height > 0 && style.opacity > 0.95 && box.right > 0 && box.left < innerWidth;
+      const box = element.getBoundingClientRect();
+      return box.width > 0 && box.height > 0 && box.right > 0 && box.left < innerWidth;
     };
-    const focused = document.querySelector('.pm-button.focused');
+    const focused = document.querySelector('.pause-menu .glitch-button.focused');
     return {
       state: G.Game.state,
       open: G.PauseMenu.isOpen(),
       closing: G.PauseMenu.isClosing(),
       fullyOpen: G.PauseMenu.isFullyOpen(),
       asking: G.PauseMenu.isAsking(),
-      steps: [1, 2].filter((step) => layer.classList.contains('pm-step' + step)),
-      ballShown: visible(document.querySelector('.pm-centre')),
-      buttons: [...document.querySelectorAll('.pm-buttons > .pm-button')].map((button) => button.textContent.trim()),
-      buttonsShown: getComputedStyle(document.querySelector('.pm-buttons')).opacity > 0.95,
-      panels: [...document.querySelectorAll('.pm-panel')].filter(visible).map((panel) => panel.dataset.panel),
+      buttons: [...document.querySelectorAll('.pause-menu [data-crt="buttons"] .glitch-button')].map((button) =>
+        button.textContent.trim()
+      ),
+      panels: [...document.querySelectorAll('.pause-menu [data-crt]')]
+        .filter(visible)
+        .map((panel) => panel.dataset.crt),
       focus: focused ? focused.textContent.trim() : null,
       hudOpacity: +getComputedStyle(document.querySelector('.hud-overlay')).opacity,
       hudVisibility: getComputedStyle(document.querySelector('.hud-overlay')).visibility,
@@ -166,29 +164,31 @@ async function stageScaleAt(page, selector, size) {
   return +(settled === null ? await readScale() : settled).toFixed(MENU.scaleDigits);
 }
 
-/** The Pokemon detail panel and the team panel: who is shown, and the shown member's numbers to compare with. */
+/** The detail panel and the roster: who is shown, and the shown member's numbers to compare with. The bar colours are
+ *  the two type bars' fills (the first polygon of each bar). */
 function readDetail(page) {
   return page.evaluate(() => {
     const detail = document.querySelector('.pm-detail'),
       fill = detail.querySelector('.hud-lifebar-fill'),
       fillScale = /scaleX\(([0-9.]+)\)/.exec((fill && fill.style.transform) || ''),
       member = G.Game.roster.find((each) => each.teamSlot === +detail.dataset.slot),
-      cards = [...document.querySelectorAll('.pm-team-card')];
+      [topBar, bottomBar] = detail.querySelectorAll('.tm-detail-bars > polygon'),
+      faces = [...document.querySelectorAll('.pm-roster-face:not(.is-empty)')];
     return {
       slot: +detail.dataset.slot,
       fieldSlot: G.Game.player.teamSlot,
-      name: detail.querySelector('.pm-detail-name').textContent,
-      level: detail.querySelector('.pm-detail-lv').textContent,
+      name: detail.querySelector('.tm-detail-name').textContent,
+      level: detail.querySelector('.tm-run-level-value').textContent,
       hpText: detail.querySelector('.pm-detail-hp').textContent.trim(),
       hpFill: fillScale ? +fillScale[1] : null,
-      topColour: detail.querySelector('.pm-detail-top').getAttribute('fill'),
-      bottomColour: detail.querySelector('.pm-detail-bottom').getAttribute('fill'),
+      topColour: topBar.getAttribute('fill'),
+      bottomColour: bottomBar.getAttribute('fill'),
       layers: ['start', 'now', 'run'].filter((layer) => detail.querySelector('.pm-hex-' + layer)),
       moveRows: detail.querySelectorAll('.pm-move').length,
-      cards: cards.length,
-      emptyFrames: document.querySelectorAll('.pm-team-empty').length,
-      cardsWithShownStroke: cards.filter((card) => card.querySelector('.pm-face-shown')).length,
-      teamShown: +document.querySelector('.pm-team').dataset.shown,
+      faces: faces.length,
+      emptyFaces: document.querySelectorAll('.pm-roster-face.is-empty').length,
+      selectedFaces: faces.filter((face) => face.classList.contains('is-selected')).length,
+      rosterShown: +document.querySelector('.pm-roster').dataset.shown,
       member: {
         name: member.mon.name,
         level: String(member.level),
@@ -294,13 +294,13 @@ function seedTeamCards(page) {
 
 module.exports = {
   MENU,
+  menuButton,
   seedTeamCards,
   startMenuRun,
   openMenuRun,
   reopenPauseMenu,
   moveMouseToRest,
   openSettingsOverMenu,
-  waitButtonsSettled,
   readMenu,
   countRedraws,
   readRedrawsAfter,

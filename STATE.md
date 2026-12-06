@@ -4,14 +4,19 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-library (off feature/126-ui-work-2).
 
 ## START HERE
-#233 (the pause menu rebuilt from the UI library, covers #227): Jess approved the build plan. Next: the build.
-1. Read the plan: `docs/AI Outputs/Issue-233/233 - Pause Menu Build Plan.md` (parts P1 to P17, tests in section 4).
-2. The done-condition (D1 to D14) is on #233. Rulings: decision 2026-12-06-233-build-plan-rulings.
-3. The end-goal tests are written and red: `tools/smokes/pause/opening-steps.js` and
-   `tools/smokes/pause-inventory/store-tooltips.js`. Both MUST pass after the build.
-4. Build, then update the smokes in place (section 4). Remove the four smokes that test the End Run ask in the ball.
-- #236: Run Review gets its own design (filed this session, ready).
-- #234: the type chips of the Team menu end under the corner of the top bar (ready).
+#233 (the pause menu rebuilt from the UI library, covers #227): the agent built and committed it. Jess feel-tests it.
+1. Get the feel test report from Jess. Fix each point that Jess reports.
+2. If Jess approves the look, Jess runs `node tools/run-smokes.js --update-looks pause/pause-menu-look`. That test is
+   the one red smoke (332 of 333 passed). The old image shows the Poke Ball.
+3. Then close the slice. Update docs/PAUSE-MENU.md sections 1 to 5 and 7, the `mockups/pause` note ("DRAFT for
+   approval"), the #233 and #227 comments and STATE.md. Give Jess the `--no-ff` merge into feature/126-ui-work-2.
+- Differences from the plan, for the feel test:
+  - The pocket icons now sit in the center of each well. This change also moves the icons on the run screen (maybe #231).
+  - The HP bar is 200 px wide. The hex radius is 96. The text sizes come from the board.
+  - The field Pokemon shows the `cursor` rim only when Jess looks at a different Pokemon.
+  - The Trash pocket color is the token `color.attack.status`.
+  - `pocket-tooltip-while-asking.js` is now `trash-pocket-tooltip.js`, because the dialog covers the menu.
+- #236: Run Review gets its own design (ready). #234: the Team menu type chips (ready). #230: now ready.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.

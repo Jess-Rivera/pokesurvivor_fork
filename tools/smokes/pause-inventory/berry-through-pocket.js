@@ -1,6 +1,7 @@
-// Berries through the pocket (#90 feel test, Jess 2026-11-12): a berry dragged into the pocket leaves the bag; from
-// the pocket it never goes onto a teammate, the held slot or a run slot, only back to a bought berry slot. A held
-// item never goes into the berry bag, and a locked berry slot takes nothing.
+// Berries through the Trash pocket (#90 feel test, Jess 2026-11-12): a berry dragged into the Trash pocket leaves the
+// berry pocket; from there it never goes onto a teammate, the held item square or a team item well, only back to a
+// berry well. A held item never goes into the berry pocket. (The berry pocket shows only its bought wells since #233,
+// so there is no locked well to drop on: grids-and-locks.js.)
 'use strict';
 const { SLOT, openInventory, dragTo, readInventory } = require('../lib/pause-inventory.js');
 const { expectState } = require('../lib/expect.js');
@@ -41,8 +42,5 @@ module.exports = {
 
     await dragTo(page, SLOT.pocket(2), SLOT.berry(1));
     expectState(await readStores(page), backInBag, 'a held item dropped on a berry slot');
-
-    await dragTo(page, SLOT.berry(1), SLOT.berry(3));
-    expectState(await readStores(page), backInBag, 'the berry dropped on a locked berry slot');
   },
 };

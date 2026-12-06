@@ -1,13 +1,14 @@
-/* ============ pause-run-info.js: the pause menu's Run Info panel, left of the ball (#91-2 part D) ============
+/* ============ pause-run-info.js: the pause menu's Run Info panel (#91-2 part D; #233) ============
  * Spec: docs/PAUSE-MENU.md section 6. Maps: docs/AI Outputs/91c (the mock) and 91-2D (the build).
  * Everything about the run, or team wide / run wide; anything about one Pokemon is the detail panel's (Run Stats box).
  *
  * The game is held still while the menu is open, so read() takes ONE snapshot of the run when the menu opens (called by
  * js/ui/pause-menu.js open()), never per frame. sections(snapshot) is pure: it turns the snapshot into the panel's rows
  * and holds every display rule (what hides, "None yet", "--", the Region Best wording and colours), so an offline
- * harness checks it (docs/proposals/run-info-harness.js). Panel() only draws what sections() returns: a pinned header
- * (run name and time) over the shared ScrollBox, which opens at the top each time.
- * Look: the DPS-Upgrades panel's family (Michroma, slate dividers), at 24 px text on 36 px rows (91c R1). English only.
+ * harness checks it (docs/proposals/run-info-harness.js). Panel() only draws what sections() returns:
+ * pause.runInfoDetailed (the board's, #233): panel.clean at the detail panel's size, a pinned header (run name and time
+ * in the title yellow) over the kit's ScrollBox with the teal scroll.bar, which opens at the top each time. Michroma,
+ * slate dividers, 18 px text on 30 px rows. English only.
  */
 G.PauseRunInfo = (() => {
   // ---------- the panel's rules (pure; the offline harness loads this part with no HUD kit) ----------
@@ -211,18 +212,18 @@ G.PauseRunInfo = (() => {
   // ---------- the view ----------
   const overlay = G.HudOverlay;
   if (!overlay || !overlay.ready) return { ready: false, sections, snapshot, statusList };
-  const { html, signal, ScrollBox, PALETTE } = overlay.kit;
-  const PANEL = { width: 635, height: 1028 },
-    HEADER_HEIGHT = 56,
-    PAD = 20,
+  const { html, signal, ScrollBox } = overlay.kit;
+  // the board's PAUSE_PANELS.runInfo: the detail panel's size; the body starts under the 22 px header and its divider
+  const PANEL = { width: 549, height: 975 },
+    PAD = 18,
+    HEADER_HEIGHT = 40, // the header's text and its divider, from the panel's top pad
     BAR_ROOM = 14; // the scroll bar and a little air
   const BODY = {
     left: PAD,
-    top: HEADER_HEIGHT + 8,
+    top: PAD + HEADER_HEIGHT,
     width: PANEL.width - 2 * PAD - BAR_ROOM,
-    height: PANEL.height - HEADER_HEIGHT - 8 - PAD,
+    height: PANEL.height - 2 * PAD - HEADER_HEIGHT,
   };
-  const SLATE = { track: PALETTE.frame, thumb: PALETTE.slate, thumbRim: PALETTE.trackLight }; // C1: no type colour
   const view = signal(null),
     readCount = signal(0); // bumped on each read: the body goes back to the top
 
@@ -264,11 +265,11 @@ G.PauseRunInfo = (() => {
   function Panel() {
     const shown = view.value;
     if (!shown) return null;
-    return html`<div class="pm-info">
+    return html`<div class="panel-clean pm-info" style=${{ width: PANEL.width + 'px', height: PANEL.height + 'px' }}>
       <div class="pm-info-header">
         <span class="pm-info-run">${shown.header.title}</span><span class="pm-info-clock">${shown.header.time}</span>
       </div>
-      <${ScrollBox} box=${BODY} trackRight=${PAD - 8} colours=${SLATE} resetOn=${[readCount.value]}>
+      <${ScrollBox} box=${BODY} trackRight=${PAD / 2} look="clean" resetOn=${[readCount.value]}>
         ${shown.sections.map(Section)}
       </${ScrollBox}>
     </div>`;
