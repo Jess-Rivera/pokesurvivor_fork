@@ -35,7 +35,11 @@ const DRAW = {
   'main.shop.tms': shopPage('main.shop.tms'),
   'catch.window': catchPage,
   'main.keepOrSell': keepSellPage,
+  'main.team.detail': teamDetailPage,
+  'pause.runInfoDetailed': pausePanelPage('pause.runInfoDetailed'),
+  'pause.pokemonRunStats': pausePanelPage('pause.pokemonRunStats'),
   'mockups/in-run-active': runActivePage,
+  'mockups/pause': pauseMockupPage,
 };
 // the shared fills the pixel shapes paint with (G.Lib.Pixels.PixelPatterns), once for the whole board
 const patternHost = document.createElement('div');

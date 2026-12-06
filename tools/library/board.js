@@ -74,16 +74,25 @@ const NAV = [
           { id: 'catch.window', title: 'catch.window' },
           // the keep-or-sell list when the Pokebox is full at a run's end (#146, Jess 2026-11-26)
           { id: 'main.keepOrSell', title: 'main.keepOrSell' },
+          // the Team menu's Pokemon detail panel, each box a prop; the pause menu shows a subset (#233, Jess 2026-12-06)
+          { id: 'main.team.detail', title: 'main.team.detail' },
+          // the pause menu's Run Info panel and the shown Pokemon's run (#233, Jess 2026-12-06)
+          { id: 'pause.runInfoDetailed', title: 'pause.runInfoDetailed' },
+          { id: 'pause.pokemonRunStats', title: 'pause.pokemonRunStats' },
         ],
       },
-      // no Pause group: the board ends at the primitives and the approved composites (decision
-      // 2026-11-21-155-board-ends-at-primitives); #126 builds the pause screens in the game
+      // no Pause group: the pause pieces sit under Menus; a full screen mockup is approved before its game code
+      // changes (decision 2026-12-06-233-full-screen-mockups-approved-before-code)
     ],
   },
   {
     // whole screens put together from the composites (Jess 2026-12-04; replaced the Basic Editor stub)
     title: 'Full Screen Mockups',
-    items: [{ id: 'mockups/in-run-active', title: 'In Run - Active' }],
+    items: [
+      { id: 'mockups/in-run-active', title: 'In Run - Active' },
+      // the pause menu, for Jess's approval before its game code changes (#233)
+      { id: 'mockups/pause', title: 'Pause' },
+    ],
   },
 ];
 const pages = new Map();

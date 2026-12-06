@@ -104,15 +104,16 @@ function dropdownList({ width, height, groups, chosen = [], at = null, scrollAt 
 }
 
 // ---------- scroll.bar ----------
-/** The thin bar beside a scrolling box: a 4 px track, an 8 px thumb fraction of it long, at (0 top to 1 bottom). */
-function scrollBar({ height, fraction, at = 0, held = false, style = '' }) {
+/** The thin bar beside a scrolling box: a 4 px track, an 8 px thumb fraction of it long, at (0 top to 1 bottom).
+ *  thumbColour replaces the teal thumb (main.team.detail's pause boxes pass their primary type's base). */
+function scrollBar({ height, fraction, at = 0, held = false, style = '', thumbColour = null }) {
   const { track, thumb } = INPUT.scroll,
     thumbHeight = Math.max(thumb * 3, Math.round(height * Math.min(1, fraction))),
     thumbTop = Math.round((height - thumbHeight) * Math.min(1, Math.max(0, at)));
   return `<div class="lib-scroll" style="width:${thumb}px;height:${height}px;${style}">
     <div class="lib-scroll-track" style="left:${(thumb - track) / 2}px;width:${track}px;background:${INPUT_COLOURS.track}"></div>
     <div class="lib-scroll-thumb" style="top:${thumbTop}px;height:${thumbHeight}px;width:${thumb}px;
-      background:${held ? INPUT_COLOURS.thumbHeld : INPUT_COLOURS.thumb}"></div></div>`;
+      background:${thumbColour || (held ? INPUT_COLOURS.thumbHeld : INPUT_COLOURS.thumb)}"></div></div>`;
 }
 
 // ---------- the page ----------

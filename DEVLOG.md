@@ -395,3 +395,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Board: the Tooltip page lists its build facts (pieces, colors, font, padding, width, parts, arrow, layer), as the Toast page does.
 - HUD-STYLE.md stays as it is: it is retiring. The decisions and the code comments point at the "Current" tab.
 - Next: #230.
+
+## 2026-12-06 (Claude Code, home), #233 pause menu: board mockup approved
+- Filed #233 (pause menu from the UI library; covers #227, maybe #100) and #234 (Team menu type chips under the corner).
+- Decisions: full screen mockups are approved before code; the #233 mockup rulings (layout, CRT entry 50 ms apart and
+  560 ms in total, the selected roster look, the End Run and Destroy Items dialogs, the board copy is approximate).
+- Board: main.team.detail (each box a prop), pause.runInfoDetailed, pause.pokemonRunStats and mockups/pause.
+- Checks: headless renders only. check.js and npm run format did not run (Jess skipped them at wrap up).
+- Stopped at: the #233 build (done-condition, test and plan first).

@@ -92,3 +92,21 @@
 .lib-screen-toggle:has(input:not(:checked)) + .lib-area-scroll .lib-screen-toasts {
   display: none;
 }
+/* mockups/pause (#233): each panel's CRT, as cursor.bar's (a dot, a line, then the panel); entry staggered, exit at once */
+.lib-pause-crt.is-crt-in {
+  animation: lib-pause-crt var(--crt-ms) ease-out var(--crt-delay) both;
+}
+.lib-pause-crt.is-crt-out {
+  animation: lib-pause-crt var(--crt-ms) ease-in var(--crt-delay) reverse both;
+}
+@keyframes lib-pause-crt {
+  0% {
+    transform: scale(0.02, 0.01);
+  }
+  50% {
+    transform: scale(1.02, 0.01);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}

@@ -14,20 +14,22 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
-#228 is merged into `feature/126-ui-work-2` and closed (2026-12-06). Next: #230. STATE.md "START HERE" lists the steps.
+#233 (pause menu from the UI library, covers #227) has its board mockup approved (2026-12-06). Next: the #233 build on
+`feature/233-pause-menu-library`. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #230 the shared move slot piece (next)
+     - #233 the pause menu build (next; covers #227, maybe #100)
+     - #234 Team menu type chips under the top bar corner (ready)
+     - #230 the shared move slot piece
      - #232 the level-up Reroll button at 0 rerolls (triage first)
-     - #227 pause menu bags (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
      - #179 Items Bag grid, #181 run-end friendship and fatigue, #180 top bar colours
    - #220 pixelfx move visuals (lab under tools/ first)
    - #219 renames (ready, area:engine)
    - #105 is the umbrella for #221 and #222. #95 ready (smoke check only).
    - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
-   - Triage: #183 #184 #185 #203 #215 #216 #220 #227. #214 held move list into `js/data` (ready).
+   - Triage: #183 #184 #185 #203 #215 #216 #220. #214 held move list into `js/data` (ready).
    - #110 lists the untouched harnesses and the behaviors with no check.
    - Later: #158 pin and nested tooltips, #210 online tips (deferred), #211 name tables, #212 touch code removal.
    - Run 3's Silver pile feeds #131. #174 and #175 need slice openings. Later: #207, #208.
