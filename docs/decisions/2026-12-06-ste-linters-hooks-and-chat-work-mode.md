@@ -13,6 +13,6 @@ canonical: ".claude/skills/asd-ste100/SKILL.md, \"Chat\" and \"Linter\""
 - [Approved] The hooks use the medium model. They lint only the edited lines and list only hard findings. A commit message that has a hard finding stops the commit.
 - [Approved] Before Jess reads a build plan or a plan check, the agent runs `ste-lint-grammar.py --accurate --hard-only` one time.
 - [Approved] Chat uses STE from `/asd-ste100` until Jess types `no-ste`. The grilling skill loads it. The linters do not check chat.
-- [Proposed] The after-write hook also lists British spellings on the edited lines, from decision 2026-12-05-ste-scope-passive-and-spelling.
+- [Approved] The after-write hook also lists British spellings on the edited lines, from decision 2026-12-05-ste-scope-passive-and-spelling.
 - Why: a full advisory list costs about 12,000 tokens on each edit of a large plan.
 - Canonical: `.claude/skills/asd-ste100/SKILL.md`, "Chat" and "Linter".
