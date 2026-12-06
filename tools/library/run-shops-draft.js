@@ -583,11 +583,11 @@ function forgetMoveSection() {
     </dl></section>`;
 }
 const runShopTabs = (note, draw) => [{ id: 'unified', title: 'Rough draft', note, draw }];
-// #228 adds the key overlays, the TR Shop title, the two step states and the status icons to the three approved looks
-// (decisions 2026-12-05-228-shop-refusals-and-key-overlays, 2026-12-06-228-shop-steps-and-learn-status); Jess
-// approves them before the build
+// #228 added the key overlays, the TR Shop title, the step states, the status icons and the anchored refusals to the
+// three approved looks (decisions 2026-12-05-228-shop-refusals-and-key-overlays and
+// 2026-12-06-228-shop-steps-and-learn-status); Jess approved them on 2026-12-06
 const runShopNote = (decision) =>
-  `APPROVED (Jess 2026-11-21): decision ${decision}. The #228 changes are waiting for Jess.`;
+  `APPROVED (Jess 2026-11-21): decision ${decision}. The #228 changes APPROVED (Jess 2026-12-06).`;
 const FORGET_MOVE_NOTE = runShopNote('2026-11-21-155-run-hud-forget-move-look');
 const TR_MART_NOTE = runShopNote('2026-11-21-155-run-hud-tr-mart-look');
 const MOVE_MART_NOTE = runShopNote('2026-11-21-155-run-hud-move-mart-look');

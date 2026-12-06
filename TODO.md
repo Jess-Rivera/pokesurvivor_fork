@@ -14,11 +14,11 @@ Agents built: mechanical-editor, harness-runner, spec-oracle, pokeapi-lookup, do
 2026-12-01); pass it the plan path, the issue number and the issue body verbatim, no hints. ui-shot and test-author wait. Worktrees: docs/GIT-WORKTREES.md, parked (one slice at a time for now).
 
 ## Next (Jess 2026-12-01, updated 2026-12-06)
-#228 is open on `feature/228-run-shops`: the board pages first. STATE.md "START HERE" lists the keys, the helpers and the touch points. At home, approve the new pause look image. #229 (STE linters and hooks) is closed.
+#228 is open on `feature/228-run-shops`: Jess approved the board pages. Next are the end-goal smokes, then the build plan. STATE.md "START HERE" lists the steps.
 
 0. Next slice:
    - #126 children:
-     - #228 Move Trainer and TR Shop screens (open, the board pages first)
+     - #228 Move Trainer and TR Shop screens (open, the end-goal smokes next)
      - #227 pause menu bags (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
      - #179 Items Bag grid, #181 run-end friendship and fatigue, #180 top bar colours

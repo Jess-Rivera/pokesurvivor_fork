@@ -359,3 +359,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Broke and fixed: the first commit hook stopped commands that only contain the words "git commit". It now uses the heredoc strip of `guard-git.js`, which moved to `lib.js`.
 - Merged #229 into `feature/228-run-shops` (2ccfd4bc). check.js passed.
 - Stopped at: the #228 board pages. No page edit started. STATE.md lists the keys and the touch points.
+
+## 2026-12-06 (Claude Code, home): #228 board pages approved
+- Changed: the 3 pages in `run-shops-draft.js` show the key overlays, the `TR Shop` title and the opening and default states. They also show the status icons, an anchored refusal and the TR price for each Pokemon. New `tools/make_learn_status_icons.py`. The Tooltip page lost its Unified tab. CREDITS.md credits the Noun Project icons.
+- Decided: decision 2026-12-06-228-shop-steps-and-learn-status. Each shop has two steps. The shops show no tooltip. Each shop refusal is a red anchored toast.
+- Found: `G.Shops.price` depends only on the slots filled, not on the move. Thus the four cards always show one price.
+- Stopped at: the end-goal smokes. Jess approved the pages.
