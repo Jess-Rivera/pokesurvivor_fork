@@ -77,14 +77,14 @@ function pauseButtons(list) {
       gap:${gap}px">${buttons.join('')}</div></div>`;
 }
 /** The middle column, top to bottom; each part is one CRT panel. Run Review (review) drops the three pockets, keeps
- *  one button and adds pause.pokemonBond under the run stats (#236). */
+ *  one button and adds pause.pokemonMorale under the run stats (#236). */
 const pauseMiddleParts = (review) =>
   review
     ? [
         ['heldItem', pauseHeldItem()],
         ['buttons', pauseButtons(PAUSE_BUTTONS.review)],
         ['runStats', pokemonRunStatsHtml()],
-        ['bond', pokemonBondHtml()],
+        ['morale', pokemonMoraleHtml()],
       ]
     : [
         ['heldItem', pauseHeldItem()],
@@ -213,7 +213,7 @@ const PAUSE_MOCKUP_TABS = [
     'review',
     'Run Review',
     null,
-    'DRAFT (#236): Run Review, the menu read-only after a run. No pockets, one Back button, and pause.pokemonBond ' +
+    'DRAFT (#236): Run Review, the menu read-only after a run. No pockets, one Back button, and pause.pokemonMorale ' +
       'under the run stats.',
     true
   ),

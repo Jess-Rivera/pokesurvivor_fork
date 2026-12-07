@@ -1,16 +1,16 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-06 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
+Last updated: 2026-12-07 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
 
 ## START HERE
-#236 is open (End Run and EV screens from the UI library, the Bond panel in Run Review, includes #181).
+#236 is open (End Run and EV screens from the UI library, the Morale panel in Run Review, includes #181).
 Opening: docs/AI Outputs/Issue-236/236 - Slice Opening.md. Jess agreed D1 to D8 and answered Q1 to Q5.
-1. Jess reviews the board pages: `pause.pokemonBond`, `end.evCell`, `mockups/pause` (Run Review tab),
-   `mockups/end-run` (A Row, B Panel) and `mockups/ev-screen` (A, B, C). Jess picks one of each.
-2. Jess answers: the panel title "Bond" also names a bonded move group (GLOSSARY). Keep it, or pick another?
-3. Then the agent writes the red end-goal tests (opening section 6), then the build plan.
-- The game code MUST NOT change before Jess approves the mockups.
+Jess approved the mockups on 2026-12-07 (decision 2026-12-07-236-end-screen-mockup-picks):
+- `mockups/end-run` (two tabs: Has EVs, No EVs), with the intro: dim, title slam, button CRT entry.
+- `mockups/ev-screen` (Columns, Bar), and `pause.pokemonMorale` (was "Bond") on `mockups/pause` Run Review.
+1. The agent writes the red end-goal tests (opening section 6). The tests use the name "Morale".
+2. Then the build plan. The game code MUST NOT change before Jess approves the plan.
 - `G.MenuTeamDetail.Stats` takes a `hexView` from the caller. #234 (Team menu chips) is still open.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before #233).
 

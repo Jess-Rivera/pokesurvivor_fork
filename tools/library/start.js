@@ -38,7 +38,7 @@ const DRAW = {
   'main.team.detail': teamDetailPage,
   'pause.runInfoDetailed': pausePanelPage('pause.runInfoDetailed'),
   'pause.pokemonRunStats': pausePanelPage('pause.pokemonRunStats'),
-  'pause.pokemonBond': pausePanelPage('pause.pokemonBond'),
+  'pause.pokemonMorale': pausePanelPage('pause.pokemonMorale'),
   'end.evCell': evCellPage,
   'mockups/in-run-active': runActivePage,
   'mockups/pause': pauseMockupPage,

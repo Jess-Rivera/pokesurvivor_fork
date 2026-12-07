@@ -80,7 +80,7 @@ const NAV = [
           { id: 'pause.runInfoDetailed', title: 'pause.runInfoDetailed' },
           { id: 'pause.pokemonRunStats', title: 'pause.pokemonRunStats' },
           // Run Review's friendship and fatigue panel, and the EV screen's cell (#236, Jess 2026-12-06)
-          { id: 'pause.pokemonBond', title: 'pause.pokemonBond' },
+          { id: 'pause.pokemonMorale', title: 'pause.pokemonMorale' },
           { id: 'end.evCell', title: 'end.evCell' },
         ],
       },

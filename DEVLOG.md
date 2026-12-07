@@ -436,3 +436,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Opening: Jess agreed D1 to D8. F14 checks a fall, a crash and a quit. Fatigue shows as a whole percent.
 - Board: `pause.pokemonBond`, `end.evCell`, `mockups/end-run`, `mockups/ev-screen`, the Run Review tab on `mockups/pause`.
 - Stopped at: Jess picks the mockups and answers the "Bond" title question. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 mockup picks approved
+- Jess approved all three mockups. Decision 2026-12-07-236-end-screen-mockup-picks.
+- End Run: the Row layout, the title centered. A new intro: dim to black, title slam, then the CRT entry of the
+  buttons. One random button fails 1 or 2 times first. No button has the focus at the start.
+- EV screen: the Columns layout, an EV total bar to 510 under each face. The ring is gone.
+- The Bond panel is now "Morale" (`pause.pokemonMorale`), all in Michroma. The After numbers use colors.
+- Stopped at: the red end-goal tests. No game code changed.

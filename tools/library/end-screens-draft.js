@@ -33,10 +33,12 @@ const evStep = (glyph, enabled) => `<div style="flex:none;width:${EV_CELL.step}p
   line-height:${EV_CELL.glyph}px;color:${enabled ? EV_CELL_COLOURS.now : EV_CELL_COLOURS.cannot}">${glyph}</div>`;
 const evNumbers = (now, added) => `<span style="color:${EV_CELL_COLOURS.now}">${now}</span><span
   style="min-width:${EV_CELL.addedWidth}px;margin-left:6px;color:${EV_CELL_COLOURS.added}">${added ? '+' + added : ''}</span>`;
-const evBar = (now, added) => {
+/** The bar under a number: now white, added yellow, on the track; cap is the bar's full value (252 a stat, 510 the
+ *  EV total). */
+const evBar = (now, added, cap = EV_CELL.statCap) => {
   const { width, height } = EV_CELL.bar,
-    nowWidth = Math.round((width * now) / EV_CELL.statCap),
-    addedWidth = Math.round((width * added) / EV_CELL.statCap);
+    nowWidth = Math.round((width * now) / cap),
+    addedWidth = Math.round((width * added) / cap);
   return `<div style="position:relative;width:${width}px;height:${height}px;background:${EV_CELL_COLOURS.track}">
     <div style="position:absolute;left:0;top:0;bottom:0;width:${nowWidth}px;background:${EV_CELL_COLOURS.now}"></div>
     <div style="position:absolute;left:${nowWidth}px;top:0;bottom:0;width:${addedWidth}px;

@@ -9,13 +9,13 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-06)
-#236 open on feature/236-run-review-design (includes #181). Next: Jess picks the board mockups and answers the
-"Bond" title question (STATE.md). Then the red end-goal tests and the build plan.
+## Next (Jess 2026-12-01, updated 2026-12-07)
+#236 open on feature/236-run-review-design (includes #181). Jess approved the mockups on 2026-12-07 (decision
+2026-12-07-236-end-screen-mockup-picks). Next: the red end-goal tests, then the build plan.
 
 0. Next slice:
    - #126 children:
-     - #236 End Run and EV screens from the UI library, the Bond panel in Run Review (in progress: mockups)
+     - #236 End Run and EV screens from the UI library, the Morale panel in Run Review (next: red tests)
      - #234 Team menu type chips under the top bar corner (ready)
      - #230 the shared move slot piece (ready since 2026-12-06)
      - #232 the level-up Reroll button at 0 rerolls (triage first)
