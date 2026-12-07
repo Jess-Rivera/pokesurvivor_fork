@@ -38,7 +38,7 @@ module.exports = {
       async (plusSelector) => {
         const plus = document.querySelector(plusSelector);
         plus.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }));
-        document.querySelector('.ev-screen .pm-button[data-action="gohome"]').click();
+        document.querySelector('.ev-screen [data-action="gohome"]').click();
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         return { added: plus.parentElement.querySelector('.ev-add').textContent.trim(), ask: G.UI.isOpen('scr-ask') };
       },

@@ -1,5 +1,5 @@
 // Run Review goes back to the End Run screen (#92) by Esc, by Enter on Back and by a click on Back, leaving review each
-// time; End Run then shows as it was (Run Review and Return Home).
+// time; End Run then shows as it was (Run Review and Return Home), at once with no intro and Run Review focused (#236).
 'use strict';
 const { tapKey, waitUntil } = require('../lib/setup.js');
 const { MENU, menuButton } = require('../lib/pause-menu.js');
@@ -22,8 +22,14 @@ module.exports = {
       await openRunReview(page);
       await goBack(page);
       await waitUntil(page, () => !G.PauseMenu.isOpen());
-      seen[how] = await page.evaluate(() => ({ endRun: G.EndRun.isOpen(), reviewing: G.PauseMenu.isReviewing() }));
-      expected[how] = { endRun: true, reviewing: false };
+      const ending = await readEndRun(page);
+      seen[how] = {
+        endRun: ending.open,
+        fullyOpen: ending.fullyOpen,
+        focus: ending.focus,
+        reviewing: ending.reviewing,
+      };
+      expected[how] = { endRun: true, fullyOpen: true, focus: 'Run Review', reviewing: false };
     }
     expectState(
       { ...seen, buttons: (await readEndRun(page)).buttons },

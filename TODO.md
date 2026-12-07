@@ -10,12 +10,12 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-07)
-#236 open on feature/236-run-review-design (includes #181). Jess approved the mockups on 2026-12-07 (decision
-2026-12-07-236-end-screen-mockup-picks). Next: the red end-goal tests, then the build plan.
+#236 open on feature/236-run-review-design (it includes the F14 friendship work). Jess approved the build plan on
+2026-12-07 (docs/AI Outputs/Issue-236/236 - Build Plan.md, Parts A to F). The red tests are written. Next: the build.
 
 0. Next slice:
    - #126 children:
-     - #236 End Run and EV screens from the UI library, the Morale panel in Run Review (next: red tests)
+     - #236 End Run and EV screens from the UI library, the Morale panel in Run Review (next: the build)
      - #234 Team menu type chips under the top bar corner (ready)
      - #230 the shared move slot piece (ready since 2026-12-06)
      - #232 the level-up Reroll button at 0 rerolls (triage first)

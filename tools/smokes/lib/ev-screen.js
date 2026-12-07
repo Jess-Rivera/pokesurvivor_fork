@@ -4,7 +4,7 @@
 'use strict';
 const { startTestRun, waitUntil } = require('./setup.js');
 const { MENU } = require('./pause-menu.js');
-const { faintTeamToEndRun } = require('./end-run.js');
+const { faintTeamToEndRun, pressEndRunButton } = require('./end-run.js');
 
 const EV_SCREEN = Object.freeze({
   // the usual seed: the bank to give is 5 HP, 3 Attack, 2 Special Attack; slot 0 holds 250 HP, slot 1 252 Attack and
@@ -37,17 +37,19 @@ async function startEvRun(page, bank = EV_SCREEN.bank, evsBySlot = EV_SCREEN.evs
 async function openEvScreen(page, bank, evsBySlot) {
   const uids = await startEvRun(page, bank, evsBySlot);
   await faintTeamToEndRun(page);
-  await page.click('.end-run .pm-button[data-action="learn"]');
+  await pressEndRunButton(page, 'learn');
   await waitUntil(page, () => G.EvScreen.isOpen());
   return uids;
 }
 
-/** The EV screen: circles (and empty ones), the x / 510 totals, the row names and the bank left per row (hex order),
- *  every cell's white number, yellow add and whether its - and + work, the focus, the ask dialog and its message. */
+/** The EV screen: circles (and empty ones), the x / 510 totals and their bars (#236), the row names and the bank left
+ *  per row (hex order), every cell's white number, yellow add and whether its - and + work, the library buttons with
+ *  their intents, the focus, the ask dialog and its message. */
 function readEvScreen(page) {
   return page.evaluate(() => {
     const layer = document.querySelector('.ev-screen'),
-      focused = layer.querySelector('.pm-button.focused'),
+      focused = layer.querySelector('.glitch-button.focused'),
+      buttons = [...layer.querySelectorAll('.glitch-button')],
       cells = {};
     for (const row of layer.querySelectorAll('.ev-row'))
       for (const box of row.querySelectorAll('.ev-cell')) {
@@ -71,9 +73,14 @@ function readEvScreen(page) {
       circles: layer.querySelectorAll('.ev-circle').length,
       emptyCircles: layer.querySelectorAll('.ev-circle.ev-empty').length,
       totals: [...layer.querySelectorAll('.ev-total')].map((total) => total.textContent.trim()),
+      totalBars: layer.querySelectorAll('.ev-total-bar').length,
       rows: [...layer.querySelectorAll('.ev-row .ev-stat-name')].map((name) => name.textContent.trim()),
       left: [...layer.querySelectorAll('.ev-row .ev-left')].map((left) => +left.textContent),
       cells,
+      buttons: buttons.map((button) => button.textContent.trim()),
+      intents: buttons.map((button) =>
+        [...button.classList].find((name) => /^glitch-(neutral|negative|positive)$/.test(name))
+      ),
       focus: focused ? focused.textContent.trim() : null,
       ask: G.UI.isOpen('scr-ask'),
       askText: document.getElementById('ask-msg')?.textContent || '',
@@ -105,7 +112,7 @@ const readSavedEvs = (page, uids) =>
 
 /** Clicks an EV screen button (Learn or Go Home) and waits for its ask dialog. */
 async function pressAndWaitForAsk(page, action) {
-  await page.click('.ev-screen .pm-button[data-action="' + action + '"]');
+  await page.click('.ev-screen [data-action="' + action + '"]');
   await waitUntil(page, () => G.UI.isOpen('scr-ask'));
 }
 

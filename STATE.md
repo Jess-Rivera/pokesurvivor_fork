@@ -4,15 +4,15 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-07 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
 
 ## START HERE
-#236 is open (End Run and EV screens from the UI library, the Morale panel in Run Review, includes #181).
-Opening: docs/AI Outputs/Issue-236/236 - Slice Opening.md. Jess agreed D1 to D8 and answered Q1 to Q5.
-Jess approved the mockups on 2026-12-07 (decision 2026-12-07-236-end-screen-mockup-picks):
-- `mockups/end-run` (two tabs: Has EVs, No EVs), with the intro: dim, title slam, button CRT entry.
-- `mockups/ev-screen` (Columns, Bar), and `pause.pokemonMorale` (was "Bond") on `mockups/pause` Run Review.
-1. The agent writes the red end-goal tests (opening section 6). The tests use the name "Morale".
-2. Then the build plan. The game code MUST NOT change before Jess approves the plan.
+#236 is open (End Run and EV screens from the UI library, the Morale panel in Run Review, with the F14 friendship work).
+Jess approved the build plan on 2026-12-07: docs/AI Outputs/Issue-236/236 - Build Plan.md (Parts A to F).
+Rulings: decision 2026-12-07-236-end-screen-mockup-picks (the looks, the End Run keys, the `SlantedButton` removal).
+1. Build the plan, part by part. The red tests are in place (plan section 1). They fail first at `G.EndRun.isFullyOpen`.
+2. Run the touched smoke folders (`end-run ev-screen run-review keep-sell evolve`), then `node tools/check.js`.
+3. Jess approves the three new looks: `node tools/run-smokes.js --update-looks end-run ev-screen run-review`.
+4. Jess feel-tests a fall and a quit (D8). Watch the hover look after a click skip (plan section 7).
 - `G.MenuTeamDetail.Stats` takes a `hexView` from the caller. #234 (Team menu chips) is still open.
-- `tools/library/team-detail-draft.js` is not prettier-clean (from before #233).
+- `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.

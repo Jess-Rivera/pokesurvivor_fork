@@ -4,6 +4,7 @@
 const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
 const { expectState } = require('./expect.js');
 const { NEWEST_TOAST_TEXT } = require('./toast.js');
+const { pressEndRunButton } = require('./end-run.js');
 
 const CATCHES = Object.freeze([
   { dex: 147, name: 'Dratini', nature: 3, natureName: 'Adamant' },
@@ -35,8 +36,8 @@ async function openListAfterFall(page, freePlaces) {
       member.dead = true;
     }
   });
-  await waitUntil(page, () => G.EndRun.isOpen() && !!document.querySelector('.end-run .pm-button[data-action="home"]'));
-  await page.click('.end-run .pm-button[data-action="home"]');
+  await waitUntil(page, () => G.EndRun.isOpen());
+  await pressEndRunButton(page, 'home');
   await waitUntil(page, () => G.KeepSellUI.isOpen() && document.querySelectorAll('#ks-window .ks-row').length > 0);
   return before;
 }

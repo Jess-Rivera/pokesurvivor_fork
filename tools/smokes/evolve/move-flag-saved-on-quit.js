@@ -5,6 +5,7 @@ const { DEX, recordToasts, readToasts } = require('../lib/evolve.js');
 const { setTeam } = require('../lib/team-menu.js');
 const { waitUntil, pollUntil } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
+const { pressEndRunButton } = require('../lib/end-run.js');
 
 const TANGROWTH_DEX = 465;
 
@@ -22,7 +23,7 @@ module.exports = {
     await recordToasts(page);
     await page.evaluate(() => G.Game.quit());
     await waitUntil(page, () => G.EndRun.isOpen());
-    await page.click('.end-run .pm-button[data-action="home"]'); // a quit has no EVs: Return Home (#103)
+    await pressEndRunButton(page, 'home'); // a quit has no EVs: Return Home (#103)
     const toasts = await pollUntil(
       page,
       () => readToasts(page),

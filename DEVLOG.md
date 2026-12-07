@@ -444,3 +444,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - EV screen: the Columns layout, an EV total bar to 510 under each face. The ring is gone.
 - The Bond panel is now "Morale" (`pause.pokemonMorale`), all in Michroma. The After numbers use colors.
 - Stopped at: the red end-goal tests. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 red tests and build plan approved
+- Jess ruled the End Run keys: Left focuses Run Review, Right the second button, the first Enter only focuses. A key
+  or click skips the intro. Back from Run Review shows End Run at once, Run Review focused. `SlantedButton` goes.
+- Red tests: 6 smokes changed, 4 new (fall and crash F14, three looks). 23 of 30 fail at `G.EndRun.isFullyOpen`.
+- Build plan Parts A to F approved after a plan check (11 findings, all taken). Issue #236 body says "Morale".
+- Stopped at: the build. No game code changed.
