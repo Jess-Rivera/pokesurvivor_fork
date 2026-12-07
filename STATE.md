@@ -5,10 +5,10 @@ Last updated: 2026-12-07 (Claude Code, home). Branch: feature/238-levelup-librar
 
 ## START HERE
 #238 (the level-up screen from the UI library) is open. #232 (Reroll at 0 rerolls) folds into it.
-1. Three designs are on the board: `tools/library/index.html#mockups/level-up` (tabs A Shop Cards, B Rows, C Big Cards).
-   The page is `tools/library/levelup-mockups.js`. It is not committed and not prettier-clean.
-2. Jess picks a design, the Payload color, and the Vitamin stat colors. Then the slice opening (goal, done, test) and the
-   build plan.
+1. Jess's calls (2026-12-07): the size of design C and the look of design A. Each Vitamin card takes its stat color.
+2. Jess makes mockups that use new card icons. The list of 20 icons is in
+   `docs/AI Outputs/Issue-238/238 - Icon List.md`. Then the slice opening (goal, done, test) and the build plan.
+3. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, committed in e2d4859f).
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
@@ -23,7 +23,7 @@ Last updated: 2026-12-07 (Claude Code, home). Branch: feature/238-levelup-librar
 - In design C, an Electric card's yellow rim is near the cursor yellow.
 
 ## Open owner decisions
-- #238: the design (A, B or C), the Payload color (no Unified orange), the Vitamin colors.
+- #238: one orange for Payload and Protein (the Unified pool has no orange): a new Unified orange, or a different ramp.
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
 - #237: the tooltip text, and the multipliers as numbers or as names.
 - The words for "last Elite Four beaten". HUD-STYLE `[Open]`: Psychic rim against the bond pink.

@@ -1,0 +1,52 @@
+# #238 Level-up screen: the icon list for the mockups
+
+Date: 2026-12-07. Source: the card list in `js/systems/team-cards.js` (`CARDS`) and the Vitamin stats (`STATS`).
+
+## Jess's design calls (2026-12-07)
+- Design: the size of design C (Big Cards) and the look of design A (Shop Cards).
+- Vitamin cards: each card takes the color of the stat that it increases.
+- Next: Jess makes mockups that use the new icons. The build plan comes after the mockups.
+
+## Icons that exist now
+| Card | Art |
+|---|---|
+| The 18 Type Damage cards | `assets/icons/types/` |
+| The Vitamin step (HP Up, Protein, Iron, Calcium, Zinc, Carbos) | Item sprites in `assets/items/pokesprite-inventory.png` |
+
+## Icons to make (20)
+| Family | Card | What the card does |
+|---|---|---|
+| General | Stat Climb Speed Up | Stat boosts climb faster. |
+| General | Stat Change Duration Up | Stat changes last longer. |
+| General | Bench Regeneration Up | The bench Pokemon heal over time. |
+| General | Pick a Vitamin | The card opens the stat choice. A generic bottle is possible. |
+| Space | Size Up | The full attack area grows. |
+| Space | Width Up | Cones open, and beams get thicker. |
+| Space | Projectile Count Up | The move fires one more projectile. |
+| Space | Pierce Up | Shots pierce one more foe. |
+| Space | Chain Hops Up | Chains jump to one more foe. |
+| Delivery | Range Up | Attacks reach farther, and shots fly farther. |
+| Delivery | Impact Speed Up | Delayed hits land sooner. |
+| Delivery | Projectile Speed Up | Shots and orbits move faster. |
+| Delivery | Lifetime Up | Puddles, traps and zones last longer. |
+| Delivery | Attack Speed Up | Moves fire more often. |
+| Payload | All Damage Up | All moves hit harder. |
+| Payload | Knockback Up | Hits push foes farther. |
+| Payload | Ailment Chance Up | Status ailments land more often. |
+| Payload | Heal Up | Drain moves and heal moves heal more. |
+| Payload | Shield Up | Shields absorb more damage. |
+| Payload | Recoil Reduction | The Pokemon loses less HP to recoil. |
+
+## Possible bases
+| Card | Base art |
+|---|---|
+| Stat Climb Speed Up | `assets/status/stat-up.png` and `assets/status/stats/` |
+| Stat Change Duration Up | `assets/status/stat-up.png` and `assets/status/stats/` |
+| Ailment Chance Up | The status icons in `assets/status/` (for example burn, poison and paralysis) |
+
+## Optional
+- One icon for each family chip: General, Space, Delivery and Payload.
+
+## Open (Jess)
+- The orange: Payload is orange (`#ff8a4d`). The Protein (Attack) stat color is the same orange. The Unified pool has no orange. Thus one decision sets the two colors: add an orange to the Unified pool, or move the two colors to a different ramp.
+- The other five stat colors are near Unified colors: HP green, Defense yellow, Sp. Atk purple, Sp. Def blue and Speed teal.

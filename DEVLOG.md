@@ -470,3 +470,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
   Jess's pick. Sub-issue links for Jess: `for n in 238 239 240 241 242 243 244 245 246 247 248 249; do id=$(gh api
   repos/{owner}/{repo}/issues/$n --jq .id); gh api -X POST repos/{owner}/{repo}/issues/126/sub_issues -F sub_issue_id=$id; done`
 
+
+## 2026-12-07 (Claude Code, home), #238 design calls and the icon list
+- Jess ruled: the size of design C and the look of design A. Each Vitamin card takes the color of its stat.
+- Wrote docs/AI Outputs/Issue-238/238 - Icon List.md: 20 card icons to make (the Type cards and Vitamin items have art).
+- Open: one orange for Payload and Protein, because the Unified pool has no orange.
+- Stopped at: Jess makes the icon mockups. No game code changed.
