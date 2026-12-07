@@ -459,3 +459,14 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
   keyframe percent. The crash Morale test skips each intro with a key to stay under 10 s.
 - Tests: check.js passed. The touched smoke folders passed, and Jess approved the three look images and the feel test.
 - Filed #237 (Morale panel tooltips that explain each change). Stopped at: Jess merges into feature/126-ui-work-2.
+
+## 2026-12-07 (Claude Code, home), #126 library audit, #238 to #249 filed, #238 designs
+- Audit of every screen against the UI library: docs/AI Outputs/Issue-126/126 - Library Audit.md.
+- Jess ruled (decision 2026-12-07-126-library-audit-rulings): remove the old Pokedex, News and Support; the canvas HUD
+  labels are in scope; the start screen and the starter choice are #126 children. Filed #238 to #249 (#249 deferred, the
+  account half of the start screen). #212 gets the touch layout editor. Board: Accepted, #248 Blocked.
+- Jess's order: #238+#232, #241+#242, #239+#240, #243+#244, then merge feature/126-ui-work-2 into main.
+- #238: three designs on the board (tools/library/levelup-mockups.js, mockups/level-up), not committed. Stopped at
+  Jess's pick. Sub-issue links for Jess: `for n in 238 239 240 241 242 243 244 245 246 247 248 249; do id=$(gh api
+  repos/{owner}/{repo}/issues/$n --jq .id); gh api -X POST repos/{owner}/{repo}/issues/126/sub_issues -F sub_issue_id=$id; done`
+
