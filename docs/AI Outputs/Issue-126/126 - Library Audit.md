@@ -79,5 +79,10 @@ Decision 2026-12-07-126-library-audit-rulings holds the rulings.
 | News and Support removal | #242 |
 | `BOND_PINK` to a token | #243 |
 | Canvas HUD arrows, labels and Silver | #244 |
-| Reachability check: Starters, Layout editor, `#scr-test`, `#scr-result`, `#scr-legal` | None |
-| End Run fallback and `G.Sheet` removal after #216 | None |
+| Start screen (`#scr-login`), local path | #245 |
+| Account half of the start screen (cloud phase) | #249 (deferred) |
+| Starter choice (`#scr-starters`) | #246 |
+| Old personality test (`#scr-test`, `#scr-result`) removal | #247 |
+| End Run fallback and `G.Sheet` removal after #216 | #248 |
+| Layout editor (touch) | #212 removes it |
+| Legal page (`#scr-legal`) | In the #245 slice (it opens from the start screen) |
