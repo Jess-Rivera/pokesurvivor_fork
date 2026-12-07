@@ -10,12 +10,12 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-07)
-#236 open on feature/236-run-review-design (it includes the F14 friendship work). Jess approved the build plan on
-2026-12-07 (docs/AI Outputs/Issue-236/236 - Build Plan.md, Parts A to F). The red tests are written. Next: the build.
+#236 closed on 2026-12-07 (End Run, the EV screen and the Morale panel from the UI library, with #181). Jess merges
+feature/236-run-review-design into feature/126-ui-work-2. Then the next #126 child gets a slice opening.
 
 0. Next slice:
    - #126 children:
-     - #236 End Run and EV screens from the UI library, the Morale panel in Run Review (next: the build)
+     - #237 hover tooltips on the Morale panel that explain the friendship and fatigue changes (ready)
      - #234 Team menu type chips under the top bar corner (ready)
      - #230 the shared move slot piece (ready since 2026-12-06)
      - #232 the level-up Reroll button at 0 rerolls (triage first)
@@ -32,7 +32,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
-2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #230 #232 #236. Then #127 Main Menu v3.0.
+2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #230 #232 #237. Then #127 Main Menu v3.0.
    - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
      Leader AI.
    - Triage #203 (a possible HUD cooldown bug). #130 regions and map selection. Parked: #111, then #122.

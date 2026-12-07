@@ -63,8 +63,8 @@ const EV_CELL_STATES = [
   { title: 'At 252: plus cannot step', cell: { now: 240, added: 12, canRemove: true, canAdd: false } },
 ];
 const EV_CELL_LOOKS = [
-  { id: 'steps', title: 'Steps', note: 'DRAFT (#236): today’s cell order in the library look.' },
-  { id: 'bar', title: 'Bar', note: 'DRAFT (#236): the steps either side of the number, a bar to 252 under it.' },
+  { id: 'steps', title: 'Steps', note: 'Not picked (#236): the old cell order in the library look.' },
+  { id: 'bar', title: 'Bar', note: 'Approved and built (#236): the steps either side of the number, a bar to 252.' },
 ];
 const evCellTile = (look, state) => `<figure class="lib-state">
   <div class="lib-stage" data-state="end.evCell:${look}" style="background:${CLEAN_PANEL.body}"

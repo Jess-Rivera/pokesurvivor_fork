@@ -2,7 +2,7 @@
 // 2026-12-06-236-run-review-stays-end-run-screen-review; PAUSE-MENU section 7):
 //   mockups/end-run    the End Run screen: "EXPEDITION OVER" and today's two buttons as button.glitch (Jess
 //                      2026-12-06: the title and the two buttons, nothing more). Jess 2026-12-07 picked the Row
-//                      layout and asked for an intro (still in work): the dim to black, then the title slams in
+//                      layout and an intro (built in #236): the dim to black, then the title slams in
 //                      against the CRT glass, then the buttons CRT in with no focus
 //   mockups/ev-screen  the EV screen in a new look (Jess 2026-12-06). Jess 2026-12-07 picked the Columns layout,
 //                      with the EV total as a bar to 510 under its number in place of the ring round the face
@@ -138,7 +138,7 @@ const endRunTab = (id, title, buttonList, note) => ({
     <div class="lib-screen-positions">Intro: <button type="button" data-end-run-play>Play</button></div>
     ${endScreenFrame(`mockups/end-run:${id}`, endRunHtml(buttonList))}${endRunFacts()}</section>`,
 });
-const END_RUN_INTRO_NOTE = 'PICKED Row (#236, Jess 2026-12-07); the intro is still in work. ';
+const END_RUN_INTRO_NOTE = 'Approved and built (#236, Jess 2026-12-07): the Row layout and the intro. ';
 const END_RUN_TABS = [
   endRunTab('hasEvs', 'Has EVs', END_RUN_BUTTONS.hasEvs, END_RUN_INTRO_NOTE + 'The run has whole EVs to give.'),
   endRunTab('noEvs', 'No EVs', END_RUN_BUTTONS.noEvs, END_RUN_INTRO_NOTE + 'No EVs to give, or a quit (#103).'),
@@ -275,7 +275,7 @@ const EV_SCREEN_TABS = [
     'columnsBar',
     'C: Columns, Bar',
     () => evColumnsHtml('bar'),
-    'PICKED (#236, Jess 2026-12-07): one panel per Pokemon, its EV total as a number and a bar to 510.'
+    'Approved and built (#236, Jess 2026-12-07): one panel per Pokemon, its EV total as a number and a bar to 510.'
   ),
 ];
 const evScreenMockupPage = (tab) => tabbedPage('EV Screen', EV_SCREEN_TABS, tab);

@@ -245,7 +245,7 @@ const PAUSE_PANEL_SECTIONS = {
         width, every row shown with no scroll</dd>
     </dl></section>`,
   'pause.pokemonMorale': () => `<section class="lib-story" data-draft="pause.pokemonMorale">
-    <h3>${nameButton('pause.pokemonMorale')} ${draftTag('composite: the shown Pokemon’s friendship and fatigue (#236)')}</h3>
+    <h3>${nameButton('pause.pokemonMorale')} ${draftTag('composite: the shown Pokemon’s friendship and fatigue (built, #236)')}</h3>
     <div class="lib-states">
       ${pausePanelTile('pause.pokemonMorale', 'A gain', pokemonMoraleHtml(POKEMON_MORALE_SAMPLES.gain))}
       ${pausePanelTile('pause.pokemonMorale', 'A hard run: friendship down, fatigue up', pokemonMoraleHtml(POKEMON_MORALE_SAMPLES.hardRun))}

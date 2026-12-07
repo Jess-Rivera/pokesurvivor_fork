@@ -451,3 +451,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Red tests: 6 smokes changed, 4 new (fall and crash F14, three looks). 23 of 30 fail at `G.EndRun.isFullyOpen`.
 - Build plan Parts A to F approved after a plan check (11 findings, all taken). Issue #236 body says "Morale".
 - Stopped at: the build. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 built and closed
+- Built the plan Parts A to F: End Run (Neutral `button.glitch`, the intro and its skip, no focus at the start), the
+  EV screen (the Columns look, `end.evCell` Bar), the Morale panel in Run Review (F14, #181). `SlantedButton` is gone.
+- Deviation: the title slam is two animations (the flight, then the landing), because CSS has no variable in a
+  keyframe percent. The crash Morale test skips each intro with a key to stay under 10 s.
+- Tests: check.js passed. The touched smoke folders passed, and Jess approved the three look images and the feel test.
+- Filed #237 (Morale panel tooltips that explain each change). Stopped at: Jess merges into feature/126-ui-work-2.

@@ -166,35 +166,85 @@ stats box, Cards Taken, Moves, and the Q and E arrows in the bottom deep end. No
   Elite Four member beaten) and that run's time; ties go to the faster time. A new save field, absent from old saves. loop number, elites killed, items picked
   up, EVs earned this run (per stat), run time, coins, badges this run, biggest single hit, shinies seen.
 
-## 7. End of run (Jess, 2026-11-12; mocks assets/excalidraw/End Run.png and End Run EV.png)
-All three screens use the pause menu's pixel style on the 1920 x 1080 stage. Co-op keeps the old screens (deferred).
-- [Approved] End Run screen (#103): the title "EXPEDITION OVER" (death or quit) and two buttons. "Run Review" opens
-  the Run Review. The second reads "Learn from the Loss" when the run has whole EVs to give (opens the EV screen) and
-  "Return Home" when it has none. Nothing else: the old results card is gone, since Run Info already shows coins,
-  Silver, shinies seen and caught and the rest. The Ko-fi ask is dropped. Poke Balls and
-  Master Balls earned show on no end of run or in-run screen (they still go to the save).
-- [Approved] A run ended by quitting (End Run in the pause menu) gives no EVs, so it always shows "Return Home".
-- [Approved] Run Review (#92): the pause menu reopened read-only: Run Info, the roster and the detail panel where the pause
-  menu has them, all hover tooltips, no pockets, nothing accepts an item. The button panel holds one button, "Back",
-  to the End Run screen (Enter and Esc too); Q and E step the Pokemon (#236 gives it its own design). The old end-of-run team sheet
-  and its Run Cards totals are retired from this path.
-- [Approved] EV screen (#104): six portrait circles across the top (an empty circle for a missing slot), "x / 510"
-  small under each. Rows HP, Attack, Defense, Speed, Special Defense, Special Attack (the hex's clockwise order), all
-  six always. The left column is what is left to give in that stat. Each cell is "- N +": the copy's current EVs in
-  white, this screen's additions as a yellow "+N" beside it. + greys out at 252 in a stat, 510 per Pokemon, or nothing
-  left in that stat.
-- [Approved] EV giving (Jess, 2026-11-13, docs/decisions/2026-11-13-104-ev-screen-giving-and-old-screen-retired.md):
-  a click on + or - moves 1 EV, Shift-click moves 10 (cut to what fits), and holding either repeats after 0.35 s at
-  about 12 a second. "x / 510" counts this screen's additions as they are made. - only takes back this screen's
-  additions (lowering old EVs is the parked 5b berries). Built in js/ui/ev-screen.js.
-- [Approved] EV buttons: "Learn" saves what was given and goes home; if EVs are left over it asks first, and they are
-  discarded. "Go Home" saves nothing and always asks "Discard all EVs and return?" with "Yes" and "Cancel". The EV
-  screen has no way back to End Run or Run Review.
-- [Approved] Both asks use the shared confirmation dialog (G.UI.ask) for now; restyling that dialog to the pause
-  menu's look is a later issue (Jess, 2026-11-13). Learn has the green focus first; Move_Left and Move_Right move it,
-  either Enter key presses, Esc does nothing (End Run's rule). The old allocation screen (scr-evs) is retired.
-- [Approved] Learn's goodbye (Jess, 2026-11-13, #104c): once the EVs are saved, the shared toast says "Lessons Learned,
-  Returning Home" for 2 s while the EV screen stays up and takes no input, then the main menu. Go Home has no toast.
+## 7. End of run (Jess, 2026-11-12, and the library look of #236, decision 2026-12-07-236-end-screen-mockup-picks)
+The three screens use the 1920 x 1080 stage of the pause menu. Co-op keeps the old screens (deferred). The board
+pages are `mockups/end-run`, `mockups/ev-screen` and `pause.pokemonMorale`.
+
+End Run (js/ui/end-run.js):
+- [Approved] End Run screen (#103): the title "EXPEDITION OVER" (a fall or a quit) and two buttons. "Run Review" opens
+  the Run Review. The second button reads "Learn from the Loss" when the run has whole EVs to give (it opens the EV
+  screen), and "Return Home" when the run has none. The old results card and the Ko-fi ask are gone, because Run
+  Info shows the coins, the Silver, the shinies and the rest. No end of run screen shows the Poke Balls and the Master
+  Balls that the run earned (the save still gets them).
+- [Approved] A quit (End Run in the pause menu) gives no EVs. Thus a quit always shows "Return Home".
+- [Approved] The look (#236): full `color.grey.ink` over the run. The title is Michroma 88 px in `color.red.base`,
+  centered top to bottom. The buttons are two Neutral `button.glitch`, 320 x 54 px, 60 px apart, 180 px under the
+  top of the title.
+- [Approved] The intro (#236, `INTRO` in end-run.js):
+
+  | Step | Time |
+  |---|---|
+  | The dim to black | 1000 ms, linear |
+  | The title slam: the flight out of the tube, then the landing on the glass. The title is 112% at the impact. | 210 ms flight, 240 ms landing |
+  | The shake at the impact | 240 ms |
+  | A beat | 150 ms |
+  | The CRT of each button (the pause menu `CRT`) | 140 ms each, 40 ms apart |
+
+  One button, picked at random, MUST fail to start 1 or 2 times before its CRT (130 ms each, 90 ms apart).
+- [Approved] During the intro, a key or a click MUST skip to the end of the intro. A held key (a repeat) MUST NOT skip
+  the intro. The skip input MUST NOT press a button and MUST NOT move the focus.
+- [Approved] Keys: after the intro, no button has the focus. Move_Left focuses Run Review. Move_Right focuses the second
+  button. The first Enter focuses Run Review and MUST NOT press a button. Then Move_Left, Move_Right and a hover move
+  the focus, and either Enter key presses the focused button. Esc does nothing, thus a stray key cannot skip the EVs.
+- [Approved] When the Back of Run Review returns to End Run, the title and the buttons MUST show at once, with no intro.
+  Run Review has the focus.
+
+Run Review:
+- [Approved] Run Review (#92): the pause menu opens again as read-only. It shows Run Info, the roster and the detail
+  panel in their pause menu places, and all hover tooltips. It has no pockets, and nothing accepts an item. The button
+  panel holds one button, "Back", to the End Run screen (Enter and Esc too). Q and E step the Pokemon. The old end of
+  run team sheet and its Run Cards totals are retired from this path.
+- [Approved] The Morale panel (`pause.pokemonMorale`, #236, F14 of #181): a panel under the run stats, only in Run
+  Review. The in-run pause menu MUST NOT show it. It shows the friendship and the fatigue of the shown Pokemon before
+  and after the run, from the `G.Friendship.settleRun` result. The values MUST be equal to the save before and after
+  the run end (a fall, a crash or a quit).
+
+  | Part | Look |
+  |---|---|
+  | Size | 250 x 150 px, pad 14 px, Michroma for all text |
+  | Title | "Morale", 30 px, then a divider |
+  | Head | "Before" and "After" in `color.yellow.base` |
+  | Rows | "Friendship" (the number) and "Fatigue" (a whole percent, rounded down), 14 px |
+  | After friendship | `color.green.base` when it rose, `color.red.base` when it fell, white when it stayed |
+  | After fatigue | A gradient: green at 0%, the Fighting type base at 40%, red at 80% (the exhausted line), `color.red.dark` at 100% |
+  | No copy | Each value is "-" |
+
+  #237 adds hover tooltips that explain each change.
+
+EV screen (js/ui/ev-screen.js):
+- [Approved] EV screen (#104, the Columns look of #236): full `color.grey.ink` at once (no dim, no fade). A label panel
+  330 px wide (the stat name white, and the EVs that the run still has for that stat in `color.teal.base`). Then one `panel.clean` column
+  for each team slot, 12 px apart, from 140 px down. Each column has the `portrait.round` face (96 px, stroke 4, the
+  type rim, split for two types, no ring), "x / 510" and a bar to 510 under it, then one cell for each row. An empty
+  slot keeps an empty face. The rows are HP, Attack, Defense, Speed, Special Defense and Special Attack (the clockwise
+  order of the hex), all six always.
+- [Approved] Each cell is `end.evCell`, the Bar look: "- N +N +" over a bar of 104 x 6 px to 252. The copy's EVs are
+  white, and the additions of this screen are a yellow "+N". The + step greys out at 252 in a stat, at 510 for each
+  Pokemon, or when the stat has nothing left. The bars use the same colors.
+- [Approved] The EV steps (Jess, 2026-11-13, decision `2026-11-13-104-ev-screen-giving-and-old-screen-retired`). A
+  click on + or - moves 1 EV, Shift-click moves 10 (cut to what fits), and a hold repeats after 0.35 s at about 12
+  a second. "x / 510" counts the additions of this screen. The - step only takes back the additions of this screen
+  (to lower old EVs is the parked 5b berries).
+- [Approved] EV buttons: `button.glitch`, 240 x 54 px, 60 px apart, at 820 px. "Learn" (Positive) saves what the player
+  gave and goes home. If EVs remain, Learn asks first, and the game discards them. "Go Home" (Negative) saves
+  nothing and always asks "Discard all EVs and return?" with "Yes" and "Cancel". The EV screen has no way back to End
+  Run or Run Review.
+- [Approved] Both asks use the shared confirmation dialog (G.UI.ask). Learn has the focus first. Move_Left and
+  Move_Right move it, either Enter key presses, and Esc does nothing (the End Run rule). The old allocation screen
+  (scr-evs) is retired.
+- [Approved] The goodbye of Learn (Jess, 2026-11-13, #104c): after the game saves the EVs, the shared toast says
+  "Lessons Learned, Returning Home" for 2 s. The EV screen stays open and takes no input, then the main menu opens. Go
+  Home has no toast.
 
 ## Scope notes
 - [Approved] Co-op pause keeps the old screen (multiplayer is deferred). Touch versions of the hover tooltips wait
