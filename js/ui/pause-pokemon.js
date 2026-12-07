@@ -121,10 +121,14 @@ G.PausePokemon = (() => {
     [3, 'SpA', 'spa'],
   ];
 
+  const FULL_PERCENT = 100;
+  const NO_VALUE = '-'; // the Morale panel's value where the run has no saved copy (a run the dev tools start)
+
   // ---------- state ----------
   const shownSlot = signal(0), // the team slot the detail panel shows
     readCount = signal(0), // bumped on each read, so the panels redraw from the team as it is now
     readOnly = signal(false), // #92 Run Review: the end of run's look back, where nothing accepts an item
+    reviewMorale = signal(null), // #236 Run Review: G.Friendship.settleRun's result, for the Morale panel
     // the stats box's Hex toggle: rows first; like the Team menu's, the choice holds until the page reloads
     hexOn = signal(false);
   /** Held items can be moved here: the pause menu, not the Run Review. */
@@ -524,6 +528,78 @@ G.PausePokemon = (() => {
     </div>`;
   }
 
+  // ---------- pause.pokemonMorale (#236, includes #181): Run Review only ----------
+  /** The fatigue gradient's colour at a whole percent (decision 2026-12-07-236-end-screen-mockup-picks): green at 0%,
+   *  the Fighting orange half way to the exhausted line, red at the line, red.dark at 100%; mixed between the two stops
+   *  around it. */
+  function fatigueColour(percent) {
+    const tripPercent = G.Friendship.TUNE.exhaustedFrom * FULL_PERCENT,
+      stops = [
+        { percent: 0, colour: '--color-green-base' },
+        { percent: tripPercent / 2, colour: '--color-type-fighting-base' },
+        { percent: tripPercent, colour: '--color-red-base' },
+        { percent: FULL_PERCENT, colour: '--color-red-dark' },
+      ],
+      clamped = Math.max(0, Math.min(FULL_PERCENT, percent)),
+      upperIndex = Math.max(
+        1,
+        stops.findIndex((stop) => stop.percent >= clamped)
+      ),
+      lower = stops[upperIndex - 1],
+      upper = stops[upperIndex],
+      share = Math.round((FULL_PERCENT * (clamped - lower.percent)) / (upper.percent - lower.percent));
+    return `color-mix(in srgb, var(${upper.colour}) ${share}%, var(${lower.colour}))`;
+  }
+  /** The After friendship: green when it rose, red when it fell, white (no colour of its own) when it stayed. */
+  const friendshipColour = (before, after) =>
+    after > before ? 'var(--color-green-base)' : after < before ? 'var(--color-red-base)' : undefined;
+  function MoraleRow({ name, label, before, after, afterColour }) {
+    return html`<div class="pm-morale-row" data-morale=${name}>
+      <span class="pm-morale-label">${label}</span>
+      <span class="pm-morale-value pm-morale-before">${before}</span>
+      <span class="pm-morale-value pm-morale-after" style=${{ color: afterColour }}>${after}</span>
+    </div>`;
+  }
+  /** The shown Pokemon's friendship and fatigue before and after the run, from G.Friendship.settleRun's result (the
+   *  review data); a dash for each value where the run has no entry for its copy. */
+  function PokemonMorale() {
+    const member = memberIn(shownSlot.value);
+    if (!member) return null;
+    const entry = (reviewMorale.value || []).find((settled) => settled.uid === member.copyUid) || null,
+      percent = (fatigue) => G.MenuTeamDetail.wholePercent(fatigue) + '%',
+      rows = entry
+        ? {
+            friendship: [entry.friendshipBefore, entry.friendshipAfter],
+            friendshipColour: friendshipColour(entry.friendshipBefore, entry.friendshipAfter),
+            fatigue: [percent(entry.fatigueBefore), percent(entry.fatigueAfter)],
+            fatigueColour: fatigueColour(G.MenuTeamDetail.wholePercent(entry.fatigueAfter)),
+          }
+        : { friendship: [NO_VALUE, NO_VALUE], fatigue: [NO_VALUE, NO_VALUE] };
+    return html`<div class="panel-clean pm-morale" data-slot=${member.teamSlot}>
+      <div class="pm-morale-title">Morale</div>
+      <div class="pm-run-stats-divider"></div>
+      <div class="pm-morale-row pm-morale-head">
+        <span class="pm-morale-label"></span>
+        <span class="pm-morale-value">Before</span>
+        <span class="pm-morale-value">After</span>
+      </div>
+      <${MoraleRow}
+        name="friendship"
+        label="Friendship"
+        before=${rows.friendship[0]}
+        after=${rows.friendship[1]}
+        afterColour=${rows.friendshipColour}
+      />
+      <${MoraleRow}
+        name="fatigue"
+        label="Fatigue"
+        before=${rows.fatigue[0]}
+        after=${rows.fatigue[1]}
+        afterColour=${rows.fatigueColour}
+      />
+    </div>`;
+  }
+
   // ---------- reading and picking ----------
   function refreshLife() {
     const member = memberIn(shownSlot.value);
@@ -564,6 +640,11 @@ G.PausePokemon = (() => {
   function setReadOnly(flag) {
     readOnly.value = !!flag;
   }
+  /** #236 Run Review: G.Friendship.settleRun's result for the Morale panel ([{ uid, friendshipBefore, friendshipAfter,
+   *  fatigueBefore, fatigueAfter }]), or null once the review ends. */
+  function setReviewMorale(list) {
+    reviewMorale.value = list || null;
+  }
 
   const shown = () => shownSlot.value;
   const runStats = { runStatsNumbers, runStatsRows };
@@ -572,11 +653,13 @@ G.PausePokemon = (() => {
     RosterColumn,
     PokemonDetail,
     PokemonRunStats,
+    PokemonMorale,
     read,
     refresh,
     step,
     select,
     setReadOnly,
+    setReviewMorale,
     shownSlot: shown,
   };
   return Object.assign(panels, runStats);

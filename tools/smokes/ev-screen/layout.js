@@ -1,7 +1,8 @@
 // The EV screen as it opens (#104): six circles with an empty one per slot holding no copy, x / 510 under each copy,
 // the six rows in the hex order, the bank in the left column; a cell shows the copy's white number with no yellow add
 // yet and - grey; + greys at 252 in a stat (not in the others), on a copy at 510, and in a stat with nothing left; an
-// empty slot's cells have no buttons.
+// empty slot's cells have no buttons. Since #236 (D2): a bar to 510 under each copy's total and none in an empty
+// slot, and the buttons are library buttons, Learn Positive and focused first, Go Home Negative.
 'use strict';
 const { MENU } = require('../lib/pause-menu.js');
 const { openEvScreen, readEvScreen } = require('../lib/ev-screen.js');
@@ -24,6 +25,7 @@ module.exports = {
         circles: screen.circles,
         emptyCircles: screen.emptyCircles,
         totals: COPY_SLOTS.map((slot) => screen.totals[slot]),
+        totalBars: screen.totalBars,
         rows: screen.rows,
         left: screen.left,
         firstHp: cell(STAT.hp, 0),
@@ -31,11 +33,15 @@ module.exports = {
         plusOnFullCopy: HEX_ORDER.some((stat) => cell(stat, FULL_SLOT).plus),
         plusWithNothingLeft: COPY_SLOTS.some((slot) => cell(STAT.def, slot).plus),
         emptySlotCell: cell(STAT.hp, EMPTY_SLOT),
+        buttons: screen.buttons,
+        intents: screen.intents,
+        focus: screen.focus,
       },
       {
         circles: 6,
         emptyCircles: 3,
         totals: ['250 / 510', '252 / 510', '510 / 510'],
+        totalBars: COPY_SLOTS.length,
         rows: ['HP', 'Attack', 'Defense', 'Speed', 'Special Defense', 'Special Attack'],
         left: [5, 3, 0, 0, 0, 2],
         firstHp: { now: '250', add: '', minus: false, plus: true },
@@ -43,6 +49,9 @@ module.exports = {
         plusOnFullCopy: false,
         plusWithNothingLeft: false,
         emptySlotCell: null,
+        buttons: ['Learn', 'Go Home'],
+        intents: ['glitch-positive', 'glitch-negative'],
+        focus: 'Learn',
       },
       'the EV screen as it opens'
     );

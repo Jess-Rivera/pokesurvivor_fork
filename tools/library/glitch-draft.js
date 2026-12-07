@@ -7,7 +7,7 @@
 // 2026-11-20-155-button-glitch-rest-body-is-transparent; it was grey.raised); the bar and the text grey.white. Focus (under the cursor or the mouse): one swipe
 // from right to left turns the bar black (grey.ink), the body the kind's colour and the text black. The source's hover
 // glitch layer is not drawn. Board only: not a library piece yet, so no story file and no game file. It replaces
-// button.slanted and button.rounded on every screen at #126 (decision 2026-11-18-155-button-glitch-replaces-slanted-and-rounded).
+// the move slot shape button and button.rounded on every screen at #126 (decision 2026-11-18-155-button-glitch-replaces-slanted-and-rounded).
 const GLITCH_REST = { body: 'transparent', bar: greyTone('white'), text: greyTone('white') };
 const rampBase = (ramp) => valueOf(ramp.colours.find((colour) => colour[0] === 'base'));
 // One piece, button.glitch, named by its look (decision 2026-11-18-155-library-pieces-named-by-look). Its intent
@@ -95,6 +95,15 @@ const glitchButtons = (kind, look) =>
     }</button>`
     )
     .join('');
+/** One button.glitch at a set size: intent is 'Neutral', 'Negative' or 'Positive'; focused draws the focus swipe. */
+const glitchButtonHtml = ({ label, intent, width, height, focused = false }) => `<button type="button"
+  class="lib-glitch-button${focused ? ' focused' : ''}" tabindex="-1" data-label="${esc(label)}"
+  style="${glitchColours(
+    GLITCH_INTENTS.find((kind) => kind.intent === intent),
+    false,
+    false
+  )};width:${width}px;
+  height:${height}px;padding:0">${esc(label)}</button>`;
 const glitchTile = (kind, state, title, look) => `<figure class="lib-state">
   <div class="lib-stage" data-state="button.glitch:${state}"
     style="display:flex;gap:24px;background:${GLITCH_STAGE}">
@@ -202,7 +211,7 @@ function glitchDraftPage() {
 }
 const BUTTON_TABS = [
   // The Current (retiring) tab is gone (Jess 2026-11-19): the board shows only the buttons in use going forward.
-  // button.slanted and button.rounded still ship in the game until #126 swaps them for button.glitch.
+  // button.rounded still ships in the game until #126 swaps it for button.glitch (#236 removed the move slot shape button).
   {
     id: 'glitch',
     title: 'Glitch Draft',

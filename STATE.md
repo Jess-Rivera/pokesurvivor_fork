@@ -1,18 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-library (off feature/126-ui-work-2).
+Last updated: 2026-12-07 (Claude Code, home). Branch: feature/236-run-review-design (off feature/126-ui-work-2).
 
 ## START HERE
-#233 (the pause menu from the UI library, covers #227) is closed. Jess approved the feel test fixes and the look image.
-1. Jess merges the branch into feature/126-ui-work-2 (`--no-ff`, "Merge #233: ..."). Then Jess pushes.
-2. Pick the next #126 child from TODO.md. #236 (Run Review, its own design) follows #233.
-- New shared piece: the kit `FieldBall` (js/ui/hud-kit-items.js) marks the Pokemon on the field on the pause roster
-  and the run HUD roster. Rulings: decision 2026-12-06-233-feel-test-rulings.
-- `G.MenuTeamDetail.Stats` now takes a `hexView` from the caller. #234 (Team menu chips) is still open for the
-  Team menu, the catch screen and the keep-or-sell list.
-- `tools/library/team-detail-draft.js` was not prettier-clean before this slice. It still is not.
-- `assets/screenshots/icon-example-pause-menu-roster.png` is untracked (Jess's reference image).
+#236 is closed. End Run, the EV screen and the Run Review Morale panel use the UI library, and `SlantedButton` is gone.
+1. Jess merges feature/236-run-review-design into feature/126-ui-work-2 (`--no-ff`, "Merge #236: ...").
+2. Pick the next #126 child from TODO.md. #237 (the Morale panel tooltips) is new and ready.
+- `G.MenuTeamDetail.Stats` takes a `hexView` from the caller. #234 (Team menu chips) is still open.
+- `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
+- `createButtonRow` (js/ui/hud-kit.js) has a no-focus state (`NO_FOCUS`). End Run uses it. The EV screen does not.
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
@@ -25,6 +22,7 @@ Last updated: 2026-12-06 (Claude Code, home). Branch: feature/233-pause-menu-lib
 
 ## Open owner decisions
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
+- #237: the tooltip text, and the multipliers as numbers or as names.
 - The words for "last Elite Four beaten". HUD-STYLE `[Open]`: Psychic rim against the bond pink.
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 

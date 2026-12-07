@@ -70,9 +70,9 @@ const FONT_FOLDS = [
   // meta
   {
     place: 'Menu buttons: pause menu, End Run, EV screen',
-    where: 'button.css .pm-button .hud-text',
-    today: ['font.hudText'],
-    size: '30',
+    where: 'button.css .glitch-button (#233, #236: the move slot shape button is gone)',
+    today: ['font.michroma'],
+    size: '18',
     to: 'font.michroma',
     toSize: 'feel test',
     how: 'ruled: menu buttons',

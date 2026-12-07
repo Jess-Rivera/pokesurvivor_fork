@@ -428,3 +428,34 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Rulings: decision 2026-12-06-233-feel-test-rulings. docs/PAUSE-MENU.md sections 1 to 5 and 7 now describe #233.
 - Checks: check.js passed. The pause, pause-detail and HUD roster smokes passed. Jess approved the look image.
 - Stopped at: Jess merges the branch into feature/126-ui-work-2.
+
+## 2026-12-06 (Claude Code, home), #236 rescope and slice opening
+- Jess kept Run Review as #233 built it. #236 now rebuilds the End Run and EV screens and adds the Bond panel
+  (friendship and fatigue, before and after) to Run Review. #181 closed into #236. Decision
+  2026-12-06-236-run-review-stays-end-run-screen-review.
+- Opening: Jess agreed D1 to D8. F14 checks a fall, a crash and a quit. Fatigue shows as a whole percent.
+- Board: `pause.pokemonBond`, `end.evCell`, `mockups/end-run`, `mockups/ev-screen`, the Run Review tab on `mockups/pause`.
+- Stopped at: Jess picks the mockups and answers the "Bond" title question. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 mockup picks approved
+- Jess approved all three mockups. Decision 2026-12-07-236-end-screen-mockup-picks.
+- End Run: the Row layout, the title centered. A new intro: dim to black, title slam, then the CRT entry of the
+  buttons. One random button fails 1 or 2 times first. No button has the focus at the start.
+- EV screen: the Columns layout, an EV total bar to 510 under each face. The ring is gone.
+- The Bond panel is now "Morale" (`pause.pokemonMorale`), all in Michroma. The After numbers use colors.
+- Stopped at: the red end-goal tests. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 red tests and build plan approved
+- Jess ruled the End Run keys: Left focuses Run Review, Right the second button, the first Enter only focuses. A key
+  or click skips the intro. Back from Run Review shows End Run at once, Run Review focused. `SlantedButton` goes.
+- Red tests: 6 smokes changed, 4 new (fall and crash F14, three looks). 23 of 30 fail at `G.EndRun.isFullyOpen`.
+- Build plan Parts A to F approved after a plan check (11 findings, all taken). Issue #236 body says "Morale".
+- Stopped at: the build. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #236 built and closed
+- Built the plan Parts A to F: End Run (Neutral `button.glitch`, the intro and its skip, no focus at the start), the
+  EV screen (the Columns look, `end.evCell` Bar), the Morale panel in Run Review (F14, #181). `SlantedButton` is gone.
+- Deviation: the title slam is two animations (the flight, then the landing), because CSS has no variable in a
+  keyframe percent. The crash Morale test skips each intro with a key to stay under 10 s.
+- Tests: check.js passed. The touched smoke folders passed, and Jess approved the three look images and the feel test.
+- Filed #237 (Morale panel tooltips that explain each change). Stopped at: Jess merges into feature/126-ui-work-2.

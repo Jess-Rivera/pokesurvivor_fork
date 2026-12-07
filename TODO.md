@@ -9,18 +9,18 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-06)
-#233 (pause menu from the UI library, covers #227): closed 2026-12-06. Next: Jess merges it into
-feature/126-ui-work-2, then the next #126 child.
+## Next (Jess 2026-12-01, updated 2026-12-07)
+#236 closed on 2026-12-07 (End Run, the EV screen and the Morale panel from the UI library, with #181). Jess merges
+feature/236-run-review-design into feature/126-ui-work-2. Then the next #126 child gets a slice opening.
 
 0. Next slice:
    - #126 children:
-     - #236 Run Review: its own design (next, after #233)
+     - #237 hover tooltips on the Morale panel that explain the friendship and fatigue changes (ready)
      - #234 Team menu type chips under the top bar corner (ready)
      - #230 the shared move slot piece (ready since 2026-12-06)
      - #232 the level-up Reroll button at 0 rerolls (triage first)
      - #221 item choice (overlaps #183) and #222 bond pick
-     - #179 Items Bag grid, #181 run-end friendship and fatigue, #180 top bar colours
+     - #179 Items Bag grid, #180 top bar colours
    - #220 pixelfx move visuals (lab under tools/ first)
    - #219 renames (ready, area:engine)
    - #105 is the umbrella for #221 and #222. #95 ready (smoke check only).
@@ -32,7 +32,7 @@ feature/126-ui-work-2, then the next #126 child.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
-2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #181 #230 #232. Then #127 Main Menu v3.0.
+2. #126 UI work, the umbrella tracker for #105 #156 #158 #179 #180 #230 #232 #237. Then #127 Main Menu v3.0.
    - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
      Leader AI.
    - Triage #203 (a possible HUD cooldown bug). #130 regions and map selection. Parked: #111, then #122.

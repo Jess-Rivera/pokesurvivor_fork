@@ -110,3 +110,103 @@
     transform: scale(1, 1);
   }
 }
+/* mockups/end-run (#236, Jess 2026-12-07): the intro. The dim to black; the title slams out of the tube onto the
+   glass (47% of --slam-ms is the flight, end-mockups.js flightMs and landingMs) with a shake at the impact; then each
+   button's CRT, the pause menu's keyframes (set inline by end-mockups.js, with the flaky button's failed tries).
+   Every step holds hidden until its delay (fill both). */
+.lib-end-run.is-playing .lib-end-run-dim {
+  animation: lib-end-run-dim var(--dim-ms) linear both;
+}
+.lib-end-run.is-playing .lib-end-run-title {
+  transform-origin: 50% var(--title-centre);
+  animation: lib-end-run-slam var(--slam-ms) linear var(--slam-delay) both;
+}
+.lib-end-run.is-playing .lib-end-run-shake {
+  animation: lib-end-run-shake var(--shake-ms) linear var(--shake-delay) both;
+}
+.lib-end-run:not(.is-playing) .lib-end-run-button {
+  visibility: hidden;
+}
+/* a CRT that fails to turn on: the dot opens to a line, flickers, and collapses back out */
+@keyframes lib-end-run-crt-fail {
+  0% {
+    opacity: 1;
+    transform: scale(0.02, 0.01);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.02, 0.01);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02, 0.08);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(1, 0.04);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.9, 0.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2, 0.01);
+  }
+}
+@keyframes lib-end-run-dim {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes lib-end-run-slam {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+    filter: blur(8px) brightness(1);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 1); /* speeding up out of the tube */
+  }
+  47% {
+    opacity: 1;
+    transform: scale(1.12); /* end-mockups.js overshoot */
+    filter: blur(0) brightness(2.5); /* the impact on the glass */
+    animation-timing-function: ease-out;
+  }
+  60% {
+    transform: scale(1.08, 0.9);
+    filter: brightness(1.6);
+  }
+  78% {
+    transform: scale(0.98, 1.03);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+@keyframes lib-end-run-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-14px, 8px);
+  }
+  30% {
+    transform: translate(12px, -10px);
+  }
+  45% {
+    transform: translate(-9px, 6px);
+  }
+  60% {
+    transform: translate(6px, -4px);
+  }
+  80% {
+    transform: translate(-3px, 2px);
+  }
+}

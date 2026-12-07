@@ -38,8 +38,12 @@ const DRAW = {
   'main.team.detail': teamDetailPage,
   'pause.runInfoDetailed': pausePanelPage('pause.runInfoDetailed'),
   'pause.pokemonRunStats': pausePanelPage('pause.pokemonRunStats'),
+  'pause.pokemonMorale': pausePanelPage('pause.pokemonMorale'),
+  'end.evCell': evCellPage,
   'mockups/in-run-active': runActivePage,
   'mockups/pause': pauseMockupPage,
+  'mockups/end-run': endRunMockupPage,
+  'mockups/ev-screen': evScreenMockupPage,
 };
 // the shared fills the pixel shapes paint with (G.Lib.Pixels.PixelPatterns), once for the whole board
 const patternHost = document.createElement('div');

@@ -82,6 +82,13 @@ _Avoid_: friendship minutes, happiness
 
 Rule: decision 2026-11-29-139-8c-friendship-fatigue-model
 
+**Morale panel** (`pause.pokemonMorale`):
+The Run Review panel that shows the friendship and the fatigue of the shown Pokemon before and after the run. It is only in Run Review, under the run stats. A member that has no saved copy shows "-".
+
+_Avoid_: Bond panel (a bond is a bonded move group)
+
+Rule: docs/PAUSE-MENU.md section 7, decision 2026-12-07-236-end-screen-mockup-picks
+
 **Gym**:
 A fight at a gate on the map: a type-matched arena against a leader's signature Pokemon with hand-authored moves, at the run-time level + 4. Replaced the rifts.
 

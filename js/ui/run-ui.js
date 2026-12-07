@@ -248,48 +248,48 @@ G.RunUI = (() => {
     return parts.join(' · ') || 'nothing';
   }
 
-  function showOver(r, onBack) {
+  function showOver(ending, onBack) {
     // Pokebox step 5: with whole EVs and a team copy, the button opens the allocation screen; otherwise one line (map F10).
-    const evWhole = r.evs ? G.Copies.wholeEvs(r.evs.bank) : null,
-      evGive = !!evWhole && evWhole.some((v) => v > 0) && r.evs.team.length > 0;
+    const evWhole = ending.evs ? G.Copies.wholeEvs(ending.evs.bank) : null,
+      evGive = !!evWhole && evWhole.some((v) => v > 0) && ending.evs.team.length > 0;
     // #103: a solo run ends on the End Run screen (js/ui/end-run.js); co-op keeps this results card (deferred)
-    if (!r.coop && G.EndRun.ready && G.PauseMenu.ready) {
+    if (!ending.coop && G.EndRun.ready && G.PauseMenu.ready) {
       const options = {
         hasEvs: evGive,
         review: () => {
-          if (!G.PauseMenu.openReview(() => G.EndRun.reopen())) G.EndRun.reopen();
+          if (!G.PauseMenu.openReview(() => G.EndRun.reopen(), ending.morale)) G.EndRun.reopen();
         },
-        learn: () => G.EvScreen.show(r.evs, onBack),
+        learn: () => G.EvScreen.show(ending.evs, onBack),
         home: onBack,
       };
       G.UI.hideAll();
       G.EndRun.show(options);
       return;
     }
-    const evLine = r.evs
+    const evLine = ending.evs
       ? `<div style="grid-column:1/-1"><span>EVs</span><b>${evGive ? evText(evWhole) + ' to give' : 'No whole EVs this run'}</b>
-        <div style="font-size:12px;color:var(--muted)">Lost: ${evLost(r.evs.bank)}</div></div>`
+        <div style="font-size:12px;color:var(--muted)">Lost: ${evLost(ending.evs.bank)}</div></div>`
       : '';
-    $('over-title').textContent = r.dead ? 'You fell…' : 'Run over';
+    $('over-title').textContent = ending.dead ? 'You fell…' : 'Run over';
     $('over-stats').innerHTML = `
       ${G.Enemies.region ? `<div style="grid-column:1/-1"><span>Region</span><b class="gold">${G.MenuUI.GEN_NAMES[G.Enemies.region - 1]} Run</b></div>` : ''}
-      <div><span>Time</span><b>${G.U.mmss(r.time)}</b></div>
-      <div><span>Level</span><b>${r.level}</b></div>
-      <div><span>Defeated</span><b>${r.kills}</b></div>
-      <div><span>Bosses</span><b>${r.bosses}</b></div>
+      <div><span>Time</span><b>${G.U.mmss(ending.time)}</b></div>
+      <div><span>Level</span><b>${ending.level}</b></div>
+      <div><span>Defeated</span><b>${ending.kills}</b></div>
+      <div><span>Bosses</span><b>${ending.bosses}</b></div>
       <div style="grid-column:1/-1"><span>PokéCoins earned</span>
-        <b class="gold"><span class="coin"></span> +${r.coins}</b>
-        <div style="font-size:12px;color:var(--muted)">${r.breakdown}</div></div>
+        <b class="gold"><span class="coin"></span> +${ending.coins}</b>
+        <div style="font-size:12px;color:var(--muted)">${ending.breakdown}</div></div>
       ${
-        r.caught && r.caught.length
+        ending.caught && ending.caught.length
           ? `<div style="grid-column:1/-1" class="caught"><span>${G.Icons.html('shiny', 12)} Shinies caught</span>
         <div class="caught-row" id="over-caught"></div></div>`
           : ''
       }
       ${evLine}
-      ${r.record ? '<div style="grid-column:1/-1;text-align:center" class="gold">New time record!</div>' : ''}
+      ${ending.record ? '<div style="grid-column:1/-1;text-align:center" class="gold">New time record!</div>' : ''}
       ${
-        askSupport(r)
+        askSupport(ending)
           ? `<div class="support-ask" id="over-ask" style="grid-column:1/-1">
         <button class="x" type="button" aria-label="Close">×</button>
         <p>Enjoying PokéSurvivor? I make it on my own and the servers cost money. If you'd like, you can help keep it online.</p>
@@ -300,18 +300,18 @@ G.RunUI = (() => {
     const ask = $('over-ask');
     if (ask) ask.querySelector('.x').onclick = () => ask.remove();
     $('btn-again').textContent = evGive ? 'Give EVs' : 'Back to menu';
-    $('btn-again').onclick = evGive && G.EvScreen.ready ? () => G.EvScreen.show(r.evs, onBack) : onBack;
+    $('btn-again').onclick = evGive && G.EvScreen.ready ? () => G.EvScreen.show(ending.evs, onBack) : onBack;
     // Team summary: every Pokemon's moves, upgrades and stat cards (the results card keeps only the run totals).
-    const roster = r.roster || [];
+    const roster = ending.roster || [];
     $('btn-team').classList.toggle('hidden', !roster.length);
     $('btn-team').onclick = () => {
       G.Sheet.render($('team-sheet'), roster, { sel: Math.max(0, roster.indexOf(G.Game.player)) });
       G.UI.show('scr-team');
     };
     $('btn-team-back').onclick = () => G.UI.show('scr-over');
-    if (r.caught && r.caught.length) {
+    if (ending.caught && ending.caught.length) {
       const row = $('over-caught');
-      for (const c of r.caught) {
+      for (const c of ending.caught) {
         const w = document.createElement('div');
         w.appendChild(G.UI.spriteCanvas(c.dex, 90, 72, { shiny: true, lively: true, scale: 2 }));
         w.insertAdjacentHTML('beforeend', `<small>${G.DEX_BY[c.dex].name}${c.isNew ? ' · new!' : ''}</small>`);
