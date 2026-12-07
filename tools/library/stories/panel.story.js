@@ -222,7 +222,7 @@ G.Lib.PanelStories = (() => {
     component: 'SlantedPanel',
     stageClass: 'lib-stage-slanted-panel',
     job:
-      "The move slot's frame (button.slanted's shape, not pressable): a rim ramp at both pointed ends and a body. " +
+      "The move slot's frame (the move slot shape, not pressable): a rim ramp at both pointed ends and a body. " +
       'The run HUD fills it with move wells; the pause menu writes the pocket prompt in it.',
     files: 'js/ui/lib/primitives/panel/panel.js, panel.css',
     tokens: [

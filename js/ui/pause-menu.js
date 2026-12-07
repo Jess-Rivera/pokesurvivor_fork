@@ -22,8 +22,9 @@
  * Q and E show the previous and next Pokemon.
  *
  * Run Review (#92, docs/PAUSE-MENU.md section 7): the end of run reopens this menu read-only (openReview): no berry,
- * team items or Trash pocket, the held item square with its tooltip only, nothing accepts an item, and one button,
- * Back (Enter or Esc too), which closes the menu and returns to the end of run screen.
+ * team items or Trash pocket, the held item square with its tooltip only, nothing accepts an item, the Morale panel
+ * (pause.pokemonMorale, #236) under the run stats, and one button, Back (Enter or Esc too), which closes the menu and
+ * returns to the end of run screen.
  */
 G.PauseMenu = (() => {
   const overlay = G.HudOverlay;
@@ -110,6 +111,7 @@ G.PauseMenu = (() => {
         review ? null : crtPanel('trash', inventory ? html`<${inventory.TrashPocket} />` : null),
         crtPanel('buttons', html`<${ButtonPanel} />`),
         crtPanel('runStats', pokemon ? html`<${pokemon.PokemonRunStats} />` : null),
+        review ? crtPanel('morale', pokemon ? html`<${pokemon.PokemonMorale} />` : null) : null,
       ];
     return html`<div class="pm-columns">
       ${crtPanel('roster', pokemon ? html`<${pokemon.RosterColumn} />` : null)}
@@ -226,14 +228,16 @@ G.PauseMenu = (() => {
   }
 
   // ---------- #92 Run Review: the end of run's read-only look back ----------
-  /** Open the menu read-only over the ended run: no pockets, one Back button. onBack runs once the menu has closed.
-   *  False when it cannot (the menu is already showing, or no Pokemon panels). */
-  function openReview(onBack) {
+  /** Open the menu read-only over the ended run: no pockets, one Back button, and the Morale panel under the run stats
+   *  (morale: G.Friendship.settleRun's result). onBack runs once the menu has closed. False when it cannot (the menu
+   *  is already showing, or no Pokemon panels). */
+  function openReview(onBack, morale) {
     if (!pokemon || isOpen()) return false;
     reviewing.value = true;
     reviewBack = onBack || null;
     root.classList.add('pm-review');
     pokemon.setReadOnly(true);
+    pokemon.setReviewMorale(morale);
     open();
     return true;
   }
@@ -253,7 +257,10 @@ G.PauseMenu = (() => {
     reviewBack = null;
     focus.value = 0;
     root.classList.remove('pm-review');
-    if (pokemon) pokemon.setReadOnly(false);
+    if (pokemon) {
+      pokemon.setReadOnly(false);
+      pokemon.setReviewMorale(null);
+    }
   }
   const isReviewing = () => reviewing.value;
 

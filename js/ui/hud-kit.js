@@ -88,7 +88,7 @@ G.HudKit = (() => {
 
   // ---------- pixel shapes and the menu buttons: the UI library's primitives (js/ui/lib/primitives/, 155b) ----------
   const { PixelShape, letterRows } = pixels;
-  const { moveSlotRow, SLANTED_BUTTON, REST_RIM, FOCUS_RIM, SlantedButton, RoundedButton } = buttons;
+  const { moveSlotRow, REST_RIM, FOCUS_RIM, RoundedButton } = buttons;
   // the move slot's frame and the round portrait (155c-5)
   const { SlantedPanel } = panels,
     { RoundPortrait } = portraits;
@@ -108,10 +108,13 @@ G.HudKit = (() => {
 
   // ---------- a row of menu buttons on the end of run screens (End Run, EV screen) ----------
   /**
-   * focus is the green button's index (a signal, a hover sets it too). keys() moves it with Move_Left / Move_Right (the
-   * hover sound) and presses with either Enter key; it does nothing while the shared ask dialog or Settings is up.
-   * press(index), also what a click calls, checks isOpen(), focuses the button and calls onPress(index).
+   * focus is the green button's index (a signal, a hover sets it too), or NO_FOCUS (-1): no button. keys() moves it with
+   * Move_Left / Move_Right (the hover sound) and presses with either Enter key; it does nothing while the shared ask
+   * dialog or Settings is up. With no focus, Move_Left focuses the first button, Move_Right the last, and Enter only
+   * focuses the first (#236). press(index), also what a click calls, checks isOpen(), focuses the button and calls
+   * onPress(index).
    */
+  const NO_FOCUS = -1;
   function createButtonRow({ count, isOpen, onPress }) {
     const focus = signal(0);
     function press(index) {
@@ -119,17 +122,21 @@ G.HudKit = (() => {
       focus.value = index;
       onPress(index);
     }
+    function moveFocus(next) {
+      if (next !== focus.value) G.Audio.sfx('hover');
+      focus.value = next;
+    }
     function keys() {
       if (!isOpen() || G.UI.isOpen('scr-ask') || G.SettingsUI.isOpen) return;
-      const step = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
-      if (step) {
-        const next = Math.max(0, Math.min(count() - 1, focus.value + step));
-        if (next !== focus.value) G.Audio.sfx('hover');
-        focus.value = next;
-      }
-      if (G.Input.tap('enter') || G.Input.tap('numpadenter')) press(focus.value);
+      const step = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0),
+        last = count() - 1;
+      if (step && focus.value === NO_FOCUS) moveFocus(step > 0 ? last : 0);
+      else if (step) moveFocus(Math.max(0, Math.min(last, focus.value + step)));
+      if (!(G.Input.tap('enter') || G.Input.tap('numpadenter'))) return;
+      if (focus.value === NO_FOCUS) moveFocus(0);
+      else press(focus.value);
     }
-    return { focus, press, keys };
+    return { focus, press, keys, NO_FOCUS };
   }
 
   // ---------- the B2 selection cursor (b2-lower Z2 to AC3): four yellow corner brackets with an outline ----------
@@ -198,9 +205,7 @@ G.HudKit = (() => {
     PixelShape,
     letterRows,
     moveSlotRow,
-    SLANTED_BUTTON,
     REST_RIM,
-    SlantedButton,
     RoundedButton,
     SlantedPanel,
     RoundPortrait,

@@ -2,7 +2,7 @@
 // docs/PAUSE-MENU.md sections 1 and 7): End Run's ask (G.UI.ask since #233; the tools/smokes/ask/ tests cover the
 // dialog), the End Run screen after a quit, a fall or a crash, its intro (#236), and Run Review with its Morale panel.
 'use strict';
-const { waitUntil, isPauseMenuSettled } = require('./setup.js');
+const { tapKey, waitUntil, isPauseMenuSettled } = require('./setup.js');
 const { openMenuRun, menuButton } = require('./pause-menu.js');
 
 const END_RUN = Object.freeze({
@@ -58,6 +58,13 @@ async function quitToEndRun(page) {
 
 /** Waits until the End Run intro has ended: the buttons are in and take input (#236). */
 const waitEndRunSettled = (page) => waitUntil(page, () => G.EndRun.isFullyOpen(), undefined, END_RUN.introLimitMs);
+
+/** Skips the End Run intro as a player does, with a key (quit-screen checks that the key does nothing else), and waits
+ *  until the buttons take input. For tests that end several runs, so the intros fit the test time limit. */
+async function skipEndRunIntro(page) {
+  await tapKey(page, 'ArrowRight');
+  await waitEndRunSettled(page);
+}
 
 /** Waits for the intro's end, then clicks an End Run button (a click during the intro only skips it, #236). */
 async function pressEndRunButton(page, id) {
@@ -231,6 +238,7 @@ module.exports = {
   endRunByQuit,
   quitToEndRun,
   waitEndRunSettled,
+  skipEndRunIntro,
   pressEndRunButton,
   readEndRun,
   openRunReview,

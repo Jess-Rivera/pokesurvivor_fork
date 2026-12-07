@@ -657,6 +657,7 @@ G.Game = (() => {
         coop, // #103: co-op keeps the old results card
         caught,
         evs,
+        morale: friendship, // #236: Run Review's Morale panel, each copy's friendship and fatigue before and after
         breakdown:
           Object.entries(parts)
             .filter(([, v]) => v)

@@ -1,7 +1,7 @@
 // #236 D5 (F14, #181) for a fall and a crash (opens-read-only covers a quit): after each run end, Run Review's Morale
 // panel shows each member's friendship and fatigue before and after the run, equal to the save before and after the
 // run end. A real crash: every run frame throws until the game's crash save ends the run. Each run banks no EVs, so
-// End Run offers Return Home, which leads to the next run.
+// End Run offers Return Home, which leads to the next run. Each intro is skipped by a key, so two runs fit the time limit.
 'use strict';
 const { startTestRun, tapKey, waitUntil } = require('../lib/setup.js');
 const { MENU } = require('../lib/pause-menu.js');
@@ -9,6 +9,7 @@ const {
   faintTeamToEndRun,
   crashToEndRun,
   openRunReview,
+  skipEndRunIntro,
   pressEndRunButton,
   giveMoraleCopies,
   readSavedMorale,
@@ -29,6 +30,7 @@ module.exports = {
       const savedBefore = await readSavedMorale(page, uids);
       await endTheRun(page);
       const savedAfter = await readSavedMorale(page, uids);
+      await skipEndRunIntro(page);
       await openRunReview(page);
       const checks = [await checkShownMorale(page, savedBefore, savedAfter)];
       await tapKey(page, 'e');

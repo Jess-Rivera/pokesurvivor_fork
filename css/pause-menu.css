@@ -355,7 +355,37 @@ body.er-open .hud-overlay {
 .pm-stats-value {
   color: #b9cbf0;
 }
-/* the Cards Taken box (#83): the card's name left, "xN" right, rows at least 26 px; a long name wraps to a second
+/* ---------- pause.pokemonMorale (#236, Run Review only): the title (30), a divider, a Before and After head in the
+   title yellow, two rows (14 on 26 px); all Michroma. The After colours are set inline by pause-pokemon.js ---------- */
+.pm-morale {
+  width: 250px;
+  height: 150px;
+  padding: 14px;
+  font-family: 'HudModule', 'Michroma', sans-serif;
+  font-size: 14px;
+  line-height: 26px;
+}
+.pm-morale-title {
+  font-size: 30px;
+  line-height: 30px;
+  white-space: nowrap;
+}
+.pm-morale-row {
+  display: flex;
+  white-space: nowrap;
+}
+.pm-morale-head {
+  color: var(--color-yellow-base);
+}
+.pm-morale-label {
+  flex: 1;
+}
+.pm-morale-value {
+  width: 54px;
+  margin-left: 12px;
+  text-align: right;
+}
+: the card's name left, "xN" right, rows at least 26 px; a long name wraps to a second
    line instead of squeezing (Jess, 2026-11-12) */
 .pm-card-row {
   display: flex;
@@ -455,7 +485,10 @@ body.er-open .hud-overlay {
   flex-direction: column;
 }
 
-/* ---------- the End Run screen (#103, js/ui/end-run.js; PAUSE-MENU section 7): the pause menu's stage and buttons ---------- */
+/* ---------- the End Run screen (#103, js/ui/end-run.js; PAUSE-MENU section 7; library look #236, mockups/end-run) ----------
+ * Full grey.ink over the run, the title centred top to bottom (1080 - 100) / 2 = 490 px, the button row 180 px under
+ * its top. .er-intro is on while the intro plays: its times come from end-run.js INTRO as --er-* variables, and each
+ * step holds its first frame until its delay (fill both). Without .er-intro every step shows at its end. */
 .end-run {
   position: fixed;
   inset: 0;
@@ -469,13 +502,55 @@ body.er-open .hud-overlay {
 .er-dim {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  animation: er-fade 0.2s linear;
+  background: var(--color-grey-ink);
 }
-.er-stage {
-  animation: er-fade 0.2s linear;
+.er-shake {
+  position: absolute;
+  inset: 0;
 }
-@keyframes er-fade {
+.er-title {
+  position: absolute;
+  left: 0;
+  top: 490px;
+  width: 1920px;
+  text-align: center;
+  font-family: 'HudModule', 'Michroma', sans-serif;
+  font-size: 88px;
+  line-height: 100px;
+  color: var(--color-red-base);
+  text-shadow: 0 4px 0 var(--color-grey-ink);
+  white-space: nowrap;
+}
+.er-buttons {
+  position: absolute;
+  left: 0;
+  top: 670px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+}
+.er-button {
+  flex: none;
+}
+.end-run.er-intro .er-dim {
+  animation: er-dim var(--er-dim-ms) linear both;
+}
+/* the slam: the flight out of the tube, then the landing on the glass (the landing holds no first frame, so the
+   flight's end shows until the impact) */
+.end-run.er-intro .er-title {
+  animation:
+    er-flight var(--er-flight-ms) cubic-bezier(0.6, 0, 1, 1) var(--er-slam-at) both,
+    er-landing var(--er-landing-ms) linear var(--er-impact-at) forwards;
+}
+.end-run.er-intro .er-shake {
+  animation: er-shake var(--er-shake-ms) linear var(--er-impact-at) both;
+}
+/* a button waits as the CRT's dot until its animation list (set inline by end-run.js) starts */
+.end-run.er-intro .er-button {
+  transform: scale(0.02, 0.01);
+}
+@keyframes er-dim {
   from {
     opacity: 0;
   }
@@ -483,136 +558,221 @@ body.er-open .hud-overlay {
     opacity: 1;
   }
 }
-/* the title: Michroma in the pause menu's red cap colour (Jess, 2026-11-12) */
-.er-title {
-  position: absolute;
-  left: 0;
-  top: 300px;
-  width: 1920px;
-  text-align: center;
-  font-family: 'HudModule', 'Michroma', sans-serif;
-  font-size: 88px;
-  line-height: 100px;
-  color: #c8141c;
-  text-shadow:
-    0 4px 0 #101010,
-    0 0 18px rgba(0, 0, 0, 0.8);
-  white-space: nowrap;
+@keyframes er-flight {
+  from {
+    opacity: 0;
+    transform: scale(0.05);
+    filter: blur(8px) brightness(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(var(--er-overshoot));
+    filter: blur(0) brightness(2.5); /* the impact on the glass */
+  }
 }
-.er-buttons {
-  position: absolute;
-  left: 0;
-  top: 480px;
-  width: 1920px;
-  display: flex;
-  justify-content: center;
-  gap: 60px;
+@keyframes er-landing {
+  0% {
+    opacity: 1;
+    transform: scale(var(--er-overshoot));
+    filter: blur(0) brightness(2.5);
+    animation-timing-function: ease-out;
+  }
+  25% {
+    transform: scale(1.08, 0.9);
+    filter: brightness(1.6);
+  }
+  58% {
+    transform: scale(0.98, 1.03);
+    filter: brightness(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+}
+@keyframes er-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-14px, 8px);
+  }
+  30% {
+    transform: translate(12px, -10px);
+  }
+  45% {
+    transform: translate(-9px, 6px);
+  }
+  60% {
+    transform: translate(6px, -4px);
+  }
+  80% {
+    transform: translate(-3px, 2px);
+  }
+}
+/* a CRT that fails to turn on: the dot opens to a line, flickers, and collapses back out */
+@keyframes er-crt-fail {
+  0% {
+    opacity: 1;
+    transform: scale(0.02, 0.01);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.02, 0.01);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.02, 0.08);
+  }
+  70% {
+    opacity: 0.3;
+    transform: scale(1, 0.04);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(0.9, 0.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2, 0.01);
+  }
 }
 
-/* ---------- the EV screen (#104, js/ui/ev-screen.js; PAUSE-MENU section 7): End Run's stage and dim ---------- */
+/* ---------- the EV screen (#104, js/ui/ev-screen.js; PAUSE-MENU section 7; library look #236, mockups/ev-screen) ----------
+ * The board's EV_SCREEN (the Columns pick) and end.evCell's Bar look: a label panel 330 px wide, then one panel.clean
+ * column per team slot (190 px cells, 12 px pad), 12 px apart, from 140 px down; a 170 px head over six 64 px rows. */
 .ev-screen {
   position: fixed;
   inset: 0;
   z-index: 15; /* as End Run: above the HUD overlay (5), below every screen, the shared ask dialog included (.scr is 20) */
   user-select: none;
+  font-family: 'HudModule', 'Michroma', sans-serif;
+  color: var(--color-grey-white);
   --pm-scale: 1;
 }
 .ev-screen.ev-hidden {
   display: none;
 }
-.ev-panel {
+.ev-backdrop {
   position: absolute;
-  left: 200px;
-  top: 150px;
-  width: 1520px;
-  box-sizing: border-box;
-  padding: 24px 40px 32px; /* its look is .panel-flat (panel.flat), as the other windows */
+  inset: 0;
+  background: var(--color-grey-ink);
 }
-.ev-head,
-.ev-row {
+.ev-columns {
+  position: absolute;
+  left: 0;
+  top: 140px;
+  width: 1920px;
   display: flex;
-  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ev-column {
+  flex: none;
+  height: 578px; /* 170 + 6 x 64 + 2 x 12 */
+  padding: 12px;
+}
+.ev-label-column {
+  width: 330px;
+}
+.ev-slot-column {
+  width: 214px; /* a 190 px cell and the pad */
 }
 .ev-head {
   height: 170px;
-  align-items: flex-start;
-}
-.ev-row {
-  height: 64px;
-  border-top: 1px solid #303030;
-}
-.ev-label-column {
-  width: 300px;
-  flex: none;
-  box-sizing: border-box;
-  padding-right: 24px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.ev-column-head,
-.ev-cell {
-  width: 190px;
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.ev-column-head {
   flex-direction: column;
+  align-items: center;
   gap: 12px;
-}
-.ev-circle {
-  position: relative;
-}
-.ev-empty {
-  box-shadow: inset 0 0 0 4px #495151; /* an empty slot: the circle's ring in slate */
 }
 .ev-total {
   font-size: 18px;
   line-height: 18px;
-  color: #e7e7e7;
 }
-.ev-stat-name,
-.ev-left,
-.ev-now,
-.ev-add {
+.ev-total-bar {
+  margin-top: -6px; /* end.evCell's 6 px from its number */
+}
+.ev-row {
+  height: 64px;
+  display: flex;
+  align-items: center;
+}
+.ev-label-column .ev-row {
+  justify-content: space-between;
   font-size: 24px;
   line-height: 24px;
 }
 .ev-left {
-  color: #e7e7e7;
+  color: var(--color-teal-base);
 }
-.ev-now {
-  min-width: 48px;
-  text-align: right;
-  color: #ffffff;
+/* end.evCell, the Bar look: "- N +N +" with a bar to 252 under the numbers */
+.ev-cell {
+  width: 190px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 22px;
+  line-height: 22px;
+}
+.ev-numbers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.ev-number-line {
+  display: flex;
 }
 .ev-add {
-  min-width: 52px;
+  min-width: 50px;
   margin-left: 6px;
-  color: #ffd23f; /* the hex's yellow: what this screen adds */
+  color: var(--color-yellow-base); /* what this screen adds */
 }
 .ev-step {
-  width: 32px;
-  height: 32px;
-  margin: 0 6px;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
   padding: 0;
-  font-size: 24px;
-  line-height: 24px;
-  color: #ffffff;
-  background: #181818;
-  border: 2px solid #e7e7e7;
-  box-shadow: 0 0 0 2px #101010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 20px;
+  color: var(--color-grey-white);
+  background: var(--color-grey-panel);
+  border: 1px solid var(--color-grey-slate);
   cursor: pointer;
 }
 .ev-step:hover:not(:disabled) {
-  border-color: #38d030; /* the menu's focus green */
+  border-color: var(--color-green-base);
 }
 .ev-step:disabled {
-  color: #495151;
-  border-color: #495151;
+  color: var(--color-grey-mid);
   cursor: default;
+}
+.ev-bar {
+  position: relative;
+  width: 104px;
+  height: 6px;
+  background: var(--color-grey-slate);
+}
+.ev-bar-now,
+.ev-bar-add {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.ev-bar-now {
+  left: 0;
+  background: var(--color-grey-white);
+}
+.ev-bar-add {
+  background: var(--color-yellow-base);
 }
 .ev-buttons {
   position: absolute;
@@ -621,5 +781,5 @@ body.er-open .hud-overlay {
   width: 1920px;
   display: flex;
   justify-content: center;
-  gap: 40px;
+  gap: 60px;
 }

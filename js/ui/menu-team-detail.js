@@ -621,5 +621,17 @@ G.MenuTeamDetail = (() => {
   /** The popup's cursor stops. */
   const movesItems = (species) => [...learnsetOf(species).map((id) => MOVE_ROW + id), 'moves-close'];
 
-  return { ready: true, Detail, MovesPopup, movesItems, ShortPanel, SHORT_PANEL, PausePanel, PAUSE_PANEL, Stats, HEX };
+  return {
+    ready: true,
+    Detail,
+    MovesPopup,
+    movesItems,
+    ShortPanel,
+    SHORT_PANEL,
+    PausePanel,
+    PAUSE_PANEL,
+    Stats,
+    HEX,
+    wholePercent, // #236: Run Review's Morale panel shows fatigue the same way
+  };
 })();
