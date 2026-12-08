@@ -529,3 +529,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Changes from the plan: the smokes open the Main Menu first, because the sign-in name field takes the keys 50 ms after boot. `gyms-only-harness.js` no longer draws the goals screen in its stub DOM. The kit got `sidewaysOf`. The styles are in `css/bw-shop.css`. The category ids are English (`collection`, `survival`, `combat`, `other`).
 - Feel test fixes: the medal canvas stretched to 110 px, the card text left the card, 32 px before the scroll bar, and a smaller gap before the hint box. Jess passed the feel test.
 - Watch: `run-review/run-review-look` failed one time in the full run and passed alone (load). `[data-rebind]` in `G.Lib.MenuCursor.refusalId` has no user now.
+
+## 2026-12-08 (Claude Code, home), #243 + #244 slice opening and tests
+- Opened #243 + #244 on feature/243-244-bond-pink-hud-tokens. The bond pink and the wayfinder colors exist as tokens.
+- Decision 2026-12-08-244-camera-test-layer-line: if an item moves with the camera, the world renderer draws it. If not, the Preact overlay draws it.
+- Jess: #243 changes only the bond parts. The rescue arrow uses the Grass ramp. No mockup. Silver waits for #216.
+- Filed #256 (PixiJS for the in-run world, deferred) and #257 (the screen-fixed canvas parts to the overlay).
+- Tests are red: `pause-detail/bond-pink-token` and `hud/wayfinders/tokens`. check.js passed. Next: the build plan.

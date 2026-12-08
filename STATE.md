@@ -1,19 +1,22 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-08, session end (Claude Code, home). Branch: feature/239-240-settings-goals-library (off feature/126-ui-work-2).
+Last updated: 2026-12-08, session end (Claude Code, home). Branch: feature/243-244-bond-pink-hud-tokens (off feature/126-ui-work-2).
 
 ## START HERE
-The slice #239 + #240 is built, and Jess passed the feel test. Both issues are closed (commit 5d91568f).
-1. Jess pushes, then merges the slice into feature/126-ui-work-2 (the commands are in chat, 2026-12-08).
-2. The next slices on feature/126-ui-work-2 are in TODO.md "Next": #243 + #244, then the merge into main.
-3. #254 (missions rework) and #255 (the Profile tab in the cloud phase) wait. #253 is ready.
+The slice #243 + #244 is open. The issues hold the goal, the scope and the done-condition. The tests are written and red.
+1. Write the build plan in docs/AI Outputs/Issue-243-244/ (no code). Jess reads it before the build.
+2. Red tests: `pause-detail/bond-pink-token` (11 copies of the bond pink in 6 files) and `hud/wayfinders/tokens`
+   (no `G.HUD.WAYFINDER_STYLE`, and hex values in the wayfinder section of `js/ui/hud.js`).
+3. The plan names the exposure of `G.HUD.WAYFINDER_STYLE`. The test reads it. The plan MAY change that shape.
+4. After the build: one GPU frame-rate run at high density, then Jess feel-tests the Grass rescue arrow.
+- Decision 2026-12-08-244-camera-test-layer-line sets the layer line. #256 (PixiJS) and #257 (overlay parts) are new.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
-- Link #238 to #249, #251 and #252 as sub-issues of #126 (the hook blocks `gh api` writes). The commands are in chat
-  (2026-12-08) and in the 2026-12-07 DEVLOG entry.
+- Link #238 to #249, #251 and #252 as sub-issues of #126 (the hook blocks `gh api` writes). The commands are in the
+  2026-12-07 DEVLOG entry.
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
