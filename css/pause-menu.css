@@ -282,11 +282,12 @@ body.er-open .hud-overlay {
   margin-bottom: 8px;
 }
 .pm-move-group.is-bonded {
-  border: 2px solid #ff8ad8;
+  border: 2px solid var(--color-pink-base);
   padding: 4px;
 }
 .pm-bond-caption {
   margin: 2px 0 6px 4px;
+  color: var(--color-pink-base);
 }
 .pm-move {
   display: flex;

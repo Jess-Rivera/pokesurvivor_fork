@@ -1716,14 +1716,18 @@ a.plink:hover {
 }
 /* Bond (the legendaries' reward): pink */
 .bond-title {
-  color: #ff8ad8;
+  color: var(--color-pink-base);
 }
 .card.bond {
-  border-color: #ff8ad8;
-  background: linear-gradient(90deg, rgba(255, 138, 216, 0.18), rgba(255, 138, 216, 0.04));
+  border-color: var(--color-pink-base);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-pink-base) 18%, transparent),
+    color-mix(in srgb, var(--color-pink-base) 4%, transparent)
+  );
 }
 .card.bond .nm {
-  color: #ff8ad8;
+  color: var(--color-pink-base);
 }
 @media (max-height: 520px) {
   #scr-bond .bond-hint {
