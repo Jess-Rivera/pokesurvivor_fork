@@ -1,5 +1,5 @@
 ---
-title: "#238 Level-up card colors: family ramps, the Vitamins gradient and the stat step (Jess)"
+title: "#238 Level-up card colors: family ramps, the Vitamins dither and the stat step (Jess)"
 date: 2026-12-08
 issues: [238, 126]
 area: ui
@@ -18,7 +18,7 @@ canonical: "this file."
 | Payload | `color.baseRed.*` |
 
 - A Type Damage card is in the General family, but it MUST use the color of its type (`color.type.*`).
-- The Pick a Vitamin card uses a gradient of three colors. Each color is the stat color (`color.stat.*`) of one of the three stats that the card offers.
+- The Pick a Vitamin card uses an ordered dither of three colors (Jess 2026-12-08: not a smooth gradient). The dither uses 2 px pixels and a 4 x 4 Bayer pattern. The middle 70% of the way between two colors dithers, and the remainder is solid. Each color is the stat color (`color.stat.*`) of one of the three stats that the card offers.
 - On the Vitamins step, each stat row uses its stat color (`color.stat.hp.*`, `color.stat.speed.*`, and so on). Its icon is the pokesprite item sprite (`medicine.hp-up`, `medicine.zinc`, and so on). Its background MUST use the `.dark` tone, so that the sprite shows clearly.
 - This ruling replaces the open question about one orange for Payload and Protein. Payload is red, and Protein takes the Attack stat color.
 

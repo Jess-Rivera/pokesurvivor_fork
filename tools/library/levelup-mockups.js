@@ -46,7 +46,7 @@ const familyCard = (family, name, icon, desc, type) => ({
   desc,
   type,
 });
-// Pick a Vitamin: the three offered stats' colours in one gradient (the well and the chip)
+// Pick a Vitamin: the three offered stats' colours in one dither (the well and the chip)
 const pickVitaminCard = (stats, name, desc) => ({
   chip: 'Vitamins',
   gradient: stats.map((stat) => LEVEL_VITAMIN_STATS[stat].tones),
@@ -129,10 +129,58 @@ const LEVEL_TEXT = {
 const levelLine = (state) => (state.back ? LEVEL_TEXT.vitaminLine : LEVEL_TEXT.line);
 
 // ---------- shared pieces ----------
-/** Pick a Vitamin's three stat colours of one tone, round the well: one colour from each of three corners. */
-const levelTricorn = (card, part) =>
-  `conic-gradient(${card.gradient.map((tones, index) => `${tones[part]} ${index * 120}deg`).join(', ')}, ` +
-  `${card.gradient[0][part]} 360deg)`;
+// Pick a Vitamin's three stat colours as an ordered dither (Jess 2026-12-08: a dither, not a smooth gradient, fits the
+// pixel look): each art pixel takes one of two neighbouring colours, by its place between them against a 4 x 4 Bayer
+// threshold. The well dithers round its centre (one colour from each of three corners), the chip left to right.
+const LEVEL_DITHER = {
+  wellPixel: 2, // px per art pixel in the well (Jess 2026-12-08: 2 px, the grid of chip.two)
+  // the share of the way between two colours that dithers (Jess 2026-12-08: a little less spread); the rest is
+  // solid, half next to each colour, so each colour keeps a solid wedge and its neighbours never meet in it
+  blend: 0.7,
+  bayer: [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ],
+};
+/** One art pixel's colour: where it sits along the colours (0 to 1), against its Bayer threshold. round: the colours
+ *  close into a ring (the last runs back into the first). */
+function ditherColour(colours, position, x, y, round) {
+  const spans = round ? colours.length : colours.length - 1,
+    along = Math.min(position * spans, spans - 1e-9),
+    index = Math.floor(along),
+    solid = (1 - LEVEL_DITHER.blend) / 2,
+    mix = Math.min(1, Math.max(0, (along - index - solid) / LEVEL_DITHER.blend)),
+    threshold = (LEVEL_DITHER.bayer[y % 4][x % 4] + 0.5) / 16;
+  return mix > threshold ? colours[(index + 1) % colours.length] : colours[index];
+}
+/** A dithered image as a data URL, one canvas pixel per art pixel; positionOf(x, y) gives each pixel's place. */
+function ditherImage(width, height, colours, positionOf, round) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      context.fillStyle = ditherColour(colours, positionOf(x, y), x, y, round);
+      context.fillRect(x, y, 1, 1);
+    }
+  return canvas.toDataURL();
+}
+/** The well's dither: clockwise from the top, as one colour from each of three corners. */
+function levelWellDither(card, size) {
+  const pixels = Math.round(size / LEVEL_DITHER.wellPixel),
+    middle = (pixels - 1) / 2,
+    turn = (x, y) => (Math.atan2(x - middle, middle - y) / (2 * Math.PI) + 1) % 1;
+  return ditherImage(
+    pixels,
+    pixels,
+    card.gradient.map((tones) => tones.base),
+    turn,
+    true
+  );
+}
 const LEVEL_SPRITE_SHARE = 0.85; // an item sprite's share of its well, in whole multiples of its 32 px cell
 /** The card's picture: its round well and, on an upgrade card, the upgrade badge at the well's top right. */
 function levelWell(card, size) {
@@ -164,27 +212,37 @@ function levelWellFace(card, size) {
       offset = (size - 32 * scale) / 2;
     return well(card.tones.dark, `<div style="${place(offset, offset)}">${itemIcon(scale, card.sprite)}</div>`);
   }
-  const inset = Math.round(size * LEVEL_ICON_INSET);
+  const inset = Math.round(size * LEVEL_ICON_INSET),
+    ring = 2, // the well's ink ring, which the dither stays inside
+    dither = card.gradient
+      ? `<div style="position:absolute;inset:${px(ring)};border-radius:50%;image-rendering:pixelated;
+        background:url('${levelWellDither(card, size)}') 0 0 / 100% 100%"></div>`
+      : '';
   return well(
-    card.gradient ? levelTricorn(card, 'base') : card.tones.base,
-    `<img src="${LEVEL_ICONS}${card.icon}" alt="" style="left:${px(inset)};top:${px(inset)};
+    card.gradient ? card.gradient[0].base : card.tones.base,
+    `${dither}<img src="${LEVEL_ICONS}${card.icon}" alt="" style="left:${px(inset)};top:${px(inset)};
       width:${px(size - 2 * inset)};height:${px(size - 2 * inset)}" />`
   );
 }
-/** The family chip (chip.one by default); Pick a Vitamin's chip runs its three stat colours left to right. */
+/** The family chip (chip.one by default); Pick a Vitamin's chip dithers its three stat colours left to right on the
+ *  chip's own art pixels (the fill in the bases, the rim in the darks). */
 function levelChip(card, scale = 'one', width = LEVEL_CHIP_WIDTH) {
   const chip = { label: card.chip.toUpperCase(), width, scale, glow: false };
   if (!card.gradient) return chipHtml({ ...chip, fill: { value: card.tones.base }, shade: { value: card.tones.dark } });
   const artWidth = width / CHIP_SCALES[scale].artPixel,
-    gradientId = (part) => `level-vitamins-${scale}-${part}`,
-    gradient = (
-      part
-    ) => `<linearGradient id="${gradientId(part)}" gradientUnits="userSpaceOnUse" x1="0" x2="${artWidth}"
-      y1="0" y2="0">${card.gradient
-        .map((tones, index) => `<stop offset="${index / (card.gradient.length - 1)}" stop-color="${tones[part]}" />`)
-        .join('')}</linearGradient>`;
-  return `<svg width="0" height="0" style="position:absolute"><defs>${gradient('base')}${gradient('dark')}</defs></svg>
-    ${chipHtml({ ...chip, fill: { value: `url(#${gradientId('base')})` }, shade: { value: `url(#${gradientId('dark')})` } })}`;
+    rows = CHIP_SCALES[scale].rows,
+    patternId = (part) => `level-vitamins-${scale}-${part}`,
+    pattern = (part) => `<pattern id="${patternId(part)}" patternUnits="userSpaceOnUse" width="${artWidth}"
+      height="${rows}"><image href="${ditherImage(
+        artWidth,
+        rows,
+        card.gradient.map((tones) => tones[part]),
+        (x) => x / (artWidth - 1),
+        false
+      )}" width="${artWidth}" height="${rows}" preserveAspectRatio="none" style="image-rendering:pixelated" />
+      </pattern>`;
+  return `<svg width="0" height="0" style="position:absolute"><defs>${pattern('base')}${pattern('dark')}</defs></svg>
+    ${chipHtml({ ...chip, fill: { value: `url(#${patternId('base')})` }, shade: { value: `url(#${patternId('dark')})` } })}`;
 }
 /** Reroll (with its count) or, on the Vitamins step, Back: the button's label, intent and key. */
 const levelButton = (state) =>
