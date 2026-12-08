@@ -131,6 +131,7 @@
     <link rel="stylesheet" href="css/bw-catch.css" />
     <link rel="stylesheet" href="css/bw-shop.css" />
     <link rel="stylesheet" href="css/bw-run-shops.css" />
+    <link rel="stylesheet" href="css/bw-level-up.css" />
     <link rel="stylesheet" href="css/hud-overlay.css" />
     <link rel="stylesheet" href="css/pause-menu.css" />
     <link rel="stylesheet" href="css/team-menu.css" />
@@ -663,17 +664,9 @@
     </section>
 
     <!-- ====== During the run ====== -->
-    <section id="scr-levelup" class="scr dim hidden">
-      <div class="box center">
-        <h2>Level <span id="lvl-num">2</span>!</h2>
-        <p id="lvl-sub" class="sub">Choose a reward · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
-        <div id="cards" class="cards"></div>
-        <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top: 10px">
-          Reroll (<span id="lvl-rr-n">1</span>)<span id="lvl-reroll-key"></span>
-        </button>
-        <p id="lvl-wait" class="note hidden"></p>
-      </div>
-    </section>
+    <!-- #238: the level-up cards (js/ui/level-up-screen.js, G.LevelUpScreen, draws inside it from
+         js/ui/run-shop-kit.js; css/bw-level-up.css) -->
+    <section id="scr-levelup" class="scr dim hidden"></section>
 
     <section id="scr-bond" class="scr dim hidden">
       <div class="box center">
@@ -962,6 +955,7 @@
     <script defer src="js/ui/run-ui.js"></script>
     <script defer src="js/ui/run-shop-kit.js"></script>
     <script defer src="js/ui/shop-ui.js"></script>
+    <script defer src="js/ui/level-up-screen.js"></script>
     <script defer src="js/ui/catch-ui.js"></script>
     <script defer src="js/ui/keep-sell-ui.js"></script>
     <script defer src="js/ui/social-ui.js"></script>

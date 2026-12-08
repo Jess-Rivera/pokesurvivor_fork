@@ -73,7 +73,7 @@ module.exports = {
     );
     // pick the first card; a Vitamins card asks for a stat on the same screen, so pick again until it closes
     while (await page.evaluate(() => G.UI.isOpen('scr-levelup')))
-      await page.evaluate(() => document.querySelector('#cards .card').click());
+      await page.evaluate(() => document.querySelector('#scr-levelup [data-cursor-id="card-0"]').click());
     const pickedAt = Date.now();
     const resumed = await pollUntil(
       page,

@@ -135,8 +135,8 @@ function toastLookSection() {
       <dt>Pieces</dt><dd>${nameButton('panel.clean')}<span>with the edge passed in the tone's colour, and today's
         ${look.outline} px ink ring outside it</span></dd>
       ${cleanColour('Body', 'color.grey.panel', CLEAN_PANEL.body)}
-      ${cleanColour('Edge, news', 'color.teal.base', TOAST_TONES.news)}
-      ${cleanColour('Edge, bad news', 'color.red.base', TOAST_TONES.bad)}
+      ${cleanColour('Edge, news', 'color.baseTeal.base', TOAST_TONES.news)}
+      ${cleanColour('Edge, bad news', 'color.baseRed.base', TOAST_TONES.bad)}
       ${cleanColour('Text', 'color.grey.white', greyTone('white'))}
       ${cleanColour('Ring', 'color.grey.ink', greyTone('ink'))}
       <dt>Font</dt><dd>${nameButton('font.michroma')}<span>the title at ${look.titleSize} on ${look.titleLine} in the

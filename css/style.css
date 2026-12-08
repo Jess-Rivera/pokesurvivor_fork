@@ -1572,10 +1572,6 @@ input[type='range']::-moz-range-thumb {
   opacity: 1;
   border-color: var(--gold);
 }
-#lvl-wait {
-  color: var(--gold);
-  font-size: 15px;
-}
 
 @media (max-width: 760px) {
   .lobby-members {
@@ -2114,7 +2110,6 @@ a.btn {
   #scr-result,
   #scr-starters,
   #scr-nick,
-  #scr-levelup,
   #scr-pause,
   #scr-over,
   #scr-item,

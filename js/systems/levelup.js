@@ -9,8 +9,18 @@ G.LevelUp = (() => {
   // ---- slice 5b: team-wide cards on the new move path (build plan section 3; Parts C to G plan section 2E) ----
   // Weights and steps are slice 6 placeholders.
   const TEAM_W = { General: 8, Space: 10, Delivery: 8, Payload: 12 };
-  const TEAM_COLOR = { General: '#5fcb6a', Space: '#6ea4ff', Delivery: '#4dd6c8', Payload: '#ff8a4d' };
+  // each family's colour ramp, as a token name (decision 2026-12-08-238-level-up-card-colors); a Type card takes its
+  // type's ramp instead. The level-up screen (js/ui/level-up-screen.js) reads the tones from G.Tokens.
+  const FAMILY_RAMP = Object.freeze({
+    General: 'color.type.normal',
+    Space: 'color.blue',
+    Delivery: 'color.green',
+    Payload: 'color.red',
+  });
   const VIT_PICK = 3;
+  // a reroll's draw: a card on screen before the reroll weighs this many times less than a new card (Jess 2026-12-08,
+  // #238; BALANCE.md "Level-up reroll"), so a reroll mostly deals new cards and still fills its hand from a small pool
+  const REROLL_SHOWN_WEIGHT_DIVISOR = 6;
   const r1 = (v) => String(Math.round(v * 10) / 10);
   /** Every routed move the team knows, once per id, with its folded def (one team store, so any holder gives the same copy). */
   function teamMoves(roster) {
@@ -59,9 +69,7 @@ G.LevelUp = (() => {
           type: 'team',
           key: 'team:' + c.id,
           team: c.id,
-          icon: null,
-          ico: TC.stepText(c),
-          color: TEAM_COLOR[c.family] || '#9fb1c9',
+          ramp: FAMILY_RAMP[c.family],
           tag: c.family,
           title: c.label + ' ' + TC.stepText(c),
           apply: () => TC.add(s, c.id),
@@ -75,7 +83,7 @@ G.LevelUp = (() => {
       if (c.cap && TC.stacks(s, c.id) >= c.cap) continue;
       const takers = moves.filter((x) => TC.usable(c, x.def));
       if (!takers.length) continue;
-      add(c.family, mk(c, { desc: cardHint(c, s) + 'Team-wide. Works on: ' + namesOf(takers) }));
+      add(c.family, mk(c, { desc: cardHint(c, s).trim(), note: namesOf(takers) }));
     }
     // --- General: ONE random Type card per offer (it shares All Damage Up's pool) ---
     const types = TC.TYPES.map((t) => TC.cardOf('type:' + t))
@@ -86,8 +94,9 @@ G.LevelUp = (() => {
       add(
         'General',
         mk(c, {
-          color: (G.U.TYPE_COLOR && G.U.TYPE_COLOR[c.type]) || '#9fb1c9',
-          desc: cardHint(c, s) + 'Team-wide. Works on: ' + namesOf(takers),
+          ramp: 'color.type.' + c.type,
+          desc: cardHint(c, s).trim(),
+          note: namesOf(takers),
         })
       );
     }
@@ -100,12 +109,7 @@ G.LevelUp = (() => {
       add(
         'General',
         mk(gc, {
-          desc:
-            'Team-wide. Stat stage Gate ' +
-            r1(g0) +
-            ' s to ' +
-            r1(g1) +
-            ' s: stat changes your team causes climb sooner',
+          desc: 'Stat stage Gate ' + r1(g0) + ' s to ' + r1(g1) + ' s: stat changes your team causes climb sooner',
         })
       );
       const d0 = TC.durOf(pl),
@@ -113,12 +117,7 @@ G.LevelUp = (() => {
       add(
         'General',
         mk(dc, {
-          desc:
-            'Team-wide. Stat stage Duration ' +
-            r1(d0) +
-            ' s to ' +
-            r1(d1) +
-            ' s: stat changes your team causes last longer',
+          desc: 'Stat stage Duration ' + r1(d0) + ' s to ' + r1(d1) + ' s: stat changes your team causes last longer',
         })
       );
     }
@@ -147,12 +146,11 @@ G.LevelUp = (() => {
         const card = mk(c, {
           type: 'vitamins',
           choice: null,
-          desc: 'Team-wide. Choose one: ' + opts.map((st) => st.label + ' (' + st.stat + ')').join(', '),
+          desc: 'Choose one: ' + opts.map((st) => st.label + ' (' + st.stat + ')').join(', '),
           options: opts.map((st) => ({
             id: st.id,
             label: st.label,
             stat: st.stat,
-            color: st.color,
             now: TC.vit(s, st.id),
             next: TC.vit(s, st.id) + c.step,
           })),
@@ -183,17 +181,22 @@ G.LevelUp = (() => {
   /**
    * Returns up to `n` different cards (an empty list when nothing is left to offer).
    * @param roster  the team (every member's moves count as targets); defaults to just `pl`
+   * @param shownKeys  a reroll: the keys of the cards on screen, each drawn REROLL_SHOWN_WEIGHT_DIVISOR times less
+   *                   often; a family's own weight shrinks by the same share of its cards' weight
    */
-  function offer(pl, n = 3, roster = [pl]) {
+  function offer(pl, n = 3, roster = [pl], shownKeys = []) {
     const fam = teamFamilies(pl, roster),
-      W = TEAM_W;
+      W = TEAM_W,
+      cardWeight = (card) => (shownKeys.includes(card.key) ? card.w / REROLL_SHOWN_WEIGHT_DIVISOR : card.w),
+      sumOf = (cards, weightOf) => cards.reduce((sum, card) => sum + weightOf(card), 0),
+      familyWeight = (name) => (W[name] || 1) * (sumOf(fam[name], cardWeight) / sumOf(fam[name], (card) => card.w));
     const picked = [];
     while (picked.length < n) {
       const names = Object.keys(fam).filter((k) => fam[k].length);
       if (!names.length) break;
-      const k = names[rollIndex(names.map((x) => W[x] || 1))];
+      const k = names[rollIndex(names.map(familyWeight))];
       const cards = fam[k];
-      picked.push(cards.splice(rollIndex(cards.map((c) => c.w)), 1)[0]);
+      picked.push(cards.splice(rollIndex(cards.map(cardWeight)), 1)[0]);
     }
     if (G.Log.on) {
       G.Log.offer(pl.level, picked, pl.rerolls || 0);
@@ -208,5 +211,5 @@ G.LevelUp = (() => {
     return picked;
   }
 
-  return { offer, teamFamilies, teamBuff: (id) => G.MoveInfo.isBuff(id), TEAM_W };
+  return { offer, teamFamilies, teamBuff: (id) => G.MoveInfo.isBuff(id), TEAM_W, REROLL_SHOWN_WEIGHT_DIVISOR };
 })();

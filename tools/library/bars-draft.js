@@ -10,7 +10,15 @@
 // unchanged (its white is grey.white). A board copy: nothing here reads the game.
 // BAR_LIFE is today's life bar (its size and track inset, and the Current tab of run.hud.playerActive.bar mounts the
 // game's own); the Unified bar.life (LIFE_BAR below) keeps its background and takes that bar's HP tab and track.
-const BAR_LIFE = { artPixel: 2, artWidth: 231, artRows: 12, labelLeft: 4, labelPixels: 24, trackRightInset: 3, labelTop: -6 };
+const BAR_LIFE = {
+  artPixel: 2,
+  artWidth: 231,
+  artRows: 12,
+  labelLeft: 4,
+  labelPixels: 24,
+  trackRightInset: 3,
+  labelTop: -6,
+};
 const BAR_COLOURS = {
   outline: greyTone('ink'), // #101010, the same
   body: greyTone('panel'), // #181818, the same
@@ -24,9 +32,13 @@ const BAR_COLOURS = {
 };
 // the HP bands: high is green, middle the canon Electric ramp (as Lv), low is red
 const BAR_BANDS = {
-  high: { fill: unifiedTone(UNIFIED_GREEN, 'base'), shade: unifiedTone(UNIFIED_GREEN, 'dark'), token: 'color.green' },
+  high: {
+    fill: unifiedTone(UNIFIED_GREEN, 'base'),
+    shade: unifiedTone(UNIFIED_GREEN, 'dark'),
+    token: 'color.baseGreen',
+  },
   middle: { fill: '#FAC000', shade: '#A37D00', token: 'color.type.electric' }, // canon Electric base and dark
-  low: { fill: unifiedTone(UNIFIED_RED, 'base'), shade: unifiedTone(UNIFIED_RED, 'dark'), token: 'color.red' },
+  low: { fill: unifiedTone(UNIFIED_RED, 'base'), shade: unifiedTone(UNIFIED_RED, 'dark'), token: 'color.baseRed' },
 };
 const BAR_WAS = {
   high: ['#00fb49', '#008a28'],
@@ -36,9 +48,34 @@ const BAR_WAS = {
 const bandOf = (fraction) => (fraction > 0.5 ? 'high' : fraction >= 0.2 ? 'middle' : 'low');
 // the B2 bar's art, copied from js/ui/lib/primitives/bar/bar.js: [rip row, left offset, right offset from R]
 const BAR_SPANS = {
-  shadow: [[14, 4, 2], [15, 4, 3], [16, 4, 3], [17, 4, 2], [18, 4, 2], [19, 6, 1], [20, 7, 1]],
-  outline: [[10, 2, 0], [11, 1, 1], [12, 1, 2], [13, 0, 2], [14, 0, 1], [15, 1, 1], [16, 2, 0], [17, 3, 0], [18, 4, -1]],
-  checker: [[11, 2, 0], [12, 2, 1], [13, 1, 1], [14, 1, 0], [15, 2, 0], [16, 3, -1]],
+  shadow: [
+    [14, 4, 2],
+    [15, 4, 3],
+    [16, 4, 3],
+    [17, 4, 2],
+    [18, 4, 2],
+    [19, 6, 1],
+    [20, 7, 1],
+  ],
+  outline: [
+    [10, 2, 0],
+    [11, 1, 1],
+    [12, 1, 2],
+    [13, 0, 2],
+    [14, 0, 1],
+    [15, 1, 1],
+    [16, 2, 0],
+    [17, 3, 0],
+    [18, 4, -1],
+  ],
+  checker: [
+    [11, 2, 0],
+    [12, 2, 1],
+    [13, 1, 1],
+    [14, 1, 0],
+    [15, 2, 0],
+    [16, 3, -1],
+  ],
   body: [[17, 4, -1]],
 };
 // bar.life, the HP bar on its own (Jess 2026-11-19): the B2 bar's background as the game draws it today (the outline, the
@@ -92,7 +129,8 @@ const lifeFillStyle = (fraction) => {
   const band = BAR_BANDS[bandOf(fraction)];
   return lifeTrackStyle(0, lifeFillPixels(fraction), expHpStripes(band.fill, band.shade));
 };
-const lifePieceStyle = (left, width) => lifeTrackStyle(left, width, expHpStripes(BAR_COLOURS.piece, BAR_COLOURS.pieceShade));
+const lifePieceStyle = (left, width) =>
+  lifeTrackStyle(left, width, expHpStripes(BAR_COLOURS.piece, BAR_COLOURS.pieceShade));
 /** The whole bar as a string: the shape, the fill, and a held cut piece (from, to as fractions) if given. */
 function lifeBarHtml(fraction, cut, animated) {
   const piece = cut
@@ -244,7 +282,9 @@ function lifeBarSection() {
     </dl></section>`;
 }
 function timerSection() {
-  const tiles = TIMER_SAMPLES.map((sample) => barTile('bar.timer:' + sample.id, sample.title, timerHtml(sample))).join('');
+  const tiles = TIMER_SAMPLES.map((sample) => barTile('bar.timer:' + sample.id, sample.title, timerHtml(sample))).join(
+    ''
+  );
   return `<section class="lib-story" data-draft="bar.timer">
     <h3>${nameButton('bar.timer')} ${draftTag('clean: no change')}</h3>
     <div class="lib-states">${tiles}</div>

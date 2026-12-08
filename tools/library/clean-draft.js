@@ -20,11 +20,35 @@ const cleanColour = (part, token, value) =>
 // bar has a 4 px border in its type's dark on the side that meets the body only (Jess 2026-11-19, up from 2): the
 // contact line is stroked twice as wide and clipped to the bar, so the whole border sits inside it, the step included.
 const DETAIL_PANEL = { width: 635, height: 1028 };
-const DETAIL_TOP_BAR = [[0, 0], [635, 0], [635, 104], [500, 104], [468, 64], [0, 64]];
-const DETAIL_BOTTOM_BAR = [[0, 948], [170, 948], [196, 980], [635, 980], [635, 1028], [0, 1028]];
+const DETAIL_TOP_BAR = [
+  [0, 0],
+  [635, 0],
+  [635, 104],
+  [500, 104],
+  [468, 64],
+  [0, 64],
+];
+const DETAIL_BOTTOM_BAR = [
+  [0, 948],
+  [170, 948],
+  [196, 980],
+  [635, 980],
+  [635, 1028],
+  [0, 1028],
+];
 // the side of each bar that meets the body, from one panel edge to the other
-const DETAIL_TOP_CONTACT = [[635, 104], [500, 104], [468, 64], [0, 64]];
-const DETAIL_BOTTOM_CONTACT = [[0, 948], [170, 948], [196, 980], [635, 980]];
+const DETAIL_TOP_CONTACT = [
+  [635, 104],
+  [500, 104],
+  [468, 64],
+  [0, 64],
+];
+const DETAIL_BOTTOM_CONTACT = [
+  [0, 948],
+  [170, 948],
+  [196, 980],
+  [635, 980],
+];
 const DETAIL_BAR_BORDER = 4;
 const DETAIL_SAMPLE_TYPES = ['water', 'flying']; // Gyarados: a dual type, so both bars show their own colour
 // A board copy of the sample types' ramps (Jess 2026-11-19), from js/ui/lib/tokens/tokens.js TYPE_COLOURS, so the
@@ -37,7 +61,12 @@ const typeBase = (type) => DETAIL_TYPE_RAMPS[type].base;
 const typeDark = (type) => DETAIL_TYPE_RAMPS[type].dark;
 const pointList = (points) => points.map((point) => point.join(',')).join(' ');
 // one bar: its type base, then its dark border on the contact side, kept inside the bar by its own clip
-const detailBar = (id, shape, contact, type) => `<clipPath id="${id}"><polygon points="${pointList(shape)}" /></clipPath>
+const detailBar = (
+  id,
+  shape,
+  contact,
+  type
+) => `<clipPath id="${id}"><polygon points="${pointList(shape)}" /></clipPath>
     <polygon points="${pointList(shape)}" fill="${typeBase(type)}" />
     <polyline points="${pointList(contact)}" fill="none" stroke="${typeDark(type)}"
       stroke-width="${DETAIL_BAR_BORDER * 2}" clip-path="url(#${id})" />`;
@@ -56,10 +85,15 @@ function detailBackground([firstType, secondType = firstType]) {
 const draftTag = (text) => `<span class="lib-dim lib-mono">${esc(text)}</span>`;
 // a Unified ramp's tone by name (light, base, dark), as the button and toggle drafts read them
 const unifiedTone = (ramp, part) => valueOf(ramp.colours.find((colour) => colour[0] === part));
-// the edge colours the board shows: the default, and teal.base (Jess 2026-11-19) as one example of passing another in
+// the edge colours the board shows: the default, and baseTeal.base (Jess 2026-11-19) as one example of passing another in
 const CLEAN_EDGES = [
   { id: 'rest', title: 'At rest: the default edge', token: 'color.grey.slate', edge: CLEAN_PANEL.edge },
-  { id: 'edgeTeal', title: 'An edge passed in: teal.base', token: 'color.teal.base', edge: unifiedTone(UNIFIED_TEAL, 'base') },
+  {
+    id: 'edgeTeal',
+    title: 'An edge passed in: baseTeal.base',
+    token: 'color.baseTeal.base',
+    edge: unifiedTone(UNIFIED_TEAL, 'base'),
+  },
 ];
 function cleanPanelSection() {
   const panelStyle = (edge) =>
@@ -92,7 +126,7 @@ function cleanPanelSection() {
       <dt>Size</dt><dd>${CLEAN_PANEL.width} x ${CLEAN_PANEL.height} px here; any size, the screen sets it</dd>
     </dl></section>`;
 }
-// ---------- panel.shopCard (Jess 2026-11-20): panel.clean with a grey.raised body and a teal.base edge, every
+// ---------- panel.shopCard (Jess 2026-11-20): panel.clean with a grey.raised body and a baseTeal.base edge, every
 // main.shop.* card ----------
 const SHOP_CARD_PANEL = {
   ...CLEAN_PANEL,
@@ -120,7 +154,7 @@ function shopCardPanelSection() {
     <dl class="lib-facts">
       ${cleanColour('Behind', 'color.grey.panel', CLEAN_PANEL.body)}
       ${cleanColour('Body', 'color.grey.raised', SHOP_CARD_PANEL.body)}
-      ${cleanColour('Edge', 'color.teal.base', SHOP_CARD_PANEL.edge)}
+      ${cleanColour('Edge', 'color.baseTeal.base', SHOP_CARD_PANEL.edge)}
       <dt>Shape</dt><dd>panel.clean’s: a ${SHOP_CARD_PANEL.edgeWidth} px edge, square corners, no cut and no bar</dd>
       <dt>Used by</dt><dd>Every card on main.shop.pokeball, main.shop.items and main.shop.tms (card.vertical)</dd>
       <dt>Size</dt><dd>${SHOP_CARD_PANEL.width} x ${SHOP_CARD_PANEL.height} px here (the Pokeballs card); any size</dd>
@@ -223,8 +257,14 @@ function pixelSection() {
       <dt>Art pixel</dt><dd>${PIXEL_PANEL_COPY.artPixel} px at every size; any even width and height</dd>
       <dt>Board copy</dt><dd>Every value above lives in tools/library/clean-draft.js; changing one changes only the
         board</dd>
-      <dt>Used at</dt><dd>${['pause.pokemonDetail.statsBox', 'pause.pokemonDetail.movesBox',
-        'pause.pokemonDetail.heldItem', 'catch.window.pokemon'].map(nameButton).join('')}</dd>
+      <dt>Used at</dt><dd>${[
+        'pause.pokemonDetail.statsBox',
+        'pause.pokemonDetail.movesBox',
+        'pause.pokemonDetail.heldItem',
+        'catch.window.pokemon',
+      ]
+        .map(nameButton)
+        .join('')}</dd>
     </dl></section>`;
 }
 
@@ -259,7 +299,7 @@ const SLANTED_RIMS = {
 const SLANTED_RIM_NAMES = {
   rest: ['grey.white', 'grey.paper', 'grey.mid'],
   fire: ['type.fire.light', 'type.fire.base', 'type.fire.dark'],
-  bond: ['pink.light', 'pink.base', 'pink.dark'],
+  bond: ['basePink.light', 'basePink.base', 'basePink.dark'],
   empty: ['grey.raised', 'grey.panel', 'grey.panel'],
 };
 const SLANTED_STATES = [
@@ -311,8 +351,11 @@ function slantedSvg(state) {
 }
 const rampFacts = (label, rim, note) =>
   `<dt>${esc(label)}</dt><dd>${['light', 'base', 'dark']
-    .map((part, index) => nameButton('color.' + SLANTED_RIM_NAMES[rim][index]) +
-      `<span>${esc(part)} ${esc(SLANTED_RIMS[rim][part])}</span>`)
+    .map(
+      (part, index) =>
+        nameButton('color.' + SLANTED_RIM_NAMES[rim][index]) +
+        `<span>${esc(part)} ${esc(SLANTED_RIMS[rim][part])}</span>`
+    )
     .join('')}${note ? `<span class="lib-dim">${esc(note)}</span>` : ''}</dd>`;
 function slantedSection() {
   const tiles = SLANTED_STATES.map(

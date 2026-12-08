@@ -96,3 +96,39 @@
   }
 }
 /* .chip-status-timer (bar.timer): js/ui/lib/primitives/bar/bar.css */
+
+/* ---------- chip.two (#238): 2 px per art pixel, 16 rows (32 px), Silver 20 with a 2 px ink outline ---------- */
+.chip-two {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  height: 32px;
+}
+.chip-two svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.chip-two-text {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  font-family: 'Silver 10px', monospace;
+  font-size: 20px;
+  line-height: 20px;
+  font-synthesis: none;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-grey-white);
+  text-shadow:
+    2px 0 0 var(--color-grey-ink),
+    -2px 0 0 var(--color-grey-ink),
+    0 2px 0 var(--color-grey-ink),
+    0 -2px 0 var(--color-grey-ink),
+    2px 2px 0 var(--color-grey-ink),
+    -2px 2px 0 var(--color-grey-ink),
+    2px -2px 0 var(--color-grey-ink),
+    -2px -2px 0 var(--color-grey-ink);
+}

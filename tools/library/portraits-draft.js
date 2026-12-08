@@ -6,7 +6,7 @@
 // A face in a circle with a stroke. Four states (Jess 2026-11-19): rest (grey.ink stroke, everywhere: the catch screen
 // and TMs leave their light grey), active (the one out now: its type's canon base, the boss leader circles), selected
 // (what the player has chosen, which stays while the cursor moves on: the pause roster's shown member, TMs' chosen
-// Pokemon; yellow.base, the cursor's colour, plus today's pause shimmer) and fainted (dimmed). The EXP ring is a prop,
+// Pokemon; baseYellow.base, the cursor's colour, plus today's pause shimmer) and fainted (dimmed). The EXP ring is a prop,
 // not a state: a band that fills clockwise. Under the cursor is not a portrait state: cursor.bar shows that. A board
 // copy: nothing here reads the game's portrait.
 const PORTRAIT_ART = '../../assets/pokemon/'; // the board's folder is tools/library/

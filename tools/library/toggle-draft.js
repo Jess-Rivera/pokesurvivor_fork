@@ -3,8 +3,8 @@
 'use strict';
 // ---------- Toggles (Jess 2026-11-18): a possible toggle design, board only ----------
 // toggle.power: the power marks of a real switch, drawn (no font has them, so typed characters would differ per
-// computer). Off is the power-off ring (the O of an I/O switch) in teal.dark; on is the power-on bar (the I) in
-// teal.base, a straight bar with square ends. The flips are the button's CRT turned on its side (Jess 2026-11-18), so
+// computer). Off is the power-off ring (the O of an I/O switch) in baseTeal.dark; on is the power-on bar (the I) in
+// baseTeal.base, a straight bar with square ends. The flips are the button's CRT turned on its side (Jess 2026-11-18), so
 // the line it collapses to is upright: on, the ring collapses sideways into a bright upright line that becomes the bar,
 // a little taller, flickers once and settles; off, the bar opens sideways into the ring, a little wider, flickers once
 // and settles dim. Two states only, off and on
@@ -58,8 +58,8 @@ function togglesPage() {
     </div>
     <dl class="lib-facts">
       ${toggleColour('Behind', 'color.grey.panel', TOGGLE_STAGE)}
-      ${toggleColour('Off mark', 'color.teal.dark', TOGGLE_COLOURS.off)}
-      ${toggleColour('On mark', 'color.teal.base', TOGGLE_COLOURS.on)}
+      ${toggleColour('Off mark', 'color.baseTeal.dark', TOGGLE_COLOURS.off)}
+      ${toggleColour('On mark', 'color.baseTeal.base', TOGGLE_COLOURS.on)}
       ${toggleColour('Label', 'color.grey.white', TOGGLE_COLOURS.label)}
       <dt>Flip on</dt><dd>The CRT on its side, ${TOGGLE_ON_MS} ms: the ring collapses sideways into a bright upright line
         that becomes the bar, a little taller than it ends, flickers once, then settles.</dd>

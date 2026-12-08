@@ -184,7 +184,7 @@ const pauseFacts = () => `<dl class="lib-facts">
       ${nameButton('color.attackStatus')}, the button panel (${nameButton('panel.clean.rest')}: Resume and Settings
       Neutral, End Run Negative), then ${nameButton('pause.pokemonRunStats')}</dd>
     <dt>Bags</dt><dd>Hover a filled well: a tooltip with the name as the title and the description as the body; a
-      team item with a live tracker adds its tracker line after the body in ${nameButton('color.teal.base')} (#227;
+      team item with a live tracker adds its tracker line after the body in ${nameButton('color.baseTeal.base')} (#227;
       not drawn here)</dd>
     <dt>CRT</dt><dd>Entry: each panel ${PAUSE_SCREEN.crt.panelMs} ms, the button panel first, the rest in a random
       order, each starting ${PAUSE_SCREEN.crt.overlapMs} ms after the one before. Exit: every panel at once, the entry

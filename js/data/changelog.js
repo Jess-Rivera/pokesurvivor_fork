@@ -7,6 +7,22 @@
  */
 G.CHANGELOG = [
   {
+    d: '2026-12-08',
+    title: ['The level-up cards', 'The level-up cards'],
+    chg: [
+      [
+        'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',
+        'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',
+      ],
+    ],
+    fix: [
+      [
+        'The Reroll button on the level-up cards no longer disappears at 0 rerolls. Pressing it shows "No rerolls left", as in the run shops.',
+        'The Reroll button on the level-up cards no longer disappears at 0 rerolls. Pressing it shows "No rerolls left", as in the run shops.',
+      ],
+    ],
+  },
+  {
     d: '2026-12-05',
     title: ['The run screen', 'The run screen'],
     new: [

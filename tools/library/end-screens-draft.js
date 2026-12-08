@@ -77,7 +77,7 @@ const evCellSection = (look) => `<section class="lib-story" data-draft="end.evCe
       white; grey.mid when it cannot step (minus: nothing added here; plus: the stat has nothing left, the cell is at
       252 or the copy is at 510)</dd>
     <dt>Numbers</dt><dd>The copy’s EVs white, this screen’s additions as a yellow “+N”
-      (${nameButton('color.yellow.base')}), ${EV_CELL.textSize} px</dd>
+      (${nameButton('color.baseYellow.base')}), ${EV_CELL.textSize} px</dd>
     <dt>Bar</dt><dd>${EV_CELL.bar.width} x ${EV_CELL.bar.height} px to ${EV_CELL.statCap}: the copy’s EVs
       white, the additions yellow, the track grey.slate (the Bar look only)</dd>
     <dt>Rules</dt><dd>Unchanged (PAUSE-MENU section 7): a click steps 1, Shift-click 10, a hold repeats</dd>

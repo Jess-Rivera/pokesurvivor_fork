@@ -35,7 +35,7 @@ async function enterGymFar(page, gymNumber, loop) {
           player.x = G.GymArena.arena.x;
           player.y = G.GymArena.arena.y + belowPx;
         }
-        const card = G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
+        const card = G.UI.isOpen('scr-levelup') && document.querySelector('#scr-levelup [data-cursor-id="card-0"]');
         if (card) card.click();
       }, everyMs);
       G.Debug.leaderAI({ swaps: false, dodges: false }); // only the test swaps
@@ -103,7 +103,10 @@ async function startPanelRun(page) {
       active.maxHp = 300;
       active.hp = 140;
       active.xp = active.xpNext * 0.5;
-      const card = !window.__holdCards && G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
+      const card =
+        !window.__holdCards &&
+        G.UI.isOpen('scr-levelup') &&
+        document.querySelector('#scr-levelup [data-cursor-id="card-0"]');
       if (card) card.click();
     }, everyMs);
     return player.slots.map((group) => group.length);

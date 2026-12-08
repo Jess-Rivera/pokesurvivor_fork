@@ -59,7 +59,7 @@ async function setUpStatusScene(page) {
     setInterval(() => {
       player.maxHp = player.hp = 1e9;
       for (const enemy of [feetAndHead, body, stats]) [enemy.x, enemy.y] = enemy.home;
-      const card = G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
+      const card = G.UI.isOpen('scr-levelup') && document.querySelector('#scr-levelup [data-cursor-id="card-0"]');
       if (card) card.click();
     }, 20);
     // Record every status or Pokemon sheet drawn (with where each scene entity stands at that draw) and every canvas

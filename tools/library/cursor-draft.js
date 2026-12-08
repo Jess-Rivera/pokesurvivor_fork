@@ -17,7 +17,7 @@
 const CURSOR = {
   width: 6, // px, button.glitch's bar
   gap: 2, // px between the item and the bar
-  colour: unifiedTone(UNIFIED_YELLOW, 'base'), // yellow.base: Unified keeps it for selection
+  colour: unifiedTone(UNIFIED_YELLOW, 'base'), // baseYellow.base: Unified keeps it for selection
   offMs: GLITCH_PRESS_MS, // CRT off, the button's press
   onMs: GLITCH_RELEASE_MS, // CRT on, the button's release
   blinkMs: 530, // each half of the blink, on then off (a terminal cursor's)
@@ -33,9 +33,12 @@ const cursorStyle = () =>
   ]
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
-const cursorCard = () => `<div class="lib-clean" style="--clean-body:${CLEAN_PANEL.body};--clean-edge:${CLEAN_PANEL.edge};
+const cursorCard =
+  () => `<div class="lib-clean" style="--clean-body:${CLEAN_PANEL.body};--clean-edge:${CLEAN_PANEL.edge};
   --clean-edge-width:${CLEAN_PANEL.edgeWidth}px;width:${CARD_SAMPLE.width}px;height:${CARD_SAMPLE.height}px"></div>`;
-const cursorButton = (label) => `<button type="button" class="lib-glitch-button" tabindex="-1" data-label="${esc(label)}"
+const cursorButton = (
+  label
+) => `<button type="button" class="lib-glitch-button" tabindex="-1" data-label="${esc(label)}"
   style="${glitchColours(GLITCH_INTENTS[0], false, false)}">${esc(label)}</button>`;
 // the items the page draws the cursor beside: the clean square, the move slot and a card
 const CURSOR_SAMPLES = {
@@ -188,7 +191,8 @@ function cursorDemo() {
 /** The ring's demo: a grid of round faces, the ring moving between them with the arrow keys and the CRT on each move. */
 function cursorRingDemo() {
   const reach = CURSOR_RING.width + CURSOR_RING.gap,
-    face = (dex) => demoItem(portraitFace({ size: 48, stroke: 2, sample: { src: `${PORTRAIT_ART}${dex}/Portrait.png` } })),
+    face = (dex) =>
+      demoItem(portraitFace({ size: 48, stroke: 2, sample: { src: `${PORTRAIT_ART}${dex}/Portrait.png` } })),
     row = (dexes) => `<div class="lib-cursor-row" style="gap:${2 * reach + 12}px">${dexes.map(face).join('')}</div>`;
   return `<div class="lib-stage lib-cursor-demo" tabindex="0" data-cursor-demo
     style="background:${CLEAN_STAGE};${cursorStyle()};gap:${2 * reach + 8}px;padding:${reach + 16}px">
@@ -223,7 +227,7 @@ function cursorPage() {
       ${cursorRingTile('ring60', 'Around a 60 px portrait (the TMs box)', 60)}
     </div>
     <p class="lib-dim">${nameButton('cursor.ring')}: ${CURSOR_RING.width} px thick, ${CURSOR_RING.gap} px off the rim, the
-      same yellow.base as the bar; it takes ${CURSOR_RING.width + CURSOR_RING.gap} px of room on every side.
+      same baseYellow.base as the bar; it takes ${CURSOR_RING.width + CURSOR_RING.gap} px of room on every side.
       Draft, on the catch window only. It plays the bar’s CRT on a move: the ring flattens to a line, then a dot,
       and opens back out past full size with one flicker (try it: click a face, then use the arrow keys).</p>
     ${cursorRingDemo()}
@@ -231,7 +235,7 @@ function cursorPage() {
       on Resume to hide the bar, click another item to bring it back</h4>
     ${cursorDemo()}
     <dl class="lib-facts">
-      ${cleanColour('Bar', 'color.yellow.base', CURSOR.colour)}
+      ${cleanColour('Bar', 'color.baseYellow.base', CURSOR.colour)}
       <dd class="lib-dim">Unified keeps yellow for selection, so selected never reads as a pocket's edge colour</dd>
       <dt>Bar</dt><dd>${CURSOR.width} px wide (button.glitch's), ${CURSOR.gap} px right of the item, the item's full
         height; no outline</dd>

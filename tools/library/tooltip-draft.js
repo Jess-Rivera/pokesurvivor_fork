@@ -450,8 +450,8 @@ function tooltipPlacementSection() {
       <dt>Pieces</dt><dd>${nameButton('panel.clean')}<span>with the edge passed in yellow, ${CLEAN_PANEL.edgeWidth} px,
         and no ring outside it</span></dd>
       ${cleanColour('Body', 'color.grey.panel', TOOLTIP_COLOURS.body)}
-      ${cleanColour('Edge', 'color.yellow.base', TOOLTIP_COLOURS.edge)}
-      ${cleanColour('Name', 'color.yellow.base', TOOLTIP_COLOURS.name)}
+      ${cleanColour('Edge', 'color.baseYellow.base', TOOLTIP_COLOURS.edge)}
+      ${cleanColour('Name', 'color.baseYellow.base', TOOLTIP_COLOURS.name)}
       ${cleanColour('Text', 'color.grey.white', TOOLTIP_COLOURS.text)}
       <dt>Font</dt><dd>${nameButton(TOOLTIP.font.token)}<span>the name at ${TOOLTIP.font.size}, the text at
         ${TOOLTIP.font.textSize} on ${TOOLTIP.font.textLine}, ${TOOLTIP.lineGap} px under the name, for every kind of

@@ -459,3 +459,48 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
   keyframe percent. The crash Morale test skips each intro with a key to stay under 10 s.
 - Tests: check.js passed. The touched smoke folders passed, and Jess approved the three look images and the feel test.
 - Filed #237 (Morale panel tooltips that explain each change). Stopped at: Jess merges into feature/126-ui-work-2.
+
+## 2026-12-07 (Claude Code, home), #126 library audit, #238 to #249 filed, #238 designs
+- Audit of every screen against the UI library: docs/AI Outputs/Issue-126/126 - Library Audit.md.
+- Jess ruled (decision 2026-12-07-126-library-audit-rulings): remove the old Pokedex, News and Support; the canvas HUD
+  labels are in scope; the start screen and the starter choice are #126 children. Filed #238 to #249 (#249 deferred, the
+  account half of the start screen). #212 gets the touch layout editor. Board: Accepted, #248 Blocked.
+- Jess's order: #238+#232, #241+#242, #239+#240, #243+#244, then merge feature/126-ui-work-2 into main.
+- #238: three designs on the board (tools/library/levelup-mockups.js, mockups/level-up), not committed. Stopped at
+  Jess's pick. Sub-issue links for Jess: `for n in 238 239 240 241 242 243 244 245 246 247 248 249; do id=$(gh api
+  repos/{owner}/{repo}/issues/$n --jq .id); gh api -X POST repos/{owner}/{repo}/issues/126/sub_issues -F sub_issue_id=$id; done`
+
+
+## 2026-12-07 (Claude Code, home), #238 design calls and the icon list
+- Jess ruled: the size of design C and the look of design A. Each Vitamin card takes the color of its stat.
+- Wrote docs/AI Outputs/Issue-238/238 - Icon List.md: 20 card icons to make (the Type cards and Vitamin items have art).
+- Open: one orange for Payload and Protein, because the Unified pool has no orange.
+- Stopped at: Jess makes the icon mockups. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #238 card icons built
+- Jess drew the primitives. `tools/make_upgrade_card_icons.py` makes the 20 icons from them (64 px, white).
+- Jess picked the layout: the drawing at the bottom left, one badge size at the top right, a thin gap around the badge.
+- The heart signs sit at the heart center. Pierce is `base-pierce-attempt-4`, and it does not touch the badge.
+- All Damage Up is `damage-up.png` now (was `attack-up.png`). The vitamin art moved to `primitives/base-vitamin.png`.
+- Stopped at: Jess makes the mockups. No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 design final: colors, design D, the badge and the dither
+- Jess ruled the card colors (decision 2026-12-08-238-level-up-card-colors). The board calls the Unified ramps "Base" (`color.baseRed.*` and so on). The game tokens do not change.
+- Jess picked design D, the look of A at the size of C (decision 2026-12-08-238-level-up-design-d). The page mockups/level-up keeps only the Current tab.
+- The icon tool centers each drawing and writes the badge to `upgrade-badge.png`. Pierce moves 0.04 of the icon side to the right.
+- Pick a Vitamin uses a 2 px Bayer dither of its three stat colors (the middle 70% between two colors dithers).
+- Stopped at: the slice opening for #238 (next session). No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 slice opening
+- The goal, the done-condition (8 items) and the end-goal test are in the #238 issue body.
+- Jess decided: the co-op mode of the screen is deferred (#250). One smoke replaces `level-up/reroll-key-follows-binding.js`. The feel test is the visual check. #232 closes with #238.
+- `G.LevelUp.offer` makes no new-move card, so the done-condition does not include one.
+- Stopped at: the build plan for #238 (next session). No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 and #232 built and closed
+- New `js/ui/level-up-screen.js` (G.LevelUpScreen) draws design D from the library. The old level-up code left `js/ui/run-ui.js`. `RunShopHeader` and `RunShopButton` came out of `RunShopWindow`, and the shops look the same. New `chip.two` (TwoChip).
+- Reroll stays at 0 rerolls, and a press shows "No rerolls left" (#232). Smoke `level-up/library-screen` replaces `reroll-key-follows-binding.js`.
+- Feel test fixes: the card icons and the Vitamin sprites scale smoothly (no `pixelated`). The Vitamin sprites load when the screen opens.
+- Jess ruled the reroll weights (6x) and the card text (decision 2026-12-08-238-level-up-reroll-and-card-text).
+- Filed #251 (End Run close) and #252 (teal text and Cards Taken tooltips in the pause menu).
+- Stopped at: Jess merges the branch into feature/126-ui-work-2. The board page text still shows "Works on:" (a board copy).

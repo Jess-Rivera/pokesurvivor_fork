@@ -115,7 +115,7 @@ G.Lib.BarStories = (() => {
     stageClass: 'lib-stage-timer',
     job: "A Pokemon's Exp Candy XP toward its next level: a 4 px line, two rows full and two empty.",
     files: 'js/ui/lib/primitives/bar/bar.js, bar.css',
-    tokens: ['color.blue.base', 'color.blue.dark', 'color.grey.mid', 'color.grey.paper'],
+    tokens: ['color.baseBlue.base', 'color.baseBlue.dark', 'color.grey.mid', 'color.grey.paper'],
     size: '4 px tall, the screen sets its width',
     places: ['team.detail.expBar'],
     states: [0, 0.4, 1].map((fraction) => ({

@@ -91,7 +91,7 @@ const STATUS_TYPE_SWATCHES = [
   {
     label: 'color.statusMinor',
     job: 'The hollow minor chips, character panel only: one colour each for the rim and the text, on the grey.ink body',
-    from: 'confusion yellow.base, daze blue.base (Unified); drowsy the Psychic base, trap the Normal light (types)',
+    from: 'confusion baseYellow.base, daze baseBlue.base (Unified); drowsy the Psychic base, trap the Normal light (types)',
     colours: [
       ['confusion', 'color.hud.cursor'],
       ['daze', 'color.hud.expFill'],

@@ -44,6 +44,7 @@ const DRAW = {
   'mockups/pause': pauseMockupPage,
   'mockups/end-run': endRunMockupPage,
   'mockups/ev-screen': evScreenMockupPage,
+  'mockups/level-up': levelUpMockupPage,
 };
 // the shared fills the pixel shapes paint with (G.Lib.Pixels.PixelPatterns), once for the whole board
 const patternHost = document.createElement('div');
