@@ -394,3 +394,232 @@
 .shop-carry-ghost .catch-ball {
   position: relative;
 }
+
+/* ---------- the tabbed window (#239, #240): G.MenuWindowKit.TabbedWindow on the 1920 x 1080 stage, for Settings
+   (js/ui/settings-ui.js) and Missions and Achievements (js/ui/goals-ui.js). Places come from the kit and the screens;
+   only the looks are here. ---------- */
+#scr-settings {
+  z-index: 24; /* over the pause menu and the Main Menu's screens, under the bars */
+}
+.tabbed-window-host {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  --pm-scale: 1;
+}
+.tabbed-window-stage,
+.tabbed-window {
+  color: var(--color-grey-white);
+}
+.tabbed-window,
+.tabbed-window-title,
+.tabbed-window-divider,
+.tabbed-window-rail {
+  position: absolute;
+}
+.tabbed-window-title {
+  font-family: 'HudModule', sans-serif;
+  line-height: 28px;
+}
+.tabbed-window-divider {
+  height: 1px;
+  background: var(--color-grey-slate);
+}
+.tabbed-window-rail {
+  z-index: 2;
+}
+
+/* Settings: one column of rows, the hint box on the right */
+.settings-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.settings-row.is-action {
+  justify-content: flex-start;
+}
+.settings-label {
+  flex: none;
+  white-space: nowrap;
+  font:
+    16px/1.2 'HudModule',
+    sans-serif;
+}
+.settings-info {
+  font:
+    16px/1.2 'HudModule',
+    sans-serif;
+  color: var(--color-teal-base);
+}
+.settings-heading,
+.goals-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding-bottom: 6px;
+  font:
+    13px/1 'HudModule',
+    sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-teal-base);
+}
+.settings-heading {
+  height: 42px;
+}
+.settings-note {
+  margin: 10px 0;
+  font:
+    14px/1.5 'HudModule',
+    sans-serif;
+  color: var(--color-grey-mid);
+}
+.settings-note.is-warning {
+  color: var(--color-yellow-base);
+}
+.settings-buttons {
+  display: flex;
+  gap: 10px;
+}
+.settings-button > .shop-button,
+.goals-button > .shop-button {
+  position: relative;
+  flex: none;
+}
+.panel-clean.settings-hint {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 18px;
+  background: var(--color-grey-raised);
+}
+.settings-hint-title {
+  font:
+    18px/1.25 'HudModule',
+    sans-serif;
+  color: var(--color-teal-base);
+}
+.settings-hint-text {
+  margin-top: 8px;
+  font:
+    15px/22px 'HudModule',
+    sans-serif;
+}
+
+/* Missions and Achievements: missions as rows, achievements as a grid of cards three across */
+.goals-heading-line {
+  font:
+    14px/1.25 'HudModule',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-grey-mid);
+}
+.goals-rows {
+  display: flex;
+  flex-direction: column;
+}
+.goals-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 16px;
+}
+.goals-row-text,
+.goals-card-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.goals-card-text {
+  min-width: 0;
+  gap: 6px;
+}
+.goals-name,
+.goals-line,
+.goals-count,
+.goals-prize {
+  font-family: 'HudModule', sans-serif;
+  line-height: 1.25;
+}
+.goals-name,
+.goals-prize {
+  font-size: 16px;
+}
+.goals-line,
+.goals-count {
+  font-size: 13px;
+}
+.goals-count {
+  white-space: nowrap;
+  color: var(--color-grey-mid);
+}
+/* in a card the bar takes the room the count leaves */
+.panel-clean.goals-bar.is-fill {
+  flex: 1;
+  min-width: 0;
+}
+.goals-card .goals-progress {
+  display: flex;
+}
+.goals-name.is-teal,
+.goals-line.is-teal {
+  color: var(--color-teal-base);
+}
+.goals-progress,
+.goals-prize {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+.goals-progress {
+  gap: 12px;
+}
+.goals-prize {
+  gap: 6px;
+}
+.goals-prize canvas,
+.goals-medal canvas {
+  flex: none;
+  image-rendering: pixelated;
+}
+/* the medal keeps its art size at the card's top: a stretched canvas grew to the card's height */
+.goals-medal {
+  flex: none;
+  align-self: flex-start;
+}
+.goals-medal canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.panel-clean.goals-bar {
+  position: relative;
+  display: block;
+  flex: none;
+  overflow: hidden;
+  background: var(--color-grey-ink);
+}
+.goals-button {
+  flex: none;
+}
+.goals-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.goals-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.goals-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+}

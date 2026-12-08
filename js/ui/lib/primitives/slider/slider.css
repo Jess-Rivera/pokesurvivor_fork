@@ -1,0 +1,50 @@
+/* slider.css: the slider (G.Lib.Slider; #239). Ported from tools/library/slider-draft.js. The strip is panel.clean
+   in grey.ink with a grey.slate edge. */
+.slider-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.slider-hit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+.panel-clean.slider-strip {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--color-grey-ink);
+}
+.slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--color-teal-base);
+}
+.slider-track.is-held .slider-fill {
+  background: var(--color-teal-light);
+}
+.slider-handle {
+  position: absolute;
+  top: 0;
+  background: var(--color-grey-white);
+  box-shadow: 0 0 0 2px var(--color-grey-ink);
+}
+.slider-track.is-cursor .slider-handle,
+.slider-track.is-held .slider-handle,
+.slider-hit:hover .slider-handle {
+  background: var(--color-yellow-base);
+}
+.slider-readout {
+  font:
+    16px/1 'HudModule',
+    sans-serif;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: var(--color-grey-white);
+}

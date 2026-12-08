@@ -2,7 +2,7 @@
 // Real util, stats, pokedex, sprite meta, moves, enemies, gyms, enemy, elites, spawner, events, weather, gym-arena, gym, gym-present,
 // achievements, missions, progress and goals-ui files, with stubbed engine globals and a stub DOM. Checks: spawner, events and weather pause inside the gym
 // arena (with a control run outside it); no removed achievement or mission id; an old save holding those ids loads, keeps its fields,
-// and the goals screen and a public profile render; legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
+// and a public profile renders (the Missions and Achievements screen is Preact since #240: tools/smokes/goals/ covers it); legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
 // event; a gym win still pays the level, revive, badge and Bond. The mutation runner (gyms-only-mutate.js) points GYMSONLY_<FILE> at
 // altered copies. The live game, the HUD and the arena visuals are NOT covered (no browser).
 const fs = require('fs'), vm = require('vm');
@@ -62,20 +62,14 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
     missions: { day: ids.d, rerolled: false, daily: [], week: ids.w, weekly: [{ id: 'wrift', goal: 1, param: null, prog: 1, claimed: false, told: true }, { id: 'wkill', goal: 4000, param: null, prog: 10, claimed: false, told: false }] },
     profile: { favs: [], title: 'Valiente' } };
   base.DB.save = save;
-  let err = null, chips = 0;
+  let err = null;
   try {
     G.Progress.ensure(save);
     G.Progress.event('kill', { types: ['rock'], boss: true });
     G.Progress.checkAch();
-    G.GoalsUI.open('missions');
-    G.GoalsUI.open('ach');
-    const cs = made.filter(e => /\bchip\b/.test(e.className) && e.onclick); chips = cs.length;
-    for (const c of cs) c.onclick();
-    G.GoalsUI.open('profile');
     G.ProfileUI.showData({ name: 'Old', best: { legends: 3, bosses: 2 }, favs: [], medals: Object.keys(save.ach) });
   } catch (e) { err = e; }
-  ok(!err, 'old save: the goals screen and a public profile render (' + (err ? err.message : '') + ')');
-  ok(chips === G.AchDefs.CATS.length, 'one chip per category: ' + chips);
+  ok(!err, 'old save: the progress loads and a public profile renders (' + (err ? err.message : '') + ')');
   ok(!save.missions.weekly.some(m => m.id === 'wrift') && save.missions.weekly.length === 2, 'the old weekly portal mission is dropped and topped up: ' + JSON.stringify(save.missions.weekly.map(m => m.id)));
   ok(save.legends[150] === 1 && Object.keys(save.legends).length === 2 && save.arenas.rock === 1 && save.stats.riftWins === 7 && save.stats.judged === 1 && save.ach.rift1 === 1,
     'old save fields are kept and never written: ' + JSON.stringify({ legends: save.legends, riftWins: save.stats.riftWins }));

@@ -2,10 +2,10 @@
  * The game reports what happens with G.Progress.event(type, data):
  *
  *   kill      { types, boss }  (also in the co-op copies)
- *   chest     cofre con candado abierto
- *   item      { id }        objeto equipado
+ *   chest     a locked chest opened
+ *   item      { id }        a held item found
  *   runEnd    { time, level, coins, types, group }
- *   missionDone { daily }   (lo lanza claim)
+ *   missionDone { daily }   (claim sends it)
  *
  * and this updates in the saved game:
  *   stats.bossesTotal · evolutions · missionsDone · groupRuns
@@ -24,7 +24,7 @@ G.Progress = (() => {
     toastQ = [],
     toastT = 0;
 
-  // ---------------- misiones ----------------
+  // ---------------- missions ----------------
 
   function rng(seedStr) {
     let h = 2166136261;
@@ -97,17 +97,17 @@ G.Progress = (() => {
     return m.prog >= m.goal;
   }
 
-  function advance(list, kind, d) {
-    for (const m of list || []) {
-      if (m.claimed || done(m)) continue;
-      const def = G.MissionDefs.BY[m.id];
+  function advance(list, kind, data) {
+    for (const mission of list || []) {
+      if (mission.claimed || done(mission)) continue;
+      const def = G.MissionDefs.BY[mission.id];
       if (!def || def.ev !== kind) continue;
-      if (def.match && !def.match(d, m.param)) continue;
-      const v = def.value ? def.value(d) : 1;
-      m.prog = def.mode === 'max' ? Math.max(m.prog, v) : m.prog + v;
-      if (done(m) && !m.told) {
-        m.told = true;
-        notify('Misión completada: ' + text(m), 'Recoge el premio en Misiones');
+      if (def.match && !def.match(data, mission.param)) continue;
+      const value = def.value ? def.value(data) : 1;
+      mission.prog = def.mode === 'max' ? Math.max(mission.prog, value) : mission.prog + value;
+      if (done(mission) && !mission.told) {
+        mission.told = true;
+        notify('Mission complete: ' + text(mission), 'Claim your reward in Missions');
       }
     }
   }
@@ -159,7 +159,7 @@ G.Progress = (() => {
     return p.join(' &nbsp;');
   }
 
-  // ---------------- eventos ----------------
+  // ---------------- events ----------------
 
   function event(kind, d = {}) {
     const s = G.DB.save;
@@ -190,19 +190,20 @@ G.Progress = (() => {
     event('kill', { types: e.types || [], boss: !!(e.boss || e.elite) }); // gym leaders and overworld elites count as bosses
   }
 
-  // ---------------- logros ----------------
+  // ---------------- achievements ----------------
 
   function checkAch() {
     const s = G.DB.save;
     if (!s) return;
     achT = performance.now();
     s.ach = s.ach || {};
-    for (const a of G.AchDefs.LIST) {
-      if (s.ach[a.id]) continue;
-      if (a.value(s) < a.goal) continue;
-      s.ach[a.id] = Date.now();
-      grant(a.reward);
-      notify('¡Logro: ' + a.name + '!', a.title ? 'Nuevo título: ' + a.title : '', a);
+    for (const achievement of G.AchDefs.LIST) {
+      if (s.ach[achievement.id]) continue;
+      if (achievement.value(s) < achievement.goal) continue;
+      s.ach[achievement.id] = Date.now();
+      grant(achievement.reward);
+      const titleLine = achievement.title ? 'New title: ' + achievement.title : '';
+      notify('Achievement: ' + achievement.name + '!', titleLine, achievement);
     }
   }
 
@@ -220,7 +221,7 @@ G.Progress = (() => {
     return [...s.missions.daily, ...s.missions.weekly].filter((m) => done(m) && !m.claimed).length;
   }
 
-  // ---------------- avisos ----------------
+  // ---------------- notices ----------------
 
   function notify(title, sub, ach) {
     toastQ.push({ title, sub, ach });

@@ -1666,8 +1666,6 @@ G.Flow = {
     G.ProfileUI.init();
     G.SettingsUI.init();
     G.Updater.init();
-    // Your name at the top right opens your profile.
-    document.getElementById('user-pill').onclick = () => G.GoalsUI.open('profile');
     G.Audio.music('village'); // plays after the first click (the browser requires it)
     G.Game.init();
     // The database (cloud or local) restores the previous session.

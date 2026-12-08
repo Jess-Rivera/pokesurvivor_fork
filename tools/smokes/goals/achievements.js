@@ -4,7 +4,7 @@
 'use strict';
 const { waitUntil, tapKey } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
-const { readOpenTab, readTabs, cursorTo } = require('../lib/settings-screen.js');
+const { openGoals, readOpenTab, readTabs, cursorTo } = require('../lib/settings-screen.js');
 
 const CYCLER = '#scr-goals [data-category]';
 
@@ -24,8 +24,7 @@ const readGrid = (page) =>
 module.exports = {
   origin: 'file',
   async run(page) {
-    await page.evaluate(() => G.GoalsUI.open('missions'));
-    await waitUntil(page, () => !!document.querySelector('#scr-goals [data-rail-tab]'));
+    await openGoals(page, 'missions');
     const tabs = await readTabs(page, 'scr-goals');
     await tapKey(page, 'e');
     await waitUntil(page, (selector) => !!document.querySelector(selector), CYCLER);

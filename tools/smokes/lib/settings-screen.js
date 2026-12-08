@@ -3,6 +3,7 @@
 // row, data-rail-tab and data-open on each tab, data-cursor-shown on the piece under the keys' cursor.
 'use strict';
 const { waitUntil, tapKey } = require('./setup.js');
+const { openMainMenu } = require('./main-menu.js');
 
 const SCREEN = Object.freeze({
   maxCursorSteps: 40, // more than the longest list (the Controls tab: about 26 rows)
@@ -10,10 +11,24 @@ const SCREEN = Object.freeze({
   storedAudioKey: 'ps.audio', // js/core/audio.js KEY
 });
 
+/** Opens the Main Menu first, as a player does: a smoke boots on the sign-in screen, whose name field takes the keys
+ *  50 ms after it shows (js/ui/login.js open). */
+async function fromMainMenu(page) {
+  if (!(await page.evaluate(() => G.UI.isOpen('scr-menu')))) await openMainMenu(page);
+}
+
 /** Opens Settings on a tab ('gfx', 'ctl', 'sound', 'acc', 'about') and waits for its rows. */
 async function openSettings(page, tab) {
+  await fromMainMenu(page);
   await page.evaluate((tabId) => G.SettingsUI.open(tabId), tab);
   await waitUntil(page, () => !!document.querySelector('#scr-settings [data-setting]'));
+}
+
+/** Opens Missions and Achievements on a tab ('missions', 'ach') and waits for its rail. */
+async function openGoals(page, tab) {
+  await fromMainMenu(page);
+  await page.evaluate((tabId) => G.GoalsUI.open(tabId), tab);
+  await waitUntil(page, () => !!document.querySelector('#scr-goals [data-rail-tab]'));
 }
 
 /** The label of the open tab in a screen, or null. */
@@ -56,4 +71,4 @@ const readStored = (page) =>
     { settings: SCREEN.storedSettingsKey, audio: SCREEN.storedAudioKey }
   );
 
-module.exports = { SCREEN, openSettings, readOpenTab, readTabs, cursorTo, readStored };
+module.exports = { SCREEN, openSettings, openGoals, readOpenTab, readTabs, cursorTo, readStored };

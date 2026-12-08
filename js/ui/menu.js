@@ -22,7 +22,7 @@ G.MenuUI = (() => {
     { id: 'team', label: 'Team', line: '', action: () => G.MenuTeam.open() },
     { id: 'inventory', label: 'Inventory', line: 'Team items for your run', action: () => G.InventoryUI.open() },
     { id: 'gacha', label: 'Shop', line: 'Poke Balls, upgrades, team items and TMs', action: () => G.GachaUI.open() },
-    { id: 'goals', label: 'Missions', line: 'Missions, achievements and profile', action: () => G.GoalsUI.open() },
+    { id: 'goals', label: 'Missions', line: 'Missions and achievements', action: () => G.GoalsUI.open() },
     { id: 'friends', label: 'Friends', line: 'Play in a group, up to 4', action: () => G.FriendsUI.open() },
     { id: 'rank', label: 'Leaderboard', line: 'Who survives longest', action: () => G.RankingUI.open() },
     {

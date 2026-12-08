@@ -3,7 +3,7 @@
 'use strict';
 const { waitUntil, tapKey } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
-const { cursorTo } = require('../lib/settings-screen.js');
+const { openGoals, cursorTo } = require('../lib/settings-screen.js');
 
 const FIRST_DAILY = '#scr-goals [data-mission="daily-0"]';
 
@@ -32,7 +32,7 @@ module.exports = {
       mission.claimed = false;
       return G.MissionDefs.BY[mission.id].reward.coins;
     });
-    await page.evaluate(() => G.GoalsUI.open('missions'));
+    await openGoals(page, 'missions');
     await waitUntil(page, (selector) => !!document.querySelector(selector), FIRST_DAILY);
     const before = await readMissions(page);
     await cursorTo(page, FIRST_DAILY);

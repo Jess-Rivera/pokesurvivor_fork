@@ -76,3 +76,30 @@
   border-color: var(--color-teal-base);
   background: var(--color-teal-base);
 }
+/* field.cycler (#239): the text box with a chevron on each side, the value in the middle */
+.field-cycler {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  font-family: 'HudModule', sans-serif;
+  font-size: 14px;
+  color: var(--color-grey-white);
+  user-select: none;
+}
+.panel-clean.field-cycler.is-cursor,
+.panel-clean.field-cycler:hover {
+  border-color: var(--color-yellow-base);
+}
+.field-cycler-arrow {
+  display: inline-flex;
+  flex: none;
+  cursor: pointer;
+}
+.field-cycler-value {
+  flex: 1;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+}
