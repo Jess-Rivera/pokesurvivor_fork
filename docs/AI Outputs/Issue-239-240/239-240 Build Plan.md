@@ -1,6 +1,6 @@
 # #239 + #240 build plan: Settings, and Missions and Achievements, from library pieces
 
-Issues: #239, #240 (under #126). Branch: `feature/239-240-settings-goals-library`. Status: [Approved] by Jess on 2026-12-08. Q1 and Q2 have answers (section 0).
+Issues: #239, #240 (under #126). Branch: `feature/239-240-settings-goals-library`. Status: [Approved] by Jess on 2026-12-08. Q1 and Q2 have answers (section 0). Built in commit 5d91568f, and Jess passed the feel test on 2026-12-08.
 Rulings: decisions 2026-12-08-239-240-slice-opening, 2026-12-08-239-settings-design, 2026-12-08-240-goals-design and 2026-12-08-254-missions-rework-own-branch.
 Designs: the board pages mockups/settings, mockups/goals, primitives/sliders, primitives/toggle-buttons and primitives/tabs.
 The game code MUST NOT change before Jess approves this plan.

@@ -523,3 +523,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess decided: decisions 2026-12-08-239-settings-design and 2026-12-08-240-goals-design. The Profile tab goes (filed #255, deferred). The Touch rows hide until #212. The user pill click does nothing. The mission and achievement texts become English.
 - The build plan is approved. Five new smokes (`settings/`, `goals/`) and the changed `tooltips/delay-slider.js` fail on the current code.
 - Process: plan-checker does not run on a UI-only plan (Jess). Stopped at: the build, in a new session.
+
+## 2026-12-08 (Claude Code, home), #239 + #240 built and closed
+- Built the plan, Parts A to E (commit 5d91568f). New pieces: slider.track, toggle.button, tab.rail, field.cycler. `G.MenuWindowKit.TabbedWindow` draws both windows. The Profile tab and the user pill click are gone. The mission and achievement text is English, and 105 lang-en.js entries are gone.
+- Changes from the plan: the smokes open the Main Menu first, because the sign-in name field takes the keys 50 ms after boot. `gyms-only-harness.js` no longer draws the goals screen in its stub DOM. The kit got `sidewaysOf`. The styles are in `css/bw-shop.css`. The category ids are English (`collection`, `survival`, `combat`, `other`).
+- Feel test fixes: the medal canvas stretched to 110 px, the card text left the card, 32 px before the scroll bar, and a smaller gap before the hint box. Jess passed the feel test.
+- Watch: `run-review/run-review-look` failed one time in the full run and passed alone (load). `[data-rebind]` in `G.Lib.MenuCursor.refusalId` has no user now.
