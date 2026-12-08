@@ -517,3 +517,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess decided: mockups first, one slice, the Account tab stays as it is, the Profile favorites stay (decision 2026-12-08-239-240-slice-opening).
 - A review of the Missions tab found old goals, a real-world clock from `js/net/ranking.js`, no mission for the newer systems, and Spanish text. Jess put a missions rework in the slice: #254 holds 6 open questions.
 - Stopped at: the #254 answers and the board mockups. No game code changed.
+
+## 2026-12-08 (Claude Code, home), #239 + #240 designs picked, plan approved, tests red
+- Board mockups: Settings (layout A) and Missions and Achievements (missions as rows, achievements as a grid). New board drafts: slider.track, toggle.button, tab.rail. The tab piece is 240 px wide.
+- Jess decided: decisions 2026-12-08-239-settings-design and 2026-12-08-240-goals-design. The Profile tab goes (filed #255, deferred). The Touch rows hide until #212. The user pill click does nothing. The mission and achievement texts become English.
+- The build plan is approved. Five new smokes (`settings/`, `goals/`) and the changed `tooltips/delay-slider.js` fail on the current code.
+- Process: plan-checker does not run on a UI-only plan (Jess). Stopped at: the build, in a new session.

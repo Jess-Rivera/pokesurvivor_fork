@@ -32,12 +32,14 @@ All smokes run on file:// (memory "Test on file://"). The visual check is the fe
 | Seam | What it catches | What it misses |
 |---|---|---|
 | `G.SettingsUI.open(tab)`, `isOpen`, `close` (kept), tab ids `gfx`, `ctl`, `sound`, `acc`, `about` (kept, the pause menu and a smoke use them) | The open tab and the screen state | The tab change motion |
-| `data-setting="<key>"` on each Settings row, `data-row-kind` (toggle, choice, slider, key, info, action) | The row for each setting and its piece | The look |
+| `data-setting` on each Settings row: the `G.Settings` key, `music`, `sfx` and `muted` for the `G.Audio` rows, `key:<action>` for a key row. `data-row-kind` (toggle, choice, slider, key, info, action) | The row for each setting and its piece | The look |
+| `data-hint-box` on the hint box. `data-cycler-next` on the right arrow of `field.cycler` | The hint box and a click on a cycler | The look |
+| `slider.track`: `role="slider"` and `aria-valuemin`, `aria-valuemax` and `aria-valuenow` (the stored hundredths), `data-slider-readout` on the readout | The slider value | The drag motion |
 | `data-rail-tab` and `data-open` on each tab (the board names) | The open tab | The motion |
 | `data-cursor-shown` on the row, tab or card under the keys' cursor (the shop seam, `tools/smokes/lib/shop.js`) | The cursor place on each screen | The `cursor.bar` look |
 | `G.GoalsUI.open(tab)` (kept), tab ids `missions`, `ach` | The open tab | The motion |
 | `data-mission="daily-0"` (and so on) and `data-claim` on the Claim button | The claim | The toast look |
-| `data-achievement="<id>"` on each card, `data-category` on the cycler | The grid and the category | The medal art |
+| `data-achievement="<id>"` on each card, `data-category="<category id>"` on the cycler | The grid and the category | The medal art |
 
 ## 3. Parts
 

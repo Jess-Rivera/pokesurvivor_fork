@@ -1,18 +1,18 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-08 (Claude Code, home). Branch: feature/239-240-settings-goals-library (off feature/126-ui-work-2).
+Last updated: 2026-12-08, session end (Claude Code, home). Branch: feature/239-240-settings-goals-library (off feature/126-ui-work-2).
 
 ## START HERE
 The slice #239 + #240 is open: Settings, then Missions and Achievements, from the UI library. It is UI work only.
-Rulings: decisions 2026-12-08-239-240-slice-opening and 2026-12-08-254-missions-rework-own-branch. No code changed yet.
-1. The agent makes the board mockups of the two screens (pattern: `tools/library/levelup-mockups.js`).
-   Jess picks a design. Then the build plan.
-2. #254 (missions rework) gets its own branch later. The grilling findings and the open branches O1 to O13 are in
-   `docs/AI Outputs/Issue-254/254 - Grilling Findings.md`.
-3. #253 removes the chip CSS that the old Pokedex left (`.chip.icon`, `.type-chip`, `.bst-chip`, `.bst-grid`).
+The board designs are picked, and Jess approved the build plan on 2026-12-08:
+`docs/AI Outputs/Issue-239-240/239-240 Build Plan.md`. No game code changed yet.
+1. Build the plan, Parts A to E, in a new session. The tests are written and fail on the current code:
+   `node tools/run-smokes.js settings goals tooltips/delay-slider` (6 of 6 fail at the first missing seam).
+2. The seams in plan section 2 are the contract of the tests. If the build needs other seams, change the tests and
+   the plan together.
+3. #254 (missions rework) and #255 (the Profile tab in the cloud phase) wait. #253 is ready.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
-- The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
