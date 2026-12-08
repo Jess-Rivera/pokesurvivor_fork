@@ -127,6 +127,7 @@ G.Lib.Panel = (() => {
   // may hand its own sizes (the same keys; the Shop's ball card, #128 S6) and its frame:
   //   thin      panel.thin, the text in the HUD's outlined font at 24 px lines (today's cards)
   //   shopCard  panel.shopCard, the text clean in Michroma at the sizes' nameSize, descriptionSize and lineHeight
+  //             (nameLineHeight, when given, is the name's own: the level-up card's larger name, #238)
   const CARD_FRAMES = {
     thin: { Panel: ThinPanel, edge: THIN_PANEL.rim, textClass: 'hud-text', textSized: false },
     shopCard: { Panel: ShopCardPanel, edge: CLEAN_PANEL.edge, textClass: 'shop-card-clean-text', textSized: true },
@@ -175,7 +176,8 @@ G.Lib.Panel = (() => {
   }) {
     const { Panel, edge, textClass, textSized } = CARD_FRAMES[frame],
       inner = width - 2 * edge,
-      textSize = (size) => (textSized ? { fontSize: px(size), lineHeight: px(sizes.lineHeight) } : null);
+      textSize = (size, lineHeight = sizes.lineHeight) =>
+        textSized ? { fontSize: px(size), lineHeight: px(lineHeight) } : null;
     return html`<${Panel}
       className=${
         'shop-card' +
@@ -198,7 +200,10 @@ G.Lib.Panel = (() => {
       >
         <div
           class=${textClass + ' shop-card-name'}
-          style=${{ minHeight: px(sizes.descriptionTop - sizes.nameTop), ...textSize(sizes.nameSize) }}
+          style=${{
+            minHeight: px(sizes.descriptionTop - sizes.nameTop),
+            ...textSize(sizes.nameSize, sizes.nameLineHeight || sizes.lineHeight),
+          }}
         >
           ${name}
         </div>

@@ -219,7 +219,7 @@ G.TeamCards = (() => {
   // Names and hints: docs/decisions/2026-11-11-84-upgrade-card-names-and-speed-framing.md (#84). The ids never change (saves, gym rosters).
   // speed: a rate card named as a speed, so its "+X%" is exactly true (a wait divided by 1 + stacks x step is X% more per second);
   // speedMax: the speed its floor allows (Impact Speed: the delay floor of half, so twice as fast). hint: the level-up card's plain
-  // explanation, before "Works on" (Recoil Reduction's is built from the real numbers in levelup.js).
+  // explanation; the moves it works on are the card's note (Recoil Reduction's is built from the real numbers in levelup.js).
   const CARDS = [
     { id: 'gate', label: 'Stat Climb Speed Up', family: 'General', team: true, mode: 'rate', speed: true, step: 0.1 },
     { id: 'duration', label: 'Stat Change Duration Up', family: 'General', team: true, mode: 'inc', step: 0.1 },
@@ -539,12 +539,12 @@ G.TeamCards = (() => {
   const STAT_NAME = { hp: 'HP', atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed' };
   /** The Vitamins card's six stats (moved from the legacy mechanics.js in slice 7b-2a). cat: offered only when a team move uses it. */
   const STATS = [
-    { id: 'hp', label: 'HP Up', stat: 'HP', color: '#5fcb6a', cat: null },
-    { id: 'atk', label: 'Protein', stat: 'Attack', color: '#ff8a4d', cat: 'physical' },
-    { id: 'def', label: 'Iron', stat: 'Defense', color: '#ffd23f', cat: null },
-    { id: 'spa', label: 'Calcium', stat: 'Sp. Atk', color: '#b99dff', cat: 'special' },
-    { id: 'spd', label: 'Zinc', stat: 'Sp. Def', color: '#6ea4ff', cat: null },
-    { id: 'spe', label: 'Carbos', stat: 'Speed', color: '#4dd6c8', cat: null },
+    { id: 'hp', label: 'HP Up', stat: 'HP', cat: null },
+    { id: 'atk', label: 'Protein', stat: 'Attack', cat: 'physical' },
+    { id: 'def', label: 'Iron', stat: 'Defense', cat: null },
+    { id: 'spa', label: 'Calcium', stat: 'Sp. Atk', cat: 'special' },
+    { id: 'spd', label: 'Zinc', stat: 'Sp. Def', cat: null },
+    { id: 'spe', label: 'Carbos', stat: 'Speed', cat: null },
   ];
   /** The total of `n` stacks: a speed card shows its speed (stacks x step, up to speedMax), another rate card its real cut
    *  (1 - 1 / (1 + total)), a capped card counts to its cap. */

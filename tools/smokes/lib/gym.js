@@ -32,7 +32,7 @@ async function enterArena(page, distance) {
         if (!player || player.dead) return;
         player.maxHp = hp;
         player.hp = hp;
-        const card = G.UI.isOpen('scr-levelup') && document.querySelector('#cards .card');
+        const card = G.UI.isOpen('scr-levelup') && document.querySelector('#scr-levelup [data-cursor-id="card-0"]');
         if (card) card.click();
         if (leader) {
           player.x = leader.x + eastPx;

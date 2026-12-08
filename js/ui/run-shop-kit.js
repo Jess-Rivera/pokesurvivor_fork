@@ -4,6 +4,9 @@
  * read game state; the screen passes every name, colour, price and refusal.
  *   RunShopWindow    panel.clean, the title, the line under it, the Silver counter, a divider, Reroll and Leave
  *                    (button.glitch through G.MenuWindowKit's CursorButton). Reroll carries its key; Leave none.
+ *   RunShopHeader    the window's title, line and divider; RunShopButton: one of its buttons with its key. The
+ *                    level-up screen (js/ui/level-up-screen.js, #238) builds its own window from these two, KeyOverlay,
+ *                    cursorItem and TypeWell.
  *   RunShopTeamRow   run.hud.teamSlot's box (panel.pixel in the first type, the second type on the right) 6 art rows
  *                    taller, portrait.round (state selected), the name, chip.type per type, cursor.ring, the key, and
  *                    the TR Shop's learn status icon at the right end
@@ -146,12 +149,45 @@ G.RunShopKit = (() => {
   }
 
   // ---------- the window ----------
+  /** The window's header: the title, its line in teal and the divider under them. */
+  function RunShopHeader({ title, line }) {
+    const { inset, header } = RUN_SHOP;
+    return html`<div
+        class="run-shop-title"
+        style=${{ ...place(inset, header.titleTop), fontSize: px(RUN_SHOP.title.size) }}
+      >
+        ${title}
+      </div>
+      <div class="run-shop-line" style=${place(inset, header.lineTop)}>${line}</div>
+      <div class="run-shop-divider" style=${{ left: px(inset), right: px(inset), top: px(header.dividerTop) }}></div>`;
+  }
+  /**
+   * One of the window's buttons (button.glitch at the buttons' height) at a left and top, with its key overlay.
+   * button: { id, label, intent, width, keyLabel, refusal, onPress }; a refused press shows the red toast.
+   */
+  function RunShopButton({ cursor, left, top, button }) {
+    return html`<div class="run-shop-button" style=${place(left, top)}>
+      <${CursorButton}
+        cursor=${cursor}
+        id=${button.id}
+        label=${button.label}
+        look="glitch"
+        intent=${button.intent}
+        width=${button.width}
+        height=${RUN_SHOP.buttons.height}
+        refusal=${button.refusal}
+        refusalTone=${REFUSAL_TONE}
+        onPress=${button.onPress}
+      />
+      <${KeyOverlay} label=${button.keyLabel} />
+    </div>`;
+  }
   /**
    * The window, centred on the stage. reroll: { label, keyLabel, refusal, onPress }; onLeave. children: the rows and
    * the cards (placed inside the window).
    */
   function RunShopWindow({ cursor, title, line, silver, reroll, onLeave, children }) {
-    const { inset, header, buttons } = RUN_SHOP,
+    const { inset, buttons } = RUN_SHOP,
       buttonTop = WINDOW_HEIGHT - inset - buttons.height,
       leaveLeft = WINDOW_WIDTH - inset - buttons.leave,
       rerollLeft = leaveLeft - buttons.gap - buttons.reroll,
@@ -164,10 +200,7 @@ G.RunShopKit = (() => {
         height: px(WINDOW_HEIGHT),
       }}
     >
-      <div class="run-shop-title" style=${{ ...place(inset, header.titleTop), fontSize: px(RUN_SHOP.title.size) }}>
-        ${title}
-      </div>
-      <div class="run-shop-line" style=${place(inset, header.lineTop)}>${line}</div>
+      <${RunShopHeader} title=${title} line=${line} />
       <${SilverCoin} size=${coin.coin} style=${{ right: px(inset), top: px(coin.top) }} />
       <div
         class="hud-face hud-face-digits run-shop-silver"
@@ -175,35 +208,19 @@ G.RunShopKit = (() => {
       >
         ${silver.toLocaleString('en-US')}
       </div>
-      <div class="run-shop-divider" style=${{ left: px(inset), right: px(inset), top: px(header.dividerTop) }}></div>
       ${children}
-      <div class="run-shop-button" style=${place(rerollLeft, buttonTop)}>
-        <${CursorButton}
-          cursor=${cursor}
-          id="reroll"
-          label=${reroll.label}
-          look="glitch"
-          intent="positive"
-          width=${buttons.reroll}
-          height=${buttons.height}
-          refusal=${reroll.refusal}
-          refusalTone=${REFUSAL_TONE}
-          onPress=${reroll.onPress}
-        />
-        <${KeyOverlay} label=${reroll.keyLabel} />
-      </div>
-      <div class="run-shop-button" style=${place(leaveLeft, buttonTop)}>
-        <${CursorButton}
-          cursor=${cursor}
-          id="leave"
-          label="Leave"
-          look="glitch"
-          intent="neutral"
-          width=${buttons.leave}
-          height=${buttons.height}
-          onPress=${onLeave}
-        />
-      </div>
+      <${RunShopButton}
+        cursor=${cursor}
+        left=${rerollLeft}
+        top=${buttonTop}
+        button=${{ ...reroll, id: 'reroll', intent: 'positive', width: buttons.reroll }}
+      />
+      <${RunShopButton}
+        cursor=${cursor}
+        left=${leaveLeft}
+        top=${buttonTop}
+        button=${{ id: 'leave', label: 'Leave', intent: 'neutral', width: buttons.leave, onPress: onLeave }}
+      />
     </${CleanPanel}>`;
   }
 
@@ -497,6 +514,11 @@ G.RunShopKit = (() => {
     REFUSAL_TONE,
     CARD_COUNT,
     sectionTops,
+    cursorItem,
+    KeyOverlay,
+    TypeWell,
+    RunShopHeader,
+    RunShopButton,
     RunShopWindow,
     RunShopTeamRow,
     RunShopCard,

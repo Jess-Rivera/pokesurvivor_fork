@@ -10,7 +10,7 @@ const { TOAST_TEST, readToasts, letPageTimePass, waitForNoToasts } = require('..
 /** Picks cards until the draft closes (a Vitamins card asks for a stat on the same screen). */
 async function pickUntilClosed(page) {
   while (await page.evaluate(() => G.UI.isOpen('scr-levelup')))
-    await page.evaluate(() => document.querySelector('#cards .card').click());
+    await page.evaluate(() => document.querySelector('#scr-levelup [data-cursor-id="card-0"]').click());
 }
 
 module.exports = {

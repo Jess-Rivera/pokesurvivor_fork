@@ -496,3 +496,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess decided: the co-op mode of the screen is deferred (#250). One smoke replaces `level-up/reroll-key-follows-binding.js`. The feel test is the visual check. #232 closes with #238.
 - `G.LevelUp.offer` makes no new-move card, so the done-condition does not include one.
 - Stopped at: the build plan for #238 (next session). No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 and #232 built and closed
+- New `js/ui/level-up-screen.js` (G.LevelUpScreen) draws design D from the library. The old level-up code left `js/ui/run-ui.js`. `RunShopHeader` and `RunShopButton` came out of `RunShopWindow`, and the shops look the same. New `chip.two` (TwoChip).
+- Reroll stays at 0 rerolls, and a press shows "No rerolls left" (#232). Smoke `level-up/library-screen` replaces `reroll-key-follows-binding.js`.
+- Feel test fixes: the card icons and the Vitamin sprites scale smoothly (no `pixelated`). The Vitamin sprites load when the screen opens.
+- Jess ruled the reroll weights (6x) and the card text (decision 2026-12-08-238-level-up-reroll-and-card-text).
+- Filed #251 (End Run close) and #252 (teal text and Cards Taken tooltips in the pause menu).
+- Stopped at: Jess merges the branch into feature/126-ui-work-2. The board page text still shows "Works on:" (a board copy).

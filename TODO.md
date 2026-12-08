@@ -9,19 +9,20 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-07)
+## Next (Jess 2026-12-01, updated 2026-12-08)
 The 2026-12-07 library audit filed #238 to #249 under #126. Jess's order for this parent branch:
 0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
-   - #238 + #232 level-up screen. The slice opening is done (2026-12-08, on the #238 issue). The next session writes
-     the build plan and, after Jess approves the plan, does the build. #232 closes with #238. Co-op mode is in #250 (deferred).
+   - #238 + #232 level-up screen: built and closed 2026-12-08. Jess merges feature/238-levelup-library into
+     feature/126-ui-work-2. Co-op mode is in #250 (deferred).
    - #241 + #242 remove the old Pokedex, News and Support screens (before #239: News has a link in Settings)
    - #239 + #240 Settings, then Missions and Achievements
    - #243 + #244 the bond pink token, the canvas HUD arrows, labels and Silver
    - After the merge, on a new parent branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
      #234, #230, #221 and #222 (umbrella #105), #179, #180
-   - Other: #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214, #110
+   - Other: #252 pause detail teal text and Cards Taken tooltips (ready, its tooltip text is open), #220 pixelfx
+     (lab first), #219 renames, #95 (smoke check only), #214, #110
    - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
-   - Triage: #183 #184 #185 #203 #215 #216 #220 #231.
+   - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251.
    - Later: #158, #210 and #249 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
    - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).

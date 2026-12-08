@@ -430,22 +430,18 @@ G.Game = (() => {
       state = 'levelup';
       G.UI.hide('scr-pause');
       G.Audio.sfx('levelup');
-      G.RunUI.showLevelUp(
-        level,
-        G.LevelUp.offer(pl, 3, roster),
-        (card, t) => {
-          G.Audio.sfx('confirm');
-          card.apply(pl, t && t.pl, t && t.move);
-          G.Coop.localPicked();
-        },
-        true
-      );
+      // the co-op wait line under the cards is deferred to #250
+      G.LevelUpScreen.open(level, G.LevelUp.offer(pl, 3, roster), (card) => {
+        G.Audio.sfx('confirm');
+        card.apply(pl);
+        G.Coop.localPicked();
+      });
     },
-    waiting(names) {
-      G.RunUI.setWaiting(names);
+    waiting() {
+      // who still has to choose: the wait line is deferred to #250
     },
     resume() {
-      G.RunUI.closeLevelUp();
+      G.LevelUpScreen.close();
       if (state === 'levelup') {
         state = holdBy.length ? 'held' : 'playing';
         afterLevelUp();
@@ -745,14 +741,14 @@ G.Game = (() => {
     state = 'levelup';
     G.Audio.sfx('levelup');
     G.SimBus.emit('card:offer', { level: pl.level, options: cards.map((card) => card.key || card.title) }); // #166
-    G.RunUI.showLevelUp(pl.level, cards, (card) => {
+    G.LevelUpScreen.open(pl.level, cards, (card) => {
       G.Audio.sfx('confirm');
       card.apply(pl);
       G.SimBus.emit('card:pick', { level: pl.level, key: card.key || card.title, choice: card.choice || null }); // #166
       state = 'playing';
     });
     // confetti from the popup's top corners; it fades out over 1 s once the screen closes (js/ui/confetti.js)
-    if (G.Confetti) G.Confetti.burstFrom('scr-levelup');
+    if (G.Confetti) G.Confetti.burstFrom('scr-levelup', G.LevelUpScreen.windowElement);
   }
 
   // ---------------- links ----------------
@@ -1050,7 +1046,7 @@ G.Game = (() => {
       if (G.Input.tap('escape')) return; // that Esc closed Settings: it must not also close the pause menu behind it
     }
     if (state === 'levelup') {
-      G.RunUI.levelKeys();
+      G.LevelUpScreen.keys();
       return;
     }
     if (G.UI.isOpen('scr-shop')) {

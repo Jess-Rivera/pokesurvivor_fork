@@ -72,21 +72,17 @@ G.Confetti = (() => {
   }
 
   /**
-   * Burst from the top corners of a screen's popup box (its layout box, so the box's pop-in scale does not move the
-   * corners). screenId: the screen whose closing starts the fade.
+   * Burst from the top corners of a screen's popup box, where it shows on the screen (the level-up window sits on a
+   * scaled stage, #238). screenId: the screen whose closing starts the fade; box: the popup element.
    */
-  function burstFrom(screenId) {
-    const screen = document.getElementById(screenId),
-      box = screen && screen.querySelector('.box');
-    if (!box) return;
+  function burstFrom(screenId, box) {
+    const screen = document.getElementById(screenId);
+    if (!screen || !box) return;
     ensureCanvas();
     resize();
     const quality = G.Settings && G.Settings.fx != null ? G.Settings.fx : 2,
       count = Math.max(4, Math.round(PIECES_PER_CORNER * (QUALITY_SHARE[quality] || 1)));
-    // the box is laid out inside the fixed, full-screen .scr, so its offsets are screen coordinates
-    const left = box.offsetLeft,
-      top = box.offsetTop,
-      right = left + box.offsetWidth;
+    const { left, top, right } = box.getBoundingClientRect();
     launch(left, top, -1, count);
     launch(right, top, 1, count);
     watchedScreen = screen;

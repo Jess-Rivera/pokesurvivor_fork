@@ -125,6 +125,7 @@
     'RunUI',
     'RunShopKit',
     'ShopUI',
+    'LevelUpScreen',
     'CatchUI',
     'KeepSellUI',
     'SettingsUI',
