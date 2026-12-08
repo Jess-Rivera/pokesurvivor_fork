@@ -483,3 +483,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - The heart signs sit at the heart center. Pierce is `base-pierce-attempt-4`, and it does not touch the badge.
 - All Damage Up is `damage-up.png` now (was `attack-up.png`). The vitamin art moved to `primitives/base-vitamin.png`.
 - Stopped at: Jess makes the mockups. No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 design final: colors, design D, the badge and the dither
+- Jess ruled the card colors (decision 2026-12-08-238-level-up-card-colors). The board calls the Unified ramps "Base" (`color.baseRed.*` and so on). The game tokens do not change.
+- Jess picked design D, the look of A at the size of C (decision 2026-12-08-238-level-up-design-d). The page mockups/level-up keeps only the Current tab.
+- The icon tool centers each drawing and writes the badge to `upgrade-badge.png`. Pierce moves 0.04 of the icon side to the right.
+- Pick a Vitamin uses a 2 px Bayer dither of its three stat colors (the middle 70% between two colors dithers).
+- Stopped at: the slice opening for #238 (next session). No game code changed.

@@ -9,8 +9,10 @@ Last updated: 2026-12-08 (Claude Code, home). Branch: feature/238-levelup-librar
    2026-12-08-238-level-up-card-colors. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, tab Current).
 2. The 20 card icons are centered, and the badge is the separate `upgrade-badge.png`. `tools/make_upgrade_card_icons.py`
    makes them from `primitives/`.
-3. Next: the slice opening (goal, done, test), then the build plan. The build MUST bake the card colors into copies
-   (no CSS mask tint on file://).
+3. Next session (Jess 2026-12-08): the slice opening only. Agree the goal, the done-condition and the end-goal test,
+   and put them in the #238 issue. Then a new session writes the build plan and does the build.
+4. The build MUST bake the card colors into copies (no CSS mask tint on file://). The well dither and the badge are
+   on the board page. The game needs its own copy of them.
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
@@ -22,7 +24,6 @@ Last updated: 2026-12-08 (Claude Code, home). Branch: feature/238-levelup-librar
 ## Watch
 - The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
 - DECISIONS.md and BALANCE.md are over 60 KB: Jess decides on a move of old entries to the archives.
-- In design C, an Electric card's yellow rim is near the cursor yellow.
 
 ## Open owner decisions
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
