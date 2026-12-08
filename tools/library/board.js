@@ -107,6 +107,8 @@ const NAV = [
       { id: 'mockups/level-up', title: 'Level Up' },
       // the Settings screen, layout A (#239, Jess 2026-12-08)
       { id: 'mockups/settings', title: 'Settings' },
+      // the Missions and Achievements screen, two looks for Jess's pick (#240)
+      { id: 'mockups/goals', title: 'Missions and Achievements' },
     ],
   },
 ];

@@ -15,7 +15,7 @@ const SETTINGS = {
   titleSize: 24,
   titleTop: 24,
   dividerTop: 70,
-  frame: { width: 1300, height: 820, railTop: 96, rowsLeft: 268, rowsWidth: 600 },
+  frame: { width: 1340, height: 820, railTop: 96, rowsLeft: 308, rowsWidth: 600 },
   row: { height: 42, labelSize: 16, headingSize: 13, controlGap: 10, valueSize: 16 },
   button: { height: 36, fontSize: 14, charWidth: 13, padding: 34 }, // a small button.glitch, sized by its label
   cyclerWidth: 260,

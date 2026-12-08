@@ -7,7 +7,7 @@
 // loads after toggle-draft.js (tealTone), glitch-draft.js and cursor-draft.js. Board only.
 'use strict';
 const TAB_PIECE = {
-  width: 200,
+  width: 240, // fits the longest label so far (Achievements, #240)
   height: 54,
   gap: 8,
   fontSize: 18,
