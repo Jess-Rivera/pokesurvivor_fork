@@ -364,8 +364,6 @@ G.I18n.add({
   'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago', 'hace {x} días': '{x} days ago', 'Visto': 'Seen',
   'Aceptar': 'Accept', 'Rechazar': 'Decline', 'Quitar': 'Remove', 'Invitar': 'Invite', 'En la sala': 'In the room', 'En tu sala': 'In your room',
   '¿Quitar a {x} de tus amigos?': 'Remove {x} from your friends?', 'Cancelar': 'Cancel',
-  'Crea una cuenta para jugar con amigos y salir en el ranking.': 'Create an account to play with friends and appear on the leaderboard.',
-  'Esto necesita la versión online del juego (con la nube).': 'This needs the online version of the game (with the cloud).',
   'Primero elige tu apodo.': 'Choose your nickname first.', 'Escribe el apodo exacto de tu amigo.': 'Type your friend\'s exact nickname.',
   'No hay ningún jugador con ese apodo.': 'There\'s no player with that nickname.', 'Ese eres tú.': 'That\'s you.', 'Ya sois amigos.': 'You\'re already friends.',
   'Ya le enviaste una solicitud.': 'You already sent them a request.', 'Solicitud enviada a {x}': 'Request sent to {x}', 'Ahora eres amigo de {x}': 'You\'re now friends with {x}',
