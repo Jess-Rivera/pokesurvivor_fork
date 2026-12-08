@@ -23,6 +23,11 @@ const NAV = [
     items: [
       { id: 'primitives/buttons', title: 'Buttons' },
       { id: 'primitives/toggles', title: 'Toggles' },
+      // the slider draft for the Settings screen (#239, Jess 2026-12-08)
+      { id: 'primitives/sliders', title: 'Sliders' },
+      // a value that stays picked, and the tab piece, for the Settings screen (#239, Jess 2026-12-08)
+      { id: 'primitives/toggle-buttons', title: 'Toggle Buttons' },
+      { id: 'primitives/tabs', title: 'Tabs' },
       { id: 'primitives/cursor', title: 'Cursor' },
       { id: 'primitives/panels', title: 'Panels' },
       { id: 'primitives/squares', title: 'Squares' },
@@ -100,6 +105,8 @@ const NAV = [
       { id: 'mockups/ev-screen', title: 'EV Screen' },
       // the approved level-up screen (#238, decision 2026-12-08-238-level-up-design-d)
       { id: 'mockups/level-up', title: 'Level Up' },
+      // the Settings screen, layout A (#239, Jess 2026-12-08)
+      { id: 'mockups/settings', title: 'Settings' },
     ],
   },
 ];
