@@ -9,8 +9,9 @@ Last updated: 2026-12-08 (Claude Code, home). Branch: feature/238-levelup-librar
    2026-12-08-238-level-up-card-colors. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, tab Current).
 2. The 20 card icons are centered, and the badge is the separate `upgrade-badge.png`. `tools/make_upgrade_card_icons.py`
    makes them from `primitives/`.
-3. Next session (Jess 2026-12-08): the slice opening only. Agree the goal, the done-condition and the end-goal test,
-   and put them in the #238 issue. Then a new session writes the build plan and does the build.
+3. The slice opening is done (2026-12-08): the goal, the done-condition and the end-goal test are in the #238 issue.
+   Next session: write the build plan (no code), get the approval of Jess, then do the build. #232 closes with #238.
+   The co-op mode of the screen is deferred to #250. One new smoke replaces `level-up/reroll-key-follows-binding.js`.
 4. The build MUST bake the card colors into copies (no CSS mask tint on file://). The well dither and the badge are
    on the board page. The game needs its own copy of them.
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.

@@ -490,3 +490,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - The icon tool centers each drawing and writes the badge to `upgrade-badge.png`. Pierce moves 0.04 of the icon side to the right.
 - Pick a Vitamin uses a 2 px Bayer dither of its three stat colors (the middle 70% between two colors dithers).
 - Stopped at: the slice opening for #238 (next session). No game code changed.
+
+## 2026-12-08 (Claude Code, home), #238 slice opening
+- The goal, the done-condition (8 items) and the end-goal test are in the #238 issue body.
+- Jess decided: the co-op mode of the screen is deferred (#250). One smoke replaces `level-up/reroll-key-follows-binding.js`. The feel test is the visual check. #232 closes with #238.
+- `G.LevelUp.offer` makes no new-move card, so the done-condition does not include one.
+- Stopped at: the build plan for #238 (next session). No game code changed.
