@@ -186,7 +186,7 @@ Settings > Controls." Verify the file still parses after editing.
 
 Upstream also made the Settings tab row scroll sideways on phones (fork has `#set-tabs { flex-wrap: wrap; }`
 but not the mobile rule). Only needed if you add the Accessibility tab and the row gets crowded. Upstream rule,
-inside the existing mobile media query next to the `#scr-dex .gen-tabs` rules:
+inside a mobile media query (`max-height: 520px`; the `#scr-dex` rules it sat next to went with #241):
 ```css
 #set-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 #set-tabs::-webkit-scrollbar { display: none; }

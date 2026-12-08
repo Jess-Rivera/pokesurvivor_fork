@@ -424,8 +424,8 @@ G.Tokens = (() => {
     {
       name: 'layer.toast',
       value: 60,
-      job: 'Toasts; the support screen',
-      usedBy: '.toast-layer (the toast stack and the anchored toasts), #scr-support',
+      job: 'Toasts',
+      usedBy: '.toast-layer (the toast stack and the anchored toasts)',
     },
     { name: 'layer.ask', value: 62, job: 'The shared ask dialog (G.UI.ask)', usedBy: '#scr-ask' },
     { name: 'layer.legal', value: 65, job: 'The legal screen', usedBy: '#scr-legal' },

@@ -1,5 +1,5 @@
 /* ============ menu.js: the Main Menu (its rows) and the region select before a run ============
- * Starts the menu screens split out of it (#154): menu-dex-grid.js, menu-pokedex.js, menu-team.js,
+ * Starts the menu screens split out of it (#154): menu-team.js,
  * menu-team-copies.js, menu-upgrades.js. Other modules call only G.MenuUI (init, open, GEN_NAMES, REGION_NAMES).
  * The rows and the region cards are Preact pieces drawn into dev.html's hosts (#206); their keys and mouse follow
  * G.Lib.MenuCursor, as the Shop, Inventory and Team menu do (decision 2026-12-01-206-main-menu-keys-match-the-other-menus).

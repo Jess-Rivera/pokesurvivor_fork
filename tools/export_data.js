@@ -76,7 +76,6 @@ for (const f of [
   'js/data/items.js',
   'js/data/achievements.js',
   'js/world/tiles.js',
-  'js/data/funding.js',
 ]) {
   try {
     load(f);
@@ -123,7 +122,6 @@ const out = {
   arenas: Object.fromEntries(
     Object.entries(G.ARENA_THEMES || (G.Tiles && G.Tiles.ARENA_THEMES) || {}).map(([k, v]) => [k, v.name])
   ),
-  funding: { kofi: G.Funding.kofi, sponsors: G.Funding.sponsors, costs: G.Funding.costs },
   en: EN,
 };
 fs.mkdirSync(path.join(__dirname, 'cache'), { recursive: true });
