@@ -7,7 +7,23 @@ Date: 2026-12-07. Source: the card list in `js/systems/team-cards.js` (`CARDS`) 
 - Vitamin cards: each card takes the color of the stat that it increases.
 - Next: Jess makes mockups that use the new icons. The build plan comes after the mockups.
 
-## Icons that exist now
+## The new icons (done 2026-12-07)
+- The 20 icons are in `assets/icons/upgrade-card-icons/`. Each icon is 64 x 64 px, white on transparent, as the type
+  icons are.
+- `tools/make_upgrade_card_icons.py` makes the icons from the primitives in `primitives/`. To change an icon, edit its
+  primitive or a constant, then run the tool again. Do not edit the output PNG files.
+- The layout:
+  - The drawing sits in a box at the bottom left.
+  - The arrow badge sits at one size in the top-right corner.
+  - The tool cuts a thin gap out of the drawing around the badge.
+  - On the 3 heart cards, the tool cuts the sign out of the heart center first, then applies the badge.
+  - Pierce (`base-pierce-attempt-4`) gets the largest size that does not touch the badge.
+- File names: All Damage Up is `damage-up.png`. Attack Speed Up is `cooldown-rate-up.png`. Pick a Vitamin is
+  `vitamin.png`, and it has no badge.
+- For the build: the icons are white. A CSS mask tint does not load on file://. Thus a card color MUST be baked into a
+  copy, as `tools/make_learn_status_icons.py` does.
+
+## Icons that existed before
 | Card | Art |
 |---|---|
 | The 18 Type Damage cards | `assets/icons/types/` |

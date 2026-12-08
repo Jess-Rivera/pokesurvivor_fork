@@ -12,7 +12,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 ## Next (Jess 2026-12-01, updated 2026-12-07)
 The 2026-12-07 library audit filed #238 to #249 under #126. Jess's order for this parent branch:
 0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
-   - #238 + #232 level-up screen (in progress: Jess makes icon mockups, see the #238 Icon List)
+   - #238 + #232 level-up screen (in progress: icons done, Jess makes the mockups, see the #238 Icon List)
    - #241 + #242 remove the old Pokedex, News and Support screens (before #239: News has a link in Settings)
    - #239 + #240 Settings, then Missions and Achievements
    - #243 + #244 the bond pink token, the canvas HUD arrows, labels and Silver

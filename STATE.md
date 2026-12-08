@@ -6,8 +6,9 @@ Last updated: 2026-12-07 (Claude Code, home). Branch: feature/238-levelup-librar
 ## START HERE
 #238 (the level-up screen from the UI library) is open. #232 (Reroll at 0 rerolls) folds into it.
 1. Jess's calls (2026-12-07): the size of design C and the look of design A. Each Vitamin card takes its stat color.
-2. Jess makes mockups that use new card icons. The list of 20 icons is in
-   `docs/AI Outputs/Issue-238/238 - Icon List.md`. Then the slice opening (goal, done, test) and the build plan.
+2. The 20 card icons are done: `assets/icons/upgrade-card-icons/`, 64 px, white. `tools/make_upgrade_card_icons.py`
+   makes them from `primitives/`. Next: Jess makes mockups that use the icons. Then the slice opening (goal, done,
+   test) and the build plan. The build MUST bake the card colors into copies (no CSS mask tint on file://).
 3. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, committed in e2d4859f).
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).

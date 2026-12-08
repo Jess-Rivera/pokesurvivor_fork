@@ -476,3 +476,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Wrote docs/AI Outputs/Issue-238/238 - Icon List.md: 20 card icons to make (the Type cards and Vitamin items have art).
 - Open: one orange for Payload and Protein, because the Unified pool has no orange.
 - Stopped at: Jess makes the icon mockups. No game code changed.
+
+## 2026-12-07 (Claude Code, home), #238 card icons built
+- Jess drew the primitives. `tools/make_upgrade_card_icons.py` makes the 20 icons from them (64 px, white).
+- Jess picked the layout: the drawing at the bottom left, one badge size at the top right, a thin gap around the badge.
+- The heart signs sit at the heart center. Pierce is `base-pierce-attempt-4`, and it does not touch the badge.
+- All Damage Up is `damage-up.png` now (was `attack-up.png`). The vitamin art moved to `primitives/base-vitamin.png`.
+- Stopped at: Jess makes the mockups. No game code changed.
