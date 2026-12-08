@@ -206,9 +206,12 @@ const withCursor = (left, top, inner) =>
 
 // ---------- card.vertical on panel.shopCard (clean-draft.js: panel.clean with a grey.raised body) ----------
 /** A card: the picture, a divider, the name, the description, its button. look: lit, dimmed, or dimmedButButton.
- *  card is its sizes (SHOP.card, or the Pokeballs tab's SHOP.ballCard). */
+ *  card is its sizes (SHOP.card, or the Pokeballs tab's SHOP.ballCard); a card may set nameSize and lineSize (the
+ *  level-up's big cards), else the shop's text sizes. */
 function shopCard({ picture, name, description, button, look = 'lit', card = SHOP.card }) {
   const c = card,
+    nameSize = c.nameSize || SHOP.text.name,
+    lineSize = c.lineSize || SHOP.text.line,
     buttonTop = c.height - c.buttonBottom - c.buttonHeight,
     whole = look === 'dimmed' ? `opacity:${c.dimmed}` : '',
     part = look === 'dimmedButButton' ? `opacity:${c.dimmed}` : '';
@@ -217,8 +220,8 @@ function shopCard({ picture, name, description, button, look = 'lit', card = SHO
     <div class="lib-shop-picture" style="${place((c.width - c.iconSize) / 2, c.iconTop)};width:${px(c.iconSize)};
       height:${px(c.iconSize)};${part}">${picture}</div>
     ${divider(c.textInset, c.textInset, c.dividerTop, part)}
-    ${shopText(name, SHOP.text.name, SHOP_COLOURS.name, `${place(c.textInset, c.nameTop)};right:${px(c.textInset)};${part}`)}
-    ${shopText(description, SHOP.text.line, SHOP_COLOURS.text, `${place(c.textInset, c.descTop)};right:${px(c.textInset)};${part}`)}
+    ${shopText(name, nameSize, SHOP_COLOURS.name, `${place(c.textInset, c.nameTop)};right:${px(c.textInset)};${part}`)}
+    ${shopText(description, lineSize, SHOP_COLOURS.text, `${place(c.textInset, c.descTop)};right:${px(c.textInset)};${part}`)}
     <div style="${place((c.width - c.buttonWidth) / 2, buttonTop)}">${button}</div></div>`;
 }
 /** A grid of cards in a scroll box, at the pane's place; no scroll bar when every card fits. */

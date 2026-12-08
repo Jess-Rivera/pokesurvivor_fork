@@ -12,14 +12,15 @@ Date: 2026-12-07. Source: the card list in `js/systems/team-cards.js` (`CARDS`) 
   icons are.
 - `tools/make_upgrade_card_icons.py` makes the icons from the primitives in `primitives/`. To change an icon, edit its
   primitive or a constant, then run the tool again. Do not edit the output PNG files.
-- The layout:
-  - The drawing sits in a box at the bottom left.
-  - The arrow badge sits at one size in the top-right corner.
-  - The tool cuts a thin gap out of the drawing around the badge.
-  - On the 3 heart cards, the tool cuts the sign out of the heart center first, then applies the badge.
-  - Pierce (`base-pierce-attempt-4`) gets the largest size that does not touch the badge.
+- The layout (Jess 2026-12-08: the badge is a separate file):
+  - Each drawing is centered in its icon. No icon contains the badge.
+  - The badge is `upgrade-badge.png` (64 px high). The screen draws it at one position on each upgrade card. The
+    badge sits at the top-right corner of the well, partly out of the well, and it has an ink outline.
+  - On the 3 heart cards, the tool cuts the sign out of the heart center.
+  - Pierce moves 0.04 of the icon side to the right (`OPTICAL_NUDGE_RIGHT`), because its two rings looked left of
+    center. Its height does not change.
 - File names: All Damage Up is `damage-up.png`. Attack Speed Up is `cooldown-rate-up.png`. Pick a Vitamin is
-  `vitamin.png`, and it has no badge.
+  `vitamin.png`, and the screen draws no badge on it.
 - For the build: the icons are white. A CSS mask tint does not load on file://. Thus a card color MUST be baked into a
   copy, as `tools/make_learn_status_icons.py` does.
 

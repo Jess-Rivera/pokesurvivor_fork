@@ -1,16 +1,15 @@
 """tools/make_upgrade_card_icons.py: builds the level-up card icons (#238) from Jess's primitives.
 
 The primitives in assets/icons/upgrade-card-icons/primitives/ are drawings on transparent, one per card, plus one
-upgrade arrow (the badge). Each icon is composed the same way, so the set stays consistent:
-- the drawing fits a box anchored bottom-left;
-- the badge sits at one size in the top-right corner;
-- a thin gap is cut out of the drawing around the badge.
-The three heart cards cut a sign (plus, minus, Poke Ball) out of the heart's centre before the badge is applied.
-Pierce takes the biggest size that stays clear of the badge, so its arrow tip is never cut.
+upgrade arrow (the badge). Jess 2026-12-08: the badge is its own file, so every drawing sits centred and the screen
+places the badge at one spot for every card:
+- each drawing fits a centred box, so its middle is the icon's middle;
+- the badge is upgrade-badge.png, cropped to the arrow; the screen draws it over the card's well.
+The three heart cards cut a sign (plus, minus, Poke Ball) out of the heart's centre.
 Work happens at WORK_SIZE and is scaled down to ICON_SIZE at the end. The output is white on transparent at 64 px,
 like the type icons in assets/icons/types/.
 
-To change a size or the gap, change one constant and run: python tools/make_upgrade_card_icons.py
+To change a size, change one constant and run: python tools/make_upgrade_card_icons.py
 """
 
 from pathlib import Path
@@ -21,16 +20,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "assets" / "icons" / "upgrade-card-icons"
 PRIMITIVES = OUTPUT / "primitives"
 
-ICON_SIZE = 64  # px, the size of the type icons
+ICON_SIZE = 64  # px, the size of the type icons; the badge's height too
 WORK_SIZE = 512  # px, composed at 8x and scaled down once
-# The fractions below are of the icon's side.
-PADDING = 0.04  # the empty border
-DRAWING_BOX = 0.84  # the drawing's box, anchored bottom-left inside the padding
-BADGE_HEIGHT = 0.56  # the badge's height; it sits in the top-right corner
-BADGE_GAP = 0.035  # the gap cut out of the drawing around the badge
+PADDING = 0.04  # of the icon's side: the empty border round the centred drawing
 HEART_SIGN_DROP = 0.05  # of the heart's height: the sign sits this much below the heart's widest point
+# optical nudges (Jess 2026-12-08), of the icon's side, rightward: a drawing whose main shape is off its box's middle
+# reads off-centre though its box is centred. Pierce: the two rings read as the icon and sit left of the arrow's box.
+# A nudge never pushes the drawing past the canvas edge (Pierce: its padding, about 3 px in the 104 px well)
+OPTICAL_NUDGE_RIGHT = {"base-pierce-attempt-4": 0.04}
 
-# output name: primitive. Each is a drawing plus the badge.
+# output name: primitive
 PLAIN_ICONS = {
     "ailment-up": "base-ailment-chance",
     "damage-up": "base-attack-damage",
@@ -39,6 +38,7 @@ PLAIN_ICONS = {
     "impact-speed-up": "base-impact-speed",
     "knockback-up": "base-knockback",
     "lifetime-up": "base-lifetime-duration",
+    "pierce-up": "base-pierce-attempt-4",
     "projectile-count-up": "base-projectile-count",
     "projectile-speed-up": "base-projectile-speed",
     "range-up": "base-range-up",
@@ -46,6 +46,7 @@ PLAIN_ICONS = {
     "size-up": "base-size",
     "stat-climb-up": "base-stat-climb",
     "stat-duration-up": "base-stat-duration",
+    "vitamin": "base-vitamin",  # opens the stat choice: the screen draws no badge on it
     "width-up": "base-width-up",
 }
 # output name: (sign primitive, sign width as a fraction of the heart's width)
@@ -54,9 +55,7 @@ HEART_ICONS = {
     "recoil-reduction-up": ("base-negative-2", 0.40),
     "bench-regen-up": ("base-pokeball", 0.50),
 }
-PIERCE = ("pierce-up", "base-pierce-attempt-4")
-VITAMIN = ("vitamin", "base-vitamin")  # opens the stat choice: no badge
-BADGE = "upgrade-arrow"
+BADGE = ("upgrade-badge", "upgrade-arrow")
 
 
 def load_mask(primitive):
@@ -72,55 +71,16 @@ def fit(mask, box_width, box_height):
     return mask.resize(size, Image.LANCZOS)
 
 
-def fraction(value):
-    """A fraction of the icon's side, in work pixels."""
-    return round(WORK_SIZE * value)
-
-
-def place_drawing(mask):
-    """The drawing on a work canvas, centred in its box, the box anchored bottom-left."""
+def place_drawing(mask, nudge_right=0.0):
+    """The drawing on a work canvas, as big as the padding allows, centred, then nudged right (height unchanged)."""
     canvas = Image.new("L", (WORK_SIZE, WORK_SIZE), 0)
-    padding = fraction(PADDING)
-    box = round((WORK_SIZE - 2 * padding) * DRAWING_BOX)
+    box = WORK_SIZE - 2 * round(WORK_SIZE * PADDING)
     drawing = fit(mask, box, box)
-    left = padding + (box - drawing.width) // 2
-    top = WORK_SIZE - padding - box + (box - drawing.height) // 2
-    canvas.paste(drawing, (left, top))
+    left = (WORK_SIZE - drawing.width) // 2 + round(WORK_SIZE * nudge_right)
+    if left + drawing.width > WORK_SIZE:
+        raise ValueError("the nudge pushes the drawing past the canvas edge")
+    canvas.paste(drawing, (left, (WORK_SIZE - drawing.height) // 2))
     return canvas
-
-
-def badge_layer():
-    """The badge on a work canvas, in the top-right corner."""
-    badge = load_mask(BADGE)
-    height = fraction(BADGE_HEIGHT)
-    badge = badge.resize((round(badge.width * height / badge.height), height), Image.LANCZOS)
-    canvas = Image.new("L", (WORK_SIZE, WORK_SIZE), 0)
-    corner_padding = fraction(PADDING / 2)
-    canvas.paste(badge, (WORK_SIZE - badge.width - corner_padding, corner_padding))
-    return canvas
-
-
-def solid_silhouette(mask):
-    """Each column filled between its top and bottom pixel: closes the badge's stripes into one shape."""
-    source = mask.load()
-    solid = Image.new("L", mask.size, 0)
-    target = solid.load()
-    for column in range(mask.width):
-        rows = [row for row in range(mask.height) if source[column, row] > 128]
-        for row in range(rows[0], rows[-1] + 1) if rows else ():
-            target[column, row] = 255
-    return solid
-
-
-def badge_keep_out():
-    """The area the drawing may not use: the badge's silhouette grown by the gap."""
-    gap_filter_size = fraction(BADGE_GAP) * 2 + 1
-    return solid_silhouette(badge_layer()).filter(ImageFilter.MaxFilter(gap_filter_size))
-
-
-def add_badge(drawing_canvas):
-    """The gap cut out of the drawing, then the badge drawn on top."""
-    return ImageChops.lighter(ImageChops.subtract(drawing_canvas, badge_keep_out()), badge_layer())
 
 
 def widest_point(mask):
@@ -136,7 +96,7 @@ def widest_point(mask):
 
 
 def heart_icon(sign_primitive, sign_width):
-    """The sign cut out of the whole heart at its centre, then the badge."""
+    """The sign cut out of the whole heart at its centre."""
     heart = place_drawing(load_mask("base-heart"))
     left, top, right, bottom = heart.getbbox()
     centre_x = (left + right) / 2  # the heart is symmetric: its middle lines up with the tip
@@ -146,40 +106,26 @@ def heart_icon(sign_primitive, sign_width):
     sign = fit(load_mask(sign_primitive), sign_size, sign_size)
     sign_layer = Image.new("L", heart.size, 0)
     sign_layer.paste(sign, (round(centre_x - sign.width / 2), round(centre_y - sign.height / 2)))
-    return add_badge(ImageChops.subtract(heart, sign_layer))
+    return ImageChops.subtract(heart, sign_layer)
 
 
-def clear_of_badge_icon(primitive):
-    """The biggest size, bottom-left anchored, that does not touch the badge or its gap."""
-    mask = load_mask(primitive)
-    padding = fraction(PADDING)
-    keep_out = badge_keep_out()
-    for width in range(WORK_SIZE - 2 * padding, 0, -4):
-        drawing = mask.resize((width, max(1, round(mask.height * width / mask.width))), Image.LANCZOS)
-        canvas = Image.new("L", (WORK_SIZE, WORK_SIZE), 0)
-        canvas.paste(drawing, (padding, WORK_SIZE - padding - drawing.height))
-        if not ImageChops.multiply(canvas, keep_out).getbbox():
-            return add_badge(canvas)
-    raise ValueError(f"{primitive} does not fit beside the badge")
-
-
-def save_icon(name, work_canvas):
-    """The work canvas scaled to ICON_SIZE, saved white on transparent."""
-    alpha = work_canvas.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS)
-    icon = Image.new("RGBA", (ICON_SIZE, ICON_SIZE), (255, 255, 255, 0))
-    icon.putalpha(alpha)
-    icon.save(OUTPUT / f"{name}.png")
+def save_white(name, alpha):
+    """An alpha mask saved white on transparent."""
+    image = Image.new("RGBA", alpha.size, (255, 255, 255, 0))
+    image.putalpha(alpha)
+    image.save(OUTPUT / f"{name}.png")
 
 
 def main():
     for name, primitive in PLAIN_ICONS.items():
-        save_icon(name, add_badge(place_drawing(load_mask(primitive))))
+        drawing = place_drawing(load_mask(primitive), OPTICAL_NUDGE_RIGHT.get(primitive, 0.0))
+        save_white(name, drawing.resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS))
     for name, (sign_primitive, sign_width) in HEART_ICONS.items():
-        save_icon(name, heart_icon(sign_primitive, sign_width))
-    save_icon(PIERCE[0], clear_of_badge_icon(PIERCE[1]))
-    save_icon(VITAMIN[0], place_drawing(load_mask(VITAMIN[1])))
-    count = len(PLAIN_ICONS) + len(HEART_ICONS) + 2
-    print(f"wrote {count} icons to {OUTPUT.relative_to(ROOT)}")
+        save_white(name, heart_icon(sign_primitive, sign_width).resize((ICON_SIZE, ICON_SIZE), Image.LANCZOS))
+    badge = load_mask(BADGE[1])
+    save_white(BADGE[0], badge.resize((round(badge.width * ICON_SIZE / badge.height), ICON_SIZE), Image.LANCZOS))
+    count = len(PLAIN_ICONS) + len(HEART_ICONS)
+    print(f"wrote {count} icons and {BADGE[0]}.png to {OUTPUT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

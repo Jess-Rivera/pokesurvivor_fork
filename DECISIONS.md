@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-08, #238 level-up design D: the look of A at the size of C, the separate upgrade badge (Jess)](docs/decisions/2026-12-08-238-level-up-design-d.md)
 - [2026-12-08, #238 level-up card colors: family ramps, the Vitamins gradient and the stat step (Jess)](docs/decisions/2026-12-08-238-level-up-card-colors.md)
 - [2026-12-07, #126 library audit rulings: remove the Pokedex, News and Support screens, the canvas HUD is in scope (Jess)](docs/decisions/2026-12-07-126-library-audit-rulings.md)
 - [2026-12-07, #236 mockup picks: the End Run intro, the EV screen columns and the Morale panel (Jess)](docs/decisions/2026-12-07-236-end-screen-mockup-picks.md)
