@@ -511,3 +511,21 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Test: `boot/boots-on-file.js` checks that the removed items are not in the page (red before, green after). `tooltips/pokedex-tooltips.js` is removed, because its only target was the old screen.
 - Feel test fix: the Friends and Leaderboard toast (`needOnline` in `js/ui/social-ui.js`) is in English.
 - Filed #253 (the dead chip CSS). Stopped at: Jess merges the branch into feature/126-ui-work-2. The next slice is #239 + #240.
+
+## 2026-12-08 (Claude Code, home), #239 + #240 opened, #254 filed
+- Jess merged #241 + #242 into feature/126-ui-work-2. The slice #239 + #240 is open on feature/239-240-settings-goals-library.
+- Jess decided: mockups first, one slice, the Account tab stays as it is, the Profile favorites stay (decision 2026-12-08-239-240-slice-opening).
+- A review of the Missions tab found old goals, a real-world clock from `js/net/ranking.js`, no mission for the newer systems, and Spanish text. Jess put a missions rework in the slice: #254 holds 6 open questions.
+- Stopped at: the #254 answers and the board mockups. No game code changed.
+
+## 2026-12-08 (Claude Code, home), #239 + #240 designs picked, plan approved, tests red
+- Board mockups: Settings (layout A) and Missions and Achievements (missions as rows, achievements as a grid). New board drafts: slider.track, toggle.button, tab.rail. The tab piece is 240 px wide.
+- Jess decided: decisions 2026-12-08-239-settings-design and 2026-12-08-240-goals-design. The Profile tab goes (filed #255, deferred). The Touch rows hide until #212. The user pill click does nothing. The mission and achievement texts become English.
+- The build plan is approved. Five new smokes (`settings/`, `goals/`) and the changed `tooltips/delay-slider.js` fail on the current code.
+- Process: plan-checker does not run on a UI-only plan (Jess). Stopped at: the build, in a new session.
+
+## 2026-12-08 (Claude Code, home), #239 + #240 built and closed
+- Built the plan, Parts A to E (commit 5d91568f). New pieces: slider.track, toggle.button, tab.rail, field.cycler. `G.MenuWindowKit.TabbedWindow` draws both windows. The Profile tab and the user pill click are gone. The mission and achievement text is English, and 105 lang-en.js entries are gone.
+- Changes from the plan: the smokes open the Main Menu first, because the sign-in name field takes the keys 50 ms after boot. `gyms-only-harness.js` no longer draws the goals screen in its stub DOM. The kit got `sidewaysOf`. The styles are in `css/bw-shop.css`. The category ids are English (`collection`, `survival`, `combat`, `other`).
+- Feel test fixes: the medal canvas stretched to 110 px, the card text left the card, 32 px before the scroll bar, and a smaller gap before the hint box. Jess passed the feel test.
+- Watch: `run-review/run-review-look` failed one time in the full run and passed alone (load). `[data-rebind]` in `G.Lib.MenuCursor.refusalId` has no user now.

@@ -1,39 +1,39 @@
-// Tooltip Delay setting (#102): a slider from 0 to 2 s in 0.05 s steps (stored in hundredths), at 0.4 s by default,
-// its value shown beside it; moving it to 1.5 s shows "1.50 s" and sets the setting.
+// Tooltip Delay setting (#102, drawn as slider.track since #239): a slider from 0 to 2 s in 0.05 s steps (stored in
+// hundredths), at 0.4 s by default, its value shown beside it; one Right press moves it to 0.45 s, shows "0.45 s" and
+// sets the setting. The slider's seam: role="slider" with aria-valuemin, aria-valuemax and aria-valuenow, and its
+// readout [data-slider-readout] (build plan docs/AI Outputs/Issue-239-240/239-240 Build Plan.md, section 2).
 'use strict';
-const { waitUntil } = require('../lib/setup.js');
+const { tapKey } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
+const { openSettings, cursorTo } = require('../lib/settings-screen.js');
+
+const ROW = '#scr-settings [data-setting="cursorTooltipDelay"]';
 
 const readSlider = (page) =>
-  page.evaluate(() => {
-    const input = document.querySelector('input[data-setting-slider="cursorTooltipDelay"]'),
-      readout = document.querySelector('[data-setting-readout="cursorTooltipDelay"]');
+  page.evaluate((row) => {
+    const slider = document.querySelector(row + ' [role="slider"]'),
+      readout = document.querySelector(row + ' [data-slider-readout]');
     return {
-      min: input.min,
-      max: input.max,
-      step: input.step,
-      value: input.value,
+      min: slider.getAttribute('aria-valuemin'),
+      max: slider.getAttribute('aria-valuemax'),
+      value: slider.getAttribute('aria-valuenow'),
       shown: readout.textContent.trim(),
       setting: G.Settings.get('cursorTooltipDelay'),
     };
-  });
+  }, ROW);
 
 module.exports = {
   async run(page) {
-    await page.evaluate(() => G.SettingsUI.open('ctl'));
-    await waitUntil(page, () => !!document.querySelector('input[data-setting-slider="cursorTooltipDelay"]'));
+    await openSettings(page, 'ctl');
+    await cursorTo(page, ROW);
     const before = await readSlider(page);
-    await page.evaluate(() => {
-      const input = document.querySelector('input[data-setting-slider="cursorTooltipDelay"]');
-      input.value = '150';
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    });
+    await tapKey(page, 'ArrowRight');
     const moved = await readSlider(page);
     expectState(
       { before, moved },
       {
-        before: { min: '0', max: '200', step: '5', value: '40', shown: '0.40 s', setting: 0.4 },
-        moved: { min: '0', max: '200', step: '5', value: '150', shown: '1.50 s', setting: 1.5 },
+        before: { min: '0', max: '200', value: '40', shown: '0.40 s', setting: 0.4 },
+        moved: { min: '0', max: '200', value: '45', shown: '0.45 s', setting: 0.45 },
       },
       'the Tooltip Delay slider'
     );

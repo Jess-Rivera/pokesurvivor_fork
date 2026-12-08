@@ -153,15 +153,19 @@ directly in English, with no `lang-en.js` entry.
   change animations, drawn by every Pokemon from `G.STATUS_ANIMS` in `js/data/status-anims.js`), then `ui.js`, `hud.js`, `sheet.js` (the team sheet), `gym-present.js`, `login.js`,
   `menu.js` (`G.MenuUI`: the Main Menu and region select, Preact rows and cards on two `G.Lib.MenuCursor`s since #206; the only menu surface other modules call) and the menu
   screens split from it in #154: `menu-team.js` (the Team menu: state, keys, frame), `menu-team-slots.js`, `menu-team-grid.js`, `menu-team-detail.js`, `menu-team-sell.js` (its pieces; rules in js/systems/team-draft.js and team-list.js, #167) and `menu-upgrades.js` (display only, #97 replaces it), `test.js` (personality test), and the per-screen UIs: `gacha-ui.js` (the Main Menu Shop, with its
-  Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`),
+  Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`; the kit's
+  `TabbedWindow` is the window of Settings and of Missions and Achievements, #239 #240),
   `run-ui.js`, the run shops (#228: `run-shop-kit.js`, `G.RunShopKit`, the library pieces, then `shop-ui.js`,
-  `G.ShopUI`, the Move Trainer and TR Shop screens; style `css/bw-run-shops.css`), `social-ui.js`, `ranking-ui.js`, `settings-ui.js`, `goals-ui.js`,
+  `G.ShopUI`, the Move Trainer and TR Shop screens; style `css/bw-run-shops.css`), `social-ui.js`, `ranking-ui.js`, `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240, and `G.ProfileUI`),
   `layout-ui.js`, `mod-ui.js` and `slots.js` (gacha slot machine).
 - The HTML HUD: the kit `hud-kit.js` (`G.HudKit`: library check, palette, shapes, buttons, cursor, portraits),
   `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
   `hud-kit-chips.js` (status and effect chips), each reading only `G.HudKit`; then `hud-overlay.js` (`G.HudOverlay`:
   mounts the layer, joins the four into `G.HudOverlay.kit`, the per-frame read), then the `hud-*-panel.js` panels and
   the pause, End Run and EV screens, which read only `G.HudOverlay.kit` (docs/HUD-STYLE.md).
+- The UI library's primitives, `js/ui/lib/primitives/<piece>/` (a `.js` and a `.css` each, loaded before the behavior
+  layer). #239 added `slider/` (`G.Lib.Slider`, slider.track), `tabs/` (`G.Lib.Tabs`, tab.rail),
+  `toggle/toggle-button.js` (`G.Lib.ToggleButton`, toggle.button) and the `Cycler` in `field/field.js` (field.cycler).
 - The UI library's behavior layer, `js/ui/lib/behavior/` (#186, decision 2026-11-30-126-ui-behaviour-layer): no looks,
   no markup (check.js guards it). `input.js` (`G.Lib.Input`: the page-wide keys or mouse mode; `hud-kit.js` passes it
   on as `inputMode`), `menu-cursor.js` (`G.Lib.MenuCursor`: one screen's selection cursor; `menu-window-kit.js`'s

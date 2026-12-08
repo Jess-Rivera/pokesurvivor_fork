@@ -7,6 +7,9 @@ const DRAW = {
   'tokens/layers': layersPage,
   'primitives/buttons': buttonsPage,
   'primitives/toggles': togglesPage,
+  'primitives/sliders': slidersPage,
+  'primitives/toggle-buttons': toggleButtonsPage,
+  'primitives/tabs': tabsPage,
   'primitives/cursor': cursorPage,
   'primitives/panels': panelsPage,
   'primitives/squares': squaresPage,
@@ -45,6 +48,8 @@ const DRAW = {
   'mockups/end-run': endRunMockupPage,
   'mockups/ev-screen': evScreenMockupPage,
   'mockups/level-up': levelUpMockupPage,
+  'mockups/settings': settingsMockupPage,
+  'mockups/goals': goalsMockupPage,
 };
 // the shared fills the pixel shapes paint with (G.Lib.Pixels.PixelPatterns), once for the whole board
 const patternHost = document.createElement('div');

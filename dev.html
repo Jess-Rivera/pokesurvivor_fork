@@ -117,6 +117,9 @@
     <link rel="stylesheet" href="js/ui/lib/primitives/toast/toast.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/field/field.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/toggle/toggle.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/toggle/toggle-button.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/slider/slider.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/tabs/tabs.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/chip/chip.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/statrow/statrow.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/mosaic/mosaic.css" />
@@ -127,7 +130,6 @@
     <link rel="stylesheet" href="css/bw-inventory.css" />
     <link rel="stylesheet" href="css/bw-keep-sell.css" />
     <link rel="stylesheet" href="css/bw-upgrades.css" />
-    <link rel="stylesheet" href="css/bw-settings.css" />
     <link rel="stylesheet" href="css/bw-catch.css" />
     <link rel="stylesheet" href="css/bw-shop.css" />
     <link rel="stylesheet" href="css/bw-run-shops.css" />
@@ -271,27 +273,8 @@
       </div>
     </section>
 
-    <!-- ====== Settings (full screen, css/bw-settings.css; js/ui/settings-ui.js) ====== -->
-    <section id="scr-settings" class="scr hidden">
-      <div class="st">
-        <div class="st-wrap">
-          <nav class="st-cats" id="set-tabs">
-            <button type="button" class="st-cat" data-t="gfx">Graphics</button>
-            <button type="button" class="st-cat" data-t="ctl">Controls</button>
-            <button type="button" class="st-cat" data-t="sound">Sound</button>
-            <button type="button" class="st-cat" data-t="acc">Account</button>
-            <button type="button" class="st-cat" data-t="about">About</button>
-          </nav>
-          <div class="st-main">
-            <div class="st-body" id="set-body"></div>
-            <aside class="st-hint" id="set-hint"></aside>
-          </div>
-        </div>
-        <div class="st-bar">
-          <button class="bw-btn" id="set-close">Back<img src="assets/ui/team/back-x.png" alt="" /></button>
-        </div>
-      </div>
-    </section>
+    <!-- ====== Settings (js/ui/settings-ui.js draws its window into this section; css/bw-shop.css) ====== -->
+    <section id="scr-settings" class="scr dim hidden"></section>
 
     <!-- ====== Legal notice and privacy ====== -->
     <section id="scr-legal" class="scr dim hidden">
@@ -517,21 +500,8 @@
       </div>
     </section>
 
-    <!-- ====== Missions, achievements and profile ====== -->
-    <section id="scr-goals" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Misiones</h2>
-          <button class="btn small ghost" data-back>Volver</button>
-        </div>
-        <div class="tabs" id="goals-tabs">
-          <div class="tab on" data-tab="missions">Misiones</div>
-          <div class="tab" data-tab="ach">Logros</div>
-          <div class="tab" data-tab="profile">Perfil</div>
-        </div>
-        <div id="goals-body" class="goals-body"></div>
-      </div>
-    </section>
+    <!-- ====== Missions and achievements (js/ui/goals-ui.js draws its window into this section) ====== -->
+    <section id="scr-goals" class="scr dim hidden"></section>
 
     <!-- ====== A player's public profile ====== -->
     <section id="scr-profile" class="scr dim hidden">
@@ -718,6 +688,9 @@
     <script defer src="js/ui/lib/primitives/well/well.js"></script>
     <script defer src="js/ui/lib/primitives/field/field.js"></script>
     <script defer src="js/ui/lib/primitives/toggle/toggle.js"></script>
+    <script defer src="js/ui/lib/primitives/toggle/toggle-button.js"></script>
+    <script defer src="js/ui/lib/primitives/slider/slider.js"></script>
+    <script defer src="js/ui/lib/primitives/tabs/tabs.js"></script>
     <script defer src="js/ui/lib/primitives/chip/chip.js"></script>
     <script defer src="js/ui/lib/primitives/statrow/statrow.js"></script>
     <script defer src="js/ui/lib/primitives/mosaic/mosaic.js"></script>

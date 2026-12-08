@@ -443,6 +443,26 @@ Imagine deleting a module. If the complexity vanishes, it was a pass-through; if
 
 Rule: docs/TEST-FIRST.md "Designing for testability"
 
+### UI library pieces
+
+A piece is named by its look (decision 2026-11-18-155-library-pieces-named-by-look). The board, tools/library/index.html, draws every piece. These names came with #239.
+
+**slider.track**:
+A number setting as a strip filled teal up to a white handle, with its readout on the right. `G.Lib.Slider`.
+_Avoid_: range input
+
+**toggle.button**:
+A value that stays picked, one strip of segments with the picked one filled teal (Fullscreen | Windowed). `G.Lib.ToggleButton`. button.glitch stays the action button, and toggle.power stays the on and off switch.
+_Avoid_: radio, segmented control
+
+**tab.rail**:
+The column of tabs that picks the page of a window (Settings; Missions and Achievements). `G.Lib.Tabs`.
+_Avoid_: category list
+
+**field.cycler**:
+A setting with more than 2 values: field.text's box with an arrow on each side and the value in the middle. `Cycler` in `G.Lib.Field`.
+_Avoid_: spinner, carousel
+
 ### How we work
 
 **Slice**:

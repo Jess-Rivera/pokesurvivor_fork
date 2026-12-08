@@ -1,16 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-08 (Claude Code, home). Branch: feature/241-242-remove-old-screens (off feature/126-ui-work-2).
+Last updated: 2026-12-08, session end (Claude Code, home). Branch: feature/239-240-settings-goals-library (off feature/126-ui-work-2).
 
 ## START HERE
-#241 and #242 are closed. The old Pokedex, News and Support screens and `js/data/funding.js` are removed.
-`js/data/changelog.js` stays: the build stamp in `js/core/debug-run-trace.js` reads it.
-1. Jess merges feature/241-242-remove-old-screens into feature/126-ui-work-2 (`--no-ff`).
-2. The next slice is #239 + #240: Settings, then Missions and Achievements.
-3. #253 removes the chip CSS that the old Pokedex left (`.chip.icon`, `.type-chip`, `.bst-chip`, `.bst-grid`).
+The slice #239 + #240 is built, and Jess passed the feel test. Both issues are closed (commit 5d91568f).
+1. Jess pushes, then merges the slice into feature/126-ui-work-2 (the commands are in chat, 2026-12-08).
+2. The next slices on feature/126-ui-work-2 are in TODO.md "Next": #243 + #244, then the merge into main.
+3. #254 (missions rework) and #255 (the Profile tab in the cloud phase) wait. #253 is ready.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
-- The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
@@ -20,8 +18,9 @@ Last updated: 2026-12-08 (Claude Code, home). Branch: feature/241-242-remove-old
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
+- `run-review/run-review-look` failed one time in a full smoke run and passed alone. It may fail under load.
 - The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
-- DECISIONS.md and BALANCE.md are over 60 KB: Jess decides on a move of old entries to the archives.
+- DECISIONS.md and BALANCE.md are over 60 KB, and DEVLOG.md is over 46 KB. Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions
 - #252: the text of the Cards Taken tooltip.

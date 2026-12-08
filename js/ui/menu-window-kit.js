@@ -9,13 +9,17 @@
  *   ItemCard          a team item card (the library's card.vertical): icon, name, description, one button
  *   SearchStop        a search bar as a cursor stop at the top of its area
  *   Dropdown          a multi-select filter box whose grouped choices open in a list under it (#149 149f, the TMs tab)
+ *   TabbedWindow      a panel.clean window with a title, tab.rail on the left, a content area and Back (#239 Settings,
+ *                     #240 Missions and Achievements); stepTab is Q and E on its rail, sidewaysOf reads Left and Right
  */
 G.MenuWindowKit = (() => {
   const kitOverlay = G.HudOverlay,
     panel = G.Lib && G.Lib.Panel, // the card is the UI library's card.vertical (#155 155c)
     buttons = G.Lib && G.Lib.Button, // button.glitch (#128 S6)
     menuCursor = G.Lib && G.Lib.MenuCursor; // the cursor's behavior (#186)
-  const libraryReady = panel && panel.ready && buttons && buttons.ready && menuCursor && menuCursor.ready;
+  const tabs = G.Lib && G.Lib.Tabs; // tab.rail (#239)
+  const libraryReady =
+    panel && panel.ready && buttons && buttons.ready && menuCursor && menuCursor.ready && tabs && tabs.ready;
   if (!kitOverlay || !kitOverlay.ready || !libraryReady) return { ready: false };
   const {
     html,
@@ -306,6 +310,100 @@ G.MenuWindowKit = (() => {
     ...groups.flatMap((group) => group.choices.map((choice) => id + ':' + choice.key)),
   ];
 
+  // ---------- the tabbed window (#239, #240; the board's SETTINGS frame in tools/library/settings-mockups.js) ----------
+  const TABBED_WINDOW = Object.freeze({
+    stage: { width: 1920, height: 1080 },
+    width: 1340,
+    height: 820,
+    inset: 28,
+    titleTop: 24,
+    titleSize: 24,
+    dividerTop: 70,
+    railTop: 96,
+    contentLeft: 308, // right of the rail
+    backWidth: 156,
+    scrollRoom: 32, // px between the content and the scroll bar: room for the cursor bar and the buttons' bars, and air
+    buttonHeight: 54,
+  });
+  const TABBED_CONTENT = {
+    left: TABBED_WINDOW.contentLeft,
+    top: TABBED_WINDOW.railTop,
+    height: TABBED_WINDOW.height - TABBED_WINDOW.railTop - 2 * TABBED_WINDOW.inset - TABBED_WINDOW.buttonHeight,
+  };
+  /**
+   * The window, centred on the stage: the title and a divider, tab.rail (tabs: [{ id, label }], open: the open id,
+   * onTab(id): a click), the content in a scroll box from the rail's top (contentWidth px wide, the rest of the window
+   * by default; it scrolls back to the top on a tab change), aside: more pieces placed in the window (the Settings hint
+   * box), and Back (button.glitch Neutral, cursor id 'back', no key mark) at the bottom right.
+   */
+  function TabbedWindow({ cursor, title, tabs: tabList, open, onTab, onBack, contentWidth, aside, children }) {
+    const frame = TABBED_WINDOW,
+      width = contentWidth || frame.width - frame.contentLeft - frame.inset;
+    return html`<${panel.CleanPanel}
+      className="tabbed-window"
+      style=${{
+        left: px((frame.stage.width - frame.width) / 2),
+        top: px((frame.stage.height - frame.height) / 2),
+        width: px(frame.width),
+        height: px(frame.height),
+      }}
+    >
+      <div
+        class="tabbed-window-title"
+        style=${{ left: px(frame.inset), top: px(frame.titleTop), fontSize: px(frame.titleSize) }}
+      >
+        ${title}
+      </div>
+      <div
+        class="tabbed-window-divider"
+        style=${{ left: px(frame.inset), right: px(frame.inset), top: px(frame.dividerTop) }}
+      ></div>
+      <div class="tabbed-window-rail" style=${{ left: px(frame.inset), top: px(frame.railTop) }}>
+        <${tabs.TabRail} tabs=${tabList} open=${open} onPick=${onTab} />
+      </div>
+      <${ScrollBox}
+        box=${{ ...TABBED_CONTENT, width }}
+        trackRight=${frame.width - TABBED_CONTENT.left - width}
+        colours=${SCROLL_COLOURS}
+        resetOn=${[open]}
+      >
+        <div style=${{ paddingRight: px(frame.scrollRoom) }}>${children}</div>
+      </${ScrollBox}>
+      ${aside}
+      <${CursorButton}
+        cursor=${cursor}
+        id="back"
+        label="Back"
+        look="glitch"
+        intent="neutral"
+        width=${frame.backWidth}
+        height=${frame.buttonHeight}
+        onPress=${onBack}
+        style=${{
+          position: 'absolute',
+          left: px(frame.width - frame.inset - frame.backWidth),
+          top: px(frame.height - frame.inset - frame.buttonHeight),
+        }}
+      />
+    </${panel.CleanPanel}>`;
+  }
+  /** Q and E on a rail: the tab step places from the open one, or null past an end (the rail does not wrap). */
+  function stepTab(tabList, open, step) {
+    const index = tabList.findIndex((tab) => tab.id === open) + step;
+    return index >= 0 && index < tabList.length ? tabList[index].id : null;
+  }
+
+  /** Left (-1) or Right (1) from a key press (the arrows, or the move keys as bound), else 0: the tabbed windows change
+   *  the value under the cursor with it before the cursor would move sideways. */
+  const SIDEWAYS = { arrowleft: -1, arrowright: 1 };
+  function sidewaysOf(event) {
+    const code = (event.code || event.key).toLowerCase();
+    if (SIDEWAYS[code]) return SIDEWAYS[code];
+    if (G.Input.bindingsOf('move_left').includes(code)) return -1;
+    if (G.Input.bindingsOf('move_right').includes(code)) return 1;
+    return 0;
+  }
+
   /** A filter for a search bar: the item's name holds the typed text (any case); empty text keeps every item. */
   function nameHas(query) {
     const text = query.trim().toLowerCase();
@@ -328,5 +426,10 @@ G.MenuWindowKit = (() => {
     Dropdown,
     dropdownItems,
     nameHas,
+    TABBED_WINDOW,
+    TABBED_CONTENT,
+    TabbedWindow,
+    stepTab,
+    sidewaysOf,
   };
 })();

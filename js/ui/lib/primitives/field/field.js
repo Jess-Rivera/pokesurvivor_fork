@@ -3,6 +3,9 @@
  *                   and while typing
  *   field.dropdown  DropdownBox (the closed box: a label, the count chosen, a chevron) and DropdownList (the open list:
  *                   rows, each a choice with a tick box or a mark, or an accordion header that opens its own rows)
+ *   field.cycler    Cycler (#239): field.text's box with a chevron on each side and the value in the middle; Left and
+ *                   Right (the screen's keys) or a click on an arrow step the value. Its edge turns yellow.base under
+ *                   the keys' cursor. Board: cyclerHtml in tools/library/settings-mockups.js
  * Looks approved with main.shop.tms; ported from the board (tools/library/inputs-draft.js). Props only: the screen owns
  * the text, what is chosen and open, and where the cursor is. Style: field.css.
  */
@@ -90,5 +93,39 @@ G.Lib.Field = (() => {
     );
   }
 
-  return { ready: true, FIELD, TextField, DropdownBox, DropdownRows };
+  // the dropdown's chevron turned on its side, pointing left (-1) or right (1)
+  const SIDE_TURN = { [-1]: 90, 1: -90 };
+  /** One of the cycler's arrows; the right one carries data-cycler-next. */
+  const CyclerArrow = ({ direction, onStep }) =>
+    html`<span
+      class="field-cycler-arrow"
+      style=${{ transform: 'rotate(' + SIDE_TURN[direction] + 'deg)' }}
+      data-cycler-next=${direction > 0 ? '' : undefined}
+      onClick=${(event) => {
+        event.stopPropagation();
+        onStep(direction);
+      }}
+    >
+      <${PixelShape}
+        artWidth=${CHEVRON[0].length}
+        artRows=${CHEVRON.length}
+        artPixel=${FIELD.chevronPixel}
+        paintRow=${letterRows(CHEVRON, CHEVRON_COLOURS)}
+      />
+    </span>`;
+
+  /** field.cycler. label: the value shown; onStep(-1 or 1): a click on an arrow; cursor: the keys' cursor is on it. */
+  function Cycler({ label, width, cursor, onStep, attrs }) {
+    return html`<div
+      class=${'panel-clean field-cycler' + (cursor ? ' is-cursor' : '')}
+      style=${{ width: width + 'px', height: FIELD.height + 'px' }}
+      ...${attrs || {}}
+    >
+      <${CyclerArrow} direction=${-1} onStep=${onStep} />
+      <span class="field-cycler-value">${label}</span>
+      <${CyclerArrow} direction=${1} onStep=${onStep} />
+    </div>`;
+  }
+
+  return { ready: true, FIELD, TextField, DropdownBox, DropdownRows, Cycler };
 })();
