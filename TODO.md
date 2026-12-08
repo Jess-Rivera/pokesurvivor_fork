@@ -12,9 +12,8 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 ## Next (Jess 2026-12-01, updated 2026-12-08)
 The 2026-12-07 library audit filed #238 to #249 under #126. Jess's order for this parent branch:
 0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
-   - #241 + #242 old Pokedex, News and Support screens: removed and closed 2026-12-08. Jess merges
-     feature/241-242-remove-old-screens into feature/126-ui-work-2.
-   - #239 + #240 Settings, then Missions and Achievements
+   - #239 + #240 Settings, then Missions and Achievements, with the missions rework #254: open 2026-12-08 on
+     feature/239-240-settings-goals-library. First the #254 answers and the board mockups, then the build plan.
    - #243 + #244 the bond pink token, the canvas HUD arrows, labels and Silver
    - After the merge, on a new parent branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
      #234, #230, #221 and #222 (umbrella #105), #179, #180
