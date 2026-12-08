@@ -112,8 +112,6 @@
     'Confetti',
     'Sheet',
     'MenuUI',
-    'MenuDexGrid',
-    'MenuPokedex',
     'MenuTeam',
     'MenuTeamSlots',
     'MenuTeamGrid',
@@ -129,8 +127,6 @@
     'CatchUI',
     'KeepSellUI',
     'SettingsUI',
-    'Funding',
-    'SupportUI',
     'Game',
     'Flow',
   ];

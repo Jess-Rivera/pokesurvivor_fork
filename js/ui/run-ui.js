@@ -1,24 +1,6 @@
 /* ============ run-ui.js: pause and end of run (the level-up cards: js/ui/level-up-screen.js, #238) ============ */
 G.RunUI = (() => {
   const $ = G.UI.$;
-  /**
-   * Support message (Ko-fi) on finishing: after a record or every 10 games,
-   * never on the first and at most once a day. Closed with the X.
-   */
-  function askSupport(r) {
-    if (!G.Funding || !G.Funding.url) return false;
-    const runs = (G.DB.save && G.DB.save.stats && G.DB.save.stats.runs) || 0;
-    if (runs < 2 || !(r.record || runs % 10 === 0)) return false;
-    const today = new Date().toISOString().slice(0, 10);
-    try {
-      if (localStorage.getItem('ps.ask') === today) return false;
-      localStorage.setItem('ps.ask', today);
-    } catch (e) {
-      return false;
-    }
-    return true;
-  }
-
   // ---- EVs (pokebox step 5, docs/proposals/ev-progression.md) ----
   const EV_STATS = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
   /** "Atk 3 · Spe 1" for the nonzero entries of six numbers. */
@@ -73,18 +55,7 @@ G.RunUI = (() => {
           : ''
       }
       ${evLine}
-      ${ending.record ? '<div style="grid-column:1/-1;text-align:center" class="gold">New time record!</div>' : ''}
-      ${
-        askSupport(ending)
-          ? `<div class="support-ask" id="over-ask" style="grid-column:1/-1">
-        <button class="x" type="button" aria-label="Close">×</button>
-        <p>Enjoying PokéSurvivor? I make it on my own and the servers cost money. If you'd like, you can help keep it online.</p>
-        <a class="btn small gold" href="${G.Funding.url}" target="_blank" rel="noopener">${G.Icons.html('heart', 14)} Support on Ko-fi</a>
-      </div>`
-          : ''
-      }`;
-    const ask = $('over-ask');
-    if (ask) ask.querySelector('.x').onclick = () => ask.remove();
+      ${ending.record ? '<div style="grid-column:1/-1;text-align:center" class="gold">New time record!</div>' : ''}`;
     $('btn-again').textContent = evGive ? 'Give EVs' : 'Back to menu';
     $('btn-again').onclick = evGive && G.EvScreen.ready ? () => G.EvScreen.show(ending.evs, onBack) : onBack;
     // Team summary: every Pokemon's moves, upgrades and stat cards (the results card keeps only the run totals).

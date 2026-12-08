@@ -1,6 +1,6 @@
-/* ============ changelog.js: the game's news ============
- * What people see in the "News" button of the top bar: changes
- * game changes and fixed bugs (nothing about servers or databases).
+/* ============ changelog.js: the game's changes ============
+ * The player-facing record of game changes and fixed bugs (nothing about servers or databases). No screen shows it
+ * since the News screen went (#242); js/core/debug-run-trace.js reads the newest date as the build stamp.
  * The newest date, on top. In each date, by sections:
  *   new  what is new · chg  changes and tweaks · fix  fixed bugs
  * Each line in Spanish and English.
@@ -10,6 +10,10 @@ G.CHANGELOG = [
     d: '2026-12-08',
     title: ['The level-up cards', 'The level-up cards'],
     chg: [
+      [
+        'The old Pokedex, News and Support screens are gone. The Pokedex tab in the Team menu replaces the old Pokedex, and Settings no longer has a Patch Notes row.',
+        'The old Pokedex, News and Support screens are gone. The Pokedex tab in the Team menu replaces the old Pokedex, and Settings no longer has a Patch Notes row.',
+      ],
       [
         'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',
         'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',

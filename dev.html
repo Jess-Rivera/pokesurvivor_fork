@@ -242,8 +242,6 @@
       <span id="guest-note" class="guest-note hidden">Guest mode: progress is not saved</span>
       <div class="pill"><span class="coin"></span><span id="coins">0</span></div>
       <div class="pill" id="user-pill"></div>
-      <button id="btn-news" class="btn small ghost news-btn" data-tip="What's new"></button>
-      <button id="btn-support" class="btn small gold hidden" data-tip="Support the project"></button>
       <button id="btn-sound" class="btn small ghost" data-tip="Sound"></button>
       <button id="btn-full" class="btn small ghost hidden" data-tip="Fullscreen"></button>
       <button id="btn-settings" class="btn small ghost" data-tip="Settings"></button>
@@ -255,17 +253,6 @@
       Proyecto de fan sin ánimo de lucro · Sprites: SpriteCollab (CC BY-NC 4.0) · Pokémon © Nintendo/Creatures/GAME
       FREAK · <a href="#" class="legal-link" data-legal>Aviso legal</a>
     </div>
-
-    <!-- ====== What's new (the game's changes) ====== -->
-    <section id="scr-news" class="scr dim hidden">
-      <div class="box news-box">
-        <div class="row between">
-          <h2>Novedades</h2>
-          <button class="btn small ghost" id="news-close">Cerrar</button>
-        </div>
-        <div id="news-body" class="news-body"></div>
-      </div>
-    </section>
 
     <!-- ====== Link Gmail to recover the account (js/ui/login.js, offerRecovery) ====== -->
     <section id="scr-recover" class="scr dim hidden">
@@ -281,17 +268,6 @@
           <button class="btn ghost" id="rec-later" type="button">Ahora no</button>
         </div>
         <p class="note center"><a href="#" id="rec-never">No volver a preguntar</a></p>
-      </div>
-    </section>
-
-    <!-- ====== Support the project (donations) ====== -->
-    <section id="scr-support" class="scr dim hidden">
-      <div class="box support">
-        <div class="row between">
-          <h2>Apoyar el proyecto</h2>
-          <button class="btn small ghost" id="sup-close">Cerrar</button>
-        </div>
-        <div id="sup-body"></div>
       </div>
     </section>
 
@@ -574,44 +550,6 @@
       </div>
     </div>
 
-    <!-- ====== Collection ====== -->
-    <section id="scr-dex" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Pokémon <span id="dex-total" class="sub" style="font-size: 15px"></span></h2>
-          <button class="btn small ghost" id="dex-back" data-back>Volver</button>
-        </div>
-        <div class="dex-controls">
-          <div class="row ctrl-row">
-            <input
-              id="dex-search"
-              class="field dex-search"
-              type="text"
-              placeholder="Search name, move or #"
-              translate="no"
-            />
-            <select id="dex-region" class="field dex-sel" data-tip="Region"></select>
-            <select id="dex-own" class="field dex-sel" data-tip="Ownership"></select>
-            <select id="dex-sort" class="field dex-sel" data-tip="Sort by"></select>
-            <button id="dex-dir" class="btn ghost small dex-dir" data-tip="Sort direction">↓</button>
-            <button id="dex-clear" class="btn ghost small" data-tip="Clear all filters">Clear</button>
-          </div>
-          <div class="dex-chipset" id="dex-types"></div>
-          <div class="row dex-filter-rows">
-            <div class="dex-chipset" id="dex-rarity"></div>
-            <div class="dex-chipset" id="dex-bst"></div>
-          </div>
-        </div>
-        <div class="split" style="margin-top: 8px">
-          <div>
-            <div class="dex-count sub" id="dex-shown"></div>
-            <div class="grid" id="dex-grid"></div>
-          </div>
-          <div class="panel" id="dex-detail"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ====== Inventory (Main Menu, #149d; js/ui/inventory-ui.js, css/bw-inventory.css): the pre-run team item loadout,
          the Shop's window on the 1920 x 1080 stage over the Main Menu. Everything in it is drawn into #inv-window. ====== -->
     <section id="scr-inventory" class="scr dim hidden">
@@ -844,7 +782,6 @@
     <script defer src="js/data/pokesprite-index.js"></script>
     <script defer src="js/data/missions.js"></script>
     <script defer src="js/data/achievements.js"></script>
-    <script defer src="js/data/funding.js"></script>
     <script defer src="js/data/changelog.js"></script>
     <!-- mundo -->
     <script defer src="js/world/tiles.js"></script>
@@ -934,8 +871,6 @@
     <script defer src="js/ui/test.js"></script>
     <script defer src="js/ui/menu-window-kit.js"></script>
     <script defer src="js/ui/menu.js"></script>
-    <script defer src="js/ui/menu-dex-grid.js"></script>
-    <script defer src="js/ui/menu-pokedex.js"></script>
     <script defer src="js/ui/menu-team-slots.js"></script>
     <script defer src="js/ui/menu-team-grid.js"></script>
     <script defer src="js/ui/menu-team-evolve.js"></script>
@@ -964,8 +899,6 @@
     <script defer src="js/ui/goals-ui.js"></script>
     <script defer src="js/ui/settings-ui.js"></script>
     <script defer src="js/ui/layout-ui.js"></script>
-    <script defer src="js/ui/support-ui.js"></script>
-    <script defer src="js/ui/news-ui.js"></script>
     <script defer src="js/core/updater.js"></script>
     <!-- juego -->
     <script defer src="js/core/debug.js"></script>

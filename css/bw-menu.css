@@ -204,10 +204,8 @@
     0 calc(32 * var(--u))
   );
 }
-/* Only the three counters stay; sound, news, fullscreen and sign out live in Settings. */
+/* Only the three counters stay; sound, fullscreen and sign out live in Settings. */
 #topbar #user-pill,
-#topbar #btn-news,
-#topbar #btn-support,
 #topbar #btn-sound,
 #topbar #btn-full,
 #topbar #btn-settings,

@@ -1,5 +1,5 @@
 // Tooltips (#102): no local screen keeps a browser title= tip (the online screens are #210): the Main Menu, Team,
-// Pokedex, Missions, Shop and Inventory, each opened in turn.
+// Missions, Shop and Inventory, each opened in turn.
 'use strict';
 const { waitFrames } = require('../lib/setup.js');
 const { expectState } = require('../lib/expect.js');
@@ -8,7 +8,6 @@ const { setTeam } = require('../lib/team-menu.js');
 const SCREENS = [
   ['#scr-menu', 'G.MenuUI.open()'],
   ['#scr-roster', 'G.MenuTeam.open()'],
-  ['#scr-dex', 'G.MenuPokedex.browse()'],
   ['#scr-goals', "G.GoalsUI.open('missions')"],
   ['#scr-gacha', 'G.GachaUI.open()'],
   ['#scr-inventory', 'G.InventoryUI.open()'],
@@ -30,7 +29,7 @@ module.exports = {
         ))
       );
       await page.evaluate(() =>
-        ['scr-roster', 'scr-dex', 'scr-goals', 'scr-gacha', 'scr-inventory'].forEach((id) => G.UI.hide(id))
+        ['scr-roster', 'scr-goals', 'scr-gacha', 'scr-inventory'].forEach((id) => G.UI.hide(id))
       );
     }
     expectState(titled, [], 'elements with a title= tip');

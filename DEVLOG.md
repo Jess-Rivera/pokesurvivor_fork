@@ -504,3 +504,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess ruled the reroll weights (6x) and the card text (decision 2026-12-08-238-level-up-reroll-and-card-text).
 - Filed #251 (End Run close) and #252 (teal text and Cards Taken tooltips in the pause menu).
 - Stopped at: Jess merges the branch into feature/126-ui-work-2. The board page text still shows "Works on:" (a board copy).
+
+## 2026-12-08 (Claude Code, home), #241 and #242 built and closed
+- Removed: the old Pokedex screen, the News and Support screens, their title buttons, the Settings "Patch Notes" row, `js/data/funding.js` and the End Run Ko-fi ask. Five JS files, about 300 lines of CSS and 22 lang-en.js keys went with them.
+- Jess ruled: `js/data/changelog.js` stays (the build stamp reads it). `funding.js` goes.
+- Test: `boot/boots-on-file.js` checks that the removed items are not in the page (red before, green after). `tooltips/pokedex-tooltips.js` is removed, because its only target was the old screen.
+- Feel test fix: the Friends and Leaderboard toast (`needOnline` in `js/ui/social-ui.js`) is in English.
+- Filed #253 (the dead chip CSS). Stopped at: Jess merges the branch into feature/126-ui-work-2. The next slice is #239 + #240.

@@ -13,7 +13,6 @@ G.UI = (() => {
     'scr-result',
     'scr-starters',
     'scr-menu',
-    'scr-dex',
     'scr-gacha',
     'scr-levelup',
     'scr-pause',

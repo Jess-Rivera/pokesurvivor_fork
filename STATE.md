@@ -1,14 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-08 (Claude Code, home). Branch: feature/238-levelup-library (off feature/126-ui-work-2).
+Last updated: 2026-12-08 (Claude Code, home). Branch: feature/241-242-remove-old-screens (off feature/126-ui-work-2).
 
 ## START HERE
-#238 and #232 are closed. The level-up screen draws design D from the library (`js/ui/level-up-screen.js`).
-1. Jess merges feature/238-levelup-library into feature/126-ui-work-2 (`--no-ff`).
-2. The next slice is #241 + #242: remove the old Pokedex, News and Support screens.
-3. Rulings: decisions 2026-12-08-238-level-up-design-d, 2026-12-08-238-level-up-card-colors and
-   2026-12-08-238-level-up-reroll-and-card-text (reroll 6x, the moves as a teal note, no "Team-wide").
+#241 and #242 are closed. The old Pokedex, News and Support screens and `js/data/funding.js` are removed.
+`js/data/changelog.js` stays: the build stamp in `js/core/debug-run-trace.js` reads it.
+1. Jess merges feature/241-242-remove-old-screens into feature/126-ui-work-2 (`--no-ff`).
+2. The next slice is #239 + #240: Settings, then Missions and Achievements.
+3. #253 removes the chip CSS that the old Pokedex left (`.chip.icon`, `.type-chip`, `.bst-chip`, `.bst-grid`).
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
