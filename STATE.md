@@ -6,7 +6,7 @@ Last updated: 2026-12-08 (Claude Code, home). Branch: feature/238-levelup-librar
 ## START HERE
 #238 (the level-up screen from the UI library) is open. #232 (Reroll at 0 rerolls) folds into it.
 1. The design is final: design D (decision 2026-12-08-238-level-up-design-d). The colors are in decision
-   2026-12-08-238-level-up-card-colors. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, tab D).
+   2026-12-08-238-level-up-card-colors. The board page is `tools/library/levelup-mockups.js` (mockups/level-up, tab Current).
 2. The 20 card icons are centered, and the badge is the separate `upgrade-badge.png`. `tools/make_upgrade_card_icons.py`
    makes them from `primitives/`.
 3. Next: the slice opening (goal, done, test), then the build plan. The build MUST bake the card colors into copies

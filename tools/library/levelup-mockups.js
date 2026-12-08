@@ -1,10 +1,10 @@
-// tools/library/levelup-mockups.js: mockups/level-up, four looks for the level-up screen (#238; today
-// js/ui/run-ui.js showLevelUp, the scr-levelup screen in css/style.css). Jess 2026-12-07: three designs built from the
-// library's pieces, for a pick before the game code changes (decision
-// 2026-12-06-233-full-screen-mockups-approved-before-code). Every tab draws the same three states: the offer, the offer
-// at 0 rerolls (#232: Reroll stays, as the run shops'), and the Vitamins card's stat step. A plain script sharing the
-// board's globals; it loads after mockups.js (SCREEN, RUN_TOP_PIECES), run-shops-draft.js and end-mockups.js. A board
-// copy: nothing here reads the game.
+// tools/library/levelup-mockups.js: mockups/level-up, the approved level-up screen (#238; today js/ui/run-ui.js
+// showLevelUp, the scr-levelup screen in css/style.css). Jess 2026-12-08 picked design D (decision
+// 2026-12-08-238-level-up-design-d): design A's look (the run shops' window, card.vertical cards) at design C's size;
+// the other designs are gone (git history has them). It draws three states: the offer, the offer at 0 rerolls (#232:
+// Reroll stays, as the run shops'), and the Vitamins card's stat step. A plain script sharing the board's globals; it
+// loads after mockups.js (SCREEN, RUN_TOP_PIECES), run-shops-draft.js and end-mockups.js. A board copy: nothing here
+// reads the game.
 'use strict';
 
 // ---------- colours (decision 2026-12-08-238-level-up-card-colors) ----------
@@ -27,7 +27,6 @@ const LEVEL_VITAMIN_STATS = {
 const LEVEL_DIM = 0.6; // ink over the run, as the catch screen's and the bond popup's ask
 const LEVEL_LAYERS = { dim: 1, piece: 2 }; // over the run, whose pieces stack inside their own isolated layer
 const LEVEL_KEYS = { cards: ['I', 'J', 'K'], reroll: 'R', back: 'Bksp' }; // attack_1 to attack_3, reroll (default preset)
-const LEVEL_CHIP_WIDTH = 72; // chip.one wide enough for DELIVERY
 const LEVEL_ICON_INSET = 0.16; // a card icon's room inside its round well, a share of the well: the drawing clears the rim
 // the upgrade badge (Jess 2026-12-08: its own file, at one spot on every upgrade card): its height, and how far it
 // sits out past the well's top-right corner, as shares of the well; an ink outline keeps it clear on any colour
@@ -224,10 +223,12 @@ function levelWellFace(card, size) {
       width:${px(size - 2 * inset)};height:${px(size - 2 * inset)}" />`
   );
 }
-/** The family chip (chip.one by default); Pick a Vitamin's chip dithers its three stat colours left to right on the
+/** The family chip (chip.two, the card's width for it); Pick a Vitamin's chip dithers its three stat colours left to right on the
  *  chip's own art pixels (the fill in the bases, the rim in the darks). */
-function levelChip(card, scale = 'one', width = LEVEL_CHIP_WIDTH) {
-  const chip = { label: card.chip.toUpperCase(), width, scale, glow: false };
+function levelChip(card) {
+  const scale = LEVEL_CARDS.chipScale,
+    width = LEVEL_CARDS.card.buttonWidth,
+    chip = { label: card.chip.toUpperCase(), width, scale, glow: false };
   if (!card.gradient) return chipHtml({ ...chip, fill: { value: card.tones.base }, shade: { value: card.tones.dark } });
   const artWidth = width / CHIP_SCALES[scale].artPixel,
     rows = CHIP_SCALES[scale].rows,
@@ -280,60 +281,44 @@ function levelWindowButton(state, width, height) {
     ${runShopKey(button.key, left, top)}`;
 }
 
-// ---------- A: Shop Cards, the run shops' window and card.vertical ----------
-const LEVEL_A = {
-  cardGap: 12,
-  card: {
-    ...SHOP.card,
-    width: 248,
-    height: 300,
-    iconTop: 16,
-    dividerTop: 96,
-    nameTop: 108,
-    descTop: 150, // under a name of two lines
-    buttonWidth: LEVEL_CHIP_WIDTH, // the family chip sits in the button's place: the pick is the press
-    buttonHeight: 17,
-    buttonBottom: 16,
-  },
-  chipScale: 'one',
-};
-// ---------- D: A's look at C's size (Jess 2026-12-08): card.vertical cards of C's 320 x 400, C's text sizes ----------
-const LEVEL_D = {
+// ---------- the window: the run shops' window over three card.vertical cards (design D) ----------
+// design A's look at design C's size (Jess 2026-12-08): cards of 320 x 400, a 104 px well, the name 20 and the
+// description 15, the family chip.two in the button's place (the pick is the press)
+const LEVEL_CARDS = {
   cardGap: 24,
   card: {
     ...SHOP.card,
     width: 320,
     height: 400,
     textInset: 20,
-    iconSize: 104, // C's well
+    iconSize: 104,
     iconTop: 24,
     dividerTop: 148,
     nameTop: 162,
-    nameSize: 20, // C's name
+    nameSize: 20,
     descTop: 216, // under a name of two lines
-    lineSize: 15, // C's description
-    buttonWidth: CHIP_SCALES.two.widths.type, // chip.two: the chip at the card's scale
+    lineSize: 15,
+    buttonWidth: CHIP_SCALES.two.widths.type,
     buttonHeight: CHIP_SCALES.two.rows * CHIP_SCALES.two.artPixel,
     buttonBottom: 20,
   },
   chipScale: 'two',
 };
-const levelCardsWidth = (layout) => 2 * RUN_SHOP.inset + 3 * layout.card.width + 2 * layout.cardGap;
-const levelCardsHeight = (layout) =>
-  RUN_SHOP.contentTop + layout.card.height + RUN_SHOP.stack.sectionGap + SHOP.buttonHeight + RUN_SHOP.inset;
-/** A and D: the run shops' window over three card.vertical cards of the layout's sizes. */
-function levelCardsWindow(layout, state) {
-  const width = levelCardsWidth(layout),
-    height = levelCardsHeight(layout),
-    card = layout.card,
+const levelWidth = () => 2 * RUN_SHOP.inset + 3 * LEVEL_CARDS.card.width + 2 * LEVEL_CARDS.cardGap;
+const levelHeight = () =>
+  RUN_SHOP.contentTop + LEVEL_CARDS.card.height + RUN_SHOP.stack.sectionGap + SHOP.buttonHeight + RUN_SHOP.inset;
+function levelWindow(state) {
+  const width = levelWidth(),
+    height = levelHeight(),
+    card = LEVEL_CARDS.card,
     cards = state.cards
       .map((entry, index) => {
-        const left = RUN_SHOP.inset + index * (card.width + layout.cardGap),
+        const left = RUN_SHOP.inset + index * (card.width + LEVEL_CARDS.cardGap),
           content = {
             picture: levelWell(entry, card.iconSize),
             name: entry.name,
             description: entry.desc,
-            button: levelChip(entry, layout.chipScale, card.buttonWidth),
+            button: levelChip(entry),
             card,
           };
         return `<div style="${place(left, RUN_SHOP.contentTop)}">${shopCard(content)}
@@ -341,106 +326,6 @@ function levelCardsWindow(layout, state) {
       })
       .join('');
   return cleanBox(0, 0, width, height, `${levelHeader(state)}${cards}${levelWindowButton(state, width, height)}`);
-}
-
-// ---------- B: Rows, today's list kept, in panel.shopCard rows ----------
-const LEVEL_B = {
-  width: 900,
-  rowGap: 12,
-  row: { height: 104, well: 64, wellLeft: 20, textLeft: 104, nameTop: 16, descTop: 44, chipRight: 16, chipTop: 16 },
-};
-const levelBRowWidth = () => LEVEL_B.width - 2 * RUN_SHOP.inset;
-const levelBHeight = () =>
-  RUN_SHOP.contentTop +
-  3 * LEVEL_B.row.height +
-  2 * LEVEL_B.rowGap +
-  RUN_SHOP.stack.sectionGap +
-  SHOP.buttonHeight +
-  RUN_SHOP.inset;
-function levelBRow(card, index) {
-  const row = LEVEL_B.row,
-    top = RUN_SHOP.contentTop + index * (row.height + LEVEL_B.rowGap),
-    textRight = row.chipRight + LEVEL_CHIP_WIDTH + row.chipRight,
-    inner = `<div style="${place(row.wellLeft, (row.height - row.well) / 2)}">${levelWell(card, row.well)}</div>
-      ${shopText(card.name, SHOP.text.name, SHOP_COLOURS.name, `${place(row.textLeft, row.nameTop)};right:${px(textRight)}`)}
-      ${shopText(card.desc, SHOP.text.line, SHOP_COLOURS.text, `${place(row.textLeft, row.descTop)};right:${px(row.chipRight)}`)}
-      <div style="position:absolute;right:${px(row.chipRight)};top:${px(row.chipTop)}">${levelChip(card)}</div>
-      ${runShopKey(LEVEL_KEYS.cards[index])}`;
-  return cleanBox(RUN_SHOP.inset, top, levelBRowWidth(), row.height, inner, {
-    body: SHOP_CARD_PANEL.body,
-    edge: SHOP_CARD_PANEL.edge,
-  });
-}
-function levelBWindow(state) {
-  const width = LEVEL_B.width,
-    height = levelBHeight();
-  return cleanBox(
-    0,
-    0,
-    width,
-    height,
-    `${levelHeader(state)}${state.cards.map(levelBRow).join('')}${levelWindowButton(state, width, height)}`
-  );
-}
-
-// ---------- C: Big Cards, no window: the title over three tall cards rimmed in their family ----------
-const LEVEL_C = {
-  width: 1100,
-  height: 800, // taller than its pieces, so the block sits high and Reroll clears the Shake Off banner
-  title: { size: 64, top: 0, lineTop: 84, lineSize: 18 },
-  card: {
-    top: 130,
-    width: 320,
-    height: 400,
-    gap: 32,
-    edge: 3,
-    inset: 20,
-    well: 104,
-    wellTop: 32,
-    nameTop: 160,
-    nameSize: 20,
-    descTop: 220,
-    descSize: 15,
-    descLine: 20,
-    chipBottom: 24,
-  },
-  focusLift: 12, // the card under the cursor rises and takes the cursor's yellow rim
-  button: { width: 260, height: 54, gap: 24 }, // gap: under the cards
-};
-function levelCCard(card, index) {
-  const look = LEVEL_C.card,
-    rowWidth = 3 * look.width + 2 * look.gap,
-    left = (LEVEL_C.width - rowWidth) / 2 + index * (look.width + look.gap),
-    focused = index === 0,
-    top = look.top - (focused ? LEVEL_C.focusLift : 0),
-    edge = focused ? unifiedTone(UNIFIED_YELLOW, 'base') : (card.tones || card.gradient[0]).base, // Pick a Vitamin: its first stat
-    text = (value, size, colour, at, line) =>
-      `<div style="${place(look.inset, at)};right:${px(look.inset)};font-family:'HudModule';font-size:${px(size)};
-        line-height:${px(line || size + 4)};color:${colour};text-align:center">${esc(value)}</div>`,
-    inner = `<div style="${place((look.width - look.well) / 2, look.wellTop)}">${levelWell(card, look.well)}</div>
-      ${text(card.name, look.nameSize, SHOP_COLOURS.name, look.nameTop)}
-      ${text(card.desc, look.descSize, SHOP_COLOURS.text, look.descTop, look.descLine)}
-      <div style="position:absolute;left:0;right:0;bottom:${px(look.chipBottom)};display:flex;justify-content:center">
-        ${levelChip(card)}</div>
-      ${runShopKey(LEVEL_KEYS.cards[index])}`;
-  return cleanBox(left, top, look.width, look.height, inner, {
-    body: SHOP_CARD_PANEL.body,
-    edge,
-    style: `--clean-edge-width:${px(look.edge)}`,
-  });
-}
-function levelCPiece(state) {
-  const { title, button: size } = LEVEL_C,
-    button = levelButton(state),
-    buttonLeft = (LEVEL_C.width - size.width) / 2,
-    buttonTop = LEVEL_C.card.top + LEVEL_C.card.height + size.gap;
-  return `<div style="${place(0, title.top)};right:0;text-align:center;font-family:'HudModule';
-      font-size:${px(title.size)};line-height:${px(title.size + 8)};color:${unifiedTone(UNIFIED_YELLOW, 'base')};
-      text-shadow:0 4px 0 ${greyTone('ink')}">LEVEL ${state.level}</div>
-    ${shopText(levelLine(state), title.lineSize, SHOP_COLOURS.name, `${place(0, title.lineTop)};right:0;text-align:center`)}
-    ${state.cards.map(levelCCard).join('')}
-    <div style="${place(buttonLeft, buttonTop)}">${glitchButtonHtml({ ...button, width: size.width, height: size.height })}</div>
-    ${runShopKey(button.key, buttonLeft, buttonTop)}`;
 }
 
 // ---------- the page ----------
@@ -460,8 +345,8 @@ const LEVEL_COMMON_FACTS = `
     'Family colours',
     `General ${nameButton('color.typeNormal.*')}, Space ${nameButton('color.baseBlue.*')},
     Delivery ${nameButton('color.baseGreen.*')}, Payload ${nameButton('color.baseRed.*')}. A Type card takes its
-    type’s ramp and glyph. Pick a Vitamin runs its three offered stats’ colours round the well and along the chip
-    (decision 2026-12-08-238-level-up-card-colors)`
+    type’s ramp and glyph. Pick a Vitamin dithers its three offered stats’ colours round the well and along the chip (2 px
+    pixels, a 4 x 4 Bayer pattern; decision 2026-12-08-238-level-up-card-colors)`
   )}
   ${levelFact(
     'Vitamins step',
@@ -480,85 +365,23 @@ const LEVEL_COMMON_FACTS = `
     `The run, frozen, under ink at ${LEVEL_DIM * 100}%. The co-op wait line stays out (cloud
     phase)`
   )}`;
-const LEVEL_DESIGNS = [
-  {
-    id: 'shopCards',
-    title: 'A: Shop Cards',
-    note: 'The run shops’ window with three card.vertical cards: the level-up reads as one of the run’s popups.',
-    width: () => levelCardsWidth(LEVEL_A),
-    height: () => levelCardsHeight(LEVEL_A),
-    draw: (state) => levelCardsWindow(LEVEL_A, state),
-    facts: `${levelFact(
-      'Pieces',
-      `${nameButton('panel.clean')} at the run shops’ header (title in Michroma 24, its
-      line in teal, a divider), three ${nameButton('card.vertical')} on ${nameButton('panel.shopCard')}
-      (${LEVEL_A.card.width} x ${LEVEL_A.card.height}), the family ${nameButton('chip.one')} in the button’s place,
-      Reroll as ${nameButton('button.glitch')} at the bottom right in the run shops’ Reroll size`
-    )}
-      ${levelFact('Picture', 'The step in a well of the family’s base, as the move slot’s well; a Type card shows its glyph')}`,
-  },
-  {
-    id: 'rows',
-    title: 'B: Rows',
-    note: 'Today’s list of three rows kept, built from panel.shopCard: the longest descriptions fit on one or two lines.',
-    width: () => LEVEL_B.width,
-    height: levelBHeight,
-    draw: levelBWindow,
-    facts: `${levelFact(
-      'Pieces',
-      `${nameButton('panel.clean')} with the run shops’ header, three rows of
-      ${nameButton('panel.shopCard')} (${levelBRowWidth()} x ${LEVEL_B.row.height}): the well at the left, the name in
-      teal, the description under it, the family ${nameButton('chip.one')} at the top right. Reroll as the run shops’`
-    )}
-      ${levelFact('Why', 'The descriptions list the moves a card works on; a wide row reads them in one sweep')}`,
-  },
-  {
-    id: 'bigCards',
-    title: 'C: Big Cards',
-    note: 'No window: a big title over three tall cards, each rimmed in its family; the card under the cursor rises in yellow.',
-    width: () => LEVEL_C.width,
-    height: () => LEVEL_C.height,
-    draw: levelCPiece,
-    facts: `${levelFact(
-      'Pieces',
-      `The title in HudModule ${LEVEL_C.title.size} in the cursor’s yellow (the End Run
-      title’s look), its line in teal; three ${nameButton('panel.shopCard')} bodies
-      (${LEVEL_C.card.width} x ${LEVEL_C.card.height}) with a ${LEVEL_C.card.edge} px rim in the family’s base;
-      larger text (name ${LEVEL_C.card.nameSize}, description ${LEVEL_C.card.descSize}); Reroll as
-      ${nameButton('button.glitch')} centred under the cards`
-    )}
-      ${levelFact(
-        'Cursor',
-        `The card under the cursor rises ${LEVEL_C.focusLift} px and its rim turns the cursor’s
-      yellow (here the first). The mouse moves it too`
-      )}`,
-  },
-  {
-    id: 'shopCardsBig',
-    title: 'D: Shop Cards, big',
-    note: 'A’s window and card.vertical cards at C’s card size and text sizes, with the new colours and icons.',
-    width: () => levelCardsWidth(LEVEL_D),
-    height: () => levelCardsHeight(LEVEL_D),
-    draw: (state) => levelCardsWindow(LEVEL_D, state),
-    facts: `${levelFact(
-      'Pieces',
-      `A’s ${nameButton('panel.clean')} and run shops’ header; three
-      ${nameButton('card.vertical')} on ${nameButton('panel.shopCard')} (${LEVEL_D.card.width} x
-      ${LEVEL_D.card.height}, C’s size), the well ${LEVEL_D.card.iconSize} px (C’s), the name
-      ${LEVEL_D.card.nameSize} and the description ${LEVEL_D.card.lineSize} (C’s), the family
-      ${nameButton('chip.two')} in the button’s place; Reroll as A’s`
-    )}`,
-  },
-];
-const levelTab = (design) => ({
-  id: design.id,
-  title: design.title,
-  note: design.note,
+const LEVEL_PIECES_FACT = levelFact(
+  'Pieces',
+  `${nameButton('panel.clean')} with the run shops’ header (title in Michroma 24, its line in teal, a divider); three
+  ${nameButton('card.vertical')} on ${nameButton('panel.shopCard')} (${LEVEL_CARDS.card.width} x
+  ${LEVEL_CARDS.card.height}), the well ${LEVEL_CARDS.card.iconSize} px, the name ${LEVEL_CARDS.card.nameSize} and the
+  description ${LEVEL_CARDS.card.lineSize}, the family ${nameButton('chip.two')} in the button’s place; Reroll as
+  ${nameButton('button.glitch')} at the bottom right in the run shops’ Reroll size`
+);
+const LEVEL_CURRENT = {
+  id: 'current',
+  title: 'Current',
+  note: 'The approved level-up screen (design D, decision 2026-12-08-238-level-up-design-d).',
   draw: () => `<section class="lib-story" data-draft="mockups/level-up">
     ${LEVEL_STATES.map(
       (state) => `<h4>${esc(state.caption)}</h4>
-        ${levelScreen(`${design.id}:${state.id}`, design.width(), design.height(), design.draw(state))}`
+        ${levelScreen(`current:${state.id}`, levelWidth(), levelHeight(), levelWindow(state))}`
     ).join('')}
-    <dl class="lib-facts">${design.facts}${LEVEL_COMMON_FACTS}</dl></section>`,
-});
-const levelUpMockupPage = (tab) => tabbedPage('Level Up', LEVEL_DESIGNS.map(levelTab), tab);
+    <dl class="lib-facts">${LEVEL_PIECES_FACT}${LEVEL_COMMON_FACTS}</dl></section>`,
+};
+const levelUpMockupPage = (tab) => tabbedPage('Level Up', [LEVEL_CURRENT], tab);

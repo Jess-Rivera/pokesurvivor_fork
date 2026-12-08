@@ -3,7 +3,7 @@ title: "#238 Level-up design: D (A's look at C's size), the separate upgrade bad
 date: 2026-12-08
 issues: [238]
 area: ui
-canonical: "tools/library/levelup-mockups.js, design D (mockups/level-up, tab D)."
+canonical: "tools/library/levelup-mockups.js, design D (mockups/level-up, tab Current)."
 ---
 # 2026-12-08: #238 Level-up design D (Jess)
 
@@ -15,4 +15,4 @@ canonical: "tools/library/levelup-mockups.js, design D (mockups/level-up, tab D)
 - `tools/make_upgrade_card_icons.py` MAY move a drawing to the right (`OPTICAL_NUDGE_RIGHT`) if the drawing looks off center. Pierce moves 0.04 of the icon side, and its height does not change.
 - The colors are in decision 2026-12-08-238-level-up-card-colors.
 
-Canonical: tools/library/levelup-mockups.js, design D (mockups/level-up, tab D).
+Canonical: tools/library/levelup-mockups.js, design D (mockups/level-up, tab Current).

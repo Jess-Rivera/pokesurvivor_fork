@@ -98,7 +98,7 @@ const NAV = [
       // the end of run screens, for Jess's approval before their game code changes (#236)
       { id: 'mockups/end-run', title: 'End Run' },
       { id: 'mockups/ev-screen', title: 'EV Screen' },
-      // the level-up screen's four designs, for Jess's pick before its game code changes (#238)
+      // the approved level-up screen (#238, decision 2026-12-08-238-level-up-design-d)
       { id: 'mockups/level-up', title: 'Level Up' },
     ],
   },
