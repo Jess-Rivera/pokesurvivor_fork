@@ -4,11 +4,12 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-08 (Claude Code, home). Branch: feature/239-240-settings-goals-library (off feature/126-ui-work-2).
 
 ## START HERE
-The slice #239 + #240 is open: Settings, then Missions and Achievements, from the UI library. It also does the
-missions rework of #254. Rulings: decision 2026-12-08-239-240-slice-opening. No code changed yet.
-1. Jess answers the 6 open questions of #254 (reset model, pool, goals, prizes, daily swap, `js/net` clock).
-2. The agent makes the board mockups of the two screens (pattern: `tools/library/levelup-mockups.js`).
+The slice #239 + #240 is open: Settings, then Missions and Achievements, from the UI library. It is UI work only.
+Rulings: decisions 2026-12-08-239-240-slice-opening and 2026-12-08-254-missions-rework-own-branch. No code changed yet.
+1. The agent makes the board mockups of the two screens (pattern: `tools/library/levelup-mockups.js`).
    Jess picks a design. Then the build plan.
+2. #254 (missions rework) gets its own branch later. The grilling findings and the open branches O1 to O13 are in
+   `docs/AI Outputs/Issue-254/254 - Grilling Findings.md`.
 3. #253 removes the chip CSS that the old Pokedex left (`.chip.icon`, `.type-chip`, `.bst-chip`, `.bst-grid`).
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - The 2026-12-07 library audit is in docs/AI Outputs/Issue-126/126 - Library Audit.md. It filed #238 to #249.

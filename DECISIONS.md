@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-08, #254 missions rework leaves the #239 + #240 slice and gets its own branch; the design direction from the grilling (Jess)](docs/decisions/2026-12-08-254-missions-rework-own-branch.md)
 - [2026-12-08, #239 + #240 slice opening: mockups first, one slice, the Account tab and the favorites stay, the missions rework of #254 in the slice (Jess)](docs/decisions/2026-12-08-239-240-slice-opening.md)
 - [2026-12-08, #238 level-up reroll weights and card text: shown cards 6x less likely, the moves as a teal note, no Team-wide (Jess)](docs/decisions/2026-12-08-238-level-up-reroll-and-card-text.md)
 - [2026-12-08, #238 level-up design D: the look of A at the size of C, the separate upgrade badge (Jess)](docs/decisions/2026-12-08-238-level-up-design-d.md)
