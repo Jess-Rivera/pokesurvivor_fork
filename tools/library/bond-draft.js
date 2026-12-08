@@ -122,35 +122,64 @@ function bondSelectionSection() {
   return `<section class="lib-story" data-draft="run.hud.bondSelection">
     <h3>${nameButton('run.hud.bondSelection')} ${draftTag('popup: spend a gym win\u2019s bond (a board copy)')}</h3>
     <h4>The move step: Pikachu picked, Quick Attack picked first (pink rim), the ring on Thunder Shock</h4>
-    <div class="lib-area-scroll">${runShopStage('run.hud.bondSelection:default', width, height,
-      bondPopup('step'))}</div>
+    <div class="lib-area-scroll">${runShopStage(
+      'run.hud.bondSelection:default',
+      width,
+      height,
+      bondPopup('step')
+    )}</div>
     <h4>The last pick asks</h4>
-    <div class="lib-area-scroll">${runShopStage('run.hud.bondSelection:ask', width, height,
-      `${bondPopup('ask')}${bondAsk()}`)}</div>
+    <div class="lib-area-scroll">${runShopStage(
+      'run.hud.bondSelection:ask',
+      width,
+      height,
+      `${bondPopup('ask')}${bondAsk()}`
+    )}</div>
     <dl class="lib-facts">
-      ${bondFact('Opens when', `The gym leader is beaten and the team holds a bond, over the arena with the screen
+      ${bondFact(
+        'Opens when',
+        `The gym leader is beaten and the team holds a bond, over the arena with the screen
         dimmed (ink at 60%). A bond belongs to the team: any living member that can bond may take it. With only one, the
-        team step is skipped and the popup opens on its moves`)}
-      ${bondFact('Pieces', `${nameButton('panel.clean')} as wide as the run shops, the title in Michroma 24, its line in
-        teal.base, a divider. The team of six as ${nameButton('run.hud.moveMart')}\u2019s rows with
+        team step is skipped and the popup opens on its moves`
+      )}
+      ${bondFact(
+        'Pieces',
+        `${nameButton('panel.clean')} as wide as the run shops, the title in Michroma 24, its line in
+        baseTeal.base, a divider. The team of six as ${nameButton('run.hud.moveMart')}\u2019s rows with
         ${nameButton('cursor.ring')} on the face. Once a Pokemon is picked the ring jumps to its four slots, drawn as
         ${nameButton('run.hud.forgetMove')}\u2019s but in one row (the team grid\u2019s width), and the other rows
         dim to ${BOND_LOOK.dimmed * 100}%; a member that cannot bond (every slot a bond or a skill) is darker
         (${BOND_LOOK.disabled * 100}%) and the ring skips it. Under the slots the ${nameButton('panel.shopCard')}, as
         wide as the row, on the ringed move says what it will cast with. Back (Neutral) at the bottom right, the
-        shops\u2019 Leave size`)}
-      ${bondFact('Two picks', `No bond yet (a first gym win): two loose moves join a new slot. The first pick\u2019s rim
+        shops\u2019 Leave size`
+      )}
+      ${bondFact(
+        'Two picks',
+        `No bond yet (a first gym win): two loose moves join a new slot. The first pick\u2019s rim
         turns bond pink (the bond it will join) while ${nameButton('cursor.ring')} moves to the second; one ring only.
-        The picked and ringed slots are lit, the rest dimmed. A skill never bonds, so its slot is disabled`)}
-      ${bondFact('Adding', `A bond of 2 or 3 moves already: one loose move joins it (4 at most). The bond is lit as the
-        target in its pink rim but cannot be picked; the ring moves over the loose moves only`)}
-      ${bondFact('Ask', `The last pick opens the Modal page\u2019s dialog: \u201cBond move?\u201d with Bond (Positive, a
-        gain) and Cancel (Neutral), opening on Cancel since a bond cannot be undone. Cancel returns to the slots`)}
-      ${bondFact('Back', `Returns to the team (and clears a first pick); hidden when the team step was skipped.
-        There is no way to leave without bonding, as today`)}
+        The picked and ringed slots are lit, the rest dimmed. A skill never bonds, so its slot is disabled`
+      )}
+      ${bondFact(
+        'Adding',
+        `A bond of 2 or 3 moves already: one loose move joins it (4 at most). The bond is lit as the
+        target in its pink rim but cannot be picked; the ring moves over the loose moves only`
+      )}
+      ${bondFact(
+        'Ask',
+        `The last pick opens the Modal page\u2019s dialog: \u201cBond move?\u201d with Bond (Positive, a
+        gain) and Cancel (Neutral), opening on Cancel since a bond cannot be undone. Cancel returns to the slots`
+      )}
+      ${bondFact(
+        'Back',
+        `Returns to the team (and clears a first pick); hidden when the team step was skipped.
+        There is no way to leave without bonding, as today`
+      )}
     </dl></section>`;
 }
 const BOND_NOTE = 'APPROVED (Jess 2026-11-21): decision 2026-11-21-155-run-hud-bond-selection-look.';
 const bondSelectionPage = (tab) =>
-  tabbedPage('run.hud.bondSelection', [{ id: 'unified', title: 'Rough draft', note: BOND_NOTE,
-    draw: bondSelectionSection }], tab);
+  tabbedPage(
+    'run.hud.bondSelection',
+    [{ id: 'unified', title: 'Rough draft', note: BOND_NOTE, draw: bondSelectionSection }],
+    tab
+  );

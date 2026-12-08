@@ -24,12 +24,7 @@ const GYM_LEADER_STATES = [
     level: 14,
     hp: 0.62,
     gymType: 'rock', // the active circle's stroke: the gym's type
-    team: [
-      { dex: 74, fainted: true },
-      { dex: 95, active: true },
-      { dex: 75 },
-      { dex: 111 },
-    ],
+    team: [{ dex: 74, fainted: true }, { dex: 95, active: true }, { dex: 75 }, { dex: 111 }],
   },
   {
     id: 'elite',
@@ -116,8 +111,8 @@ const WORLD_INFO = {
 // each row's left edge, in art px from the pointed end: the B2 tab's (b2-lower Y1 to AA3), copied from
 // hud-map-panel.js LEFT_EDGE
 const WORLD_INFO_LEFT_EDGE = [
-  13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 6, 7, 7, 8,
-  8, 9, 9, 10, 10, 11, 11, 12, 12, 13,
+  13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 4, 4, 3, 3, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 6, 7, 7, 8, 8,
+  9, 9, 10, 10, 11, 11, 12, 12, 13,
 ];
 const WORLD_INFO_STATES = [
   {
@@ -234,8 +229,15 @@ function worldInfoHtml(state) {
     line = (text, size, font, colour) => areaText(text, size, font, 'position:relative', colour, 16);
   return `<div class="lib-area" data-state="run.hud.worldInfo:${state.id}" style="width:${stage.width}px;
     height:${stage.height}px;background:${AREA_COLOURS.stage}">
-    ${areaText(state.kills, kills.size, AREA_FONTS.counter, `left:${960 - stage.screenLeft}px;top:${kills.top}px;
-      transform:translateX(-50%)`, dim, 16)}
+    ${areaText(
+      state.kills,
+      kills.size,
+      AREA_FONTS.counter,
+      `left:${960 - stage.screenLeft}px;top:${kills.top}px;
+      transform:translateX(-50%)`,
+      dim,
+      16
+    )}
     <div class="lib-area-piece" style="top:${panel.top}px;right:${panel.right}px;display:flex;flex-direction:column;
       align-items:flex-end;gap:${panel.gap}px">
       ${line(String(state.worldLevel), worldLevel.size, AREA_FONTS.counter, AREA_COLOURS.text)}
@@ -409,8 +411,8 @@ function runInfoSection() {
       <dt>As today</dt><dd>Layout, places, sizes and the Michroma text are today\u2019s (Jess 2026-11-20); only the
         colours fold to Unified. Both states at the default ${RUN_INFO.panel.opacity * 100}% panel opacity</dd>
       <dt>Colours</dt><dd>The box grey.panel at ${RUN_INFO.panel.bodyAlpha * 100}% with a ${RUN_INFO.panel.edge} px
-        grey.slate edge (today #181818 and #495151); the DPS number ${nameButton('color.yellow.base')} (today Title
-        yellow #fff000); the pick counts ${nameButton('color.teal.base')} (today #8cfff7); the sparkline strip
+        grey.slate edge (today #181818 and #495151); the DPS number ${nameButton('color.baseYellow.base')} (today Title
+        yellow #fff000); the pick counts ${nameButton('color.baseTeal.base')} (today #8cfff7); the sparkline strip
         grey.panel in an ink outline (today Frame #212121); the line each Pokemon\u2019s first type base, the swap
         ticks white at ${RUN_INFO.spark.tickAlpha * 100}%</dd>
       <dt>Box</dt><dd>${nameButton('panel.clean')}\u2019s look with square corners (today 4 px stepped corners), its

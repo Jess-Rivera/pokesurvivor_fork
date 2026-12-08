@@ -17,28 +17,28 @@ const GLITCH_INTENTS = [
   {
     intent: 'Neutral',
     job: 'The standard button',
-    token: 'color.teal.base',
+    token: 'color.baseTeal.base',
     focusBody: rampBase(UNIFIED_TEAL),
     glitchSplit: [rampBase(UNIFIED_YELLOW), rampBase(UNIFIED_RED)],
-    splitToken: 'color.red.base',
+    splitToken: 'color.baseRed.base',
     labels: ['Resume', 'Settings', 'Team'],
   },
   {
     intent: 'Negative',
     job: 'Takes or gives something away',
-    token: 'color.red.base',
+    token: 'color.baseRed.base',
     focusBody: rampBase(UNIFIED_RED),
     glitchSplit: [rampBase(UNIFIED_YELLOW), rampBase(UNIFIED_TEAL)],
-    splitToken: 'color.teal.base',
+    splitToken: 'color.baseTeal.base',
     labels: ['End Run', 'Sell', 'Let It Go'],
   },
   {
     intent: 'Positive',
     job: 'Spends something',
-    token: 'color.green.base',
+    token: 'color.baseGreen.base',
     focusBody: rampBase(UNIFIED_GREEN),
     glitchSplit: [rampBase(UNIFIED_YELLOW), rampBase(UNIFIED_TEAL)],
-    splitToken: 'color.teal.base',
+    splitToken: 'color.baseTeal.base',
     labels: ['Buy 9k', 'Reroll', 'Upgrade'],
   },
 ];
@@ -60,7 +60,7 @@ const GLITCH_REFUSED = { bar: greyTone('mid'), text: greyTone('mid'), focusBody:
 const GLITCH_DISABLED = { bar: greyTone('mid'), text: greyTone('slate') };
 // Glitch, the secret state (Jess 2026-11-18): for the meta-narrative later, not used by any screen yet. The source's
 // glitch layer: slices of the focused button jump about in hard steps, its label split into two offset colour copies
-// (yellow.base up-left and a second Unified base down-right, which also draws the stripe at the cut corner).
+// (baseYellow.base up-left and a second Unified base down-right, which also draws the stripe at the cut corner).
 // Three settings (Jess 2026-11-18), the props it takes once it is a library piece: burst (how long one glitch lasts),
 // gap (the calm between bursts) and count (how many bursts; Infinity for forever). The board shows two setups.
 const GLITCH_BURSTS = {
@@ -172,7 +172,7 @@ const glitchIntentStates = (kind) => `<h4 class="lib-dim">${esc(kind.intent)}: $
     </div>
     <dl class="lib-facts">${glitchColour('Focus body', kind.token, kind.focusBody)}
       ${glitchColour('Refused focus bar', kind.token, kind.focusBody)}
-      ${glitchColour('Glitch split, up-left', 'color.yellow.base', kind.glitchSplit[0])}
+      ${glitchColour('Glitch split, up-left', 'color.baseYellow.base', kind.glitchSplit[0])}
       ${glitchColour('Glitch split, down-right', kind.splitToken, kind.glitchSplit[1])}</dl>`;
 function glitchDraftPage() {
   return `<section class="lib-story" data-draft="button.glitch">

@@ -116,9 +116,10 @@ const changeWords = (difference) =>
         : 'visible';
 // ---------- Unified: the new colour scheme, one group at a time as Jess settles it (a draft; the game reads nothing) ----
 // The unified scheme (Jess 2026-11-18): every colour that is not canon Pokemon is one of 28. Neutrals: the 7 greys.
-// Colours: the 7 UI colours, red, green, blue, yellow, purple, pink and teal (Jess 2026-11-18: one group, no Special). Each colour is a 3-tone ramp (light, base, dark) worked out
-// from its base by the accent ramp rule (docs/decisions/2026-11-18-155-accent-ramp-rule.md). Everything else the UI
-// shows is canon (types, status and stat chips; Lv and HP middle use the canon paralysis yellow). Names come later.
+// Base: the 7 UI colours, red, green, blue, yellow, purple, pink and teal (Jess 2026-11-18: one group, no Special).
+// Each colour is a 3-tone ramp (light, base, dark) worked out from its base by the accent ramp rule
+// (docs/decisions/2026-11-18-155-accent-ramp-rule.md). Everything else the UI shows is canon (types, status and stat
+// chips; Lv and HP middle use the canon paralysis yellow).
 const RAMP_LIGHT = 0.35,
   RAMP_DARK = 0.55;
 const rampChannels = (hex) => [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
@@ -147,10 +148,11 @@ function accentRamp(base, tones = {}) {
   ];
 }
 const RAMP_NOTE = 'light and dark worked out by the ramp rule (35% to white, 55% of the base)';
-const unifiedRamp = (label, heading, job, colours, note = RAMP_NOTE) => ({ label, heading, job, colours, note });
+// the Base ramps' copy names (Jess 2026-12-08, decision 2026-12-08-238-level-up-card-colors): the board names them
+// color.baseRed and so on; the game's tokens keep color.red and so on (js/ui/lib/tokens/tokens.js)
+const unifiedRamp = (label, job, colours, note = RAMP_NOTE) => ({ label, job, colours, note });
 const UNIFIED_RED = unifiedRamp(
-  'unified.red',
-  'Red (name later)',
+  'color.baseRed',
   "Danger: the negative rim (Sell, End, Let It Go, Destroy), low HP, Run Info's behind value, the pause menu's red " +
     'cap and End Run title',
   [
@@ -161,43 +163,37 @@ const UNIFIED_RED = unifiedRamp(
   'settled 2026-11-18 from the negative rim light and the low HP fill and shade'
 );
 const UNIFIED_GREEN = unifiedRamp(
-  'unified.green',
-  'Green (name later)',
+  'color.baseGreen',
   'Positive: the focus rim, HP high, ahead values, the Berry pocket rim',
   accentRamp('color.rim.focus.base')
 );
 const UNIFIED_BLUE = unifiedRamp(
-  'unified.blue',
-  'Blue (name later)',
+  'color.baseBlue',
   "EXP: the EXP bar and ring, live run item text, the menu scroll thumb (dark), the menu windows' card rims",
   accentRamp('color.hud.expFill', { light: '#66d8f6', dark: 'color.statSpa.shade' }),
   'light and dark are the canon Special Attack light and shade (Jess 2026-11-18: one hex fewer each, and the light ' +
     'moves off the Ice base, 1.9 to 3.4)'
 );
 const UNIFIED_YELLOW = unifiedRamp(
-  'unified.yellow',
-  'Yellow (name later)',
+  'color.baseYellow',
   "The cursor's yellow: the selection cursor, Run Info's headers, bonus and gold values, the stat hex's run band, " +
     'the Pinap chip',
   accentRamp('color.hud.cursor')
 );
 const UNIFIED_PURPLE = unifiedRamp(
-  'unified.purple',
-  'Purple (name later)',
+  'color.basePurple',
   'The Epic rarity tier (Pokedex, Team screen, TMs filter); the one tier the other ramps did not cover',
   accentRamp('#c47bff'),
   RAMP_NOTE + '; base is the Epic rarity colour js/systems/copies.js writes raw'
 );
 const UNIFIED_PINK = unifiedRamp(
-  'unified.pink',
-  'Pink (name later)',
+  'color.basePink',
   'Bond and team: bonded move slots and groups, the Team Item pocket rim',
   accentRamp('#ff8ad8'),
   RAMP_NOTE + '; base is the bond pink the game writes raw'
 );
 const UNIFIED_TEAL = unifiedRamp(
-  'unified.teal',
-  'Teal (name later)',
+  'color.baseTeal',
   "Secondary text (a card's name, Run Info values); the menu scroll thumb's rim",
   accentRamp('color.text.secondary')
 );

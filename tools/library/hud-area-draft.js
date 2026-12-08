@@ -405,7 +405,7 @@ function areaSection() {
         dark bands above and below (today 36 px, flush with both). The type glyph inside the well’s 2 px ring; the
         family badge (7 x 7 art at 2 px, 14 px) in the well’s bottom right corner, clear of the bottom band (today it
         hangs 2 px past) (square: today’s #2b3454, no Unified tone yet; glyph
-        ${nameButton('color.yellow.base')}); the cast flash, white at ${AREA.castFlash * 100}% fading over 180 ms
+        ${nameButton('color.baseYellow.base')}); the cast flash, white at ${AREA.castFlash * 100}% fading over 180 ms
         (shown at its peak)</dd>
       <dt>Active slot</dt><dd>The slot the keys use now stays as it is; the other three are dimmed to
         ${AREA.inactiveBrightness * 100}% brightness, darkened rather than see-through so the map never shows through

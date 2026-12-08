@@ -19,7 +19,7 @@ const INPUT = {
 const INPUT_COLOURS = {
   body: CLEAN_PANEL.body, // grey.panel
   edge: CLEAN_PANEL.edge, // grey.slate
-  cursor: CURSOR.colour, // yellow.base: the keys are on it (today the focus green #38d030)
+  cursor: CURSOR.colour, // baseYellow.base: the keys are on it (today the focus green #38d030)
   text: greyTone('white'),
   placeholder: greyTone('mid'), // today white at 45%
   group: unifiedTone(UNIFIED_TEAL, 'base'), // a list's group header: the secondary text (today #8cfff7)
@@ -81,20 +81,25 @@ function dropdownList({ width, height, groups, chosen = [], at = null, scrollAt 
       .map(
         (group) => `<div class="lib-list-group" style="height:${groupHeight}px;font-size:${INPUT.list.groupSize}px;
           color:${INPUT_COLOURS.group}">${esc(group.name)}</div>${group.choices
-          .map(
-            (choice) => `<div class="lib-clean lib-list-row" style="--clean-body:${INPUT_COLOURS.body};
+            .map(
+              (choice) => `<div class="lib-clean lib-list-row" style="--clean-body:${INPUT_COLOURS.body};
               --clean-edge:${choice.key === at ? INPUT_COLOURS.cursor : INPUT_COLOURS.body};
               --clean-edge-width:${CLEAN_PANEL.edgeWidth}px;height:${rowHeight}px;gap:${checkGap}px">
               ${checkBox(chosen.includes(choice.key))}<span style="color:${INPUT_COLOURS.text}">${esc(choice.label)}</span></div>`
-          )
-          .join('')}`
+            )
+            .join('')}`
       )
       .join(''),
     contentHeight = groups.reduce((sum, group) => sum + groupHeight + group.choices.length * rowHeight, 0),
     inner = height - 2 * (CLEAN_PANEL.edgeWidth + padding),
     bar =
       contentHeight > inner
-        ? scrollBar({ height: inner, fraction: inner / contentHeight, at: scrollAt, style: `right:${padding}px;top:${padding}px` })
+        ? scrollBar({
+            height: inner,
+            fraction: inner / contentHeight,
+            at: scrollAt,
+            style: `right:${padding}px;top:${padding}px`,
+          })
         : '';
   return `<div class="lib-clean lib-list" style="--clean-body:${INPUT_COLOURS.body};--clean-edge:${INPUT_COLOURS.edge};
       --clean-edge-width:${CLEAN_PANEL.edgeWidth}px;--field-font:${INPUT.font};--field-size:${INPUT.size}px;
@@ -121,25 +126,56 @@ const inputTile = (state, title, inner, stage = '') => `<figure class="lib-state
   <div class="lib-stage lib-input-stage" data-state="${esc(state)}" style="background:${CLEAN_STAGE};${stage}">${inner}</div>
   <figcaption>${nameButton(state.replace(':', '.'))}<br>${esc(title)}</figcaption></figure>`;
 const TYPE_GROUPS = [
-  { name: 'Physical', choices: [{ key: 'normal', label: 'Normal' }, { key: 'fighting', label: 'Fighting' }] },
-  { name: 'Special', choices: [{ key: 'fire', label: 'Fire' }, { key: 'water', label: 'Water' }] },
-  { name: 'Other', choices: [{ key: 'grass', label: 'Grass' }, { key: 'electric', label: 'Electric' }, { key: 'ice', label: 'Ice' }] },
+  {
+    name: 'Physical',
+    choices: [
+      { key: 'normal', label: 'Normal' },
+      { key: 'fighting', label: 'Fighting' },
+    ],
+  },
+  {
+    name: 'Special',
+    choices: [
+      { key: 'fire', label: 'Fire' },
+      { key: 'water', label: 'Water' },
+    ],
+  },
+  {
+    name: 'Other',
+    choices: [
+      { key: 'grass', label: 'Grass' },
+      { key: 'electric', label: 'Electric' },
+      { key: 'ice', label: 'Ice' },
+    ],
+  },
 ];
 function inputsSection() {
   const fields = [
-    inputTile('field.text:rest', 'Rest: the placeholder in grey.mid', fieldText({ width: 260, placeholder: 'Search team items' })),
+    inputTile(
+      'field.text:rest',
+      'Rest: the placeholder in grey.mid',
+      fieldText({ width: 260, placeholder: 'Search team items' })
+    ),
     inputTile(
       'field.text:cursor',
       'The keys are on it: the yellow edge (Enter starts typing)',
       fieldText({ width: 260, placeholder: 'Search team items', state: 'cursor' })
     ),
-    inputTile('field.text:typing', 'Typing: the yellow edge and the blinking caret', fieldText({ width: 260, value: 'Lucky', state: 'typing' })),
+    inputTile(
+      'field.text:typing',
+      'Typing: the yellow edge and the blinking caret',
+      fieldText({ width: 260, value: 'Lucky', state: 'typing' })
+    ),
     inputTile('field.text:filled', 'Filled, the keys elsewhere', fieldText({ width: 260, value: 'Lucky' })),
   ].join('');
   const dropdowns = [
     inputTile('field.dropdown:rest', 'Closed: the label and the chevron', dropdownBox({ width: 170, label: 'Type' })),
     inputTile('field.dropdown:chosen', 'Closed with two chosen', dropdownBox({ width: 170, label: 'Type', count: 2 })),
-    inputTile('field.dropdown:cursor', 'The keys are on it', dropdownBox({ width: 170, label: 'Type', state: 'cursor' })),
+    inputTile(
+      'field.dropdown:cursor',
+      'The keys are on it',
+      dropdownBox({ width: 170, label: 'Type', state: 'cursor' })
+    ),
     inputTile(
       'field.dropdown:open',
       'Open: the list under it, groups and ticks, the keys on Water; it scrolls',
@@ -148,8 +184,16 @@ function inputsSection() {
     ),
   ].join('');
   const bars = [
-    inputTile('scroll.bar:rest', 'At rest, a third of the list shown, scrolled a little', scrollBar({ height: 200, fraction: 0.35, at: 0.2 })),
-    inputTile('scroll.bar:held', 'Held (dragged): teal.light', scrollBar({ height: 200, fraction: 0.35, at: 0.6, held: true })),
+    inputTile(
+      'scroll.bar:rest',
+      'At rest, a third of the list shown, scrolled a little',
+      scrollBar({ height: 200, fraction: 0.35, at: 0.2 })
+    ),
+    inputTile(
+      'scroll.bar:held',
+      'Held (dragged): baseTeal.light',
+      scrollBar({ height: 200, fraction: 0.35, at: 0.6, held: true })
+    ),
   ].join('');
   return `<section class="lib-story" data-draft="field.text">
     <h3>${nameButton('field.text')} ${draftTag('clean: a search bar (a board copy)')}</h3>
@@ -162,16 +206,16 @@ function inputsSection() {
       <dt>Pieces</dt><dd>${nameButton('panel.clean')}<span>the field, the list and the tick boxes; ${CLEAN_PANEL.edgeWidth} px edge</span></dd>
       ${cleanColour('Body', 'color.grey.panel', INPUT_COLOURS.body)}
       ${cleanColour('Edge', 'color.grey.slate', INPUT_COLOURS.edge)}
-      ${cleanColour('The keys on it', 'color.yellow.base', INPUT_COLOURS.cursor)}
+      ${cleanColour('The keys on it', 'color.baseYellow.base', INPUT_COLOURS.cursor)}
       <dd class="lib-dim">A field shows the cursor as its edge, not with ${nameButton('cursor.bar')} beside it (as today’s
         search bar takes its own rim, Jess 2026-11-17); yellow is selection, so today’s focus green goes. A list’s choice
         under the keys takes the same yellow edge</dd>
       ${cleanColour('Text', 'color.grey.white', INPUT_COLOURS.text)}
       ${cleanColour('Placeholder', 'color.grey.mid', INPUT_COLOURS.placeholder)}
-      ${cleanColour('Group header, tick', 'color.teal.base', INPUT_COLOURS.group)}
+      ${cleanColour('Group header, tick', 'color.baseTeal.base', INPUT_COLOURS.group)}
       ${cleanColour('Scroll track', 'color.grey.raised', INPUT_COLOURS.track)}
-      ${cleanColour('Scroll thumb', 'color.teal.base', INPUT_COLOURS.thumb)}
-      ${cleanColour('Thumb held', 'color.teal.light', INPUT_COLOURS.thumbHeld)}
+      ${cleanColour('Scroll thumb', 'color.baseTeal.base', INPUT_COLOURS.thumb)}
+      ${cleanColour('Thumb held', 'color.baseTeal.light', INPUT_COLOURS.thumbHeld)}
       <dt>Font</dt><dd>${nameButton('font.michroma')}<span>${INPUT.size} px (group headers ${INPUT.list.groupSize})</span></dd>
       <dt>Sizes</dt><dd>Fields ${INPUT.height} px tall (today’s), ${INPUT.padX} px in; list rows ${INPUT.list.rowHeight} px; the
         caret ${INPUT.caretWidth} px, blinking at cursor.bar’s ${CURSOR.blinkMs} ms; the scroll bar a ${INPUT.scroll.track} px

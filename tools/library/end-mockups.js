@@ -111,7 +111,7 @@ document.addEventListener('click', (event) => {
 });
 const endRunFacts = () => `<dl class="lib-facts">
     <dt>Title</dt><dd>“EXPEDITION OVER” as today (${END_SCREEN.title.size} px), centred top to bottom; its red
-      folds onto ${nameButton('color.red.base')}</dd>
+      folds onto ${nameButton('color.baseRed.base')}</dd>
     <dt>Buttons</dt><dd>${END_SCREEN.buttons.underTitle} px under the title’s top, as today.
       ${nameButton('button.glitch')} Neutral, ${END_SCREEN.buttons.width} x
       ${END_SCREEN.buttons.height} px; no focus when they appear. The second reads “Learn from the

@@ -6,6 +6,7 @@ Last updated: 2026-12-07 (Claude Code, home). Branch: feature/238-levelup-librar
 ## START HERE
 #238 (the level-up screen from the UI library) is open. #232 (Reroll at 0 rerolls) folds into it.
 1. Jess's calls (2026-12-07): the size of design C and the look of design A. Each Vitamin card takes its stat color.
+   The card colors are in decision 2026-12-08-238-level-up-card-colors.
 2. The 20 card icons are done: `assets/icons/upgrade-card-icons/`, 64 px, white. `tools/make_upgrade_card_icons.py`
    makes them from `primitives/`. Next: Jess makes mockups that use the icons. Then the slice opening (goal, done,
    test) and the build plan. The build MUST bake the card colors into copies (no CSS mask tint on file://).
@@ -24,7 +25,6 @@ Last updated: 2026-12-07 (Claude Code, home). Branch: feature/238-levelup-librar
 - In design C, an Electric card's yellow rim is near the cursor yellow.
 
 ## Open owner decisions
-- #238: one orange for Payload and Protein (the Unified pool has no orange): a new Unified orange, or a different ramp.
 - #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
 - #237: the tooltip text, and the multipliers as numbers or as names.
 - The words for "last Elite Four beaten". HUD-STYLE `[Open]`: Psychic rim against the bond pink.

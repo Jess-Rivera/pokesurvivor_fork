@@ -37,7 +37,17 @@ const SHOP = {
     dimmed: 0.45,
   },
   grid: { columns: 3, width: 600, listWidth: 584, listTop: 56 }, // the card grids (SALE, GRID)
-  owned: { left: 624, width: 377, height: 530, inset: 14, searchWidth: 345, listTop: 70, columns: 4, square: 60, gap: 30 },
+  owned: {
+    left: 624,
+    width: 377,
+    height: 530,
+    inset: 14,
+    searchWidth: 345,
+    listTop: 70,
+    columns: 4,
+    square: 60,
+    gap: 30,
+  },
   pocket: {
     left: 40,
     top: 20,
@@ -75,7 +85,15 @@ const SHOP = {
   text: { name: 14, line: 12, lineHeight: 16, pocketName: 16, beltNumber: 16, pokemonName: 20 },
 };
 // the Pokeballs tab's card (Jess 2026-11-20): shorter, its button sized to the card (button.glitch's look at any size)
-SHOP.ballCard = { ...SHOP.card, height: 224, nameTop: 98, descTop: 122, buttonWidth: 140, buttonHeight: 36, buttonFont: 14 };
+SHOP.ballCard = {
+  ...SHOP.card,
+  height: 224,
+  nameTop: 98,
+  descTop: 122,
+  buttonWidth: 140,
+  buttonHeight: 36,
+  buttonFont: 14,
+};
 // the Team Items tab's card (Jess 2026-11-20: the Pokeballs carry-over): the ball card's places and button, 256 px tall
 // so the longest line (5 lines of 12 px from 122, to 202) clears the button (from 210). 25 team items make 9 rows: two
 // full rows show, the third's top hints the scroll.
@@ -131,7 +149,12 @@ const shopText = (text, size, colour, style = '', font = SHOP.fonts.meta) =>
     line-height:${px(size === SHOP.text.line ? SHOP.text.lineHeight : size + 4)};color:${colour};${style}">${esc(text)}</div>`;
 /** A button.glitch at a box width (its 6 px bar included): intent Neutral, Positive or Negative. height and fontSize
  *  size it (today's 54 px and button.glitch's own 18 px by default). */
-function shopButton(label, intent, width, { focused, refused, disabled, style = '', height = SHOP.buttonHeight, fontSize } = {}) {
+function shopButton(
+  label,
+  intent,
+  width,
+  { focused, refused, disabled, style = '', height = SHOP.buttonHeight, fontSize } = {}
+) {
   const font = fontSize ? `font-size:${px(fontSize)};` : '',
     // the state classes button.glitch reads: refused shakes on a press, disabled drops the focus and press layers
     states = (focused ? ' focused' : '') + (refused ? ' refused' : '') + (disabled ? ' disabled' : '');
@@ -233,10 +256,37 @@ function shopWindow(tabKey, paneHtml) {
 
 // ---------- main.shop.pokeball ----------
 const SHOP_BALLS = [
-  { id: 'poke', name: 'Poke Ball', desc: 'The standard ball for catching rescued Pokemon.', label: 'Buy 50', look: 'lit', focused: true },
-  { id: 'great', name: 'Great Ball', desc: 'Catches 1.5x as well as a Poke Ball.', label: 'Unlock 5k', look: 'dimmedButButton' },
-  { id: 'ultra', name: 'Ultra Ball', desc: 'Catches 2x as well as a Poke Ball.', label: 'Unlock 15k', look: 'dimmedButButton', refused: true },
-  { id: 'master', name: 'Master Ball', desc: 'Catches any Pokemon without fail.', label: 'Unlock', look: 'dimmedButButton', refused: true },
+  {
+    id: 'poke',
+    name: 'Poke Ball',
+    desc: 'The standard ball for catching rescued Pokemon.',
+    label: 'Buy 50',
+    look: 'lit',
+    focused: true,
+  },
+  {
+    id: 'great',
+    name: 'Great Ball',
+    desc: 'Catches 1.5x as well as a Poke Ball.',
+    label: 'Unlock 5k',
+    look: 'dimmedButButton',
+  },
+  {
+    id: 'ultra',
+    name: 'Ultra Ball',
+    desc: 'Catches 2x as well as a Poke Ball.',
+    label: 'Unlock 15k',
+    look: 'dimmedButButton',
+    refused: true,
+  },
+  {
+    id: 'master',
+    name: 'Master Ball',
+    desc: 'Catches any Pokemon without fail.',
+    label: 'Unlock',
+    look: 'dimmedButButton',
+    refused: true,
+  },
   { id: 'safari', name: 'Safari Ball', desc: 'Coming soon.', label: 'Unlock', look: 'dimmedButButton', refused: true },
   { id: 'net', name: 'Net Ball', desc: 'Coming soon.', label: 'Unlock', look: 'dimmedButButton', refused: true },
 ];
@@ -262,7 +312,9 @@ function shopBelt(belt, index) {
         well = (left, top) => `<div class="lib-area-well" style="left:${px(left)};
         top:${px(top)};width:${px(size.well)};height:${px(size.well)};
         --well-fill:${AREA_COLOURS.wellEmpty};--well-ring:${ball ? ramp.base : AREA_COLOURS.outline}">${
-          ball ? ballSprite(ball, SHOP_BALL_STRIP.beltFrame, { style: `position:absolute;${place(ballAt, ballAt)}` }) : ''
+          ball
+            ? ballSprite(ball, SHOP_BALL_STRIP.beltFrame, { style: `position:absolute;${place(ballAt, ballAt)}` })
+            : ''
         }</div>`;
       // the cursor ring on belt 1's second ball (the ball a Sell Pokeball would sell)
       return index === 0 && slot === 1
@@ -270,10 +322,24 @@ function shopBelt(belt, index) {
         : well(panel.offsetX, wellTop);
     }).join(''),
     // the number: Michroma 16 in white with a 1 px ink stroke, eight hard shadows as the HUD's text (Jess 2026-11-20)
-    stroke = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]
+    stroke = [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+      [1, 1],
+      [-1, 1],
+      [1, -1],
+      [-1, -1],
+    ]
       .map(([x, y]) => `${px(x)} ${px(y)} 0 ${SHOP_COLOURS.outline}`)
       .join(','),
-    number = shopText(String(index + 1), SHOP.text.beltNumber, SHOP_COLOURS.text, `${place(4, 0)};text-shadow:${stroke}`);
+    number = shopText(
+      String(index + 1),
+      SHOP.text.beltNumber,
+      SHOP_COLOURS.text,
+      `${place(4, 0)};text-shadow:${stroke}`
+    );
   return `<div class="lib-area-piece" style="${place(left, SHOP.cursorRoom)};width:${px(panel.width)};
     height:${px(panel.height)}">${panel.svg}${wells}${number}</div>`;
 }
@@ -306,17 +372,35 @@ function ballsPane() {
 
 // ---------- main.shop.character ----------
 const SHOP_POCKETS = [
-  { name: 'Berry Pocket', line: 'Hold one more berry in your run.', swatch: 'color.pocketBerries', owned: 2, max: 4, label: 'Buy 25k', focused: true },
-  { name: 'Team Items Pocket', line: 'Bring one more team item into a run.', swatch: 'color.pocketItems', owned: 4, max: 4, label: 'Full', disabled: true },
+  {
+    name: 'Berry Pocket',
+    line: 'Hold one more berry in your run.',
+    swatch: 'color.pocketBerries',
+    owned: 2,
+    max: 4,
+    label: 'Buy 25k',
+    focused: true,
+  },
+  {
+    name: 'Team Items Pocket',
+    line: 'Bring one more team item into a run.',
+    swatch: 'color.pocketItems',
+    owned: 4,
+    max: 4,
+    label: 'Full',
+    disabled: true,
+  },
 ];
 function shopPocket(pocket, index) {
   const p = SHOP.pocket,
     grid = 2 * p.square + p.squareGap,
-    squares = Array.from({ length: pocket.max }, (_, slot) =>
-      `<div style="${place((slot % 2) * (p.square + p.squareGap), Math.floor(slot / 2) * (p.square + p.squareGap))}">${shopSquare(
-        p.square,
-        { locked: slot >= pocket.owned }
-      )}</div>`
+    squares = Array.from(
+      { length: pocket.max },
+      (_, slot) =>
+        `<div style="${place((slot % 2) * (p.square + p.squareGap), Math.floor(slot / 2) * (p.square + p.squareGap))}">${shopSquare(
+          p.square,
+          { locked: slot >= pocket.owned }
+        )}</div>`
     ).join('');
   const inner = `<div style="${place((p.width - grid) / 2, p.gridTop)};width:${px(grid)};height:${px(grid)}">${squares}</div>
     ${divider(p.textInset, p.textInset, p.dividerTop)}
@@ -331,7 +415,13 @@ function shopPocket(pocket, index) {
   // its body plain grey.raised, the Shop cards' body (panel.shopCard), no grid (Jess 2026-11-20: the grid on a panel
   // this big is not pleasant)
   const artPixel = TEAM_SLOT.box.artPixel,
-    frame = teamBoxSvg(pocketRamp(pocket.swatch), p.width / artPixel, p.height / artPixel, undefined, SHOP_CARD_PANEL.body);
+    frame = teamBoxSvg(
+      pocketRamp(pocket.swatch),
+      p.width / artPixel,
+      p.height / artPixel,
+      undefined,
+      SHOP_CARD_PANEL.body
+    );
   return `<div class="lib-area-piece lib-shop-pocket" style="${place(p.left + index * (p.width + p.gap), p.top)};
     width:${px(p.width)};height:${px(p.height)}">${frame}${inner}</div>`;
 }
@@ -384,7 +474,11 @@ function ownedPanel() {
       const left = o.inset + (index % o.columns) * (o.square + o.gap),
         top = o.listTop + Math.floor(index / o.columns) * (o.square + o.gap),
         filled = index < SHOP_OWNED,
-        square = shopSquare(o.square, { edge: filled ? SHOP_COLOURS.ownedEdge : undefined, locked: !filled, icon: filled ? itemIcon() : '' });
+        square = shopSquare(o.square, {
+          edge: filled ? SHOP_COLOURS.ownedEdge : undefined,
+          locked: !filled,
+          icon: filled ? itemIcon() : '',
+        });
       return index === 0 ? withCursor(left, top, square) : `<div style="${place(left, top)}">${square}</div>`;
     }).join(''),
     listHeight = o.height - o.listTop - o.inset;
@@ -413,10 +507,13 @@ function itemsPane() {
       })
     ),
     // the owned square under the cursor shows its tooltip below it, after the Tooltip Delay
-    tip = `<div class="lib-shop-tip" style="${place(o.left + o.inset, o.listTop + o.square + 8)}">${tooltipHtml(TOOLTIP_STATES[0], {
-      name: 'Leftovers',
-      text: 'Recover 1.5% of your max HP per second.',
-    })}</div>`;
+    tip = `<div class="lib-shop-tip" style="${place(o.left + o.inset, o.listTop + o.square + 8)}">${tooltipHtml(
+      TOOLTIP_STATES[0],
+      {
+        name: 'Leftovers',
+        text: 'Recover 1.5% of your max HP per second.',
+      }
+    )}</div>`;
   return `${fieldText({ width: SHOP.grid.listWidth, placeholder: 'Search team items', style: place(room, room) })}
     ${cardGrid(cards, room, room + SHOP.grid.listTop, SHOP.pane.height - room - SHOP.grid.listTop, card)}
     ${ownedPanel()}
@@ -432,16 +529,37 @@ function itemsPane() {
 // from js/data/moves-generated.js (traced by hand; the game builds its own). Able to Learn is off here, so a TM the
 // chosen Pokemon cannot learn shows: dimmed, its refused Buy at full strength (a dimmed card never dims its button).
 const SHOP_TMS = [
-  { name: 'Thunderbolt', art: [1394, 442], label: 'Buy 3k', focused: true,
-    desc: 'Chains between foes: damage, 10% paralysis, hops to more foes.' },
+  {
+    name: 'Thunderbolt',
+    art: [1394, 442],
+    label: 'Buy 3k',
+    focused: true,
+    desc: 'Chains between foes: damage, 10% paralysis, hops to more foes.',
+  },
   { name: 'Flamethrower', art: [1496, 442], label: 'Learned', disabled: true, desc: 'Cone: damage, 10% burn.' },
-  { name: 'Surf', art: [1870, 442], label: 'Known', disabled: true,
-    desc: 'Passive: no water or swamp slowdown, x1.25 speed in them.' },
-  { name: 'Ice Beam', art: [1666, 442], label: 'Buy 12k', refused: true,
-    desc: 'Beam: damage, 10% freeze, foe Speed -1.' },
+  {
+    name: 'Surf',
+    art: [1870, 442],
+    label: 'Known',
+    disabled: true,
+    desc: 'Passive: no water or swamp slowdown, x1.25 speed in them.',
+  },
+  {
+    name: 'Ice Beam',
+    art: [1666, 442],
+    label: 'Buy 12k',
+    refused: true,
+    desc: 'Beam: damage, 10% freeze, foe Speed -1.',
+  },
   { name: 'Earthquake', art: [1632, 442], label: 'Buy 9k', desc: 'Burst around you: damage.' },
-  { name: 'Psychic', art: [1768, 442], label: 'Buy 9k', refused: true, look: 'dimmedButButton',
-    desc: 'Shot: damage, 10% foe Sp. Def -1.' },
+  {
+    name: 'Psychic',
+    art: [1768, 442],
+    label: 'Buy 9k',
+    refused: true,
+    look: 'dimmedButButton',
+    desc: 'Shot: damage, 10% foe Sp. Def -1.',
+  },
 ];
 const SHOP_TEAM_DEX = [25, 4, 7, 1, 94, 130];
 const SHOP_BOX_DEX = [133, 143, 147, 149, 150, 152, 155, 158, 172, 175, 196, 197];
@@ -450,11 +568,14 @@ const face = (dex, size, state = {}) =>
 function tmsPanel() {
   const t = SHOP.tms,
     p = t.panel,
-    team = SHOP_TEAM_DEX.map((dex, index) =>
-      `<div style="${place(t.team.left + (index % t.team.columns) * (t.team.size + t.team.gap),
-        t.team.top + Math.floor(index / t.team.columns) * (t.team.size + t.team.gap))}">${face(dex, t.team.size, {
-        selected: index === 0,
-      })}</div>`
+    team = SHOP_TEAM_DEX.map(
+      (dex, index) =>
+        `<div style="${place(
+          t.team.left + (index % t.team.columns) * (t.team.size + t.team.gap),
+          t.team.top + Math.floor(index / t.team.columns) * (t.team.size + t.team.gap)
+        )}">${face(dex, t.team.size, {
+          selected: index === 0,
+        })}</div>`
     ).join(''),
     boxRows = 3,
     cells = SHOP_BOX_DEX.map((dex, index) => {
@@ -527,7 +648,7 @@ const SHOP_COMMON_FACTS = `
     ${SHOP.ballCard.buttonFont} px). Buy and Unlock
     Positive, Sell Negative, Exit and Inventory Neutral; a Buy you cannot afford is refused, Full, Learned and Known
     disabled. The cursor on a button is its own focus swipe (cursor.bar hides on one)</span></dd>
-  <dt>Text</dt><dd>${nameButton('font.michroma')}<span>names ${SHOP.text.name} px in teal.base, lines ${SHOP.text.line} px on
+  <dt>Text</dt><dd>${nameButton('font.michroma')}<span>names ${SHOP.text.name} px in baseTeal.base, lines ${SHOP.text.line} px on
     ${SHOP.text.lineHeight} px; Pokemon names in ${nameButton('font.silver')} ${SHOP.text.pokemonName}</span></dd>
   ${SHOP_FIT}
   <dt>Places</dt><dd>Today’s, from css/bw-shop.css and the tab files; nothing moved</dd>
@@ -609,7 +730,8 @@ const SHOP_PAGES = {
 const SHOP_APPROVED = {
   'main.shop.pokeball': {
     title: 'Approved',
-    note: 'APPROVED (Jess 2026-11-20): decision 2026-11-20-155-main-shop-pokeball-look. Layout (centring the balls on ' +
+    note:
+      'APPROVED (Jess 2026-11-20): decision 2026-11-20-155-main-shop-pokeball-look. Layout (centring the balls on ' +
       'their art, the scroll bar at 17 balls) is the build\u2019s, at #126.',
   },
   'main.shop.character': {

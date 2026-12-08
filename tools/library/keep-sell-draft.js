@@ -188,7 +188,7 @@ function keepSellSection() {
     <dl class="lib-facts">
       <dt>Pieces</dt><dd>The window ${nameButton('panel.clean')}; each catch a ${nameButton('panel.shopCard')} row
         (teal edge when Keep, the plain slate edge when Sell); a 48 px ${nameButton('portrait.round')} face (a Sell row
-        takes the sale rim, red.dark, as the Team menu's sell pick); the mark ${nameButton('toggle.power')} labelled Keep
+        takes the sale rim, baseRed.dark, as the Team menu's sell pick); the mark ${nameButton('toggle.power')} labelled Keep
         or Sell; ${nameButton('cursor.bar')}; ${nameButton('button.glitch')} (Make Room Neutral, Confirm Positive); the
         result a toast (good news teal, bad news red)</dd>
       <dt>Fonts</dt><dd>${nameButton('font.silver')}<span>the nature and name at ${KEEP_SELL.row.nameSize} (the

@@ -266,9 +266,9 @@ const PAUSE_PANEL_SECTIONS = {
       <dt>Content</dt><dd>The Before and After head in the title yellow. Friendship as its number (0 to 255), fatigue
         as a whole percent, before and after the run (G.Friendship.settleRun, #181 F14). A dash where the run has no
         saved copy</dd>
-      <dt>Colours</dt><dd>The Before numbers white. The After friendship ${nameButton('color.green.base')} when it
-        rose, ${nameButton('color.red.base')} when it fell, white when it stayed. The After fatigue on the gradient
-        (the strip above): green at 0%, orange (the Fighting type base) at 40%, red at the 80% trip, ${nameButton('color.red.dark')} at 100%</dd>
+      <dt>Colours</dt><dd>The Before numbers white. The After friendship ${nameButton('color.baseGreen.base')} when it
+        rose, ${nameButton('color.baseRed.base')} when it fell, white when it stayed. The After fatigue on the gradient
+        (the strip above): green at 0%, orange (the Fighting type base) at 40%, red at the 80% trip, ${nameButton('color.baseRed.dark')} at 100%</dd>
       <dt>Where</dt><dd>Run Review only: the middle column, under ${nameButton('pause.pokemonRunStats')} (the
         ${nameButton('mockups/pause')} Run Review tab). Q, E and a roster click change it with the shown Pokemon</dd>
       <dt>Size</dt><dd>${PAUSE_PANELS.morale.width} x ${PAUSE_PANELS.morale.height} px: the middle column’s width</dd>

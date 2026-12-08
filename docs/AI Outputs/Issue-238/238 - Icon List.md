@@ -64,5 +64,5 @@ Date: 2026-12-07. Source: the card list in `js/systems/team-cards.js` (`CARDS`) 
 - One icon for each family chip: General, Space, Delivery and Payload.
 
 ## Open (Jess)
-- The orange: Payload is orange (`#ff8a4d`). The Protein (Attack) stat color is the same orange. The Unified pool has no orange. Thus one decision sets the two colors: add an orange to the Unified pool, or move the two colors to a different ramp.
-- The other five stat colors are near Unified colors: HP green, Defense yellow, Sp. Atk purple, Sp. Def blue and Speed teal.
+- Closed 2026-12-08: decision 2026-12-08-238-level-up-card-colors sets the family colors, the Vitamins gradient and the
+  colors of the Vitamins step. The orange question is closed.

@@ -453,7 +453,7 @@ const RUN_SHOP_COMMON = `
   ${runShopFact(
     'Frame',
     `${nameButton('panel.clean')} as wide as the team grid; the title in Michroma 24, the line
-    under it Michroma 12 in teal.base, a divider under both. The Silver counter top right: the spinning silver coin and
+    under it Michroma 12 in baseTeal.base, a divider under both. The Silver counter top right: the spinning silver coin and
     the count in ${nameButton('font.boldPixels')} 32 (the run screen’s counter)`
   )}
   ${runShopFact(
@@ -560,7 +560,7 @@ function forgetMoveSection() {
       ${runShopFact(
         'Pieces',
         `${nameButton('panel.clean')} over the shop, the screen under it dimmed (ink at 60%) as
-        the catch screen’s ask. Its title in Michroma 24 and a teal.base line. The Pokemon’s four slots 2 x 2 as
+        the catch screen’s ask. Its title in Michroma 24 and a baseTeal.base line. The Pokemon’s four slots 2 x 2 as
         ${nameButton('run.hud.playerActive.area')} draws them (${nameButton('panel.slanted')}, the wells and family
         badges), 6 art rows taller so the ring clears the rim, each key (I J K L) at the top left as the HUD’s:
         ${nameButton('cursor.ring')} on the move
