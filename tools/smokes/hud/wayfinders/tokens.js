@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { expectState } = require('../../lib/expect.js');
 
-const HUD_FILE = path.join(__dirname, '..', '..', '..', 'js', 'ui', 'hud.js');
+const HUD_FILE = path.join(__dirname, '..', '..', '..', '..', 'js', 'ui', 'hud.js');
 const SECTION_START = '// ---------- floating arrows',
   SECTION_END = 'function draw(';
 const LABEL_SIZE_PX = 20;

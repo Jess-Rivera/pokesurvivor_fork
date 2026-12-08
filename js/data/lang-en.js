@@ -188,8 +188,6 @@ G.I18n.add({
   'Se lanzará a la vez que {x}. Queda un hueco libre.': 'It will fire at the same time as {x}. A slot is freed.',
   // (the long phrase first: the short one would also match it)
   'Se lanzará a la vez que {x}.': 'It will fire at the same time as {x}.',
-  '¡Vínculo! {x} movimientos a la vez': 'Bond! {x} moves at once',
-  'Guardas el vínculo: aprende otro movimiento para usarlo': 'Bond saved: learn another move to use it',
   '¡Se ha abierto una grieta misteriosa!': 'A mysterious rift has opened!', 'Has entrado en la grieta…': 'You entered the rift…',
   'La grieta os ha expulsado…': 'The rift threw you out…', '{x} ha dejado la partida': '{x} left the game',
   '+1 ticket': '+1 ticket', '¡Ticket ×10!': 'Ticket ×10!', '· ×{x} Fortuna': '· ×{x} Fortune',

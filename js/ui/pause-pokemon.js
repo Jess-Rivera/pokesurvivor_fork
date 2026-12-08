@@ -110,7 +110,6 @@ G.PausePokemon = (() => {
     EDGE_LABEL = { charWidth: 10, pad: 10 }, // the edge number's gap in the outer line: 20 px text, a little air
     ROSTER = { size: 96, stroke: 4, slots: 6 },
     RUN_STATS_ROW = 26; // px per row of pause.pokemonRunStats
-  const BOND_PINK = '#ff8ad8'; // the game's bond colour (the run screen's bonded slots)
   // Clockwise from the top, as the main games' summary: [index into the stat arrays, label, incOf key]
   const HEX_AXES = [
     [0, 'HP', 'hp'],
@@ -337,7 +336,7 @@ G.PausePokemon = (() => {
     const rows = groups.map((group, groupIndex) => {
       const bonded = group.length > 1;
       return html`<div key=${groupIndex} class=${'pm-move-group' + (bonded ? ' is-bonded' : '')}>
-        ${bonded ? html`<div class="hud-text pm-bond-caption" style=${{ color: BOND_PINK }}>Cast together</div>` : null}
+        ${bonded ? html`<div class="hud-text pm-bond-caption">Cast together</div>` : null}
         ${group.map(
           (move) =>
             html`<div key=${move.id} class="pm-move" data-move=${move.id} ...${moveTip(move)}>

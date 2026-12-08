@@ -766,7 +766,7 @@ G.Game = (() => {
     // The link belongs to the team: any living member that can bond now may take it (picked on the screen).
     const choices = roster.filter((f) => !f.dead).map((f) => ({ f, opt: f.bondOptions() }));
     if (!choices.some((c) => c.opt)) {
-      if (!quiet) G.Spawner.say('Guardas el vínculo: aprende otro movimiento para usarlo', 3, true);
+      if (!quiet) G.Spawner.say('Bond saved: learn another move to use it', 3, true);
       return;
     }
     // The game stops; in a group, for everyone until each one picks (G.Coop.holdStart).
@@ -778,9 +778,9 @@ G.Game = (() => {
       const group = f.fuse(picked, opt.group);
       pl.bonds = left; // fuse() spends the chosen member's copy; the live count is the one on the field
       G.Audio.sfx('legend');
-      G.FX.ring(pl.x, pl.y, 8, 130, '#ff8ad8', 0.8, 6);
-      G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, '#ffb3e6', 40, 240);
-      G.Spawner.say('¡Vínculo! ' + group.length + ' movimientos a la vez', 2.6, true);
+      G.FX.ring(pl.x, pl.y, 8, 130, G.Tokens.color('color.pink.base'), 0.8, 6);
+      G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, G.Tokens.color('color.pink.light'), 40, 240);
+      G.Spawner.say('Bond! ' + group.length + ' moves at once', 2.6, true);
       if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
       if (G.Coop.active) G.Coop.holdEnd();
     });
