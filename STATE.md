@@ -13,8 +13,8 @@ The build of #243 + #244 is in commit aa7609da, and Jess passed the feel test. T
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
-- Link #258 and #259 as sub-issues of #126 (the hook blocks `gh api` writes). The commands are in the 2026-12-08
-  DEVLOG entry "#243 + #244 built and closed".
+- Link #258 as a sub-issue of #126 (the hook blocks `gh api` writes). The command is in the 2026-12-08 DEVLOG
+  entry "#243 + #244 built and closed".
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 

@@ -542,4 +542,4 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Q1: the two bond strings in `js/game.js` `offerBond` are English, and 2 lang-en.js entries are gone. The board row for the rescue arrow points at the Grass ramp.
 - The wayfinder smoke had a wrong path to hud.js (one level short). The fix is in the build commit. Smokes: 57 of 57 in pause-detail and hud, and the dense wave frame rate passed on the GPU.
 - Jess passed the feel test. Filed #258 (shop type icons too big for their wells) and #259 (the pause roster keeps the old team after a Main Menu team change).
-- Jess links #258 and #259 to #126: `gh api -X POST repos/Jess-Rivera/pokesurvivor_fork/issues/126/sub_issues -F sub_issue_id=6883682306`, then the same with `6883716354`.
+- Jess links #258 to #126: `gh api -X POST repos/Jess-Rivera/pokesurvivor_fork/issues/126/sub_issues -F sub_issue_id=6883682306`. #259 is a state bug, not library work, so it has no parent (Jess agreed).
