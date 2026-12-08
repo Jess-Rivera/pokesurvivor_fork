@@ -1,7 +1,7 @@
 # #243 + #244 build plan: the bond pink and the wayfinders read the library tokens
 
 Issues: #243, #244 (under #126). Branch: `feature/243-244-bond-pink-hud-tokens` (off `feature/126-ui-work-2`).
-Status: [Approved] by Jess on 2026-12-08. Q1 has an answer (section 0).
+Status: [Approved] by Jess on 2026-12-08. Q1 has an answer (section 0). Built in commit aa7609da, and Jess passed the feel test on 2026-12-08.
 Decision: 2026-12-08-244-camera-test-layer-line. The arrows and the labels move with the camera. Thus they stay on the canvas, and they read `G.Tokens`.
 
 ## 0. Answers (Jess 2026-12-08)

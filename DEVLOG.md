@@ -536,3 +536,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess: #243 changes only the bond parts. The rescue arrow uses the Grass ramp. No mockup. Silver waits for #216.
 - Filed #256 (PixiJS for the in-run world, deferred) and #257 (the screen-fixed canvas parts to the overlay).
 - Tests are red: `pause-detail/bond-pink-token` and `hud/wayfinders/tokens`. check.js passed. Next: the build plan.
+
+## 2026-12-08 (Claude Code, home), #243 + #244 built and closed
+- Built the plan (commit aa7609da). The 6 bond files read `color.pink.base` and `color.pink.light`. `G.HUD.WAYFINDER_STYLE` holds the wayfinder colors and the label font from `G.Tokens`. The rescue arrow uses the Grass ramp.
+- Q1: the two bond strings in `js/game.js` `offerBond` are English, and 2 lang-en.js entries are gone. The board row for the rescue arrow points at the Grass ramp.
+- The wayfinder smoke had a wrong path to hud.js (one level short). The fix is in the build commit. Smokes: 57 of 57 in pause-detail and hud, and the dense wave frame rate passed on the GPU.
+- Jess passed the feel test. Filed #258 (shop type icons too big for their wells) and #259 (the pause roster keeps the old team after a Main Menu team change).
+- Jess links #258 and #259 to #126: `gh api -X POST repos/Jess-Rivera/pokesurvivor_fork/issues/126/sub_issues -F sub_issue_id=6883682306`, then the same with `6883716354`.
