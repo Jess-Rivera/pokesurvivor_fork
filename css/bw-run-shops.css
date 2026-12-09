@@ -113,9 +113,7 @@
   color: var(--color-grey-white);
 }
 .run-shop-card-picture .well img {
-  width: 100%;
-  height: 100%;
-  image-rendering: pixelated;
+  image-rendering: pixelated; /* the size and place come from TypeWell (js/ui/run-shop-kit.js) */
 }
 .run-shop-shade {
   position: absolute;

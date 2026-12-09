@@ -109,6 +109,9 @@ G.RunShopKit = (() => {
   const SILVER_PER_EM = 10,
     DIGITS_PER_EM = 16;
   const glyphOf = (type) => TYPE_GLYPHS + type.charAt(0).toUpperCase() + type.slice(1) + '_icon.png';
+  // A type glyph's gap to its well's edge, a share of the well: the HUD slot's (css/hud-overlay.css .hud-well img, 2 of
+  // 32 px each side), so the glyph clears the ring at every size (#258)
+  const TYPE_GLYPH_INSET = 2 / 32;
 
   /** The handlers and attributes of an item the cursor can sit on: hover moves the cursor; a click refuses (the
    *  refusal's red toast by the item) or picks. */
@@ -292,9 +295,14 @@ G.RunShopKit = (() => {
   }
 
   // ---------- the cards ----------
-  /** A move's type glyph in its well, size px across. */
-  const TypeWell = ({ type, size }) =>
-    html`<${Well} size=${size} fill=${typeColours(type).base}><img src=${glyphOf(type)} alt="" /></${Well}>`;
+  /** A move's type glyph in its well, size px across, inside the ring as the HUD slot's. */
+  function TypeWell({ type, size }) {
+    const inset = size * TYPE_GLYPH_INSET,
+      glyphSize = px(size - 2 * inset);
+    return html`<${Well} size=${size} fill=${typeColours(type).base}>
+      <img src=${glyphOf(type)} alt="" style=${{ ...place(inset, inset), width: glyphSize, height: glyphSize }} />
+    </${Well}>`;
+  }
   /** The card's price where its button was: the Silver coin and the amount. */
   function CardPrice({ amount }) {
     const card = RUN_SHOP.card,

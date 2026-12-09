@@ -22,7 +22,7 @@ The 2026-12-07 library audit filed 12 issues under #126 (#239 to #249 still open
      (ready, its tooltip text is open). #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214,
      #110.
    - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
-   - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251 #258 #259.
+   - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251 #259.
    - Later: #158, #210 and #249 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
    - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
