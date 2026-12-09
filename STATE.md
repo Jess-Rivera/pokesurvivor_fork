@@ -8,18 +8,17 @@ The build of #243 + #244 is in commit aa7609da, and Jess passed the feel test. T
 1. Open #257 with Jess: the goal, the done-condition and the test, written first. Decision
    2026-12-08-244-camera-test-layer-line sets the layer line.
 2. Branch: `git checkout -b feature/257-hud-overlay-parts` off `feature/126-ui-work-2`.
-3. New bugs in Triage: #258 (shop type icons too big for their wells) and #259 (the pause roster keeps the old team).
+3. #258 is fixed (commit 401d4cf6). #259 (the pause roster keeps the old team) waits in Triage.
+4. Jess's order: #222 (the bond pick screen) next, then the merge of `feature/126-ui-work-2` into main, then #257.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
-- Link #258 as a sub-issue of #126 (the hook blocks `gh api` writes). The command is in the 2026-12-08 DEVLOG
-  entry "#243 + #244 built and closed".
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
 - `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
-- `run-review/run-review-look` failed one time in a full smoke run and passed alone. It may fail under load.
+- `run-review/run-review-look` and `move-shop/tr-shop-look` (the portrait shimmer) can fail in a group run and pass alone.
 - The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
 - DECISIONS.md and BALANCE.md are over 60 KB, and DEVLOG.md is over 46 KB. Jess decides on a move of old entries to the archives.
 

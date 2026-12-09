@@ -543,3 +543,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - The wayfinder smoke had a wrong path to hud.js (one level short). The fix is in the build commit. Smokes: 57 of 57 in pause-detail and hud, and the dense wave frame rate passed on the GPU.
 - Jess passed the feel test. Filed #258 (shop type icons too big for their wells) and #259 (the pause roster keeps the old team after a Main Menu team change).
 - Jess links #258 to #126: `gh api -X POST repos/Jess-Rivera/pokesurvivor_fork/issues/126/sub_issues -F sub_issue_id=6883682306`. #259 is a state bug, not library work, so it has no parent (Jess agreed).
+
+## 2026-12-08 (Claude Code, home), #258 fixed
+- The cause: `TypeWell` stretched the 64 px glyph art to 100% of its well. Flying, Grass, Fairy, Poison and Ground went into the 2 px ring or past it. The bug started in #228.
+- `TypeWell` now insets the glyph by the share of the HUD slot (2 of 32 px each side). The fix also covers the forget popup and the level-up Type cards (commit 401d4cf6).
+- `move-trainer-look` checks the glyph size and center. Jess approved the new `move-trainer-look` and `forget-move-look` images. `tr-shop-look` failed one time in the group run (the shimmer) and passed alone.
+- Jess: #222 is next, before the main merge, because it is the last old screen in a run. #222 opens with one decision: the board design (one popup and a confirm) or a reskin of the two steps.
