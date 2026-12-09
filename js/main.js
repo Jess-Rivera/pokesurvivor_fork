@@ -123,6 +123,7 @@
     'RunUI',
     'RunShopKit',
     'ShopUI',
+    'BondUI',
     'LevelUpScreen',
     'CatchUI',
     'KeepSellUI',

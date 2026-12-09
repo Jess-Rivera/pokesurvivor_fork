@@ -41,6 +41,7 @@ G.Input = (() => {
     swap_5: ['digit5'],
     swap_6: ['digit6'],
     reroll: ['keyr'],
+    bond: ['keyb'],
   };
   const PRESETS = {
     compact: Object.assign({}, COMMON, {
@@ -83,6 +84,7 @@ G.Input = (() => {
     'swap_6',
     'shake_off',
     'reroll',
+    'bond',
   ];
 
   // Keys that must never be bound (would soft-lock or fight the browser).
@@ -108,7 +110,7 @@ G.Input = (() => {
       const saved = G.Settings && G.Settings.get('keybinds');
       if (saved && typeof saved === 'object') {
         for (const a of ACTIONS) if (Array.isArray(saved[a])) b[a] = saved[a].slice();
-        // An action added after the player saved their keys (shake_off, reroll) takes its default key only if no saved binding already uses it.
+        // An action added after the player saved their keys (shake_off, reroll, bond) takes its default key only if no saved binding already uses it.
         for (const a of ACTIONS) {
           if (Array.isArray(saved[a])) continue;
           b[a] = b[a].filter((k) => !ACTIONS.some((o) => o !== a && Array.isArray(saved[o]) && saved[o].includes(k)));

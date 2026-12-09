@@ -180,14 +180,6 @@ G.I18n.add({
   'Web oficial: pokesurvivor.com · si alguien te pide pagar, no somos nosotros': 'Official website: pokesurvivor.com · if anyone asks you to pay, it isn\'t us',
   'PokéSurvivor no tiene ninguna criptomoneda, token ni NFT oficial, y su autor no ha creado ninguno. Cualquier token que use el nombre del juego lo han creado terceros: no nos hacemos cargo de ninguna compra, venta o inversión que hagas con ellos, y nada de lo que hay aquí es una recomendación de inversión.':
     "PokéSurvivor has no official cryptocurrency, token or NFT, and its author has not created any. Any token using the game's name was created by third parties: we take no responsibility for any purchase, sale or investment you make with them, and nothing here is investment advice.",
-  '¡Vínculo!': 'Bond!', 'Vínculo': 'Bond', 'Atrás': 'Back',
-  'Los movimientos unidos se lanzan a la vez y ocupan un solo hueco': 'Bonded moves fire at the same time and take a single slot',
-  'Elige qué movimiento se une a {x}': 'Choose which move joins {x}',
-  '¿Con cuál unes {x}?': 'Which move do you bond {x} with?',
-  'Elige el primer movimiento que vas a unir': 'Choose the first move to bond',
-  'Se lanzará a la vez que {x}. Queda un hueco libre.': 'It will fire at the same time as {x}. A slot is freed.',
-  // (the long phrase first: the short one would also match it)
-  'Se lanzará a la vez que {x}.': 'It will fire at the same time as {x}.',
   '¡Se ha abierto una grieta misteriosa!': 'A mysterious rift has opened!', 'Has entrado en la grieta…': 'You entered the rift…',
   'La grieta os ha expulsado…': 'The rift threw you out…', '{x} ha dejado la partida': '{x} left the game',
   '+1 ticket': '+1 ticket', '¡Ticket ×10!': 'Ticket ×10!', '· ×{x} Fortuna': '· ×{x} Fortune',

@@ -7,6 +7,7 @@
  *                    The Pokemon on the field always shows the field ball (the kit's FieldBall: the open ball it was
  *                    caught in, over the rim at the top right; Jess 2026-12-06), shown or not. A click shows
  *                    that Pokemon; each face is also a place a held item can be dropped on ("team:<slot>", #90).
+ *                    Under them, while the team holds a bond, the bond well (#222), which opens the bond screen.
  *   PokemonDetail    the second column: the Team menu's panel with the pause props (G.MenuTeamDetail.PausePanel: the
  *                    type bars, name, run level, HP bar, type chips, the Q and E arrows), and as its children the
  *                    Team menu's stats box (G.MenuTeamDetail.Stats: the six rows or the hex, the foot row and its Hex
@@ -88,6 +89,8 @@ G.PausePokemon = (() => {
   if (!overlay || !overlay.ready || !teamDetail || !teamDetail.ready)
     return { ready: false, runStatsNumbers, runStatsRows };
   const { html, signal, hooks, typeColours, IconCanvas, ScrollBox, Box, createLifeBar } = overlay.kit;
+  const { Well } = G.Lib.Well,
+    { CursorRing } = G.Lib.Cursor;
   const { portraitSource, portraitFallback, tooltipHandlers, hideTooltip, FieldBall, caughtBall } = overlay.kit;
   const { RoundPortrait } = G.Lib.Portrait;
   const inventory = G.PauseInventory && G.PauseInventory.ready ? G.PauseInventory : null; // held item moves (#90)
@@ -109,6 +112,8 @@ G.PausePokemon = (() => {
     HEX_LABEL = { reach: 1.3, pullBack: 10, nameAbove: 16, bonusLine: 20 },
     EDGE_LABEL = { charWidth: 10, pad: 10 }, // the edge number's gap in the outer line: 20 px text, a little air
     ROSTER = { size: 96, stroke: 4, slots: 6 },
+    BOND_WELL = { size: 40, icon: 24 }, // the bond well under the roster (#222)
+    BOND_PINK = G.Tokens.color('color.pink.base'),
     RUN_STATS_ROW = 26; // px per row of pause.pokemonRunStats
   // Clockwise from the top, as the main games' summary: [index into the stat arrays, label, incOf key]
   const HEX_AXES = [
@@ -452,8 +457,9 @@ G.PausePokemon = (() => {
   }
 
   // ---------- the roster column ----------
-  /** One team slot's face: the shown Pokemon `selected`, the one on the field the field ball. */
-  function RosterFace({ slot }) {
+  /** One team slot's face: the shown Pokemon `selected`, the one on the field the field ball; ringed: the keys'
+   *  cursor is on it. */
+  function RosterFace({ slot, ringed }) {
     const member = memberIn(slot);
     if (!member)
       return html`<div class="pm-roster-unit">
@@ -489,14 +495,44 @@ G.PausePokemon = (() => {
         attrs=${attrs}
       />
       ${onField ? html`<${FieldBall} ball=${caughtBall(member.copyUid)} faceSize=${ROSTER.size} />` : null}
+      ${ringed ? html`<${CursorRing} />` : null}
     </div>`;
   }
 
-  function RosterColumn() {
+  /** The team's unspent bonds, while they can be spent (not in the Run Review). */
+  const bondsToSpend = () => (readOnly.value || !G.Game || !G.Game.player ? 0 : G.Game.player.bonds);
+  /** The bond well (#222): under the last face, off the column's flow so the faces never move; a press opens the bond
+   *  screen. ringed: the keys' cursor is on it. */
+  function BondWell({ ringed, onPress, onHover }) {
+    readCount.value;
+    const bonds = bondsToSpend();
+    if (!bonds) return null;
+    const iconSide = BOND_WELL.icon + 'px',
+      iconInset = (BOND_WELL.size - BOND_WELL.icon) / 2 + 'px';
+    return html`<div
+      class="pm-bond-well"
+      style=${{ width: BOND_WELL.size + 'px', height: BOND_WELL.size + 'px' }}
+      onMouseEnter=${onHover}
+      onClick=${(event) => onPress(event.currentTarget)}
+    >
+      <${Well} size=${BOND_WELL.size} ring=${BOND_PINK} cursor=${ringed ? html`<${CursorRing} />` : null}>
+        <img
+          src=${G.Icons.BOND_URL}
+          alt=""
+          style=${{ left: iconInset, top: iconInset, width: iconSide, height: iconSide }}
+        />
+      </${Well}>
+      ${bonds > 1 ? html`<span class="hud-text pm-bond-count">×${bonds}</span>` : null}
+    </div>`;
+  }
+
+  /** ringedFace: the keys' cursor is on the shown Pokemon's face; bondWell: BondWell's props. */
+  function RosterColumn({ ringedFace, bondWell }) {
     readCount.value;
     const faces = [];
-    for (let slot = 0; slot < ROSTER.slots; slot++) faces.push(html`<${RosterFace} key=${slot} slot=${slot} />`);
-    return html`<div class="pm-roster" data-shown=${shownSlot.value}>${faces}</div>`;
+    for (let slot = 0; slot < ROSTER.slots; slot++)
+      faces.push(html`<${RosterFace} key=${slot} slot=${slot} ringed=${ringedFace && slot === shownSlot.value} />`);
+    return html`<div class="pm-roster" data-shown=${shownSlot.value}>${faces}<${BondWell} ...${bondWell} /></div>`;
   }
 
   // ---------- pause.pokemonRunStats ----------
@@ -650,6 +686,8 @@ G.PausePokemon = (() => {
   const panels = {
     ready: true,
     RosterColumn,
+    filledSlots,
+    bondsToSpend,
     PokemonDetail,
     PokemonRunStats,
     PokemonMorale,

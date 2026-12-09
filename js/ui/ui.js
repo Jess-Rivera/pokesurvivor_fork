@@ -83,10 +83,11 @@ G.UI = (() => {
    * In-game confirm dialog (the matching-UI replacement for the browser confirm()), drawn as the UI library's
    * modal.dialog on the menu stage (#155 155c-4; clean, #128 catch.window). Resolves true on the confirm, false on the
    * back-out or Esc.
-   * @param o  { title, ok, cancel, note, intent, noCancel }  (note = a small second line, e.g. what you will have left)
+   * @param o  { title, ok, cancel, note, intent, opensOnCancel, noCancel }  (note = a small second line, e.g. what you will have left)
    *   intent    'negative' (the default) guards a loss the player cannot earn back, so it opens on the back-out and a
    *             stray Enter loses nothing; 'positive' (a gain or a spend) opens on the confirm. The confirm takes the
    *             intent, the back-out is always neutral (decision 2026-11-20-155-dialog-answers-never-share-an-intent).
+   *   opensOnCancel  a positive ask that cannot be undone (a bond, #222) opens on the back-out too.
    *   noCancel  a notice: one neutral button.
    * Keys: Left and Right move the focus; Enter or Space presses it; Esc cancels at once. The focus shows only while the
    * keyboard is in use (the kit's inputMode): with the mouse neither button shows it and only the one under the pointer
@@ -111,7 +112,7 @@ G.UI = (() => {
       // the keys and the focus: G.Lib.Dialog (js/ui/lib/behavior/dialog.js, #186)
       const dialog = G.Lib.Dialog.open({
         count: buttons.length,
-        opening: notice || ASK_OPENS_ON_CONFIRM[intent] ? 0 : 1, // the button Enter presses
+        opening: notice || (ASK_OPENS_ON_CONFIRM[intent] && !o.opensOnCancel) ? 0 : 1, // the button Enter presses
         redraw: draw,
         answer: (confirmed) => done(confirmed),
       });

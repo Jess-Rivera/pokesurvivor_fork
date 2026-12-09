@@ -378,7 +378,7 @@ G.HudPlayerPanel = (() => {
       ${
         bonds.value > 0
           ? html`<div class="hud-bond" style=${placeRight(bond.right, bond.y)}>
-              <img src=${G.Icons.url('bond')} alt="" style=${{ width: BOND_ICON + 'px', height: BOND_ICON + 'px' }} />
+              <img src=${G.Icons.BOND_URL} alt="" style=${{ width: BOND_ICON + 'px', height: BOND_ICON + 'px' }} />
               ${
                 bonds.value > 1
                   ? html`<span class="hud-face hud-face-silver" style=${SILVER_20}>×${bonds.value}</span>`

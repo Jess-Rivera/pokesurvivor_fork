@@ -557,3 +557,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Jess removed the rule that a bond must be spent at once. A bond can wait. The way back (pause menu button, HUD key, or both) is open.
 - The refusal reasons and their text get a rework in #222 (open).
 - Board: `tools/library/bond-draft.js` has a new tab "Step 1: A or B". Jess picked A.
+
+## 2026-12-09 (Claude Code, home), #222 built and closed
+- The bond screen is library pieces in two steps (`js/ui/bond-ui.js`). It opens by itself after a gym win only. `B` and the pause menu bond well open it at other times.
+- Nine refusal toasts, and a toast when a new move lets a Pokemon bond. The bond icon is Jess's `assets/icons/bond/bond.png`.
+- Feel test: the arrows and the A and D keys now work in the bond screen, the pause roster and each `G.UI.ask` popup. The other two-step menus are #260.
+- New options: `nextItem` of the menu cursor, and `opensOnCancel` of `G.UI.ask`. Co-op is #261 (deferred).
+- Checks: 349 of 349 smokes passed, and check.js passed. Six of the smokes are new, in `tools/smokes/bond/`.

@@ -2,6 +2,8 @@
  * Drawn in SCREEN coordinates (without the camera transform).
  */
 G.HUD = (() => {
+  const bondIcon = new Image();
+  bondIcon.src = G.Icons.BOND_URL;
   const BOND_PINK = G.Tokens.color('color.pink.base'); // the fallback move bar's bonded slots (#243)
   const ENRAGE_LINE_BELOW_OVERLAY = 178; // px from the top: below the overlay's name line, bar and circles (#64)
   const F = (w, s) => `${w} ${s}px GameFont,"Segoe UI",system-ui,sans-serif`;
@@ -1164,7 +1166,7 @@ G.HUD = (() => {
     if (pl.bonds > 0 && !overlayDrawsPlayer) {
       const bx = sx + totalW + 12,
         by = sy + S / 2 - 12;
-      G.Icons.draw(ctx, 'bond', bx, by, 24);
+      if (bondIcon.complete && bondIcon.naturalWidth) ctx.drawImage(bondIcon, bx, by, 24, 24);
       if (pl.bonds > 1) {
         ctx.font = F(800, 10);
         ctx.textAlign = 'left';

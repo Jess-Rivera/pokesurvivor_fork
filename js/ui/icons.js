@@ -219,24 +219,6 @@ G.Icons = (() => {
         '............',
       ],
     },
-    // Link (reward from gym wins): two linked chain links.
-    bond: {
-      pal: { y: '#ffd23f', w: '#fff3b0', p: '#ff8ad8', q: '#ffd3f1' },
-      rows: [
-        '.kkkkk......',
-        'kwyyyyk.....',
-        'kykkkyk.....',
-        'kyk.kyk.....',
-        'kykkkyk.....',
-        'kyyyyykkkkk.',
-        '.kkkkkqppppk',
-        '.....kpkkkpk',
-        '.....kpk.kpk',
-        '.....kpkkkpk',
-        '.....kpppppk',
-        '......kkkkk.',
-      ],
-    },
     clock: {
       pal: { w: '#f4f4ff', y: '#ffd23f', o: '#c9c9e0' },
       rows: [
@@ -2378,5 +2360,21 @@ G.Icons = (() => {
     r.setProperty('--ico-cursor', `url("${url('cursor')}")`);
   }
 
-  return { canvas, url, badge, html, draw, twinkle, rarity, bstStars, RARITY_BALL, installCss, UI, TYPE_GLYPH };
+  const BOND_URL = 'assets/icons/bond/bond.png'; // Jess's bond icon (#222): smooth art, never pixelated
+
+  return {
+    BOND_URL,
+    canvas,
+    url,
+    badge,
+    html,
+    draw,
+    twinkle,
+    rarity,
+    bstStars,
+    RARITY_BALL,
+    installCss,
+    UI,
+    TYPE_GLYPH,
+  };
 })();

@@ -12,7 +12,7 @@ Board page: `mockups/pause`. Every piece is a `G.Lib` piece. The game dims the f
 
 | Column (left to right) | Pieces |
 |---|---|
-| 1. Roster | Six `portrait.round` faces (section 5) |
+| 1. Roster | Six `portrait.round` faces, and the bond well below them (section 5) |
 | 2. Detail panel | The Team menu panel with the pause props (section 4) |
 | 3. Middle column | The held item square, the berry pocket, the team items pocket, the Trash pocket, the button panel, `pause.pokemonRunStats` (top to bottom) |
 | 4. Run Info | `pause.runInfoDetailed` (section 6) |
@@ -126,6 +126,11 @@ stats box, Cards Taken, Moves, and the Q and E arrows in the bottom deep end. No
 - [Approved] The Pokemon on the field shows the field ball: the open frame of the ball it was caught in (a Poke Ball
   when the copy has none), on the rim at the face's top right, 1x. It shows also when that Pokemon is the shown one.
   The run HUD roster shows the same ball at 0.5x in place of `cursor.ring`.
+- [Approved] The bond well (#222, decision 2026-12-09-222-bond-pick-slice-opening): a 40 px `G.Lib.Well` with a bond pink
+  ring and the bond icon, below the last face. The faces do not move for it. It shows only while the team holds a
+  bond, with a count from two bonds up, and not in the Run Review. It opens the bond screen, which returns here.
+- [Approved] Keys (#222): Left goes to this column, to the bond well or else to the shown face. Up and Down go through
+  the faces and the well, and a face shows its Pokemon. Right goes back to the buttons. Enter opens the bond well.
 - [Legacy behavior] The team panel of six cards (3 x 2) is gone (#233).
 
 ## 6. Run Info panel (left)

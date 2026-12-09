@@ -9,24 +9,23 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-08)
+## Next (Jess 2026-12-01, updated 2026-12-09)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order for this parent branch:
 0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
-   - #222 (next, STATE.md START HERE) the bond pick screen, on `feature/222-bond-pick-library`. Two open items
-     first: the way back to a held bond, and the refusal reasons.
+   - #222 is closed, so the merge into main is next (STATE.md START HERE).
    - After the merge, on a new parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
      (decision 2026-12-08-244-camera-test-layer-line).
    - Then, on that branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
      #234, #230, #221 (umbrella #105), #179, #180
-   - Other: #253 dead chip CSS (ready). #252 the teal text and the Cards Taken tooltips of the pause detail
+   - Other: #260 the keys in the two-step menus (ready). #253 dead chip CSS (ready). #252 the teal text and the Cards Taken tooltips of the pause detail
      (ready, its tooltip text is open). #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214,
      #110.
    - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
    - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251 #259.
-   - Later: #158, #210 and #249 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
+   - Later: #158, #210, #249 and #261 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
    - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.

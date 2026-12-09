@@ -14,6 +14,7 @@
  *                    line, the Silver price in the button's place, the key. An empty card is a dimmed blank card.
  *   ForgetMovePopup  run.hud.forgetMove: panel.clean over the dimmed shop, the four move slots 2 x 2 (panel.slanted,
  *                    6 art rows taller than the HUD's), a wide panel.shopCard on the slot under the ring, Cancel
+ *   MoveSlot, MoveCard  that popup's slot and its wide card; the bond screen (js/ui/bond-ui.js, #222) draws them too
  *   readMoveSlots    one Pokemon's four slots in the popup's shape (the HUD's readSlots reads only the active
  *                    Pokemon and keeps a cache)
  * Every item the cursor can sit on carries data-cursor-id, and a refused one data-refusal and data-refusal-tone (the
@@ -101,6 +102,15 @@ G.RunShopKit = (() => {
   const STATUS_ICONS = 'assets/icons/learn-status/',
     TYPE_GLYPHS = 'assets/icons/types/',
     BOND_RIM = G.Tokens.ramp('color.pink'),
+    // an empty slot: no move and the HUD's empty rim
+    EMPTY_SLOT = Object.freeze({
+      moves: [],
+      rim: {
+        light: G.Tokens.color('color.grey.raised'),
+        base: G.Tokens.color('color.grey.panel'),
+        dark: G.Tokens.color('color.grey.panel'),
+      },
+    }),
     REFUSAL_TONE = 'bad'; // every shop refusal is red (decision 2026-12-06-228-shop-steps-and-learn-status)
   const px = (value) => value + 'px';
   const place = (left, top) => ({ left: px(left), top: px(top) });
@@ -238,9 +248,23 @@ G.RunShopKit = (() => {
   };
   /**
    * One team row. member: { dex, shiny, name, types }; chosen: the selected portrait; ring: cursor.ring on the face;
-   * dimmed: the row (and its key) dims, the status icon stays whole; status: the learn status icon's name, or none.
+   * dimmed: the row (and its key) dims, the status icon stays whole; brightness: the row's own, 0 to 1 (the bond screen); status: the learn status icon's name, or none.
    */
-  function RunShopTeamRow({ cursor, id, index, top, member, chosen, ring, dimmed, status, keyLabel, refusal, onPick }) {
+  function RunShopTeamRow({
+    cursor,
+    id,
+    index,
+    top,
+    member,
+    chosen,
+    ring,
+    dimmed,
+    brightness = 1,
+    status,
+    keyLabel,
+    refusal,
+    onPick,
+  }) {
     const row = RUN_SHOP.teamRow,
       text = RUN_SHOP.teamText,
       faceTop = (ROW_HEIGHT - row.faceSize) / 2,
@@ -251,7 +275,7 @@ G.RunShopKit = (() => {
       style=${{ ...rowPlace(index, top), width: px(ROW_WIDTH), height: px(ROW_HEIGHT) }}
       ...${cursorItem(cursor, id, refusal, onPick)}
     >
-      <div class="run-shop-row-body">
+      <div class="run-shop-row-body" style=${brightness < 1 ? { filter: `brightness(${brightness})` } : undefined}>
         <${PixelPanel} left=${0} top=${0} width=${ROW_WIDTH} height=${ROW_HEIGHT} rim=${rim} rimRight=${rimRight}>
           <div class="run-shop-face" style=${{ ...place(row.faceLeft, faceTop), width: px(row.faceSize) }}>
             <${RoundPortrait}
@@ -379,13 +403,12 @@ G.RunShopKit = (() => {
       last = SLOT_WIDTH - wells.first;
     return wells.first + ((last - wells.first) * index) / (wells.perSlot - 1);
   };
-  /** One popup slot: lit when it is the one under the ring, dimmed when allowed, darker when not (a bond). */
-  function ForgetSlot({ cursor, slot, index, allowed, under, keyLabel, onPick }) {
+  /** One move slot. slot: readMoveSlots' or EMPTY_SLOT; id: its cursor id, or none (it takes no cursor); under: the
+   *  cursor.ring sits on its first well; picked: marks it for the smokes; refusal: the red toast a pick on it shows. */
+  function MoveSlot({ cursor, id, slot, left, top, under, picked, brightness, keyLabel, refusal, onPick }) {
     const look = RUN_SHOP.popup.slot,
       wells = RUN_SHOP.popup.wells,
-      brightness = !allowed ? RUN_SHOP.popup.brightness.bond : under ? 1 : RUN_SHOP.popup.brightness.inactive;
-    const id = 'slot-' + index,
-      attrs = allowed ? cursorItem(cursor, id, null, onPick) : {};
+      attrs = id ? cursorItem(cursor, id, refusal, onPick) : {};
     const wellPieces = slot.moves.slice(0, wells.perSlot).map((move, well) => {
       const wellLeft = wellCentre(well) - wells.size / 2;
       return html`<div class="hud-well" style=${place(wellLeft, look.wellTop)}>
@@ -404,9 +427,10 @@ G.RunShopKit = (() => {
         }`;
     });
     return html`<div
-      class="run-shop-slot"
+      class=${'run-shop-slot' + (id ? '' : ' is-fixed')}
+      data-picked=${picked ? '' : undefined}
       style=${{
-        ...place((index % 2) * (SLOT_WIDTH + look.columnGap), Math.floor(index / 2) * (SLOT_HEIGHT + look.rowGap)),
+        ...place(left, top),
         width: px(SLOT_WIDTH),
         height: px(SLOT_HEIGHT),
         filter: `brightness(${brightness})`,
@@ -426,6 +450,31 @@ G.RunShopKit = (() => {
       <${KeyOverlay} label=${keyLabel} />
     </div>`;
   }
+  /** A popup slot's brightness: lit under the ring, dimmed when it may be replaced, darker when not (a bond). */
+  function popupSlotBrightness(allowed, under) {
+    const brightness = RUN_SHOP.popup.brightness;
+    if (!allowed) return brightness.bond;
+    return under ? 1 : brightness.inactive;
+  }
+  /** The wide card under the slots: one move (of readMoveSlots) with its type well, its name and a line. */
+  function MoveCard({ left, top, width, move, line }) {
+    const card = RUN_SHOP.popup.card,
+      textLeft = card.inset + RUN_SHOP.typeWell + card.textGap;
+    return html`<${CleanPanel}
+      className="panel-shop-card run-shop-move-card"
+      style=${{ ...place(left, top), width: px(width), height: px(card.height) }}
+    >
+      <div style=${{ position: 'absolute', ...place(card.inset, (card.height - RUN_SHOP.typeWell) / 2) }}>
+        <${TypeWell} type=${move.type} size=${RUN_SHOP.typeWell} />
+      </div>
+      <div class="run-shop-card-title" style=${{ ...place(textLeft, card.nameTop), right: px(card.inset) }}>
+        ${move.name}
+      </div>
+      <div class="run-shop-card-text" style=${{ ...place(textLeft, card.lineTop), right: px(card.inset) }}>
+        ${line}
+      </div>
+    </${CleanPanel}>`;
+  }
   /**
    * run.hud.forgetMove over the shop. slots: readMoveSlots; allowed: the slot indexes that may be replaced; under: the
    * slot under the ring; keyLabels: the attack keys; line: the line under the title.
@@ -437,8 +486,6 @@ G.RunShopKit = (() => {
       cancelTop = cardTop + popup.card.height + popup.gap,
       height = cancelTop + RUN_SHOP.buttons.height + popup.padding,
       shownMove = slots[under] && slots[under].moves[0];
-    const card = popup.card,
-      textLeft = card.inset + RUN_SHOP.typeWell + card.textGap;
     return html`<div class="run-shop-shade" style=${{ opacity: RUN_SHOP.screenShade }}></div>
       <${CleanPanel}
         className="run-shop-popup"
@@ -464,12 +511,14 @@ G.RunShopKit = (() => {
         <div class="run-shop-slots" style=${{ ...place(popup.padding, popup.slotsTop), width: px(SLOTS_WIDTH) }}>
           ${slots.map(
             (slot, index) =>
-              html`<${ForgetSlot}
+              html`<${MoveSlot}
                 cursor=${cursor}
+                id=${allowed.includes(index) ? 'slot-' + index : null}
                 slot=${slot}
-                index=${index}
-                allowed=${allowed.includes(index)}
+                left=${(index % 2) * (SLOT_WIDTH + popup.slot.columnGap)}
+                top=${Math.floor(index / 2) * (SLOT_HEIGHT + popup.slot.rowGap)}
                 under=${index === under}
+                brightness=${popupSlotBrightness(allowed.includes(index), index === under)}
                 keyLabel=${keyLabels[index]}
                 onPick=${() => onPick(index)}
               />`
@@ -477,20 +526,13 @@ G.RunShopKit = (() => {
         </div>
         ${
           shownMove
-            ? html`<${CleanPanel}
-                className="panel-shop-card run-shop-move-card"
-                style=${{ ...place(popup.padding, cardTop), width: px(SLOTS_WIDTH), height: px(card.height) }}
-              >
-                <div style=${{ position: 'absolute', ...place(card.inset, (card.height - RUN_SHOP.typeWell) / 2) }}>
-                  <${TypeWell} type=${shownMove.type} size=${RUN_SHOP.typeWell} />
-                </div>
-                <div class="run-shop-card-title" style=${{ ...place(textLeft, card.nameTop), right: px(card.inset) }}>
-                  ${shownMove.name}
-                </div>
-                <div class="run-shop-card-text" style=${{ ...place(textLeft, card.lineTop), right: px(card.inset) }}>
-                  ${G.MoveInfo.desc(shownMove.id)}
-                </div>
-              </${CleanPanel}>`
+            ? html`<${MoveCard}
+                left=${popup.padding}
+                top=${cardTop}
+                width=${SLOTS_WIDTH}
+                move=${shownMove}
+                line=${G.MoveInfo.desc(shownMove.id)}
+              />`
             : null
         }
         <div class="run-shop-button" style=${place(width - popup.padding - RUN_SHOP.buttons.leave, cancelTop)}>
@@ -521,6 +563,10 @@ G.RunShopKit = (() => {
     RUN_SHOP,
     REFUSAL_TONE,
     CARD_COUNT,
+    BOND_RIM,
+    EMPTY_SLOT,
+    WINDOW: Object.freeze({ width: WINDOW_WIDTH, teamHeight: TEAM_HEIGHT }),
+    SLOT: Object.freeze({ width: SLOT_WIDTH, height: SLOT_HEIGHT }),
     sectionTops,
     cursorItem,
     KeyOverlay,
@@ -530,6 +576,8 @@ G.RunShopKit = (() => {
     RunShopWindow,
     RunShopTeamRow,
     RunShopCard,
+    MoveSlot,
+    MoveCard,
     ForgetMovePopup,
     readMoveSlots,
   };

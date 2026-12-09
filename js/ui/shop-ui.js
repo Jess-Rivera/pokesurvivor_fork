@@ -138,7 +138,9 @@ G.ShopUI = (() => {
       check = G.Shops.check(current.shop, member, moveId);
     if (!check.ok) return;
     if (!check.forget) {
-      if (G.Shops.buy(current.shop, member, moveId)) bought(`${nameOf(member)} learned ${moveName(moveId)}!`);
+      const couldBond = !!member.bondOptions();
+      if (G.Shops.buy(current.shop, member, moveId))
+        bought(`${nameOf(member)} learned ${moveName(moveId)}!`, member, couldBond);
       return;
     }
     current.forget = { member: memberIndex, moveId };
@@ -146,9 +148,13 @@ G.ShopUI = (() => {
     current.cursor.moveTo('slot-' + check.allowed[0]);
     draw();
   }
-  function bought(toastText) {
+  /** couldBond: whether the member could bond before it learned the move. A held bond it can use only now gets its own
+   *  toast (#222). */
+  function bought(toastText, member, couldBond) {
     G.Audio.sfx('confirm');
     G.UI.toast(toastText);
+    if (G.Game.player.bonds > 0 && !couldBond && member.bondOptions())
+      G.UI.toast(`${nameOf(member)} can Bond its moves!`);
     draw();
   }
   /** A pick on an allowed popup slot asks before it replaces (decision 2026-11-20-155-move-shop-replace-a-move-asks-
@@ -159,6 +165,7 @@ G.ShopUI = (() => {
       check = G.Shops.check(current.shop, member, moveId);
     if (!check.ok || !check.forget || !check.allowed.includes(slot)) return;
     const oldName = member.slots[slot].map((move) => G.MoveInfo.name(move.id)).join(' + '),
+      couldBond = !!member.bondOptions(),
       shop = current.shop;
     current.asking = true;
     G.Audio.sfx('select');
@@ -170,7 +177,7 @@ G.ShopUI = (() => {
       current.asking = false;
       if (replace && G.Shops.buy(shop, member, moveId, slot)) {
         current.forget = null;
-        return bought(`${nameOf(member)} forgot ${oldName} and learned ${moveName(moveId)}!`);
+        return bought(`${nameOf(member)} forgot ${oldName} and learned ${moveName(moveId)}!`, member, couldBond);
       }
       G.Audio.sfx('back');
       draw();

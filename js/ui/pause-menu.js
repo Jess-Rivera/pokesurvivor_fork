@@ -60,7 +60,11 @@ G.PauseMenu = (() => {
   let reviewBack = null; // what Back runs once the menu has closed
   const buttonList = () => (reviewing.value ? REVIEW_BUTTONS : BUTTONS);
 
+  const FACE = 'face',
+    BOND_WELL = 'bond';
   const focus = signal(0), // index into buttonList()
+    // where in the roster column the keys' cursor is: FACE (the shown Pokemon's), BOND_WELL, or null (on a button)
+    rosterFocus = signal(null),
     keyPress = signal({ index: -1, count: 0 }), // Enter pressed this button (it plays its press)
     crtRun = signal(0); // bumped for each CRT play, so the menu plays it once its panels are on the page
   let phase = 'closed', // closed, opening, open or closing
@@ -88,10 +92,12 @@ G.PauseMenu = (() => {
             intent=${button.intent}
             width=${BUTTON.width}
             height=${BUTTON.height}
-            focused=${focus.value === index}
+            focused=${!rosterFocus.value && focus.value === index}
             pressCount=${keyPress.value.index === index ? keyPress.value.count : 0}
             onEnter=${() => {
-              if (phase === 'open') focus.value = index;
+              if (phase !== 'open') return;
+              focus.value = index;
+              rosterFocus.value = null;
             }}
             onPress=${() => press(index)}
           />`
@@ -101,6 +107,12 @@ G.PauseMenu = (() => {
 
   /** One CRT panel: the wrapper the entry and exit play on. */
   const crtPanel = (id, content) => html`<div class="pm-crt" data-crt=${id} key=${id}>${content}</div>`;
+
+  const bondWell = () => ({
+    ringed: rosterFocus.value === BOND_WELL,
+    onPress: pressBondWell,
+    onHover: () => focusRoster(BOND_WELL),
+  });
 
   function Columns() {
     const review = reviewing.value,
@@ -114,7 +126,7 @@ G.PauseMenu = (() => {
         review ? crtPanel('morale', pokemon ? html`<${pokemon.PokemonMorale} />` : null) : null,
       ];
     return html`<div class="pm-columns">
-      ${crtPanel('roster', pokemon ? html`<${pokemon.RosterColumn} />` : null)}
+      ${crtPanel('roster', pokemon ? html`<${pokemon.RosterColumn} ringedFace=${rosterFocus.value === FACE} bondWell=${bondWell()} />` : null)}
       ${crtPanel('detail', pokemon ? html`<${pokemon.PokemonDetail} />` : null)}
       <div class="pm-middle">${middle}</div>
       ${crtPanel('runInfo', runInfo ? html`<${runInfo.Panel} />` : null)}
@@ -190,6 +202,7 @@ G.PauseMenu = (() => {
     whenClosed = null;
     hideTooltip();
     focus.value = 0;
+    rosterFocus.value = null;
     if (root.contains(document.activeElement)) document.activeElement.blur();
     if (runInfo) runInfo.read(); // #91-2: one snapshot of the run, the world is held still from here
     if (pokemon) pokemon.read();
@@ -326,16 +339,56 @@ G.PauseMenu = (() => {
     else if (id === 'back') leaveReview();
     else if (actions[id]) actions[id]();
   }
+  /** Puts the keys' cursor on FACE or BOND_WELL in the roster column, or back on the buttons (null). */
+  function focusRoster(place) {
+    if (phase !== 'open' || place === rosterFocus.value) return;
+    rosterFocus.value = place;
+    G.Audio.sfx('hover');
+  }
+  /** Left goes to the roster column (the bond well if there is one, else the shown face), Right back to the buttons. */
+  function moveSideways(direction) {
+    if (direction > 0) focusRoster(null);
+    else if (pokemon && !rosterFocus.value) focusRoster(pokemon.bondsToSpend() ? BOND_WELL : FACE);
+  }
+  /** Up and Down in the roster column: the team's faces, then the bond well, wrapping. A face shows its Pokemon. */
+  function moveInRoster(direction) {
+    const slots = pokemon.filledSlots(),
+      stops = pokemon.bondsToSpend() ? [...slots, BOND_WELL] : slots,
+      here = stops.indexOf(rosterFocus.value === BOND_WELL ? BOND_WELL : pokemon.shownSlot()),
+      next = stops[(here + direction + stops.length) % stops.length];
+    if (next === BOND_WELL) return focusRoster(BOND_WELL);
+    if (next === pokemon.shownSlot()) return focusRoster(FACE); // already shown: only the cursor moves
+    rosterFocus.value = FACE;
+    pokemon.select(next);
+  }
+  /** The bond well (#222): G.Game opens the bond screen over the menu, or refuses by the well. */
+  function pressBondWell(wellElement) {
+    if (phase !== 'open' || isAsking() || (inventory && inventory.cancelCarry())) return;
+    if (actions.bond) actions.bond(wellElement);
+  }
+  /** The bond screen closed over the menu: draw the team as it is now. */
+  function refresh() {
+    if (!pokemon || !isOpen()) return;
+    pokemon.refresh();
+    if (rosterFocus.value === BOND_WELL && !pokemon.bondsToSpend()) rosterFocus.value = null;
+  }
   /** Either Enter key (the main one or the number pad's) on this frame. */
   const enterTapped = () => G.Input.tap('enter') || G.Input.tap('numpadenter');
-  /** Keys while paused (G.Game): Q and E show the previous and next Pokemon, Up and Down move the focus, Enter presses
-   *  the focused button. Not while a dialog or Settings is on top. */
+  /** Keys while paused (G.Game): Q and E show the previous and next Pokemon, Up and Down move the focus, Left goes
+   *  to the roster column and Right back (#222), Enter presses the button or the bond well it is on. Not while a dialog or Settings is on top. */
   function keys() {
     if (phase !== 'open' || G.UI.isOpen('scr-ask') || G.SettingsUI.isOpen) return;
     const side = (G.Input.action('cycle_next') ? 1 : 0) - (G.Input.action('cycle_prev') ? 1 : 0);
     if (side && pokemon) pokemon.step(side);
     const move = (G.Input.action('move_down') ? 1 : 0) - (G.Input.action('move_up') ? 1 : 0);
     const count = buttonList().length;
+    const sideways = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
+    if (sideways) moveSideways(sideways);
+    if (rosterFocus.value) {
+      if (move) moveInRoster(move);
+      if (rosterFocus.value === BOND_WELL && enterTapped()) pressBondWell(root.querySelector('.pm-bond-well'));
+      return;
+    }
     if (move && count > 1) {
       focus.value = (focus.value + move + count) % count;
       G.Audio.sfx('hover');
@@ -345,7 +398,7 @@ G.PauseMenu = (() => {
       press(focus.value);
     }
   }
-  /** G.Game hands in what the buttons do: { resume, endRun, settings }. */
+  /** G.Game hands in what the buttons do: { resume, endRun, settings, bond }. */
   function wire(handlers) {
     actions = handlers || {};
   }
@@ -360,6 +413,7 @@ G.PauseMenu = (() => {
     isFullyOpen,
     isAsking,
     blockResume,
+    refresh,
     answerPauseKey,
     keys,
     wire,
