@@ -771,24 +771,6 @@ window.LIBRARY_DOC_COLOURS = [
   "line": "Menu button body (flat, no grid) | #181818 | panel body"
  },
  {
-  "doc": "HUD-STYLE.md",
-  "section": "Toasts (G.UI.toast, every screen; the UI library's toast, js/ui/lib/primitives/toast/toast.css, #128)",
-  "hex": "#181818",
-  "line": "#128: a #181818 body with a 2 px #29ceff rim (#104c), bad news #c8141c."
- },
- {
-  "doc": "HUD-STYLE.md",
-  "section": "Toasts (G.UI.toast, every screen; the UI library's toast, js/ui/lib/primitives/toast/toast.css, #128)",
-  "hex": "#29ceff",
-  "line": "#128: a #181818 body with a 2 px #29ceff rim (#104c), bad news #c8141c."
- },
- {
-  "doc": "HUD-STYLE.md",
-  "section": "Toasts (G.UI.toast, every screen; the UI library's toast, js/ui/lib/primitives/toast/toast.css, #128)",
-  "hex": "#c8141c",
-  "line": "#128: a #181818 body with a 2 px #29ceff rim (#104c), bad news #c8141c."
- },
- {
   "doc": "UI-PALETTES.md",
   "section": "Candidate uses",
   "hex": "#80bb1d",

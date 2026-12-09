@@ -15,7 +15,7 @@
  *                  menu's Run Info and detail panels, the Shop and Inventory, the catch and EV screens; 155c-2)
  *   card.horizontal  HorizontalCard: the B2 run item box (a picture in a white patch, a name band, text beside it), any
  *                  width and art pixel; a team item slot (155c-2, moved from js/ui/hud-kit-items.js RunItemBox)
- *   panel.slanted  SlantedPanel: the move slot's frame (button.slanted's shape, not pressable), any size, a rim ramp,
+ *   panel.slanted  SlantedPanel: the move slot's frame (the move slot shape, not pressable), any size, a rim ramp,
  *                  a body (a colour or a pattern) and contents: the run HUD's move slots, the pocket prompt (155c-5)
  * Props only, never game state: the screen passes the picture and the button as content. Moved from
  * js/ui/hud-kit-hp-bars.js (Box, the roster box shape) and js/ui/menu-window-kit.js (ItemCard's layout, CARD), which
@@ -127,6 +127,7 @@ G.Lib.Panel = (() => {
   // may hand its own sizes (the same keys; the Shop's ball card, #128 S6) and its frame:
   //   thin      panel.thin, the text in the HUD's outlined font at 24 px lines (today's cards)
   //   shopCard  panel.shopCard, the text clean in Michroma at the sizes' nameSize, descriptionSize and lineHeight
+  //             (nameLineHeight, when given, is the name's own: the level-up card's larger name, #238)
   const CARD_FRAMES = {
     thin: { Panel: ThinPanel, edge: THIN_PANEL.rim, textClass: 'hud-text', textSized: false },
     shopCard: { Panel: ShopCardPanel, edge: CLEAN_PANEL.edge, textClass: 'shop-card-clean-text', textSized: true },
@@ -175,7 +176,8 @@ G.Lib.Panel = (() => {
   }) {
     const { Panel, edge, textClass, textSized } = CARD_FRAMES[frame],
       inner = width - 2 * edge,
-      textSize = (size) => (textSized ? { fontSize: px(size), lineHeight: px(sizes.lineHeight) } : null);
+      textSize = (size, lineHeight = sizes.lineHeight) =>
+        textSized ? { fontSize: px(size), lineHeight: px(lineHeight) } : null;
     return html`<${Panel}
       className=${
         'shop-card' +
@@ -198,7 +200,10 @@ G.Lib.Panel = (() => {
       >
         <div
           class=${textClass + ' shop-card-name'}
-          style=${{ minHeight: px(sizes.descriptionTop - sizes.nameTop), ...textSize(sizes.nameSize) }}
+          style=${{
+            minHeight: px(sizes.descriptionTop - sizes.nameTop),
+            ...textSize(sizes.nameSize, sizes.nameLineHeight || sizes.lineHeight),
+          }}
         >
           ${name}
         </div>
@@ -373,7 +378,7 @@ G.Lib.Panel = (() => {
   }
   const HORIZONTAL_CARD = { artRows: RUN_BOX_ROWS, iconArt: RUN_ICON_ART };
 
-  // ---------- panel.slanted: the move slot's frame (button.slanted's shape), not pressable ----------
+  // ---------- panel.slanted: the move slot's frame (the move slot shape), not pressable ----------
   /**
    * A slanted panel artWidth x artRows art pixels at artPixel: the rim ramp ({ light, base, dark }) at both ends, body
    * inside (a colour, or a pattern such as the slot grid). className and style place it; children go on top.

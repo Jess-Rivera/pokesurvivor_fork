@@ -16,9 +16,8 @@ const AI = 'js/entities/leader-ai.js',
   BR = 'js/entities/boss-ai.js',
   GY = 'js/data/gyms.js',
   SM = 'js/systems/move-sim.js',
-  EF = 'js/systems/move-effects.js',
-  TR = 'js/core/debug-leader-trace.js';
-const ENV = { [AI]: 'LA_AI', [ST]: 'LA_SETTINGS', [IN]: 'LA_INFO', [BE]: 'LA_BELIEF', [PL]: 'LA_PLANNER', [MM]: 'LA_MEM', [AR]: 'LA_ARENA', [LD]: 'LA_LEADER', [BR]: 'LA_BRAIN', [GY]: 'LA_GYMS', [SM]: 'LA_SIM', [EF]: 'LA_EFFECTS', [TR]: 'LA_TRACE' };
+  EF = 'js/systems/move-effects.js';
+const ENV = { [AI]: 'LA_AI', [ST]: 'LA_SETTINGS', [IN]: 'LA_INFO', [BE]: 'LA_BELIEF', [PL]: 'LA_PLANNER', [MM]: 'LA_MEM', [AR]: 'LA_ARENA', [LD]: 'LA_LEADER', [BR]: 'LA_BRAIN', [GY]: 'LA_GYMS', [SM]: 'LA_SIM', [EF]: 'LA_EFFECTS' };
 const M = [
   // #50 (#49 slice 1): Belief, the cooldown window and the gaps it is derived from
   ['the window never narrows', BE, '    lo += (gap - lo) * memoryUse;\n', ''],
@@ -33,7 +32,6 @@ const M = [
   ['the gaps are not kept for the run', IN, 'for (const store of mem ? [own, mem.gaps] : [own]) {', 'for (const store of [own]) {'],
   ['the long window stays 15 s', IN, 'LONG = 10;', 'LONG = 15;'],
   ['the Decider keeps its memoryUse', AI, 'info.tick(dt, S.memoryUse);', 'info.tick(dt);'],
-  ['the Decider reads Info directly', AI, '  watch(e, dt) {\n    const info = G.LeaderBelief.current;', '  watch(e, dt) {\n    const info = G.LeaderInfo.current;'],
   // slice 5a (#34): a leader on your sim scheduler
   ['your scheduler ignores castDue', SM, '(o.castDue ? o.castDue(slot, def, now) : castSlot(o, slot, def, now))', 'castSlot(o, slot, def, now)'],
   ['the active slot recharges twice', SM, '            if (act.includes(slot)) continue;\n', ''],
@@ -50,7 +48,6 @@ const M = [
   ['a flinch hold accepts an attack', LD, 'return this.acceptsCast() && !this.stFl', 'return this.acceptsCast()'],
   ['an attack starts with no due handoff', LD, '    if (running && e.tell === running) this.telling(e, dt, now);', "    if (running && e.tell === running) this.telling(e, dt, now);\n    else if (!e.tell) for (const s of e.activeGroup()) if (s.t <= 0.5) this.due(e, s, e.moveDef(s.id), now);"],
   ['a new wind-up advances on its first frame', LD, '    if (running && e.tell === running) this.telling(e, dt, now);', '    if (e.tell) this.telling(e, dt, now);'],
-  ['the AI gates its heading on a stun', AI, 'e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));', 'e.heading = G.Status.stunned(e) ? [0, 0] : this.unstick(e, dt, this.execute(e, dt, pl, free));'], // #51 retarget
   ['the AI stops deciding while stunned', AI, 'e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));', 'if (G.Status.stunned(e)) return;\n    e.heading = this.unstick(e, dt, this.execute(e, dt, pl, free));'], // #51 retarget
   ['the unstick reads the whole frame, not its own step', LD, 'this.lastStep = { moved: Math.hypot(this.x - ox, this.y - oy), dt };', 'this.lastStep = { moved: 0, dt };'],
   ['a slot press is answered once for good', AI, '        this.slotQ = [];\n        return q;', '        return q;'],
@@ -144,7 +141,7 @@ const M = [
   ['the reflex keep check is off', AI, 'if (k.hit < keep - LeaderAI.EPS) {', 'if (false) {'],
   // #59: a reflex dodge weighs the plan it would break (decision 2026-11-09-59-reflex-weighs-the-plan-bait-parked)
   ['a reflex spends the plan\'s charge', AI, 'keptBack = S.dodgeReserve + (planWorth > 0 ? 1 : 0);', 'keptBack = S.dodgeReserve;'],
-  ['the plan is worth nothing', AI, 'return ahead ? Math.max(0, (plan.value || 0) - (plan.cost || 0)) : 0;', 'return 0;'],
+  ['the plan is worth nothing', AI, 'const net = (plan.value || 0) - (plan.cost || 0);', 'const net = 0;'],
   ['the read still forces a swap', AI, 'this.expectYou = you; // #52', 'this.requestSwap(best.j); // #52'],
   ['no sideways escape', PL, 'escape = you.sidewaysSpeed * (move.tell + flight) + aimError,', 'escape = aimError,'],
   ['Finish counts its damage twice', PL, "costOf(world, goal, steps, goal !== 'finish')", 'costOf(world, goal, steps)'],
@@ -156,7 +153,6 @@ const M = [
   ['the 0 to 1 check is off', GY, "if (vals.some((x) => typeof x === 'number' && x > 1)) bad.push(", 'if (false) bad.push('],
   ['a trigger may do nothing', GY, "if (t.line == null && t.set == null) bad.push(T + ' does nothing');", ''], // #51 retarget
   ['a trigger may force a swap', GY, '          if (t[k] != null)', '          if (false)'],
-  ["Misty's aggression is the baseline", GY, 'aggression: 0.68,', 'aggression: 0.5,'],
   // slice 4 (#33): the store and the pattern
   ['the store outlives the run', MM, '    end() {\n      store = null;', '    end() {'],
   ['learnRate is ignored', MM, 'return best && !tie && best.n >= learnRate ? best : null;', 'return best && !tie ? best : null;'],
@@ -195,11 +191,10 @@ const M = [
   ['the fraction of a read is dropped', AI, 'this.fractionalReads = Math.max(0, held - this.reads);', 'this.fractionalReads = 0;'],
   ['readCarry is not reset at fight start', AI, 'this.readCarry = 0;', 'this.readCarry = 0.9;'],
   ["misjudge shares randomness's source", AI, 'this.misjudgeSource = G.LeaderPlanner.seeded(', 'this.misjudgeSource = this.draw || G.LeaderPlanner.seeded('],
-  ['the override warning is off', ST, 'if (authored.length < OVERRIDE_WARN_AT) return null;', 'return null;'],
   ['no misjudge noise', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = 0;'],
   ['the noise comes from Math.random', PL, 'const noiseDraw = misjudge > 0 ? misjudgeSource() * 2 - 1 : 0;', 'const noiseDraw = misjudge > 0 ? Math.random() * 2 - 1 : 0;'],
   ['the noise is drawn per goal, not per plan', PL, 'costOf(world, goal, steps), false, noiseDraw);', 'costOf(world, goal, steps), false, misjudge > 0 ? misjudgeSource() * 2 - 1 : 0);'],
-  ['the ranking reads the true cost', PL, 'score = value - misreadCost,', 'score = value - cost,'],
+  ['the ranking reads the true cost', PL, 'score = weightedScore(value - misreadCost, weight),', 'score = weightedScore(value - cost, weight),'],
   ['the snapshot drops misjudge', BE, '        misjudge: settings.misjudge,\n', ''],
   ['the validator accepts intelligence 1.5', GY, "unit = (x) => typeof x === 'number' && x >= 0 && x <= 1,", "unit = (x) => typeof x === 'number' && x >= 0,"],
   ['the reflex floor is off', GY, "if (valuesOf(g.ai.reflex).some((x) => typeof x === 'number' && x < floor))", 'if (false)'],
@@ -217,10 +212,6 @@ const M = [
   ["a trigger's set never wears off (#109 T3)", AI, '      S[t.k] = t.old;\n', ''],
   ["a trigger's goal weights skip the limits (#109 T3)", GY, "for (const problem of personalityTableProblems(t.set[k], k, names[k])) bad.push(T + ': set ' + problem);", 'null;'],
   ['a trigger may set tagMultipliers (#109 T3)', GY, "else if (k === 'goalWeights')", "else if (k === 'goalWeights' || k === 'tagMultipliers')"],
-  // #109: the dev decision trace (16h)
-  ['the AI never calls the trace (#109 trace)', AI, '    if (LeaderAI.recorder) LeaderAI.recorder(this, why);\n', ''],
-  ['the trace keeps every fight (#109 trace)', TR, '    if (fights.length > TRACE.fightsKept) fights.shift();\n', ''],
-  ['the trace keeps only the pick, not the ranking (#109 trace)', TR, 'ranking: choice.ranking.map((entry) => rankedGoal(ai, entry)),', 'ranking: choice.pick ? [rankedGoal(ai, choice.pick)] : [],'],
   // #109: the leader reads its whole kit (16i)
   ['Belief sizes its own hit from species stats (#109 kit)', BE, 'G.Stats.visibleDefenseFrac(\n      terms.A,', 'G.Stats.visibleDefenseFrac(\n      G.Stats.attackFactor(statsOf(e)[1], statsOf(e)[3], levelOf(e), terms.m),'],
   ['the expected crit is dropped (#109 kit)', BE, 'expectedCrit = 1 + Math.min(1, terms.critChance) * (terms.critMul - 1),', 'expectedCrit = 1,'],

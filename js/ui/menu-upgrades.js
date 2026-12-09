@@ -130,21 +130,21 @@ G.MenuUpgrades = (() => {
     return CLOSE_ID;
   }
 
-  /** Buys the card's next level for copy `uid` (Enter, Space or a click). Saves on a buy; a refusal is told. */
-  function buy(uid, cardKey) {
+  /** Buys the card's next level for copy `uid` (Enter, Space or a click). Saves on a buy; a refusal is told by
+   *  `anchor`, the button pressed (#209). */
+  function buy(uid, cardKey, anchor) {
     const copy = G.Copies.get(G.DB.save, uid),
       id = upgradeIdOf(cardKey),
       startingLevel = +cardKey.split(':')[1] || 0;
-    if (copy && startingLevel && (copy.upgrades[id] || 0) < startingLevel - 1) return refuse('first');
+    if (copy && startingLevel && (copy.upgrades[id] || 0) < startingLevel - 1) return refuse('first', anchor);
     const result = G.Upgrades.buy(G.DB.save, uid, id);
-    if (!result.ok) return refuse(result.error);
+    if (!result.ok) return refuse(result.error, anchor);
     G.Audio.sfx('confirm');
     G.DB.commit(true);
     return true;
   }
-  function refuse(why) {
-    G.Audio.sfx('error');
-    G.UI.toast(REFUSALS[why] || REFUSALS.upgrade);
+  function refuse(why, anchor) {
+    G.Lib.MenuCursor.refuse(REFUSALS[why] || REFUSALS.upgrade, anchor);
     return false;
   }
 

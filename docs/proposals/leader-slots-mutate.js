@@ -30,11 +30,9 @@ const M = [
   ['a bad bond value passes', GY, "if (m.bond != null && m.bond !== true) bad.push(L + ': ' + m.id + ' bond is true or absent');", ''],
   ['a bond on the wild body passes', GY, 'if (bonded && !g.playerEntity)', 'if (false)'],
   // the cushion and the flinch
-  ['the cushion is still off for a leader', PL, 'const close = this.activeGroup().some(', 'const close = !this.isRival && this.activeGroup().some('],
+  ['the cushion is still off for a leader', PL, 'const close = this.meleeCushion();', 'const close = this.isRival ? 1 : this.meleeCushion();'],
   ['flinch keeps the old D5 rule', LD, '    this.tell = null;\n    G.MoveSim.flinch(this);', '    this.tell = null;\n    this.firstWaitLeft = 1;'], // D5: the tell lost plus a wait, no restart
   ['flinch restarts every slot', LD, 'G.MoveSim.flinch(this);', 'for (const g of this.slots) for (const s of g) s.t = 1;'],
-  // sensing
-  ['sense reads the gym', BR, 'dist: G.U.dist(self.x, self.y, foe.x, foe.y),', 'dist: G.U.dist(self.x, self.y, foe.x, foe.y) + self.gym.level * 0,'],
 ];
 
 require('../../tools/mutate-runner.js')({

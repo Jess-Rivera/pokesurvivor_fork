@@ -1,0 +1,47 @@
+/* tabs.css: the tab rail (G.Lib.Tabs; #239). Ported from tools/library/tabs-draft.js, look A (raised). */
+.tab-rail {
+  display: flex;
+  flex-direction: column;
+}
+.tab-rail-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    18px/1 'HudModule',
+    sans-serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+  user-select: none;
+}
+.tab-rail-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--color-grey-raised);
+}
+.tab-rail-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  opacity: 0;
+  background: var(--color-teal-base);
+}
+.tab-rail-label {
+  position: relative;
+  color: var(--color-grey-mid);
+}
+.tab-rail-tab.is-open .tab-rail-body {
+  width: 100%;
+}
+.tab-rail-tab.is-open .tab-rail-bar {
+  opacity: 1;
+}
+.tab-rail-tab.is-open .tab-rail-label,
+.tab-rail-tab:hover .tab-rail-label {
+  color: var(--color-grey-white);
+}

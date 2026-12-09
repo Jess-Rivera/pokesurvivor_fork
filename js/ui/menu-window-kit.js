@@ -1,24 +1,28 @@
 /* ============ menu-window-kit.js: pieces the Main Menu windows share (G.MenuWindowKit; #149d) ============
  * The Main Menu Shop (js/ui/gacha-ui.js) and the Inventory (js/ui/inventory-ui.js) are windows on the menu screens'
- * 1920 x 1080 stage. They share the selection cursor's rules and the item card; both moved here from gacha-ui.js
- * (149c) unchanged, so a later screen (#126) can take them too. Styles: css/bw-shop.css (the shop- class names stay).
- *   createMenuCursor  one screen's selection cursor: keys, mouse, arrows to the nearest item, areas, search stops,
- *                     scrolling into view, the delayed cursor tooltip
+ * 1920 x 1080 stage. They share the selection cursor and the item card (moved here from gacha-ui.js, 149c), so a later
+ * screen (#126) can take them too. Styles: css/bw-shop.css (the shop- class names stay).
+ *   createMenuCursor  one screen's selection cursor: G.Lib.MenuCursor (js/ui/lib/behavior/menu-cursor.js, #186, the
+ *                     keys, mouse, arrows and the delayed tooltip) plus this kit's corners and scroll margin
  *   CursorButton      a button inside a box the cursor can sit on: button.rounded at 3 px per art pixel, or
  *                     button.glitch at any size (#128 S6), which shows the cursor by its own focus swipe
  *   ItemCard          a team item card (the library's card.vertical): icon, name, description, one button
  *   SearchStop        a search bar as a cursor stop at the top of its area
  *   Dropdown          a multi-select filter box whose grouped choices open in a list under it (#149 149f, the TMs tab)
+ *   TabbedWindow      a panel.clean window with a title, tab.rail on the left, a content area and Back (#239 Settings,
+ *                     #240 Missions and Achievements); stepTab is Q and E on its rail, sidewaysOf reads Left and Right
  */
 G.MenuWindowKit = (() => {
   const kitOverlay = G.HudOverlay,
     panel = G.Lib && G.Lib.Panel, // the card is the UI library's card.vertical (#155 155c)
-    buttons = G.Lib && G.Lib.Button; // button.glitch (#128 S6)
-  if (!kitOverlay || !kitOverlay.ready || !panel || !panel.ready || !buttons || !buttons.ready) return { ready: false };
+    buttons = G.Lib && G.Lib.Button, // button.glitch (#128 S6)
+    menuCursor = G.Lib && G.Lib.MenuCursor; // the cursor's behavior (#186)
+  const tabs = G.Lib && G.Lib.Tabs; // tab.rail (#239)
+  const libraryReady =
+    panel && panel.ready && buttons && buttons.ready && menuCursor && menuCursor.ready && tabs && tabs.ready;
+  if (!kitOverlay || !kitOverlay.ready || !libraryReady) return { ready: false };
   const {
     html,
-    signal,
-    hooks,
     IconCanvas,
     Cursor,
     inputMode,
@@ -57,243 +61,32 @@ G.MenuWindowKit = (() => {
     thumbRim: G.Tokens.color('color.scroll.thumbRim'),
   };
 
-  // the cursor moves with the arrows and with the movement keys (Jess 2026-11-17), as bound in Settings (WASD by default)
-  const MOVE_ACTIONS = [
-    ['move_left', -1, 0],
-    ['move_right', 1, 0],
-    ['move_up', 0, -1],
-    ['move_down', 0, 1],
-  ];
-  const ARROWS = { arrowleft: [-1, 0], arrowright: [1, 0], arrowup: [0, -1], arrowdown: [0, 1] };
-  /** The way a key press moves the cursor ([x, y]), or null when it is not an arrow or a movement key. */
-  function directionOf(event) {
-    const code = (event.code || event.key).toLowerCase();
-    if (ARROWS[code]) return ARROWS[code];
-    const action = MOVE_ACTIONS.find(([name]) => G.Input.bindingsOf(name).includes(code));
-    return action ? [action[1], action[2]] : null;
-  }
-
   /**
-   * One screen's selection cursor.
-   *   host          the element holding the screen's drawn items (each eligible item's element carries data-cursor-id)
-   *   isOpen        () => whether the screen is showing (the keys belong to it)
-   *   eligibleItems () => the ids the cursor may sit on now
-   *   home          where it rests when its last item can no longer take it (Exit)
-   *   press(id)     Enter on the item under the cursor
-   *   escape()      Esc
-   *   keys          more keys: { lower-case key: () => {} } (the Shop's Q and E)
-   *   tipFor(id)    the tooltip for an item the cursor rests on by keys, or null (shown after the Tooltip Delay)
-   *   tipPlace      where that tooltip opens
-   *
-   * The cursor follows the device in use (decision 2026-11-16-selection-cursor-follows-the-device-in-use): focus is the
-   * last item it was on; hovered is the eligible item under the mouse, or null. Using the keys (kit inputMode 'keys') it
-   * shows on focus; with the mouse no corners show (decision 2026-11-17-no-selection-cursor-with-the-mouse), the item
-   * under it shows its own green rim.
+   * One screen's selection cursor: G.Lib.MenuCursor.create (js/ui/lib/behavior/menu-cursor.js, #186; its options are
+   * listed there) with this kit's scroll margin (CURSOR_ROOM) and tooltip, plus cornersIf(shown): the cursor's corners,
+   * only while the keys are in use (a look, so it stays here).
    */
-  function createMenuCursor({ host, isOpen, eligibleItems, home, press, escape, keys = {}, tipFor, tipPlace }) {
-    const focus = signal(home),
-      hovered = signal(null),
-      keyPress = signal({ id: null, count: 0 }); // the last item Enter or Space pressed, so its button plays the press
-
-    /** Where the cursor is: by keys, the last item it was on (home if it can no longer take it); by mouse, the item under the pointer. */
-    function cursorOn() {
-      const items = eligibleItems();
-      if (inputMode.value === 'keys') return items.includes(focus.value) ? focus.value : home;
-      return items.includes(hovered.value) ? hovered.value : null;
-    }
-    /** The cursor's corners, only while the keys are in use. */
-    const cornersIf = (shown) => (shown && inputMode.value === 'keys' ? html`<${Cursor} />` : null);
-    /** Whether the keys' cursor shows on this item now (a piece that draws its own cursor marks itself with it). */
-    const isShownOn = (id) => inputMode.value === 'keys' && cursorOn() === id;
-    /** For a cursor.ring (G.Lib.Cursor.useRingTravel): the round item the keys' cursor is on, or null. isRound(id) says
-     *  which items are round. */
-    function ringOn(isRound) {
-      const at = inputMode.value === 'keys' ? cursorOn() : null;
-      return at && isRound(at) ? at : null;
-    }
-    /** How many times the keys have pressed this item since the last press elsewhere (0 if that press was not it). */
-    const keyPressCountOf = (id) => (keyPress.value.id === id ? keyPress.value.count : 0);
-    /** The mouse entered (an id) or left (null) an eligible item; entering also makes it the keys' starting point. */
-    function hover(id) {
-      hovered.value = id;
-      if (id) focus.value = id;
-    }
-    /** Puts the cursor on an item (an opening, or a screen moving it itself). */
-    function moveTo(id) {
-      focus.value = id;
-      hovered.value = null;
-    }
-    /** The element an eligible item is drawn in (it carries data-cursor-id), or null. */
-    const elementOf = (id) => host.querySelector('[data-cursor-id="' + CSS.escape(id) + '"]');
-
-    /**
-     * The arrows (149c): the nearest eligible item that way, measured between the items' centres on the screen, a step
-     * across the way counting double; none that way keeps the cursor where it is. What it lands on scrolls into view.
-     * Up and down stay inside the item's own area (data-cursor-area) while it has an item that way, so the top item's Up
-     * goes to that area's search bar (data-cursor-search), not another area (Jess 2026-11-17). The search bar comes only
-     * after the area's top row (a row scrolled out of sight above still comes first), and sideways moves never land on
-     * one. Up never leaves an area; Down with nothing below in the area goes on to the items outside it.
-     */
-    function stepFocus(directionX, directionY) {
-      const from = cursorOn() || focus.value,
-        fromElement = elementOf(from);
-      if (!fromElement) return;
-      // An item marked data-cursor-anchor="right" is measured from its right edge, where its cursor bar shows (the Team
-      // menu's slots: their own buttons sit left of it, the grid right; Jess 2026-11-26). Others from their centre.
-      const centre = (element) => {
-        const rect = element.getBoundingClientRect(),
-          x = element.dataset.cursorAnchor === 'right' ? rect.right : rect.left + rect.width / 2;
-        return { x, y: rect.top + rect.height / 2, width: rect.width };
-      };
-      // An item may name where Left or Right goes from it (data-cursor-left, data-cursor-right): a Team menu slot names
-      // its Level Up, and its right-most buttons name the slot (Jess 2026-11-26)
-      const namedTarget =
-        directionX < 0 ? fromElement.dataset.cursorLeft : directionX > 0 && fromElement.dataset.cursorRight;
-      if (namedTarget && eligibleItems().includes(namedTarget) && elementOf(namedTarget)) {
-        focus.value = namedTarget;
-        showInScrollBox(elementOf(namedTarget));
-        return G.Audio.sfx('hover');
-      }
-      const start = centre(fromElement),
-        fromArea = fromElement.dataset.cursorArea;
-      const nearestIn = (allowed) => {
-        let best = null,
-          bestScore = Infinity;
-        for (const id of eligibleItems()) {
-          const element = id !== from && elementOf(id);
-          if (!element || !allowed(element)) continue;
-          const point = centre(element);
-          if (!point.width) continue; // not drawn
-          const dx = point.x - start.x,
-            dy = point.y - start.y;
-          const along = dx * directionX + dy * directionY,
-            across = Math.abs(directionX ? dy : dx);
-          if (along <= 1) continue;
-          const score = along + 2 * across;
-          if (score < bestScore) {
-            bestScore = score;
-            best = { id, element };
-          }
-        }
-        return best;
-      };
-      const isSearch = (element) => 'cursorSearch' in element.dataset,
-        inArea = (element) => element.dataset.cursorArea === fromArea;
-      const best = !directionY
-        ? (isSearch(fromElement) && nearestIn((element) => isSearch(element) && inArea(element))) || // the next one in its row
-          nearestIn((element) => !isSearch(element)) // else sideways never lands on a search bar
-        : fromArea
-          ? nearestIn((element) => inArea(element) && !isSearch(element)) || // the next row in the area, scrolled or not
-            nearestIn(inArea) || // only from the top row: the area's search bar
-            (directionY > 0 ? nearestIn(() => true) : null) // Down with nothing below leaves the area
-          : nearestIn(() => true);
-      if (!best) return;
-      focus.value = best.id;
-      showInScrollBox(best.element);
-      G.Audio.sfx('hover');
-    }
-
-    /**
-     * Scrolls the item's own scroll box (only that box: the window never moves) so the whole of it shows: for a card's
-     * button, the whole card (data-cursor-whole; Jess 2026-11-17). A few pixels of margin keep the corners in view too.
-     */
-    function showInScrollBox(element) {
-      const box = element.closest('.hud-scroll-box');
-      if (!box) return;
-      const target = element.closest('[data-cursor-whole]') || element,
-        boxRect = box.getBoundingClientRect(),
-        targetRect = target.getBoundingClientRect(),
-        screenScale = boxRect.height / box.clientHeight; // the stage is scaled to fit the window
-      if (targetRect.top < boxRect.top) box.scrollTop -= (boxRect.top - targetRect.top) / screenScale + CURSOR_ROOM;
-      else if (targetRect.bottom > boxRect.bottom)
-        box.scrollTop += (targetRect.bottom - boxRect.bottom) / screenScale + CURSOR_ROOM;
-    }
-
-    // ---------- keys (the Main Menu screens read the page's keydown, as menu.js does) ----------
-    // The screen adds onKey in its init(), after menu.js has added its own: a key that closes the screen must not then
-    // reach the Main Menu's listener (Enter on Exit would press the Main Menu's selected row). A key it handles goes no
-    // further either: Enter on the Shop's Inventory opens the Inventory, whose listener comes next and would otherwise
-    // read the same Enter (Jess 2026-11-17: by keys the Shop closed and the Inventory never showed).
-    function onKey(event) {
-      if (!isOpen() || G.UI.isOpen('scr-ask') || event.target.closest('input, textarea, select')) return;
-      const key = event.key,
-        extraKey = keys[key.toLowerCase()],
-        direction = directionOf(event);
-      if (key === 'Escape') escape();
-      else if (key === 'Enter' || key === ' ') {
-        // Enter and Space both press (#153, decision 2026-11-17-one-menu-key-set)
-        const at = cursorOn(),
-          atElement = at && elementOf(at),
-          refusal = atElement && atElement.dataset.refusal;
-        if (at) keyPress.value = { id: at, count: keyPress.value.count + 1 };
-        if (refusal) refuse(refusal);
-        else if (at) press(at);
-      } else if (extraKey) extraKey();
-      else if (direction) stepFocus(direction[0], direction[1]);
-      else return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
-
-    /**
-     * By keys, the cursor resting on an item with a tooltip shows it after the Tooltip Delay setting (Jess 2026-11-17:
-     * keyboard and, later, controller players see tooltips too). The mouse shows them at once (ItemGrid). Drawn once by
-     * the screen.
-     */
-    function CursorTip() {
-      const at = cursorOn(),
-        byKeys = inputMode.value === 'keys';
-      hooks.useEffect(() => {
-        const tip = byKeys && at && tipFor ? tipFor(at) : null;
-        if (!tip) return undefined;
-        let shown = false;
-        const delaySeconds = +G.Settings.get('cursorTooltipDelay') || 1;
-        const timer = setTimeout(() => {
-          const element = elementOf(at);
-          if (!element) return;
-          showTooltip(element, tip, tipPlace);
-          shown = true;
-        }, delaySeconds * 1000);
-        return () => {
-          clearTimeout(timer);
-          if (shown) hideTooltip();
-        };
-      }, [at, byKeys]);
-      return null;
-    }
-
-    return {
-      cursorOn,
-      cornersIf,
-      isShownOn,
-      ringOn,
-      keyPressCountOf,
-      hover,
-      moveTo,
-      elementOf,
-      onKey,
-      CursorTip,
-    };
+  function createMenuCursor(options) {
+    const cursor = menuCursor.create({ ...options, scrollMargin: CURSOR_ROOM, showTooltip, hideTooltip });
+    cursor.cornersIf = (shown) => (shown && inputMode.value === 'keys' ? html`<${Cursor} />` : null);
+    return cursor;
   }
-
-  /** A press the button turns down (#151): the error sound and the refusal's toast; nothing else happens. */
-  function refuse(refusal) {
-    G.Audio.sfx('error');
-    G.UI.toast(refusal);
-  }
+  const { refuse } = menuCursor;
 
   /**
    * A button in a box the cursor can sit on. A disabled button never takes the cursor. refusal (#151, decision
    * 2026-11-17-unaffordable-buttons-take-the-cursor): the toast a press shows instead of acting ("Unable to Afford", or
    * a Full pocket's line); the button still takes the cursor and shows its refused look (this box keeps its refused
-   * class, which the smokes read). style places the box; area puts it in a cursor area; action is the button's
-   * data-action (the cursor id by default). look:
+   * class, which the smokes read). refusalTone: the toast's tone ('bad' for the red one, the run shops, #228); the box
+   * carries it as data-refusal-tone for the keys' press. style places the box; area puts it in a cursor area; action
+   * is the button's data-action (the cursor id by default). look:
    *   rounded  the team menu button at 3 px per art pixel, artWidth art pixels wide; the cursor's corners sit on the
    *            box; focusRim: the rim's colours under the cursor (the kit's green by default)
    *   glitch   button.glitch, width x height px (its bar included), label fontSize px, in its intent (#128 S6). It
    *            shows the cursor by its own focus swipe, so no corners; the box carries data-cursor-shown while the
    *            keys' cursor is on it, and a key press plays the button's press; held: a toggle that is on
-   * cursorRight: the cursor id Right goes to from this button (data-cursor-right; see stepFocus), else the nearest.
+   * cursorRight: the cursor id Right goes to from this button (data-cursor-right; see G.Lib.MenuCursor's stepFocus),
+   * else the nearest.
    */
   function CursorButton({
     cursor,
@@ -305,6 +98,7 @@ G.MenuWindowKit = (() => {
     held = false,
     mirrored = false, // button.glitch only: the shape flipped left to right, the label not
     refusal = null,
+    refusalTone,
     onPress,
     className,
     style,
@@ -318,7 +112,8 @@ G.MenuWindowKit = (() => {
     fontSize,
   }) {
     const focused = cursor.cursorOn() === id,
-      pressNow = () => (refusal ? refuse(refusal) : !disabled && onPress()),
+      pressNow = () =>
+        refusal ? refuse(refusal, cursor.elementOf(id), undefined, refusalTone) : !disabled && onPress(), // by its box
       glitch = look === 'glitch';
     return html`<div
       class=${'shop-button' + (refusal ? ' refused' : '') + (className ? ' ' + className : '')}
@@ -326,6 +121,7 @@ G.MenuWindowKit = (() => {
       data-cursor-area=${area}
       data-cursor-right=${cursorRight}
       data-refusal=${refusal || undefined}
+      data-refusal-tone=${(refusal && refusalTone) || undefined}
       data-cursor-shown=${glitch && cursor.isShownOn(id) ? '' : undefined}
       style=${{
         ...style,
@@ -514,6 +310,100 @@ G.MenuWindowKit = (() => {
     ...groups.flatMap((group) => group.choices.map((choice) => id + ':' + choice.key)),
   ];
 
+  // ---------- the tabbed window (#239, #240; the board's SETTINGS frame in tools/library/settings-mockups.js) ----------
+  const TABBED_WINDOW = Object.freeze({
+    stage: { width: 1920, height: 1080 },
+    width: 1340,
+    height: 820,
+    inset: 28,
+    titleTop: 24,
+    titleSize: 24,
+    dividerTop: 70,
+    railTop: 96,
+    contentLeft: 308, // right of the rail
+    backWidth: 156,
+    scrollRoom: 32, // px between the content and the scroll bar: room for the cursor bar and the buttons' bars, and air
+    buttonHeight: 54,
+  });
+  const TABBED_CONTENT = {
+    left: TABBED_WINDOW.contentLeft,
+    top: TABBED_WINDOW.railTop,
+    height: TABBED_WINDOW.height - TABBED_WINDOW.railTop - 2 * TABBED_WINDOW.inset - TABBED_WINDOW.buttonHeight,
+  };
+  /**
+   * The window, centred on the stage: the title and a divider, tab.rail (tabs: [{ id, label }], open: the open id,
+   * onTab(id): a click), the content in a scroll box from the rail's top (contentWidth px wide, the rest of the window
+   * by default; it scrolls back to the top on a tab change), aside: more pieces placed in the window (the Settings hint
+   * box), and Back (button.glitch Neutral, cursor id 'back', no key mark) at the bottom right.
+   */
+  function TabbedWindow({ cursor, title, tabs: tabList, open, onTab, onBack, contentWidth, aside, children }) {
+    const frame = TABBED_WINDOW,
+      width = contentWidth || frame.width - frame.contentLeft - frame.inset;
+    return html`<${panel.CleanPanel}
+      className="tabbed-window"
+      style=${{
+        left: px((frame.stage.width - frame.width) / 2),
+        top: px((frame.stage.height - frame.height) / 2),
+        width: px(frame.width),
+        height: px(frame.height),
+      }}
+    >
+      <div
+        class="tabbed-window-title"
+        style=${{ left: px(frame.inset), top: px(frame.titleTop), fontSize: px(frame.titleSize) }}
+      >
+        ${title}
+      </div>
+      <div
+        class="tabbed-window-divider"
+        style=${{ left: px(frame.inset), right: px(frame.inset), top: px(frame.dividerTop) }}
+      ></div>
+      <div class="tabbed-window-rail" style=${{ left: px(frame.inset), top: px(frame.railTop) }}>
+        <${tabs.TabRail} tabs=${tabList} open=${open} onPick=${onTab} />
+      </div>
+      <${ScrollBox}
+        box=${{ ...TABBED_CONTENT, width }}
+        trackRight=${frame.width - TABBED_CONTENT.left - width}
+        colours=${SCROLL_COLOURS}
+        resetOn=${[open]}
+      >
+        <div style=${{ paddingRight: px(frame.scrollRoom) }}>${children}</div>
+      </${ScrollBox}>
+      ${aside}
+      <${CursorButton}
+        cursor=${cursor}
+        id="back"
+        label="Back"
+        look="glitch"
+        intent="neutral"
+        width=${frame.backWidth}
+        height=${frame.buttonHeight}
+        onPress=${onBack}
+        style=${{
+          position: 'absolute',
+          left: px(frame.width - frame.inset - frame.backWidth),
+          top: px(frame.height - frame.inset - frame.buttonHeight),
+        }}
+      />
+    </${panel.CleanPanel}>`;
+  }
+  /** Q and E on a rail: the tab step places from the open one, or null past an end (the rail does not wrap). */
+  function stepTab(tabList, open, step) {
+    const index = tabList.findIndex((tab) => tab.id === open) + step;
+    return index >= 0 && index < tabList.length ? tabList[index].id : null;
+  }
+
+  /** Left (-1) or Right (1) from a key press (the arrows, or the move keys as bound), else 0: the tabbed windows change
+   *  the value under the cursor with it before the cursor would move sideways. */
+  const SIDEWAYS = { arrowleft: -1, arrowright: 1 };
+  function sidewaysOf(event) {
+    const code = (event.code || event.key).toLowerCase();
+    if (SIDEWAYS[code]) return SIDEWAYS[code];
+    if (G.Input.bindingsOf('move_left').includes(code)) return -1;
+    if (G.Input.bindingsOf('move_right').includes(code)) return 1;
+    return 0;
+  }
+
   /** A filter for a search bar: the item's name holds the typed text (any case); empty text keeps every item. */
   function nameHas(query) {
     const text = query.trim().toLowerCase();
@@ -536,5 +426,10 @@ G.MenuWindowKit = (() => {
     Dropdown,
     dropdownItems,
     nameHas,
+    TABBED_WINDOW,
+    TABBED_CONTENT,
+    TabbedWindow,
+    stepTab,
+    sidewaysOf,
   };
 })();

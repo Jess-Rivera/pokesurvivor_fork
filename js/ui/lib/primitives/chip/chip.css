@@ -1,4 +1,4 @@
-/* chip.css: the type chip (G.Lib.Chip; #167). */
+/* chip.css: the type chip and the status chip (G.Lib.Chip; #167, #218). */
 .chip-type {
   position: relative;
   display: inline-block;
@@ -32,4 +32,103 @@
     -1px 1px 0 var(--color-grey-ink),
     1px -1px 0 var(--color-grey-ink),
     -1px -1px 0 var(--color-grey-ink);
+}
+
+/* ---------- chip.status (#218): 40 x 17 at 1 px per art pixel, Silver 10 with a 1 px ink outline ---------- */
+.chip-status {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  height: 17px;
+}
+.chip-status > * {
+  position: absolute;
+}
+.chip-status svg {
+  left: 0;
+  top: 0;
+}
+.chip-status-text {
+  left: 0;
+  top: 1px;
+  width: 100%;
+  font-family: 'Silver 10px', monospace;
+  font-size: 10px;
+  line-height: 15px;
+  font-synthesis: none;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-grey-white);
+  text-shadow:
+    1px 0 0 var(--color-grey-ink),
+    -1px 0 0 var(--color-grey-ink),
+    0 1px 0 var(--color-grey-ink),
+    0 -1px 0 var(--color-grey-ink),
+    1px 1px 0 var(--color-grey-ink),
+    -1px 1px 0 var(--color-grey-ink),
+    1px -1px 0 var(--color-grey-ink),
+    -1px -1px 0 var(--color-grey-ink);
+}
+/* the sliding glow: today's HUD chip glow at half its size (the board's CHIP.glow at 1 px per art pixel), moved by
+   transform only (HUD-STYLE "Performance") */
+.chip-status-glow {
+  inset: 0;
+  overflow: hidden;
+}
+.chip-status-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -10px;
+  width: 6px;
+  background: rgba(255, 255, 255, 0.45);
+  transform: translateX(0) skewX(-20deg);
+  animation: chip-status-glow 1.6s linear infinite;
+}
+@keyframes chip-status-glow {
+  0% {
+    transform: translateX(0) skewX(-20deg);
+  }
+  40%,
+  100% {
+    transform: translateX(55px) skewX(-20deg);
+  }
+}
+/* .chip-status-timer (bar.timer): js/ui/lib/primitives/bar/bar.css */
+
+/* ---------- chip.two (#238): 2 px per art pixel, 16 rows (32 px), Silver 20 with a 2 px ink outline ---------- */
+.chip-two {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  height: 32px;
+}
+.chip-two svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.chip-two-text {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 100%;
+  font-family: 'Silver 10px', monospace;
+  font-size: 20px;
+  line-height: 20px;
+  font-synthesis: none;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-grey-white);
+  text-shadow:
+    2px 0 0 var(--color-grey-ink),
+    -2px 0 0 var(--color-grey-ink),
+    0 2px 0 var(--color-grey-ink),
+    0 -2px 0 var(--color-grey-ink),
+    2px 2px 0 var(--color-grey-ink),
+    -2px 2px 0 var(--color-grey-ink),
+    2px -2px 0 var(--color-grey-ink),
+    -2px -2px 0 var(--color-grey-ink);
 }

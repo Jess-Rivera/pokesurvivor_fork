@@ -1,9 +1,14 @@
-/* ============ goals-ui.js — misiones, logros y perfil ============
- * A screen with three tabs:
- *   Missions  3 daily + 2 weekly, with a bar, prize and a claim button
- *   Achievements  medals by category
- *   Profile   your 3 favorites and your title; a preview of the public profile
- * and the public profile window of any player (G.ProfileUI.show).
+/* ============ goals-ui.js: Missions and Achievements (G.GoalsUI; #240), and the public profile (G.ProfileUI) ============
+ * G.GoalsUI: a window from the UI library (G.MenuWindowKit.TabbedWindow, the Settings window) with two tabs. Rulings:
+ * decision 2026-12-08-240-goals-design; board: mockups/goals (tools/library/goals-mockups.js).
+ *   Missions      3 daily and 2 weekly missions as rows, under Daily and Weekly with their "Refreshes in". Each row:
+ *                 the text, the bar, the count, the PokeCoin prize and one button: Claim, Swap (a daily, once a day),
+ *                 or the disabled In Progress or Claimed (the row dims). The rules live in G.Progress.
+ *   Achievements  the summary, the category as field.cycler, and a grid of cards three across: the medal, the name,
+ *                 the text, the bar or "Unlocked!", and the prize. No title prizes (the Profile tab is gone; #255).
+ * Keys: Q and E change the tab; Up and Down move between the missions or the achievements; Left and Right change the
+ * category; Enter presses the mission's button; Esc and Back return to the Main Menu.
+ * G.ProfileUI: the public profile window of any player (G.ProfileUI.show; online, out of the local scope).
  */
 (() => {
   const $ = G.UI.$;
@@ -11,40 +16,60 @@
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const fmt = (t) => (t >= 3600 ? Math.floor(t / 3600) + ':' + G.U.mmss(t % 3600).padStart(5, '0') : G.U.mmss(t));
 
-  // ======================= PANTALLA =======================
+  // ======================= SCREEN =======================
 
   G.GoalsUI = (() => {
+    const overlay = G.HudOverlay,
+      windowKit = G.MenuWindowKit,
+      goalsScreen = document.getElementById('scr-goals');
+    const pieces = [G.Lib.Field, G.Lib.Bar, G.Lib.Cursor, G.Lib.Panel];
+    if (
+      !overlay ||
+      !overlay.ready ||
+      !windowKit ||
+      !windowKit.ready ||
+      !goalsScreen ||
+      !pieces.every((piece) => piece.ready)
+    ) {
+      console.warn('[Missions] the UI library did not load: Missions cannot open');
+      return { init() {}, open() {} };
+    }
+    const { html, preact, fitToStage, IconCanvas } = overlay.kit,
+      { TabbedWindow, CursorButton, TABBED_WINDOW, TABBED_CONTENT, stepTab, sidewaysOf, px } = windowKit,
+      { Cycler } = G.Lib.Field,
+      { TimerBar } = G.Lib.Bar,
+      { CursorBar } = G.Lib.Cursor;
+
+    const TABS = [
+      { id: 'missions', label: 'Missions' },
+      { id: 'ach', label: 'Achievements' },
+    ];
+    // stage px (the board's GOALS in tools/library/goals-mockups.js)
+    const LAYOUT = Object.freeze({
+      headingHeight: 36,
+      sectionGap: TABBED_WINDOW.inset,
+      barHeight: 8,
+      medalSize: 36, // the 12 x 12 G.Icons art at 3 px
+      coinSize: 24,
+      mission: { rowHeight: 68, rowGap: 8, barWidth: 360, buttonWidth: 180 },
+      button: { height: 36, fontSize: 14 },
+      achievement: { columns: 3, cardHeight: 140, gap: 12 },
+      cyclerWidth: 260,
+      dimmed: 0.45, // a claimed mission's row (the Shop's dimmed card)
+      unearned: 0.85, // an achievement not earned yet
+    });
+    const CONTENT_WIDTH = TABBED_WINDOW.width - TABBED_CONTENT.left - TABBED_WINDOW.inset,
+      CARD_WIDTH =
+        (CONTENT_WIDTH - TABBED_WINDOW.scrollRoom - (LAYOUT.achievement.columns - 1) * LAYOUT.achievement.gap) /
+        LAYOUT.achievement.columns;
+    const TEAL = G.Tokens.color('color.teal.base');
+    const count = (value, goal) => `${Math.min(value, goal).toLocaleString('en')} / ${goal.toLocaleString('en')}`;
+
     let tab = 'missions',
-      cat = 'coleccion';
+      category = G.AchDefs.CATS[0][0],
+      showing = false;
 
-    function init() {
-      document.querySelectorAll('#goals-tabs .tab').forEach((t) => {
-        t.onclick = () => {
-          tab = t.dataset.tab;
-          render();
-        };
-      });
-    }
-
-    function open(t) {
-      if (t) tab = t;
-      G.UI.show('scr-goals', true);
-      G.Progress.ensure(G.DB.save);
-      G.Progress.checkAch();
-      render();
-    }
-
-    function render() {
-      document.querySelectorAll('#goals-tabs .tab').forEach((t) => t.classList.toggle('on', t.dataset.tab === tab));
-      const box = $('goals-body');
-      box.innerHTML = '';
-      if (tab === 'missions') missions(box);
-      else if (tab === 'ach') achievements(box);
-      else profile(box);
-    }
-
-    // ---------------- misiones ----------------
-
+    // ---------------- missions ----------------
     function untilText(kind) {
       const now = new Date();
       // Midnight (dailies) or Monday (weeklies), Spain time approximated by the browser's.
@@ -60,213 +85,258 @@
         : Math.floor(mins / 60) + ' h ' + (mins % 60) + ' min';
     }
 
-    function missions(box) {
-      const M = G.DB.save.missions;
-      const section = (title, list, weekly) => {
-        box.insertAdjacentHTML(
-          'beforeend',
-          `<div class="row between goals-h"><h3>${title}</h3>
-          <span class="sub">Se renuevan en ${untilText(weekly ? 'w' : 'd')}</span></div>`
-        );
-        list.forEach((m, i) => {
-          const d = G.MissionDefs.BY[m.id];
-          const done = G.Progress.done(m);
-          const el = document.createElement('div');
-          el.className = 'mission' + (m.claimed ? ' claimed' : done ? ' ready' : '');
-          const pct = Math.min(100, (m.prog / m.goal) * 100);
-          el.innerHTML = `
-            <div class="m-txt"><b>${esc(G.Progress.text(m))}</b>
-              <div class="bar"><i style="width:${pct}%"></i></div>
-              <small>${Math.min(m.prog, m.goal).toLocaleString('es')} / ${m.goal.toLocaleString('es')}</small></div>
-            <div class="m-rw">${G.Progress.rewardText(d.reward)}</div>`;
-          const btn = document.createElement('button');
-          if (m.claimed) {
-            btn.className = 'btn small';
-            btn.disabled = true;
-            btn.textContent = 'Recogido';
-          } else if (done) {
-            btn.className = 'btn small gold';
-            btn.textContent = 'Recoger';
-            btn.dataset.sfx = 'none';
-            btn.onclick = () => {
-              if (G.Progress.claim(m, weekly)) {
-                G.Audio.sfx('buy');
-                G.UI.toast('¡Premio recogido!');
-                render();
-              }
-            };
-          } else if (!weekly && !M.rerolled) {
-            btn.className = 'btn small ghost';
-            btn.textContent = 'Cambiar';
-            btn.title = 'Cambia esta misión por otra (una vez al día)';
-            btn.onclick = () => {
-              if (G.Progress.reroll(i)) render();
-            };
-          } else {
-            btn.className = 'btn small ghost';
-            btn.disabled = true;
-            btn.textContent = 'En curso';
-          }
-          el.appendChild(btn);
-          box.appendChild(el);
-        });
-      };
-      section('Diarias', M.daily, false);
-      section('Semanales', M.weekly, true);
+    /** Every mission shown, in order: { key ('daily-0'), mission, index, weekly }. */
+    function missionEntries() {
+      const missions = G.DB.save.missions,
+        entriesOf = (list, weekly) =>
+          list.map((mission, index) => ({ key: (weekly ? 'weekly-' : 'daily-') + index, mission, index, weekly }));
+      return [...entriesOf(missions.daily, false), ...entriesOf(missions.weekly, true)];
     }
-
-    // ---------------- logros ----------------
-
-    function achievements(box) {
-      const s = G.DB.save;
-      const all = G.AchDefs.LIST;
-      const got = all.filter((a) => s.ach && s.ach[a.id]).length;
-      const chips = document.createElement('div');
-      chips.className = 'filters';
-      for (const [k, label] of G.AchDefs.CATS) {
-        const list = all.filter((a) => a.cat === k);
-        const n = list.filter((a) => s.ach && s.ach[a.id]).length;
-        const b = document.createElement('button');
-        b.className = 'chip' + (k === cat ? ' on' : '');
-        b.textContent = `${label} ${n}/${list.length}`;
-        b.onclick = () => {
-          cat = k;
-          render();
+    /** A mission's button: { label, intent, disabled, onPress } (decision 2026-12-08-240-goals-design). */
+    function missionButton({ mission, index, weekly }) {
+      if (mission.claimed) return { label: 'Claimed', disabled: true };
+      if (G.Progress.done(mission))
+        return {
+          label: 'Claim',
+          intent: 'positive',
+          claim: true,
+          onPress: () => {
+            if (!G.Progress.claim(mission, weekly)) return;
+            G.Audio.sfx('buy');
+            G.UI.toast('Reward claimed!');
+            draw();
+          },
         };
-        chips.appendChild(b);
-      }
-      box.insertAdjacentHTML(
-        'beforeend',
-        `<p class="sub">${got} de ${all.length} logros · títulos: ${G.Progress.titles().length}</p>`
-      );
-      box.appendChild(chips);
-
-      const list = all.filter((a) => a.cat === cat);
-      const grid = document.createElement('div');
-      grid.className = 'ach-grid';
-      for (const a of list) grid.appendChild(achCard(a, s));
-      box.appendChild(grid);
+      if (!weekly && !G.DB.save.missions.rerolled)
+        return { label: 'Swap', onPress: () => G.Progress.reroll(index) && draw() };
+      return { label: 'In Progress', disabled: true };
     }
 
-    function achCard(a, s) {
-      const ok = !!(s.ach && s.ach[a.id]);
-      const v = Math.min(a.goal, a.value(s));
-      const el = document.createElement('div');
-      el.className = 'ach' + (ok ? ' ok' : '');
-      el.innerHTML = `${G.Icons.html(ok ? 'medal' + a.tier : 'medalOff', 36)}
-        <div class="a-txt"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>
-          ${ok ? '' : `<div class="bar"><i style="width:${(v / a.goal) * 100}%"></i></div>`}
-          <div class="a-rw">${ok ? '¡Conseguido!' : v.toLocaleString('es') + ' / ' + a.goal.toLocaleString('es')} · ${G.Progress.rewardText(a.reward)}
-          ${a.title ? ` · <span class="gold">Título: ${esc(a.title)}</span>` : ''}</div></div>`;
-      return el;
+    /** A progress bar: a panel.clean strip with bar.timer filled teal to the share; width px, or none to fill the
+     *  room its line leaves. */
+    const ProgressBar = ({ share, width }) =>
+      html`<span
+        class=${'panel-clean goals-bar' + (width ? '' : ' is-fill')}
+        style=${{ width: width ? px(width) : undefined, height: px(LAYOUT.barHeight) }}
+      >
+        <${TimerBar}
+          fraction=${Math.min(1, share)}
+          height=${LAYOUT.barHeight - 2}
+          colour=${TEAL}
+          style=${{ left: 0, top: 0, width: '100%' }}
+        />
+      </span>`;
+    const Prize = ({ coins }) =>
+      html`<span class="goals-prize">
+        <${IconCanvas} icon="coin" size=${LAYOUT.coinSize} />${coins.toLocaleString('en')}
+      </span>`;
+    const Heading = ({ title, line }) =>
+      html`<div class="goals-heading" style=${{ height: px(LAYOUT.headingHeight) }}>
+        <span>${title}</span><span class="goals-heading-line">${line}</span>
+      </div>`;
+
+    function MissionRow({ entry }) {
+      const { key, mission } = entry,
+        button = missionButton(entry),
+        sizes = LAYOUT.mission;
+      return html`<div
+        class="panel-clean panel-shop-card goals-row"
+        data-mission=${key}
+        style=${{ height: px(sizes.rowHeight), opacity: mission.claimed ? LAYOUT.dimmed : 1 }}
+      >
+        <div class="goals-row-text">
+          <span class="goals-name">${G.Progress.text(mission)}</span>
+          <span class="goals-progress">
+            <${ProgressBar} share=${mission.prog / mission.goal} width=${sizes.barWidth} />
+            <span class="goals-count">${count(mission.prog, mission.goal)}</span>
+          </span>
+        </div>
+        <${Prize} coins=${G.MissionDefs.BY[mission.id].reward.coins} />
+        <span class="goals-button" data-claim=${button.claim ? '' : undefined}>
+          <${CursorButton}
+            cursor=${cursor}
+            id=${key}
+            label=${button.label}
+            look="glitch"
+            intent=${button.intent || 'neutral'}
+            width=${sizes.buttonWidth}
+            height=${LAYOUT.button.height}
+            fontSize=${LAYOUT.button.fontSize}
+            disabled=${!!button.disabled}
+            onPress=${button.onPress || (() => {})}
+          />
+        </span>
+      </div>`;
     }
 
-    // ---------------- perfil (editar) ----------------
-
-    function profile(box) {
-      const s = G.DB.save;
-      s.profile = s.profile || { favs: [], title: '' };
-      const P = s.profile;
-      box.insertAdjacentHTML(
-        'beforeend',
-        `<p class="sub">${
-          G.DB.online
-            ? 'Así te ven los demás jugadores (desde el ranking y la lista de amigos).'
-            : 'Tu perfil se publica cuando juegas con una cuenta online.'
-        }</p>
-        <h3>Tus 3 Pokémon favoritos</h3>`
-      );
-      const favs = document.createElement('div');
-      favs.className = 'fav-slots';
-      for (let i = 0; i < 3; i++) {
-        const f = P.favs[i];
-        const slot = document.createElement('div');
-        slot.className = 'fav-slot';
-        if (f && G.DEX_BY[f.dex]) {
-          slot.appendChild(G.UI.spriteCanvas(f.dex, 120, 100, { scale: 2, lively: true, shiny: !!f.shiny }));
-          slot.insertAdjacentHTML(
-            'beforeend',
-            `<b>${f.shiny ? G.Icons.html('shiny', 12) + ' ' : ''}${esc(G.DEX_BY[f.dex].name)}</b>`
-          );
-        } else slot.innerHTML = '<span>Elegir</span>';
-        slot.onclick = () => pickFav(i);
-        favs.appendChild(slot);
-      }
-      box.appendChild(favs);
-
-      const titles = G.Progress.titles();
-      box.insertAdjacentHTML('beforeend', `<h3 style="margin-top:14px">Título</h3>`);
-      const sel = document.createElement('select');
-      sel.className = 'field';
-      sel.style.maxWidth = '320px';
-      sel.innerHTML =
-        `<option value="">(sin título)</option>` +
-        titles.map((t) => `<option ${t === P.title ? 'selected' : ''}>${esc(t)}</option>`).join('');
-      sel.onchange = () => {
-        P.title = sel.value;
-        save();
-      };
-      box.appendChild(sel);
-      if (!titles.length)
-        box.insertAdjacentHTML('beforeend', '<p class="note">Consigue logros para desbloquear títulos.</p>');
-
-      const prev = document.createElement('button');
-      prev.className = 'btn gold';
-      prev.style.marginTop = '16px';
-      prev.textContent = 'Ver mi perfil público';
-      prev.onclick = () => G.ProfileUI.showData(G.Social.profileData());
-      box.appendChild(prev);
+    function MissionsTab() {
+      const entries = missionEntries(),
+        section = (title, kind, weekly) =>
+          html`<${Heading} title=${title} line=${'Refreshes in ' + untilText(kind)} />
+            <div class="goals-rows" style=${{ gap: px(LAYOUT.mission.rowGap) }}>
+              ${entries
+                .filter((entry) => entry.weekly === weekly)
+                .map((entry) => html`<${MissionRow} key=${entry.key} entry=${entry} />`)}
+            </div>`;
+      return html`${section('Daily', 'd', false)}
+        <div style=${{ height: px(LAYOUT.sectionGap) }}></div>
+        ${section('Weekly', 'w', true)}`;
     }
 
-    function pickFav(i) {
-      const s = G.DB.save;
-      const box = $('goals-body');
-      box.innerHTML = `<div class="row between"><h3>Elige el favorito ${i + 1}</h3>
-        <button class="btn small ghost" id="fav-back">Volver</button></div>
-        <input class="field" id="fav-q" placeholder="Buscar por nombre" style="max-width:320px;margin:6px 0 10px">
-        <div class="grid" id="fav-grid"></div>`;
-      $('fav-back').onclick = () => {
-        tab = 'profile';
-        render();
-      };
-      const fill = (q) => {
-        const g = $('fav-grid');
-        g.innerHTML = '';
-        const mons = Object.keys(s.owned)
-          .map(Number)
-          .filter((d) => G.DEX_BY[d] && (!q || G.DEX_BY[d].name.toLowerCase().includes(q)));
-        for (const d of mons.slice(0, 120)) {
-          for (const shiny of G.DB.ownsShiny(d) ? [false, true] : [false]) {
-            const c = document.createElement('div');
-            c.className = 'cell';
-            c.appendChild(G.UI.spriteCanvas(d, 92, 80, { scale: 2, shiny }));
-            c.insertAdjacentHTML(
-              'beforeend',
-              `<b>${shiny ? G.Icons.html('shiny', 12) + ' ' : ''}${esc(G.DEX_BY[d].name)}</b>`
-            );
-            c.onclick = () => {
-              s.profile.favs = (s.profile.favs || []).slice();
-              s.profile.favs[i] = { dex: d, shiny };
-              s.profile.favs = s.profile.favs.filter(Boolean).slice(0, 3);
-              save();
-              tab = 'profile';
-              render();
-            };
-            g.appendChild(c);
+    // ---------------- achievements ----------------
+    const earned = (achievement) => !!(G.DB.save.ach && G.DB.save.ach[achievement.id]);
+    const inCategory = (key) => G.AchDefs.LIST.filter((achievement) => achievement.cat === key);
+    function stepCategory(direction) {
+      const keys = G.AchDefs.CATS.map(([key]) => key),
+        index = (keys.indexOf(category) + direction + keys.length) % keys.length;
+      category = keys[index];
+      G.Audio.sfx('click');
+      draw();
+    }
+
+    function AchievementCard({ achievement }) {
+      const id = 'ach:' + achievement.id,
+        got = earned(achievement),
+        value = Math.min(achievement.goal, achievement.value(G.DB.save)),
+        shown = cursor.isShownOn(id);
+      return html`<div
+        class="panel-clean panel-shop-card goals-card"
+        style=${{ width: px(CARD_WIDTH), minHeight: px(LAYOUT.achievement.cardHeight), opacity: got ? 1 : LAYOUT.unearned }}
+        data-achievement=${achievement.id}
+        data-cursor-id=${id}
+        data-cursor-shown=${shown ? '' : undefined}
+        onMouseEnter=${() => cursor.hover(id)}
+        onMouseLeave=${() => cursor.hover(null)}
+      >
+        <span class="goals-medal" style=${{ width: px(LAYOUT.medalSize), height: px(LAYOUT.medalSize) }}>
+          <${IconCanvas} icon=${got ? 'medal' + achievement.tier : 'medalOff'} size=${LAYOUT.medalSize} />
+        </span>
+        <div class="goals-card-text">
+          <span class="goals-name is-teal">${achievement.name}</span>
+          <span class="goals-line">${achievement.desc}</span>
+          ${
+            got
+              ? html`<span class="goals-line is-teal">Unlocked!</span>`
+              : html`<span class="goals-progress">
+                  <${ProgressBar} share=${value / achievement.goal} />
+                  <span class="goals-count">${count(value, achievement.goal)}</span>
+                </span>`
           }
-        }
-      };
-      $('fav-q').oninput = () => fill($('fav-q').value.trim().toLowerCase());
-      fill('');
+          <${Prize} coins=${achievement.reward.coins} />
+        </div>
+        ${shown ? html`<${CursorBar} height=${LAYOUT.achievement.cardHeight} />` : null}
+      </div>`;
     }
 
-    function save() {
-      G.DB.commit();
-      if (G.Social.me) G.Social.publishProfile(true);
-      G.Audio.sfx('confirm');
+    function AchievementsTab() {
+      const all = G.AchDefs.LIST,
+        list = inCategory(category),
+        label = G.AchDefs.CATS.find(([key]) => key === category)[1],
+        shown = cursor.isShownOn('category');
+      return html`<div class="goals-top">
+          <span class="goals-heading-line">${all.filter(earned).length} of ${all.length} achievements</span>
+          <${Cycler}
+            label=${`${label} ${list.filter(earned).length}/${list.length}`}
+            width=${LAYOUT.cyclerWidth}
+            cursor=${shown}
+            onStep=${stepCategory}
+            attrs=${{
+              'data-category': category,
+              'data-cursor-id': 'category',
+              'data-cursor-shown': shown ? '' : undefined,
+              onMouseEnter: () => cursor.hover('category'),
+              onMouseLeave: () => cursor.hover(null),
+            }}
+          />
+        </div>
+        <div class="goals-grid" style=${{ gap: px(LAYOUT.achievement.gap) }}>
+          ${list.map((achievement) => html`<${AchievementCard} key=${achievement.id} achievement=${achievement} />`)}
+        </div>`;
     }
 
-    return { init, open, render };
+    // ---------------- the cursor and the keys ----------------
+    function eligibleItems() {
+      if (!showing) return [];
+      if (tab === 'ach')
+        return ['category', ...inCategory(category).map((achievement) => 'ach:' + achievement.id), 'back'];
+      const pressable = missionEntries().filter((entry) => !missionButton(entry).disabled);
+      return [...pressable.map((entry) => entry.key), 'back'];
+    }
+    const host = document.createElement('div');
+    host.className = 'tabbed-window-host';
+    goalsScreen.appendChild(host);
+    const fitStage = fitToStage(host);
+    const cursor = windowKit.createMenuCursor({
+      host,
+      isOpen: () => G.UI.isOpen('scr-goals'),
+      eligibleItems,
+      home: 'back',
+      press: (id) => {
+        const button = cursor.elementOf(id).querySelector('button');
+        if (button) button.click();
+      },
+      escape: back,
+      keys: { q: () => pickTab(stepTab(TABS, tab, -1)), e: () => pickTab(stepTab(TABS, tab, 1)) },
+    });
+    function onKey(event) {
+      const direction = G.UI.isOpen('scr-goals') && !G.UI.isOpen('scr-ask') ? sidewaysOf(event) : 0;
+      if (direction && cursor.cursorOn() === 'category') {
+        stepCategory(direction);
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      cursor.onKey(event);
+    }
+
+    function pickTab(id) {
+      if (!id || id === tab) return;
+      tab = id;
+      G.Audio.sfx('select');
+      draw(true);
+    }
+
+    // ---------------- drawing, open and close ----------------
+    // version: the draw's count, handed down so the tabs draw again on each draw (they take no other props)
+    function Screen({ version }) {
+      if (!showing) return null;
+      return html`<div class="pm-stage tabbed-window-stage">
+        <${TabbedWindow} cursor=${cursor} title="Missions" tabs=${TABS} open=${tab} onTab=${pickTab} onBack=${back}>
+          <div class="goals-content">${tab === 'ach' ? html`<${AchievementsTab} version=${version} />` : html`<${MissionsTab} version=${version} />`}</div>
+        </${TabbedWindow}>
+      </div>`;
+    }
+    // the version changes on every draw: the signals' Preact hook skips a component whose props did not change
+    let drawCount = 0;
+    /** Draws the screen; newTab: the cursor goes to the tab's first item. */
+    function draw(newTab) {
+      if (newTab) cursor.moveTo(eligibleItems()[0]);
+      preact.render(html`<${Screen} version=${++drawCount} />`, host);
+    }
+
+    function init() {
+      addEventListener('keydown', onKey);
+    }
+    /** Opens on a tab ('missions' or 'ach'), or the last one. */
+    function open(tabId) {
+      if (tabId) tab = tabId;
+      G.Progress.ensure(G.DB.save);
+      G.Progress.checkAch();
+      G.UI.show('scr-goals', true);
+      showing = true;
+      fitStage();
+      draw(true);
+    }
+    /** Back and Esc: the Main Menu. */
+    function back() {
+      if (!showing) return;
+      showing = false;
+      draw();
+      G.Audio.sfx('back');
+      G.MenuUI.open();
+    }
+
+    return { init, open };
   })();
 
   // ======================= PUBLIC PROFILE =======================

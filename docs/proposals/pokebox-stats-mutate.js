@@ -1,6 +1,6 @@
 // Mutation check for pokebox step 4, IVs and natures apply (Node only; not a harness, so tools/check.js does not run it).
 // Usage from the repo root:  node docs/proposals/pokebox-stats-mutate.js
-// Each mutation breaks stats.js, player.js, copies.js or game.js in one deliberate way, writes the copy to a temp folder and runs
+// Each mutation breaks stats.js, player.js or copies.js in one deliberate way, writes the copy to a temp folder and runs
 // docs/proposals/pokebox-stats-harness.js against it (PS_<FILE> env vars). The harness must fail every time; a mutation it misses is
 // a gap. A mutation whose text is not found is STALE (the code moved: update the text here).
 // Not mutated, with the reason: the whole-number nature step (stat x 110 / 100) against a plain float x1.1. No stat from 5 to 800
@@ -8,8 +8,7 @@
 // line in hurt() (it only feeds the dev log). debug.js fighter and ivs (console readouts, feel-tested; setIvNature is mutated).
 const path = require('path');
 const root = path.resolve(__dirname, '../..');
-const SRC = { stats: ['js/core/stats.js', 'PS_STATS'], player: ['js/entities/player.js', 'PS_PLAYER'], copies: ['js/systems/copies.js', 'PS_COPIES'],
-  game: ['js/game.js', 'PS_GAME'] };
+const SRC = { stats: ['js/core/stats.js', 'PS_STATS'], player: ['js/entities/player.js', 'PS_PLAYER'], copies: ['js/systems/copies.js', 'PS_COPIES'] };
 // [name, file key, [[text to find, replacement], ...]]
 const M = [
   ["IV dropped from statValue", "stats", [["(2 * base + iv + Math.floor(ev / 4))", "(2 * base + Math.floor(ev / 4))"]]],
@@ -21,18 +20,16 @@ const M = [
   ["speedToPx ignores the Speed IV and nature", "stats", [["statValue(baseSpe, 50, iv, ev, nature)", "statValue(baseSpe, 50, 0, ev)"]]],
   ["a status move takes the profile", "stats", [["p = cat === 'status' || !prof ? NEUTRAL_PROFILE : prof;", "p = prof || NEUTRAL_PROFILE;"]]],
   ["applyPlayerDefense ignores the profile", "stats", [["    const p = prof || NEUTRAL_PROFILE;\n    const stat =", "    const p = NEUTRAL_PROFILE;\n    const stat ="]]],
-  ["profile ignores the IVs", "stats", [["    return { iv, nat, ev };", "    return { iv: [0, 0, 0, 0, 0, 0], nat, ev };"]]],
-  ["constructor HP ignores the IV", "player", [["G.Stats.hpForLevel(this.baseHpStat, 1, this.statIv(0), this.statEv(0))", "G.Stats.hpForLevel(this.baseHpStat, 1, 0, this.statEv(0))"]]],
-  ["maxHpAt ignores the IV", "player", [["G.Stats.hpForLevel(this.baseHpStat, level, this.statIv(0), this.statEv(0))", "G.Stats.hpForLevel(this.baseHpStat, level, 0, this.statEv(0))"]]],
-  ["constructor movement ignores the profile", "player", [["G.Stats.speedToPx(mon.stats[5], this.statIv(5), this.statNat(5), this.statEv(5))", "G.Stats.speedToPx(mon.stats[5], 0, 1, this.statEv(5))"]]],
+  ["profile ignores the IVs", "stats", [["    return {\n      iv,\n", "    return {\n      iv: [0, 0, 0, 0, 0, 0],\n"]]],
+  ["constructor HP ignores the IV", "player", [["this.statProf, 0), 1, this.statIv(0), this.statEv(0))", "this.statProf, 0), 1, 0, this.statEv(0))"]]],
+  ["maxHpAt ignores the IV", "player", [["level,\n      this.statIv(0),\n      this.statEv(0)\n", "level,\n      0,\n      this.statEv(0)\n"]]],
+  ["constructor movement ignores the profile", "player", [["G.Stats.speedToPx(this.raisedBaseStat(5), this.statIv(5), this.statNat(5), this.statEv(5))", "G.Stats.speedToPx(this.raisedBaseStat(5), 0, 1, this.statEv(5))"]]],
   ["moveFactor ignores the profile", "player", [["this.runDmgMul(),\n      this.statProf\n", "this.runDmgMul()\n"]]],
   ["hurt ignores the profile", "player", [["this.level, defMul, this.statProf, stab, scale) * mul;", "this.level, defMul, null, stab, scale) * mul;"]]],
   ["the Player drops its profile", "player", [["this.statProf = statProf || G.Stats.NEUTRAL_PROFILE;", "this.statProf = G.Stats.NEUTRAL_PROFILE;"]]],
   ["profileOf ignores the uid", "copies", [["c = typeof id === 'string' && save ? get(save, id) : null;", "c = null;"]]],
   ["profileOf ignores a species mismatch", "copies", [["G.Stats.profile(c && (dex == null || c.speciesID === dex) ? c : null)", "G.Stats.profile(c)"]]],
   ["setIvNature changes a copy on an unknown nature", "copies", [["      if (!n) return { error: 'nature' };\n", ""]]],
-  ["buildFighter ignores the uid", "game", [["new G.Player(mon, perks, shiny, G.Copies.profileOf(save, uid, mon.dex))", "new G.Player(mon, perks, shiny)"]]],
-  ["the roster loop drops the uid", "game", [["G.DB.ownsShiny(t.dex), t.uid);", "G.DB.ownsShiny(t.dex));"]]],
 ];
 
 require('../../tools/mutate-runner.js')({

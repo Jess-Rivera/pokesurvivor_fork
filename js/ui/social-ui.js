@@ -1,4 +1,4 @@
-/* ============ social-ui.js — nickname, friends, room and invitations ============ */
+/* ============ social-ui.js: nickname, friends, room and invitations ============ */
 (() => {
   const $ = G.UI.$;
   const esc = (s) =>
@@ -9,14 +9,14 @@
     if (G.DB.online) return true;
     G.UI.toast(
       G.DB.guest
-        ? 'Crea una cuenta para jugar con amigos y salir en el ranking.'
-        : 'Esto necesita la versión online del juego (con la nube).',
+        ? 'Create an account to play with friends and appear on the leaderboard.'
+        : 'This needs the online version of the game (with the cloud).',
       3200
     );
     return false;
   }
 
-  // ======================= APODO =======================
+  // ======================= NICKNAME =======================
 
   G.NickUI = (() => {
     let then = null,
@@ -79,7 +79,7 @@
     });
   }
 
-  // ======================= AMIGOS =======================
+  // ======================= FRIENDS =======================
 
   G.FriendsUI = (() => {
     function init() {
@@ -198,7 +198,7 @@
     return { init, open, render };
   })();
 
-  // ======================= SALA =======================
+  // ======================= ROOM =======================
 
   G.LobbyUI = (() => {
     let membersKey = '';
@@ -357,7 +357,7 @@
     return { init, open, close, render };
   })();
 
-  // ======================= INVITACIONES =======================
+  // ======================= INVITATIONS =======================
 
   G.InvitePop = (() => {
     let cur = null;

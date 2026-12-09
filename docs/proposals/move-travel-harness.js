@@ -83,12 +83,20 @@ const counter = (v = 0.5) => { const f = () => { f.calls++; return v; }; f.calls
 const between = (t, a, b) => t != null && t >= a - 1e-9 && t <= b + 1e-9;
 const firstHit = (tape, e, id) => { const h = hitsOf(tape, id).find(x => x.enemyId === e.id); return h ? h.t : null; };
 const hitCount = (tape, e, id) => hitsOf(tape, id).filter(x => x.enemyId === e.id).length;
-/** n applyHit calls of a real move (an id, or a spec such as an emitted child) on fresh enemies with a seeded rng; returns the fraction where got(e) is true. */
-function rate(id, got, N = 10000, s = 21) {
-  const rng = seeded(s), o = mkP([[]]); let k = 0;
-  for (let i = 0; i < N; i++) { const e = mkE(30, 0); G.MoveEffects.applyHit({ id: 1, spec: typeof id === 'string' ? REAL[id] : id, cast: { owner: o, slot: null, target: null }, x: 0, y: 0, leg: 0 }, e, 0, rng); if (got(e)) k++; }
-  return k / N;
+/** One applyHit of a real move (an id, or a spec such as an emitted child) on a fresh enemy, every roll returning v; returns got(e). */
+function hitWith(id, got, v) {
+  const o = mkP([[]]), e = mkE(30, 0);
+  G.MoveEffects.applyHit({ id: 1, spec: typeof id === 'string' ? REAL[id] : id, cast: { owner: o, slot: null, target: null }, x: 0, y: 0, leg: 0 }, e, 0, () => v);
+  return got(e);
 }
+/** The rider of type t on the move, steered (issue #213): its chance p is the data's own percent / 100; a roll just under p lands
+ *  it, a roll at p does not. ok is true when both hold. */
+function riderAt(id, t, got) {
+  const spec = typeof id === 'string' ? REAL[id] : id, fx = (spec.payload || []).find(f => f.t === t && f.chance != null);
+  const p = fx ? fx.chance / 100 : NaN, lo = hitWith(id, got, p - 1e-9), hi = hitWith(id, got, p);
+  return { p, lo, hi, ok: p > 0 && p < 1 && lo === true && hi === false };
+}
+const riderMsg = (what, r) => what + ' lands on a roll just under its chance ' + r.p + ', not at it (under ' + r.lo + ', at ' + r.hi + '; expected true, false)';
 const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', BB = 'bubble-beam', AS = 'aura-sphere';
 
 // 1. aimTrack (MOVE-INTENT flamethrower): turn at most 1.4 x dt toward the tracked enemy, sticky, re-picked, reach-limited
@@ -134,16 +142,15 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
   { const o = mkP([[FT]]), A = mkE(130, 0); let B; const log = {};
     run(o, [A], 0.5, { each: k => { const c = inst1(FT); if (k === 1) { A.x = 0; A.y = REACH + 15; B = mkE(0, -130); enemies.push(B); } if (c) log[k] = c; } });
     ok(log[3] && log[3].track === B && log[3].heading < 0, 'the cast target walks out of reach (175 > 160): the cone drops it and re-picks the enemy in reach'); }
-  console.log('1 aimTrack: clamped at 1.4 rad/s, holds with nothing in reach, sticky, re-picks whenever lost, reach-limited, rides the owner'); }
+}
 
 // 2. Flamethrower: riders and commitment unchanged
-{ const p = rate(FT, e => St.list(e).some(s => s.k === 'burn'));
-  ok(Math.abs(p - 0.1) <= 0.01, 'burn on about 10% of hits (' + p.toFixed(3) + ')');
+{ const r = riderAt(FT, 'ailment', e => St.list(e).some(s => s.k === 'burn'));
+  ok(r.ok, riderMsg('burn', r));
   ok(REAL[FT].rehit === 0.2 && REAL[FT].hitPolicy === 'interval', 'rehit 0.2, interval');
   const o = mkP([[FT]]); run(o, [mkE(150, 0)], 0.5);
   const c = Sim.commits(o).map(m => m.part + ':' + m.type).sort().join(',');
-  ok(c === 'cooldown:freeze,movement:slowed', 'the 4b commitment (slowed plus freeze) is live while the cone swings (' + c + ')');
-  console.log('2 Flamethrower: burn ' + p.toFixed(3) + ', rehit 0.2, commitment unchanged'); }
+  ok(c === 'cooldown:freeze,movement:slowed', 'the 4b commitment (slowed plus freeze) is live while the cone swings (' + c + ')'); }
 
 // 3. Rock Slide: location pick, 0.4 s delay, 0.2 s live window, oncePerInstance, flinch 30%
 { for (const dt of DTS) {     // cast frame t = dt; first live step 0.4 s later (D28); live for ceil(0.2 / dt) steps
@@ -163,9 +170,9 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
     ok(hitCount(tape, E, RS) === want, 'an enemy ' + (x - 200).toFixed(1) + ' px from the point at the landing: ' + want + ' hit');
   }
   { const proto = Enemy.prototype.applyFlinch; let n = 0; Enemy.prototype.applyFlinch = function () { n++; return true; };
-    const p = rate(RS, () => { const v = n; n = 0; return v > 0; });
+    const r = riderAt(RS, 'flinch', () => { const v = n; n = 0; return v > 0; });
     Enemy.prototype.applyFlinch = proto;
-    ok(Math.abs(p - 0.3) <= 0.01, 'flinch rolls on about 30% of hits (' + p.toFixed(3) + ')'); }
+    ok(r.ok, riderMsg('flinch', r)); }
   { const o = mkP([[RS]]), E = mkE(430, 0), r = counter(); let at = null, calls = null, slotT = null;
     const tape = run(o, [E], 1.5, { rng: r, each: (k, t) => {
       if (k === 60) E.x = 400;
@@ -179,24 +186,22 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
       const i = inst1(RS), t = es[k];
       ok(i && i.cast.target === t && i.x === t.x && i.y === t.y, 'rng ' + v + ' picks candidate ' + k + ' of 4 by id (enemy ' + t.id + '), never the one past range');
     } }
-  { const es = [[60, 0], [0, 90], [-120, 0], [0, -200]].map(([x, y]) => mkE(x, y)), cnt = () => {
-      const c = new Map(), seen = new Set(), o = mkP([[RS]], { cdMul: 0.001 });
-      run(o, es, 150, { rng: seeded(9), each: () => { for (const i of ofMove(RS)) if (!seen.has(i.id)) { seen.add(i.id); c.set(i.cast.target.id, (c.get(i.cast.target.id) || 0) + 1); } } });
-      return es.map(e => c.get(e.id) || 0); };
-    const a = cnt(), b = cnt(), N = a.reduce((s, v) => s + v, 0);
-    ok(N > 2500 && a.every(v => Math.abs(v / N - 0.25) <= 0.03), 'the pick is uniform over 4 candidates (' + a + ' of ' + N + ')');
-    ok(a.join() === b.join(), 'and deterministic for a fixed seed'); }
+  { const es = [[60, 0], [0, 90], [-120, 0], [0, -200]].map(([x, y]) => mkE(x, y));     // uniform: candidate k owns the rolls [k / 4, (k + 1) / 4)
+    const pick = v => { const o = mkP([[RS]]); run(o, es, 1 / 60, { rng: () => v }); const i = inst1(RS); return i ? es.indexOf(i.cast.target) : null; };
+    for (const k of [1, 2, 3]) {
+      const under = pick(k / 4 - 1e-9), at = pick(k / 4);
+      ok(under === k - 1 && at === k, 'the pick is uniform: a roll just under ' + k + '/4 picks candidate ' + (k - 1) + ', a roll at it picks ' + k + ' (got ' + under + ', ' + at + ')');
+    } }
   { const o = mkP([[RS]]), E = mkE(200, 0); const tape = run(o, [E], 0.9, { each: k => { if (k === 5) o.dead = true; } });
     ok(hitCount(tape, E, RS) === 1, 'a faint during the wait does not cancel the boulder (its endOn has no ownerDeath, D28: only what would end it anyway)'); }
-  console.log('3 Rock Slide: hit at 0.4 s, live 0.2 s, point fixed, 70 px circle, flinch 30%, seeded uniform pick inside range, no roll while waiting'); }
+}
 
 // 4. locationPick caster (synthetic): the point is the owner's position at the cast
 { syn('syn-loc-caster', { cd: 5, space: { shape: 'radial', radArc: TAU, radRadius: 30, count: 1 }, delivery: { anchor: 'world', targeting: 'location', locationPick: 'caster', motion: 'falls', range: 420, endOn: [{ time: 0.5 }] } });
   const o = mkP([['syn-loc-caster']], { x: 50, y: -20 }), r = counter(); const at = new Set();
   run(o, [mkE(200, 0)], 0.4, { rng: r, each: () => { const i = inst1('syn-loc-caster'); if (i) at.add(i.x + ',' + i.y); o.x += 3; } });
   ok(at.size === 1 && at.has('50,-20') && r.calls === 0, 'the point is the owner position at the cast, it stays while the owner walks, no rng (' + [...at] + ')');
-  const o2 = mkP([['syn-loc-caster']]); ok(castsOf(run(o2, [mkE(500, 0)], 0.3), 'syn-loc-caster').length === 0, 'it still waits for a live enemy within range (R9)');
-  console.log('4 locationPick caster: owner position, fixed, no roll'); }
+  const o2 = mkP([['syn-loc-caster']]); ok(castsOf(run(o2, [mkE(500, 0)], 0.3), 'syn-loc-caster').length === 0, 'it still waits for a live enemy within range (R9)'); }
 
 // 5. delay in general (synthetic): no motion, aging, collision or endOn while waiting; time counts from activation
 { const SHOT = { cd: 5, space: { shape: 'radial', radRadius: 6, count: 1, pierce: Infinity } };
@@ -219,7 +224,7 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
   syn('syn-delay-persist', { persistent: true, space: { shape: 'radial', radArc: TAU, radRadius: 40, count: 1 }, delivery: { anchor: 'caster', targeting: 'none', motion: 'static', delay: 0.5, endOn: [{ time: 1 }] } });
   { const o = mkP([['syn-delay-persist'], []]); const tape = run(o, [mkE(20, 0)], 0.3, { each: k => { if (k === 5) o.act = 1; } });
     ok(ends(tape, 'notActive').length === 1 && hitsOf(tape).length === 0, 'a persistent group still waiting ends notActive when its slot leaves the active group'); }
-  console.log('5 delay: whole waiting steps, then live as if just cast; faint (when listed) and notActive still end it'); }
+}
 
 // 6. Psychic (validation 2.5 scenario 5, D18, D21, D23): wedge 0.5 rad x 70 px, 80 px/s, grows 1.5 rad/s to 2.0, steers 2.5 rad/s
 { const a50 = 50 * Math.PI / 180;
@@ -255,9 +260,9 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
     ok(log[4].s === B && log[4].h > log[3].h, 'D-PSY: the cast target dies, the wedge re-picks the nearest (B) and turns toward it');
     let turned = 0; for (let k = 12; log[k]; k++) if (log[k].h !== log[11].h) turned++;
     ok(turned === 0, 'that one dies too: no second re-pick, it flies straight although C lives in range (' + turned + ' frames turned)'); }
-  const p = rate(PS, e => S.list(e).some(s => s.stat === 'spd' && s.stage === -1));
-  ok(Math.abs(p - 0.1) <= 0.01, 'Sp. Def -1 on about 10% of hits (' + p.toFixed(3) + ')');
-  console.log('6 Psychic: ahead hit at 0.5 s, side enemies left behind, widened-only hit at 1.048 s, radArc 2.0 at 1.0 s, 2.5 rad/s steer, one re-pick, Sp. Def ' + p.toFixed(3)); }
+  const r = riderAt(PS, 'stat', e => S.list(e).some(s => s.stat === 'spd' && s.stage === -1));
+  ok(r.ok, riderMsg('Sp. Def -1', r));
+}
 
 // 7. Bubble Beam (slice 6, Jess 2026-10-31): a still emitter at the caster fires 7 bubbles one after another, one every 0.075 s from
 //    activation (D29), all on the aim line (spread 0). Each bubble sits at 330 age along and 10 sin(2 pi 1.5 age) across its heading
@@ -277,9 +282,9 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
   { const E = mkE(60, 0), tape = run(mkP([[BB]]), [E], 0.8);
     ok(hitCount(tape, E, BB) === 7 && ends(tape, 'pierce').length === 7, 'all 7 bubbles land on a close enemy (lateral <= 10 < 17 at 60 px; the last leaves at 0.45 s), each spent on contact');
     ok(new Set(hitsOf(tape, BB).map(h => h.instId)).size === 7, 'each bubble hits once'); }
-  const p = rate(REAL[BB].payload[0].move, e => S.list(e).some(s => s.stat === 'spe' && s.stage === -1));     // the rider rides each bubble
-  ok(Math.abs(p - 0.1) <= 0.01, 'Speed -1 on about 10% of hits (' + p.toFixed(3) + ')');
-  console.log('7 Bubble Beam: 7 bubbles 0.075 s apart on one line, exact 10 px / 1.5 Hz wave at both dts, pierce 0, Speed ' + p.toFixed(3)); }
+  const r = riderAt(REAL[BB].payload[0].move, 'stat', e => S.list(e).some(s => s.stat === 'spe' && s.stage === -1));     // the rider rides each bubble
+  ok(r.ok, riderMsg('Speed -1', r));
+}
 
 // 7b. path.loop (slice 6, D38; Fairy Wind): the base point travels straight at moveSpeed (heading never turned by the loop) and the loop is
 //     centred on it: the shot sits at base + radius x sin(w age) along and -radius x cos(w age) across, w = 2 pi frequency, exact at every dt.
@@ -314,7 +319,7 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
       return JSON.stringify(tape.map(({ instId, parentId, ...r }) => r)); };
     ok(f() === f(), 'dt ' + dtName(dt) + ': Fairy Wind, same inputs, same tape');
   }
-  console.log('7b loop: Fairy Wind exact 70 px / 0.6667 Hz loops centred on a 90 px/s drift at both dts, spawns at the top of its loop, true velocity, composes with oscillate'); }
+}
 
 // 8. Aura Sphere: 6 shots 2 pi / 6 apart, heading += 1.5 dt per step (D23), reach about 2 x (120 / 1.5) x sin(1.5) = 159.6 px
 { for (const dt of DTS) {
@@ -326,10 +331,9 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
     ok(first === 6 && bad === 0, 'dt ' + dtName(dt) + ': six shots start at aim + i 2 pi / 6 and turn exactly 1.5 x dt per step (' + first + ', ' + bad + ')');
     ok(far >= 155 && far <= 162, 'dt ' + dtName(dt) + ': measured reach ' + far.toFixed(1) + ' px (about 160 expected)');
     ok(ends(tape, 'time').length === 6, 'dt ' + dtName(dt) + ': all six end by time 2');
-    console.log('   Aura Sphere reach at dt ' + dtName(dt) + ': ' + far.toFixed(2) + ' px');
   }
   ok(REAL[AS].accuracy == null && REAL[AS].basePower === 80, 'accuracy null folds to basePower 80, never a miss');
-  console.log('8 Aura Sphere: six-way fan, curve 1.5 rad/s, reach about 160 px'); }
+}
 
 // 9. Confusion: homing capped at 3 rad/s (D23), pierce 0, confusion 10%
 { const o = mkP([[CF]]), A = mkE(0, 100), hs = [];
@@ -338,9 +342,9 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
   ok(over === 0 && exact === 8, 'the homing turn is exactly 3 x dt per step toward a target behind, never more (' + over + ', ' + exact + ')');
   { const A2 = mkE(100, 0), B2 = mkE(160, 0), tape = run(mkP([[CF]]), [A2, B2], 0.8);
     ok(hitCount(tape, A2, CF) === 1 && hitCount(tape, B2, CF) === 0 && ends(tape, 'pierce').length === 1, 'pierce 0: the first enemy ends it, the one behind is untouched'); }
-  const p = rate(CF, e => !!e.stCnf);
-  ok(Math.abs(p - 0.1) <= 0.01, 'confusion on about 10% of hits (' + p.toFixed(3) + ')');
-  console.log('9 Confusion: 3 rad/s homing, pierce 0, confusion ' + p.toFixed(3)); }
+  const r = riderAt(CF, 'ailment', e => !!e.stCnf);
+  ok(r.ok, riderMsg('confusion', r));
+}
 
 // 10. determinism: the five moves plus Flamethrower, same seed and tape twice, at both dts
 { for (const dt of DTS) {
@@ -348,7 +352,7 @@ const FT = 'flamethrower', RS = 'rock-slide', PS = 'psychic', CF = 'confusion', 
       return JSON.stringify(tape.map(({ instId, parentId, ...r }) => r)); };     // serials run on across runs; slice 6 made Bubble Beam an emitter, whose move:emit carries parentId
     ok(f() === f(), 'dt ' + dtName(dt) + ': same inputs, same tape');
   }
-  console.log('10 determinism: same tape twice at 1/60 and 1/30'); }
+}
 
 console.log(fail ? 'move-travel harness: ' + fail + ' FAILED of ' + n : 'move-travel harness: ' + n + '/' + n + ' checks passed');
 process.exit(fail ? 1 : 0);

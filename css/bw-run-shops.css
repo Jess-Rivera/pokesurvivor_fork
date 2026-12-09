@@ -1,0 +1,131 @@
+/* The run shops (#228): the Move Trainer, the TR Shop and the forget popup (js/ui/run-shop-kit.js, js/ui/shop-ui.js),
+   on the 1920 x 1080 stage. Every piece sits where the kit places it. Colours: the tokens only. */
+.run-shop-host {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  --pm-scale: 1;
+}
+.run-shop-stage {
+  color: var(--color-grey-white);
+}
+.run-shop-window,
+.run-shop-popup,
+.run-shop-row,
+.run-shop-card,
+.run-shop-button,
+.run-shop-slots,
+.run-shop-slot,
+.run-shop-move-card,
+.run-shop-title,
+.run-shop-line,
+.run-shop-silver,
+.run-shop-coin,
+.run-shop-divider,
+.run-shop-status,
+.run-shop-face,
+.run-shop-name,
+.run-shop-chips,
+.run-shop-key,
+.run-shop-card-title,
+.run-shop-card-text {
+  position: absolute;
+}
+.run-shop-title,
+.run-shop-line,
+.run-shop-card-title,
+.run-shop-card-text {
+  font-family: 'HudModule', sans-serif;
+  font-synthesis: none;
+}
+.run-shop-title {
+  color: var(--color-grey-white);
+  line-height: 28px;
+}
+.run-shop-line,
+.run-shop-card-title {
+  color: var(--color-teal-base);
+}
+.run-shop-line,
+.run-shop-card-text {
+  font-size: 12px;
+  line-height: 16px;
+}
+.run-shop-card-title {
+  font-size: 14px;
+  line-height: 18px;
+}
+.run-shop-card-text {
+  color: var(--color-grey-white);
+}
+.run-shop-divider {
+  height: 1px;
+  background: var(--color-grey-slate);
+}
+.run-shop-coin {
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.run-shop-silver {
+  color: var(--color-grey-white);
+}
+.run-shop-row,
+.run-shop-card,
+.run-shop-slot {
+  cursor: pointer;
+}
+.run-shop-card.is-empty,
+.run-shop-slot.is-fixed {
+  cursor: default;
+}
+.run-shop-row-body {
+  position: absolute;
+  inset: 0;
+}
+/* a dimmed row dims all but its status icon, which stays whole so it reads */
+.run-shop-row.is-dimmed .run-shop-row-body,
+.run-shop-card.is-dimmed {
+  opacity: 0.45;
+}
+.run-shop-row .pm-box {
+  position: absolute;
+}
+.run-shop-face {
+  height: 44px;
+}
+/* the selected shimmer (portrait.css ::before) is absolute: the face must hold it, or it escapes the round clip */
+.run-shop-face .portrait-round {
+  position: relative;
+}
+.run-shop-name {
+  color: var(--color-grey-white);
+}
+.run-shop-chips {
+  display: flex;
+}
+.run-shop-status {
+  image-rendering: pixelated;
+}
+.run-shop-price {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-grey-white);
+}
+.run-shop-card-picture .well img {
+  image-rendering: pixelated; /* the size and place come from TypeWell (js/ui/run-shop-kit.js) */
+}
+.run-shop-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 10; /* over the cards' wells, which stack on their own */
+  background: var(--color-grey-ink);
+}
+.run-shop-popup {
+  z-index: 11;
+}
+.run-shop-slot .hud-well,
+.run-shop-slot .hud-well-badge {
+  position: absolute;
+}

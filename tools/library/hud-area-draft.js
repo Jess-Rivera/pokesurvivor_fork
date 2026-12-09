@@ -405,7 +405,7 @@ function areaSection() {
         dark bands above and below (today 36 px, flush with both). The type glyph inside the well’s 2 px ring; the
         family badge (7 x 7 art at 2 px, 14 px) in the well’s bottom right corner, clear of the bottom band (today it
         hangs 2 px past) (square: today’s #2b3454, no Unified tone yet; glyph
-        ${nameButton('color.yellow.base')}); the cast flash, white at ${AREA.castFlash * 100}% fading over 180 ms
+        ${nameButton('color.baseYellow.base')}); the cast flash, white at ${AREA.castFlash * 100}% fading over 180 ms
         (shown at its peak)</dd>
       <dt>Active slot</dt><dd>The slot the keys use now stays as it is; the other three are dimmed to
         ${AREA.inactiveBrightness * 100}% brightness, darkened rather than see-through so the map never shows through
@@ -422,11 +422,17 @@ function areaSection() {
         band and centred on the slots (moved from today’s 18 px left of centre), one stack gap up. The text in
         ${nameButton('font.michroma')} ${AREA.prompt.textSize} (the game talking, Jess 2026-11-20; today HudText 30); the
         draining bar is ${nameButton('bar.timer')}</dd>
+      <dt>Two types</dt><dd>The portrait’s stroke splits for a two-type Pokemon: the first type’s base on the left
+        half, the second’s on the right, as the roster circles (Jess 2026-12-05, decision
+        2026-12-05-218-bottom-panel-joins-the-slice)</dd>
+      <dt>Chip bands</dt><dd>Each band keeps its place with both lines reserved, so the good band and the prompt never
+        move as effects come and go (Jess 2026-12-05, the same decision)</dd>
       <dt>Run timer</dt><dd>${nameButton('font.boldPixels')} ${AREA.timer.size} (the Fonts page’s row), dim at
         ${AREA.timer.opacity * 100}%, centred under the slots ${AREA.timer.y} px up, as today</dd>
       <dt>Not shown</dt><dd>Motion the game plays: the Lv rattle on a level-up, Silver’s pop on a gain, the flash
         fading</dd>
-      <dt>Board copy</dt><dd>Every value lives in tools/library/hud-area-draft.js; changing one changes only the board</dd>
+      <dt>Game</dt><dd>Built at #218 (js/ui/hud-player-panel.js LAYOUT); every value here is a board copy, so changing
+        one changes only the board</dd>
     </dl></section>`;
 }
 const AREA_TABS = [

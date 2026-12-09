@@ -1,9 +1,13 @@
 /* ============ portrait.js: the round portrait (G.Lib.Portrait; #155 155c-5) ============
  * The library's portrait:
  *   portrait.round  RoundPortrait: a face in a circle with a stroke in a rim colour, dimmed when fainted; with a ring
- *                   (the EXP ring) it sits inside a band that fills clockwise from the top
+ *                   (the EXP ring) it sits inside a band that fills clockwise from the top; a second rim colour splits
+ *                   the stroke, the first on the left half and the second on the right (a two-type Pokemon, the run
+ *                   HUD roster; decision 2026-12-05-218-run-hud-slice-start)
  *                   states (#167): selected (yellow.base and a sliding shimmer), cursor (the same stroke, no
  *                   shimmer), sale (picked for sale: red.dark and a dark shimmer)
+ *                   stateOutside (the pause roster, #233): selected and cursor draw their yellow as a ring of the
+ *                   stroke's width outside the rim, no gap, so the rim (split too) keeps its type colours
  *                   silhouette (a species not owned; a flag of its own, so it holds under any state, selected
  *                   included): no picture, the screen draws its shape as a child, since a portrait's own background is
  *                   solid
@@ -26,7 +30,7 @@ G.Lib.Portrait = (() => {
 
   /** The exhausted mark (#139 8c part 3, decision 2026-11-29-139-8c-opening-rulings D8): a down arrow, lower left. */
   const ExhaustedMark = () =>
-    html`<span class="portrait-exhausted" title="Exhausted">
+    html`<span class="portrait-exhausted" data-tip="Exhausted">
       <svg viewBox="0 0 10 10"><path d="M5 9.5 L9.5 4.5 H6.5 V0.5 H3.5 V4.5 H0.5 Z" /></svg>
     </span>`;
 
@@ -36,6 +40,7 @@ G.Lib.Portrait = (() => {
       size,
       stroke,
       rim,
+      rimRight,
       src,
       dex,
       onError,
@@ -44,6 +49,7 @@ G.Lib.Portrait = (() => {
       silhouette,
       exhausted,
       state,
+      stateOutside,
       className,
       style,
       attrs,
@@ -53,7 +59,17 @@ G.Lib.Portrait = (() => {
     if (size) faceStyle.width = faceStyle.height = size + 'px';
     if (stroke != null) faceStyle['--portrait-stroke'] = stroke + 'px';
     if (rim) faceStyle['--portrait-rim'] = rim;
-    const classes = ['portrait-round', fainted && 'is-fainted', silhouette && 'is-silhouette', state && 'is-' + state];
+    // a state's own stroke colour and a silhouette's body win over the split, unless the state sits outside the rim
+    const splitRim = !!rimRight && (!state || !!stateOutside) && !silhouette;
+    if (splitRim) faceStyle['--portrait-rim-right'] = rimRight;
+    const classes = [
+      'portrait-round',
+      fainted && 'is-fainted',
+      silhouette && 'is-silhouette',
+      state && 'is-' + state,
+      state && stateOutside && 'is-state-outside',
+      splitRim && 'is-split-rim',
+    ];
     return html`<div class=${[...classes, className].filter(Boolean).join(' ')} style=${faceStyle} ...${attrs || {}}>
       ${src ? html`<img src=${src} data-dex=${dex} alt="" onError=${onError} loading=${lazy ? 'lazy' : null} />` : null}
       ${children} ${exhausted ? html`<${ExhaustedMark} />` : null}
@@ -62,12 +78,13 @@ G.Lib.Portrait = (() => {
 
   /**
    * portrait.round. size: px across (none: the screen's CSS sizes it); stroke: px; rim: the stroke's colour (the
-   * outline by default); src, dex, onError, lazy: the picture; fainted: dimmed; silhouette: a species not owned (above);
+   * outline by default); rimRight: a second colour for the stroke's right half (a two-type Pokemon; none: one colour,
+   * and a state or a silhouette ignores it); src, dex, onError, lazy: the picture; fainted: dimmed; silhouette: a species not owned (above);
    * exhausted: the down arrow at the face's lower left (the screen asks G.Friendship.isExhausted);
-   * state: one of the states above, or none. ring: { fraction (0 to 1), fill,
-   * track } draws the band around the face (size is then the whole, ring included); ringClass and faceClass add the
-   * ring's and the face's classes, className the outer one's. style places it; attrs adds attributes; children are
-   * drawn on top (a selection cursor).
+   * state: one of the states above, or none; stateOutside: its yellow as a ring outside the rim. ring: { fraction
+   * (0 to 1), fill, track } draws the band around the face (size is then the whole, ring included); ringClass and
+   * faceClass add the ring's and the face's classes, className the outer one's. style places it; attrs adds
+   * attributes; children are drawn on top (a selection cursor).
    */
   function RoundPortrait(props) {
     const { ring, size, className, style, attrs, ringClass, faceClass, ...face } = props;

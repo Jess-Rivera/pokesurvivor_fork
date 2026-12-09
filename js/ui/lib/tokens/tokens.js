@@ -73,15 +73,16 @@ G.Tokens = (() => {
         ['frame', '#212121', 'Panel frame'],
         ['checker', 'color.grey.raised', 'The checker of the HP bar body'],
         ['slate', 'color.grey.slate', 'Dividers, empty slots'],
-        ['trackShade', '#464646', 'Empty track (dark bar)'],
-        ['trackLight', '#7f7f7f', 'Empty track (light bar)'],
+        // the tracks and the Lv yellow fold to Unified (#218, decision 2026-11-18-155-unified-palette)
+        ['trackShade', 'color.grey.slate', 'Empty track (dark bar)'],
+        ['trackLight', 'color.grey.mid', 'Empty track (light bar)'],
         ['typeBodyDark', '#292929', 'The move slot grid, dark squares (from the B2 type checker)'],
         ['typeBodyLight', '#393939', 'The move slot grid, light lines (from the B2 type checker)'],
         ['expFill', 'color.blue.base', 'EXP bar fill'],
         ['expShade', '#00799a', 'EXP bar shade'],
-        ['lvFill', '#f3b200', 'Lv and gold fill'],
-        ['lvShade', '#9a6110', 'Lv and gold shade'],
-        ['lvDark', '#6d5000', 'The Lv yellow at 45%: the run item box corner shade'],
+        ['lvFill', 'color.type.electric.base', 'Lv and gold fill'],
+        ['lvShade', 'color.type.electric.dark', 'Lv and gold shade'],
+        ['lvDark', 'color.type.electric.dark', 'The Lv dark: the run item box corner shade'],
         ['cursor', 'color.yellow.base', 'Title yellow: the selection cursor'],
         ['trackEdge', '#313131', 'The roster HP track frame'],
         ['paperEdge', '#848484', 'The run item icon patch edge'],
@@ -93,12 +94,12 @@ G.Tokens = (() => {
       id: 'hp',
       title: 'HP bands',
       job: 'Life meters by how much HP is left: high over half, middle from a fifth to half, low under a fifth',
-      source: 'HUD-STYLE "Life meters"; js/ui/hud-kit.js HP_COLOURS',
+      source: 'HUD-STYLE "Life meters"; js/ui/hud-kit.js HP_COLOURS; Unified since #218 (high green, middle Electric)',
       colours: [
-        ['high.fill', '#00fb49', 'HP over half, fill'],
-        ['high.shade', '#008a28', 'HP over half, shade'],
-        ['middle.fill', '#f3b200', 'HP from a fifth to half, fill'],
-        ['middle.shade', '#9a6110', 'HP from a fifth to half, shade'],
+        ['high.fill', 'color.green.base', 'HP over half, fill'],
+        ['high.shade', 'color.green.dark', 'HP over half, shade'],
+        ['middle.fill', 'color.type.electric.base', 'HP from a fifth to half, fill'],
+        ['middle.shade', 'color.type.electric.dark', 'HP from a fifth to half, shade'],
         ['low.fill', 'color.red.base', 'HP under a fifth, fill'],
         ['low.shade', 'color.red.dark', 'HP under a fifth, shade'],
       ],
@@ -134,6 +135,91 @@ G.Tokens = (() => {
         ],
         ['pocketItems.base', '#C86890', 'The Team Items Pocket and the Items Bag (the Items pocket colours)'],
         ['pocketItems.dark', '#82445E', 'The Team Items Pocket and the Items Bag (the Items pocket colours), shade'],
+        // the board's color.pocketBerries (tools/library/colours-canon.js), first on the run HUD's berry pocket (#218)
+        ['pocketBerries.light', '#6EC188', 'The Berry Pocket (the Berries pocket colours), highlight'],
+        ['pocketBerries.base', '#20A048', 'The Berry Pocket (the Berries pocket colours)'],
+        ['pocketBerries.dark', '#15682F', 'The Berry Pocket (the Berries pocket colours), shade'],
+      ],
+    },
+    // the status chips on the canon type ramps (decision 2026-11-18-155-status-chip-colours; the board's
+    // STATUS_TYPE_SWATCHES): fill the type's base, shade its dark. First on chip.status (the run HUD roster, #218)
+    {
+      id: 'statusParalysis',
+      title: 'Paralysis status',
+      job: 'The PAR chip: the Electric ramp (from Generation VIII the paralysis icon matches the Electric type icon)',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.electric.base', 'Paralysis, fill'],
+        ['shade', 'color.type.electric.dark', 'Paralysis, shade'],
+      ],
+    },
+    {
+      id: 'statusFreeze',
+      title: 'Freeze status',
+      job: 'The FRZ chip: the Ice ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.ice.base', 'Freeze, fill'],
+        ['shade', 'color.type.ice.dark', 'Freeze, shade'],
+      ],
+    },
+    {
+      id: 'statusBurn',
+      title: 'Burn status',
+      job: 'The BRN chip: the Fire ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.fire.base', 'Burn, fill'],
+        ['shade', 'color.type.fire.dark', 'Burn, shade'],
+      ],
+    },
+    {
+      id: 'statusPoison',
+      title: 'Poison status',
+      job: 'The PSN chip: the Poison ramp',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['fill', 'color.type.poison.base', 'Poison, fill'],
+        ['shade', 'color.type.poison.dark', 'Poison, shade'],
+      ],
+    },
+    {
+      id: 'statusToxic',
+      title: 'Bad poison status',
+      job: "The bad PSN chip: darker than poison (from Generation V bad poison's flag is darker)",
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES: the shade is the ramp rule, 55% of the fill',
+      colours: [
+        ['fill', 'color.type.poison.dark', 'Bad poison, fill'],
+        ['shade', '#341749', 'Bad poison, shade'],
+      ],
+    },
+    // the hollow minor chips: one colour each for the rim and the text (the board's STATUS_TYPE_SWATCHES)
+    {
+      id: 'statusMinor',
+      title: 'Minor statuses',
+      job: 'The hollow CNF, DZE, DRW and TRP chips: the rim and the text, on a grey.ink body (character panel only)',
+      source: 'tools/library/colours-canon.js STATUS_TYPE_SWATCHES',
+      colours: [
+        ['confusion', 'color.yellow.base', 'Confusion: the birds are yellow'],
+        ['daze', 'color.blue.base', 'Daze: the question mark is blue'],
+        ['drowsy', 'color.type.psychic.base', 'Drowsy: the nearest canon to the old pink'],
+        ['trap', 'color.type.normal.light', 'Trap: Wrap and Bind are Normal moves'],
+      ],
+    },
+    // the team's timed effect chips at their Fold Map landings (REG green, LAN Fighting, PIN Electric light; decision
+    // 2026-11-19-155-chips-one-capsule-status-1px-type-two-scales)
+    {
+      id: 'effect',
+      title: 'Effect chips',
+      job: 'The REG, LAN and PIN chips of the good band',
+      source: 'tools/library/colours-pages.js FOLD_TO (effectRegen, effectCrit, effectDrop)',
+      colours: [
+        ['regen.fill', 'color.green.light', 'REG, fill'],
+        ['regen.shade', 'color.green.dark', 'REG, shade'],
+        ['crit.fill', 'color.type.fighting.light', 'LAN, fill'],
+        ['crit.shade', 'color.type.fighting.dark', 'LAN, shade'],
+        ['drop.fill', 'color.type.electric.light', 'PIN, fill'],
+        ['drop.shade', 'color.type.electric.dark', 'PIN, shade'],
       ],
     },
     {
@@ -223,17 +309,19 @@ G.Tokens = (() => {
     ),
   });
 
-  // The two damaging move categories' ramps (the board's canon colours, tools/library/colours-canon.js): the Gym and
-  // Shop wayfinders and the Upgrade popup's starting move cards (#97).
+  // The move categories' ramps (the board's canon colours, tools/library/colours-canon.js): Physical and Special for the
+  // Gym and Shop wayfinders and the Upgrade popup's starting move cards (#97); Status for the pause menu's Trash pocket
+  // (#233, the board's color.attackStatus).
   const ATTACK_COLOURS = {
     physical: ['#F29173', '#EB5628', '#99381A'],
     special: ['#7D94CD', '#375AB2', '#243B74'],
+    status: ['#AEAEAE', '#828282', '#555555'], // the pause menu's Trash pocket (#233)
   };
   COLOUR_PALETTES.push({
     id: 'attack',
     title: 'Move category colours',
-    job: 'Physical and Special: the wayfinders, the starting move cards',
-    source: 'tools/library/colours-canon.js, Physical and Special',
+    job: 'Physical and Special: the wayfinders, the starting move cards. Status: the pause menu Trash pocket',
+    source: 'tools/library/colours-canon.js, Physical, Special and Status',
     colours: Object.entries(ATTACK_COLOURS).flatMap(([category, tones]) =>
       ['light', 'base', 'dark'].map((tone, index) => [category + '.' + tone, tones[index], category + ', ' + tone])
     ),
@@ -241,7 +329,7 @@ G.Tokens = (() => {
 
   // ---------- fonts (HUD-STYLE "Fonts"): the face, its file, the sizes it is crisp at, and its job ----------
   // faceRules: the @font-face settings beyond the file, as the game's CSS declares them (the board declares each face
-  // from here; smoke-ui-library checks the game's CSS loads the same file under the same family).
+  // from here).
   const FONTS = [
     {
       name: 'font.hudText',
@@ -333,7 +421,12 @@ G.Tokens = (() => {
       job: 'A dragged item; the sound panel',
       usedBy: '.shop-carry-ghost, .pm-carry-ghost, .sound-panel',
     },
-    { name: 'layer.toast', value: 60, job: 'Toasts; the support screen', usedBy: '.toast, #scr-support' },
+    {
+      name: 'layer.toast',
+      value: 60,
+      job: 'Toasts',
+      usedBy: '.toast-layer (the toast stack and the anchored toasts)',
+    },
     { name: 'layer.ask', value: 62, job: 'The shared ask dialog (G.UI.ask)', usedBy: '#scr-ask' },
     { name: 'layer.legal', value: 65, job: 'The legal screen', usedBy: '#scr-legal' },
     { name: 'layer.layoutEditor', value: 66, job: 'The touch layout editor', usedBy: '#scr-layout' },
@@ -343,8 +436,8 @@ G.Tokens = (() => {
     {
       name: 'layer.rotate',
       value: 200,
-      job: 'Rotate-your-phone; the old team sheet detail',
-      usedBy: '#rotate, .sh-detail',
+      job: 'Rotate-your-phone',
+      usedBy: '#rotate',
     },
     {
       name: 'layer.tooltip',

@@ -4,7 +4,7 @@
 // fields migrates in with the starters and keeps its own data; unlock is once-only; the loadout is cleaned (locked, unknown, duplicate,
 // second Stone and over-slot-count entries dropped, order kept); sanitize strips non-team ids; the Inventory's equip rules (#149d:
 // lowest empty slot, unequip, swap, one Stone). The live pickup flow, run start and the
-// Inventory window are NOT covered here (browser: tools/smoke-ui.js).
+// Inventory window are NOT covered here (browser: tools/smokes/inventory/).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = (p, tweak) => vm.runInThisContext(tweak ? tweak(fs.readFileSync(R + '/' + p, 'utf8')) : fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });
@@ -30,7 +30,6 @@ if (T) {
   if (Object.keys(s.teamItems).length !== 2) bad('new save should hold exactly the 2 starters, got ' + Object.keys(s.teamItems));
   if (!Array.isArray(s.teamLoadout) || s.teamLoadout.length) bad('new save loadout should be empty');
   if (!s.regionBest || typeof s.regionBest !== 'object' || Object.keys(s.regionBest).length) bad('new save should have an empty regionBest (#91-2)');
-  console.log('1 new save: starters Lucky Egg + Amulet Coin, empty loadout');
 }
 
 // 2. old save migrates in
@@ -46,7 +45,6 @@ if (T) {
   if (T.migrate(kept, 'Kept').regionBest[1].gyms !== 2) bad('migrate must keep an existing regionBest (#91-2)');
   const again = T.migrate(JSON.parse(JSON.stringify(m)), 'Old');
   if (JSON.stringify(Object.keys(again.teamItems).sort()) !== JSON.stringify(Object.keys(m.teamItems).sort())) bad('migrate is not idempotent');
-  console.log('2 old save: starters granted, existing data kept, idempotent');
 }
 
 // 3. unlock
@@ -58,7 +56,6 @@ if (T) {
   if (I.unlock(s, 'nope')) bad('unknown id must not unlock');
   if (!I.unlocked(s, 'redo') || I.unlocked(s, 'firestone')) bad('unlocked() wrong');
   const bare = {}; if (!I.unlock(bare, 'redo') || !bare.teamItems.redo) bad('unlock should create teamItems on a bare save');
-  console.log('3 unlock: once only, team tier only');
 }
 
 // 4. cleanLoadout
@@ -84,7 +81,6 @@ if (T) {
   if (JSON.stringify(s.teamLoadout) !== '["redo"]') bad('slot 3 item must go with 2 slots, trailing empty trimmed: ' + JSON.stringify(s.teamLoadout));
   s = mk([null, null, 'redo'], 4); I.cleanLoadout(s);
   if (JSON.stringify(s.teamLoadout) !== '[null,null,"redo"]') bad('leading empties must stay: ' + JSON.stringify(s.teamLoadout));
-  console.log('4 loadout: order and empty slots kept, slot cap, one Stone, no dupes / unknown / locked');
 }
 
 // 5. sanitize
@@ -93,7 +89,6 @@ if (T) {
   T.sanitize(s);
   if (s.teamItems.leftovers || s.teamItems.fake) bad('sanitize kept a non-team id');
   if (JSON.stringify(s.teamLoadout) !== '["luckyegg"]') bad('sanitize loadout wrong: ' + s.teamLoadout);
-  console.log('5 sanitize: non-team ids stripped, loadout cleaned');
 }
 
 // 6. the Main Menu Inventory's equip rules (#149d, Jess 2026-11-17): Equip fills the lowest empty bought slot; Unequip keeps
@@ -128,7 +123,6 @@ if (T) {
   if (!r.ok || r.slot !== 1 || r.replaced !== stones[0] || stonesIn(s) !== 1) bad('Equip of a second Stone must take the first one\'s slot: ' + JSON.stringify(s.teamLoadout));
   s = mk([plain[0], stones[0], plain[1], plain[2]], 4); r = I.swapTeamItem(s, stones[1], 0);
   if (!r.ok || r.slot !== 1 || r.replaced !== stones[0] || s.teamLoadout[0] !== plain[0] || stonesIn(s) !== 1) bad('Swap of a second Stone must take the first one\'s slot, not the chosen one: ' + JSON.stringify(s.teamLoadout));
-  console.log('6 equip rules: lowest empty slot, full refuses, unequip keeps places, swap, one Stone');
 }
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASS');

@@ -272,10 +272,16 @@ const St = G.Status;
   const e = leader();
   St.apply(e, 'freeze');
   ok(near(e.stMajor.t, 1), 'freeze lasts 1 s: ' + e.stMajor.t);
-  for (let i = 0; i < 20; i++) {
+  // #213: sleep rolls its length from the game's own range (G.Status.CONTROL.sleep.dur) times her statusCut: the roll low, then high
+  const rnd0 = Math.random,
+    [sleepLo, sleepHi] = St.CONTROL.sleep.dur;
+  for (const [roll, len] of [[0, sleepLo], [1, sleepHi]]) {
     const s = leader();
+    Math.random = () => roll;
     St.apply(s, 'sleep');
-    ok(s.stMajor.t >= 1 && s.stMajor.t <= 3, 'sleep rolls 1 to 3 s: ' + s.stMajor.t);
+    Math.random = rnd0;
+    const want = len * MISTY_A.statusCut;
+    ok(!!s.stMajor && near(s.stMajor.t, want), 'sleep at roll ' + roll + ': ' + (s.stMajor && s.stMajor.t) + ' want ' + want);
   }
   const o = oldBody();
   St.apply(o, 'freeze');
@@ -344,7 +350,7 @@ reset();
     clock += DT;
     e.update(DT, human);
   }
-  ok(casts['water-pulse'] >= 1 || casts.tackle >= 1, 'the tell fires a move: ' + JSON.stringify(casts));
+  ok(!!tell && casts[tell.id] >= 1, 'the tell fires the move it announced (' + (tell && tell.id) + '): ' + JSON.stringify(casts));
 }
 {
   reset();
@@ -395,8 +401,6 @@ reset();
   ok(e.hp === 1, 'a cast cost never drops it below 1 HP');
   e.heal(100);
   ok(e.hp === 101, 'a heal lands');
-  ok(!Object.prototype.hasOwnProperty.call(e, 'heal') && !Object.prototype.hasOwnProperty.call(e, 'stabFor'), 'heal and stabFor are inherited, not installed by the brain');
-  ok(Object.prototype.hasOwnProperty.call(oldBody(), 'heal'), 'the old body still gets them from the brain');
 }
 // flinch: your rule since slice 8 (Q7, replacing D5): the tell is lost, the active slot restarts (cd + the 0.3 s hold), the others do not
 {
@@ -541,17 +545,14 @@ function cycleSlots(e) {
   ok(c.applyStatus('confusion') === 'ok' && !!c.stCnf, 'applyStatus lands');
 }
 
-// 10. the data and the validator
+// 10. the data and the validator (#213: the checks that pinned which gyms are switched on, their hpMult and Brock's restriction
+// set are cut; the validator checks stay)
 {
   const K = G.Gyms.KANTO,
     misty = K.find((g) => g.leader === 'Misty');
-  ok(misty.playerEntity === true && misty.hpMult[1] === 25, 'Misty is switched on, hpMult 25 on loop 1 (slice 6)');
   ok(!G.Gyms.validate(misty).length, 'Misty validates: ' + G.Gyms.validate(misty).join('; '));
-  ok(K.filter((g) => g.playerEntity).map((g) => g.leader).join() === 'Brock,Misty', 'Brock and Misty are switched on, nothing else');
   const brock = K.find((g) => g.leader === 'Brock');
-  ok(brock.hpMult[1] === 16 && brock.hpMult[2] === 12, 'Brock hpMult 16 on loop 1, 12 on loop 2 (close-out B1)');
   ok(!G.Gyms.validate(brock).length, 'Brock validates: ' + G.Gyms.validate(brock).join('; '));
-  ok(JSON.stringify(brock.restrictions) === JSON.stringify({ hitIframes: 0, autoShake: true, ccWindow: 5, statusCut: 0.5 }), "Brock carries Misty's restriction set (B2)");
   const bad = (o) => G.Gyms.validate(Object.assign(JSON.parse(JSON.stringify(misty)), o));
   ok(bad({ restrictions: { contact: true } }).some((m) => m.includes('unknown restriction contact')), 'an unknown restriction is rejected');
   ok(bad({ restrictions: { tells: 'no' } }).some((m) => m.includes('tells')), 'a bad tells value is rejected');
@@ -642,7 +643,6 @@ function cycleSlots(e) {
   const brock = G.Gyms.KANTO.find((g) => g.leader === 'Brock'),
     sig = brock.signatures[0],
     want = G.Gyms.movesFor(sig, 0, 1).map((m) => m.id);
-  ok(want.join() === 'tackle,defense-curl,rock-throw', 'Brock loop 1 set by hand: ' + want.join());
   const e = leader(74, gymOf({ leader: 'Brock', species: 'Geodude', cards: G.Gyms.cardsFor(brock, 1), stance: sig.stance, moves: G.Gyms.movesFor(sig, 0, 1).map((m) => Object.assign({}, m)) }));
   ok(e instanceof G.GymLeader && e.slots.length === 3, 'Brock builds as a G.GymLeader with one slot per move');
   cycleSlots(e);

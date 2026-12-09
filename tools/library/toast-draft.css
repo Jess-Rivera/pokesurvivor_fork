@@ -1,0 +1,229 @@
+/* tools/library/toast-draft.css: the Toast page (toast-draft.js). Board only. The frame is panel.clean's (.lib-clean,
+   clean-draft.css). The stack's motion follows Base UI's toast example: each toast reads --toast-index,
+   --toast-offset-y, --toast-height and the viewport's --toast-frontmost-height, which the board sets the way Base UI's
+   Root does. */
+.lib-toast-content {
+  position: relative;
+  z-index: 1; /* above panel.clean's body (its ::before) */
+  display: flex;
+  align-items: flex-start;
+  transition: opacity var(--toast-fade-ms, 250ms);
+}
+.lib-toast-words {
+  flex: 1;
+  min-width: 0;
+}
+.lib-toast-close {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.lib-toast-close .lib-tip-icon {
+  width: 12px;
+  height: 12px;
+}
+.lib-toast-static {
+  box-sizing: border-box;
+}
+.lib-toast-anchor-sample {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Live: the controls ---------- */
+.lib-toast-fires {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.lib-toast-fire {
+  padding: 4px 12px;
+  border: 1px solid var(--lib-line);
+  border-radius: 4px;
+  background: var(--lib-panel);
+  color: var(--lib-text);
+  cursor: pointer;
+}
+.lib-toast-fire:hover {
+  border-color: var(--lib-accent);
+}
+.lib-toast-readout {
+  min-height: 4.4em;
+  white-space: pre-line;
+}
+.lib-toast-cards {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+/* button.glitch is absolutely placed on the shop boards; here the cards, the anchored sample's card and a toast's
+   action sit in the flow */
+.lib-toast-cards .lib-shop-button,
+.lib-toast-anchor-sample .lib-shop-button,
+.lib-toast-content .lib-shop-button {
+  position: relative;
+}
+/* the action: centred on the words, clear of the close X (its bar is a 6 px shadow to the right) */
+.lib-toast-content [data-toast-action] {
+  flex: none;
+  align-self: center;
+  margin-right: 6px;
+  line-height: 0;
+}
+.lib-toast-content [data-toast-action] .lib-shop-button {
+  cursor: pointer;
+}
+
+/* ---------- Live: the stack (Base UI's Viewport and Root) ---------- */
+.lib-toast-viewport {
+  position: absolute;
+  z-index: 20;
+  width: min(var(--toast-width), calc(100% - 2 * var(--toast-edge)));
+  height: 0; /* the toasts hang off it, so no empty area takes the pointer */
+  outline: none;
+}
+.lib-toast-viewport[data-place^='bottom'] {
+  bottom: var(--toast-edge);
+}
+.lib-toast-viewport[data-place^='top'] {
+  top: var(--toast-edge);
+}
+.lib-toast-viewport[data-place$='center'] {
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+.lib-toast-viewport[data-place$='right'] {
+  right: var(--toast-edge);
+}
+.lib-toast-viewport[data-place$='left'] {
+  left: var(--toast-edge);
+}
+.lib-toast {
+  --toast-scale: max(0, 1 - var(--toast-index) * var(--toast-scale-step));
+  --toast-clamped: var(--toast-frontmost-height, var(--toast-height));
+  position: absolute;
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  height: var(--toast-clamped);
+  z-index: calc(1000 - var(--toast-index));
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition:
+    transform var(--toast-move-ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--toast-move-ms),
+    height 150ms;
+}
+.lib-toast:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+/* a bridge over the gap, so the pointer moving between spread toasts keeps the stack spread */
+.lib-toast::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--toast-gap) + 1px);
+}
+.lib-toast[data-limited] {
+  opacity: 0;
+}
+.lib-toast.is-updated {
+  animation: lib-toast-pulse 300ms ease-out;
+}
+@keyframes lib-toast-pulse {
+  50% {
+    filter: brightness(1.6);
+  }
+}
+.lib-toast-content[data-behind] {
+  opacity: 0;
+}
+.lib-toast-content[data-expanded] {
+  opacity: 1;
+}
+
+/* bottom: the stack grows up; an older toast is scaled from its bottom, then lifted so its top peeks out */
+.lib-toast-viewport[data-place^='bottom'] .lib-toast {
+  bottom: 0;
+  transform-origin: bottom center;
+  transform: translateY(
+      calc(-1 * var(--toast-index) * var(--toast-peek) - (1 - var(--toast-scale)) * var(--toast-clamped))
+    )
+    scale(var(--toast-scale));
+}
+.lib-toast-viewport[data-place^='bottom'] .lib-toast::after {
+  top: 100%;
+}
+.lib-toast-viewport[data-place^='bottom'] .lib-toast[data-expanded] {
+  height: var(--toast-height);
+  transform: translateY(calc(-1 * var(--toast-offset-y) - var(--toast-index) * var(--toast-gap)));
+}
+.lib-toast-viewport[data-place^='bottom'] .lib-toast[data-starting-style],
+.lib-toast-viewport[data-place^='bottom'] .lib-toast[data-ending-style] {
+  transform: translateY(150%);
+}
+/* top: the same, mirrored */
+.lib-toast-viewport[data-place^='top'] .lib-toast {
+  top: 0;
+  transform-origin: top center;
+  transform: translateY(calc(var(--toast-index) * var(--toast-peek) + (1 - var(--toast-scale)) * var(--toast-clamped)))
+    scale(var(--toast-scale));
+}
+.lib-toast-viewport[data-place^='top'] .lib-toast::after {
+  bottom: 100%;
+}
+.lib-toast-viewport[data-place^='top'] .lib-toast[data-expanded] {
+  height: var(--toast-height);
+  transform: translateY(calc(var(--toast-offset-y) + var(--toast-index) * var(--toast-gap)));
+}
+.lib-toast-viewport[data-place^='top'] .lib-toast[data-starting-style],
+.lib-toast-viewport[data-place^='top'] .lib-toast[data-ending-style] {
+  transform: translateY(-150%);
+}
+/* closing: it fades as it slides out (no swipe, Jess 2026-12-04) */
+.lib-toast[data-ending-style] {
+  opacity: 0;
+}
+
+/* ---------- Live: anchored toasts (Base UI's Positioner), placed by placeTooltip ---------- */
+.lib-toast-anchored-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.lib-toast-anchored {
+  position: absolute;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: var(--toast-width);
+  pointer-events: auto;
+  transition:
+    opacity var(--toast-fade-ms),
+    transform var(--toast-fade-ms);
+}
+.lib-toast-anchored[data-starting-style],
+.lib-toast-anchored[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+.lib-toast-anchored[data-anchor-hidden] {
+  visibility: hidden;
+}
+.lib-toast-anchored.is-updated {
+  animation: lib-toast-pulse 300ms ease-out;
+}

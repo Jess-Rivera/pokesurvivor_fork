@@ -330,13 +330,12 @@ G.ShopBallsPane = (() => {
     return false;
   }
 
-  /** A buy's result: a refusal toast, or the sound, the save (which redraws the Shop) and the toast it earned. */
-  function settle(result, boughtText) {
-    if (!result.ok) {
-      G.Audio.sfx('error');
-      G.UI.toast(REFUSALS[result.error] || REFUSALS.none);
-      return;
-    }
+  /** The pane's element for a cursor id (the button pressed): where a refusal's toast sits (#209). */
+  const elementOfId = (id) => document.querySelector('.shop-balls-pane [data-cursor-id="' + CSS.escape(id) + '"]');
+  /** A buy's result: a refusal toast by the button pressed (its cursor id, pressedId), or the sound, the save (which
+   *  redraws the Shop) and the toast it earned. */
+  function settle(result, boughtText, pressedId) {
+    if (!result.ok) return G.Lib.MenuCursor.refuse(REFUSALS[result.error] || REFUSALS.none, elementOfId(pressedId));
     G.Audio.sfx('confirm');
     G.DB.commit(true);
     G.UI.toast(boughtText(result));
@@ -348,28 +347,34 @@ G.ShopBallsPane = (() => {
     const ball = tierOf(ballId);
     settle(
       G.Catch.buyBalls(G.DB.save, ballId, shiftPress ? SHIFT_BUY_COUNT : 1),
-      (result) => `Bought ${result.bought} ${ball.name}${result.bought > 1 ? 's' : ''}.`
+      (result) => `Bought ${result.bought} ${ball.name}${result.bought > 1 ? 's' : ''}.`,
+      BALL_ID + ballId
     );
   }
 
   function unlock(ballId) {
     const ball = tierOf(ballId);
     if (!ball || !ball.unlockPrice) return;
-    settle(G.Catch.unlockBall(G.DB.save, ballId), () => `${ball.name}s unlocked!`);
+    settle(G.Catch.unlockBall(G.DB.save, ballId), () => `${ball.name}s unlocked!`, BALL_ID + ballId);
   }
 
   function buyBelt() {
     if (!G.Catch.nextBeltPrice()) return;
-    settle(G.Catch.buyBelt(G.DB.save), (result) => `Belt ${result.belts} bought: six more ball slots.`);
+    const beltId = BELT_ID + nextBelt(); // read before the buy, which moves it on
+    settle(G.Catch.buyBelt(G.DB.save), (result) => `Belt ${result.belts} bought: six more ball slots.`, beltId);
   }
 
   /** Sells the ball being held (#137c); the hold ends either way. */
   function sellHeld() {
     const holding = carried.value;
     carried.value = null;
-    if (!holding) return settle({ ok: false, error: 'nothingHeld' });
+    if (!holding) return settle({ ok: false, error: 'nothingHeld' }, null, SELL_ID);
     const ball = tierOf(holding.ball);
-    settle(G.Catch.sellBall(G.DB.save, holding.from), (result) => `Sold a ${ball.name} for ${fmt(result.refund)}.`);
+    settle(
+      G.Catch.sellBall(G.DB.save, holding.from),
+      (result) => `Sold a ${ball.name} for ${fmt(result.refund)}.`,
+      SELL_ID
+    );
   }
 
   /** One belt: the kit's BallBelt with this tab's wells; ring is the pane's cursor.ring ({ at, phase }). */

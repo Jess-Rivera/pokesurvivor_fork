@@ -1,0 +1,40 @@
+/* The level-up screen (#238): design D on the run shops' stage and window (css/bw-run-shops.css), drawn by
+   js/ui/level-up-screen.js. Every piece sits where the screen places it. Colours: the tokens only. */
+.level-up-card,
+.level-up-chip,
+.level-up-badge,
+.level-up-dither {
+  position: absolute;
+}
+.level-up-card {
+  cursor: pointer;
+}
+.level-up-picture {
+  position: relative;
+}
+/* every icon on this screen scales smoothly (Jess 2026-12-08): the stage scales it to an odd size, where pixelated
+   drops whole rows; this undoes the library's pixelated canvas rule for the Vitamin sprites (panel.css) here only */
+.level-up-picture canvas {
+  image-rendering: auto;
+}
+.level-up-dither {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.level-up-dither svg {
+  display: block;
+}
+/* the upgrade badge over the well's top right, an ink outline on its four sides */
+.level-up-badge {
+  z-index: 3;
+  filter: drop-shadow(var(--badge-outline) 0 0 var(--color-grey-ink))
+    drop-shadow(calc(-1 * var(--badge-outline)) 0 0 var(--color-grey-ink))
+    drop-shadow(0 var(--badge-outline) 0 var(--color-grey-ink))
+    drop-shadow(0 calc(-1 * var(--badge-outline)) 0 var(--color-grey-ink));
+}
+/* the moves a card works on, under its description: a note in teal.base, as the ask dialog's note */
+.level-up-note {
+  display: block;
+  margin-top: 8px;
+  color: var(--color-teal-base);
+}

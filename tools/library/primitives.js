@@ -36,7 +36,7 @@ function storyBlock(story) {
       <dt>Used at</dt><dd>${story.places.map(nameButton).join('')}</dd>
     </dl></section>`;
 }
-/** Draws every state of every story into its stage with the real component (G.Lib.Button.SlantedButton, ...). */
+/** Draws every state of every story into its stage with the real component (G.Lib.Button.RoundedButton, ...). */
 function mountStories(stories, pieces) {
   for (const story of stories)
     for (const state of story.states) {

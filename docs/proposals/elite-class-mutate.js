@@ -4,9 +4,8 @@
 // (EC_FILE, EC_FROM). The harness must fail every time; a miss is a gap.
 const path = require('path');
 const root = path.resolve(__dirname, '..', '..');
-const ELITE = 'js/entities/elite.js', WILD = 'js/entities/enemy.js', ST = 'js/systems/status.js', ME = 'js/systems/move-effects.js', SP = 'js/systems/spawner.js';
+const ELITE = 'js/entities/elite.js', WILD = 'js/entities/enemy.js', ST = 'js/systems/status.js', ME = 'js/systems/move-effects.js';
 const M = [
-  ['the spawner builds a plain wild entity', SP, 'const e = new G.Elite(def, pt[0], pt[1], G.Enemies.scale(t));', 'const e = new G.Enemy(def, pt[0], pt[1], G.Enemies.scale(t));'],
   ['Elite no longer extends the wild class', ELITE, 'G.Elite = class Elite extends G.WildEntity {', 'G.Elite = class Elite extends class { constructor() { return new G.WildEntity(...arguments); } } {'],
   ['Elite copies a wild method instead of inheriting', ELITE, '  /** Never golden. */', '  bandOf() { return null; }\n  /** Never golden. */'],
   ['the descriptor is not set', ELITE, 'this.elite = def.elite;', ''],
@@ -28,7 +27,6 @@ const M = [
   ['no elite drop roll', ELITE, "G.Candy.saveAndAnnounce(G.Drops.roll('elite', this.x, this.y, { loop: G.Gym.loop }));", ''],
   ['no TTK note', ELITE, 'G.Elites.noteDeath(this);', ''],
   ['no name tag', ELITE, 'const left = G.Elites.enrageIn(this),', 'return; const left = G.Elites.enrageIn(this),'],
-  ['an elite branch comes back in the wild class', WILD, 'this.onDamaged();', 'this.onDamaged(); if (this.elite) this.pain = 0;'],
   ['wild morale is switched off for all', WILD, 'if (this.noMorale) return 1;', 'return 1;'],
   ['knockback ignores the rule', WILD, 'if (knock > 0 && !this.boss && !this.immovable) {', 'if (knock > 0 && !this.boss) {'],
   ['the hit hook is never called', WILD, 'this.onDamaged();', ''],

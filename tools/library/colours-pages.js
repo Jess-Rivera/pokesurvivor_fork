@@ -60,7 +60,7 @@ function referencePage() {
 const UNIFIED_GROUPS = [
   { title: 'Neutrals', swatches: [GREY_DRAFT] },
   {
-    title: 'Colours',
+    title: 'Base',
     swatches: [UNIFIED_RED, UNIFIED_GREEN, UNIFIED_BLUE, UNIFIED_YELLOW, UNIFIED_PURPLE, UNIFIED_PINK, UNIFIED_TEAL],
   },
   // the 18 canon type ramps (Scarlet/Violet), not counted in the UI total
@@ -105,23 +105,23 @@ function unifiedEntries() {
 }
 const FOLD_TO = {
   // red: one ramp for danger and low HP
-  'rimButtonFocusNegative.base': 'red.base',
-  'rimButtonFocusNegative.dark': 'red.dark',
-  'hudPauseRed.base': 'red.base',
-  'textPause.behind': 'red.base',
+  'rimButtonFocusNegative.base': 'baseRed.base',
+  'rimButtonFocusNegative.dark': 'baseRed.dark',
+  'hudPauseRed.base': 'baseRed.base',
+  'textPause.behind': 'baseRed.base',
   // green: the focus rim's ramp; HP high joins it
-  'rimButtonFocusPositive.light': 'green.light',
-  'rimButtonFocusPositive.dark': 'green.dark',
-  'hpHigh.fill': 'green.base',
-  'hpHigh.shade': 'green.dark',
-  'effectRegen.fill': 'green.light',
-  'effectRegen.shade': 'green.dark',
+  'rimButtonFocusPositive.light': 'baseGreen.light',
+  'rimButtonFocusPositive.dark': 'baseGreen.dark',
+  'hpHigh.fill': 'baseGreen.base',
+  'hpHigh.shade': 'baseGreen.dark',
+  'effectRegen.fill': 'baseGreen.light',
+  'effectRegen.shade': 'baseGreen.dark',
   // blue: EXP, with the canon SpA light and shade; the old teal joins it
-  'hudExp.shade': 'blue.dark',
-  'hudPanel.teal': 'blue.light',
-  'scrollMenu.thumbRim': 'blue.light',
+  'hudExp.shade': 'baseBlue.dark',
+  'hudPanel.teal': 'baseBlue.light',
+  'scrollMenu.thumbRim': 'baseBlue.light',
   // pink
-  'rimBond.light': 'pink.light',
+  'rimBond.light': 'basePink.light',
   // Electric (canon): Lv, HP middle, the bonus yellow
   'hudLevel.fill': 'typeElectric.base',
   'hudLevel.shade': 'typeElectric.dark',
@@ -178,16 +178,16 @@ function foldOf(name, value) {
 }
 // colours outside the kits that the scheme also covers (the old canvas HUD, copies.js) or leaves out
 const FOLD_OUTSIDE = [
-  ['epicRarity', '#c47bff', 'The Epic rarity tier (js/systems/copies.js)', 'purple.base'],
+  ['epicRarity', '#c47bff', 'The Epic rarity tier (js/systems/copies.js)', 'basePurple.base'],
   ['gymGateArrow.base', '#375ab2', 'Gym gate wayfinding arrow fill (hud.js)', 'attackSpecial.base'],
   ['gymGateArrow.dark', '#243b74', 'Gym gate arrow outline', 'attackSpecial.dark'],
   ['gymGateArrow.light', '#7d94cd', 'Gym gate arrow shine', 'attackSpecial.light'],
   ['moveTrainerArrow.base', '#eb5628', 'Move Trainer and TM Mart arrow fill', 'attackPhysical.base'],
   ['moveTrainerArrow.dark', '#99381a', 'Move Trainer arrow outline', 'attackPhysical.dark'],
   ['moveTrainerArrow.light', '#f29173', 'Move Trainer arrow shine', 'attackPhysical.light'],
-  ['rescueArrow.light', '#8fdda5', 'Rescue arrow shine (#135, Proposed)', 'pocketBerries.light'],
-  ['rescueArrow.base', '#3fae5a', 'Rescue arrow fill', 'pocketBerries.base'],
-  ['rescueArrow.dark', '#22703a', 'Rescue arrow outline', 'pocketBerries.dark'],
+  ['rescueArrow.light', '#82c274', 'Rescue arrow shine (#135; the Grass ramp, #244)', 'typeGrass.light'],
+  ['rescueArrow.base', '#3fa129', 'Rescue arrow fill', 'typeGrass.base'],
+  ['rescueArrow.dark', '#29691b', 'Rescue arrow outline', 'typeGrass.dark'],
   ['inkShadow', '#00213a', 'Main Menu v2 ink shadow (bw-menu.css)', null, 'stays out: #127 Main Menu v3.0 redoes it'],
   ['offWhiteTrack', '#f3f3f3', 'HUD-STYLE note: the B2 off-white track', null, 'stays out: a doc note'],
   ['ripGrey', '#c6c6c6', 'HUD-STYLE note: a B2 rip grey', null, 'stays out: a doc note'],

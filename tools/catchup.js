@@ -13,7 +13,7 @@ const PROJECT_NUMBER = '2';
 const PROJECT_OWNER = 'Jess-Rivera';
 const HOOK_LOG_LINES_SHOWN = 10;
 
-// ---- pure helpers (checked by docs/proposals/catchup-harness.js) ----
+// ---- pure helpers ----
 
 // Splits a markdown file into { heading: [lines] } by its "## " headings.
 function parseSections(markdown) {
@@ -212,17 +212,16 @@ function buildReport({ run = defaultRunner, readFile = defaultReadFile, now = ne
   } else out.push(...unavailable('TODO.md Next section', todo.ok ? 'section not found' : todo.reason), '');
   if (issues.ok) {
     const todoNumbers = new Set(issueNumbersIn(nextLines.join('\n')));
-    const extras = openIssues.filter(
-      (issue) =>
-        labelsOf(issue).some((name) => name === 'priority:high' || name === 'ready') && !todoNumbers.has(issue.number)
-    );
-    out.push('Open `priority:high` or `ready` issues not on that list (' + extras.length + '):', '');
+    // Only priority:high issues are listed; `ready` ones are just counted, since the board holds that list.
+    const offTodo = openIssues.filter((issue) => !todoNumbers.has(issue.number));
+    const highPriority = offTodo.filter((issue) => labelsOf(issue).includes('priority:high'));
+    const readyCount = offTodo.filter(
+      (issue) => labelsOf(issue).includes('ready') && !labelsOf(issue).includes('priority:high')
+    ).length;
+    out.push('Open `priority:high` issues not on that list (' + highPriority.length + '):', '');
+    out.push(...(highPriority.length ? highPriority.map((issue) => '- ' + label(issue)) : ['- none']), '');
     out.push(
-      ...(extras.length
-        ? extras.map(
-            (issue) => '- ' + label(issue) + (labelsOf(issue).includes('priority:high') ? ' (priority:high)' : '')
-          )
-        : ['- none']),
+      readyCount + ' more `ready` issues are off TODO (`gh issue list --label ready` or the board lists them).',
       ''
     );
   } else out.push(...unavailable('GitHub issues', ghReason), '');

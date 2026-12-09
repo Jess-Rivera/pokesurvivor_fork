@@ -70,9 +70,9 @@ const FONT_FOLDS = [
   // meta
   {
     place: 'Menu buttons: pause menu, End Run, EV screen',
-    where: 'button.css .pm-button .hud-text',
-    today: ['font.hudText'],
-    size: '30',
+    where: 'button.css .glitch-button (#233, #236: the move slot shape button is gone)',
+    today: ['font.michroma'],
+    size: '18',
     to: 'font.michroma',
     toSize: 'feel test',
     how: 'ruled: menu buttons',
@@ -106,12 +106,12 @@ const FONT_FOLDS = [
   },
   {
     place: 'Toasts',
-    where: 'style.css .toast',
+    where: 'toast.css .toast-title, .toast-description',
     today: ['font.hudModule'],
-    size: '20',
+    size: '16, 14',
     to: 'font.michroma',
-    toSize: '20',
-    how: 'scheme: toasts',
+    toSize: '16, 14',
+    how: 'scheme: toasts (#209)',
   },
   {
     place: 'Dialog title',
@@ -142,8 +142,8 @@ const FONT_FOLDS = [
   },
   {
     place: 'Item tooltips',
-    where: 'hud-overlay.css .hud-tip',
-    today: ['font.game'],
+    where: 'tooltip.css .hud-tip',
+    today: ['font.michroma'],
     size: '20',
     to: 'font.michroma',
     toSize: '20 name, 12 text',
@@ -278,8 +278,8 @@ const FONT_FOLDS = [
   },
   {
     place: 'Move and stat tooltips',
-    where: 'hud-overlay.css .hud-tip',
-    today: ['font.game'],
+    where: 'tooltip.css .hud-tip',
+    today: ['font.michroma'],
     size: '20',
     to: 'font.michroma',
     toSize: '20 name, 12 text',

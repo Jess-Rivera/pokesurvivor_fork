@@ -1,7 +1,7 @@
 /* ============ hud-kit.js: the HUD kit's base (G.HudKit) ============
  * The HTML HUD's shared kit is four files: this one (the library check, palette, the menu stage fit and button row, the
- * selection cursor, portraits; it passes on the UI library's pixel shapes and menu buttons from js/ui/lib/primitives/,
- * #155 155b), then hud-kit-items.js,
+ * selection cursor's corners, portraits; it passes on the UI library's pixel shapes and menu buttons from
+ * js/ui/lib/primitives/ (#155 155b) and the input mode from js/ui/lib/behavior/input.js (#186)), then hud-kit-items.js,
  * hud-kit-hp-bars.js and hud-kit-chips.js, which read only from this one. js/ui/hud-overlay.js joins them into
  * G.HudOverlay.kit; panels and screens read the kit there, never from these files. Split out of hud-overlay.js on
  * 2026-11-14 (structural review F1, docs/AI Outputs/Refactor-F-series/F1 - HUD Kit Split Plan.md); the code is unchanged.
@@ -15,7 +15,8 @@ G.HudKit = (() => {
     pixels = G.Lib && G.Lib.Pixels,
     buttons = G.Lib && G.Lib.Button,
     panels = G.Lib && G.Lib.Panel,
-    portraits = G.Lib && G.Lib.Portrait;
+    portraits = G.Lib && G.Lib.Portrait,
+    input = G.Lib && G.Lib.Input; // the input mode (behavior layer, #186)
   const libraryReady = !!(
     pixels &&
     pixels.ready &&
@@ -24,7 +25,9 @@ G.HudKit = (() => {
     panels &&
     panels.ready &&
     portraits &&
-    portraits.ready
+    portraits.ready &&
+    input &&
+    input.ready
   );
   const ready = !!(preact && preactHooks && htmFactory && preactSignals && libraryReady);
   if (!ready) {
@@ -85,7 +88,7 @@ G.HudKit = (() => {
 
   // ---------- pixel shapes and the menu buttons: the UI library's primitives (js/ui/lib/primitives/, 155b) ----------
   const { PixelShape, letterRows } = pixels;
-  const { moveSlotRow, SLANTED_BUTTON, REST_RIM, FOCUS_RIM, SlantedButton, RoundedButton } = buttons;
+  const { moveSlotRow, REST_RIM, FOCUS_RIM, RoundedButton } = buttons;
   // the move slot's frame and the round portrait (155c-5)
   const { SlantedPanel } = panels,
     { RoundPortrait } = portraits;
@@ -105,10 +108,13 @@ G.HudKit = (() => {
 
   // ---------- a row of menu buttons on the end of run screens (End Run, EV screen) ----------
   /**
-   * focus is the green button's index (a signal, a hover sets it too). keys() moves it with Move_Left / Move_Right (the
-   * hover sound) and presses with either Enter key; it does nothing while the shared ask dialog or Settings is up.
-   * press(index), also what a click calls, checks isOpen(), focuses the button and calls onPress(index).
+   * focus is the green button's index (a signal, a hover sets it too), or NO_FOCUS (-1): no button. keys() moves it with
+   * Move_Left / Move_Right (the hover sound) and presses with either Enter key; it does nothing while the shared ask
+   * dialog or Settings is up. With no focus, Move_Left focuses the first button, Move_Right the last, and Enter only
+   * focuses the first (#236). press(index), also what a click calls, checks isOpen(), focuses the button and calls
+   * onPress(index).
    */
+  const NO_FOCUS = -1;
   function createButtonRow({ count, isOpen, onPress }) {
     const focus = signal(0);
     function press(index) {
@@ -116,17 +122,21 @@ G.HudKit = (() => {
       focus.value = index;
       onPress(index);
     }
+    function moveFocus(next) {
+      if (next !== focus.value) G.Audio.sfx('hover');
+      focus.value = next;
+    }
     function keys() {
       if (!isOpen() || G.UI.isOpen('scr-ask') || G.SettingsUI.isOpen) return;
-      const step = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0);
-      if (step) {
-        const next = Math.max(0, Math.min(count() - 1, focus.value + step));
-        if (next !== focus.value) G.Audio.sfx('hover');
-        focus.value = next;
-      }
-      if (G.Input.tap('enter') || G.Input.tap('numpadenter')) press(focus.value);
+      const step = (G.Input.action('move_right') ? 1 : 0) - (G.Input.action('move_left') ? 1 : 0),
+        last = count() - 1;
+      if (step && focus.value === NO_FOCUS) moveFocus(step > 0 ? last : 0);
+      else if (step) moveFocus(Math.max(0, Math.min(last, focus.value + step)));
+      if (!(G.Input.tap('enter') || G.Input.tap('numpadenter'))) return;
+      if (focus.value === NO_FOCUS) moveFocus(0);
+      else press(focus.value);
     }
-    return { focus, press, keys };
+    return { focus, press, keys, NO_FOCUS };
   }
 
   // ---------- the B2 selection cursor (b2-lower Z2 to AC3): four yellow corner brackets with an outline ----------
@@ -161,32 +171,8 @@ G.HudKit = (() => {
   const CURSOR_CORNERS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
   const Cursor = () => CURSOR_CORNERS.map((corner) => html`<${CursorCorner} key=${corner} corner=${corner} />`);
 
-  // ---------- the input mode: which device moves the selection cursor (Jess, 2026-11-16, #149a) ----------
-  // 'keys' after any key press: the cursor shows on the last item it was on. 'mouse' once the mouse really moves (more
-  // than MOUSE_JITTER_PX from where it was when the keys took over, so a jitter does not count) or clicks: the cursor
-  // shows only on the eligible item under the mouse, or nowhere. One page-wide signal; screens read inputMode.value.
-  const MOUSE_JITTER_PX = 6;
-  const inputMode = signal('keys');
-  let mouseAnchor = null; // where the mouse was first seen since the keys took over
-  addEventListener(
-    'keydown',
-    () => {
-      mouseAnchor = null;
-      if (inputMode.value !== 'keys') inputMode.value = 'keys';
-    },
-    true
-  );
-  addEventListener(
-    'mousemove',
-    (event) => {
-      if (inputMode.value === 'mouse') return;
-      if (!mouseAnchor) mouseAnchor = { x: event.clientX, y: event.clientY };
-      else if (Math.hypot(event.clientX - mouseAnchor.x, event.clientY - mouseAnchor.y) > MOUSE_JITTER_PX)
-        inputMode.value = 'mouse';
-    },
-    true
-  );
-  addEventListener('mousedown', () => (inputMode.value = 'mouse'), true);
+  // ---------- the input mode (#149a): G.Lib.Input (js/ui/lib/behavior/input.js, #186), passed on ----------
+  const { inputMode } = input;
 
   // ---------- portraits (HUD-STYLE "Assets": SpriteCollab Normal face, 40x40) ----------
   const PORTRAIT_PATH = 'assets/pokemon/';
@@ -219,9 +205,7 @@ G.HudKit = (() => {
     PixelShape,
     letterRows,
     moveSlotRow,
-    SLANTED_BUTTON,
     REST_RIM,
-    SlantedButton,
     RoundedButton,
     SlantedPanel,
     RoundPortrait,

@@ -1,139 +1,136 @@
-/* ============ hud-roster-panel.js: the team roster, held items and berry bag, lower left (#63, on the HTML HUD) ============
- * A panel of js/ui/hud-overlay.js (the core and its kit). Layout: the wireframe's lower left
- * (assets/excalidraw/run_screen_mockup.png). Look and numbers: docs/HUD-STYLE.md "Roster rows" and "Berry bag".
+/* ============ hud-roster-panel.js: the team roster, compact circles top left (#63, #218, on the HTML HUD) ============
+ * A panel of js/ui/hud-overlay.js (the core and its kit). Layout: decisions 2026-12-04-126-run-hud-corners-layout and
+ * 2026-12-05-218-run-hud-slice-start; the board's Full Screen Mockups, In Run - Active, "Current". Look and
+ * numbers: docs/HUD-STYLE.md "Roster, berry bag and run items".
  *
- * One row per filled team slot, top to bottom in slot order: the B2 box (b2-lower Y15 to AA16) rimmed in the Pokemon's
- * first type, its portrait in a circle, its name, a benched Pokemon's status chips, and the B2 "HP" bar (b2-lower Y16 to
- * Z16) along the bottom. The held item square sits to the right of each row. The active row wears the selection cursor;
- * the others dim under the swap cooldown. A team of one shows no roster, since the bottom panel already shows it.
- * Above the roster: the berry bag, the kit's tight 2x2 grid, only the purchased slots, no names. Reads the team once per frame, never writes it.
+ * One unit per filled team slot, stacked top to bottom in slot order with no gap for an empty slot (each keeps its
+ * key): portrait.round in a 48 px circle, its stroke the first type's base (a two-type Pokemon's split, the second
+ * type on the right half), the key at its top left, a short HP bar under it, a benched Pokemon's status chip
+ * (chip.status, 40 x 17) over the circle's foot, the swap cooldown as a clock wipe (the face comes back clockwise
+ * from 12 o'clock) and the field ball on the one out now (the open ball it was caught in, at the circle's top right;
+ * Jess 2026-12-06, the pause roster's marker at half its size). No name and no held item: the pause menu shows
+ * both. A team of one shows no roster, since the bottom panel already shows it. The bags are js/ui/hud-bags-panel.js.
+ * Reads the team once per frame, never writes it.
  *
- * Positions are fixed CSS pixels from the screen's bottom left (the wireframe is not 16:9, so the lower panels are placed
- * from the bottom).
+ * Positions are fixed CSS pixels from the screen's top left. layout() tells the DPS panel where the column is.
  */
 G.HudRosterPanel = (() => {
-  const overlay = G.HudOverlay;
-  if (!overlay.ready) return { ready: false };
-  const { html, signal, FAINTED_RIM, typeColours, hpBand } = overlay.kit;
-  const {
-    ItemSquare,
-    ItemGrid,
-    Cursor,
-    Chip,
-    createChipReader,
-    RosterCard,
-    ROSTER_ART_PIXEL,
-    ROSTER_ART_ROWS,
-    rosterFill,
-  } = overlay.kit;
+  const overlay = G.HudOverlay,
+    chips = G.Lib && G.Lib.Chip; // chip.status on a benched circle's foot
+  if (!overlay.ready || !chips || !chips.ready) return { ready: false };
+  const { html, signal, typeColours, hpBand } = overlay.kit;
+  const { createChipReader, RoundPortrait, portraitSource, portraitFallback, FieldBall, caughtBall } = overlay.kit;
+  const { StatusChip } = chips;
 
-  // ---------- sizes and places (HUD-STYLE "Panel sizes at 1080p", roster and berry bag) ----------
-  const ART_PIXEL = ROSTER_ART_PIXEL,
-    // A row: the kit's roster card at 139 art pixels, which holds the portrait, the widest species name in the HUD font
-    // (116 px, measured 2026-11-10) and one status chip side by side.
-    ROW = { artRows: ROSTER_ART_ROWS, artWidth: 139, left: 16, bottom: 42, gap: 4 },
-    CHIP_ROW = { right: 14, top: 12, gap: 6 }, // a benched Pokemon's chips, top right inside the box
-    HELD = { artSize: 24, gap: 8 }, // the held item square, right of the row, centred on it
-    BERRY = { artSize: 20, gapAbove: 12 }; // the kit's tight 2x2 grid: 40 px squares, 20 px apart, no names (#90)
-  const ROW_WIDTH = ROW.artWidth * ART_PIXEL,
-    ROW_HEIGHT = ROW.artRows * ART_PIXEL,
-    ROW_PITCH = ROW_HEIGHT + ROW.gap,
-    HELD_SIZE = HELD.artSize * ART_PIXEL,
-    BERRY_SIZE = BERRY.artSize * ART_PIXEL,
-    BERRY_PITCH = BERRY_SIZE * 1.5; // a square and the half-square gap
-
-  // The swap cooldown shade is clipped to the box's outline (the corners' 45 degree steps, without the bumps).
-  const BOX_CLIP = (() => {
-    const w = ROW_WIDTH,
-      h = ROW_HEIGHT,
-      top = 2 * ART_PIXEL,
-      side = 6 * ART_PIXEL,
-      inset = 4 * ART_PIXEL;
-    return `polygon(${inset}px ${top}px, ${w - inset}px ${top}px, ${w}px ${side}px, ${w}px ${h - side}px, ${w - inset}px ${h - top}px, ${inset}px ${h - top}px, 0 ${h - side}px, 0 ${side}px)`;
-  })();
+  // ---------- sizes and places (the board's COMPACT: run.hud.gymLeader's 48 px circle and its 4 px stroke) ----------
+  const CIRCLE = Object.freeze({ size: 48, stroke: 4, left: 16, top: 24, barGap: 4, stackGap: 10 }),
+    // the HP bar: the HP band's fill over a 2 px shade, in a 1 px outline, the circle's width
+    BAR = Object.freeze({ height: 6, shade: 2, outline: 1 }),
+    KEY_PLACE = Object.freeze({ left: -4, top: -6 }), // the key over the circle's top left
+    CHIP_DROP = 4, // the status chip's bottom this far below the circle's foot
+    SHADE_STEPS = 50; // the swap shade moves in whole 2% steps
+  const UNIT_HEIGHT = CIRCLE.size + CIRCLE.barGap + BAR.height,
+    PITCH = UNIT_HEIGHT + CIRCLE.stackGap; // 68 px from one key's top to the next
+  const HP_COLOURS = {};
+  for (const band of ['high', 'middle', 'low'])
+    HP_COLOURS[band] = {
+      fill: G.Tokens.color('color.hp.' + band + '.fill'),
+      shade: G.Tokens.color('color.hp.' + band + '.shade'),
+    };
+  const BAR_OUTLINE = G.Tokens.color('color.hud.outline'),
+    BAR_TRACK = G.Tokens.color('color.grey.panel');
 
   // ---------- state the page shows (signals) ----------
   const rows = signal([]), // per filled slot, top to bottom: see readRow
-    berries = signal([]), // per purchased slot: { key, icon } or { key } when empty
     showRoster = signal(false),
     visible = signal(false);
 
   // ---------- components ----------
-  function RosterRow({ row, index, count }) {
-    const bottom = ROW.bottom + (count - 1 - index) * ROW_PITCH;
-    return html`<${RosterCard}
-        artWidth=${ROW.artWidth}
-        rim=${row.rim}
-        rimRight=${row.rimRight}
-        fill=${row.fill}
-        band=${row.band}
-        dex=${row.dex}
-        shiny=${row.shiny}
-        name=${row.name}
-        fainted=${row.fainted}
-        exhausted=${row.exhausted}
-        style=${{ left: ROW.left + 'px', bottom: bottom + 'px' }}
-      >
-        ${
-          row.chips.length
-            ? html`<div
-                class="hud-roster-chips"
-                style=${{ right: CHIP_ROW.right + 'px', top: CHIP_ROW.top + 'px', gap: CHIP_ROW.gap + 'px' }}
-              >
-                ${row.chips.map((chip) => html`<${Chip} key=${chip.key} chip=${chip} />`)}
-              </div>`
-            : null
-        }
-        ${
-          row.cooldown > 0
-            ? html`<div class="hud-roster-cooldown" style=${{ clipPath: BOX_CLIP }}>
-                <div style=${{ transform: `scaleX(${row.cooldown})` }}></div>
-              </div>`
-            : null
-        }
-        <span class="hud-text hud-roster-key">${row.keyLabel}</span>
-        ${row.active ? html`<${Cursor} />` : null}
-      </${RosterCard}>
+  /** The short HP bar under a circle: whole pixels of the circle's width, one while alive. */
+  function MiniHpBar({ fraction, band }) {
+    const colours = HP_COLOURS[band],
+      fill = fraction > 0 ? Math.max(1, Math.round(fraction * CIRCLE.size)) : 0,
+      fillTop = BAR.height - BAR.shade;
+    return html`<div
+      class="hud-roster-bar"
+      style=${{
+        top: CIRCLE.size + CIRCLE.barGap + 'px',
+        width: CIRCLE.size + 'px',
+        height: BAR.height + 'px',
+        background: BAR_TRACK,
+        boxShadow: `0 0 0 ${BAR.outline}px ${BAR_OUTLINE}`,
+      }}
+    >
       <div
-        class="hud-roster-held"
         style=${{
-          left: ROW.left + ROW_WIDTH + HELD.gap + 'px',
-          bottom: bottom + (ROW_HEIGHT - HELD_SIZE) / 2 + 'px',
+          width: fill + 'px',
+          height: '100%',
+          background: `linear-gradient(${colours.fill} 0 ${fillTop}px, ${colours.shade} ${fillTop}px)`,
         }}
-      >
-        <${ItemSquare} icon=${row.heldIcon} artSize=${HELD.artSize} />
-      </div>`;
+      ></div>
+    </div>`;
   }
 
-  /** The bottom edge of the berry bag: above the roster, or in the corner when no roster shows. */
-  const berriesBottom = (rowCount) =>
-    rowCount ? ROW.bottom + rowCount * ROW_PITCH - ROW.gap + BERRY.gapAbove : ROW.bottom;
-
-  /** The berry bag: the kit's tight 2x2 grid, only the purchased slots, no names (Jess, 2026-11-11, #90). */
-  function BerryBag() {
-    const list = berries.value;
-    if (!list.length) return null;
+  /** One team slot: the circle with its shade and ring, the HP bar, the chip and the key. */
+  function RosterCircle({ row, index }) {
+    const shadeFrom = Math.round((1 - row.cooldown) * 360);
     return html`<div
-      class="hud-berry-bag"
-      style=${{ left: ROW.left + 'px', bottom: berriesBottom(showRoster.value ? rows.value.length : 0) + 'px' }}
+      class=${'hud-roster-circle' + (row.fainted ? ' is-fainted' : '')}
+      style=${{
+        left: CIRCLE.left + 'px',
+        top: CIRCLE.top + index * PITCH + 'px',
+        width: CIRCLE.size + 'px',
+        height: UNIT_HEIGHT + 'px',
+      }}
     >
-      <${ItemGrid} slots=${list} artSize=${BERRY.artSize} />
+      <div class="hud-roster-face-host" style=${{ width: CIRCLE.size + 'px', height: CIRCLE.size + 'px' }}>
+        <${RoundPortrait}
+          className="hud-roster-face"
+          size=${CIRCLE.size}
+          stroke=${CIRCLE.stroke}
+          rim=${row.rim}
+          rimRight=${row.rimRight}
+          fainted=${row.fainted}
+          exhausted=${row.exhausted}
+          src=${portraitSource(row.dex, row.shiny)}
+          dex=${row.dex}
+          onError=${portraitFallback}
+        />
+        ${
+          row.cooldown > 0
+            ? html`<div
+                class="hud-roster-shade"
+                data-shade=${row.cooldown}
+                style=${{ '--shade-from': shadeFrom + 'deg' }}
+              ></div>`
+            : null
+        }
+        ${row.fieldBall ? html`<${FieldBall} ball=${row.fieldBall} faceSize=${CIRCLE.size} />` : null}
+      </div>
+      <${MiniHpBar} fraction=${row.hpFraction} band=${row.band} />
+      ${
+        row.chips.length
+          ? html`<div class="hud-roster-chip" style=${{ top: CIRCLE.size + CHIP_DROP + 'px' }}>
+              <${StatusChip} key=${row.chips[0].key} chip=${row.chips[0]} />
+            </div>`
+          : null
+      }
+      <span class="hud-text hud-roster-key" style=${{ left: KEY_PLACE.left + 'px', top: KEY_PLACE.top + 'px' }}
+        >${row.keyLabel}</span
+      >
     </div>`;
   }
 
   function RosterPanel() {
-    if (!visible.value) return null;
-    const list = showRoster.value ? rows.value : [];
+    if (!visible.value || !showRoster.value) return null;
     return html`<div class="hud-roster">
-      ${list.map((row, index) => html`<${RosterRow} key=${row.key} row=${row} index=${index} count=${list.length} />`)}
-      <${BerryBag} />
+      ${rows.value.map((row, index) => html`<${RosterCircle} key=${row.key} row=${row} index=${index} />`)}
     </div>`;
   }
 
   // ---------- the per-frame read ----------
   const chipReaders = new Map(); // one per team slot, so each benched Pokemon's timer bars run from their own start
-  let lastRowsKey = '',
-    lastBerriesKey = '';
+  let lastRowsKey = '';
 
   function readRow(member, isActive, swapShade) {
     const slot = member.teamSlot,
@@ -144,32 +141,33 @@ G.HudRosterPanel = (() => {
     const types = (member.mon && member.mon.types) || [],
       type = types[0] || 'normal',
       secondType = !fainted && types[1]; // a two-type rim (#128 catch.window); fainted stays grey
-    const heldDef = member.item && G.Items.BY[member.item];
     return {
       key: 'slot' + slot,
       keyLabel: G.Input.keyLabel('swap_' + (slot + 1)) || String(slot + 1),
       dex: member.dex,
       shiny: !!member.shiny,
-      name: (member.mon && member.mon.name) || '',
-      rim: fainted ? FAINTED_RIM : typeColours(type),
-      rimRight: secondType ? typeColours(secondType) : null,
+      rim: fainted ? null : typeColours(type).base, // fainted: the outline's dark stroke, as the board draws it
+      rimRight: secondType ? typeColours(secondType).base : null,
       rimKey: fainted ? 'fainted' : type + (secondType ? '/' + secondType : ''),
       active: isActive && !fainted,
+      fieldBall: isActive && !fainted ? caughtBall(member.copyUid) : null, // read for the one out now only
       fainted,
       exhausted: G.Friendship.isExhausted(G.DB.save, member.copyUid), // fatigue is fixed for the run (#139 8c part 3)
-      fill: rosterFill(member.hp > 0 ? fraction : 0, fainted, ROW.artWidth),
+      hpFraction: member.hp > 0 && !fainted ? Math.round(fraction * CIRCLE.size) / CIRCLE.size : 0,
       band: hpBand(fraction),
       cooldown: !isActive && !fainted ? swapShade : 0,
       chips: isActive || fainted ? [] : chipRead.chips, // the active Pokemon's chips are on the bottom panel
       chipsKey: isActive || fainted ? '' : chipRead.key,
-      heldIcon: heldDef ? heldDef.icon || member.item : null,
     };
   }
 
   function readRoster() {
     const roster = G.Game.roster || [],
       active = G.Game.player,
-      swapShade = G.Game.swapMax > 0 ? Math.round(G.U.clamp(G.Game.swapCooldown / G.Game.swapMax, 0, 1) * 50) / 50 : 0;
+      swapShade =
+        G.Game.swapMax > 0
+          ? Math.round(G.U.clamp(G.Game.swapCooldown / G.Game.swapMax, 0, 1) * SHADE_STEPS) / SHADE_STEPS
+          : 0;
     const next = roster
       .slice()
       .sort((first, second) => first.teamSlot - second.teamSlot)
@@ -184,11 +182,11 @@ G.HudRosterPanel = (() => {
           row.rimKey,
           +row.exhausted,
           +row.active,
-          row.fill,
+          row.fieldBall,
+          row.hpFraction,
           row.band,
           row.cooldown,
           row.chipsKey,
-          row.heldIcon,
         ].join(':')
       )
       .join('|');
@@ -199,36 +197,30 @@ G.HudRosterPanel = (() => {
     showRoster.value = roster.length >= 2;
   }
 
-  function readBerries(player) {
-    const slotCount = G.Grounds.berrySlots(G.DB.save),
-      held = player.berries || [];
-    const next = [];
-    for (let index = 0; index < slotCount; index++) {
-      const def = held[index] && G.Grounds.BY[held[index]];
-      next.push(def ? { key: 'berry' + index, icon: 'ps:' + def.icon } : { key: 'berry' + index });
-    }
-    const key = next.map((berry) => berry.icon || '-').join('|');
-    if (key !== lastBerriesKey) {
-      lastBerriesKey = key;
-      berries.value = next;
-    }
-  }
-
   function sync(showing) {
     const player = showing && G.Game.player;
     visible.value = !!player;
     if (!player) return;
     readRoster();
-    readBerries(player);
   }
 
-  /** Where the canvas buff chips start (js/ui/hud.js): right of the held item squares, or of the berry bag. */
-  function buffsLeft() {
-    if (showRoster.value) return ROW.left + ROW_WIDTH + HELD.gap + HELD_SIZE + 12;
-    const columns = Math.min(2, berries.value.length);
-    return columns ? ROW.left + (columns - 1) * BERRY_PITCH + BERRY_SIZE + 12 : 16;
+  /** Where the column is, px from the screen's top left: shown (false for a team of one or off the run screen), its
+   *  left, top and right edges, and its bottom (the last unit's HP bar). The DPS panel places itself by it. */
+  function layout() {
+    const count = rows.value.length;
+    return {
+      shown: visible.value && showRoster.value,
+      left: CIRCLE.left,
+      top: CIRCLE.top,
+      right: CIRCLE.left + CIRCLE.size,
+      bottom: CIRCLE.top + count * PITCH - CIRCLE.stackGap,
+    };
   }
+
+  /** Where the canvas buff chips start (js/ui/hud.js, only without the player panel): the bottom left holds no HUD
+   *  piece now (#218), so the column's own left edge. */
+  const buffsLeft = () => CIRCLE.left;
 
   overlay.addPanel({ id: 'roster', View: RosterPanel, sync });
-  return { ready: true, buffsLeft };
+  return { ready: true, CIRCLE, PITCH, layout, buffsLeft };
 })();

@@ -8,11 +8,7 @@ G.Lib.ButtonStories = (() => {
   const button = G.Lib.Button;
   if (!button || !button.ready) return [];
   const MENU_ART_PIXEL = 3, // the Main Menu windows' rounded button (54 px tall)
-    CARD_BUTTON_ART_WIDTH = 58, // the item cards' button: 174 px
-    ANSWER_ART_WIDTH = 56; // the pause menu's End and No: 168 px
-  // the red rim the game gives a button that takes something away (Sell, Let It Go, End, Destroy); its token is still
-  // named color.rim.sell until the colour pass names the rims by look
-  const RED_RIM = G.Tokens.ramp('color.rim.sell');
+    CARD_BUTTON_ART_WIDTH = 58; // the item cards' button: 174 px
   const roundedProps = (id, label, extra) => ({
     id,
     label,
@@ -22,80 +18,6 @@ G.Lib.ButtonStories = (() => {
     focusRim: button.FOCUS_RIM,
     ...extra,
   });
-
-  const slanted = {
-    name: 'button.slanted',
-    component: 'SlantedButton',
-    stageClass: 'lib-stage-slanted',
-    job: "The run screen's move slot shape at 1.5x, for the run screens' menus: Resume, Settings, End Run, the answers.",
-    files: 'js/ui/lib/primitives/button/button.js, button.css',
-    tokens: [
-      'color.hud.outline',
-      'color.hud.body',
-      'color.rim.rest',
-      'color.rim.focus',
-      'color.rim.sell',
-      'color.text.label',
-    ],
-    font: { name: 'font.hudText', size: '30 px' },
-    size: '315 x 66 px by default (105 x 22 art pixels at 3 px)',
-    places: [
-      'pause.menu.resume',
-      'pause.menu.settings',
-      'pause.review.back',
-      'pause.endAsk.end',
-      'pause.endAsk.no',
-      'pause.pocketAsk.destroy',
-      'pause.pocketAsk.no',
-      'endRun.menu.review',
-      'endRun.menu.learn',
-      'endRun.menu.home',
-      'ev.menu.learn',
-      'ev.menu.goHome',
-    ],
-    states: [
-      { id: 'rest', title: 'At rest', props: { id: 'story-slanted-rest', label: 'Resume' } },
-      {
-        id: 'focusPositive',
-        title: 'Under the cursor (green rim)',
-        props: { id: 'story-slanted-focus-positive', label: 'Settings', focused: true },
-      },
-      {
-        id: 'focusNegative',
-        title: 'Under the cursor, ending or destroying something (its red rim kept, the body its dark shade)',
-        props: {
-          id: 'story-slanted-focus-negative',
-          label: 'End',
-          artWidth: ANSWER_ART_WIDTH,
-          focused: true,
-          rim: RED_RIM,
-          focusRim: RED_RIM,
-          focusBody: RED_RIM.dark,
-        },
-      },
-    ],
-    props: [
-      { name: 'label', values: 'text', does: 'The words on the button' },
-      {
-        name: 'artWidth',
-        values: 'art pixels (105 by default)',
-        does: 'Its width at 3 px per art pixel (56 for End and No)',
-      },
-      {
-        name: 'rim',
-        values: 'a rim ramp (white by default)',
-        does: "The rim at rest: red for End and Destroy, grey for the pocket prompt's No",
-      },
-      { name: 'focusRim', values: 'a rim ramp (green by default)', does: 'The rim under the cursor' },
-      { name: 'focusBody', values: 'a colour', does: "The body under the cursor (an answer's dark shade)" },
-      { name: 'focused', values: 'true or false', does: 'Shows the focus state (the screen moves the cursor)' },
-      {
-        name: 'id, onPress, onEnter',
-        values: 'a name, functions',
-        does: 'Its action name; a click; the mouse coming over it',
-      },
-    ],
-  };
 
   const rounded = {
     name: 'button.rounded',
@@ -188,5 +110,5 @@ G.Lib.ButtonStories = (() => {
     ],
   };
 
-  return [slanted, rounded];
+  return [rounded];
 })();

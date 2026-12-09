@@ -38,7 +38,7 @@ Current behavior.
 - **Everything is local:** sprites, data, font, music and save. The game makes
   no internet request.
 - **Density is the identity** `[Approved]` (2026-10-17): absurd on-screen enemy density is the point of the game. Entity count is a fixed requirement to design around, not a knob to shrink for cost or frame targets. Solve performance with levers that keep the monster count, and treat only a genuine feel failure (unreadable screen, framerate collapse) as a reason to reduce it, preferring readability fixes first. (CLAUDE.md, "Performance stance")
-- **No external links in menus** `[Approved]` (2026-10-20): menus show no links to outside sites. Ko-fi is off by blanking `kofi` in js/data/funding.js, SpriteCollab and PokeAPI credits stay plain text, and the mailto contact line stays. SEO pages and generators live in `_delete_/`, and the bundle is built with `--sin-seo`.
+- **No external links in menus** `[Approved]` (2026-10-20): menus show no links to outside sites. The Support screen, the Ko-fi ask and js/data/funding.js are gone (#242), SpriteCollab and PokeAPI credits stay plain text, and the mailto contact line stays. SEO pages and generators live in `_delete_/`, and the bundle is built with `--sin-seo`.
 
 ## 2. Screen flow
 
@@ -249,7 +249,7 @@ History (removed in slice 7b-2a, 2026-11-01): the per-move mechanic cards, the p
 - On leveling up: **1 of 3 cards**, drawn by family first (the team families General, Space, Delivery, Payload), then a card inside the family, so catalogue size does not skew the odds. Weights: current value, see js/systems/levelup.js (TEAM_W). A card is offered only when a team move can take it.
 - **Moves have no level**; they hold any number of upgrades. Unlimited upgrades are the point: a framerate collapse at END GAME from a stacked build is intended, a collapse in a normal-length game is not.
 - **Team cards**: every pick is team-wide for the run (one store per run; every member and every later move reads it, so a move learned later gets every card picked so far). Which moves a card touches comes from the move's own fields. General holds Gate Reduction, Duration Increase, HP Regen (benched only) and Vitamins (a pick of HP Up, Protein, Iron, Calcium, Zinc, Carbos for the whole team). Steps, caps and weights: current value, see js/systems/team-cards.js (slice 6 placeholders).
-- **New moves** come from the shops, not from level-ups (Move Shop step 5, Jess 2026-11-05): the Move Trainer and TM Mart (js/systems/shops.js, js/ui/shop-ui.js; spec docs/proposals/move-shop-plan.md). Name, type, text and icon badge come from the move's resolved definition through G.MoveInfo. The New Move level-up card is gone.
+- **New moves** come from the shops, not from level-ups (Move Shop step 5, Jess 2026-11-05): the Move Trainer and TR Shop (js/systems/shops.js, js/ui/shop-ui.js, js/ui/run-shop-kit.js; spec docs/proposals/move-shop-plan.md). Name, type, text and icon badge come from the move's resolved definition through G.MoveInfo. The New Move level-up card is gone.
 - **Removed:** move evolutions, the nine old stat cards, the utility cards (cooldown, regen, pickup radius, XP, heal), and in slice 7b-2a the mechanic, stat and scoped cards.
 - **Bond** `[Open]`: Bond = Slot Compression + Synergy; synergy rules, bond count per run and BOND_MAX are open. See TODO (Bond rework) and the board.
 

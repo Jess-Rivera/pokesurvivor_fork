@@ -1,11 +1,121 @@
-/* ============ changelog.js — novedades del juego ============
- * What people see in the "News" button of the top bar: changes
- * game changes and fixed bugs (nothing about servers or databases).
+/* ============ changelog.js: the game's changes ============
+ * The player-facing record of game changes and fixed bugs (nothing about servers or databases). No screen shows it
+ * since the News screen went (#242); js/core/debug-run-trace.js reads the newest date as the build stamp.
  * The newest date, on top. In each date, by sections:
  *   new  what is new · chg  changes and tweaks · fix  fixed bugs
  * Each line in Spanish and English.
  */
 G.CHANGELOG = [
+  {
+    d: '2026-12-09',
+    title: ['The bond screen', 'The bond screen'],
+    new: [
+      [
+        'You can now save a bond for later. Press B during a run, or pick the bond icon under your team in the pause menu, to use it.',
+        'You can now save a bond for later. Press B during a run, or pick the bond icon under your team in the pause menu, to use it.',
+      ],
+      [
+        'In the pause menu, Left moves to your team, where Up and Down change the Pokémon.',
+        'In the pause menu, Left moves to your team, where Up and Down change the Pokémon.',
+      ],
+    ],
+    chg: [
+      [
+        'The bond screen has a new look and asks before it bonds your moves. Anything that cannot bond tells you why when you pick it.',
+        'The bond screen has a new look and asks before it bonds your moves. Anything that cannot bond tells you why when you pick it.',
+      ],
+      [
+        'The bond screen now opens by itself only after you beat a gym. If a move you learn lets a Pokémon use a saved bond, a message tells you.',
+        'The bond screen now opens by itself only after you beat a gym. If a move you learn lets a Pokémon use a saved bond, a message tells you.',
+      ],
+      [
+        'A and D now move between the answers in every confirmation popup.',
+        'A and D now move between the answers in every confirmation popup.',
+      ],
+    ],
+  },
+  {
+    d: '2026-12-08',
+    title: ['The level-up cards', 'The level-up cards'],
+    chg: [
+      [
+        'The old Pokedex, News and Support screens are gone. The Pokedex tab in the Team menu replaces the old Pokedex, and Settings no longer has a Patch Notes row.',
+        'The old Pokedex, News and Support screens are gone. The Pokedex tab in the Team menu replaces the old Pokedex, and Settings no longer has a Patch Notes row.',
+      ],
+      [
+        'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',
+        'The level-up cards have a new look: three big cards in the same window as the run shops, each with its own icon and a colour for its family. Pick a Vitamin shows its stats as item cards in their stat colours.',
+      ],
+    ],
+    fix: [
+      [
+        'The Reroll button on the level-up cards no longer disappears at 0 rerolls. Pressing it shows "No rerolls left", as in the run shops.',
+        'The Reroll button on the level-up cards no longer disappears at 0 rerolls. Pressing it shows "No rerolls left", as in the run shops.',
+      ],
+    ],
+  },
+  {
+    d: '2026-12-05',
+    title: ['The run screen', 'The run screen'],
+    new: [
+      [
+        'Settings > DPS Panel Position puts the DPS panel Below Roster, Next to Roster (the default), Below Weather Notice or Centered Right. The panel is also a little smaller.',
+        'Settings > DPS Panel Position puts the DPS panel Below Roster, Next to Roster (the default), Below Weather Notice or Centered Right. The panel is also a little smaller.',
+      ],
+    ],
+    chg: [
+      [
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+        'The panel at the bottom centre has a new look. Your HP and EXP now share one bar above the moves, and the portrait no longer has an EXP ring. A Pokémon with two types shows both colours around its portrait.',
+      ],
+      [
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+        'The moves you are not using are dimmed, so the active one stands out. Status and buff chips are smaller, and every chip and bar uses the new colours.',
+      ],
+      [
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+        'When a hit takes HP off a bar, the lost piece now flashes white and falls away at once.',
+      ],
+      [
+        'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
+        'The team now sits in the top left of the run screen as a column of small circles, one per Pokémon in team order. Each shows its key, a short HP bar and any status, and the one on the field has the yellow ring.',
+      ],
+      [
+        "A benched Pokémon's swap cooldown now clears off its circle clockwise, like a clock hand.",
+        "A benched Pokémon's swap cooldown now clears off its circle clockwise, like a clock hand.",
+      ],
+      [
+        'Both bags now sit in the bottom right, each as one row of icons: team items in the corner, berries above them. Their names and descriptions are in the pause menu.',
+        'Both bags now sit in the bottom right, each as one row of icons: team items in the corner, berries above them. Their names and descriptions are in the pause menu.',
+      ],
+      [
+        'The bottom left of the run screen is now free, so notices no longer cover your team.',
+        'The bottom left of the run screen is now free, so notices no longer cover your team.',
+      ],
+    ],
+  },
+  {
+    d: '2026-12-04',
+    title: ['Toasts', 'Toasts'],
+    chg: [
+      [
+        'Notices (toasts) are smaller, stay a little longer (5 s) and sit at the bottom left on every screen. Several can show at once: they stack with the newest in front, and none replaces another. Hover the stack to spread it out and keep it from going away. Click a toast to keep it open, press Escape to close it, or use its X.',
+        'Notices (toasts) are smaller, stay a little longer (5 s) and sit at the bottom left on every screen. Several can show at once: they stack with the newest in front, and none replaces another. Hover the stack to spread it out and keep it from going away. Click a toast to keep it open, press Escape to close it, or use its X.',
+      ],
+      [
+        'Pausing, the level-up cards and the other choice screens hold the toasts that were showing, and they carry on when the run resumes. A toast raised while you are paused still runs.',
+        'Pausing, the level-up cards and the other choice screens hold the toasts that were showing, and they carry on when the run resumes. A toast raised while you are paused still runs.',
+      ],
+      [
+        'A refusal such as Unable to Afford, an item a Pokemon cannot use or a key that cannot be bound now shows next to the button or Pokemon you pressed, for 1.5 s. Pressing it again restarts that one toast.',
+        'A refusal such as Unable to Afford, an item a Pokemon cannot use or a key that cannot be bound now shows next to the button or Pokemon you pressed, for 1.5 s. Pressing it again restarts that one toast.',
+      ],
+      [
+        'Back at the menu after a run, every "ready to evolve" notice shows at once, with the catch or keep-or-sell notice in front.',
+        'Back at the menu after a run, every "ready to evolve" notice shows at once, with the catch or keep-or-sell notice in front.',
+      ],
+    ],
+  },
   {
     d: '2026-11-30',
     title: ['The Items Bag', 'The Items Bag'],

@@ -11,6 +11,7 @@ const HEAVY = [
   /^docs\/move_rework_holding\//,
   /^js\/data\/(sprites-meta|pokedex|pokesprite-index|moves-generated|learnsets)\.js$/,
   /^js\/app\.min\.js$/,
+  /^tools\/ste-lint\.py$/,
   /^pokeapi-master\//,
   /^node_modules\//,
   /^assets\//,

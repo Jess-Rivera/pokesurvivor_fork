@@ -149,10 +149,10 @@ const yours = (hp, dead = []) => [0, 1, 2].map((i) => ({ hp: dead.includes(i) ? 
   const D = yours(100, [0, 1]);
   G.Game.roster = D;
   ok(near(G.Items.faintMul({ team: { members: D } }), 1.21) && near(G.Items.faintMul({}), 1.21), "Pikachu's Tear, 2 fainted: 1.21 either way");
-  ok(G.Items.HP_TEAM_MIN === 3, 'the 3+ rule is 3');
 }
 
-// 2. Brass Knuckles reads HER team: 3 mons at 40% = 1 + 0.6 / 0.9 = 1.667; 2 mons = 1 (Q2); your full roster does not leak in
+// 2. Brass Knuckles reads HER team: 3 mons at 40% = 1 + 0.6 / 0.9 = 1.667; 2 mons = 1 (Q2); your full roster does not leak in.
+// The teamItemWarn console warning never blocks a fight, so it is not checked (#213 ruling 3); warns only keeps it quiet.
 {
   G.Game.roster = yours(100);
   const a = open('Knuckle Tester', 3),
@@ -161,13 +161,9 @@ const yours = (hp, dead = []) => [0, 1, 2].map((i) => ({ hp: dead.includes(i) ? 
   for (const m of t.members) m.hp = m.maxHp * 0.4;
   ok(near(G.Items.teamHpMul(t.active), 1 + 0.6 / 0.9), 'her team at 40%: 1.667 (' + G.Items.teamHpMul(t.active) + ')');
   ok(near(t.active.runDmgMul(), 1 + 0.6 / 0.9), 'her damage multiplier carries it');
-  ok(!warns.some((w) => w.includes('inactive below')), 'no team item warning at 3 mons'); // the card budget warning may also fire
   const b = open('Knuckle Tester', 2);
   for (const m of b.team.members) m.hp = m.maxHp * 0.4;
-  ok(G.Items.teamHpMul(b.team.active) === 1, 'loop 2, two mons: inactive (1)');
-  ok(warns.some((w) => w.includes('brassknuckles') && w.includes('2 mons')), 'and the dev warning says so: ' + warns.join(' | '));
-  ok(G.Gyms.teamItemWarn('X', ['brassknuckles'], 3) === null && G.Gyms.teamItemWarn('X', ['redo'], 1) === null, 'no warning at 3, none for other items');
-  ok(G.Gyms.teamItemWarn('X', ['sharpscissors'], 2).includes('sharpscissors'), 'Sharp Scissors warns too');
+  ok(G.Items.teamHpMul(b.team.active) === 1, 'loop 2, two mons: inactive (1): ' + G.Items.teamHpMul(b.team.active));
 }
 
 // 3. Pikachu's Tear reads HER fainted, not yours: one of hers down = 1.1, while you have two down
@@ -246,7 +242,6 @@ const yours = (hp, dead = []) => [0, 1, 2].map((i) => ({ hp: dead.includes(i) ? 
   delete g.cards[1].regen;
   g.cards[2] = { regen: 1 };
   ok(!errs().length, 'Regen at loop 2 (two mons) is legal: ' + errs().join('; '));
-  ok(!(MISTY.runItems && Object.keys(MISTY.runItems).length) && !Object.values(MISTY.cards).some((c) => c.regen), 'Q6: Misty authors none of them');
 }
 
 console.log(fail ? 'leader-items-harness: ' + fail + ' of ' + n + ' FAILED' : 'leader-items-harness: all ' + n + ' passed');

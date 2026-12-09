@@ -9,6 +9,8 @@
  * cursor, and (an owned copy only) toggleMark, which adds the level, the EXP bar and the favorite and lock marks.
  *   cursor  { at: the id the keys' cursor is on, hover(id | null), area, Bar: ({ id, height }) => the cursor bar }
  *   hex     { on, toggle, id }
+ * PausePanel (#233): the same panel with the pause menu's props (the board's main.team.detail, pause): the run level,
+ * the HP bar and the Q and E arrows; js/ui/pause-pokemon.js gives it the stat hex, Cards Taken and Moves as children.
  */
 G.MenuTeamDetail = (() => {
   const overlay = G.HudOverlay,
@@ -53,6 +55,19 @@ G.MenuTeamDetail = (() => {
   // #173: the Team panel's width; its height ends below the size rows (infos top 446 + three 36 px rows and two 8 px gaps
   // + 12) plus the deep bar
   const SHORT_PANEL = { width: 549, height: 650 };
+  // #233: the pause menu's panel, the Team menu panel's size; its run level in the top deep end, the HP bar under the
+  // name, and the Q and E arrows (assets/icons/toggle/prev-next-arrow.png turned up and down) in the bottom deep end
+  const PAUSE_PANEL = { width: 549, height: 975 },
+    RUN_LEVEL = { right: 14, top: 8 },
+    PAUSE_HP = { left: 18, top: 54 },
+    STEP_ARROWS = {
+      left: 20,
+      size: 40,
+      gap: 24,
+      prevTurn: -90,
+      nextTurn: 90,
+      image: 'assets/icons/toggle/prev-next-arrow.png',
+    };
   // the game's stat order (HP, Atk, Def, SpA, SpD, Spe) as the stat tokens' keys
   const STAT_KEYS = ['hp', 'attack', 'defense', 'specialAttack', 'specialDefense', 'speed'];
   const STAT_LABELS = ['HP', 'Attack', 'Defense', 'Sp. Atk', 'Sp. Def', 'Speed'];
@@ -116,7 +131,9 @@ G.MenuTeamDetail = (() => {
     }, [species, copy && copy.pokemonUUID]);
     return html`<div ref=${host} class="tm-hex"></div>`;
   }
-  function Stats({ species, copy, hex, cursor }) {
+  /** The stats box: the six rows or the hex, and the foot row with the Hex toggle. hexView: the caller's own hex (the
+   *  pause menu's three bands, #233); none draws the base stats and IVs (StatHex). */
+  function Stats({ species, copy, hex, cursor, hexView = null }) {
     const { pressMs, releaseMs } = lib.Button.GLITCH_TIMING;
     const [view, setView] = hooks.useState({ hex: hex.on, phase: '' });
     hooks.useEffect(() => {
@@ -135,7 +152,7 @@ G.MenuTeamDetail = (() => {
       >
         ${
           view.hex
-            ? html`<${StatHex} species=${species} copy=${copy} />`
+            ? hexView || html`<${StatHex} species=${species} copy=${copy} />`
             : html`<${StatRows} species=${species} copy=${copy} />`
         }
       </div>
@@ -201,7 +218,7 @@ G.MenuTeamDetail = (() => {
               class="tm-mark is-on tm-pencil"
               data-cursor-id="rename"
               data-cursor-area=${AREA}
-              title=${'Rename (up to ' + G.Copies.NICK_MAX + ' characters)'}
+              data-tip=${'Rename (up to ' + G.Copies.NICK_MAX + ' characters)'}
               onMouseEnter=${() => menu.cursor.hover('rename')}
               onMouseLeave=${() => menu.cursor.hover(null)}
               onClick=${menu.startRename}
@@ -269,7 +286,7 @@ G.MenuTeamDetail = (() => {
     return html`<div
       class="tm-hearts"
       style=${{ right: px(HEARTS.right), top: px(HEARTS.top), gap: px(HEARTS.gap) }}
-      ...${tooltipHandlers({ name: 'Friendship', lines: [String(friendship)] }, { side: 'above' })}
+      ...${tooltipHandlers({ name: 'Friendship', lines: [String(friendship)] })}
     >
       ${[...digits].map(
         (digit, index) =>
@@ -296,7 +313,7 @@ G.MenuTeamDetail = (() => {
     return html`<div
       class="tm-fatigue"
       style=${{ left: px(left), right: px(FATIGUE.right), bottom: px(BARS.band), height: px(FATIGUE.hitHeight) }}
-      ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] }, { side: 'above' })}
+      ...${tooltipHandlers({ name: 'Fatigue', lines: [wholePercent(fatigue) + '%/100%'] })}
     >
       <div
         class="tm-fatigue-track"
@@ -456,6 +473,50 @@ G.MenuTeamDetail = (() => {
     </div>`;
   }
 
+  // ---------- the pause panel (#233): the pause menu's props of this panel ----------
+  /**
+   * The pause menu's panel at PAUSE_PANEL's size (the board's main.team.detail, pause props): the two type bars, the
+   * name, the run level in the top deep end, the HP bar, the type chips, and the Q and E arrows in the bottom deep end.
+   * A sibling of Detail and ShortPanel: Detail needs the Team menu's own state, and one panel for the three would need
+   * several flags. copy: the member's copy (its nickname and gender), or null. hpBar: the caller's HP bar and its
+   * numbers. onStep(-1 | 1): an arrow pressed. children: the caller's boxes (the stat hex, Cards Taken, Moves), placed
+   * by the caller inside the panel. No EXP ring, no rename, no marks.
+   */
+  function PausePanel({ species, copy, runLevel, hpBar, onStep, children = null }) {
+    const rims = typeRims(species);
+    const arrow = (direction, action, turn, left) =>
+      html`<button
+        type="button"
+        tabindex="-1"
+        class="tm-step-arrow"
+        data-step=${direction > 0 ? 'next' : 'prev'}
+        style=${{ left: px(left), bottom: px((BARS.deep - STEP_ARROWS.size) / 2) }}
+        onMouseDown=${(event) => event.preventDefault()}
+        onClick=${() => onStep(direction)}
+      >
+        <img src=${STEP_ARROWS.image} alt="" style=${{ transform: `rotate(${turn}deg)` }} />
+        <span class="tm-step-key">${G.Input.keyLabel(action)}</span>
+      </button>`;
+    return html`<div
+      class="panel-clean tm-detail tm-pause"
+      style=${{ width: px(PAUSE_PANEL.width), height: px(PAUSE_PANEL.height) }}
+      data-dex=${species.dex}
+    >
+      <${PanelBars} idPrefix="tm-pause" panel=${PAUSE_PANEL} top=${rims.top} bottom=${rims.bottom} />
+      <div class="tm-silver tm-detail-name"><${NameText} copy=${copy} species=${species} /></div>
+      <div class="tm-run-level" style=${{ right: px(RUN_LEVEL.right), top: px(RUN_LEVEL.top) }}>
+        <div class="tm-silver tm-run-level-label">Lv.</div>
+        <div class="tm-silver tm-run-level-value">${runLevel}</div>
+      </div>
+      <div class="tm-pause-hp" style=${{ left: px(PAUSE_HP.left), top: px(PAUSE_HP.top) }}>${hpBar}</div>
+      <div class="tm-detail-types" style=${{ right: px(BARS.topEnd + BARS.step) }}>
+        ${species.types.map((type) => html`<${lib.Chip.TypeChip} key=${type} type=${type} />`)}
+      </div>
+      ${children} ${arrow(-1, 'cycle_prev', STEP_ARROWS.prevTurn, STEP_ARROWS.left)}
+      ${arrow(1, 'cycle_next', STEP_ARROWS.nextTurn, STEP_ARROWS.left + STEP_ARROWS.size + STEP_ARROWS.gap)}
+    </div>`;
+  }
+
   function Detail({ menu, at }) {
     const { dex, uid } = menu.selected();
     const panel = menu.layout().detail,
@@ -560,5 +621,17 @@ G.MenuTeamDetail = (() => {
   /** The popup's cursor stops. */
   const movesItems = (species) => [...learnsetOf(species).map((id) => MOVE_ROW + id), 'moves-close'];
 
-  return { ready: true, Detail, MovesPopup, movesItems, ShortPanel, SHORT_PANEL };
+  return {
+    ready: true,
+    Detail,
+    MovesPopup,
+    movesItems,
+    ShortPanel,
+    SHORT_PANEL,
+    PausePanel,
+    PAUSE_PANEL,
+    Stats,
+    HEX,
+    wholePercent, // #236: Run Review's Morale panel shows fatigue the same way
+  };
 })();

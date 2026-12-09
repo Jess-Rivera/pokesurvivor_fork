@@ -1,10 +1,10 @@
 # HUD-STYLE
 
-The in-run screen's look. Tracked on #61.
+The in-run screen's look.
 
-> **Status:** DRAFT. Sections lock one at a time with Jess.
-> #61 is a soft dependency for #62 to #67 (Jess, 2026-11-10): each panel build locks its own shapes, motion and sizes
-> here as it goes, rather than waiting for every section.
+> **Status:** RETIRING (decision 2026-11-30-126-hud-style-retires-slice-by-slice). The UI library
+> (tools/library.html, js/ui/lib) and its decisions are the reference and win over this file. Each #126 slice moves or
+> drops the sections it touches; the file is archived once nothing live points at it.
 
 **What this file owns:** the look (rendering, fonts, colours, shapes, motion, sizes).
 
@@ -14,7 +14,7 @@ The wireframe's fonts and colours are Excalidraw limitations, not choices.
 **Related:**
 
 - Other mainline palettes for future use: [docs/UI-PALETTES.md](UI-PALETTES.md)
-- Everything in this file on one page: `tools/ui-library.html` (#147). The board is design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board).
+- The board: `tools/library/index.html` (#155; the older tools/ui-library.html was deleted 2026-11-30). The board is design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board).
 - Rulings: `2026-11-10-hud-fixed-sizes-from-the-1080p-mockup`, `2026-11-10-hud-on-preact-and-pngs-as-design-basis`,
   `2026-11-10-sv-type-palette-canonical-for-ui`
 
@@ -143,18 +143,29 @@ The wireframe's fonts and colours are Excalidraw limitations, not choices.
   between steps and blur. The outline is one font pixel (2 px, or 3 px at 40.7143). HudText, for comparison, is 10
   font pixels per em, hence its 20, 30 and 40 px. The rest of #99 stays open.
 
-- `[Approved]` **Tooltips use the game's UI font** (Jess, 2026-11-11, #90): GameFont (`var(--font)`, Silver-game) at
-  20 px, more readable than Truth And Ideals for sentences. Every pause menu tooltip (items, the stat hex corners, the
-  move rows) shares one look: `#181818` body, a 2 px `#f3b200` frame, the name in `#ffd23f`, white text with the hard
-  outline. A hovered tooltip is always on top of its neighbours.
+- `[Approved]` **Every tooltip is the library's tooltip, in Michroma** (Jess, 2026-11-20 and 2026-12-01, decisions
+  2026-11-20-155-every-tooltip-is-michroma, 2026-11-20-155-tooltip-is-panel-clean-yellow-frame-three-states; #102
+  shipped it): `G.Lib.Tooltip` (js/ui/lib/primitives/tooltip/): panel.clean with a 1 px yellow.base edge, the name in
+  yellow.base at 20 px with an optional pixel badge, white text at 12 px on 16 px lines, padding 8 12 10 12, 6 px under
+  the name, an arrow facing the anchor. One shape for every kind, as wide as its words up to 300 px of text. Replaces
+  2026-11-11's GameFont look with the `#f3b200` frame.
 - `[Approved]` **Every hover tooltip is in the page's one tooltip layer, on top of everything** (Jess, 2026-11-16,
-  decision 2026-11-16-one-universal-tooltip-layer; replaces "the topmost layer of its screen", 2026-11-12). The HUD kit
-  puts one layer on the page (js/ui/hud-kit-items.js): fixed over the whole window, the body's last child, z-index
-  1000, never catching the pointer. Screens do not mount their own. Nothing else on the page may reach z-index 1000. A
-  tooltip is drawn at its screen's scale, follows its anchor each frame and hides when the anchor goes away. New
-  tooltips use `tooltipHandlers` or `showTooltip`, never a hidden child shown on `:hover`. The smokes check each one is
-  the top element across its whole box. Nested tooltips (Path of Exile style) are planned on this layer, not built.
-  `[Legacy behavior]` The old team sheet's move tooltips and the browser `title` tips do not use it yet: #102.
+  decision 2026-11-16-one-universal-tooltip-layer; replaces "the topmost layer of its screen", 2026-11-12).
+  `G.Lib.TooltipLayer` (js/ui/lib/behavior/tooltip-layer.js, #102; the HUD kit passes it on) puts one layer on the
+  page: fixed over the whole window, the body's last child, z-index 1000, click-through; only the tooltip box takes the
+  pointer, so it can be rested on (decision 2026-12-01-102-tooltips-modelled-on-base-ui). Screens do not mount their
+  own. Nothing else on the page may reach z-index 1000. A tooltip is drawn at its screen's scale, follows its anchor
+  each frame and hides when the anchor goes away. New tooltips use `tooltipHandlers`, `showTooltip` or a `data-tip`
+  attribute (one white line), never a hidden child shown on `:hover` and never a browser `title`. The smokes check each
+  one with tools/smoke-tooltip-checks.js. Pinned and nested tooltips (Path of Exile style) are #158. `[Legacy behavior]`
+  the online screens keep browser `title` tips: #210.
+- `[Approved]` **Tooltips are placed and timed like Base UI's** (Jess, 2026-12-01, decision
+  2026-12-01-102-tooltips-modelled-on-base-ui; the numbers live in the layer's TOOLTIP table): top and centre of its
+  own anchor, 8 px gap; with no room, flip to bottom, then right, then left; slid inside 5 px from the window edge; with
+  room nowhere it slides over its anchor and hides its arrow. Mouse and keys wait the same Tooltip Delay (0.4 s by
+  default, a slider from 0 to 2 s); within 600 ms of the last closing the next opens at once. It grows from the arrow in
+  150 ms and closes in 100 ms. Leaving the anchor closes it unless the pointer went onto the box. Esc with a tooltip
+  open closes only the tooltip.
 
 - `[Approved]` **No PokeBW in the HUD.** It has only 81 characters (no plus, minus, accented capitals, female or male
   signs).
@@ -291,43 +302,50 @@ Sampled from the B2/W2 HP bar rip (`assets/ui/BW Pokedex rip`) and the existing 
 
 #### `[Approved]` Bars (fill over shade)
 
-| Bar                     | Fill      | Shade     |
-| ----------------------- | --------- | --------- |
-| HP above 50%            | `#00fb49` | `#008a28` |
-| HP 50% to 20%           | `#f3b200` | `#9a6110` |
-| HP below 20%            | `#fb3041` | `#922030` |
-| Empty track             | `#f3f3f3` | `#adadad` |
-| Empty track (dark bar)  | `#7f7f7f` | `#464646` |
-| EXP (the portrait ring) | `#00baf3` | `#00799a` |
-| Lv label                | `#f3b200` | `#9a6110` |
-| Male sign               | `#00baf3` | `#00799a` |
-| Female sign             | `#fb3041` | `#922030` |
+Since #218 the HP bands, the track and the Lv yellow use the Unified colours (decision
+2026-12-05-218-bottom-panel-joins-the-slice). The tokens hold each value.
+
+| Bar                     | Fill                  | Shade                 |
+| ----------------------- | --------------------- | --------------------- |
+| HP above 50%            | `green.base` `#38d030` | `green.dark` `#1f721a` |
+| HP 50% to 20%           | Electric `#fac000`    | Electric `#a37d00`    |
+| HP below 20%            | `red.base` `#fb3041`  | `red.dark` `#922030`  |
+| Empty track             | `#f3f3f3`             | `#adadad`             |
+| Empty track (dark bar)  | `grey.mid` `#828282`  | `grey.slate` `#495151` |
+| EXP strip               | `blue.base` `#00baf3` | `blue.dark` `#0d7f9d` |
+| Cut piece               | `grey.paper` `#e7e7e7` | `grey.mid` `#828282`  |
+| Lv label                | Electric `#fac000`    | Electric `#a37d00`    |
+| Male sign               | `#00baf3`             | `#00799a`             |
+| Female sign             | `#fb3041`             | `#922030`             |
 
 #### `[Approved]` Status chips (fill over shade)
 
 Major chips are solid (fill over shade). `[Approved]` The minor statuses get chips too, in the character info panel only
-(Jess, 2026-11-11, #78): hollow, a `#101010` body inside a rim of the animation's own colour, with the text in that
+(Jess, 2026-11-11, #78): hollow, a `grey.ink` body inside a rim of the minor's colour, with the text in that
 colour, so major and minor read apart at a glance. Majors sit at the left, minors after them. A benched Pokemon's roster
 row keeps the major chip only. `[Approved]` Stat changes get chips in the character info panel (Jess, 2026-11-11, #76,
 reversing #78's "no chip"): see [Effect chips](#approved-effect-chips-good-and-bad-bands-76). Slow shows as the SPE
 drop chip; haste has no chip of its own (it is in the Speed stage). Every
 status also has an on-sprite animation: see [On-sprite status icons](#on-sprite-status-icons-71).
 
-| Status  | Fill      | Shade     |
-| ------- | --------- | --------- |
-| SLP     | `#848484` | `#4a4a4a` |
-| PSN     | `#d631de` | `#6b2942` |
-| Bad PSN | `#d631de` | `#391042` |
-| BRN     | `#e75a4a` | `#b50000` |
-| FRZ     | `#218cf7` | `#005a8c` |
-| PAR     | `#efad00` | `#ad6b00` |
+Since #218 every HUD chip is `chip.status` (`G.Lib.Chip` StatusChip, 40 x 17) in the Unified colours of decision
+2026-11-18-155-status-chip-colours. The tokens hold each value (`color.statusParalysis` and the rest).
 
-| Minor (hollow) | Rim and text | Body      |
-| -------------- | ------------ | --------- |
-| CNF            | `#d8b000`    | `#101010` |
-| DZE            | `#1f9fe7`    | `#101010` |
-| DRW            | `#e73963`    | `#101010` |
-| TRP            | `#adb5bd`    | `#101010` |
+| Status  | Fill                  | Shade                 |
+| ------- | --------------------- | --------------------- |
+| SLP     | `grey.mid` `#828282`  | `grey.slate` `#495151` |
+| PSN     | Poison `#9141cb`      | Poison `#5e2a84`      |
+| Bad PSN | Poison `#5e2a84`      | `#341749`             |
+| BRN     | Fire `#e62829`        | Fire `#961a1b`        |
+| FRZ     | Ice `#3dcef3`         | Ice `#28869e`         |
+| PAR     | Electric `#fac000`    | Electric `#a37d00`    |
+
+| Minor (hollow) | Rim and text                 | Body                 |
+| -------------- | ---------------------------- | -------------------- |
+| CNF            | `yellow.base` `#fff000`      | `grey.ink` `#101010` |
+| DZE            | `blue.base` `#00baf3`        | `grey.ink` `#101010` |
+| DRW            | Psychic `#ef4179`            | `grey.ink` `#101010` |
+| TRP            | Normal light `#c1c2c1`       | `grey.ink` `#101010` |
 
 #### `[Approved]` Effect chips: good and bad bands (#76)
 
@@ -335,7 +353,7 @@ Jess, 2026-11-11 (decision `2026-11-11-76-effect-chips-in-good-and-bad-bands`). 
 `createEffectChipReader` in `js/ui/hud-kit-chips.js` reads them and `js/ui/hud-player-panel.js` draws the bands. The
 canvas stack in the lower left (`js/ui/hud.js` drawBuffs) is only the fallback for when the HTML HUD is off.
 
-- **Two bands, four lines,** in the character info panel's chip area, all in the status chip's shape and size (70 x 24):
+- **Two bands, four lines,** in the character info panel's chip area, all `chip.status` (40 x 17 since #218):
   - **Bad band** (next to the life meter, 2 lines): the major status, the minor statuses, then stat drops.
   - **Good band** (above it, 2 lines): stat raises, REG, the berry effects, then the altar power.
   - Your position says good or bad, so no colour has to carry that.
@@ -351,10 +369,10 @@ canvas stack in the lower left (`js/ui/hud.js` drawBuffs) is only the fallback f
 
 | Chip                         | Tag                   | Fill and shade                                    |
 | ---------------------------- | --------------------- | ------------------------------------------------- |
-| Stat raise or drop           | ATK DEF SPA SPD SPE   | The stat's Base and Dark (UI-PALETTES "Pokemon Stats", as the #78 effect) |
-| Regen (Aqua Ring)            | REG                   | `#5fe08a` ramped (Working colour)                 |
+| Stat raise or drop           | ATK DEF SPA SPD SPE   | The stat's Base and Dark (`color.stat`, as the #78 effect) |
+| Regen (Aqua Ring)            | REG                   | `green.light` over `green.dark` (`color.effect.regen`) |
 | Kee, Maranga                 | KEE MAR               | Defense's, Sp. Def's Base and Dark                |
-| Lansat, Pinap                | LAN PIN               | `#ffb347`, `#ffd23f` ramped (Working colours)     |
+| Lansat, Pinap                | LAN PIN               | Fighting light over dark, Electric light over dark (`color.effect`) |
 | Type guard (one per berry)   | The berry: OCC PAS WAC RIN YAC CHO KEB SHU COB PAY TAN CHA KAS HAB COL BAB ROS CHI | The type's SV Base and Dark |
 | Altar power                  | FRY THN MAG HST       | The power's own colour, ramped                    |
 
@@ -376,7 +394,7 @@ The chevrons floating off the character toward an off-screen target. Adopted fro
 | Target                   | Set      | Fill (Base) | Outline (Dark) | Shine (Light) |
 | ------------------------ | -------- | ----------- | -------------- | ------------- |
 | Gym gate                 | Special  | `#375AB2`   | `#243B74`      | `#7D94CD`     |
-| Move Trainer and TM Mart | Physical | `#EB5628`   | `#99381A`      | `#F29173`     |
+| Move Trainer and TR Shop | Physical | `#EB5628`   | `#99381A`      | `#F29173`     |
 | Rescue (#135)            | Green    | `#3FAE5A`   | `#22703A`      | `#8FDDA5`     |
 
 - `[Proposed]` The Rescue green is a first pick by eye (#135), until Jess's feel test.
@@ -425,16 +443,8 @@ Built from the UI library's pieces (js/ui/catch-ui.js, css/bw-catch.css; board t
 | Pokemon owned | panel.clean on grey.raised; 48 px portrait.round faces, grey.ink stroke |
 | Cursor | cursor.ring (yellow.base) on wells and faces, with the keys only; buttons show their own focus |
 | Buttons | button.glitch 280 x 54: Throw positive, Let It Go negative |
-| Result | a toast (below): caught is news, a miss, a flee and out of balls bad news |
+| Result | a toast (the board's Toast page, #209): caught is news, a miss, a flee and out of balls bad news |
 | Let It Go ask | modal.dialog, negative: opens on Keep trying (neutral), Let it go red |
-
----
-
-#### `[Approved]` Toasts (G.UI.toast, every screen; the UI library's toast, js/ui/lib/primitives/toast/toast.css, #128)
-- panel.clean's grey.panel body with a 1 px edge: teal.base for news, red.base for bad news (`tone 'bad'`), and a
-  2 px grey.ink outline round it (decision 2026-11-20-155-catch-result-is-a-toast-and-the-window-is-shorter). Before
-  #128: a `#181818` body with a 2 px `#29ceff` rim (#104c), bad news `#c8141c`.
-- Text: Michroma (`HudModule`) 20 px on 30 px lines, grey.white; long messages wrap at about 720 px. Bottom centre.
 
 ## Shapes
 
@@ -478,14 +488,12 @@ redrawn in CSS at the HUD's size, never scaled up from the art.
   the canvas at the gym's spot below the bar. Species names show as stored: pokedex.js holds the English names (#73).
   - Length check: the longest case is a 12-letter Pokemon name after a long leader name ("Lt. Surge's "), about 24
     characters, roughly 340 px at 20 px text. That fits the bar's roughly 700 px width with the Lv on the right.
-- `[Approved]` **The HP label is italic text**, not the rip's art (Jess, 2026-11-10): "HP" in the HUD font at 20 px, solid
-  white with its 2 px outline (the rip's grey shading read muddy). The font has no italic face, so the browser slants it
-  the way Word fakes italics; this label is the one place the overlay allows a browser-made style. A pixel-stepped italic
-  face was tried and read badly at 7-pixel letters. The label is narrower than the rip's, so the fill starts right after
-  it, about 24 px further left.
-- `[Approved]` **A longer HP fill:** the HP label moves further left on the shape, to just before the bottom edge starts to
-  rise into the slanted left end. The fill starts right after the label and runs further right, ending where the EXP
-  track ends on the EXP version of the bar (`b2-upper` L6).
+- `[Approved]` **bar.life since #218** (decision 2026-11-19-155-bar-life-keeps-the-b2-background-with-the-new-hp-part):
+  the B2 background (outline, checker, body row and drop shadow) with the HP tab of `run.hud.playerActive.bar`.
+  - The HP tab holds "HP" in 3 x 5 pixel letters on an ink plate. The bar has no italic text label.
+  - The track has 5 rows: one shade row, two fill rows and two shade rows.
+  - The background repeats its fourth row twice, so the bar has 14 art rows. Its edges keep their slant.
+  - The fill runs from the plate to where the EXP track ends on the EXP version of the bar (`b2-upper` L6).
 
 ### Leader portrait circles (pilot, #64)
 
@@ -503,58 +511,75 @@ redrawn in CSS at the HUD's size, never scaled up from the art.
 
 ### Character info panel (#62)
 
-Jess approved these shapes on 2026-11-10 (bonded rim option a, active slot option a). Everything is redrawn at 2 px per
-B2 art pixel, half the enemy bar's scale.
+Since #218 the panel follows the board's `run.hud.playerActive.area`, Unified tab (decisions
+2026-11-19-155-player-active-area-aligns-to-the-slots, 2026-11-19-155-hud-bar-one-bar-for-hp-and-exp,
+2026-11-20-155-move-slots-dim-the-inactive-and-wells-clear-the-bands and 2026-12-05-218-bottom-panel-joins-the-slice).
+Each shape uses 2 px per B2 art pixel, half the scale of the enemy bar.
 
-- `[Approved]` **Move slots: the B2 fight-menu move button** (`b2-lower` F15 to J16), its profile copied row for row
-  at half the rip's 44 rows (Jess, 2026-11-10: the first build's long 45 degree slants read too pointed). Left end: a
-  short 45 degree run down to a flat point (art rows 6 to 8), then a steep run back, one pixel across per two rows. The
-  right end is the same profile turned 180 degrees. Flat top and bottom.
-  - The slanted ends: outline, Light, Base, outline (one art pixel each). Top and bottom: outline, Dark.
-  - The body is the B2 grid with its dark squares 50% larger (Jess, 2026-11-10): 3x3 art-pixel `#292929` squares on
-    1-pixel `#393939` lines, repeating every 4 art pixels (8 px on screen).
-  - Four 36 px wells per slot, always drawn (dark `#181818` circles with a 2 px `#101010` ring), filled left to right:
-    one move fills the first, a bond fills one well per move.
-  - `[Approved]` **A move's well** (Jess, 2026-11-10): filled with its SV type colour (Base), the white type glyph
-    (`assets/icons/types/<Type>_icon.png`, 64 px art) at exactly half size (32 px), and the move's family badge (7 art
-    px, as in the corner of the old move icon) at 2x on the well's bottom right. The 20x20 type icons stay everywhere
-    else in the game.
-  - The slot's key at 20 px on its left point.
-- `[Approved]` **Rim colour:** a single move takes its SV type colours; a bonded slot takes the bond pink (option a); an
-  empty slot is the B2 disabled button (`b2-lower` V4): flat `#181818` body, `#212121` rim.
-- `[Approved]` **Active slot: the B2 selection cursor** (`b2-lower` Z2 to AC3, option a): four corner brackets in Title
-  yellow `#fff000` with a `#101010` outline, just outside the slot's corners. Each bracket is one continuous yellow L
-  inside one unbroken outline (fixed 2026-11-10: the corner pixel was outline, which split it into two bars).
-- `[Approved]` **Status chips: the B2 status tags** (`b2-hpbars` Q16 to AD16) for colour and label, in the outline of
-  the B2 capsule buttons (`b2-lower` Y17 to Z17; Jess, 2026-11-10, #62 playtest): stepped cut corners over the rip's 12
-  art rows (each side in by 2, 2, 1, 1, 0, 0, 0, 0, 1, 1, 2, 2 art pixels), drawn as pixels at 2x. The fill sits inside a
-  4 px (2 art pixel) shade rim; the thicker shade rim stands in for the rip's dark outline, so no outline is drawn. The
-  3-letter mainline label (SLP, PSN, BRN, FRZ, PAR; bad poison is PSN on the dark shade). A 2 px white timer bar along
-  the lowest fill row, inside the corners; the glow is clipped to the fill.
-- `[Approved]` **Shake Off prompt: the B2 "FIGHT!" badge** (`b2-lower` B12 to D12): pointed ends, an outline, a shade
-  rim, the Lv yellow fill with a 3-row shade band at the bottom. Its width follows the text.
-- `[Approved]` **Held item: the B2 bag button** (`b2-lower` Y4 to AB5): a 40 px square with chamfered corners, the bar
-  checker body, a slate rim when empty and the Lv yellow rim while holding an item. The item icon at 1x (32 px), its name
-  below at 20 px, left-aligned to the square. It sits right of the move slots (Jess, 2026-11-10: swapped with Lv).
-- `[Approved]` **Life meter:** the enemy bar's shape (B2 dark HP bar) at 2x, with "current / max" as 20 px text right
-  after its end (Jess, 2026-11-10: "for now"; B2 itself prints the numbers inside the bar, `b2-hpbars` C32 to P35).
-- `[Approved]` **Portrait and EXP ring:** the 40 px portrait at exactly 2x (80 px), cropped by a circle with a 4 px
-  `#101010` stroke, inside a 12 px EXP ring with a 2 px outline: 116 px across. The ring is one flat band (Jess,
-  2026-11-10: no darker blue shade): the EXP blue `#00baf3` for progress, clockwise from the top, and `#7f7f7f` for the
-  rest.
-- `[Approved]` **Lv:** "Lv." at 20 px in the Lv yellow, the number below in BoldPixels at 48 px, both right-aligned left
-  of the portrait, 12 px clear of its ring (Jess, 2026-11-10: swapped with the held item).
-- `[Proposed]` **Bond count** (no place in the wireframe): the bond icon at 2x (24 px) with "×N" under the Lv number,
-  only while you have bonds to spend.
-- `[Proposed]` **Run timer:** 20 px dim text (45% opacity, as the wireframe's grey), centred under the slots.
-- `[Open]` Psychic's rim (`#EF4179`) and the bond pink (`#ff8ad8`) read close at 2x. Seen in the first screenshot; Jess to
-  judge in the feel test.
+- `[Approved]` **The column:** one 8 px gap stacks these pieces, from the bottom up:
+  - the move slots
+  - the HP and EXP bar
+  - the bad chip band
+  - the good chip band
+  - the Shake Off prompt
+- `[Approved]` **Left edge:** the bar and the bands start at the left edge of the slots.
+- `[Approved]` **Move slots:** `panel.slanted`, the B2 fight-menu move button (`b2-lower` F15 to J16).
+  - The body is the Unified slot grid. Its squares are 3 x 3 art pixels in `grey.panel`. Its lines are 1 art pixel in
+    `grey.raised`.
+  - An empty slot has a flat `grey.panel` body and the B2 disabled rim (`grey.raised`, `grey.panel`).
+  - A single move takes its type ramp. A bond takes the `pink` ramp.
+  - The slot that the keys use draws as it is. The other three dim to 50% brightness. No cursor shows on a slot.
+- `[Approved]` **Wells:** four `well` pieces per slot, 32 px, 6 px down, so they clear the dark bands of the slot.
+  - A move fills its well with its type base and the white type glyph inside the 2 px ring.
+  - The family badge (7 x 7 art at 2 px) sits in the bottom right corner of the well. Its glyph is `yellow.base`. Its
+    square keeps `#2b3454`, because no Unified colour holds it yet.
+  - The key sits on the left point of the slot in Silver 20.
+- `[Approved]` **HP and EXP bar:** `bar.hpExp` is one holder with the HP track on top and a two-row EXP strip under it.
+  It sits on the outer edges of the slots. The HP numbers sit right of the bar in Silver 20. The current HP holds still in a box as
+  wide as the digits of the max.
+- `[Approved]` **Status chips:** `chip.status` in two bands. Each band keeps its place with both lines reserved.
+- `[Approved]` **Shake Off prompt:** the B2 "FIGHT!" badge (`b2-lower` B12 to D12) in the Electric ramp, centred on the
+  slots. Its text is Michroma 20.
+- `[Approved]` **Held item:** `square.item` at 40 px, right of the slots, with its name in Silver 20 under it.
+- `[Approved]` **Portrait:** 88 px with a 4 px stroke in the type base of its first type. A second type takes the right
+  half of the stroke. The portrait has no EXP ring, because EXP is on the bar.
+- `[Approved]` **Lv:** "Lv." in Silver 20 in the Electric base, the number in Silver 40, both right-aligned 12 px left
+  of the portrait.
+- `[Approved]` **Silver:** the 32 px coin and the count in BoldPixels 32, 8 px over the portrait, right edges flush.
+- `[Approved]` **Bond count:** the bond icon at 24 px and "×N" in Silver 20, 8 px over the Silver count.
+- `[Approved]` **Run timer:** BoldPixels 16, dim, centred under the slots.
+- `[Open]` Psychic's rim (`#EF4179`) and the bond pink (`#ff8ad8`) read close at 2x. Jess judges this in the feel test.
 
 ---
 
 ### Roster, berry bag and run items (#63)
 
-Jess set these on 2026-11-10 (the #63 plan review). Everything is drawn at 2 px per B2 art pixel.
+Since #218 (Jess, 2026-12-05; decisions 2026-12-04-126-run-hud-corners-layout and 2026-12-05-218-run-hud-slice-start)
+the roster is a column of compact circles in the top left and both bags sit in the bottom right, so the bottom left
+holds no HUD piece and the #209 toasts own it. Board: Full Screen Mockups, In Run - Active, "Trial: roster top left,
+DPS selectable".
+
+- `[Approved]` **Roster circles:** portrait.round at 48 px with a 4 px stroke in the first type's SV Base. A two-type
+  Pokemon's stroke is split: the first type's Base on the left half, the second's on the right half, a hard line
+  between them. Fainted: the face darkly dimmed and the dark outline stroke.
+- `[Approved]` **In each unit:** the slot's key over the circle's top left; a 48 x 6 HP bar under the circle (the HP
+  band's fill over its shade, in an outline, whole pixels, one pixel while alive); a benched Pokemon's status chip on the
+  circle's foot (one major status at a time, COMBAT-RULES); the exhausted arrow, as portrait.round draws it;
+  cursor.ring on the active one.
+- `[Approved]` **The circle's chip:** chip.status (G.Lib.Chip StatusChip), 40 x 17 at 1 px per art pixel, Silver 10:
+  today's capsule, fill over shade, glow and timer at half size (Jess, 2026-12-05), in the Unified status colours of
+  decision 2026-11-18-155-status-chip-colours (`color.statusParalysis` and the rest in tokens.js). The other HUD
+  chips keep their size and today's colours until their own slice.
+- `[Approved]` **Circles shown:** only filled slots, key 1 on top, stacked with no gap for an empty slot, each keeping
+  its own key, never reordered. A team of one shows no roster.
+- `[Approved]` **Not on the run screen:** names, held items and a hover tooltip. The pause menu shows the names and held
+  items; mouse aim will take the pointer.
+- `[Approved]` **Bags:** two pockets, each a panel.pixel in its pocket ramp (`color.rim.pocketItems`,
+  `color.rim.pocketBerries`) holding one 36 px well per bought slot in one row. A well holding an item takes the
+  pocket's Base as its ring and shows the item's icon at 1x. No names and no live trackers: the pause menu rework shows
+  them. The team items pocket sits in the corner, the berry pocket above it, both right-aligned.
+
+**The pause menu's team cards** keep the old roster row look (RosterCard, js/ui/hud-kit-hp-bars.js):
 
 - `[Approved]` **Roster rows: the B2 long box** (`b2-lower` Y15 to AA16). The rip's corners are copied pixel for pixel
   (8 rows each, with the bump rising above the top edge); the straight sides are cut down so a row is 32 art rows. Left
@@ -576,17 +601,9 @@ Jess set these on 2026-11-10 (the #63 plan review). Everything is drawn at 2 px 
 - `[Approved]` **Active row:** the B2 selection cursor, as the active move slot. **Fainted:** the portrait darkly dimmed
   (as the leader circles), the name at half opacity, an empty bar, and the rim in the panel greys (`#7f7f7f`, `#495151`,
   `#303030` as Light, Base, Dark).
-- `[Approved]` **Berry bag:** the #62 held item square at 40 px, no name (Jess, 2026-11-11, #90: names live in the pause menu tooltips), a tight 2x2 with half a square (20 px) between squares, only the purchased
-  slots; an empty slot is the square with a slate rim and no name.
-- `[Approved]` **Run items: the B2 item box** (`b2-lower` AD4 to AG5), 32 art rows: slanted ends (flat for 6 rows in the
-  middle, then one pixel in for every three rows out), corner bumps, the same rim order as the roster rows, in the Lv
-  yellow ramp (`#f3b200` Light, `#9a6110` Base, `#6d5000` corner shade). The white patch (`#e7e7e7`, its top and right
-  edges `#848484`) runs from the box's flat middle down to its bottom outline, and holds the item's icon at 1x.
-  - The item's name sits inside the box, in the band above the patch: top and left aligned (lined up with the patch,
-    clear of the slanted end), 20 px, running across the band and squeezed sideways when longer (Jess, 2026-11-11, #94).
-  - Right of the patch, from the patch's top down (16 px lines): the live tracker in the EXP blue when the item has one, otherwise its short description in
-    white, at most two lines with an ellipsis.
-  - Only unlocked slots show, slot 1 at the bottom. An empty slot shows the box with an empty patch and no name.
+
+Superseded by #218 on the run screen: the roster rows, the held item squares, the berry bag's 2x2 grid and the run
+item boxes (the B2 item box stays the Main Menu Inventory's team item slot, card.horizontal).
 
 ### Map panel and kills line (#65)
 
@@ -619,8 +636,13 @@ Jess set these on 2026-11-10 (the #65 plan review). Built, waiting for the feel 
 
 Jess set these on 2026-11-10 (the #66 plan review); the look below is the build's, approved after the feel test (#66 closed).
 
-- `[Approved]` **Name and contents:** the DPS-Upgrades panel (not "Active Slot"), top left: a header, the DPS sparkline,
-  a divider, then the list of the run's team upgrade cards. It grows down with its list.
+- `[Approved]` **Name and contents:** the DPS-Upgrades panel (not "Active Slot"): a header, the DPS sparkline, a
+  divider, then the list of the run's team upgrade cards. It grows down with its list.
+- `[Approved]` **Position (#218):** Settings > DPS Panel Position, right after the opacity slider: Below Roster, Next to
+  Roster (the default; an old or unknown value reads as it), Below Weather Notice or Centered Right. The panel is drawn
+  at 75% (decision 2026-12-05-218-run-hud-slice-start). Below Roster follows the last circle, so it moves with the
+  team's size; with no roster shown, Below Roster and Next to Roster take the roster's corner. Below Weather Notice
+  holds its place whether a weather card shows or not. Toasts draw over the panel where they meet.
 - `[Approved]` **Settings toggle:** "DPS Panel" (Yes / No) under Show FPS, default on (Jess, 2026-11-10). Off hides the
   panel only; the DPS record keeps running.
 - `[Approved]` **Opacity slider:** Settings > DPS Panel Opacity sets one opacity for the whole panel (box, text, graph
@@ -716,16 +738,13 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
 
 ### Enemy name bar (pilot, #64)
 
-- `[Approved]` **Cut and fall: lost HP drops off the bar** (Jess, 2026-11-10). Each hit plays four phases:
-  1. **Cut.** The fill drops to the new value at once. A copy of the lost segment (same colour, size and place) appears
-     exactly where the fill was cut, so the loss reads as a piece, not an empty gap.
-  2. **Hold.** The piece stays still for about 1 s, so the player can see how much was lost.
-  3. **Fall and fade.** The piece then falls away below the bar, speeding up as if under gravity, while it fades from
-     solid to clear.
-  4. **Remove.** At zero opacity the piece is deleted, so nothing piles up.
-  - Each hit makes its own piece; rapid hits leave pieces side by side, each on its own clock.
-  - Built the cheap way (Performance): the piece only moves and fades (transform and opacity).
-- `[Approved]` Fall and fade: about 0.4 s, falling about 40 px with gravity-style easing (slow start, fast finish).
+- `[Approved]` **Cut and fall** (decision 2026-11-19-155-bars-unified-and-the-hit-flash, built at #218):
+  1. **Cut.** The fill drops to the new value at once. A grey copy of the lost segment shows at the place of the cut.
+  2. **Flash.** The piece flashes white for 80 ms and hops up 4 px.
+  3. **Fall.** The piece then falls 40 px over 400 ms, eases in, fades and drifts 8 px right. No hold comes first.
+  4. **Remove.** At zero opacity the piece goes away.
+  - Each hit makes its own piece. `BAR_MOTION` in `js/ui/lib/primitives/bar/bar.js` holds the numbers.
+  - The piece moves and fades only (transform, translate and opacity).
 - `[Approved]` **Heals grow the fill** to the new value over about 0.3 s, with no piece (Jess, 2026-11-10).
 
 ### Leader portrait circles (pilot, #64)
@@ -741,11 +760,11 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
 
 ### Character info panel (#62)
 
-- `[Approved]` **Life meter:** the enemy bar's cut and fall and its growing heals, unchanged.
+- `[Approved]` **HP and EXP bar:** the cut and fall of the enemy bar and its growing heals.
 - `[Approved]` **Status chips:** a light band slides across each chip about every 1.6 s (moved by transform only); the
   timer bar shrinks with the status's time left (against the most time seen since it appeared).
-- `[Approved]` **Shake Off prompt:** flashes between the Lv yellow and white 3 times a second, the usual
-  photosensitivity limit (Jess, 2026-11-10). Text 30 px; "Shaking off..." while auto-shake is on.
+- `[Approved]` **Shake Off prompt:** flashes between the Electric base and white 3 times a second, the usual
+  photosensitivity limit (Jess, 2026-11-10). The text reads "Shaking off..." while auto-shake is on.
 - `[Approved]` **Shake Off draining bar** (Jess, 2026-11-11): a steady white bar on the badge's two lowest shade rows, clear of
   the pointed ends. It follows the status the next tap would shorten (G.Status.shakeTarget), from the most time seen since
   it became the target down to the shake floor, where the prompt leaves; a tap drops it, a stronger status refills it.
@@ -768,8 +787,8 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
 
 ### Roster (#63)
 
-- `[Approved]` **Swap cooldown:** a 60% `#101010` shade over the whole box of every living benched row, clipped to the
-  box's outline. Its right edge moves left as the cooldown runs out (Jess, 2026-11-10).
+- `[Approved]` **Swap cooldown (#218):** a 60% `#101010` clock wipe over every living benched circle. As the cooldown
+  runs out the face comes back clockwise from 12 o'clock, in whole 2% steps (Jess, 2026-12-05).
 - `[Approved]` **Benched chips:** the #62 chip motion (sliding glow, timer bar).
 
 ### Weather card (#65)
@@ -799,7 +818,7 @@ draws them, from `G.STATUS_ANIMS` (`js/data/status-anims.js`, baked by `node too
   "Lv.5" (and "+2 Escalating" once it escalates) under it (an Elite Four gate will read "Elite Four Lance" once those
   exist); "Move Trainer·58s" over a shop, blinking for its last 10 s (Jess, 2026-11-10).
 - `[Approved]` **Off-screen labels**, compact: "Gym·Lv.5·10m·29s" (seconds only while the grace countdown runs; Lv
-  includes any escalation), "TM Mart·11m·34s", "Move Trainer·10m·15s" (Jess, 2026-11-10).
+  includes any escalation), "TR Shop·11m·34s", "Move Trainer·10m·15s" (Jess, 2026-11-10).
 
 ---
 
@@ -818,8 +837,8 @@ of the screen, rounded to whole pixels.
 | ---------------- | --------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Bar width        | 695 px, x 613 to 1308, centred on the screen  | 696 px, centred                                                                      |
 | Bar top          | y 43                                          | Name line at y 43; bar right below it                                                |
-| Bar height       | 36 px (the wireframe put the name in the bar) | 33 px: the B2 bar's 11 art rows at 3 px each                                         |
-| HP fill height   | (none)                                        | 9 px: the B2 fill's 3 art rows at 3 px each                                          |
+| Bar height       | 36 px (the wireframe put the name in the bar) | 42 px since #218: bar.life's 14 art rows at 3 px each                                |
+| HP fill height   | (none)                                        | 15 px since #218: the track's 5 art rows at 3 px each                                |
 | Name and Lv line | (none, the name sat in the bar)               | 20 px text (body size), name left on the bar's left edge, Lv right on its right edge |
 | Circle size      | about 46 px across                            | 48 px (40 px portrait at 1x plus the 4 px stroke)                                    |
 | Circle spacing   | 51 px apart (5 px gap)                        | 54 px apart (6 px gap)                                                               |
@@ -831,59 +850,57 @@ name above it is 20 px text (2 px font pixel): 30 px read too pixelated in the p
 
 ### Character info panel (#62)
 
-The wireframe's game area is 1920 x 1121 at this scale (not 16:9), so this panel is placed from the screen's bottom
-edge, not the top. x is from the screen's centre line (960 at 1080p), y from the bottom edge to the piece's bottom.
+This panel sits from the bottom edge of the screen. x is from the centre line of the screen (960 at 1080p), and y is
+from the bottom edge to the bottom of the piece. `G.HudPlayerPanel.LAYOUT` holds each place since #218.
 
-`[Approved]` from the #62 plan (Jess, 2026-11-10), except the rows marked `[Proposed]`, where the build moved a number off
-the plan; those wait on the feel test.
-
-| Element               | Wireframe (at 1080p)              | Built                                                                        |
-| --------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
-| Portrait and EXP ring | 118 px across, centre x -281      | 116 px, centre x -281, y 36 (`[Proposed]`: plan said 42)                     |
-| Held item square      | about 40 px, left of the portrait | 40 px at x +222 (right of the slots, swapped), y 74; name below at y 48      |
-| Life meter            | 460 x 22, x -251 to +210          | 462 px wide (231 art), 24 px with its shadow, x -252, y 140                  |
-| HP text               | (none)                            | x +218, y 147, 20 px                                                         |
-| Status chips          | 70 x 19, 6 px apart               | 70 x 24, 6 px apart, from x -244, y 172 (`[Proposed]`: 24 high for the text) |
-| Effect chip lines (#76) | (none)                          | `[Approved]` bad band y 172 and 202; good band y 238 and 268 (12 px between bands) |
-| Shake Off prompt      | 304 x 48, centred on the bar      | 48 high, width from its text, centred on x -21, y 208; `[Approved]` y 304 above the four lines (#76) |
-| Move slots            | 206 x 44, 2x2, gaps 5 and 3       | 210 x 44 (105 x 22 art), gaps 6 and 4, from x -216, y 36                     |
-| Wells                 | about 42 px                       | 36 px, centres 47 px from each end, evenly spread                            |
-| Lv                    | right of the slots                | right edge x -351 (left of the portrait, swapped): "Lv." y 116, number y 60  |
-| Bond count            | (none)                            | right edge x -351, y 36 (`[Proposed]`)                                       |
-| Silver                | above-left of the portrait        | coin 32 px, right edge x -260, y 160; count 6 px left of it at 30 px         |
-| Run timer             | centred under the slots           | centre x -3, y 10                                                            |
-
-The slots are back to the wireframe's 44 px since the B2 profile (2026-11-10) uses two-row top and bottom edges, which
-leaves 36 px inside for a well. Silver sits 12 px below the chips' line (Jess, 2026-11-10: "can come down a bit"),
-about as low as it goes before the coin meets the portrait ring.
+| Element          | Built (#218)                                                                   |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Move slots       | 210 x 44 (105 x 22 art), gaps 6 and 4, from x -216, y 36                       |
+| Wells            | 32 px, 6 px down, centres 47 px from each end, evenly spread                   |
+| HP and EXP bar   | 430 x 34 (215 x 17 art) at x -216, its lowest pixel at y 136, its top at y 168 |
+| HP text          | Silver 20 at x +222, y 143                                                     |
+| Bad chip band    | 40 x 17 chips, 6 px apart, two lines, from x -216, y 176                       |
+| Good chip band   | the same at y 224                                                              |
+| Shake Off prompt | 48 high, width from its text, centred on x -3, y 272                           |
+| Portrait         | 88 px at x -316, y 38                                                          |
+| Lv               | right edge x -328: the number at y 36, "Lv." at y 84                           |
+| Silver           | the coin 32 px with its right edge at x -228, y 134, the count 6 px left of it |
+| Bond count       | right edge x -228, y 174                                                       |
+| Held item square | 40 px at x +222, y 74, the name at y 48                                        |
+| Run timer        | centre x -3, y 10                                                              |
 
 ### Roster, berry bag and run items (#63)
 
-Placed from the screen's bottom edge, as the character info panel: the roster and berries from the left edge, the run
-items from the right edge.
+Since #218: the roster placed from the screen's top left, the bags from its bottom right. The numbers live in
+js/ui/hud-roster-panel.js (CIRCLE), js/ui/hud-kit-items.js (POCKET) and js/ui/hud-bags-panel.js (POCKETS).
 
-`[Approved]` from the build (Jess, 2026-11-10: feel test good, #63 closed).
-
-| Element           | Wireframe (at 1080p)            | Built                                                                          |
-| ----------------- | ------------------------------- | ------------------------------------------------------------------------------ |
-| Roster row        | 206 x 40, x 16, 51 px apart     | 278 x 64 (139 x 32 art), x 16, 68 px apart; the lowest row 42 px up            |
-| Row width         | (none)                          | the widest species name in the HUD font (116 px, measured) and one chip        |
-| Portrait circle   | about 30 px                     | 44 px, 14 px in from the row's left edge                                       |
-| Name              | inside the row                  | 20 px, x 66 in the row, top 17                                                 |
-| HP bar            | (red line under the name)       | "HP" at 20 px from x 66; track 4 art rows at art row 21, art columns 45 to 131; fill 85 art pixels |
-| Held item square  | about 32 px, right of the row   | 48 px (24 art), 8 px right of the row, centred on it                           |
-| Berry bag         | 2x2, 40 px squares              | 40 px squares, columns 128 px apart, rows 72 px apart, 12 px above the roster  |
-| Run item box      | 142 x 48, 39 px from the right  | 280 x 64 (140 x 32 art), 24 px from the right, slot 1 42 px up                 |
-| Run item name     | inside the box                  | 20 px, inside the top band (art rows 4 to 12), x 12; slots 72 px apart (#94)   |
-| Run item patch    | (none)                          | 22 art wide, from art row 13 to the bottom outline; icon 32 px                 |
+| Element           | Built (#218)                                                                                  |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| Roster circle     | 48 px, 4 px stroke; x 16, the first at y 24, 68 px apart (circle, 4 px, bar, 10 px)           |
+| Key               | 20 px HUD text, 4 px left of and 6 px above the circle's top left                             |
+| HP bar            | 48 x 6, 4 px under the circle: a 4 px fill over a 2 px shade, a 1 px outline                  |
+| Status chip       | chip.status, 40 x 17, centred, its bottom 4 px below the circle's foot                        |
+| Team items pocket | 24 px from the right, 42 px up                                                                |
+| Berry pocket      | 24 px from the right, 12 px above the team items pocket                                       |
+| Pocket            | 36 px wells 6 px apart in one row, a 12 px rim and 4 px padding, each side rounded up to an even number of art pixels (196 x 68 for four) |
 
 ### DPS-Upgrades panel (#66)
 
-Placed from the top left corner. `[Approved]` from the build (Jess, 2026-11-10: feel test good, #66 closed).
+`[Approved]` from the build (Jess, 2026-11-10: feel test good, #66 closed). Since #218 it is drawn at 75% from its top
+left, at the DPS Panel Position (js/ui/hud-dps-panel.js LAYOUT and POSITIONS):
+
+| Position             | The panel's top left                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------ |
+| Below Roster         | the roster's left edge, 16 px under the last circle's HP bar                                |
+| Next to Roster       | 16 px right of the circles, level with key 1 (x 80, y 24)                                   |
+| Below Weather Notice | right-aligned 24 px in, 16 px under the weather card's full height (y 322)                  |
+| Centered Right       | right-aligned 24 px in, its top 138 px above the screen's middle line (y 402 at 1080p)      |
+
+The sizes below are the panel's own, before the 75% scale.
 
 | Element         | Wireframe (at 1080p)       | Built                                                       |
 | --------------- | -------------------------- | ----------------------------------------------------------- |
-| Panel           | 325 px wide, x 14, y 12    | 320 px wide, x 16, y 16, 12 px padding, 10 px between parts |
+| Panel           | 325 px wide, x 14, y 12    | 320 px wide, 12 px padding, 10 px between parts (#218: placed above) |
 | Header          | "Active Slot[DPS]", 30 px  | 24 px tall: name 16 px, number 24 px, "DPS" 14 px (Michroma) |
 | Sparkline strip | 278 x 44                   | 296 x 44 (a 292 x 40 canvas inside the 2 px outline)        |
 | List rows       | 42 px apart                | 14 px Michroma, 24 px apart                                 |

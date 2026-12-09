@@ -61,7 +61,12 @@ G.Game = (() => {
       () => quitRun() // a click passes its event, which must not read as keepsEvs
     );
     if (G.PauseMenu.ready)
-      G.PauseMenu.wire({ resume: togglePause, endRun: endRunFromPause, settings: () => G.SettingsUI.open('sound') });
+      G.PauseMenu.wire({
+        resume: togglePause,
+        endRun: endRunFromPause,
+        settings: () => G.SettingsUI.open('sound'),
+        bond: openBondScreen,
+      });
     Backdrop.init();
     last = performance.now();
     requestAnimationFrame(loop);
@@ -100,13 +105,13 @@ G.Game = (() => {
     }
   }
 
-  /** Solo pause screen: the Poke Ball menu (#82, js/ui/pause-menu.js); the old Team summary if its libraries failed to load. */
+  /** Solo pause screen: the pause menu (#82, #233, js/ui/pause-menu.js); the old Team summary if its libraries failed to load. */
   function showSoloPause() {
     if (G.PauseMenu.ready) G.PauseMenu.open();
     else G.RunUI.showPause();
   }
 
-  /** The pause menu's End answer (it asks inside the ball first, js/ui/pause-menu.js). */
+  /** The pause menu's End Run answer (it asks "End Run?" first, js/ui/pause-menu.js). */
   function endRunFromPause() {
     if (state !== 'paused') return;
     G.PauseMenu.hideNow();
@@ -137,7 +142,7 @@ G.Game = (() => {
       if (!G.Debug.quietPauseActive()) showSoloPause(); // ?dev quiet pause (#54): freeze the frame, no menu
       G.Audio.sfx('pause');
     } else if (state === 'paused') {
-      // The Poke Ball menu answers the key itself (G.PauseMenu.answerPauseKey) and plays its closing first; the game
+      // The pause menu answers the key itself (G.PauseMenu.answerPauseKey) and plays its exit first; the game
       // stays paused until it is gone.
       const resumeOnceClosed = () => {
         if (state !== 'paused') return;
@@ -163,6 +168,7 @@ G.Game = (() => {
     awayBy = null;
     openItem = null; // an item choice or queued items left by the last run never carry over
     laterItems.length = 0;
+    bondOfferDue = false;
     redoUsed = false; // Re-Do available again this run
     if (G.Items.resetRun) G.Items.resetRun(); // reset the Snowball Badge counter
     const save = G.DB.save;
@@ -430,22 +436,18 @@ G.Game = (() => {
       state = 'levelup';
       G.UI.hide('scr-pause');
       G.Audio.sfx('levelup');
-      G.RunUI.showLevelUp(
-        level,
-        G.LevelUp.offer(pl, 3, roster),
-        (card, t) => {
-          G.Audio.sfx('confirm');
-          card.apply(pl, t && t.pl, t && t.move);
-          G.Coop.localPicked();
-        },
-        true
-      );
+      // the co-op wait line under the cards is deferred to #250
+      G.LevelUpScreen.open(level, G.LevelUp.offer(pl, 3, roster), (card) => {
+        G.Audio.sfx('confirm');
+        card.apply(pl);
+        G.Coop.localPicked();
+      });
     },
-    waiting(names) {
-      G.RunUI.setWaiting(names);
+    waiting() {
+      // who still has to choose: the wait line is deferred to #250
     },
     resume() {
-      G.RunUI.closeLevelUp();
+      G.LevelUpScreen.close();
       if (state === 'levelup') {
         state = holdBy.length ? 'held' : 'playing';
         afterLevelUp();
@@ -487,7 +489,7 @@ G.Game = (() => {
       const mine = G.UI.isOpen('scr-bond');
       if (holdBy.length) {
         if (state === 'playing') state = 'held';
-        if (pl && pl.bonds > 0) offerBond(true); // if you also have a link, you choose at the same time
+        if (pl && pl.bonds > 0) offerBond(); // if you also have a link, you choose at the same time
         const others = holdBy.filter((n) => n !== (G.Social.me && G.Social.me.name) && n !== 'Tú');
         if (!mine && others.length)
           G.Spawner.say(
@@ -657,6 +659,7 @@ G.Game = (() => {
         coop, // #103: co-op keeps the old results card
         caught,
         evs,
+        morale: friendship, // #236: Run Review's Morale panel, each copy's friendship and fatigue before and after
         breakdown:
           Object.entries(parts)
             .filter(([, v]) => v)
@@ -667,9 +670,12 @@ G.Game = (() => {
         pl = null;
         G.Flow.afterRun();
         // #146: catches that did not all fit wait for the keep-or-sell list; otherwise the short notice. The ready
-        // toasts follow either (#139 8c part 4).
-        if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore, 0));
-        else readyToasts(readyBefore, catchNotice(settled));
+        // toasts go first either way (#139 8c part 4), so the catch notice is the newest and shows (#209).
+        if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore));
+        else {
+          readyToasts(readyBefore);
+          catchNotice(settled);
+        }
       }
     );
   }
@@ -677,21 +683,19 @@ G.Game = (() => {
   const CATCH_TOAST_MS = 5000,
     READY_TOAST_MS = 3000;
 
-  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list, #146).
-   *  Returns how long its toast shows (0 for none). */
+  /** #136: back at the menu, which catches joined the Pokebox (a full box holds them for the keep-or-sell list,
+   *  #146). */
   function catchNotice(settled) {
-    if (!settled.placed.length) return 0;
-    G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', CATCH_TOAST_MS);
-    return CATCH_TOAST_MS;
+    if (settled.placed.length) G.UI.toast(settled.placed.join(', ') + ' joined your Pokebox!', CATCH_TOAST_MS);
   }
 
-  /** #139 8c part 4 (F13): one "is ready to evolve!" toast after another, from `delay` ms, for each copy that became
-   *  ready since `readyBefore` (kept catches included, so it is read after the keep-or-sell list). */
-  function readyToasts(readyBefore, delay) {
+  /** #139 8c part 4 (F13): an "is ready to evolve!" toast for each copy that became ready since `readyBefore` (kept
+   *  catches included, so it is read after the keep-or-sell list), all at once: the toasts stack (#209), and past the
+   *  stack's limit the oldest wait hidden until newer ones close. */
+  function readyToasts(readyBefore) {
     const save = G.DB.save;
-    G.Evolution.newlyReady(save, readyBefore).forEach((uid, index) =>
-      setTimeout(() => G.UI.toast(G.Evolution.readyNotice(save, uid), READY_TOAST_MS), delay + index * READY_TOAST_MS)
-    );
+    for (const uid of G.Evolution.newlyReady(save, readyBefore))
+      G.UI.toast(G.Evolution.readyNotice(save, uid), READY_TOAST_MS);
   }
 
   /*
@@ -743,49 +747,78 @@ G.Game = (() => {
     state = 'levelup';
     G.Audio.sfx('levelup');
     G.SimBus.emit('card:offer', { level: pl.level, options: cards.map((card) => card.key || card.title) }); // #166
-    G.RunUI.showLevelUp(pl.level, cards, (card) => {
+    G.LevelUpScreen.open(pl.level, cards, (card) => {
       G.Audio.sfx('confirm');
       card.apply(pl);
       G.SimBus.emit('card:pick', { level: pl.level, key: card.key || card.title, choice: card.choice || null }); // #166
       state = 'playing';
     });
     // confetti from the popup's top corners; it fades out over 1 s once the screen closes (js/ui/confetti.js)
-    if (G.Confetti) G.Confetti.burstFrom('scr-levelup');
+    if (G.Confetti) G.Confetti.burstFrom('scr-levelup', G.LevelUpScreen.windowElement);
   }
 
   // ---------------- links ----------------
 
-  /**
-   * A gym win's link: you choose which moves fuse.
-   * If it cannot happen now (there are not two free), it is held until you learn
-   * another move. It is checked every frame: if another screen covers it (group
-   * level cards, pause), it shows again on closing it.
-   * @param quiet  do not warn if it still cannot happen
-   */
-  function offerBond(quiet = false) {
-    if (!pl || pl.bonds <= 0 || pl.dead || (state !== 'playing' && state !== 'held') || G.GymArena.inArena) return;
+  const BOND_REFUSALS = Object.freeze({
+    none: 'No bond to use. Beat a Gym Leader to earn one.',
+    inGym: "You can't bond during a gym fight.",
+    nobody: 'No one can bond yet. Learn another move first.',
+  });
+  let bondOfferDue = false; // a gym win's bond has not been offered yet (another screen is in the way)
+
+  const someoneCanBond = () => roster.some((member) => !member.dead && member.bondOptions());
+  /** Why the team cannot bond now, or null. */
+  function bondRefusal() {
+    if (pl.bonds <= 0) return BOND_REFUSALS.none;
+    if (G.GymArena.inArena) return BOND_REFUSALS.inGym;
+    return someoneCanBond() ? null : BOND_REFUSALS.nobody;
+  }
+
+  /** A gym win offers its bond once (#222): now, or on the first frame with no other screen in the way. After that a
+   *  bond waits for the bond key or the pause menu's bond well. */
+  function offerBond() {
+    bondOfferDue = !!pl && pl.bonds > 0;
+    if (!bondOfferDue || pl.dead || (state !== 'playing' && state !== 'held') || G.GymArena.inArena) return;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return; // a shop or a catch holds it back until you leave
-    // The link belongs to the team: any living member that can bond now may take it (picked on the screen).
-    const choices = roster.filter((f) => !f.dead).map((f) => ({ f, opt: f.bondOptions() }));
-    if (!choices.some((c) => c.opt)) {
-      if (!quiet) G.Spawner.say('Guardas el vínculo: aprende otro movimiento para usarlo', 3, true);
-      return;
-    }
-    // The game stops; in a group, for everyone until each one picks (G.Coop.holdStart).
-    state = 'choice';
-    if (G.Coop.active) G.Coop.holdStart();
+    bondOfferDue = false;
+    if (!someoneCanBond()) return G.Spawner.say('Bond saved: learn another move to use it', 3, true);
     G.Audio.sfx('levelup');
-    G.RunUI.showBond(choices, (f, opt, picked) => {
-      const left = Math.max(0, pl.bonds - 1);
-      const group = f.fuse(picked, opt.group);
-      pl.bonds = left; // fuse() spends the chosen member's copy; the live count is the one on the field
-      G.Audio.sfx('legend');
-      G.FX.ring(pl.x, pl.y, 8, 130, '#ff8ad8', 0.8, 6);
-      G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, '#ffb3e6', 40, 240);
-      G.Spawner.say('¡Vínculo! ' + group.length + ' movimientos a la vez', 2.6, true);
-      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
-      if (G.Coop.active) G.Coop.holdEnd();
+    showBondScreen();
+  }
+
+  /** The bond key or the pause menu's bond well (anchor: the well, which a refusal's toast sits by). */
+  function openBondScreen(anchor) {
+    const refusal = bondRefusal();
+    G.Audio.sfx(refusal ? 'error' : 'confirm');
+    if (refusal) G.UI.toast(refusal, undefined, 'bad', { anchor, id: 'refusal:bond' });
+    else showBondScreen();
+  }
+
+  /** The bond screen over the run, which stops (in a group, for everyone until each one picks: G.Coop.holdStart), or
+   *  over the pause menu, which it returns to. */
+  function showBondScreen() {
+    if (!G.BondUI.ready) return;
+    const overRun = state !== 'paused';
+    if (overRun) state = 'choice';
+    if (overRun && G.Coop.active) G.Coop.holdStart();
+    G.BondUI.open(roster, {
+      onBond: spendBond,
+      onClose() {
+        screenJustClosed = true;
+        if (!overRun) G.PauseMenu.refresh();
+        else if (G.Coop.active) G.Coop.holdEnd();
+      },
     });
+  }
+
+  function spendBond(member, option, moves) {
+    const left = Math.max(0, pl.bonds - 1);
+    const group = member.fuse(moves, option.group);
+    pl.bonds = left; // fuse() spends the chosen member's copy; the live count is the one on the field
+    G.Audio.sfx('legend');
+    G.FX.ring(pl.x, pl.y, 8, 130, G.Tokens.color('color.pink.base'), 0.8, 6);
+    G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, G.Tokens.color('color.pink.light'), 40, 240);
+    G.Spawner.say('Bond! ' + group.length + ' moves at once', 2.6, true);
   }
 
   // ---------------- Move Shop (step 4) ----------------
@@ -793,15 +826,16 @@ G.Game = (() => {
   /**
    * Walking into a shop (js/systems/shops.js) opens its screen (js/ui/shop-ui.js) and pauses the run, like the bond screen.
    * It never opens over another screen: false, so the visit is not used up and it tries again next frame. On Leave the run
-   * goes on; a held bond that a purchase made usable opens on the next frame (offerBond, as today).
+   * goes on; a purchase that makes a held bond usable only shows a toast (#222, js/ui/shop-ui.js).
    */
   function openShop(shop) {
-    if (!pl || pl.dead || state !== 'playing' || G.Coop.active) return false;
+    if (!pl || pl.dead || state !== 'playing' || G.Coop.active || !G.ShopUI.ready) return false;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return false;
     state = 'choice';
     G.Audio.sfx('confirm');
+    // #228: the run resumes on the frame after the close, so the key that closed the shop (Esc, Space) is gone
     G.ShopUI.open(shop, () => {
-      if (state === 'choice') state = 'playing';
+      screenJustClosed = true;
     });
     return true;
   }
@@ -1033,7 +1067,11 @@ G.Game = (() => {
   // ---------------- keyboard ----------------
 
   let settingsWasOpen = false; // Settings' own key listener closes it on Esc before this frame reads the same Esc
+  // #228, #222: a shop or the bond screen closed on a keydown; this frame still holds that key, so it reads no key and
+  // the next resumes the run
+  let screenJustClosed = false;
   function handleKeys() {
+    if (screenJustClosed) return;
     if (G.SettingsUI.isOpen) {
       settingsWasOpen = true;
       if (G.Input.tap('escape')) G.SettingsUI.close();
@@ -1044,7 +1082,7 @@ G.Game = (() => {
       if (G.Input.tap('escape')) return; // that Esc closed Settings: it must not also close the pause menu behind it
     }
     if (state === 'levelup') {
-      G.RunUI.levelKeys();
+      G.LevelUpScreen.keys();
       return;
     }
     if (G.UI.isOpen('scr-shop')) {
@@ -1056,11 +1094,7 @@ G.Game = (() => {
       return;
     }
     if (G.UI.isOpen('scr-bond')) {
-      // Pokemon step: the team keys (1 to 6); move steps: the attack keys.
-      const mon = G.RunUI.bondPickingMon();
-      for (let i = 0; i < (mon ? 6 : 4); i++) {
-        if (G.Input.action((mon ? 'swap_' : 'attack_') + (i + 1))) G.RunUI.pickBond(i);
-      }
+      G.BondUI.keys();
       return;
     }
     if (G.UI.isOpen('scr-item')) {
@@ -1075,7 +1109,7 @@ G.Game = (() => {
       if (
         G.Input.tap('escape') &&
         !G.UI.isOpen('scr-profile') &&
-        ['scr-dex', 'scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
+        ['scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
       )
         G.MenuUI.open();
       return;
@@ -1094,6 +1128,7 @@ G.Game = (() => {
       return;
     } // the summary sheet's keys (solo pause, end-of-run team view)
     if (state !== 'playing' || !pl) return;
+    if (G.Input.action('bond') && !pl.dead) return openBondScreen();
     // Move slots (slice 3, D4): the member's controller lists the slot keys and cycle keys that went down this frame, in key order.
     pl.takeSlotInput();
   }
@@ -1112,6 +1147,17 @@ G.Game = (() => {
   // the HTML HUD (hidden by pause-menu.css) is not read; frozenRedraw asks for one more frame (a resize, a setting).
   let frozenRedraw = false;
   const heldByPauseMenu = () => state === 'paused' && !!pl && G.PauseMenu.ready && G.PauseMenu.isFullyOpen();
+  // #209: any stop of the run (the pause menu, the level-up draft, the choice screens) holds the toasts showing, and
+  // resuming lets them run on (decision 2026-12-04-209-no-swipe-pause-holds-toasts). Read once a frame, so none of
+  // the state changes is touched; the co-op hold state ('held') is left out (local-first, reached only in a group).
+  const RUN_STOPPED_STATES = new Set(['paused', 'levelup', 'choice']);
+  let toastsHeld = false;
+  function syncToastHold() {
+    const stopped = RUN_STOPPED_STATES.has(state);
+    if (stopped === toastsHeld) return;
+    toastsHeld = stopped;
+    G.UI.holdToasts(stopped);
+  }
   // The next frame is requested BEFORE anything else: if something fails midway, the
   // game continues (before it would freeze forever and you had to reload;
   // that is how a huge game was lost once).
@@ -1132,7 +1178,7 @@ G.Game = (() => {
         try {
           G.UI.hideAll();
           quitRun(true); // a crash is not the player's choice: the run's EVs are kept
-          G.UI.toast('El juego ha fallado: tu partida se ha guardado hasta aquí', 5000);
+          G.UI.toast('The game crashed: your run has been saved up to this point', 5000);
         } catch (e2) {
           console.error('[Game] could not close the game:', e2);
         }
@@ -1172,8 +1218,13 @@ G.Game = (() => {
     frozenRedraw = false;
     if (!held) G.HudOverlay.sync(!!pl && state !== 'ui'); // #64: the HTML HUD reads the frame just drawn
     G.UI.tick(dt);
+    syncToastHold();
 
     G.Input.endFrame();
+    if (screenJustClosed) {
+      screenJustClosed = false;
+      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
+    }
   }
 
   function update(dt) {
@@ -1282,7 +1333,7 @@ G.Game = (() => {
       G.GymArena.inArena ? 'gym' : G.EnemyMgr.bossAlive() ? 'boss' : G.BIOME_MUSIC[biome % G.BIOME_MUSIC.length]
     );
     if (!coop || G.Coop.isHost) maybeLevelUp();
-    if (pl.bonds > 0) offerBond(true);
+    if (bondOfferDue) offerBond();
     if (G.Coop.isHost) checkAllDown(dt);
   }
 
@@ -1647,11 +1698,7 @@ G.Flow = {
     G.GoalsUI.init();
     G.ProfileUI.init();
     G.SettingsUI.init();
-    G.SupportUI.init();
-    G.NewsUI.init();
     G.Updater.init();
-    // Your name at the top right opens your profile.
-    document.getElementById('user-pill').onclick = () => G.GoalsUI.open('profile');
     G.Audio.music('village'); // plays after the first click (the browser requires it)
     G.Game.init();
     // The database (cloud or local) restores the previous session.

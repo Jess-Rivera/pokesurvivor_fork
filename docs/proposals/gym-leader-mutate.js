@@ -31,7 +31,7 @@ const M = [
   ['hpMult does not carry forward', GY, 'if (k <= loop) at = m[k];', 'if (k === loop) at = m[k];'],
   // hit parity
   ['hit i-frames stay on', LD, "get hitIframes() {\n    const v = this.rule('hitIframes');", "get hitIframes() {\n    return 0.45;\n    const v = this.rule('hitIframes');"], // slice 6 retarget
-  ['the melee cushion is off for a leader', PL, 'const close = this.activeGroup().some(', 'const close = !this.isRival && this.activeGroup().some('], // slice 8 retarget
+  ['the melee cushion is off for a leader', PL, 'const close = this.meleeCushion();', 'const close = this.isRival ? 1 : this.meleeCushion();'], // slice 8 retarget
   ['the attacker items are dropped', FX, 'b.itemMul = G.Stats.itemDmgMul(b.owner, def.type, typeK(b.owner, def.type, pl));', 'b.itemMul = 1;'],
   ['takeHit ignores the items', PL, '* (b.itemMul || 1);', ';'],
   ['Power Stone is dropped', FX, 'b.stone = b.owner.stoneType === def.type;', 'b.stone = false;'],
@@ -56,7 +56,7 @@ const M = [
   ['the heading never reaches the controller', AI, 'axis: () => this.active.heading,', 'axis: () => [0, 0],'], // LEADER-AI slice 1 retarget
   ['no self heal restriction', LD, 'rules.healLimit != null ? rules.healLimit : ', ''],
   ['tells cannot be turned off', LD, "return this.rule('tells') !== false;", 'return true;'], // #41 retarget: the Body's tellsOn
-  ['the caster installs heal on the leader', LD, '    this.aim = 0;\n', '    this.aim = 0;\n    this.heal = (n) => n;\n'], // slice 5a, #41 retarget, #45 retarget
+  // #213 (2026-12-02): 'the caster installs heal on the leader' went with the harness's own-property layout check (cut)
   ['flinch keeps the old D5 rule', LD, '    this.tell = null;\n    G.MoveSim.flinch(this);', '    this.tell = null;\n    this.firstWaitLeft = 1;'], // slice 8, 5a, #41 retarget
   ['flinch keeps the tell', LD, '    this.tell = null;\n    G.MoveSim.flinch(this);', '    G.MoveSim.flinch(this);'], // slice 8, 5a, #41 retarget
   ['an asleep leader flinches', LD, 'applyFlinch() {\n    if (this.dead || G.Status.stunned(this)) return false;', 'applyFlinch() {\n    if (this.dead) return false;'],
@@ -76,8 +76,8 @@ const M = [
   ['applyPoison ignores Toxic', LD, "lv >= 2 ? 'toxic' : 'poison'", "'poison'"],
   ['applySlow missing', LD, 'this.slowT = Math.max(this.slowT, dur);', ''],
   // data and validator
-  ['Misty is not switched on', GY, 'playerEntity: true, // entity model slice 5', '// entity model slice 5'],
-  ['Misty loses her hpMult', GY, 'hpMult: { 1: 25, 2: 19 },', 'hpMult: { 1: 13, 2: 19 },'], // slice 7 retarget
+  ['Misty is not switched on', GY, 'playerEntity: true, // entity model slice 5', '// entity model slice 5'], // #213: caught by the validator checks on her clone
+  // #213 (2026-12-02): 'Misty loses her hpMult' went with the cut check that pinned her hpMult
   ['unknown restrictions pass', GY, "for (const k of unknownKeys(rules, RESTRICTION_KEYS)) bad.push((g.leader || '?') + ': unknown restriction ' + k);", ''],
   ['bad tells pass', GY, "if (rules.tells != null && typeof rules.tells !== 'boolean')", 'if (false)'],
   ['bad healLimit passes', GY, 'if (rules.healLimit != null && !(Number.isInteger(rules.healLimit) && rules.healLimit >= 0))', 'if (false)'],

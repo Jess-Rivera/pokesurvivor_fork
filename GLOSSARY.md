@@ -82,6 +82,13 @@ _Avoid_: friendship minutes, happiness
 
 Rule: decision 2026-11-29-139-8c-friendship-fatigue-model
 
+**Morale panel** (`pause.pokemonMorale`):
+The Run Review panel that shows the friendship and the fatigue of the shown Pokemon before and after the run. It is only in Run Review, under the run stats. A member that has no saved copy shows "-".
+
+_Avoid_: Bond panel (a bond is a bonded move group)
+
+Rule: docs/PAUSE-MENU.md section 7, decision 2026-12-07-236-end-screen-mockup-picks
+
 **Gym**:
 A fight at a gate on the map: a type-matched arena against a leader's signature Pokemon with hand-authored moves, at the run-time level + 4. Replaced the rifts.
 
@@ -120,6 +127,13 @@ Rule: BOSS-REWORK.md section 4a (approved, not built)
 The end-of-region choice that goes back to the main menu with the completion bonus.
 
 Rule: BOSS-REWORK.md section 4a
+
+**TR Shop**:
+The in-run shop building that sells TRs for Silver. A TR stays with the Pokemon for that run only. The other in-run shop building is the Move Trainer.
+
+_Avoid_: TM Mart, TR Mart
+
+Rule: decision 2026-12-05-228-tr-shop-name
 
 ### Combat entities
 
@@ -429,6 +443,26 @@ Imagine deleting a module. If the complexity vanishes, it was a pass-through; if
 
 Rule: docs/TEST-FIRST.md "Designing for testability"
 
+### UI library pieces
+
+A piece is named by its look (decision 2026-11-18-155-library-pieces-named-by-look). The board, tools/library/index.html, draws every piece. These names came with #239.
+
+**slider.track**:
+A number setting as a strip filled teal up to a white handle, with its readout on the right. `G.Lib.Slider`.
+_Avoid_: range input
+
+**toggle.button**:
+A value that stays picked, one strip of segments with the picked one filled teal (Fullscreen | Windowed). `G.Lib.ToggleButton`. button.glitch stays the action button, and toggle.power stays the on and off switch.
+_Avoid_: radio, segmented control
+
+**tab.rail**:
+The column of tabs that picks the page of a window (Settings; Missions and Achievements). `G.Lib.Tabs`.
+_Avoid_: category list
+
+**field.cycler**:
+A setting with more than 2 values: field.text's box with an arrow on each side and the value in the middle. `Cycler` in `G.Lib.Field`.
+_Avoid_: spinner, carousel
+
 ### How we work
 
 **Slice**:
@@ -471,5 +505,7 @@ Rule: docs/TEST-FIRST.md
 - A glossary, not a spec: each entry says what a thing IS in one or two sentences. The rule lives in the spec named on its `Rule:` line.
 - Only this project's terms. General programming terms do not belong.
 - English only. Spanish code names go in docs/SPANISH-CODE-REFERENCE.md.
+- An `_Avoid_` line gives the words that must not name the term above it. Each word stays correct in its other
+  meanings (decision 2026-12-05-avoid-words-name-only-their-term).
 - When a term is resolved in chat, the assistant adds or edits the entry right away and says so in one line. When a word is fuzzy, overloaded, or conflicts with an entry here, or when something said about how a thing works disagrees with the code or spec, the assistant flags it in one line and asks which is right.
 - Terms the assistant could not define from the specs: link, tempo, power, enrage. They wait for a grilling session.

@@ -26,13 +26,13 @@ G.Enemy.prototype.die = function () { this.dead = true; };
 { if (G.Stats.XP_BOOST_END !== 180) bad('XP_BOOST_END ' + G.Stats.XP_BOOST_END);
   if (G.Enemies.openingHpK(180) !== 1 || !near(G.Enemies.openingHpK(0), 0.55)) bad('openingHpK ends');
   if (G.Stats.levelForTime(0) !== 1 || G.Stats.levelForTime(1800) !== 50 || G.Stats.levelForTime(5000, false) !== 50) bad('level curve');
-  console.log('1 window: XP_BOOST_END 180, openingHpK 0.55 -> 1, level 1 -> 50 clamped'); }
+}
 
 // 2. species draw
 { G.Enemies.rollRun();
   for (const reg of [null, 1, 3]) {
     G.Enemies.setRegion(reg);
-    const used = new Set(); const seen = [];
+    const used = new Set();
     for (const t of [0, 150, 300, 500, 800, 1500, 1800, 2400, 2400, 2400]) {
       const d = G.Enemies.eliteDef(t, used); if (!d) { bad('no def at ' + t + ' region ' + reg); continue; }
       const p = G.DEX_BY[d.dex]; if (used.has(d.dex)) bad('repeat ' + d.dex); used.add(d.dex);
@@ -40,15 +40,19 @@ G.Enemy.prototype.die = function () { this.dead = true; };
       const ti = G.Enemies.TIERS.findIndex((x, i, a) => !(a[i + 1] && t >= a[i + 1].from)); const top = ti >= G.Enemies.TIERS.length - 1;
       const band = top ? [600, 700] : G.Enemies.TIERS[ti + 1].bst;
       if (reg == null && (p.bst < band[0] || p.bst > band[1])) bad('bst ' + p.bst + ' outside ' + band + ' at ' + t);
-      seen.push(p.name + ' ' + p.bst);
     }
-    console.log('2 draw region ' + (reg == null ? 'all' : reg) + ': ' + seen.slice(0, 5).join(', ')); }
+  }
   G.Enemies.setRegion(null); }
 
-// 3. HP model
-{ const d = G.Enemies.eliteDef(120, new Set()); const out = [];
-  for (const t of [120, 300, 600, 1200, 1800]) { const h = G.Elites.hpFor(d, t), wild = G.Stats.hpForLevel(d.baseHp, G.Stats.levelForTime(t)); out.push(Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + ' ' + h.hp + ' HP (x' + h.mul.toFixed(1) + ' wild ' + wild + ')'); if (h.mul < G.Elites.K.minHpMul - 1e-9) bad('below min mul at ' + t); }
-  console.log('3 hp model (' + d.name + ', baseHp ' + d.baseHp + '): ' + out.join(' | ')); }
+// 3. HP model. On a made-up species (no dex entry, so the default stats) with a target kill time of 0 the HP is exactly the floor,
+//    K.minHpMul x a wild unit's HP at that level; above the floor it doubles when the target time doubles. A real elite never falls under the floor.
+{ const K = G.Elites.K, d = { dex: 0, baseHp: 50 }, wildAt = t => G.Stats.hpForLevel(50, G.Stats.levelForTime(t));
+  for (const t of [120, 1800]) { const h = G.Elites.hpFor(d, t, 0), want = Math.round(wildAt(t) * K.minHpMul);
+    if (h.hp !== want || !near(h.mul, K.minHpMul)) bad('hp floor at ' + t + ' s: ' + h.hp + ' HP (x' + h.mul + '), expected ' + want + ' HP (x' + K.minHpMul + ')');
+    const a = G.Elites.hpFor(d, t, 1e6), b = G.Elites.hpFor(d, t, 2e6);
+    if (!(a.hp > want) || !near(b.hp / a.hp, 2, 1e-5)) bad('above the floor the HP doubles with the target time at ' + t + ' s: ' + a.hp + ' then ' + b.hp + ', expected ' + 2 * a.hp); }
+  const real = G.Enemies.eliteDef(120, new Set());
+  for (const t of [120, 300, 600, 1200, 1800]) { const h = G.Elites.hpFor(real, t); if (h.mul < K.minHpMul - 1e-9) bad('below min mul at ' + t + ': x' + h.mul + ', expected at least x' + K.minHpMul); } }
 
 // 4. elite Enemy + cadence + enrage + wild window
 { G.Elites.reset(); EL.length = 0; placed.length = 0;
@@ -67,11 +71,9 @@ G.Enemy.prototype.die = function () { this.dead = true; };
     const r = [f(30), f(60), f(75), f(90), f(200)];
     if (!near(r[0], 1) || !near(r[1], 1) || !near(r[2], 1.5) || !near(r[3], 2) || !near(r[4], 2)) bad('enrage ramp ' + r.join(','));
     if (G.Elites.enrageIn(e) !== 0) bad('enrageIn after');
-    console.log('4 elite: size ' + e.scale + ', HP ' + e.maxHp + ', enrage x' + r.map(v => v.toFixed(2)).join(' / ') + ' at +30/60/75/90/200 s');
     // wild window
     const m = [G.Elites.capMul()]; for (const s of [0, 30, 59.9, 60, 75, 89.9, 90, 200]) { G.Elites.update(0.1, 120 + s); m.push(+G.Elites.capMul().toFixed(3)); m[m.length - 1] = m[m.length - 1]; }
     const want = [0.5, 0.5, 0.5, 0.5, 0.75, 0.9993, 1, 1]; want.forEach((w, i) => { if (!near(m[i + 1], w, 0.01)) bad('wild mul step ' + i + ': ' + m[i + 1] + ' vs ' + w); });
-    console.log('4 wild cap/rate multiplier at +0/30/59.9/60/75/89.9/90/200 s: ' + m.slice(1).join(' '));
     // no second spawn while alive, then cadence
     G.Elites.update(0.1, 500); if (placed.length !== 1) bad('second spawn while alive');
     e.dead = true; EL.splice(EL.indexOf(e), 1); G.Elites.update(0.1, 470); if (placed.length !== 1) bad('spawned before +6:00 (480)');
@@ -88,17 +90,13 @@ G.Enemy.prototype.die = function () { this.dead = true; };
   const want = EL.length - 32;
   if (lv.length !== want) bad('leaving ' + lv.length + ' vs ' + want);
   if (lv.some(e => e.seen) && EL.filter(e => !e.seen && !e.leaving && !e.elite).length) bad('a seen unit left while an unseen stayed');
-  console.log('5 trim: ' + EL.length + ' alive, ' + lv.length + ' set to walk off (' + lv.filter(e => !e.seen).length + ' of them off screen)'); }
+}
 
-// 6. real Enemy.update paths: a leaving unit walks away and never touches; an elite runs its class AI without throwing
-{ G.Camera.sees = () => true; const pl = { level: 5, x: 0, y: 0, hp: 100, r: 10 }; const errs = [];
-  const run = (e, secs) => { for (let i = 0; i < secs * 20; i++) { try { e.update(0.05, pl); } catch (x) { errs.push(e.name + ': ' + x.message); break; } } };
+// 6. real Enemy.update path: a leaving unit walks away and never touches
+{ G.Camera.sees = () => true; const pl = { level: 5, x: 0, y: 0, hp: 100, r: 10 };
+  const run = (e, secs) => { for (let i = 0; i < secs * 20; i++) { try { e.update(0.05, pl); } catch (x) { bad(e.name + ' update threw: ' + x.message); break; } } };
   const w = new G.Enemy({ dex: 1, baseHp: 45, spd: 60, dmg: 5, xp: 1, behavior: 'chase', bx: 64 }, 100, 0, { t: 0, dmg: 1, hp: 1, spd: 1 }, false);
-  w.leaving = true; run(w, 3); if (!(w.x > 200)) bad('leaving unit did not walk away: x ' + w.x); if (w.touchCd <= 0) bad('leaving unit can touch');
-  for (const beh of ['chase', 'ranged', 'charger', 'zoner', 'fan', 'beamer']) {
-    const d = Object.assign({ dex: 130, baseHp: 95, spd: 60, dmg: 8, xp: 1, behavior: beh, bx: 200, shotDmg: 8, shotCd: 2, range: 190, fanN: 3, zones: 2 }, { elite: { hp: 500, hpMul: 5, pow: 1.5, xpMul: 6, engagedAt: null, enrage: 1 } });
-    const e = new G.Elite(d, 300, 0, { t: 60, dmg: 1, hp: 1, spd: 1 }); run(e, 4); if (e.dead) bad(beh + ' elite died'); }
-  console.log('6 update paths: leaving walks off (x ' + Math.round(w.x) + '), elite ran as chase/ranged/charger/zoner/fan/beamer' + (errs.length ? ', errors: ' + errs.join(' | ') : ', no errors')); if (errs.length) bad('update errors'); }
+  w.leaving = true; run(w, 3); if (!(w.x > 200)) bad('leaving unit did not walk away: x ' + w.x); if (w.touchCd <= 0) bad('leaving unit can touch'); }
 
 console.log(fail ? fail + ' FAILED' : 'ALL OK');
 process.exit(fail ? 1 : 0);

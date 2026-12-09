@@ -4,6 +4,7 @@
 // The expected values come from the acquisition spec sections 2 to 4 (docs/AI Outputs/Old txt files/Acquisition v2 -
 // Spec.txt: the cadence figures, the pool table, the 8:4:2:1 weights, the nature buckets, a 6-ball start) and from pokeapi's
 // pokemon_species.csv read here on its own, never from what the modules print. Part 6 checks relations (docs/TEST-FIRST.md).
+// #213: a clean run prints only the final line; the co-op check is cut (co-op is deferred).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = p => vm.runInThisContext(fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });
@@ -44,8 +45,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
   if (fired !== 25) bad('a rescue is certain by roll 25, fired at ' + fired);
   if (Rz.chance() !== K.baseChance) bad('the chance is back to the base after a rescue');
   Rz.tickRoll(K.rollEvery, () => 0.999);
-  if (!near(Rz.chance(), K.baseChance + K.chanceStep, 1e-9)) bad('a miss adds one step to the chance');
-  console.log('1 cadence: certain by roll 25, reset after a rescue, one step per miss'); }
+  if (!near(Rz.chance(), K.baseChance + K.chanceStep, 1e-9)) bad('a miss adds one step to the chance'); }
 
 // 2. the expected rescues by minute 10 / 20 / 30 / 60: the spec's figures, from an exact walk of its rule, then the module by simulation
 { const exact = n => { let d = new Map([[0, 1]]), total = 0; // fails so far -> probability
@@ -58,8 +58,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
     if (!near(count / runs, exact(mins), 0.08)) bad('simulated ' + (count / runs).toFixed(2) + ' rescues by ' + mins + ' min, the rule gives ' + exact(mins).toFixed(2));
   }
   Rz.reset(); for (let i = 0; i < 500; i++) Rz.update(0, G.Game.player, 100);
-  if (Rz.chance() !== K.baseChance || Rz.active) bad('no run time passing: no roll');
-  console.log('2 expected rescues by 10 / 20 / 30 / 60 min match the spec, and no time means no roll'); }
+  if (Rz.chance() !== K.baseChance || Rz.active) bad('no run time passing: no roll'); }
 
 // 3. the pool: the spec's table per region, and every member is Stage 1 by pokeapi's own csv (plus Gholdengo, the one exception)
 { const lines = fs.readFileSync(R + '/pokeapi-master/data/v2/csv/pokemon_species.csv', 'utf8').trim().split(/\r?\n/);
@@ -75,8 +74,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
     }
   }
   if (Rz.pool(null).length < Rz.pool(1).length * 5) bad('All regions pools every gen');
-  if (Rz.pool(9).some(m => m.dex === 617) || Rz.pool(5).some(m => m.dex === 617)) bad('Accelgor is not Stage 1 (Karrablast with a Shed Shell makes it)');
-  console.log('3 pool per region matches the spec table; every member is Stage 1 by pokeapi (Gholdengo the exception)'); }
+  if (Rz.pool(9).some(m => m.dex === 617) || Rz.pool(5).some(m => m.dex === 617)) bad('Accelgor is not Stage 1 (Karrablast with a Shed Shell makes it)'); }
 
 // 4. the pick: weighted by star 8 : 4 : 2 : 1 (spec share of rescues for Kanto 71 / 26 / 2 / 1)
 { const N = 200000, c = [0, 0, 0, 0, 0]; for (let i = 0; i < N; i++) c[Rz.pickSpecies(1, rnd).rarity]++;
@@ -85,8 +83,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
   const per = r => c[r] / Rz.pool(1).filter(m => m.rarity === r).length;
   if (!near(per(1) / per(4), 8, 1.2) || !near(per(2) / per(4), 4, 0.8)) bad('one 1 star species is 8 times a 4 star one: ' + (per(1) / per(4)).toFixed(1));
   const seen = new Set(), names = new Set(); for (let i = 0; i < 6000; i++) { const n = Rz.rollNature(rnd); seen.add(n); }
-  if (seen.size !== 25 || [...seen].some(n => n < 1 || n > 25)) bad('natures cover the pokeapi ids 1 to 25, got ' + seen.size);
-  console.log('4 the pick is star weighted 8 : 4 : 2 : 1; natures cover all 25'); }
+  if (seen.size !== 25 || [...seen].some(n => n < 1 || n > 25)) bad('natures cover the pokeapi ids 1 to 25, got ' + seen.size); }
 
 // 5. the event: toast, a guard on the map, three outcomes, and the cases that lose it
 const player = G.Game.player;
@@ -100,8 +97,7 @@ const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena
   // untouched: gone at the reach time, the guard leaves
   Rz.update(K.reachTime - 1, player, 100); if (!Rz.active) bad('still up one second before the reach time');
   Rz.update(2, player, 160);
-  if (Rz.active || !Rz.lastResult || Rz.lastResult.outcome !== 'gone' || !guards[0].leaving) bad('an untouched rescue is gone at the reach time and the guard leaves');
-  console.log('5a toast with the nature, one guard, one rescue at a time, gone when untouched'); }
+  if (Rz.active || !Rz.lastResult || Rz.lastResult.outcome !== 'gone' || !guards[0].leaving) bad('an untouched rescue is gone at the reach time and the guard leaves'); }
 { fresh(); Rz.debugFire(); const guard = guards[0];
   Rz.update(10, player, 110); Rz.onUberHit(guard);
   if (Rz.fightLeft() !== K.fightTime) bad('the fight clock starts at the first hit with the whole time');
@@ -110,23 +106,18 @@ const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena
   const r = Rz.lastResult;
   if (!r || r.outcome !== 'won' || r.timeFraction == null || r.timeFraction <= 0 || r.timeFraction >= 1) bad('a win in time locks in a fraction between 0 and 1: ' + JSON.stringify(r));
   if (r && !near(r.timeFraction, 0.75, 0.02)) bad('a fight that used a quarter of the clock leaves about three quarters, got ' + r.timeFraction);
-  if (!Rz.active || Rz.active.phase !== 'catch') bad('a won rescue with balls on the belt waits to be caught');
-  console.log('5b a win in time keeps the time left as a fraction, and the Stage 1 waits'); }
+  if (!Rz.active || Rz.active.phase !== 'catch') bad('a won rescue with balls on the belt waits to be caught'); }
 { fresh(); Rz.debugFire(); const guard = guards[0];
   Rz.onUberHit(guard); Rz.update(K.fightTime + 1, player, 200);
-  if (!Rz.lastResult || Rz.lastResult.outcome !== 'slow' || Rz.lastResult.timeFraction != null || !guard.leaving || Rz.active) bad('too slow: no catch, the guard leaves');
-  console.log('5c too slow loses it'); }
+  if (!Rz.lastResult || Rz.lastResult.outcome !== 'slow' || Rz.lastResult.timeFraction != null || !guard.leaving || Rz.active) bad('too slow: no catch, the guard leaves'); }
 { fresh(); G.GymArena.inArena = true;
   if (Rz.debugFire() || Rz.active) bad('a roll in a gym arena is lost');
   G.GymArena.inArena = false; Rz.debugFire(); G.GymArena.inArena = true; Rz.update(1, player, 100);
   if (Rz.active || !Rz.lastResult || Rz.lastResult.outcome !== 'lost') bad('entering a gym arena loses a rescue that is up');
-  fresh(); G.Coop.active = true; Rz.update(K.rollEvery * 30, player, 100);
-  if (Rz.active) bad('no rescue in co-op');
   fresh(); const free = G.World.isFree; G.World.isFree = () => false; Rz.debugFire();
   if (!Rz.active || Rz.hudTarget()) bad('with no free ground the rescue waits without an arrow');
   Rz.update(K.spotGiveUp + 1, player, 100); G.World.isFree = free;
-  if (Rz.active || !Rz.lastResult || Rz.lastResult.outcome !== 'lost') bad('no free ground for a few seconds: the rescue is lost');
-  console.log('5d lost in a gym arena, in co-op not at all, lost when no ground is free'); }
+  if (Rz.active || !Rz.lastResult || Rz.lastResult.outcome !== 'lost') bad('no free ground for a few seconds: the rescue is lost'); }
 
 // 5e. the wait after a win (#136): touching it opens the catch, a refusal retries, untouched it wanders off, an empty belt skips it
 const win = () => { fresh(); Rz.debugFire(); const guard = guards[0]; Rz.onUberHit(guard); Rz.update(10, player, 110); Rz.onUberDown(guard); return Rz.active; };
@@ -147,8 +138,7 @@ const win = () => { fresh(); Rz.debugFire(); const guard = guards[0]; Rz.onUberH
   if (Rz.active) bad('untouched, the Stage 1 wanders off after the catch wait');
   pokeBalls(G.DB.save, 0); win();
   if (Rz.active || !said.some((t) => /ran off/.test(t))) bad('an empty belt at the win: it runs off at once');
-  refill(); player.x = 0; player.y = 0;
-  console.log('5e after a win: touch opens the catch, refused retries, untouched it wanders off, empty belt it runs off'); }
+  refill(); player.x = 0; player.y = 0; }
 
 // 6. the catch (#136): odds, flee, the belt and the held catches
 const C = G.Catch, save = G.DB.save, CK = C.K;
@@ -201,12 +191,10 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
     if ((outcome === 'caught') !== (roll.critical || roll.shakes === C.ODDS.shakes)) bad(m.name + ': ' + outcome + ' with ' + roll.shakes + ' shakes');
   }
   if (!thrown) bad('no throws checked');
-  console.log('6a odds rise with a faster win and capture rate, fall with star, World Level and badge debt; critical from 31 species; wobbles match the roll');
   // #137: a better ball's factor is bigger, and its odds are never lower, for every Pokemon
   const factor = (ballId) => C.rateParts(at(all[0]), ballId).ball;
   if (!(factor('ultra') > factor('great') && factor('great') > factor('poke'))) bad('the ball factor: Ultra above Great above Poke');
-  for (const m of all) if (!(p(m, {}, 'ultra') >= p(m, {}, 'great') && p(m, {}, 'great') >= p(m, {}, 'poke'))) bad(m.name + ': a better ball never lowers the odds');
-  console.log('6a balls: Ultra above Great above Poke, never lower odds'); }
+  for (const m of all) if (!(p(m, {}, 'ultra') >= p(m, {}, 'great') && p(m, {}, 'great') >= p(m, {}, 'poke'))) bad(m.name + ': a better ball never lowers the odds'); }
 { // 6b flee: misses until it runs off follow the nature bucket (spec: easy above default above hard)
   const misses = (name) => { refill(); C.begin(result(147, natureId(name), 0)); let n = 0, o;
     do { o = C.throwBall('poke', () => 0.9999); n++; } while (o === 'miss' && n < 50); return o === 'fled' ? n : -1; };
@@ -215,8 +203,7 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
   const hard = ['timid', 'careful', 'hasty', 'jolly', 'naive', 'rash', 'naughty'].map(misses);
   for (const [nm, list] of [['easy', easy], ['default', def], ['hard', hard]]) if (new Set(list).size !== 1 || list[0] < 1) bad('every ' + nm + ' nature allows the same misses: ' + list.join());
   if (!(easy[0] > def[0] && def[0] > hard[0])) bad('easy natures allow more misses than default, default more than hard: ' + [easy[0], def[0], hard[0]].join(' / '));
-  if (easy.length + def.length + hard.length !== 25) bad('the three buckets name all 25 natures');
-  console.log('6b flee by nature: easy ' + easy[0] + ' > default ' + def[0] + ' > hard ' + hard[0] + ' misses'); }
+  if (easy.length + def.length + hard.length !== 25) bad('the three buckets name all 25 natures'); }
 { // 6c the belt: a new save starts with 6 (spec), each throw uses exactly one, an empty belt opens nothing, an old save gets the start belt
   refill();
   if (C.total() !== 6 || save.belt.size !== 6) bad('a new save starts with a 6-ball belt, got ' + C.total());
@@ -250,8 +237,7 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
   C.throwBall('poke', () => 0.9999, 2);
   if (save.belt.slots.join() !== 'poke,,,poke,,poke') bad('a throw empties its own slot and no other: ' + save.belt.slots.join());
   if (C.throwBall('poke', () => 0.9999, 1) !== 'none' || save.belt.slots.join() !== 'poke,,,poke,,poke') bad('a throw from an empty slot does nothing');
-  C.letGo();
-  console.log('6c belt: starts at 6, one ball per throw, empty opens nothing, old saves fixed, a run start refills nothing'); }
+  C.letGo(); }
 { // 6d held catches: nothing enters the box mid-run; a kept run end places each with its nature, a quit places none
   refill(); const box0 = save.box.length, nat = natureId('timid');
   C.begin(result(147, nat, 1)); if (C.throwBall('poke', () => 0) !== 'caught') bad('a sure throw catches');
@@ -272,8 +258,7 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
   const sold = C.settle(true, full);
   if (full.box.length !== 500 * save.boxCount || sold.pending.length !== 1 || full.coins !== 0 || full.heldCatches.length !== 1) bad('a full box holds the catch for the keep-or-sell list');
   if (realSave !== G.DB.save) bad('the test save stays loaded');
-  refill();
-  console.log('6d held until the run ends: a quit loses them, a kept end places them with their nature, a full box holds them for the list'); }
+  refill(); }
 { // 6e the shown band (Jess, 2026-11-16): 2 x bandAccuracy wide, always holds the true chance, inside 0 to 100, off-centre by the
   // catch's own shift; one shift per catch, so the same shift keeps a higher chance's range at or above a lower one's
   const reach = CK.bandAccuracy, shifts = [-reach, -reach / 2, 0, reach / 2, reach];
@@ -292,8 +277,7 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
   const s1 = C.begin(result(147, natureId('bold'), 0.5), () => 0), lowShift = s1.bandShift;
   const s2 = C.begin(result(147, natureId('bold'), 0.5), () => 0.9999);
   if (!(Math.abs(lowShift) <= reach && Math.abs(s2.bandShift) <= reach && lowShift < s2.bandShift)) bad('each catch rolls its own shift inside the reach');
-  C.letGo();
-  console.log('6e band: ' + 2 * reach + ' wide, holds the true chance, inside 0 to 100, off-centre by a per-catch shift'); }
+  C.letGo(); }
 { // 6f the Shop (#137): buys take exactly the price, never pass the belt, need the unlock; unlocks pay once; belts go in order
   const PRICE = Object.fromEntries(G.BALL_CATALOG.map((ball) => [ball.id, ball]));
   const shop = { coins: 1000, belt: { size: 6, slots: ['poke', null, 'poke', null, null, null] } }; C.belt(shop);
@@ -364,8 +348,7 @@ const natureId = (name) => G.SpeciesTraits.NATURES.findIndex((n) => n[0] === nam
   if (shop.coins >= before) bad('a sell then a buy of the same ball never gains coins');
   // the catch screen's first selection (R6): the first slot holding the best ball
   shop.belt.slots = [null, 'poke', 'great', 'poke', 'great', ...Array(13).fill(null)];
-  if (C.bestSlot(shop) !== 2) bad('bestSlot is the first slot of the best tier: ' + C.bestSlot(shop));
-  console.log('6f Shop: exact prices, never past the belt, locked tiers refuse, unlocks once, belts in order to three; buys fill the first empty slots, moves and swaps keep the tiers; a sale empties its slot for half the price'); }
+  if (C.bestSlot(shop) !== 2) bad('bestSlot is the first slot of the best tier: ' + C.bestSlot(shop)); }
 
 console.log(fail ? fail + ' FAILED' : 'rescue harness: all passed');
 process.exit(fail ? 1 : 0);

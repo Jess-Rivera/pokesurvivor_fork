@@ -46,15 +46,21 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 
 ## Project hooks (.claude/hooks, registered in .claude/settings.json; all fail open)
 Every plan and every game-code or tools edit follows the coding-principles skill; the first such edit of a session is
-blocked until the skill has been loaded. Tests: docs/proposals/hooks-harness.js. Log: .claude/hooks/hook-log.txt
+blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev tooling, untested since #213)
 (shown by tools/catchup.js).
 - inject-rules.js adds the one relevant rule (table in rules.js) the first time a session edits a matching path.
 - style-guard.js blocks a write that adds an em-dash. heavy-read-guard.js blocks a whole-file read of the big files
   (a range read passes). doc-size.js reports STATE.md over 3 KB.
 - decision-frontmatter-guard.js blocks a new docs/decisions file without front matter (shape and area words in
   tools/decision-frontmatter.js; the area words are the board's area: labels). check.js fails any file without it.
-- catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up".
+- catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up". When the prompt
+  starts with "catchup is fresh" (or "catchup-latest.md is fresh"), it hands over catchup-latest.md and runs nothing.
 - guard-git.js is the git and gh allowlist below.
+- The STE docs (rules.js isSteDoc: docs/AI Outputs, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
+  the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with
+  tools/ste-lint-grammar.py (medium model) and reports the hard findings and British spellings on the edited lines only.
+  ste-lint-commit.js blocks a git commit whose message has a hard STE finding. Both fail open without Python or spaCy.
+  Decision 2026-12-06-ste-linters-hooks-and-chat-work-mode.
 
 ## Manual catch-up briefing (only when tools/catchup.js cannot run)
 Read-only (change nothing on GitHub; fixing things is /triage). Read TODO.md, then pull live state:
@@ -75,12 +81,11 @@ Remote: https://github.com/Jess-Rivera/pokesurvivor_fork.git. Work happens on th
 - Before leaving a machine: commit and push.
 
 ## Third-party skills
-Third-party skills (for example landing-skills/) never override project rules.
+Third-party skills (for example the mattpocock/skills originals our .claude/skills copies adapt) never override project rules.
 
 ## Reference material
-- survivor-like-design-reference.md: cited genre design patterns (Vampire Survivors, Brotato, Halls
-  of Torment) with concrete numbers. Ground design advice in it. (Attached to the Quick agent; commit
-  a copy under docs/ if the home tool needs it.)
+- docs/survivor-like-design-reference.md: cited genre design patterns (Vampire Survivors, Brotato, Halls
+  of Torment) with concrete numbers. Ground design advice in it. (Also attached to the Quick agent.)
 - pokeapi-master/: full mainline Pokemon data, the source of truth when translating mainline mechanics
   into survivor-style.
 - ONBOARDING.md, GLOSSARY.md: authoritative architecture/terminology references. GDD.md: the design

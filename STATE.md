@@ -1,35 +1,31 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-11-30, home (Claude Code). Branch: feature/166-run-telemetry, done, to merge (main has #138 to #146).
+Last updated: 2026-12-09, #222 closed (Claude Code, home). Branch: feature/222-bond-pick-library.
 
 ## START HERE
-#166 run telemetry is DONE and closed (three real runs read 2026-11-30; faint rows name the attacker's class, rerolls
-are offers). The branch feature/166-run-telemetry is ready to merge (Jess). New runs: dev.html?dev,
-G.Debug.runTrace('save') into out/telemetry/, node tools/telemetry-dashboard.js. Filed: #183 #184 #185.
-#139 and #161 closed; main has #138 to #146. #142, #143, #177, #178 wait for a later evolution branch (stubbed).
-#182 builds the plan-checker agent (approved, decision 2026-11-30-plan-checker-approved). #175, #174 need openings.
+Jess's order: the merge of `feature/126-ui-work-2` into main, then #257 on the next parent branch.
+1. #222 (the bond screen) is built, committed and closed. Jess merges its branch into `feature/126-ui-work-2`.
+2. #260 (ready): the keys go to the wrong items in the two-step menus. #222 corrected the bond screen only.
+3. #259 (the pause roster keeps the old team) waits in Triage. It has no parent issue.
+- The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
+- `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
+
+## Owed by Jess
+- The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
+- `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
 
 ## Watch
-- Run trace: a faint's attacker is known for wild shots, contact and hazards (G.Log is on with ?dev); a leader's move or a
-  burn or poison tick leaves it unknown (those paths pass no attacker to hurt).
-- Still stubbed: Ninjask and Shedinja (#142), Kingambit (#143), Annihilape, Wyrdeer (#178), Alcremie (inventory work), Melmetal, Feebas Beauty; time lines (#101).
-- Friendship and fatigue changes show on no run-end screen until #181; G.Debug.friendship(slot, f, fatigue%) sets them.
-- The empty heart is an ink outline only (Jess named only the filled look). Marks moved on the short panel too.
-- Taunt shows only its landing popup; no HUD chip for crit stages; old GymBrain gyms (3 to 8) ignore Taunt; a leader
-  values crit stages at 0 (Part D plan "Not built").
-- gym-leader-mutate "melee cushion is off for a leader" is stale. pokebox-copies-mutate has 3 STALE obtain mutations.
-  leader-ai-mutate runs past 5 minutes; not run this session.
-- Starting moves act only with #150; a starting move override is not checked on evolve. Shedinja's card waits on #142.
-- Gen 8 and 9 learnsets look thin (imported moves are Gen 1 to 6).
-- The EXP Bag popup covers the bottom right portraits until #158.
-- Run 3 (52 min, 8 gyms): 12,407 PokeCoins (239/min); Silver piles up (6,810 by shop pair 9, feeds #131); fire moves
-  did 88% of damage; knockback, heal, ailment, delay cards almost never picked.
-- tools/smoke-ui.js has 16 old failures (run shop 9, catch window height 1, Shop 6: labels, Evolution Items 42 of 39, well ring, ball belt keys, mouse, Sell), no issue; same on the pre-#166 commit.
+- `run-review/run-review-look` and `move-shop/tr-shop-look` (the portrait shimmer) can fail in a group run and pass alone.
+- `move-shop/tr-shop-opens-and-closes` draws random TRs. It fails when Squirtle can learn none of them.
+- The spaCy install upgraded `anyio` to 4.16. The old `fastapi` of spotdl wants a lower version. If spotdl fails, tell the agent.
+- DECISIONS.md and BALANCE.md are over 60 KB, and DEVLOG.md is over 46 KB. Jess decides on a move of old entries to the archives.
 
 ## Open owner decisions
-- #174 shiny catches. #164 sidegrades (own grilling); #165 open items.
-  Type-to-material map and shop price (#163), "last Elite Four beaten" wording.
-- #131 (Silver bonuses, shops 2 to 4 check), #49, #107, #86, #99, #93, #60. Tooltip pin and close icons; #156 close or keep.
+- #252: the text of the Cards Taken tooltip.
+- #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons.
+- #237: the tooltip text, and the multipliers as numbers or as names.
+- The words for "last Elite Four beaten". HUD-STYLE `[Open]`: Psychic rim against the bond pink.
+- No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 
-Rules: CLAUDE.md.
+Rules: CLAUDE.md. Tests: docs/TEST-FIRST.md and decision 2026-12-02-213-the-retune-test.

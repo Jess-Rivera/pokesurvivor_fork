@@ -55,9 +55,9 @@ python tools/make_seo_pages.py # builds the Spanish + English SEO pages, en/inde
 
 Move Lab (dev tool, never shipped): open `tools/move-lab.html` (double-click or the local server). It loads the real move scripts, lists every routed move, loads a gym leader's lineup for any loop and level (each mon with its own moves and cards), and folds upgrade cards into each mon's moves, with base vs effective fields, the leader form and reach, and a paste-ready `moves` / `cards` block for js/data/gyms.js.
 
-Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (docs/move_rework_holding/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset. Test: `node tools/smoke-move-review.js`.
+Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (docs/move_rework_holding/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
 
-UI Library (dev tool, never shipped, #147): open `tools/ui-library.html` (double-click). The design language on one page: live components from the HUD kit with placeholder content (move slots, team cards, life meter, chips, menu buttons, item squares, cursor, the main menu panel), then every font, working colour, type colour and UI piece, labelled with its job, using the game's own fonts, CSS and type colours; plus each screen's CSS variables (flagged when not in HUD-STYLE) and the UI-PALETTES reference sets. Roles are copied from docs/HUD-STYLE.md. The library pages are design language only; no test checks them (decision 2026-11-19-155-no-tests-for-the-library-board).
+UI Library (dev tool, never shipped, #155): open `tools/library/index.html` (double-click; `tools/library.html` redirects there). The board: the tokens, every G.Lib primitive drawn by the real piece with placeholder data, and the approved composites, each by its board name. The UI reference since #126 (decision 2026-11-30-126-hud-style-retires-slice-by-slice). Design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board). The older one-page tools/ui-library.html (#147) was deleted 2026-11-30.
 
 Key facts about `tools/build.js`:
 - It reads the script list between `<!-- scripts:begin -->` and `<!-- scripts:end -->`
@@ -89,9 +89,11 @@ inside longer text. Player-entered text (nicknames) is marked `translate="no"`.
 Language is chosen by: saved setting (`ps.lang` in localStorage) > `/en/` in the URL
 path > browser language (Spanish if the browser is Spanish, English otherwise).
 
-**Implication for you:** inherited Spanish string literals in the code are i18n KEYS,
-so leave them in Spanish. New fork-authored user-facing strings are written directly
-in English. Do not add those new English strings to `lang-en.js`.
+**Implication for you:** inherited Spanish string literals in the code are i18n KEYS.
+The goal is zero Spanish (decision 2026-12-01-spanish-goes-as-we-touch-it): when your
+change touches one, replace it with its `lang-en.js` English and drop the entry once
+nothing else uses it. Leave untouched ones alone. New user-facing strings are written
+directly in English, with no `lang-en.js` entry.
 
 ## 5. Module map
 
@@ -119,9 +121,8 @@ in English. Do not add those new English strings to `lang-en.js`.
 - `leader-ai-settings.js` (`G.LeaderSettings`) the leader AI's baseline settings, tuning tables and per-gym `ai` resolution (LEADER-AI "Authoring a leader"); each name is also on `G.LeaderAI`. Loads after gyms.js.
 - `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/ITEMS.md is generated from these by tools/items_report.js.
 - `ball-sprites.js` (`G.BALL_SPRITES`, generated) the Poke Ball animation strips. `balls.js` (`G.BALL_CATALOG`) every ball the Main Menu Shop shows, with its name and line; which balls a throw can use is `G.Catch`'s.
-- `achievements.js`, `missions.js` quests/achievements. `changelog.js` news (bilingual).
+- `achievements.js`, `missions.js` quests/achievements. `changelog.js` the player-facing change record (no screen shows it since #242; js/core/debug-run-trace.js reads its newest date as the build stamp).
 - `types.js` the type chart. `music.js` the song scores. `lang-en.js` the i18n dictionary.
-- `funding.js` support/funding config.
 
 ### `js/entities/`
 - `player.js`, `enemy.js` (`G.WildEntity`, also named `G.Enemy`, plus the `EnemyMgr` manager), `elite.js` (`G.Elite`, a `WildEntity` holding only its mods), `gym-leader.js` (`G.GymLeader`, a `PlayerEntity` driven through your controls by its AI player, for a gym with `playerEntity` in gyms.js; loads after player.js), `leader-ai.js` (`G.LeaderAI`, the AI player, one per leader team: it wraps the GymBrain's heading and slot choice as controller answers, docs/LEADER-AI.md; loads after gym-leader.js), `boss-ai.js` (`G.Boss`: `G.Boss.make` spawns a boss as an
@@ -150,18 +151,28 @@ in English. Do not add those new English strings to `lang-en.js`.
 - `move-info.js` (`G.MoveInfo`: a move's display name, type, icon badge and generated card text, read from `G.MoveDefs`; loads
   before icons.js), `icons.js` pixel-art icons drawn in code, `status-fx.js` (`G.StatusFx`: the on-sprite status and stat
   change animations, drawn by every Pokemon from `G.STATUS_ANIMS` in `js/data/status-anims.js`), then `ui.js`, `hud.js`, `sheet.js` (the team sheet), `gym-present.js`, `login.js`,
-  `menu.js` (`G.MenuUI`: the Main Menu and region select; the only menu surface other modules call) and the menu
-  screens split from it in #154: `menu-dex-grid.js` (the filter bar and grid the Pokedex and Team screen share),
-  `menu-pokedex.js`, `menu-team.js` (the Team menu: state, keys, frame), `menu-team-slots.js`, `menu-team-grid.js`, `menu-team-detail.js`, `menu-team-sell.js` (its pieces; rules in js/systems/team-draft.js and team-list.js, #167) and `menu-upgrades.js` (display only, #97 replaces it), `test.js` (personality test), and the per-screen UIs: `gacha-ui.js` (the Main Menu Shop, with its
-  Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`),
-  `run-ui.js`, `social-ui.js`, `ranking-ui.js`, `settings-ui.js`, `goals-ui.js`,
-  `layout-ui.js`, `mod-ui.js`, `news-ui.js`, `slots.js` (gacha slot machine),
-  `support-ui.js`.
+  `menu.js` (`G.MenuUI`: the Main Menu and region select, Preact rows and cards on two `G.Lib.MenuCursor`s since #206; the only menu surface other modules call) and the menu
+  screens split from it in #154: `menu-team.js` (the Team menu: state, keys, frame), `menu-team-slots.js`, `menu-team-grid.js`, `menu-team-detail.js`, `menu-team-sell.js` (its pieces; rules in js/systems/team-draft.js and team-list.js, #167) and `menu-upgrades.js` (display only, #97 replaces it), `test.js` (personality test), and the per-screen UIs: `gacha-ui.js` (the Main Menu Shop, with its
+  Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`; the kit's
+  `TabbedWindow` is the window of Settings and of Missions and Achievements, #239 #240),
+  `run-ui.js`, the run shops (#228: `run-shop-kit.js`, `G.RunShopKit`, the library pieces, then `shop-ui.js`,
+  `G.ShopUI`, the Move Trainer and TR Shop screens, and `bond-ui.js`, `G.BondUI`, the bond screen, #222; style `css/bw-run-shops.css`), `social-ui.js`, `ranking-ui.js`, `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240, and `G.ProfileUI`),
+  `layout-ui.js`, `mod-ui.js` and `slots.js` (gacha slot machine).
 - The HTML HUD: the kit `hud-kit.js` (`G.HudKit`: library check, palette, shapes, buttons, cursor, portraits),
-  `hud-kit-items.js` (tooltip layer, scroll box, item pieces), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
+  `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
   `hud-kit-chips.js` (status and effect chips), each reading only `G.HudKit`; then `hud-overlay.js` (`G.HudOverlay`:
   mounts the layer, joins the four into `G.HudOverlay.kit`, the per-frame read), then the `hud-*-panel.js` panels and
   the pause, End Run and EV screens, which read only `G.HudOverlay.kit` (docs/HUD-STYLE.md).
+- The UI library's primitives, `js/ui/lib/primitives/<piece>/` (a `.js` and a `.css` each, loaded before the behavior
+  layer). #239 added `slider/` (`G.Lib.Slider`, slider.track), `tabs/` (`G.Lib.Tabs`, tab.rail),
+  `toggle/toggle-button.js` (`G.Lib.ToggleButton`, toggle.button) and the `Cycler` in `field/field.js` (field.cycler).
+- The UI library's behavior layer, `js/ui/lib/behavior/` (#186, decision 2026-11-30-126-ui-behaviour-layer): no looks,
+  no markup (check.js guards it). `input.js` (`G.Lib.Input`: the page-wide keys or mouse mode; `hud-kit.js` passes it
+  on as `inputMode`), `menu-cursor.js` (`G.Lib.MenuCursor`: one screen's selection cursor; `menu-window-kit.js`'s
+  `createMenuCursor` wraps it with the corners), `dialog.js` (`G.Lib.Dialog`: the keys and focus of `G.UI.ask`), `tooltip-layer.js` (`G.Lib.TooltipLayer`: the
+  page's one tooltip layer, its Base UI placement and timing, Esc and `data-tip`; #102; its look is the primitive
+  `G.Lib.Tooltip`). They load after the primitives and before js/core, so they read G.Input, G.Settings, G.Audio and
+  G.UI only when called.
 
 ### Top level
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).
@@ -171,8 +182,8 @@ in English. Do not add those new English strings to `lang-en.js`.
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
   `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
   `validate_moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move_parity.js` (new vs legacy cd and power),
-  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md), `smoke-newcombat.js` (headless browser smoke of the move path),
-  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `smoke-ui.js` (headless: every move in the menus, level-up cards, pause sheet and icons), `kind-guard.js` (the legacy move guard, run by check.js).
+  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md),
+  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
 - `docs/proposals/` the offline harnesses (`*-harness.js`, run by check.js) and mutation checks (`*-mutate.js`, run by hand through `tools/mutate-runner.js`).
 
 ## 6. Deferred server/ops facts
@@ -206,8 +217,8 @@ propose or implement cloud or multiplayer work during the local-first phase.
   icons in `js/ui/icons.js`. Remember to add it to the `NEED` list in `js/main.js`.
 - **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/BOSS-AUTHORING.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
   terrain in `js/world/`.
-- **Anything with new on-screen text:** author it directly in English. Leave inherited
-  Spanish literals unchanged because they are translation keys.
+- **Anything with new on-screen text:** author it directly in English. Inherited Spanish
+  literals you touch become their English (see section 4).
 
 Always add new scripts to BOTH the `dev.html` script block and the `NEED` array in
 `js/main.js`, then rebuild with `node tools/build.js` before publishing.

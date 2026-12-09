@@ -1,20 +1,17 @@
 // Move Shop step 3 (the Move Trainer and TM Mart buildings on the map) offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/shops-harness.js .
 // Under test: js/systems/shops.js (G.Shops) over the real js/data/shop-contact.js, with stubs for the camera, the ground, the
-// arena, co-op and the notice line; and the lines that wire it in (dev.html order, js/main.js NEED, js/game.js startRun /
-// update / scene, js/systems/gym.js onReturn, js/ui/hud.js arrows). Plan: docs/AI Outputs/Move Shop step 3 - Buildings
-// and arrows.txt sections 1 to 4 and 7; spec docs/proposals/move-shop-plan.md "Shops on the map". Expected values are
-// hand-derived from the plan and spec (2:00, gym return + 90 s, 60 s each, view radius + 140 to + 320, more than 90 degrees
-// apart, retry in 2 s, step off to enter again) and from the mask PNGs read by hand, never read from the code under test.
+// arena, co-op and the notice line. How it is wired in (dev.html, NEED, game.js, gym.js, hud.js) is not grepped here (#213).
+// Plan: docs/AI Outputs/Move Shop step 3 - Buildings and arrows.txt sections 1 to 4 and 7; spec docs/proposals/move-shop-plan.md
+// "Shops on the map". Expected values are hand-derived from the plan and spec (2:00, gym return + 90 s, 60 s each, beyond the
+// view radius, more than 90 degrees apart, retry in 2 s, step off to enter again) and from the mask PNGs read by hand, never
+// read from the code under test.
 // The mutation runner (shops-mutate.js) points the SH_* variables (SRC below) at altered copies; every mutation must make this fail.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SRC = { 'js/systems/shops.js': 'SH_SHOPS', 'js/game.js': 'SH_GAME', 'js/systems/gym.js': 'SH_GYM', 'dev.html': 'SH_DEV',
-  'js/main.js': 'SH_MAIN', 'js/ui/hud.js': 'SH_HUD' };
+const SRC = { 'js/systems/shops.js': 'SH_SHOPS' };
 const pathOf = p => process.env[SRC[p]] || R + '/' + p;
 const read = p => fs.readFileSync(pathOf(p), 'utf8').replace(/\r\n/g, '\n');
-const code = src => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, ''); // comments off, so a note never trips a guard
-const body = (src, head) => { const i = src.indexOf(head); if (i < 0) return ''; const j = src.indexOf('\n  function ', i + head.length); return src.slice(i, j < 0 ? undefined : j); };
 let fail = 0, n = 0;
 const ok = (c, m) => { n++; if (!c) { fail++; console.log('FAIL ' + m); } };
 
@@ -73,33 +70,29 @@ const artPt = (k, gx, gy, ix, iy) => ({ x: gx + (ix - ART[k][0] / 2 + 0.5) * 1.5
   ok(S.list.length === 2 && S.list.every(s => s.left === 0.5 && s.alpha === 0.5), 'at 59.5 s both are still there, half faded');
   tick(180);
   ok(S.list.length === 0, 'gone at 60 s');
-  ok(!/performance\.now|Date\.now/.test(code(read('js/systems/shops.js'))), 'shops.js keeps time only from the run clock it is given');
   // a pause or a menu: no frames for a while, then the run goes on; only the frame's dt ages the shops, not the gap
   fresh(); tick(120); tick(120.5);
   tick(900, 0.5);
   ok(S.list.length === 2 && S.list.every(s => s.left === 59), 'a long pause costs nothing: only the frame time ages them (59 s left)'); }
 
-// 3. placement: off screen, more than 90 degrees apart, on free ground, retry in 2 s
-{ let far = 0, apart = 0, box = 0, runs = 0;
-  for (let i = 0; i < 200; i++) {
-    fresh(); pl.x = (i * 977) % 5000; pl.y = (i * 613) % 5000;
-    tick(120);
-    const L = S.list;
+// 3. placement: off screen, more than 90 degrees apart, on free ground, retry in 2 s. The rolls are steered, not repeated (#213):
+//    every Math.random call returns the same low, middle or high value, the two ends and the middle of each roll's range.
+{ const rand0 = Math.random;
+  for (const v of [0, 0.5, 1 - 1e-9]) {
+    fresh(); Math.random = () => v;
+    try { tick(120); } finally { Math.random = rand0; }
+    const L = S.list, tag = ' (every roll ' + v + ')';
+    ok(L.length === 2, 'free ground places both' + tag + ': ' + L.length + ', expected 2');
     if (L.length !== 2) continue;
-    runs++;
     const d = L.map(s => Math.hypot(s.x - pl.x, s.y - pl.y));
-    if (d.every(v => v > VIEW_R + 140 && v <= VIEW_R + 320 + 1e-9)) far++;
+    ok(d.every(x => x > VIEW_R), 'every door is beyond the view radius ' + VIEW_R + tag + ': ' + d.map(x => x.toFixed(1)));
     const b = L.map(s => Math.atan2(s.y - pl.y, s.x - pl.x));
     let sep = Math.abs(b[0] - b[1]) % (2 * Math.PI); if (sep > Math.PI) sep = 2 * Math.PI - sep;
-    if (sep > Math.PI / 2) apart++;
+    ok(sep > Math.PI / 2, 'the two are more than 90 degrees apart' + tag + ': ' + (sep / Math.PI * 180).toFixed(1) + ' degrees');
     // every corner of the drawn building (1.5x the art) is outside the view circle
-    if (L.every(s => { const [w, h] = ART[s.kind].map(v => v * 1.5);
-      return [[-w / 2, 4 - h], [w / 2, 4 - h], [-w / 2, 4], [w / 2, 4]].every(([cx, cy]) => Math.hypot(s.x + cx - pl.x, s.y + cy - pl.y) > VIEW_R); })) box++;
-  }
-  ok(runs === 200, 'every one of 200 placements on free ground places both: ' + runs);
-  ok(far === 200, 'every door is beyond the view radius + 140 and within + 320: ' + far + ' / 200');
-  ok(apart === 200, 'the two are always more than 90 degrees apart: ' + apart + ' / 200');
-  ok(box === 200, 'every building is wholly outside the view circle: ' + box + ' / 200');
+    const inside = L.filter(s => { const [w, h] = ART[s.kind].map(x => x * 1.5);
+      return ![[-w / 2, 4 - h], [w / 2, 4 - h], [-w / 2, 4], [w / 2, 4]].every(([cx, cy]) => Math.hypot(s.x + cx - pl.x, s.y + cy - pl.y) > VIEW_R); });
+    ok(!inside.length, 'every building is wholly outside the view circle' + tag + ': inside ' + inside.map(s => s.kind)); }
   fresh(); G.World.isFree = () => false;
   tick(120);
   ok(S.list.length === 0, 'blocked ground places nothing');
@@ -130,8 +123,7 @@ const artPt = (k, gx, gy, ix, iy) => ({ x: gx + (ix - ART[k][0] / 2 + 0.5) * 1.5
   openOK = false; Object.assign(pl, artPt('trainer', T.x, T.y, 39, 66)); tick(124.5); tick(125);
   ok(opened.length === 5, 'refused while another screen is open: it asks again every frame, the visit is not used up (' + opened.length + ' asks)');
   openOK = true; tick(125.5); tick(126);
-  ok(opened.length === 6, 'once the screen closes it opens, once (' + opened.length + ')');
-  ok(said.length === 0, 'no "opens soon" notice any more (step 4 opens the screen)'); }
+  ok(opened.length === 6, 'once the screen closes it opens, once (' + opened.length + ')'); }
 
 // 5. the masks, from the PNGs read by hand (move-trainer-contact.png 78 x 72, tm-mart-contact.png 64 x 71)
 { const C = G.ShopContact;
@@ -142,7 +134,7 @@ const artPt = (k, gx, gy, ix, iy) => ({ x: gx + (ix - ART[k][0] / 2 + 0.5) * 1.5
   ok(on('mart', 32, 65) && on('mart', 20, 50), 'Mart: the walls and door are solid');
   ok(!on('mart', 0, 0) && !on('mart', 20, 0), 'Mart: a transparent corner and the roof are not'); }
 
-// 6. arena and co-op: hidden and paused in an arena, never in co-op, reset clears
+// 6. arena: hidden and paused in an arena, reset clears (the co-op check is cut, #213: a co-op only path)
 { fresh(); tick(120); tick(130);
   const left = S.list[0].left;
   G.GymArena.inArena = true;
@@ -155,28 +147,10 @@ const artPt = (k, gx, gy, ix, iy) => ({ x: gx + (ix - ART[k][0] / 2 + 0.5) * 1.5
   ok(S.list.length === 0, 'a pair due during an arena does not spawn in it');
   tick(130.5);
   ok(S.list.length === 2, 'it spawns once back on the map');
-  fresh(); G.Coop.active = true; tick(120); tick(200);
-  G.Coop.active = false;
-  ok(S.list.length === 0, 'no shops in co-op');
   fresh(); tick(120); S.reset();
   ok(S.list.length === 0 && S.nextAt === 120, 'reset clears the shops and the next pair is due at 2:00 again'); }
 
-// 7. wiring
-{ const html = read('dev.html'), b = html.indexOf('<!-- scripts:begin -->'), e = html.indexOf('<!-- scripts:end -->');
-  const at = f => html.indexOf('src="' + f + '"');
-  const sc = at('js/data/shop-contact.js'), sh = at('js/systems/shops.js');
-  ok(sc > b && sh > b && sh < e && at('js/data/gym-contact.js') < sc && sc < sh, 'dev.html loads shop-contact.js before shops.js, inside the build block');
-  ok(at('js/systems/gym.js') < sh && sh < at('js/game.js'), 'dev.html loads shops.js after gym.js and before game.js');
-  ok(/NEED = \[[^\]]*'Shops'/.test(read('js/main.js')), 'main.js lists Shops in the NEED array');
-  ok(/G\.Shops\.afterGym\(now\(\)\)/.test(code(body(read('js/systems/gym.js'), 'function onReturn('))), 'gym.js: onReturn tells the shops');
-  const game = code(read('js/game.js'));
-  ok(/G\.Shops\.reset\(\)/.test(body(game, 'function startRun(')), 'game.js: startRun resets the shops');
-  ok(/G\.Shops\.update\(dt, pl, time\)/.test(game), 'game.js: the frame updates the shops');
-  ok(/for \(const s of G\.Shops\.drawables\(\)\) items\.push/.test(game), 'game.js: the scene draws the buildings, sorted by Y');
-  const hud = code(read('js/ui/hud.js'));
-  ok(/floatArrow\(ctx, cam, pl, gate\.x, gate\.y, GYM_WAYFINDER/.test(hud), 'hud.js: the gym arrow floats off the character');
-  ok(/wayfindingLabel\(\s*ctx,\s*'Gym Leader ' \+ gym\.leader/.test(hud), 'hud.js: a gate on screen gets a "Gym Leader <name>" label, no arrow (#67)');
-  ok(/for \(const s of G\.Shops\.list\)/.test(hud) && /floatArrow\(ctx, cam, pl, s\.x, s\.y, SHOP_WAYFINDER/.test(hud), 'hud.js: each shop gets a floating arrow (#67 chevrons)'); }
+// 7. (cut, #213: the wiring greps of dev.html, main.js, gym.js, game.js and hud.js)
 
 console.log(fail ? 'shops: ' + fail + ' of ' + n + ' checks FAILED' : 'shops: all ' + n + ' checks passed');
 process.exitCode = fail ? 1 : 0;

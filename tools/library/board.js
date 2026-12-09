@@ -23,6 +23,11 @@ const NAV = [
     items: [
       { id: 'primitives/buttons', title: 'Buttons' },
       { id: 'primitives/toggles', title: 'Toggles' },
+      // the slider draft for the Settings screen (#239, Jess 2026-12-08)
+      { id: 'primitives/sliders', title: 'Sliders' },
+      // a value that stays picked, and the tab piece, for the Settings screen (#239, Jess 2026-12-08)
+      { id: 'primitives/toggle-buttons', title: 'Toggle Buttons' },
+      { id: 'primitives/tabs', title: 'Tabs' },
       { id: 'primitives/cursor', title: 'Cursor' },
       { id: 'primitives/panels', title: 'Panels' },
       { id: 'primitives/squares', title: 'Squares' },
@@ -31,6 +36,7 @@ const NAV = [
       { id: 'primitives/portraits', title: 'Portraits' },
       { id: 'primitives/chips', title: 'Chips' },
       { id: 'primitives/tooltip', title: 'Tooltip' },
+      { id: 'primitives/toast', title: 'Toast' },
       { id: 'primitives/inputs', title: 'Inputs' },
       { id: 'primitives/backgrounds', title: 'Backgrounds' },
     ],
@@ -73,28 +79,52 @@ const NAV = [
           { id: 'catch.window', title: 'catch.window' },
           // the keep-or-sell list when the Pokebox is full at a run's end (#146, Jess 2026-11-26)
           { id: 'main.keepOrSell', title: 'main.keepOrSell' },
+          // the Team menu's Pokemon detail panel, each box a prop; the pause menu shows a subset (#233, Jess 2026-12-06)
+          { id: 'main.team.detail', title: 'main.team.detail' },
+          // the pause menu's Run Info panel and the shown Pokemon's run (#233, Jess 2026-12-06)
+          { id: 'pause.runInfoDetailed', title: 'pause.runInfoDetailed' },
+          { id: 'pause.pokemonRunStats', title: 'pause.pokemonRunStats' },
+          // Run Review's friendship and fatigue panel, and the EV screen's cell (#236, Jess 2026-12-06)
+          { id: 'pause.pokemonMorale', title: 'pause.pokemonMorale' },
+          { id: 'end.evCell', title: 'end.evCell' },
         ],
       },
-      // no Pause group: the board ends at the primitives and the approved composites (decision
-      // 2026-11-21-155-board-ends-at-primitives); #126 builds the pause screens in the game
+      // no Pause group: the pause pieces sit under Menus; a full screen mockup is approved before its game code
+      // changes (decision 2026-12-06-233-full-screen-mockups-approved-before-code)
+    ],
+  },
+  {
+    // whole screens put together from the composites (Jess 2026-12-04; replaced the Basic Editor stub)
+    title: 'Full Screen Mockups',
+    items: [
+      { id: 'mockups/in-run-active', title: 'In Run - Active' },
+      // the pause menu, for Jess's approval before its game code changes (#233)
+      { id: 'mockups/pause', title: 'Pause' },
+      // the end of run screens, for Jess's approval before their game code changes (#236)
+      { id: 'mockups/end-run', title: 'End Run' },
+      { id: 'mockups/ev-screen', title: 'EV Screen' },
+      // the approved level-up screen (#238, decision 2026-12-08-238-level-up-design-d)
+      { id: 'mockups/level-up', title: 'Level Up' },
+      // the Settings screen, layout A (#239, Jess 2026-12-08)
+      { id: 'mockups/settings', title: 'Settings' },
+      // the Missions and Achievements screen, two looks for Jess's pick (#240)
+      { id: 'mockups/goals', title: 'Missions and Achievements' },
     ],
   },
 ];
-const EDITOR = { id: 'editor', title: 'Basic Editor', later: 'its own slice, after #155' };
 const pages = new Map();
 const addPages = (items) => items.forEach((item) => pages.set(item.id, item));
 NAV.forEach((group) => {
   if (group.items) addPages(group.items);
   (group.groups || []).forEach((sub) => addPages(sub.items));
 });
-pages.set(EDITOR.id, EDITOR);
 
-const navItem = (item, extra = '') =>
-  `<button type="button" class="nav-item${item.later ? ' is-later' : ''}${extra}" data-page="${esc(item.id)}">${esc(item.title)}</button>`;
+const navItem = (item) =>
+  `<button type="button" class="nav-item${item.later ? ' is-later' : ''}" data-page="${esc(item.id)}">${esc(item.title)}</button>`;
 const navGroup = (group) => `<details class="nav-group" open><summary>${esc(group.title)}</summary>
   ${(group.items || []).map((item) => navItem(item)).join('')}
   ${(group.groups || []).map(navGroup).join('')}</details>`;
-$('sidebar').innerHTML = NAV.map(navGroup).join('') + navItem(EDITOR, ' is-top');
+$('sidebar').innerHTML = NAV.map(navGroup).join('');
 
 // ---------- copy a name ----------
 function copyName(name) {

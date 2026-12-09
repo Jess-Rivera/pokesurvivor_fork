@@ -63,9 +63,8 @@ function squareSvg(artSize, filled) {
 // the board's placeholder icon: a 32 px circle in the centre, as the old story's picture
 const squareIcon = () => `<div style="position:absolute;left:50%;top:50%;width:${SQUARE_ICON}px;height:${SQUARE_ICON}px;
   margin:${-SQUARE_ICON / 2}px 0 0 ${-SQUARE_ICON / 2}px;border-radius:50%;background:${greyTone('mid')}"></div>`;
-const squareHolder = (inner, filled) => `<div style="position:relative;display:inline-block">${inner}${
-  filled ? squareIcon() : ''
-}</div>`;
+const squareHolder = (inner, filled) =>
+  `<div style="position:relative;display:inline-block">${inner}${filled ? squareIcon() : ''}</div>`;
 const SQUARE_TILES = [
   { id: 'filled', title: 'Filled, 48 px (the detail panel)', artSize: SQUARE_SIZES.detail, filled: true },
   { id: 'empty', title: 'Empty, 48 px', artSize: SQUARE_SIZES.detail, filled: false },
@@ -103,13 +102,17 @@ function heldItemSection() {
 // What the team shares is clean (decision 2026-11-18-155-pixel-panels-for-one-pokemon-clean-for-the-rest): the berry
 // bag, the run items, the pockets and the Shop's owned items. A small panel.clean: square corners, the grey.panel body,
 // a 1 px edge. Filled takes its pocket's colour as the edge (Jess 2026-11-19: passed in by the screen, as on
-// panel.clean; the pause menu's pockets, for one), teal.base shown here; empty the default grey.slate; locked (a slot
+// panel.clean; the pause menu's pockets, for one), baseTeal.base shown here; empty the default grey.slate; locked (a slot
 // not bought yet) is the empty look at 30%, as today's grid dims it. The name is a placeholder. Board only: it uses
 // clean-draft.js's panel.clean values and the .lib-clean style.
 const CLEAN_SQUARE = { size: 40, lockedOpacity: 0.3 }; // px: today's pocket squares
 const CLEAN_SQUARE_EDGES = { filled: unifiedTone(UNIFIED_TEAL, 'base'), empty: CLEAN_PANEL.edge };
 const CLEAN_SQUARE_STATES = [
-  { id: 'filled', title: 'Filled: the pocket\u2019s colour as the edge (teal.base shown), the item in the centre', filled: true },
+  {
+    id: 'filled',
+    title: 'Filled: the pocket\u2019s colour as the edge (baseTeal.base shown), the item in the centre',
+    filled: true,
+  },
   { id: 'empty', title: 'Empty: the default grey.slate edge', filled: false },
   { id: 'locked', title: 'Locked (not bought yet): the empty look at 30%', filled: false, locked: true },
 ];
@@ -136,16 +139,24 @@ function cleanSquareSection() {
     <div class="lib-states">${tiles}</div>
     <dl class="lib-facts">
       ${cleanColour('Body', 'color.grey.panel', CLEAN_PANEL.body)}
-      ${cleanColour('Edge, filled', 'color.teal.base', CLEAN_SQUARE_EDGES.filled)}
-      <dd class="lib-dim">Shown in teal.base. A screen passes the pocket's colour in (the pause menu's pockets, the
+      ${cleanColour('Edge, filled', 'color.baseTeal.base', CLEAN_SQUARE_EDGES.filled)}
+      <dd class="lib-dim">Shown in baseTeal.base. A screen passes the pocket's colour in (the pause menu's pockets, the
         Shop's), so a filled slot reads as belonging to its pocket.</dd>
       ${cleanColour('Edge, empty and locked', 'color.grey.slate', CLEAN_SQUARE_EDGES.empty)}
       <dt>Shape</dt><dd>panel.clean: a ${CLEAN_PANEL.edgeWidth} px edge, square corners, no cut and no bar</dd>
       <dt>Locked</dt><dd>The empty look at ${CLEAN_SQUARE.lockedOpacity * 100}% (today's grid dims a locked slot the
         same way)</dd>
       <dt>Size</dt><dd>${CLEAN_SQUARE.size} px here (today's pockets); a ${SQUARE_ICON} px icon in the centre</dd>
-      <dt>Used at</dt><dd>${['run.hud.berryBag', 'pause.inventory.berries', 'pause.inventory.runItems',
-        'pause.inventory.pocket', 'main.shop.items.owned', 'main.shop.upgrades.pocketSlots'].map(nameButton).join('')}</dd>
+      <dt>Used at</dt><dd>${[
+        'run.hud.berryBag',
+        'pause.inventory.berries',
+        'pause.inventory.runItems',
+        'pause.inventory.pocket',
+        'main.shop.items.owned',
+        'main.shop.upgrades.pocketSlots',
+      ]
+        .map(nameButton)
+        .join('')}</dd>
     </dl></section>`;
 }
 

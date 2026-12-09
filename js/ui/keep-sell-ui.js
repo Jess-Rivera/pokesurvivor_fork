@@ -205,11 +205,7 @@ G.KeepSellUI = (() => {
     const view = shown.value;
     if (!view) return;
     const keeping = !view.keeps[index];
-    if (keeping && keptCount(view) >= view.free) {
-      G.Audio.sfx('error');
-      G.UI.toast(NO_ROOM, undefined, BAD_NEWS);
-      return;
-    }
+    if (keeping && keptCount(view) >= view.free) return refuse(NO_ROOM, cursorElement());
     const keeps = view.keeps.slice();
     keeps[index] = keeping;
     shown.value = { ...view, keeps };
@@ -248,9 +244,14 @@ G.KeepSellUI = (() => {
     const copy = previewCopy();
     if (copy && G.MenuTeamSlots.toggleCopyMark(copy.pokemonUUID, which)) redrawBox();
   }
-  function refuse(why) {
-    G.Audio.sfx('error');
-    G.UI.toast(why, undefined, BAD_NEWS);
+  /** A refusal, red: by `anchor` (the row or button pressed), or in the stack with none (after a dialog; #209). */
+  function refuse(why, anchor) {
+    G.Lib.MenuCursor.refuse(why, anchor, undefined, BAD_NEWS);
+  }
+  /** The element the cursor is on (by keys the item it sits on, by mouse the one under the pointer). */
+  function cursorElement() {
+    const at = cursor.cursorOn();
+    return at ? cursor.elementOf(at) : null;
   }
   /** Sell on the owned panel: the Team menu's rules and dialog; a sale frees a place for the Keeps. */
   async function sellOwned() {
@@ -258,7 +259,7 @@ G.KeepSellUI = (() => {
       copy = previewCopy();
     if (!copy) return;
     const why = G.TeamDraft.sellRefusal(NO_DRAFT, save, copy);
-    if (why) return refuse(why);
+    if (why) return refuse(why, cursorElement());
     const name = copy.nickname || G.DEX_BY[copy.speciesID].name;
     if (!(await G.MenuTeamSell.askToSell(copy, name)) || !shown.value) return;
     const result = G.Copies.sell(save, copy.pokemonUUID);
@@ -283,20 +284,16 @@ G.KeepSellUI = (() => {
     const view = shown.value;
     if (!view) return;
     const result = G.Catch.resolve(view.keeps, G.DB.save);
-    if (!result.ok) {
-      G.Audio.sfx('error');
-      G.UI.toast(NO_ROOM, undefined, BAD_NEWS);
-      return;
-    }
+    if (!result.ok) return refuse(NO_ROOM, cursor.elementOf(CONFIRM_ID)); // Confirm or Esc: by Confirm (#209)
     G.DB.commit();
     G.UI.refreshCoins();
     G.Audio.sfx('confirm');
     shown.value = null;
     G.UI.hide('scr-keepsell');
-    G.UI.toast(noticeOf(result), NOTICE_MS);
     const done = onDone;
     onDone = null;
-    if (done) done();
+    if (done) done(); // the ready notices go first, so this notice is the newest and shows (#209)
+    G.UI.toast(noticeOf(result), NOTICE_MS);
   }
 
   /** "A, B and C" */

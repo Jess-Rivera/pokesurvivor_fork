@@ -40,7 +40,7 @@ G.MenuTeamEvolve = (() => {
   /** The tooltip over the button: one block per branch, each naming what is missing. */
   function tipFor(copy) {
     const list = G.Evolution.branches(G.DB.save, copy.pokemonUUID);
-    if (!list.length) return { name: nameOf(copy), lines: ['Does not evolve'], variant: 'plain' };
+    if (!list.length) return { name: nameOf(copy), lines: ['Does not evolve'] };
     const linesOf = (branch) => (branch.ready ? ['Ready to evolve'] : branch.missing);
     if (list.length === 1) return { name: G.Evolution.speciesName(list[0].to), lines: linesOf(list[0]) };
     return {
@@ -55,7 +55,7 @@ G.MenuTeamEvolve = (() => {
     return html`<div
       class="tm-evolve"
       style=${{ ...style, width: px(BUTTON.width), height: px(BUTTON.height) }}
-      ...${tooltipHandlers(() => tipFor(copy), { side: 'above' })}
+      ...${tooltipHandlers(() => tipFor(copy))}
     >
       <${CursorButton}
         cursor=${menu.cursor}
@@ -76,7 +76,7 @@ G.MenuTeamEvolve = (() => {
 
   /** The ready mark: a small up arrow in the Unified green, at a portrait's top right. */
   const ReadyMark = ({ style }) =>
-    html`<span class="tm-ready-mark" style=${style} title="Ready to evolve">
+    html`<span class="tm-ready-mark" style=${style} data-tip="Ready to evolve">
       <svg width=${MARK.size} height=${MARK.size} viewBox="0 0 10 10">
         <path d="M5 0.5 L9.5 5.5 H6.5 V9.5 H3.5 V5.5 H0.5 Z" />
       </svg>
@@ -85,9 +85,10 @@ G.MenuTeamEvolve = (() => {
   // ---------- the flow: press, pick, confirm, evolve, play ----------
   /**
    * One Team menu's Evolve. evolved(uid, result) is called once the evolve is saved (the menu follows the new species);
-   * revealed(dex) when the sequence shows the new species (the starburst); redraw() after any other change.
+   * revealed(dex) when the sequence shows the new species (the starburst); redraw() after any other change;
+   * refusalAnchor() the element a refusal's toast sits by (the cursor's; an item dropped passes its own, #209).
    */
-  function create({ evolved, revealed, redraw }) {
+  function create({ evolved, revealed, redraw, refusalAnchor }) {
     let popup = null, // { uid, choices: the ready branches }
       playing = null; // { from, to, fromName, toName }
 
@@ -126,17 +127,15 @@ G.MenuTeamEvolve = (() => {
     }
     /**
      * An evolution item put on copy `uid` from the Items Bag (#139 8c part 2): Evolve pressed over only the evolutions
-     * that spend that item. None spends it, or none of those is ready: refused with the reason.
+     * that spend that item. None spends it, or none of those is ready: refused with the reason, by `element` (where a
+     * drag let the item go), else by the cursor's element (#209).
      */
-    function pressWithItem(uid, itemId) {
+    function pressWithItem(uid, itemId, element) {
       if (playing) return;
       const copy = G.Copies.get(G.DB.save, uid),
         using = G.Evolution.branches(G.DB.save, uid).filter((branch) => branch.spends.includes(itemId)),
         ready = using.filter((branch) => branch.ready);
-      const refuse = (text) => {
-        G.Audio.sfx('error');
-        G.UI.toast(text);
-      };
+      const refuse = (text) => G.Lib.MenuCursor.refuse(text, element || refusalAnchor());
       if (!using.length)
         return refuse(`${copy ? nameOf(copy) : 'That Pokemon'} does not evolve with ${withArticle(itemName(itemId))}.`);
       if (!ready.length) return refuse(using[0].missing[0]);

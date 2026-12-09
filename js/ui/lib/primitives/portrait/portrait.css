@@ -16,6 +16,14 @@
   height: 100%;
   image-rendering: pixelated;
 }
+/* two types (decision 2026-12-05-218-run-hud-slice-start): the first type on the stroke's left half, the second on its
+   right half, a hard line between them and no blend; the face keeps its outline background inside the stroke */
+.portrait-round.is-split-rim {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--color-hud-outline), var(--color-hud-outline)) padding-box,
+    linear-gradient(to right, var(--portrait-rim) 50%, var(--portrait-rim-right) 50%) border-box;
+}
 /* fainted: darkly dimmed */
 .portrait-round::after {
   content: '';
@@ -51,6 +59,16 @@
 }
 .portrait-round.is-sale {
   border-color: var(--color-red-dark);
+}
+/* stateOutside (the pause roster, #233 feel test): the rim keeps its type colours (split too, its transparent border
+   wins below), and the state's yellow is a ring of the stroke's width outside it, no gap */
+.portrait-round.is-state-outside.is-selected,
+.portrait-round.is-state-outside.is-cursor {
+  border-color: var(--portrait-rim, var(--color-hud-outline));
+  box-shadow: 0 0 0 var(--portrait-stroke, 2px) var(--color-yellow-base);
+}
+.portrait-round.is-state-outside.is-split-rim {
+  border-color: transparent;
 }
 /* a band sliding top left to bottom right, then a pause */
 .portrait-round.is-selected::before,

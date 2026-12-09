@@ -1,17 +1,19 @@
 // Mutation check for slice 5b, team-wide cards (Node only; not a harness, so tools/check.js does not run it).
 // Usage from the repo root:  node docs/proposals/team-cards-mutate.js
-// Each mutation breaks team-cards.js, move-sim.js or move-render.js in one deliberate way, writes the copy to a temp folder, and runs
+// Each mutation breaks team-cards.js, move-sim.js or a card reader in one deliberate way, writes the copy to a temp folder, and runs
 // docs/proposals/team-cards-harness.js against it (TC_<FILE> env vars). The harness must fail every time; a mutation it misses is a gap.
-// Parts A and B (store, fold, readers), then parts C to G (Gate and Duration cards, HP Regen, Vitamins, the offer, the sheet summary).
+// Parts A and B (store, fold, readers), then parts C to F (Gate and Duration cards, HP Regen, Vitamins, the offer, the sheet summary).
 // Also not mutated, with the reason: the enemy path (an enemy carries no team store, so there is no code that could apply our cards to
 // it; the 'enemy-caused change' row guards the rule); the Vitamins rows on the card screen and the sheet tab markup (DOM, feel-tested;
 // the sheet has a static row); debug.js (static rows only).
 // Not mutated, with the reason: the sorted stack order in fold (reordering two or three addends of these sizes seldom changes the last
 // bit, so a harness catch would be luck; the order row still guards the rule), and the pure-buff guard in Cooldown Down (a pure buff has
 // no cd, rehit or emitter, so the guard is a second fence; the eligibility row checks the result).
+// #213: the harness's source greps and UI text pins are cut, so their mutants are gone (the HUD ring and the restart render in
+// move-render.js, regen on the active member, a rate card's shown cut).
 const path = require('path');
 const root = path.resolve(__dirname, '../..');
-const SRC = { cards: ['js/systems/team-cards.js', 'TC_CARDS'], sim: ['js/systems/move-sim.js', 'TC_SIM'], render: ['js/systems/move-render.js', 'TC_RENDER'],
+const SRC = { cards: ['js/systems/team-cards.js', 'TC_CARDS'], sim: ['js/systems/move-sim.js', 'TC_SIM'],
   fx: ['js/systems/move-effects.js', 'TC_FX'], stages: ['js/systems/stages.js', 'TC_STAGES'], player: ['js/entities/player.js', 'TC_PLAYER'],
   levelup: ['js/systems/levelup.js', 'TC_LEVELUP'] };
 const M = [
@@ -40,30 +42,26 @@ const M = [
   // ---- readers ----
   ['persistent upkeep reads the frozen def', 'sim', [['const def = defOf(o, slot.id);\n        if (!def || !def.persistent', 'const def = G.MoveDefs[slot.id];\n        if (!def || !def.persistent']]],
   ['the active slot reads the frozen def', 'sim', [['        const def = defOf(o, slot.id);\n        if (!def || !routed(slot.id) || def.persistent) continue;', '        const def = G.MoveDefs[slot.id];\n        if (!def || !routed(slot.id) || def.persistent) continue;']]],
-  ['an inactive slot reads the frozen def', 'sim', [['const def = defOf(o, slot.id);\n            if (\n              !def ||\n              !routed(slot.id) ||', 'const def = G.MoveDefs[slot.id];\n            if (\n              !def ||\n              !routed(slot.id) ||']]],
   ['a named child reads the frozen def', 'sim', [["if (typeof fx.move === 'string') return defOf(o, fx.move);", "if (typeof fx.move === 'string') return G.MoveDefs[fx.move];"]]],
   ['a changed def never restarts a live persistent group', 'sim', [['else if (slot.persistDef && slot.persistDef !== def) {', 'else if (false) {']]],
-  ['the HUD ring reads the frozen cd', 'render', [['slot.simCd = (pl.teamCards ? G.TeamCards.defOf(pl, ev.moveId) : G.MoveDefs[ev.moveId]).cd;', 'slot.simCd = G.MoveDefs[ev.moveId].cd;']]],
   // ---- restart costs (Jess 2026-10-31) ----
   ['a card restart restarts the heal clock', 'sim', [["endGroup(mine, 'notActive', true);", "endGroup(mine, 'notActive');"]]],
   ['a restart keeps the old heal amount', 'fx', [['if (old) {\n      old.left = left;\n      old.frac = fx.amount.fraction;\n      old.per = fx.per || 1;\n      return;\n    }', 'if (old) {\n      old.left = left;\n      return;\n    }']]],
   ['restarted orbs jump back to their start angle', 'sim', [['if (carry && carry.phase != null) for (const r of roots) r.phase = carry.phase;', '']]],
   ['a restart is reported as a cast', 'sim', [['restart: !!carry,\n    });', 'restart: false,\n    });']]],
-  ['the render plays a restart', 'render', [['if (!pl || ev.restart || ev.enemy || !G.MoveRoute.routed(ev.moveId)) return;', 'if (!pl || ev.enemy || !G.MoveRoute.routed(ev.moveId)) return;']]],
   // ---- part C: Gate Reduction and Duration Increase (SS10) ----
   ['the Gate card is ignored', 'stages', [['return GATE * (selfDrop ? SELF_DROP_GATE_MUL : 1) * mul;', 'return GATE * (selfDrop ? SELF_DROP_GATE_MUL : 1);']]],
   ['Gate Reduction subtracts instead of dividing', 'cards', [["function gateMul(o) {\n    return 1 / (1 + stacks(o && o.teamCards, 'gate') * STEP('gate'));\n  }", "function gateMul(o) {\n    return 1 - stacks(o && o.teamCards, 'gate') * STEP('gate');\n  }"]]],
   ['the Duration card is ignored on a first success', 'stages', [['g: gate, d: dur, dl: dur };', 'g: gate, d: DURATION, dl: dur };']]],
   ['the Duration card is ignored on a refresh', 'stages', [['      t.d = dur;', '      t.d = DURATION;']]],
-  ['self drops skip the Gate card', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0), dur);']]],
-  ['foe drops skip the cards', 'fx', [['if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur);', 'if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false));']]],
-  ['team raises skip the cards', 'fx', [["else if (teamOf(fx, o)) G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur);", "else if (teamOf(fx, o)) G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0));"]]],
+  ['self drops skip the Gate card', 'fx', [['else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);', 'else G.Stages.trackOwn(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0), dur, typeStages);']]],
+  ['foe drops skip the cards', 'fx', [['if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false, gm), dur, typeStages);', 'if (onFoe) G.Stages.trackOwn(e, k, fx.stages, src, G.Stages.gateOf(false));']]],
+  ['team raises skip the cards', 'fx', [["G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0, gm), dur, typeStages);", "G.Stages.trackTeam(o, k, fx.stages, src, G.Stages.gateOf(fx.stages < 0));"]]],
   ['a fizzled pure buff ignores the Gate card', 'sim', [['slot.t = G.Stages.gateOf(false, G.MoveEffects.gateMulOf(o));', 'slot.t = G.Stages.gateOf(false);']]],
   // ---- part D: HP Regen and Vitamins ----
   // re-pointed #91-1: bench regen now heals through restoreHp, which holds the cap for every heal
   ['regen ignores the max HP cap', 'player', [['this.hp = Math.min(this.maxHp, this.hp + amount);', 'this.hp = this.hp + amount;']]],
   ['regen heals the fainted', 'player', [['    if (this.dead) return;\n    this.benched = true;', '    this.benched = true;'], ['if (rg > 0 && !this.dead && this.hp < this.maxHp)', 'if (rg > 0 && this.hp < this.maxHp)']]],
-  ['regen heals the active member too', 'player', [['  tickShield(dt) {\n', '  tickShield(dt) {\n    if (this.teamCards) this.hp += G.TeamCards.regen(this.teamCards) * this.maxHp * dt;\n']]],
   ['incOf ignores Vitamins', 'player', [[' +\n      (this.teamCards ? G.TeamCards.vit(this.teamCards, k) : 0)\n    );', '\n    );']]],
   ['the HP refresh revives a fainted member', 'player', [['if (gain > 0 && !this.dead) this.hp += gain; // never revives', 'if (gain > 0) this.hp += gain; // never revives']]],
   // ---- part E: the offer ----
@@ -83,7 +81,6 @@ const M = [
   ['the buff test misses emitted children', 'cards', [["for (const fx of d.payload || [])\n      if (fx.t === 'emit' && fx.move && walk(", "for (const fx of [])\n      if (fx.t === 'emit' && fx.move && walk("]]],
   // ---- part F: the sheet summary ----
   ['the summary drops rate cards', 'cards', [['const c = BY_ID[id];\n      if (!c) continue;', "const c = BY_ID[id];\n      if (!c || c.mode === 'rate') continue;"]]],
-  ['a rate card shows its step, not its cut', 'cards', [["if (c.mode === 'rate') return '-' + Math.round((1 - 1 / (1 + v)) * 100) + '%';", "if (c.mode === 'rate') return '-' + Math.round(v * 100) + '%';"]]],
   ['the summary ignores a cap', 'cards', [['const k = c.cap ? Math.min(n, c.cap) : n,\n      v = k * c.step,', 'const k = n,\n      v = k * c.step,']]]
 ];
 

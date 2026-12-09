@@ -1,17 +1,20 @@
-/* ============ hud.js — interfaz dentro del canvas ============
+/* ============ hud.js: the HUD drawn on the canvas ============
  * Drawn in SCREEN coordinates (without the camera transform).
  */
 G.HUD = (() => {
+  const bondIcon = new Image();
+  bondIcon.src = G.Icons.BOND_URL;
+  const BOND_PINK = G.Tokens.color('color.pink.base'); // the fallback move bar's bonded slots (#243)
   const ENRAGE_LINE_BELOW_OVERLAY = 178; // px from the top: below the overlay's name line, bar and circles (#64)
   const F = (w, s) => `${w} ${s}px GameFont,"Segoe UI",system-ui,sans-serif`;
   // #62: the character info panel (portrait and EXP ring, life meter, status chips, Shake Off, move slots, held item, Lv,
   // Silver, run timer) is on the HTML overlay (js/ui/hud-player-panel.js). Set each frame in draw(); while false (the
   // overlay's libraries failed to load) the canvas keeps drawing its old pieces.
   let overlayDrawsPlayer = false;
-  // #63: the team roster, held items and berry bag (js/ui/hud-roster-panel.js) and the run item column
-  // (js/ui/hud-run-items-panel.js) are on the overlay too; the same fallback applies.
+  // #63, #218: the team roster (js/ui/hud-roster-panel.js) and the two bags (js/ui/hud-bags-panel.js) are on the
+  // overlay too; the same fallback applies.
   let overlayDrawsRoster = false,
-    overlayDrawsRunItems = false;
+    overlayDrawsBags = false;
   // #65: World Level, Region, Map, the weather card (top right) and the kills line (top centre) are on the overlay
   // (js/ui/hud-map-panel.js); the old biome, kills and coins line, ENEMY LV and the weather chip are the fallback only.
   let overlayDrawsMap = false;
@@ -530,15 +533,21 @@ G.HUD = (() => {
   const ARROW_R = 60;
   // The gym building's roof above the gate point, world px (gym-arena.js: 248 px art at GATE_ART_SCALE 0.5, drawn 4 px low).
   const GATE_ROOF_WORLD_PX = 120;
-  const GYM_WAYFINDER = { light: '#7D94CD', base: '#375AB2', dark: '#243B74' }, // Attacks / Special
-    SHOP_WAYFINDER = { light: '#F29173', base: '#EB5628', dark: '#99381A' }, // Attacks / Physical
-    RESCUE_WAYFINDER = { light: '#8FDDA5', base: '#3FAE5A', dark: '#22703A' }; // #135, green, picked by eye (HUD-STYLE Wayfinding arrows)
   const RESCUE_BLINK = 10; // s left when the rescue label starts to blink, as the shops'
-  const TEXT_WHITE = '#ffffff',
-    TEXT_OUTLINE = '#101010'; // HUD-STYLE Text
-  // HUD-STYLE Fonts: Truth And Ideals (HudText, css/hud-overlay.css) at 20 px, outline one font pixel (2 px) of hard shadows.
-  const WAYFINDING_FONT = '20px HudText, monospace',
+  // Every colour and the font come from the library tokens (#244): the gym arrow is the Special ramp, the shop arrow the
+  // Physical ramp, the rescue arrow the Grass ramp (#135); the label is color.grey.white over color.grey.ink in
+  // font.hudText at 20 px, outlined one font pixel (2 px) of hard shadows. Read once here, so a frame reads no tokens.
+  const WAYFINDING_FONT_PX = 20,
     WAYFINDING_OUTLINE_PX = 2;
+  const WAYFINDER_STYLE = Object.freeze({
+    gym: G.Tokens.ramp('color.attack.special'),
+    shop: G.Tokens.ramp('color.attack.physical'),
+    rescue: G.Tokens.ramp('color.type.grass'),
+    labelOutline: G.Tokens.color('color.grey.ink'),
+    labelFill: G.Tokens.color('color.grey.white'),
+    labelFont:
+      WAYFINDING_FONT_PX + 'px ' + G.Tokens.fonts.find((font) => font.name === 'font.hudText').family + ', monospace',
+  });
   const OUTLINE_OFFSETS = [
     [-1, -1],
     [0, -1],
@@ -550,16 +559,16 @@ G.HUD = (() => {
     [1, 1],
   ];
 
-  /** Standard HUD text on the canvas: white over eight hard #101010 shadows, at whole pixels so the font stays crisp. */
+  /** Standard HUD text on the canvas: white over eight hard ink shadows, at whole pixels so the font stays crisp. */
   function wayfindingLabel(ctx, text, x, y, align) {
     const left = Math.round(x),
       baseline = Math.round(y);
-    ctx.font = WAYFINDING_FONT;
+    ctx.font = WAYFINDER_STYLE.labelFont;
     ctx.textAlign = align;
-    ctx.fillStyle = TEXT_OUTLINE;
+    ctx.fillStyle = WAYFINDER_STYLE.labelOutline;
     for (const [dx, dy] of OUTLINE_OFFSETS)
       ctx.fillText(text, left + dx * WAYFINDING_OUTLINE_PX, baseline + dy * WAYFINDING_OUTLINE_PX);
-    ctx.fillStyle = TEXT_WHITE;
+    ctx.fillStyle = WAYFINDER_STYLE.labelFill;
     ctx.fillText(text, left, baseline);
   }
   // Chevron loop timing, seconds. One loop: snap out, stop-bounce, strained hold, slide back, rest.
@@ -584,7 +593,7 @@ G.HUD = (() => {
     CHEVRON_OVERSHOOT_PX = 5, // how far past its open spot the front chevron flies before springing back
     CHEVRON_HOLD_CREEP_PX = 1, // how far the front chevron sags back by the end of the hold
     CHEVRON_TREMBLE_PX = 1, // the strained shake during the hold
-    CHEVRON_OUTLINE_WIDTH = 9, // the #101010 edge
+    CHEVRON_OUTLINE_WIDTH = 9, // the ink edge
     CHEVRON_DARK_WIDTH = 7,
     CHEVRON_BASE_WIDTH = 4,
     CHEVRON_LABEL_GAP = 10; // label start beyond the furthest the front chevron's apex reaches
@@ -642,7 +651,7 @@ G.HUD = (() => {
     ctx.lineJoin = 'miter';
     ctx.lineCap = 'square'; // every layer squared off, so the ends carry the same border as the sides
     ctx.lineWidth = CHEVRON_OUTLINE_WIDTH;
-    ctx.strokeStyle = TEXT_OUTLINE;
+    ctx.strokeStyle = WAYFINDER_STYLE.labelOutline;
     ctx.stroke();
     ctx.lineWidth = CHEVRON_DARK_WIDTH;
     ctx.strokeStyle = palette.dark;
@@ -692,7 +701,7 @@ G.HUD = (() => {
 
     overlayDrawsPlayer = !!(G.HudPlayerPanel && G.HudPlayerPanel.ready);
     overlayDrawsRoster = !!(G.HudRosterPanel && G.HudRosterPanel.ready);
-    overlayDrawsRunItems = !!(G.HudRunItemsPanel && G.HudRunItemsPanel.ready);
+    overlayDrawsBags = !!(G.HudBagsPanel && G.HudBagsPanel.ready);
     overlayDrawsMap = !!(G.HudMapPanel && G.HudMapPanel.ready);
 
     // ---------- barra de experiencia (borde superior; #62: the overlay's portrait ring replaces it) ----------
@@ -924,7 +933,7 @@ G.HUD = (() => {
           metres +
           'm' +
           (graceLeft != null && graceLeft > 0 ? '·' + Math.ceil(graceLeft) + 's' : '');
-        floatArrow(ctx, cam, pl, gate.x, gate.y, GYM_WAYFINDER, label);
+        floatArrow(ctx, cam, pl, gate.x, gate.y, WAYFINDER_STYLE.gym, label);
       } else {
         // Over the roof: the leader's name, then the level and the escalation readout under it.
         const roofY = (gate.y - GATE_ROOF_WORLD_PX - cam.top()) * cam.scale;
@@ -953,7 +962,7 @@ G.HUD = (() => {
         if (sx < 0 || sx > w || sy < 0 || sy > h) {
           // "TM Mart·11m·34s" (Jess, 2026-11-10)
           const m = Math.round(G.U.dist(pl.x, pl.y, s.x, s.y) / 32) + 'm';
-          floatArrow(ctx, cam, pl, s.x, s.y, SHOP_WAYFINDER, s.name + '·' + m + '·' + secs, ta);
+          floatArrow(ctx, cam, pl, s.x, s.y, WAYFINDER_STYLE.shop, s.name + '·' + m + '·' + secs, ta);
         } else {
           ctx.save();
           ctx.globalAlpha = ta;
@@ -976,7 +985,7 @@ G.HUD = (() => {
           secs = Math.ceil(rescue.left) + 's';
         if (sx < 0 || sx > w || sy < 0 || sy > h) {
           const m = Math.round(G.U.dist(pl.x, pl.y, rescue.x, rescue.y) / 32) + 'm';
-          floatArrow(ctx, cam, pl, rescue.x, rescue.y, RESCUE_WAYFINDER, label + '·' + m + '·' + secs, ta);
+          floatArrow(ctx, cam, pl, rescue.x, rescue.y, WAYFINDER_STYLE.rescue, label + '·' + m + '·' + secs, ta);
         } else {
           ctx.save();
           ctx.globalAlpha = ta;
@@ -1068,7 +1077,6 @@ G.HUD = (() => {
       sx = G.U.clamp(pb[0] * w - bw / 2, 6, Math.max(6, w - bw - 6)) + S + 18;
       sy = G.U.clamp(pb[1] * h - S / 2, 24, h - S - 6 - BAR_LIFT); // never covers the HP strip
     }
-    const BOND = '#ff8ad8';
     const cdOf = (m) => moveCooldownFraction(pl, m);
 
     for (let i = 0; i < n && !overlayDrawsPlayer; i++) {
@@ -1101,7 +1109,7 @@ G.HUD = (() => {
         ctx.fillStyle = on ? 'rgba(20,30,50,.95)' : 'rgba(10,16,28,.8)';
         ctx.fill();
         ctx.lineWidth = on ? 2.5 : fused ? 2 : 1.2;
-        ctx.strokeStyle = fused ? BOND : on ? col : 'rgba(140,170,210,.22)';
+        ctx.strokeStyle = fused ? BOND_PINK : on ? col : 'rgba(140,170,210,.22)';
         ctx.stroke();
       }
 
@@ -1134,7 +1142,7 @@ G.HUD = (() => {
 
       // key
       ctx.font = F(800, 9);
-      ctx.fillStyle = fused ? BOND : on ? col : 'rgba(180,200,230,.6)';
+      ctx.fillStyle = fused ? BOND_PINK : on ? col : 'rgba(180,200,230,.6)';
       ctx.textAlign = 'left';
       const kl = G.Input.keyLabel('attack_' + (i + 1)) || String(i + 1);
       ctx.save();
@@ -1149,7 +1157,7 @@ G.HUD = (() => {
       if (on) {
         ctx.font = F(700, 10);
         ctx.textAlign = 'center';
-        ctx.fillStyle = fused ? BOND : col;
+        ctx.fillStyle = fused ? BOND_PINK : col;
         ctx.fillText(fused ? m.name + ' +' + (g.length - 1) : m.name, x + S / 2, y - 7);
       }
     }
@@ -1158,11 +1166,11 @@ G.HUD = (() => {
     if (pl.bonds > 0 && !overlayDrawsPlayer) {
       const bx = sx + totalW + 12,
         by = sy + S / 2 - 12;
-      G.Icons.draw(ctx, 'bond', bx, by, 24);
+      if (bondIcon.complete && bondIcon.naturalWidth) ctx.drawImage(bondIcon, bx, by, 24, 24);
       if (pl.bonds > 1) {
         ctx.font = F(800, 10);
         ctx.textAlign = 'left';
-        ctx.fillStyle = BOND;
+        ctx.fillStyle = BOND_PINK;
         ctx.fillText('×' + pl.bonds, bx + 25, by + 20);
       }
     }
@@ -1188,7 +1196,7 @@ G.HUD = (() => {
 
     // ---------- run items (team-wide): a 1-wide column, bottom-right, mirroring the team column. ONLY unlocked slots are drawn
     // (G.Items.runSlots: 1 by default, up to 4). Slot 1 sits at the bottom and each unlocked slot stacks above it. ----------
-    if (!overlayDrawsRunItems) {
+    if (!overlayDrawsBags) {
       const nSlots = G.Items.runSlots(G.DB.save),
         GAPR = 10,
         list = pl.runItems || [];
@@ -1403,5 +1411,5 @@ G.HUD = (() => {
     }
   }
 
-  return { draw, roundRect, bar, BAR_LIFT, moveCooldownFraction };
+  return { draw, roundRect, bar, BAR_LIFT, moveCooldownFraction, WAYFINDER_STYLE };
 })();

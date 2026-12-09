@@ -353,8 +353,8 @@ G.GymArena = (() => {
     const pl = G.Game.player;
     if (pl) {
       pl.bonds++;
-      G.FX.dmgText(pl.x, pl.y - pl.bodyH - 10, '¡Vínculo!', '#ff8ad8', true);
-      G.FX.ring(pl.x, pl.y, 8, 90, '#ff8ad8', 0.7, 5);
+      G.FX.dmgText(pl.x, pl.y - pl.bodyH - 10, 'Bond!', G.Tokens.color('color.pink.base'), true);
+      G.FX.ring(pl.x, pl.y, 8, 90, G.Tokens.color('color.pink.base'), 0.7, 5);
     }
   }
 

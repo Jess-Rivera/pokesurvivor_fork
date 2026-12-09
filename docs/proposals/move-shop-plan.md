@@ -2,6 +2,8 @@
 
 Source: Jess's design, 2026-11-04, which replaces docs/AI Outputs/Old txt files/Move Shop/Move Shop.txt where they differ. Branch: feature/move-shop. Tags are defined in CLAUDE.md. The gacha overhaul is a separate branch and is not part of this plan.
 
+Superseded in part by #228 (2026-12-06): the second shop is the TR Shop (decision 2026-12-05-228-tr-shop-name). A buy into a free slot no longer asks; a buy into full slots opens the forget-move popup, then "Replace X with Y?" (decision 2026-11-20-155-move-shop-replace-a-move-asks-replace-or-go-back). Reroll is the `reroll` input action (default R), and Reroll with no Pokemon chosen rerolls every Pokemon's offers (decisions 2026-12-05-228-shop-refusals-and-key-overlays and 2026-12-06-228-shop-steps-and-learn-status). The screens are built from the UI library (js/ui/run-shop-kit.js, js/ui/shop-ui.js). Art file names keep "tm-mart".
+
 ## Why
 Playtesters asked for it, Jeremy's notes say there are not enough new move upgrades, and it opens the imported moves to players: only 62 of the 178 moves can reach a player today (115 are in G.Moves.HELD, Hail is retired).
 

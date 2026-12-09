@@ -396,6 +396,54 @@
   font-size: 16px;
   line-height: 22px;
 }
+/* #233 the pause panel (PausePanel): the run level in the top deep end ("Lv." in electric yellow over the number,
+   Silver), the HP bar under the name, and the Q and E arrows in the bottom deep end, each key at its top left */
+.tm-run-level {
+  text-align: right;
+}
+.tm-run-level-label {
+  font-size: 16px;
+  line-height: 18px;
+  color: var(--color-type-electric-base);
+}
+.tm-run-level-value {
+  font-size: 24px;
+  line-height: 24px;
+}
+.tm-pause-hp {
+  width: 272px; /* the HP bar's width: 2 x LIFE_ART_WIDTH in js/ui/pause-pokemon.js */
+}
+.tm-step-arrow {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tm-step-arrow > img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: invert(1); /* the file is black: white on the type bar */
+}
+.tm-step-arrow:active {
+  transform: translateY(2px) scale(0.9);
+}
+.tm-step-key {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'Silver 10px', monospace;
+  font-size: 10px;
+  line-height: 10px;
+  color: var(--color-grey-white);
+  text-shadow:
+    1px 0 0 var(--color-grey-ink),
+    -1px 0 0 var(--color-grey-ink),
+    0 1px 0 var(--color-grey-ink),
+    0 -1px 0 var(--color-grey-ink);
+}
 .tm-stats {
   left: 16px;
   right: 16px;

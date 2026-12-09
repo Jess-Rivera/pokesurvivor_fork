@@ -23,10 +23,17 @@ G.Lib.ModalStories = (() => {
     stageClass: 'lib-stage-modal',
     job:
       'The game asking you something: a clean window with a title, the question, an optional note and one or two ' +
-      'button.glitch. The confirm takes the ask\'s intent, the back-out is neutral; a loss opens on the back-out. ' +
+      "button.glitch. The confirm takes the ask's intent, the back-out is neutral; a loss opens on the back-out. " +
       'The focus shows only with the keys; Esc cancels.',
     files: 'js/ui/lib/primitives/modal/modal.js, modal.css; the asking: js/ui/ui.js G.UI.ask',
-    tokens: ['color.grey.panel', 'color.grey.slate', 'color.grey.white', 'color.teal.base', 'color.red.base', 'color.green.base'],
+    tokens: [
+      'color.grey.panel',
+      'color.grey.slate',
+      'color.grey.white',
+      'color.baseTeal.base',
+      'color.baseRed.base',
+      'color.baseGreen.base',
+    ],
     font: { name: 'font.hudModule', size: '24 px title, 18 px message, 14 px note; buttons 18 px' },
     size: '720 px wide on the 1920 x 1080 menu stage; buttons fitted to their labels, 24 px apart',
     places: [
@@ -52,7 +59,11 @@ G.Lib.ModalStories = (() => {
         does: 'The answers: one neutral for a notice (noCancel), two for a question',
       },
       { name: 'focus', values: 'a button index, or -1', does: 'The focused button (none with the mouse)' },
-      { name: 'byKeys', values: 'true or false', does: 'With the keys a pointer on the other button does not swipe it' },
+      {
+        name: 'byKeys',
+        values: 'true or false',
+        does: 'With the keys a pointer on the other button does not swipe it',
+      },
       { name: 'onPress, onHover', values: 'functions', does: 'A button pressed; the mouse over a button' },
       {
         name: 'partIds',

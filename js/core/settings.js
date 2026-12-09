@@ -8,10 +8,15 @@
  *   fps         true/false                        FPS counter
  *   vignette    true/false                        darkened screen edges, run and menu world (default off, 2026-11-12)
  *   autoShake   true/false                        accessibility: Shake off taps itself at 3 taps/s (status slice E2e)
- *   showDpsPanel true/false                       the HUD's DPS-Upgrades panel, top left during a run (#66; default on)
+ *   showDpsPanel true/false                       the HUD's DPS-Upgrades panel during a run (#66; default on)
  *   dpsPanelOpacity 0.2 .. 1                      that whole panel's opacity, box, text and graph together (default 0.6)
- *   cursorTooltipDelay 0.5 | 1 | 1.5 | 2          seconds the selection cursor rests on an item before its tooltip
- *                                                 shows (keys, later a controller; the mouse shows it at once). #149c
+ *   dpsPanelPosition 'BelowRoster' | 'NextToRoster' | 'BelowWeatherNotice' | 'CenteredRight'
+ *                                                 where that panel sits (#218; default 'NextToRoster'; an unknown value
+ *                                                 reads as the default)
+ *   cursorTooltipDelay 0 .. 2 (0.05 steps)        seconds the pointer or the selection cursor rests on something before
+ *                                                 its tooltip shows (default 0.4; #149c, #102 slider)
+ *   tooltipDelayMoved true/false                  a saved 1 s (the old default) was moved to 0.4 s once (#102); absent
+ *                                                 in older stores, read as false, so a later 1 s choice is kept
  *   teamBackgroundMoves true/false                the Team menu's background is animated, or one still frame (#168)
  *   levelUpStarburst true/false                   a level up plays a starburst in that background (#168)
  *   catchDetail, catchHex  true/false             the catch screen's Detail and Hex toggles, remembered (#173)
@@ -35,7 +40,9 @@ G.Settings = (() => {
     autoShake: false,
     showDpsPanel: true,
     dpsPanelOpacity: 0.6,
-    cursorTooltipDelay: 1,
+    dpsPanelPosition: 'NextToRoster',
+    cursorTooltipDelay: 0.4,
+    tooltipDelayMoved: false,
     teamBackgroundMoves: true,
     levelUpStarburst: true,
     catchDetail: false,
@@ -51,6 +58,13 @@ G.Settings = (() => {
     Object.assign(s, JSON.parse(localStorage.getItem(KEY) || '{}'));
   } catch (e) {
     /* nothing */
+  }
+  // #102 (the plan's decision 3): the old 1 s default becomes 0.4 s once; the flag keeps a later 1 s choice
+  const OLD_TOOLTIP_DELAY = 1;
+  if (!s.tooltipDelayMoved) {
+    if (s.cursorTooltipDelay === OLD_TOOLTIP_DELAY) s.cursorTooltipDelay = DEF.cursorTooltipDelay;
+    s.tooltipDelayMoved = true;
+    save();
   }
   const fns = new Set();
 

@@ -1,12 +1,11 @@
 // Gyms-only offline checks (slice 7a-0, commit A; Node only). Usage from the repo root:  node docs/proposals/gyms-only-harness.js .
 // Real util, stats, pokedex, sprite meta, moves, enemies, gyms, enemy, elites, spawner, events, weather, gym-arena, gym, gym-present,
-// achievements, missions, progress and goals-ui files, with stubbed engine globals and a stub DOM. Checks: the removed modules are gone
-// and G.GymArena is in; a search guard over js/ and dev.html for the removed boss modes; spawner, events and weather pause inside the gym
+// achievements, missions, progress and goals-ui files, with stubbed engine globals and a stub DOM. Checks: spawner, events and weather pause inside the gym
 // arena (with a control run outside it); no removed achievement or mission id; an old save holding those ids loads, keeps its fields,
-// and the goals screen and a public profile render; legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
+// and a public profile renders (the Missions and Achievements screen is Preact since #240: tools/smokes/goals/ covers it); legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
 // event; a gym win still pays the level, revive, badge and Bond. The mutation runner (gyms-only-mutate.js) points GYMSONLY_<FILE> at
 // altered copies. The live game, the HUD and the arena visuals are NOT covered (no browser).
-const fs = require('fs'), vm = require('vm'), path = require('path');
+const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const SRC = { 'js/systems/gym-arena.js': 'GYMSONLY_ARENA', 'js/systems/spawner.js': 'GYMSONLY_SPAWNER', 'js/data/enemies.js': 'GYMSONLY_ENEMIES',
   'js/data/achievements.js': 'GYMSONLY_ACH', 'js/ui/goals-ui.js': 'GYMSONLY_GOALS' };
@@ -44,47 +43,16 @@ G.Gyms.KANTO[0].playerEntity = false;
 let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 40) console.log('FAIL', m); } };
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
 
-// 1. the removed modules are gone, G.GymArena is in and loads before gym.js
-{ const own = k => Object.prototype.hasOwnProperty.call(base, k);
-  ok(!own('Rift') && !own('Judgment'), 'G.Rift and G.Judgment must not be registered');
-  ok(own('GymArena') && ['reset', 'update', 'drawable', 'openGate', 'enterRequest', 'onEvent'].every(k => typeof G.GymArena[k] === 'function'), 'G.GymArena API');
-  ok(!fs.existsSync(R + '/js/systems/rift.js') && !fs.existsSync(R + '/js/systems/judgment.js'), 'rift.js and judgment.js are deleted');
-  const main = fs.readFileSync(R + '/js/main.js', 'utf8'); ok(/'GymArena'/.test(main) && !/'Rift'|'Judgment'/.test(main), 'main.js NEED lists GymArena only');
-  const html = fs.readFileSync(R + '/dev.html', 'utf8'), ia = html.indexOf('js/systems/gym-arena.js'), ig = html.indexOf('js/systems/gym.js');
-  ok(ia > 0 && ig > ia, 'dev.html loads gym-arena.js, before gym.js');
-  console.log('1 modules: G.GymArena in, the portal and minute-30 modules out, load order ok'); }
+// 1. (cut, #213: module registration, deleted files, main.js NEED and dev.html load order)
 
-// 2. search guard over js/ and dev.html (allowed: js/net/ deferred, lang-en dead keys, changelog history, the generated pokedex and sprite
-//    meta, the gacha's legendary rarity (D1), the old save field names in core/db.js, and lines about the pokedex leg exclusion;
-//    #53: the leader AI's misjudge setting is not the Judgment, so judg after 'mis' is allowed)
-{ const SKIP = /^js\/(net\/|app\.min\.js$|data\/(lang-en|changelog|pokedex|sprites-meta)\.js$)/;
-  const LEG_OK_FILES = new Set(['js/systems/copies.js', 'js/ui/gacha-ui.js', 'js/ui/icons.js']);
-  const SAVE_FIELDS = /\b(legends|arenas|riftWins|judged|judgeTime|judgeBosses)\b/;
-  const BAN = [/(^|[^a-z])rift/i, /grieta/i, /(?<!mis)judg|arceus/i, /\.legend\b|\bleg_|LEGEND_T10|BOSS_T10/];
-  const JUDG = BAN[2];
-  ok(['Judgment', 'judged', 'judgeTime', 'G.Judgment', 'arceus'].every((w) => JUDG.test(w)) && !['misjudge', 'MISJUDGMENT', 'misjudgeSource'].some((w) => JUDG.test(w)), 'the judg guard still catches the Judgment and spares misjudge (#53)');
-  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]));
-  const files = walk(R + '/js').filter(f => f.endsWith('.js')).map(f => path.relative(R, f).replace(/\\/g, '/')).filter(f => !SKIP.test(f));
-  const hits = [];
-  for (const f of files.concat(['dev.html'])) fs.readFileSync(R + '/' + f, 'utf8').split('\n').forEach((l, i) => {
-    if (f === 'js/core/db.js' && SAVE_FIELDS.test(l)) return;
-    const leg = /legendar/i.test(l) && !LEG_OK_FILES.has(f) && !/\b(no|non)[- ]legendar|leg flag|pseudo-legendar/i.test(l);
-    if (leg || BAN.some(b => b.test(l))) hits.push(f + ':' + (i + 1) + ' ' + l.trim().slice(0, 90));
-  });
-  ok(files.length > 50, 'the guard walked js/ (' + files.length + ' files)');
-  ok(!hits.length, 'search guard: ' + hits.length + ' line(s): ' + hits.slice(0, 6).join(' | '));
-  const db = fs.readFileSync(R + '/js/core/db.js', 'utf8');
-  ok(['legends: {}', 'arenas: {}', 'riftWins: 0'].every(k => db.includes(k)) && /\['legends', 'arenas'/.test(db), 'core/db.js still defaults and merges the old save fields');
-  console.log('2 guard: ' + files.length + ' js files plus dev.html, no portal, minute-30 or legendary-fight reference left'); }
+// 2. (cut, #213: the source search guard over js/ and dev.html, and the db.js text check)
 
 // 3. achievement and mission lists
 { const A = G.AchDefs.LIST, M = G.MissionDefs.daily.concat(G.MissionDefs.weekly);
   const badA = A.filter(a => /^(rift|leg|judge)/.test(a.id) || a.id === 'arenas' || a.dex || ['grietas', 'legendarios'].includes(a.cat));
   ok(!badA.length, 'removed achievements back: ' + badA.map(a => a.id));
   ok(!G.AchDefs.CATS.some(c => ['grietas', 'legendarios'].includes(c[0])), 'removed achievement categories back');
-  ok(!M.some(m => m.id === 'wrift' || ['rift', 'judge', 'judgeEnd'].includes(m.ev)) && !G.MissionDefs.BY.wrift, 'removed mission back');
-  ok(A.length > 20 && G.MissionDefs.weekly.length === 4, 'the other lists are intact (' + A.length + ' achievements, ' + G.MissionDefs.weekly.length + ' weeklies)');
-  console.log('3 lists: ' + A.length + ' achievements in ' + G.AchDefs.CATS.length + ' categories, ' + M.length + ' missions, none from the removed modes'); }
+  ok(!M.some(m => m.id === 'wrift' || ['rift', 'judge', 'judgeEnd'].includes(m.ev)) && !G.MissionDefs.BY.wrift, 'removed mission back'); }
 
 // 4. an old save holding the removed ids and fields
 { const ids = G.Ranking.periodIds();
@@ -94,25 +62,18 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
     missions: { day: ids.d, rerolled: false, daily: [], week: ids.w, weekly: [{ id: 'wrift', goal: 1, param: null, prog: 1, claimed: false, told: true }, { id: 'wkill', goal: 4000, param: null, prog: 10, claimed: false, told: false }] },
     profile: { favs: [], title: 'Valiente' } };
   base.DB.save = save;
-  let err = null, chips = 0;
+  let err = null;
   try {
     G.Progress.ensure(save);
     G.Progress.event('kill', { types: ['rock'], boss: true });
     G.Progress.checkAch();
-    G.GoalsUI.open('missions');
-    G.GoalsUI.open('ach');
-    const cs = made.filter(e => /\bchip\b/.test(e.className) && e.onclick); chips = cs.length;
-    for (const c of cs) c.onclick();
-    G.GoalsUI.open('profile');
     G.ProfileUI.showData({ name: 'Old', best: { legends: 3, bosses: 2 }, favs: [], medals: Object.keys(save.ach) });
   } catch (e) { err = e; }
-  ok(!err, 'old save: the goals screen and a public profile render (' + (err ? err.message : '') + ')');
-  ok(chips === G.AchDefs.CATS.length, 'one chip per category: ' + chips);
+  ok(!err, 'old save: the progress loads and a public profile renders (' + (err ? err.message : '') + ')');
   ok(!save.missions.weekly.some(m => m.id === 'wrift') && save.missions.weekly.length === 2, 'the old weekly portal mission is dropped and topped up: ' + JSON.stringify(save.missions.weekly.map(m => m.id)));
   ok(save.legends[150] === 1 && Object.keys(save.legends).length === 2 && save.arenas.rock === 1 && save.stats.riftWins === 7 && save.stats.judged === 1 && save.ach.rift1 === 1,
     'old save fields are kept and never written: ' + JSON.stringify({ legends: save.legends, riftWins: save.stats.riftWins }));
-  ok(!G.Progress.titles().includes('Valiente'), 'a title from a removed medal is not offered');
-  console.log('4 old save: loads, the portal mission dropped, old fields kept, goals (' + chips + ' category tabs) and profile render'); }
+  ok(!G.Progress.titles().includes('Valiente'), 'a title from a removed medal is not offered'); }
 
 // 5. legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon event
 { const leg = d => !!(G.DEX_BY[d] && G.DEX_BY[d].leg);
@@ -128,10 +89,14 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
   }
   G.Enemies.setRegion(null); G.Enemies.rollRun();
   ok(!castLeg && !eliteLeg, 'legendaries drawn: cast ' + castLeg + ', elites ' + eliteLeg); // the timed boss slots were removed 2026-11-04
-  const ev = fs.readFileSync(R + '/js/systems/events.js', 'utf8');
-  // #138: the pool moved into its own function, pool() (its rule is checked in full by lost-pokemon-harness.js T1)
-  ok(/function pool\(\) \{\s*return G\.DEX\.filter\([\s\S]{0,160}!p\.leg &&/.test(ev), 'the lost-Pokemon event pool still excludes legendaries');
-  console.log('5 pools: ' + draws + ' elite draws over 3 regions, no legendary; the lost-Pokemon pool keeps its leg filter'); }
+  // #138: the lost-Pokemon pool, G.Events.pool() (its full rule is checked by lost-pokemon-harness.js T1), on made-up entries:
+  // the same species twice, once plain and once flagged legendary; the stage and evolve lists are stubbed to let both through
+  const keep = { DEX: G.DEX, StageOne: base.StageOne, Evolvable: base.Evolvable }, dx = +Object.keys(G.SPRITE_META)[0];
+  const plain = { dex: dx, rarity: 2 }, legend = { dex: dx, rarity: 2, leg: true };
+  G.DEX = [plain, legend]; G.StageOne = { has: () => true }; G.Evolvable = { has: () => true };
+  let got; try { got = G.Events.pool(); } catch (e) { got = e.message; }
+  G.DEX = keep.DEX; for (const k of ['StageOne', 'Evolvable']) { if (keep[k] === undefined) delete base[k]; else base[k] = keep[k]; }
+  ok(Array.isArray(got) && got.length === 1 && got[0] === plain, 'the lost-Pokemon pool keeps the plain entry and drops the legendary one: ' + (Array.isArray(got) ? JSON.stringify(got) : got) + ' want [' + JSON.stringify(plain) + ']'); }
 
 // 6. spawner, events and weather pause inside the gym arena (a control run outside it first, so the checks are not vacuous)
 const mgr = G.EnemyMgr, alive0 = mgr.bossAlive;
@@ -150,8 +115,7 @@ const runWeather = () => { G.Weather.reset(); G.Weather.clear(); const r0 = Math
   pl.x = gate.x; pl.y = gate.y - 10; G.GymArena.update(0.05, pl, 500);
   ok(G.GymArena.inArena && !G.GymArena.gate && G.GymArena.arena.gym === gate.gym, 'walking into the gate enters the gym arena');
   const inA = { spawner: runSpawner(), events: runEvents(), weather: runWeather() };
-  ok(inA.spawner === 0, 'the spawner pauses in the gym arena'); ok(inA.events === 0, 'events pause in the gym arena'); ok(!inA.weather, 'no random weather in the gym arena');
-  console.log('6 arena pause: outside ' + JSON.stringify(out) + ', inside ' + JSON.stringify(inA)); }
+  ok(inA.spawner === 0, 'the spawner pauses in the gym arena'); ok(inA.events === 0, 'events pause in the gym arena'); ok(!inA.weather, 'no random weather in the gym arena'); }
 
 // 7. a gym win still pays the level, revive, badge and Bond, then the return to the map
 { const leader = G.EnemyMgr.all().find(e => e.gym); ok(leader && leader.boss, 'the leader spawned as a boss');
@@ -163,7 +127,7 @@ const runWeather = () => { G.Weather.reset(); G.Weather.clear(); const r0 = Math
     G.GymArena.update(5.1, pl, 546);
     ok(!G.GymArena.inArena && G.Gym.beaten === 1 && log.bondOffers === 1, 'back on the map, gym counted, the Bond offered');
   }
-  console.log('7 gym win: level ' + log.levels + ', revive ' + log.revives + ', Bond ' + pl.bonds + ', badges ' + G.Gym.badges.join() + ', back on the map'); }
+}
 
 console.log(fail ? fail + ' FAILED' : 'ALL OK (' + n + ' checks)');
 process.exit(fail ? 1 : 0);

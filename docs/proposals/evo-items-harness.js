@@ -3,7 +3,7 @@
 // sanitize (pulled out with a test hook; the file on disk is not changed). Expected outcomes are relations read from
 // decision 2026-11-29-140-evolution-items-shop-rulings and decision 2026-11-29-140-pokemon-box-link-replaces-link-cable,
 // never values copied from the code. pokeapi is read on its own here, so the item list is checked against the source.
-// Not covered: the Team Items tab (tools/smoke-ui.js) and spending items (#139 8b).
+// Not covered: the Team Items tab (tools/smokes/shop/) and spending items (#139 8b).
 const fs = require('fs'), vm = require('vm'), path = require('path');
 const R = process.argv[2] || '.';
 const read = p => fs.readFileSync(R + '/' + p, 'utf8');
@@ -58,7 +58,6 @@ for (const id of SOLD) if (id !== 'shedshell' && ![...needed].some(n => idOf(n) 
 for (const n of STONES) if (SOLD.has(idOf(n))) bad(n + ' is a classic stone (a gym drop) but the Shop sells it');
 if (SOLD.has('sachet')) bad('Sachet is sold, but Aromatisse is not in the dex');
 if (SOLD.has('galaricacuff') || SOLD.has('galaricawreath')) bad('a Galarica item is sold, but regional forms are not in the game');
-console.log('pokeapi: ' + rowsChecked + ' item or trade evolutions (' + tradeRows + ' trades) each have a sold item; ' + SOLD.size + ' items sold');
 
 // ---------- 2. the table: names, lines, sprites ----------
 const ids = new Set();
@@ -73,7 +72,6 @@ for (const item of E.LIST) {
 const runIds = ['metalcoat', 'razorclaw'];
 for (const id of runIds) if (!ids.has(id)) bad(id + ' must keep its run item id in the table (#176 shares the stock)');
 if (!(E.PRICE > 0)) bad('the placeholder price is a positive number');
-console.log('table: every item has a name, a line and a sprite cell; Metal Coat and Razor Claw keep their run ids');
 
 // ---------- 3. buying ----------
 const fresh = () => (T ? T.newSave('Tester') : { coins: 0 });
@@ -93,7 +91,6 @@ const fresh = () => (T ? T.newSave('Tester') : { coins: 0 });
   const unknown = E.buy(save, 'not-an-item');
   if (unknown.ok || save.coins !== E.PRICE * 3 || E.count(save, 'not-an-item') !== 0) bad('an unknown id changes nothing');
   if (E.count(save, E.LIST[1].id) !== 0) bad('an item never bought counts 0');
-  console.log('buying: takes the price and adds one, repeats, refuses when poor or unknown');
 }
 
 // ---------- 4. old saves, hand-edited saves, the round trip ----------
@@ -112,7 +109,6 @@ if (T) {
   const trip = T.newSave('Trip'); trip.coins = E.PRICE * 3; E.buy(trip, a); E.buy(trip, a); E.buy(trip, b);
   const back = T.migrate(JSON.parse(JSON.stringify(trip)), 'Trip');
   if (E.count(back, a) !== 2 || E.count(back, b) !== 1 || E.count(back, c) !== 0) bad('the bag survives a save round trip');
-  console.log('saves: a new or old save owns none, hand edits are cleaned, a round trip keeps the counts');
 }
 
 console.log(fail ? 'evo-items-harness: ' + fail + ' FAILED' : 'evo-items-harness: all passed');

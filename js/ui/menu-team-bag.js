@@ -95,10 +95,6 @@ G.MenuTeamBag = (() => {
     unknown: 'That cannot be given',
   };
   const takenBy = (shift) => (shift ? TAKEN.shift : TAKEN.press);
-  function refuse(text) {
-    G.Audio.sfx('error');
-    G.UI.toast(text);
-  }
   /** A fatigue share as the toast shows it: whole percents, and "under 1%" rather than a 0% that is not 0. */
   const percent = (share) => (share > 0 && share < 0.01 ? 'under 1%' : Math.round(share * 100) + '%');
   const nameOfCopy = (uid) => {
@@ -108,15 +104,18 @@ G.MenuTeamBag = (() => {
 
   /**
    * One Team menu's bag. isLifting(): a Pokemon is lifted; isRenaming(); sell(): its sell mode; given(uid, levels) is
-   * called after a give (saved by then), evolveWith(uid, itemId) when an evolution item is put on a copy, closed() when
-   * the bag was closed by hand, targetAt(x, y) is the copy under a point ({ element, uid } or null), redraw() after any
-   * other change.
+   * called after a give (saved by then), evolveWith(uid, itemId, element) when an evolution item is put on a copy,
+   * closed() when the bag was closed by hand, targetAt(x, y) is the copy under a point ({ element, uid } or null),
+   * redraw() after any other change, refusalAnchor() the element a refusal's toast sits by (the cursor's; a drop passes
+   * its own, #209).
    */
-  function create({ isLifting, isRenaming, sell, given, evolveWith, closed, targetAt, redraw }) {
+  function create({ isLifting, isRenaming, sell, given, evolveWith, closed, targetAt, redraw, refusalAnchor }) {
     let inHand = null, // { pocket, key, icon, count, by: 'drag', 'mouse' or 'keys' }
       listOpen = false, // the Bag button's two-row list
       pocket = null, // the open pocket: 'exp', 'items' or null
       gaveAt = -Infinity;
+    /** A refusal: the error sound and its toast by `anchor` (where a drop landed), else by the cursor's element. */
+    const refuse = (text, anchor = refusalAnchor()) => G.Lib.MenuCursor.refuse(text, anchor);
 
     function release() {
       if (!inHand) return;
@@ -180,16 +179,16 @@ G.MenuTeamBag = (() => {
       if (!result.ok) return refuse(REFUSALS[result.error]);
       finishCandy(uid, result, result.ranOut ? ' The candy bag is empty.' : '', wasReady);
     }
-    function giveCandy(uid, size, count) {
+    function giveCandy(uid, size, count, anchor) {
       const wasReady = !!uid && G.Evolution.isReady(G.DB.save, uid),
         result = uid ? G.Candy.giveMany(G.DB.save, uid, size, count) : { ok: false, error: 'none' };
-      if (!result.ok) return refuse(REFUSALS[result.error]);
+      if (!result.ok) return refuse(REFUSALS[result.error], anchor);
       const left = count - result.given;
       finishCandy(uid, result, left ? ` ${left} went back in the bag.` : '', wasReady);
     }
-    function giveFatigueItem(uid, id, count) {
+    function giveFatigueItem(uid, id, count, anchor) {
       const result = uid ? G.FatigueItems.use(G.DB.save, uid, id, count) : { ok: false, error: 'none' };
-      if (!result.ok) return refuse(ITEM_REFUSALS[result.error]);
+      if (!result.ok) return refuse(ITEM_REFUSALS[result.error], anchor);
       G.Audio.sfx('confirm');
       G.DB.commit(true);
       const left = count - result.used;
@@ -197,15 +196,16 @@ G.MenuTeamBag = (() => {
       G.UI.toast(`${nameOfCopy(uid)}'s fatigue: ${percent(result.before)} to ${percent(result.after)}.` + note);
       given(uid, 0);
     }
-    /** What is in hand goes to this copy; what it cannot take stays in the bag. */
-    function give(uid) {
+    /** What is in hand goes to this copy; what it cannot take stays in the bag. element: where a drag let it go (a
+     *  refusal's toast sits by it); with none, the cursor's. */
+    function give(uid, element) {
       const { pocket: from, key, count } = inHand;
       release();
       gaveAt = performance.now();
-      if (from === 'exp') return giveCandy(uid, key, count);
-      if (G.FatigueItems.BY[key]) return giveFatigueItem(uid, key, count);
-      if (!uid) return refuse(ITEM_REFUSALS.none);
-      evolveWith(uid, key);
+      if (from === 'exp') return giveCandy(uid, key, count, element);
+      if (G.FatigueItems.BY[key]) return giveFatigueItem(uid, key, count, element);
+      if (!uid) return refuse(ITEM_REFUSALS.none, element);
+      evolveWith(uid, key, element);
     }
 
     /** Takes a row in hand, added to what is there when it is the same row; never more than the pocket holds. */
@@ -264,7 +264,7 @@ G.MenuTeamBag = (() => {
       }
       function up({ clientX, clientY }) {
         const target = isDragging() && targetAt(clientX, clientY);
-        if (target) give(target.uid);
+        if (target) give(target.uid, target.element);
         end();
       }
       addEventListener('pointermove', move);

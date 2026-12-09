@@ -1,0 +1,178 @@
+<style>
+:root{--page-bg:#121218;--page-card:#1b1b23;--page-surface:#23232d;--page-text:#ececf1;--page-dim:#a4a4b4;--page-line:#33333f;--page-amber:#f2b33d;--page-sky:#5ab8f0;--page-sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;--page-mono:Consolas,"SF Mono",Menlo,monospace;color-scheme:dark}
+body{background:var(--page-bg);color:var(--page-text);font-family:var(--page-sans);line-height:1.55;margin:0;padding:32px clamp(16px,4vw,56px) 64px;max-width:1180px}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 8px;max-width:900px}
+h2{font-size:21px;margin:40px 0 10px;padding-top:14px;border-top:1px solid var(--page-line)}
+h3{font-size:16px;margin:22px 0 6px;color:var(--page-sky)}
+p,li{max-width:880px}
+a{color:var(--page-sky)}
+.lede{color:var(--page-dim);font-size:16px;max-width:860px}
+.verdict{background:var(--page-card);border-left:4px solid var(--page-amber);padding:16px 20px;margin:24px 0;max-width:880px}
+.verdict p{margin:6px 0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:3px;background:var(--page-surface);color:var(--page-amber);margin-right:6px}
+.wrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:13.5px;min-width:900px}
+th{text-align:left;color:var(--page-dim);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--page-line);vertical-align:bottom}
+td{padding:8px 10px;border-bottom:1px solid var(--page-line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.nf{color:var(--page-dim)}
+.note{color:var(--page-dim);font-size:13px;max-width:880px}
+.screen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.screen figure{margin:0;background:var(--page-card);padding:12px}
+.screen figcaption{font-size:13px;color:var(--page-dim);margin-top:8px}
+.sk{position:relative;aspect-ratio:16/9;background:var(--page-surface);font-size:11px;font-family:var(--page-mono)}
+.sk div{position:absolute;padding:3px 5px;box-sizing:border-box;border:1px solid var(--page-line);background:#2c2c38;color:var(--page-text)}
+.sk .toast{background:rgba(242,179,61,.18);border:1px dashed var(--page-amber);color:var(--page-amber)}
+.sk .sys{background:rgba(90,184,240,.14);border:1px dashed var(--page-sky);color:var(--page-sky)}
+.sk .safe{border:1px dotted #555566;background:transparent;inset:3% 5.2%}
+@media (max-width:720px){.screen{grid-template-columns:1fr}}
+</style>
+
+<h1>Where comparable games put the party, the bags and the toasts</h1>
+<p class="lede">Research input for the In Run - Active mockups on the library board (#209, Jess 2026-12-04). It compares how survivor-likes, Pokemon games with a party, action RPGs and published HUD guidance lay out the play screen, then reads the two mockup tabs (Today, and the trial with the roster on the right and the bags in the bottom left) against it. Nothing here is a decision.</p>
+
+<div class="verdict">
+<p><span class="tag">Short answer</span>The evidence leans toward the trial, but only weakly. Three points carry it: a game should keep a kind of message in one place, critical and often-read information should not be covered, and an always-visible six-slot roster has no close precedent, so it needs its own clear lane. Two new risks also turn up: a Steam overlay toast lands bottom right by default, where the trial puts the roster, and both layouts sit closer to the screen edge than console safe zones allow.</p>
+<p><span class="tag">How strong</span>Thin. Most of the seven questions came back "Not found" for most games, and most of the sources are wikis, Steam threads and mod pages rather than official UI documentation. A short screenshot pass would fill most of the gaps (see the last section).</p>
+</div>
+
+<h2>The comparison at a glance: no comparable keeps a six-slot party on screen in real time</h2>
+<p>Each row lists what the sources say about the four placements that matter for the mockup. "Not found" means no source described it in words. It does not mean the game lacks it. Uncited impressions from the research tracks are left out of the table and called out in the text below.</p>
+<div class="wrap"><table>
+<thead><tr><th>Game</th><th>Party or companions</th><th>Build, inventory, passives</th><th>Active ability bar</th><th>Notifications and big choices</th><th>Readability tools</th></tr></thead>
+<tbody>
+<tr><td>Vampire Survivors</td><td class="nf">N/A, one character</td><td>Weapon and passive slots, top left [<a href="https://steamcommunity.com/app/1794680/discussions/0/796715232585320790/" target="_blank" rel="noopener noreferrer">1</a>]</td><td class="nf">N/A, weapons fire on their own</td><td>Level-up pauses the game and offers a choice [<a href="https://vampire-survivors.fandom.com/wiki/Level" target="_blank" rel="noopener noreferrer">2</a>]</td><td class="nf">Not found</td></tr>
+<tr><td>HoloCure</td><td class="nf">N/A, one character</td><td>6 weapons and 6 items, upper left beside HP, stamps to their right [<a href="https://holocure.fandom.com/wiki/Stamp" target="_blank" rel="noopener noreferrer">3</a>]</td><td>Special Attack bar in the same top-left cluster [<a href="https://holocure.wiki.gg/wiki/HUD" target="_blank" rel="noopener noreferrer">4</a>]</td><td>Buffs along the bottom of the screen [<a href="https://holocure.wiki.gg/wiki/HUD" target="_blank" rel="noopener noreferrer">4</a>]</td><td>Portrait halved, full size in settings [<a href="https://holocure.wiki.gg/wiki/HUD" target="_blank" rel="noopener noreferrer">4</a>]</td></tr>
+<tr><td>Brotato</td><td class="nf">N/A, one character</td><td>Stats live on the pause screen, not the live HUD [<a href="https://steamcommunity.com/app/1942280/discussions/0/4555968543722878031/" target="_blank" rel="noopener noreferrer">5</a>]</td><td class="nf">Not found</td><td class="nf">Not found</td><td>Build info moved off the live HUD to the pause screen and the shop</td></tr>
+<tr><td>Soulstone Survivors</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td><td>Spell opacity setting [<a href="https://steamcommunity.com/app/2066020/discussions/0/3770112941891037707/" target="_blank" rel="noopener noreferrer">6</a>], damage-number and health-bar toggles</td></tr>
+<tr><td>Hades</td><td class="nf">N/A</td><td>Boons listed on the left [<a href="https://steamcommunity.com/app/1145360/discussions/0/2245552720303899429/" target="_blank" rel="noopener noreferrer">7</a>]</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td></tr>
+<tr><td>Diablo IV</td><td class="nf">Not found</td><td class="nf">Not found</td><td>Bottom centre, or moved to the left corner in settings [<a href="https://mythicdrop.com/guide/diablo-4-gameplay-settings" target="_blank" rel="noopener noreferrer">8</a>]</td><td>Ground item labels with a 0 to 10 s duration slider [<a href="https://mythicdrop.com/guide/diablo-4-gameplay-settings" target="_blank" rel="noopener noreferrer">8</a>]</td><td>Movable HUD cluster</td></tr>
+<tr><td>Path of Exile</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found (PoE 2)</td><td>Refusal shows on the skill itself, greyed, reason on hover [<a href="https://www.pathofexile.com/forum/view-thread/2627912/page/14" target="_blank" rel="noopener noreferrer">9</a>]</td><td class="nf">Not found</td></tr>
+<tr><td>Last Epoch</td><td>Minion bars drawn over the minions, can be turned off [<a href="https://forum.lastepoch.com/t/disable-top-health-bar-for-minions/34702/3" target="_blank" rel="noopener noreferrer">10</a>]</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td><td>Minion bar toggle</td></tr>
+<tr><td>Risk of Rain 2</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td><td>A popular mod turns per-pickup popups into a compact list on the left [<a href="https://thunderstore.io/c/riskofrain2/p/rfaael/ItemPickupList/" target="_blank" rel="noopener noreferrer">11</a>]</td><td>Restyle mods keep the layout [<a href="https://thunderstore.io/c/riskofrain2/p/sevenstack/SevenUI/v/1.5.0/" target="_blank" rel="noopener noreferrer">12</a>]</td></tr>
+<tr><td>PokeRogue</td><td>Full party only in a party menu [<a href="https://github.com/pagefaultgames/pokerogue/pull/5985/changes" target="_blank" rel="noopener noreferrer">13</a>]</td><td>Items managed from the reward screen and party menu</td><td class="nf">Not found</td><td class="nf">Not found</td><td>Settings split into five categories [<a href="https://wiki.pokerogue.net/gameplay:settings" target="_blank" rel="noopener noreferrer">14</a>]</td></tr>
+<tr><td>Legends: Arceus</td><td>Party behind a Check party button [<a href="https://strategywiki.org/wiki/Pok%C3%A9mon_Legends:_Arceus/Controls" target="_blank" rel="noopener noreferrer">15</a>]</td><td>Items and Pokemon share one selector</td><td class="nf">Not found</td><td class="nf">Not found</td><td>HUD toggle [<a href="https://strategywiki.org/wiki/Pok%C3%A9mon_Legends:_Arceus/Controls" target="_blank" rel="noopener noreferrer">15</a>]</td></tr>
+<tr><td>Legends: Z-A</td><td>Real-time swaps, timing is a skill [<a href="https://legends.pokemon.com/en-us/gameplay" target="_blank" rel="noopener noreferrer">16</a>]</td><td class="nf">Not found</td><td>Moves on cooldowns, placement Not found</td><td class="nf">Not found</td><td class="nf">Not found</td></tr>
+<tr><td>Mystery Dungeon DX</td><td class="nf">Not found</td><td class="nf">Not found</td><td class="nf">Not found</td><td>A scrollable message log [<a href="https://game8.co/games/pokemon-mystery-dungeon-dx/archives/283745" target="_blank" rel="noopener noreferrer">17</a>]</td><td class="nf">Not found</td></tr>
+</tbody></table></div>
+<p class="note">Two questions from the plan, whether notification placement stays the same in menus and in play, and what notifications are allowed to cover, came back Not found for every game. Only the general guidance in the sixth section speaks to them.</p>
+
+<h2>Survivor-likes give the top left to the build and pause for big choices</h2>
+<p>The only placement the sources agree on for this genre is the top left as the build corner. Vampire Survivors puts every weapon and passive slot there, and HoloCure stacks its 6 weapons, 6 items, stamps and Special Attack bar beside the HP bar in the upper left. In PokeSurvivor that corner already holds the DPS-and-upgrades panel, which plays the same role: it shows what the build is doing. Nothing in the sources suggests the bags belong next to it. Neither layout on the board moves the DPS panel, and the research gives no reason to.</p>
+<p>The second pattern is that the genre does not use toasts for the moments that matter most. Vampire Survivors pauses on level-up, and Brotato moves build management to the pause screen and the between-wave shop. Because play is stopped, those overlays can cover anything. PokeSurvivor works the same way already (the level-up card draft pauses), so its toasts carry only second-tier news: a catch, a berry used, an unaffordable buy. That lowers the stakes of where they land, as long as they stay off what the player reads mid-fight.</p>
+<p>Live status goes to an edge. HoloCure shows buffs along the bottom of the screen. That fits PokeSurvivor's bottom band, where the active panel's chip bands already do the same job. For crowded screens, the genre relies on player toggles rather than layout tricks: Soulstone lets players lower spell opacity and turn damage numbers and enemy health bars on or off one by one [<a href="https://steamcommunity.com/app/2066020/discussions/0/603028370888885292/" target="_blank" rel="noopener noreferrer">18</a>], and players ask for outlines so they do not lose their own character in the effects [<a href="https://steamcommunity.com/app/2066020/discussions/0/3490879839981984658/" target="_blank" rel="noopener noreferrer">19</a>].</p>
+<p>No party-based survivor-like with a documented HUD turned up. The closest newer game, Novivors, runs six classes at once, but its HUD is undescribed [<a href="https://store.steampowered.com/app/3002860/" target="_blank" rel="noopener noreferrer">20</a>]. The original Spanish PokeSurvivor has four attack slots and a partner, not a six-Pokemon roster [<a href="https://pokesurvivor.games/" target="_blank" rel="noopener noreferrer">21</a>].</p>
+
+<h2>Pokemon games keep the full party behind a button, so the roster has no template</h2>
+<p>In the Pokemon games the sources cover, the six-slot party is a menu rather than a HUD. PokeRogue shows it in a party menu, with switching through a separate party switch screen [<a href="https://github.com/pagefaultgames/pokerogue/pull/7278/files" target="_blank" rel="noopener noreferrer">22</a>]. Legends: Arceus binds it to a Check party button. Mystery Dungeon DX handles team changes through shortcuts and menus [<a href="https://game8.co/games/pokemon-mystery-dungeon-dx/archives/283745" target="_blank" rel="noopener noreferrer">17</a>]. Legends: Z-A is the one real-time case, where official material says swap timing is now a skill and moves run on cooldowns [<a href="https://www.nintendoreporters.com/en/news/nintendo-switch-2/pokemon-legends-z-a-brings-four-player-real-time-battles-with-the-z-a-battle-club/" target="_blank" rel="noopener noreferrer">23</a>], but where its party sits on screen was not found.</p>
+<p>So PokeSurvivor's roster, six rows that are always visible, each with HP, a status chip, a swap shade and a held item, is closer to an action RPG party frame than to anything Pokemon ships. That supports what the trial assumes: the roster is information the player reads to choose a swap mid-fight, so it should never sit under a toast. Messages in Pokemon games go to their own space, a bottom text box and a scrollable log, not on top of party information.</p>
+<p class="note">Uncited impressions from the Pokemon track, worth checking against screenshots before they shape the mockup: PokeRogue shows benched Pokemon only as small ball icons in battle, with held-item icons along the top; Scarlet/Violet's overworld shows the party as a column on the left edge; Arceus has a small item and Pokemon selector at the bottom right; Unite and Z-A put their move buttons at the bottom right.</p>
+
+<h2>Action RPGs let players move the HUD, list pickups on the left and refuse on the button</h2>
+<p>Diablo IV is the clearest case of a movable HUD: the life, resource and skill bar sits bottom centre by default, and a setting moves it to the left corner [<a href="https://www.purediablo.com/diablo4/HUD" target="_blank" rel="noopener noreferrer">24</a>]. Torchlight II had a similar option to centre the UI globes [<a href="https://steamcommunity.com/app/200710/discussions/0/3112530528203510171/" target="_blank" rel="noopener noreferrer">25</a>]. For PokeSurvivor, this suggests roster side does not have to be fixed for everyone. A left or right roster setting could exist later, but only if the toast stack follows it to the opposite side so the two never meet.</p>
+<p>The left edge is a common home for lists. Hades lists boons on the left, and a HUD redesign study calls that list dense enough to hide most of it [<a href="https://medium.com/@bramhadalvi/hud-redesign-fdc332d05291" target="_blank" rel="noopener noreferrer">26</a>]. Risk of Rain 2's most popular pickup mod puts its compact pickup list on the left by default and speeds entries up as they pile in. That last detail matters for #209: when pickups come fast, players prefer a short list that moves quicker over full popups one at a time. It backs the cap of three and the stack that collapses.</p>
+<p>Refusals belong on the thing refused. Path of Exile greys out a skill the player cannot afford and gives the reason on hover [<a href="https://www.pathofexile.com/forum/view-thread/2242389/page/109" target="_blank" rel="noopener noreferrer">27</a>]. None of these games was shown using a fixed corner for refusals. That matches the approved anchored refusal toast (1500 ms, by its button) and means refusals do not count toward the bottom-left question at all.</p>
+<p>Per-unit overlays become clutter in crowds. Last Epoch players complain that they cannot find their own health bar among their minions' bars [<a href="https://forum.lastepoch.com/t/disable-minion-health-bar-target/15994" target="_blank" rel="noopener noreferrer">28</a>]. The lesson for a party game is to keep party status in one fixed panel instead of floating over the world, which both board tabs already do.</p>
+
+<h2>Design guidance: one place per message type, never cover what the player reads often</h2>
+<h3>Consistency</h3>
+<p>No game-specific source says a toast must sit in the same place in menus and in play. The rule comes from general usability heuristics, consistency and standards [<a href="https://www.nngroup.com/articles/consistency-and-standards/" target="_blank" rel="noopener noreferrer">29</a>], and the related rule that one element should not change meaning from screen to screen [<a href="https://www.interaction-design.org/literature/article/user-interface-design-guidelines-10-rules-of-thumb" target="_blank" rel="noopener noreferrer">30</a>]. That is the reasoning Jess gave on 2026-12-04, and the sources found agree with it. Under the trial, bottom left can mean the same thing on every screen without a lifted variant during runs.</p>
+<h3>What must not be covered</h3>
+<p>Game UX writing warns against putting critical, often-read information in corners [<a href="https://www.gamedeveloper.com/design/my-personal-crusade-against-mini-maps-and-other-corner-based-hud-elements-in-immersive-games-" target="_blank" rel="noopener noreferrer">31</a>], and research on Call of Duty found lower-edge health and weapon widgets hurt first-time players [<a href="https://86a8b006-fef1-47b0-bc13-73975acec6b7.filesusr.com/ugd/d43f74_e2886d7615104350b9fa7b05f705c1a2.pdf" target="_blank" rel="noopener noreferrer">32</a>]. No source gives an explicit list of what is safe to cover. Ranking PokeSurvivor's pieces by how often the player reads them (an inference, not a sourced rule): the active panel and the play space around the player come first, the roster second, and the bags and run stats last. The trial covers only the last group.</p>
+<h3>Peripheral reading</h3>
+<p>A HUD should be readable without looking away from the action [<a href="https://www.gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision" target="_blank" rel="noopener noreferrer">33</a>], but colour and detail fade toward the edge [<a href="https://equis.cs.queensu.ca/~equis/pubs/2007/grad-futureplay-07.pdf" target="_blank" rel="noopener noreferrer">34</a>]. A corner toast therefore cannot rely on its teal or red edge alone. Xbox guidance asks for important information in at least two channels [<a href="https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues" target="_blank" rel="noopener noreferrer">35</a>], which points to a sound or icon for bad news toasts.</p>
+<h3>Timing and stacking</h3>
+<p>The 5000 ms timeout sits inside Material's 4 to 10 s range [<a href="https://djibe.github.io/material/docs/4.6/material/snackbars/" target="_blank" rel="noopener noreferrer">36</a>]. Material's older rule allowed only one at a time [<a href="https://material.io/archive/guidelines/components/snackbars-toasts.html" target="_blank" rel="noopener noreferrer">37</a>], so a stack of three goes past general app guidance, though Base UI's limit of 3 and the Risk of Rain 2 list are game-side precedents for it. Xbox asks that players can pause moving or auto-updating content [<a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117" target="_blank" rel="noopener noreferrer">38</a>]. The #209 ruling that game pause does not pause toasts is worth rereading against that, since hover and focus already pause them.</p>
+
+<h2>Platform toasts: Steam lands bottom right, Xbox bottom centre</h2>
+<p>This is the finding most likely to change the trial. If PokeSurvivor ever runs under the Steam overlay, its toasts default to the bottom right [<a href="https://steamcommunity.com/discussions/forum/1/135513901711242105/" target="_blank" rel="noopener noreferrer">39</a>], and the corner can be set to any of the four [<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2231640938" target="_blank" rel="noopener noreferrer">40</a>]. Both are community sources, not Valve documentation. Xbox toasts default to the bottom centre [<a href="https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/system/xgameui/functions/xgameuisetnotificationpositionhint" target="_blank" rel="noopener noreferrer">41</a>], and that default is known to land on top of game HUDs [<a href="https://www.howtogeek.com/735544/how-to-turn-off-game-achievement-notifications-on-xbox-series-x-or-s/" target="_blank" rel="noopener noreferrer">42</a>]. Games can send the system a position hint [<a href="https://devdocs.xbox.com/reference/system/xgameui/enums/xgameuinotificationpositionhint" target="_blank" rel="noopener noreferrer">43</a>]. PlayStation and Steam Deck defaults were not found.</p>
+<p>Today PokeSurvivor is a file:// browser game, so neither overlay applies yet. It matters only if the game ships through Steam or on a console. In that case the trial's roster would share the bottom right with Steam's toasts, while today's layout would put the bags under them. A bottom-left game toast avoids both system defaults in either layout.</p>
+
+<h2>Safe zones: both layouts sit inside the console margins</h2>
+<p>Xbox's 1080p figures leave 64 px on the left and right and 32 px at the top and bottom for action-safe content, and 100 px and 40 px for title-safe content [<a href="https://docs.xbox.com/build/core-features/graphics/overviews/screen-areas" target="_blank" rel="noopener noreferrer">44</a>]. The board's pieces sit closer: the roster 16 px from the side and 42 px up, the bags 24 px in, the toast stack 30 px in. On a PC monitor that is fine, since safe zones exist for TV overscan. If a console or TV target ever comes up, every corner piece moves inward together, which favours a layout whose corner pieces are small (bags) over tall ones (a six-row roster).</p>
+<div class="screen">
+<figure><div class="sk">
+<div class="safe"></div>
+<div style="left:1%;top:2%;width:17%;height:30%">DPS panel</div>
+<div style="right:1%;top:2%;width:24%;height:28%">map / weather</div>
+<div style="left:28%;bottom:2%;width:46%;height:26%">active panel</div>
+<div style="left:1%;bottom:4%;width:18%;height:41%">roster</div>
+<div style="right:1%;bottom:4%;width:11%;height:14%">bags</div>
+<div class="toast" style="left:1.6%;bottom:3%;width:19%;height:12%">toasts</div>
+<div class="sys" style="right:1%;bottom:20%;width:16%;height:9%">Steam toast</div>
+</div><figcaption>Today: the toast stack covers the roster's lowest rows. A Steam toast would sit over or near the bags.</figcaption></figure>
+<figure><div class="sk">
+<div class="safe"></div>
+<div style="left:1%;top:2%;width:17%;height:30%">DPS panel</div>
+<div style="right:1%;top:2%;width:24%;height:28%">map / weather</div>
+<div style="left:28%;bottom:2%;width:46%;height:26%">active panel</div>
+<div style="right:1%;bottom:4%;width:18%;height:41%">roster</div>
+<div style="left:1%;bottom:4%;width:22%;height:6%">bags</div>
+<div class="toast" style="left:1.6%;bottom:3%;width:19%;height:12%">toasts</div>
+<div class="sys" style="right:1%;bottom:20%;width:16%;height:9%">Steam toast</div>
+</div><figcaption>Trial: the toast stack covers only the bags. A Steam toast would land on the roster.</figcaption></figure>
+</div>
+<p class="note">Rough proportions from the board's places, not to scale. Dotted line: Xbox title-safe area. Blue: where a Steam overlay toast lands by default.</p>
+
+<h2>What this means for the two tabs, and what is still unknown</h2>
+<h3>Read against the Today tab</h3>
+<p>Nothing found supports toasts covering the roster. The Pokemon evidence treats party information as its own space, and the guidance puts often-read information off-limits. The lifted-above-the-roster variant discussed earlier keeps the left edge but changes height between screens, which is a partial break of the consistency rule.</p>
+<h3>Read against the trial tab</h3>
+<p>The trial matches the strongest points: one place for toasts on every screen, the roster never covered, and only passive bags under the stack. Its costs are the Steam overlay corner, if that ever applies, and the open question of whether a counter Jess watches comes back to the bags. One unknown is new: none of the comparables were found to put the party on the right, and the right-hand Pokemon impressions (move buttons at the bottom right in Unite and Z-A) are uncited.</p>
+<h3>Gaps worth a screenshot pass</h3>
+<ul>
+<li>Where Scarlet/Violet, Legends: Z-A, Unite and Mystery Dungeon DX actually put the party and the move buttons, since all of it is uncited here.</li>
+<li>Where Hades, Diablo IV, Risk of Rain 2 and HoloCure show pickup and unlock messages in play, and whether the same spot is used in their menus.</li>
+<li>Any party-based survivor-like, if one with a real-time party HUD exists.</li>
+<li>PlayStation and Steam Deck system notification corners.</li>
+</ul>
+<p>The fastest way to fill these is a set of gameplay screenshots per game (the Game UI Database, or frames from videos), marked up with the same seven questions. That would also make a good third tab on the In Run - Active page: the comparables' layouts drawn at 1920 x 1080 next to the two PokeSurvivor ones.</p>
+
+
+<h2>References</h2>
+<ul>
+  <li>[1] <a href="https://steamcommunity.com/app/1794680/discussions/0/796715232585320790/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/1794680/discussions/0/796715232585320790/</a></li>
+  <li>[2] <a href="https://vampire-survivors.fandom.com/wiki/Level" target="_blank" rel="noopener noreferrer">https://vampire-survivors.fandom.com/wiki/Level</a></li>
+  <li>[3] <a href="https://holocure.fandom.com/wiki/Stamp" target="_blank" rel="noopener noreferrer">https://holocure.fandom.com/wiki/Stamp</a></li>
+  <li>[4] <a href="https://holocure.wiki.gg/wiki/HUD" target="_blank" rel="noopener noreferrer">https://holocure.wiki.gg/wiki/HUD</a></li>
+  <li>[5] <a href="https://steamcommunity.com/app/1942280/discussions/0/4555968543722878031/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/1942280/discussions/0/4555968543722878031/</a></li>
+  <li>[6] <a href="https://steamcommunity.com/app/2066020/discussions/0/3770112941891037707/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/2066020/discussions/0/3770112941891037707/</a></li>
+  <li>[7] <a href="https://steamcommunity.com/app/1145360/discussions/0/2245552720303899429/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/1145360/discussions/0/2245552720303899429/</a></li>
+  <li>[8] <a href="https://mythicdrop.com/guide/diablo-4-gameplay-settings" target="_blank" rel="noopener noreferrer">https://mythicdrop.com/guide/diablo-4-gameplay-settings</a></li>
+  <li>[9] <a href="https://www.pathofexile.com/forum/view-thread/2627912/page/14" target="_blank" rel="noopener noreferrer">https://www.pathofexile.com/forum/view-thread/2627912/page/14</a></li>
+  <li>[10] <a href="https://forum.lastepoch.com/t/disable-top-health-bar-for-minions/34702/3" target="_blank" rel="noopener noreferrer">https://forum.lastepoch.com/t/disable-top-health-bar-for-minions/34702/3</a></li>
+  <li>[11] <a href="https://thunderstore.io/c/riskofrain2/p/rfaael/ItemPickupList/" target="_blank" rel="noopener noreferrer">https://thunderstore.io/c/riskofrain2/p/rfaael/ItemPickupList/</a></li>
+  <li>[12] <a href="https://thunderstore.io/c/riskofrain2/p/sevenstack/SevenUI/v/1.5.0/" target="_blank" rel="noopener noreferrer">https://thunderstore.io/c/riskofrain2/p/sevenstack/SevenUI/v/1.5.0/</a></li>
+  <li>[13] <a href="https://github.com/pagefaultgames/pokerogue/pull/5985/changes" target="_blank" rel="noopener noreferrer">https://github.com/pagefaultgames/pokerogue/pull/5985/changes</a></li>
+  <li>[14] <a href="https://wiki.pokerogue.net/gameplay:settings" target="_blank" rel="noopener noreferrer">https://wiki.pokerogue.net/gameplay:settings</a></li>
+  <li>[15] <a href="https://strategywiki.org/wiki/Pok%C3%A9mon_Legends:_Arceus/Controls" target="_blank" rel="noopener noreferrer">https://strategywiki.org/wiki/Pok%C3%A9mon_Legends:_Arceus/Controls</a></li>
+  <li>[16] <a href="https://legends.pokemon.com/en-us/gameplay" target="_blank" rel="noopener noreferrer">https://legends.pokemon.com/en-us/gameplay</a></li>
+  <li>[17] <a href="https://game8.co/games/pokemon-mystery-dungeon-dx/archives/283745" target="_blank" rel="noopener noreferrer">https://game8.co/games/pokemon-mystery-dungeon-dx/archives/283745</a></li>
+  <li>[18] <a href="https://steamcommunity.com/app/2066020/discussions/0/603028370888885292/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/2066020/discussions/0/603028370888885292/</a></li>
+  <li>[19] <a href="https://steamcommunity.com/app/2066020/discussions/0/3490879839981984658/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/2066020/discussions/0/3490879839981984658/</a></li>
+  <li>[20] <a href="https://store.steampowered.com/app/3002860/" target="_blank" rel="noopener noreferrer">https://store.steampowered.com/app/3002860/</a></li>
+  <li>[21] <a href="https://pokesurvivor.games/" target="_blank" rel="noopener noreferrer">https://pokesurvivor.games/</a></li>
+  <li>[22] <a href="https://github.com/pagefaultgames/pokerogue/pull/7278/files" target="_blank" rel="noopener noreferrer">https://github.com/pagefaultgames/pokerogue/pull/7278/files</a></li>
+  <li>[23] <a href="https://www.nintendoreporters.com/en/news/nintendo-switch-2/pokemon-legends-z-a-brings-four-player-real-time-battles-with-the-z-a-battle-club/" target="_blank" rel="noopener noreferrer">https://www.nintendoreporters.com/en/news/nintendo-switch-2/pokemon-legends-z-a-brings-four-player-real-time-battles-with-the-z-a-battle-club/</a></li>
+  <li>[24] <a href="https://www.purediablo.com/diablo4/HUD" target="_blank" rel="noopener noreferrer">https://www.purediablo.com/diablo4/HUD</a></li>
+  <li>[25] <a href="https://steamcommunity.com/app/200710/discussions/0/3112530528203510171/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/app/200710/discussions/0/3112530528203510171/</a></li>
+  <li>[26] <a href="https://medium.com/@bramhadalvi/hud-redesign-fdc332d05291" target="_blank" rel="noopener noreferrer">https://medium.com/@bramhadalvi/hud-redesign-fdc332d05291</a></li>
+  <li>[27] <a href="https://www.pathofexile.com/forum/view-thread/2242389/page/109" target="_blank" rel="noopener noreferrer">https://www.pathofexile.com/forum/view-thread/2242389/page/109</a></li>
+  <li>[28] <a href="https://forum.lastepoch.com/t/disable-minion-health-bar-target/15994" target="_blank" rel="noopener noreferrer">https://forum.lastepoch.com/t/disable-minion-health-bar-target/15994</a></li>
+  <li>[29] <a href="https://www.nngroup.com/articles/consistency-and-standards/" target="_blank" rel="noopener noreferrer">https://www.nngroup.com/articles/consistency-and-standards/</a></li>
+  <li>[30] <a href="https://www.interaction-design.org/literature/article/user-interface-design-guidelines-10-rules-of-thumb" target="_blank" rel="noopener noreferrer">https://www.interaction-design.org/literature/article/user-interface-design-guidelines-10-rules-of-thumb</a></li>
+  <li>[31] <a href="https://www.gamedeveloper.com/design/my-personal-crusade-against-mini-maps-and-other-corner-based-hud-elements-in-immersive-games-" target="_blank" rel="noopener noreferrer">https://www.gamedeveloper.com/design/my-personal-crusade-against-mini-maps-and-other-corner-based-hud-elements-in-immersive-games-</a></li>
+  <li>[32] <a href="https://86a8b006-fef1-47b0-bc13-73975acec6b7.filesusr.com/ugd/d43f74_e2886d7615104350b9fa7b05f705c1a2.pdf" target="_blank" rel="noopener noreferrer">https://86a8b006-fef1-47b0-bc13-73975acec6b7.filesusr.com/ugd/d43f74_e2886d7615104350b9fa7b05f705c1a2.pdf</a></li>
+  <li>[33] <a href="https://www.gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision" target="_blank" rel="noopener noreferrer">https://www.gamedeveloper.com/design/perceiving-without-looking-designing-huds-for-peripheral-vision</a></li>
+  <li>[34] <a href="https://equis.cs.queensu.ca/~equis/pubs/2007/grad-futureplay-07.pdf" target="_blank" rel="noopener noreferrer">https://equis.cs.queensu.ca/~equis/pubs/2007/grad-futureplay-07.pdf</a></li>
+  <li>[35] <a href="https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues" target="_blank" rel="noopener noreferrer">https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-103-additional-cues</a></li>
+  <li>[36] <a href="https://djibe.github.io/material/docs/4.6/material/snackbars/" target="_blank" rel="noopener noreferrer">https://djibe.github.io/material/docs/4.6/material/snackbars/</a></li>
+  <li>[37] <a href="https://material.io/archive/guidelines/components/snackbars-toasts.html" target="_blank" rel="noopener noreferrer">https://material.io/archive/guidelines/components/snackbars-toasts.html</a></li>
+  <li>[38] <a href="https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117</a></li>
+  <li>[39] <a href="https://steamcommunity.com/discussions/forum/1/135513901711242105/" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/discussions/forum/1/135513901711242105/</a></li>
+  <li>[40] <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2231640938" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=2231640938</a></li>
+  <li>[41] <a href="https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/system/xgameui/functions/xgameuisetnotificationpositionhint" target="_blank" rel="noopener noreferrer">https://learn.microsoft.com/en-us/gaming/gdk/docs/reference/system/xgameui/functions/xgameuisetnotificationpositionhint</a></li>
+  <li>[42] <a href="https://www.howtogeek.com/735544/how-to-turn-off-game-achievement-notifications-on-xbox-series-x-or-s/" target="_blank" rel="noopener noreferrer">https://www.howtogeek.com/735544/how-to-turn-off-game-achievement-notifications-on-xbox-series-x-or-s/</a></li>
+  <li>[43] <a href="https://devdocs.xbox.com/reference/system/xgameui/enums/xgameuinotificationpositionhint" target="_blank" rel="noopener noreferrer">https://devdocs.xbox.com/reference/system/xgameui/enums/xgameuinotificationpositionhint</a></li>
+  <li>[44] <a href="https://docs.xbox.com/build/core-features/graphics/overviews/screen-areas" target="_blank" rel="noopener noreferrer">https://docs.xbox.com/build/core-features/graphics/overviews/screen-areas</a></li>
+</ul>

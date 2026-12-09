@@ -1,6 +1,6 @@
 /* ============ team-list.js, the Team menu's filters and sorts (G.TeamList; #167) ============
  * What the portrait grid shows and in which order. An entry is { copy, species } on a box tab, or { copy: null, species }
- * on the Pokedex tab. The Pokedex screen (js/ui/menu-dex-grid.js) uses the same species filter and move search.
+ * on the Pokedex tab.
  * No page and no drawing: docs/proposals/team-menu-harness.js tests it.
  */
 G.TeamList = (() => {

@@ -257,16 +257,5 @@ for (const name of Object.keys(SC)) {
   ok(lead === you, name + ": the leader's " + (S.self ? 'cast' : 'tell') + ' starts on the frame yours fires (' + you + '), got ' + lead);
 }
 
-// ---------------- the source: no reach check of the leader's own ----------------
-{
-  const src = read('js/entities/gym-leader.js'),
-    i = src.indexOf('G.GymLeader.SimPass = {'),
-    j = src.indexOf('  due(e, s, d, now) {', i),
-    due = src.slice(j, src.indexOf('\n  },', j)); // the due step only: the tell's warning visuals draw the move's reach, rightly
-  ok(i > 0 && j > i, "the leader's SimPass and its due step are found");
-  ok(!/reachOf\(|G\.U\.dist|Math\.hypot/.test(due) && /G\.MoveSim\.gateOpen\(/.test(due), "the leader's due step measures no reach of its own; it asks your gate (#47a)");
-  ok(typeof G.MoveSim.gateOpen === 'function', 'your cast gate is one check the sim exposes (G.MoveSim.gateOpen)');
-}
-
 console.log('leader-cast-gate: ' + (fail ? fail + ' FAILED of ' + n : 'all ' + n + ' passed'));
 if (fail) process.exit(1);

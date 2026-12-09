@@ -264,10 +264,11 @@ G.MenuTeam = (() => {
       saved();
     },
     /** An evolution item from the Items Bag (#139 8c part 2): that copy's Evolve, over the evolutions it is for. */
-    evolveWith: (uid, itemId) => evolve.pressWithItem(uid, itemId),
+    evolveWith: (uid, itemId, element) => evolve.pressWithItem(uid, itemId, element),
     closed: () => cursor.moveTo('bag'),
     targetAt: candyTargetAt,
     redraw,
+    refusalAnchor: cursorElement,
   });
   // ---------- evolving (#139 8b) ----------
   const evolve = G.MenuTeamEvolve.create({
@@ -280,6 +281,7 @@ G.MenuTeam = (() => {
     },
     revealed: (dex) => playBursts(1, G.DEX_BY[dex].types[0]),
     redraw,
+    refusalAnchor: cursorElement,
   });
 
   /** The copy a candy let go at this point of the window would go to, { element, uid }, or null. */
@@ -448,14 +450,15 @@ G.MenuTeam = (() => {
 
   /** The Upgrade popup for the copy in team slot `slot` (only team members are upgraded; a slot with no copy refuses). */
   function openUpgrades(slot) {
-    if (!upgradeSlots().includes(slot)) return refuseUpgradeSlot();
+    if (!upgradeSlots().includes(slot)) return refuseUpgradeSlot(cursorElement());
     bag.close();
     sell.end();
     showUpgradeSlot(slot);
   }
-  function refuseUpgradeSlot() {
-    G.Audio.sfx('error');
-    G.UI.toast(G.MenuUpgrades.REFUSALS.none);
+  /** The Upgrade popup refused for a slot with no caught copy: by `anchor` (the Upgrade pressed), or in the stack with
+   *  none (a number key, the cursor on another card; #209). */
+  function refuseUpgradeSlot(anchor) {
+    G.Lib.MenuCursor.refuse(G.MenuUpgrades.REFUSALS.none, anchor);
   }
   /** Points the popup at team slot `slot` (holding a copy); the cursor stays put unless the new copy lacks its stop. */
   function showUpgradeSlot(slot) {
@@ -482,7 +485,7 @@ G.MenuTeam = (() => {
   }
   /** Buys a card's next level; when the card has no live button left, the cursor moves on to the next card or Close. */
   function buyUpgrade(cardKey) {
-    if (!state.upgrade || !G.MenuUpgrades.buy(state.upgrade.uid, cardKey)) return;
+    if (!state.upgrade || !G.MenuUpgrades.buy(state.upgrade.uid, cardKey, cursorElement())) return;
     const nextStop = G.MenuUpgrades.stopAfterBuy(G.Copies.get(G.DB.save, state.upgrade.uid), cardKey);
     if (nextStop) cursor.moveTo(nextStop);
     saved();
@@ -497,6 +500,7 @@ G.MenuTeam = (() => {
       saved();
     },
     redraw,
+    refusalAnchor: cursorElement,
   });
 
   function pressSell() {
@@ -649,6 +653,12 @@ G.MenuTeam = (() => {
     keys: { q: () => stepUpgrade(-1), e: () => stepUpgrade(1) }, // the Upgrade popup's arrows (as the Gacha tabs)
     tipFor: (id) => (id.startsWith(COPY_ID) || id.startsWith(DEX_ID) ? G.MenuTeamGrid.tipOf(menu, id) : null),
   });
+  /** The element the cursor is on (by keys the item it sits on, by mouse the one under the pointer): where a refusal's
+   *  toast sits (#209). */
+  function cursorElement() {
+    const at = cursor.cursorOn();
+    return at ? cursor.elementOf(at) : null;
+  }
 
   /** 1 to 6 puts the selected (or lifted) Pokemon in that slot; Shift+1 to 5 moves it to that box. */
   function onNumberKey(event) {

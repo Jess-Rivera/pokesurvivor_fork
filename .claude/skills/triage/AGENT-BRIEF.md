@@ -1,6 +1,6 @@
 # Writing Agent Briefs
 
-<!-- Adapted from mattpocock/skills (landing-skills/triage/AGENT-BRIEF.md). Examples dropped; links, checks and
+<!-- Adapted from mattpocock/skills (upstream triage/AGENT-BRIEF.md). Examples dropped; links, checks and
 the feel-test criterion added. -->
 
 An agent brief is a structured comment posted on a GitHub issue when Jess asks for one, or when the issue is going to a different tool or session. It is the contract the next session works from. The issue body and discussion are context; the brief is the contract.

@@ -1,7 +1,7 @@
 ---
 name: pokeapi-lookup
 description: Looks up mainline Pokemon facts (move effects, power, accuracy, type, evolution methods, abilities, items, species, type matchups) in the local pokeapi-master CSVs and returns just the rows that answer the question. Read-only. Mainline facts only, never this game's rules.
-model: sonnet
+model: haiku
 tools: Read, Grep, Glob
 ---
 

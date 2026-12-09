@@ -1,5 +1,5 @@
-/* tools/library/modal-draft.css: the Modal, Unified tab (modal-draft.js). Board only. The frame is .lib-clean
-   (clean-draft.css), the buttons .lib-glitch-button (glitch-draft.css). */
+/* tools/library/modal-draft.css: modal.dialog's board copy, drawn by modal-draft.js for the other pages. Board only.
+   The frame is .lib-clean (clean-draft.css), the buttons .lib-glitch-button (glitch-draft.css). */
 .lib-modal {
   display: inline-block;
 }
@@ -30,25 +30,4 @@
   justify-content: center;
   gap: var(--modal-gap);
   margin-top: 28px;
-}
-/* keyboard mode: only the focused button shows its fill, so a pointer resting on the other never leaves two filled.
-   Mouse mode (.is-mouse, set when the mouse moves): nothing is focused and the hover swipe plays as on any
-   button.glitch */
-.lib-modal-stage:not(.is-mouse) .lib-glitch-button:hover:not(.focused)::after {
-  clip-path: inset(0 0 0 100%);
-}
-/* and its bar stays the rest bar (glitch-draft.css gives a hovered button the focus bar) */
-.lib-modal-stage:not(.is-mouse) .lib-glitch-button:hover:not(.focused) {
-  box-shadow: 6px 0 0 var(--glitch-bar);
-}
-.lib-modal-stage {
-  outline: none;
-}
-.lib-modal-stage:focus-visible {
-  box-shadow: 0 0 0 1px #3a3a46;
-}
-.lib-modal-readout {
-  min-height: 18px;
-  margin-top: 8px;
-  font-size: 12px;
 }

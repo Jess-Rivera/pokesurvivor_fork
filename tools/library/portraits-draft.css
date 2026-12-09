@@ -1,9 +1,6 @@
-/* tools/library/portraits-draft.css: the Portraits, Unified tab (portraits-draft.js). Board only. A copy of
-   js/ui/lib/primitives/portrait/portrait.css with the pause menu's shimmer (css/pause-menu.css .pm-face-shown). */
-.lib-portrait-stage {
-  display: flex;
-  align-items: center;
-}
+/* tools/library/portraits-draft.css: portrait.round's board copy, drawn by portraits-draft.js for the other pages.
+   Board only. A copy of js/ui/lib/primitives/portrait/portrait.css with the pause menu's shimmer
+   (css/pause-menu.css .pm-face-shown). */
 .lib-portrait {
   position: relative;
   box-sizing: border-box;
@@ -12,11 +9,31 @@
   overflow: hidden;
   background: var(--portrait-back);
 }
+/* two types (decision 2026-12-05-218-run-hud-slice-start): the first type's base on the stroke's left half, the
+   second's on its right half, a hard line between them; the face's own background inside the stroke */
+.lib-portrait.is-split-rim {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--portrait-back), var(--portrait-back)) padding-box,
+    linear-gradient(to right, var(--portrait-rim) 50%, var(--portrait-rim-right) 50%) border-box;
+}
 .lib-portrait img {
   display: block;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
+}
+/* outside (the pause roster): the selected yellow as a ring outside the rim, no gap */
+.lib-portrait.is-outside {
+  box-shadow: 0 0 0 var(--portrait-stroke, 2px) var(--portrait-selected);
+}
+/* the field ball (portraits-draft.js fieldBall): over the rim at the face's top right */
+.lib-field-ball {
+  position: absolute;
+  z-index: 4;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 /* fainted: an ink veil */
 .lib-portrait::after {
@@ -71,8 +88,4 @@
 .lib-portrait-ring-face .lib-portrait {
   width: 100% !important;
   height: 100% !important;
-}
-.lib-portrait-row {
-  display: flex;
-  gap: 16px;
 }

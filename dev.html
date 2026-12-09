@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- dev.html: página fuente. Aquí se edita; index.html lo genera tools/build.js. -->
+<!-- dev.html: the source page. Edit here; tools/build.js generates index.html. -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
@@ -15,7 +15,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0a1430" />
     <meta name="color-scheme" content="dark" />
-    <!-- Compartir en redes (WhatsApp, Discord, Twitter/X...) -->
+    <!-- Sharing on social networks (WhatsApp, Discord, Twitter/X...) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PokéSurvivor" />
     <meta property="og:locale" content="es_ES" />
@@ -38,7 +38,7 @@
     <meta name="twitter:image" content="https://pokesurvivor.com/assets/og-image.jpg" />
     <!-- seo:end -->
     <link rel="manifest" href="manifest.webmanifest" />
-    <!-- Google sólo enseña en los resultados iconos de 48 px o múltiplos -->
+    <!-- Google only shows icons of 48 px or multiples in its results -->
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="assets/icons/icon-96.png" />
@@ -49,9 +49,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="PokeSwarm" />
     <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
-    <link rel="preload" href="assets/fonts/Silver-game.ttf" as="font" type="font/ttf" crossorigin />
+    <!-- Preload the game font over http only: on file:// a crossorigin preload is blocked by CORS and logs an error
+         on every boot, while the CSS @font-face still loads the font (#213). -->
+    <script>
+      if (location.protocol !== 'file:') {
+        const fontPreload = document.createElement('link');
+        Object.assign(fontPreload, {
+          rel: 'preload',
+          href: 'assets/fonts/Silver-game.ttf',
+          as: 'font',
+          type: 'font/ttf',
+          crossOrigin: 'anonymous',
+        });
+        document.head.appendChild(fontPreload);
+      }
+    </script>
     <!-- seo:begin -->
-    <!-- Datos estructurados para Google (tipo de página: videojuego gratuito) -->
+    <!-- Structured data for Google (page type: a free video game) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -103,25 +117,30 @@
     <link rel="stylesheet" href="js/ui/lib/primitives/toast/toast.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/field/field.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/toggle/toggle.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/toggle/toggle-button.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/slider/slider.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/tabs/tabs.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/chip/chip.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/statrow/statrow.css" />
     <link rel="stylesheet" href="js/ui/lib/primitives/mosaic/mosaic.css" />
+    <link rel="stylesheet" href="js/ui/lib/primitives/tooltip/tooltip.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/bw-menu.css" />
     <link rel="stylesheet" href="css/bw-team.css" />
     <link rel="stylesheet" href="css/bw-inventory.css" />
     <link rel="stylesheet" href="css/bw-keep-sell.css" />
     <link rel="stylesheet" href="css/bw-upgrades.css" />
-    <link rel="stylesheet" href="css/bw-settings.css" />
     <link rel="stylesheet" href="css/bw-catch.css" />
     <link rel="stylesheet" href="css/bw-shop.css" />
+    <link rel="stylesheet" href="css/bw-run-shops.css" />
+    <link rel="stylesheet" href="css/bw-level-up.css" />
     <link rel="stylesheet" href="css/hud-overlay.css" />
     <link rel="stylesheet" href="css/pause-menu.css" />
     <link rel="stylesheet" href="css/team-menu.css" />
   </head>
   <body>
     <canvas id="game"></canvas>
-    <!-- En móvil se juega en horizontal -->
+    <!-- On a phone the game is played in landscape -->
     <div id="rotate" class="hidden">
       <div class="box center">
         <div id="rotate-ico"></div>
@@ -169,7 +188,7 @@
       </div>
     </section>
 
-    <!-- ====== Test de personalidad ====== -->
+    <!-- ====== Personality test ====== -->
     <section id="scr-test" class="scr dim hidden">
       <div class="box test-box">
         <div class="progress"><i id="test-bar"></i></div>
@@ -179,7 +198,7 @@
       </div>
     </section>
 
-    <!-- ====== Resultado del test ====== -->
+    <!-- ====== Test result ====== -->
     <section id="scr-result" class="scr dim hidden">
       <div class="box result">
         <p class="sub">Tu personalidad es…</p>
@@ -194,7 +213,7 @@
       </div>
     </section>
 
-    <!-- ====== Elegir compañero ====== -->
+    <!-- ====== Choose a partner ====== -->
     <section id="scr-starters" class="scr dim hidden">
       <div class="box wide">
         <h2 translate="no">Choose your starters</h2>
@@ -208,7 +227,7 @@
       </div>
     </section>
 
-    <!-- ====== Menú principal ====== -->
+    <!-- ====== Main Menu ====== -->
     <section id="scr-menu" class="scr hidden">
       <!-- Region select: cards that slide out from under the panel over a dimmed overworld (menu.js openRegionPicker) -->
       <div class="rg" id="rg">
@@ -217,20 +236,7 @@
       </div>
       <div class="bw-panel">
         <h1 class="bw-title">PokeSwarm</h1>
-        <div class="bw-list">
-          <button class="bw-row play sel" data-go="play">Jugar<small>Entra en la mazmorra</small></button>
-          <button class="bw-row" data-go="team">Team<small id="menu-dex-count"></small></button>
-          <button class="bw-row" data-go="inventory">Inventory<small>Team items for your run</small></button>
-          <button class="bw-row" data-go="gacha">Shop<small>Poke Balls, upgrades, team items and TMs</small></button>
-          <button class="bw-row" data-go="goals">
-            Misiones<small id="menu-goals-sub">Misiones, logros y perfil</small>
-          </button>
-          <button class="bw-row" data-go="friends">
-            Amigos<small id="menu-friends-sub">Juega en grupo, hasta 4</small>
-          </button>
-          <button class="bw-row" data-go="rank">Ranking<small>Quién aguanta más</small></button>
-          <button class="bw-row" data-go="settings">Ajustes<small>Sonido, gráficos, controles y cuenta</small></button>
-        </div>
+        <div class="bw-list"><!-- the rows: js/ui/menu.js MainMenuRows --></div>
       </div>
     </section>
 
@@ -238,11 +244,9 @@
       <span id="guest-note" class="guest-note hidden">Guest mode: progress is not saved</span>
       <div class="pill"><span class="coin"></span><span id="coins">0</span></div>
       <div class="pill" id="user-pill"></div>
-      <button id="btn-news" class="btn small ghost news-btn" title="Novedades"></button>
-      <button id="btn-support" class="btn small gold hidden" title="Apoyar el proyecto"></button>
-      <button id="btn-sound" class="btn small ghost" title="Sonido"></button>
-      <button id="btn-full" class="btn small ghost hidden" title="Pantalla completa"></button>
-      <button id="btn-settings" class="btn small ghost" title="Ajustes"></button>
+      <button id="btn-sound" class="btn small ghost" data-tip="Sound"></button>
+      <button id="btn-full" class="btn small ghost hidden" data-tip="Fullscreen"></button>
+      <button id="btn-settings" class="btn small ghost" data-tip="Settings"></button>
       <button id="btn-logout" class="btn small ghost">Salir</button>
     </div>
     <div id="botbar" class="botbar hidden"><span id="menu-stats"></span></div>
@@ -252,18 +256,7 @@
       FREAK · <a href="#" class="legal-link" data-legal>Aviso legal</a>
     </div>
 
-    <!-- ====== Novedades (cambios del juego) ====== -->
-    <section id="scr-news" class="scr dim hidden">
-      <div class="box news-box">
-        <div class="row between">
-          <h2>Novedades</h2>
-          <button class="btn small ghost" id="news-close">Cerrar</button>
-        </div>
-        <div id="news-body" class="news-body"></div>
-      </div>
-    </section>
-
-    <!-- ====== Vincular Gmail para recuperar la cuenta (js/ui/login.js, offerRecovery) ====== -->
+    <!-- ====== Link Gmail to recover the account (js/ui/login.js, offerRecovery) ====== -->
     <section id="scr-recover" class="scr dim hidden">
       <div class="box" style="width: min(440px, 100%)">
         <h2>¿Te da miedo perder tu cuenta?</h2>
@@ -280,40 +273,10 @@
       </div>
     </section>
 
-    <!-- ====== Apoyar el proyecto (donaciones) ====== -->
-    <section id="scr-support" class="scr dim hidden">
-      <div class="box support">
-        <div class="row between">
-          <h2>Apoyar el proyecto</h2>
-          <button class="btn small ghost" id="sup-close">Cerrar</button>
-        </div>
-        <div id="sup-body"></div>
-      </div>
-    </section>
+    <!-- ====== Settings (js/ui/settings-ui.js draws its window into this section; css/bw-shop.css) ====== -->
+    <section id="scr-settings" class="scr dim hidden"></section>
 
-    <!-- ====== Settings (full screen, css/bw-settings.css; js/ui/settings-ui.js) ====== -->
-    <section id="scr-settings" class="scr hidden">
-      <div class="st">
-        <div class="st-wrap">
-          <nav class="st-cats" id="set-tabs">
-            <button type="button" class="st-cat" data-t="gfx">Graphics</button>
-            <button type="button" class="st-cat" data-t="ctl">Controls</button>
-            <button type="button" class="st-cat" data-t="sound">Sound</button>
-            <button type="button" class="st-cat" data-t="acc">Account</button>
-            <button type="button" class="st-cat" data-t="about">About</button>
-          </nav>
-          <div class="st-main">
-            <div class="st-body" id="set-body"></div>
-            <aside class="st-hint" id="set-hint"></aside>
-          </div>
-        </div>
-        <div class="st-bar">
-          <button class="bw-btn" id="set-close">Back<img src="assets/ui/team/back-x.png" alt="" /></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== Aviso legal y privacidad ====== -->
+    <!-- ====== Legal notice and privacy ====== -->
     <section id="scr-legal" class="scr dim hidden">
       <div class="box legal" style="width: min(640px, 100%)">
         <div class="row between">
@@ -430,7 +393,7 @@
       </div>
     </noscript>
 
-    <!-- ====== Apodo (para amigos y ranking) ====== -->
+    <!-- ====== Nickname (for friends and the leaderboard) ====== -->
     <section id="scr-nick" class="scr dim hidden">
       <div class="box" style="width: min(440px, 100%)">
         <h2>Elige tu apodo</h2>
@@ -469,7 +432,7 @@
       </div>
     </section>
 
-    <!-- ====== Sala (partida en grupo) ====== -->
+    <!-- ====== Room (a group game) ====== -->
     <section id="scr-lobby" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -519,7 +482,7 @@
       </div>
     </section>
 
-    <!-- ====== Moderación del ranking (sólo la cuenta de admin, ver js/ui/mod-ui.js) ====== -->
+    <!-- ====== Leaderboard moderation (the admin account only, see js/ui/mod-ui.js) ====== -->
     <section id="scr-mod" class="scr dim hidden">
       <div class="box wide">
         <div class="row between">
@@ -537,23 +500,10 @@
       </div>
     </section>
 
-    <!-- ====== Misiones, logros y perfil ====== -->
-    <section id="scr-goals" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Misiones</h2>
-          <button class="btn small ghost" data-back>Volver</button>
-        </div>
-        <div class="tabs" id="goals-tabs">
-          <div class="tab on" data-tab="missions">Misiones</div>
-          <div class="tab" data-tab="ach">Logros</div>
-          <div class="tab" data-tab="profile">Perfil</div>
-        </div>
-        <div id="goals-body" class="goals-body"></div>
-      </div>
-    </section>
+    <!-- ====== Missions and achievements (js/ui/goals-ui.js draws its window into this section) ====== -->
+    <section id="scr-goals" class="scr dim hidden"></section>
 
-    <!-- ====== Perfil público de un jugador ====== -->
+    <!-- ====== A player's public profile ====== -->
     <section id="scr-profile" class="scr dim hidden">
       <div class="box profile-box">
         <div class="row end"><button class="btn small ghost" id="prof-close">Cerrar</button></div>
@@ -561,7 +511,7 @@
       </div>
     </section>
 
-    <!-- ====== Invitación recibida ====== -->
+    <!-- ====== Invitation received ====== -->
     <div id="invite-pop" class="box invite-pop hidden">
       <div id="inv-text"></div>
       <div class="row" style="margin-top: 10px">
@@ -569,44 +519,6 @@
         <button id="inv-no" class="btn ghost small">No, gracias</button>
       </div>
     </div>
-
-    <!-- ====== Colección ====== -->
-    <section id="scr-dex" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Pokémon <span id="dex-total" class="sub" style="font-size: 15px"></span></h2>
-          <button class="btn small ghost" id="dex-back" data-back>Volver</button>
-        </div>
-        <div class="dex-controls">
-          <div class="row ctrl-row">
-            <input
-              id="dex-search"
-              class="field dex-search"
-              type="text"
-              placeholder="Search name, move or #"
-              translate="no"
-            />
-            <select id="dex-region" class="field dex-sel" title="Region"></select>
-            <select id="dex-own" class="field dex-sel" title="Ownership"></select>
-            <select id="dex-sort" class="field dex-sel" title="Sort by"></select>
-            <button id="dex-dir" class="btn ghost small dex-dir" title="Sort direction">↓</button>
-            <button id="dex-clear" class="btn ghost small" title="Clear all filters">Clear</button>
-          </div>
-          <div class="dex-chipset" id="dex-types"></div>
-          <div class="row dex-filter-rows">
-            <div class="dex-chipset" id="dex-rarity"></div>
-            <div class="dex-chipset" id="dex-bst"></div>
-          </div>
-        </div>
-        <div class="split" style="margin-top: 8px">
-          <div>
-            <div class="dex-count sub" id="dex-shown"></div>
-            <div class="grid" id="dex-grid"></div>
-          </div>
-          <div class="panel" id="dex-detail"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- ====== Inventory (Main Menu, #149d; js/ui/inventory-ui.js, css/bw-inventory.css): the pre-run team item loadout,
          the Shop's window on the 1920 x 1080 stage over the Main Menu. Everything in it is drawn into #inv-window. ====== -->
@@ -659,28 +571,14 @@
       </div>
     </section>
 
-    <!-- ====== Durante la run ====== -->
-    <section id="scr-levelup" class="scr dim hidden">
-      <div class="box center">
-        <h2>Level <span id="lvl-num">2</span>!</h2>
-        <p id="lvl-sub" class="sub">Choose a reward · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></p>
-        <div id="cards" class="cards"></div>
-        <button id="lvl-reroll" class="btn small ghost hidden" data-sfx="none" style="margin-top: 10px">
-          Reroll (<span id="lvl-rr-n">1</span>) · <kbd>R</kbd>
-        </button>
-        <p id="lvl-wait" class="note hidden"></p>
-      </div>
-    </section>
+    <!-- ====== During the run ====== -->
+    <!-- #238: the level-up cards (js/ui/level-up-screen.js, G.LevelUpScreen, draws inside it from
+         js/ui/run-shop-kit.js; css/bw-level-up.css) -->
+    <section id="scr-levelup" class="scr dim hidden"></section>
 
-    <section id="scr-bond" class="scr dim hidden">
-      <div class="box center">
-        <h2 class="bond-title">¡Vínculo!</h2>
-        <p class="sub bond-hint">Los movimientos unidos se lanzan a la vez y ocupan un solo hueco</p>
-        <p id="bond-sub" class="sub"></p>
-        <div id="bond-cards" class="cards"></div>
-        <div class="row" style="justify-content: center"><button id="bond-back" class="btn hidden">Atrás</button></div>
-      </div>
-    </section>
+    <!-- #222: the bond screen (js/ui/bond-ui.js, G.BondUI, draws inside it from js/ui/run-shop-kit.js;
+         css/bw-run-shops.css) -->
+    <section id="scr-bond" class="scr dim hidden"></section>
 
     <section id="scr-item" class="scr dim hidden">
       <div class="box center">
@@ -694,24 +592,9 @@
       </div>
     </section>
 
-    <!-- Move Shop step 4: the Move Trainer and TM Mart screens (js/ui/shop-ui.js, G.ShopUI) -->
-    <section id="scr-shop" class="scr dim hidden">
-      <div class="box center mshop-box">
-        <h2 id="mshop-title">Move Trainer</h2>
-        <p id="mshop-silver" class="sub mshop-silver"></p>
-        <p id="mshop-sub" class="sub"></p>
-        <div class="mshop-cols">
-          <div id="mshop-team" class="cards mshop-team"></div>
-          <div id="mshop-offers" class="cards mshop-offers"></div>
-        </div>
-        <p id="mshop-hint" class="sub mshop-hint"></p>
-        <div class="row" style="justify-content: center">
-          <button id="mshop-back" class="btn hidden">Cancel</button>
-          <button id="mshop-reroll" class="btn">Reroll</button>
-          <button id="mshop-leave" class="btn">Leave</button>
-        </div>
-      </div>
-    </section>
+    <!-- #228: the run shops, the Move Trainer and the TR Shop (js/ui/shop-ui.js, G.ShopUI, draws inside it from
+         js/ui/run-shop-kit.js; css/bw-run-shops.css) -->
+    <section id="scr-shop" class="scr dim hidden"></section>
 
     <!-- #136: the catch screen (js/ui/catch-ui.js, G.CatchUI, draws inside it from the HUD kit; css/bw-catch.css) -->
     <section id="scr-catch" class="scr dim hidden"></section>
@@ -776,7 +659,7 @@
       </div>
     </section>
 
-    <!-- datos generados -->
+    <!-- generated data -->
     <!-- scripts:begin -->
     <!-- design tokens (#155): first, since util.js reads the type colours from them -->
     <script defer src="js/ui/lib/tokens/tokens.js"></script>
@@ -799,9 +682,20 @@
     <script defer src="js/ui/lib/primitives/well/well.js"></script>
     <script defer src="js/ui/lib/primitives/field/field.js"></script>
     <script defer src="js/ui/lib/primitives/toggle/toggle.js"></script>
+    <script defer src="js/ui/lib/primitives/toggle/toggle-button.js"></script>
+    <script defer src="js/ui/lib/primitives/slider/slider.js"></script>
+    <script defer src="js/ui/lib/primitives/tabs/tabs.js"></script>
     <script defer src="js/ui/lib/primitives/chip/chip.js"></script>
     <script defer src="js/ui/lib/primitives/statrow/statrow.js"></script>
     <script defer src="js/ui/lib/primitives/mosaic/mosaic.js"></script>
+    <script defer src="js/ui/lib/primitives/tooltip/tooltip.js"></script>
+    <script defer src="js/ui/lib/primitives/toast/toast.js"></script>
+    <script defer src="js/ui/lib/behavior/input.js"></script>
+    <script defer src="js/ui/lib/behavior/menu-cursor.js"></script>
+    <script defer src="js/ui/lib/behavior/dialog.js"></script>
+    <script defer src="js/ui/lib/behavior/tooltip-layer.js"></script>
+    <script defer src="js/ui/lib/behavior/toast-store.js"></script>
+    <script defer src="js/ui/lib/behavior/toast-layer.js"></script>
     <script defer src="js/core/stats.js"></script>
     <script defer src="js/core/simbus.js"></script>
     <script defer src="js/systems/log.js"></script>
@@ -812,7 +706,7 @@
     <script defer src="js/data/pokedex.js"></script>
     <script defer src="js/data/sprites-meta.js"></script>
     <script defer src="js/data/status-anims.js"></script>
-    <!-- núcleo -->
+    <!-- core -->
     <script defer src="js/core/firebase-config.js"></script>
     <script defer src="js/core/db.js"></script>
     <script defer src="js/core/audio.js"></script>
@@ -820,7 +714,7 @@
     <script defer src="js/core/touch.js"></script>
     <script defer src="js/core/sprites.js"></script>
     <script defer src="js/core/camera.js"></script>
-    <!-- datos de juego -->
+    <!-- game data -->
     <script defer src="js/data/learnsets.js"></script>
     <script defer src="js/data/moves.js"></script>
     <script defer src="js/data/types.js"></script>
@@ -855,7 +749,6 @@
     <script defer src="js/data/pokesprite-index.js"></script>
     <script defer src="js/data/missions.js"></script>
     <script defer src="js/data/achievements.js"></script>
-    <script defer src="js/data/funding.js"></script>
     <script defer src="js/data/changelog.js"></script>
     <!-- mundo -->
     <script defer src="js/world/tiles.js"></script>
@@ -912,7 +805,7 @@
     <script defer src="js/systems/move-effects.js"></script>
     <script defer src="js/systems/move-route.js"></script>
     <script defer src="js/systems/move-render.js"></script>
-    <!-- red: amigos, salas, cooperativo y ranking -->
+    <!-- network: friends, rooms, co-op and the leaderboard -->
     <script defer src="js/net/social.js"></script>
     <script defer src="js/net/signups.js"></script>
     <script defer src="js/net/net.js"></script>
@@ -934,13 +827,9 @@
     <script defer src="js/ui/hud-boss-panel.js"></script>
     <script defer src="js/ui/hud-player-panel.js"></script>
     <script defer src="js/ui/hud-roster-panel.js"></script>
-    <script defer src="js/ui/hud-run-items-panel.js"></script>
+    <script defer src="js/ui/hud-bags-panel.js"></script>
     <script defer src="js/ui/hud-map-panel.js"></script>
     <script defer src="js/ui/hud-dps-panel.js"></script>
-    <script defer src="js/ui/pause-inventory.js"></script>
-    <script defer src="js/ui/pause-pokemon.js"></script>
-    <script defer src="js/ui/pause-run-info.js"></script>
-    <script defer src="js/ui/pause-menu.js"></script>
     <script defer src="js/ui/end-run.js"></script>
     <script defer src="js/ui/ev-screen.js"></script>
     <script defer src="js/ui/confetti.js"></script>
@@ -949,12 +838,14 @@
     <script defer src="js/ui/test.js"></script>
     <script defer src="js/ui/menu-window-kit.js"></script>
     <script defer src="js/ui/menu.js"></script>
-    <script defer src="js/ui/menu-dex-grid.js"></script>
-    <script defer src="js/ui/menu-pokedex.js"></script>
     <script defer src="js/ui/menu-team-slots.js"></script>
     <script defer src="js/ui/menu-team-grid.js"></script>
     <script defer src="js/ui/menu-team-evolve.js"></script>
     <script defer src="js/ui/menu-team-detail.js"></script>
+    <script defer src="js/ui/pause-inventory.js"></script>
+    <script defer src="js/ui/pause-pokemon.js"></script>
+    <script defer src="js/ui/pause-run-info.js"></script>
+    <script defer src="js/ui/pause-menu.js"></script>
     <script defer src="js/ui/menu-team-sell.js"></script>
     <script defer src="js/ui/menu-team-bag.js"></script>
     <script defer src="js/ui/menu-upgrades.js"></script>
@@ -964,7 +855,10 @@
     <script defer src="js/ui/gacha-ui.js"></script>
     <script defer src="js/ui/inventory-ui.js"></script>
     <script defer src="js/ui/run-ui.js"></script>
+    <script defer src="js/ui/run-shop-kit.js"></script>
     <script defer src="js/ui/shop-ui.js"></script>
+    <script defer src="js/ui/bond-ui.js"></script>
+    <script defer src="js/ui/level-up-screen.js"></script>
     <script defer src="js/ui/catch-ui.js"></script>
     <script defer src="js/ui/keep-sell-ui.js"></script>
     <script defer src="js/ui/social-ui.js"></script>
@@ -973,8 +867,6 @@
     <script defer src="js/ui/goals-ui.js"></script>
     <script defer src="js/ui/settings-ui.js"></script>
     <script defer src="js/ui/layout-ui.js"></script>
-    <script defer src="js/ui/support-ui.js"></script>
-    <script defer src="js/ui/news-ui.js"></script>
     <script defer src="js/core/updater.js"></script>
     <!-- juego -->
     <script defer src="js/core/debug.js"></script>

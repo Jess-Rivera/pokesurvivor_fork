@@ -251,8 +251,8 @@ function expUnifiedSection() {
       <dt>EXP</dt><dd>${nameButton('font.silver')}<span>the same, in blue, under the HP track's left end and hanging a
         little below the holder. The strip starts under the P, beside its stem: ${EXP_STRIP.width} art pixels, two
         rows, light over dark</span></dd>
-      ${cleanColour('EXP letters, strip full (light)', 'color.blue.base', EXP_COLOURS.E)}
-      ${cleanColour('Strip full (dark)', 'color.blue.dark', EXP_COLOURS.e)}
+      ${cleanColour('EXP letters, strip full (light)', 'color.baseBlue.base', EXP_COLOURS.E)}
+      ${cleanColour('Strip full (dark)', 'color.baseBlue.dark', EXP_COLOURS.e)}
       ${cleanColour('Strip empty (dark)', 'color.grey.mid', EXP_COLOURS.m)}
       ${cleanColour('Strip empty (light)', 'color.grey.paper', EXP_COLOURS.p)}
       ${cleanColour('Holder checker', 'color.grey.panel, color.grey.raised', EXP_COLOURS.b + ', ' + EXP_COLOURS.c)}

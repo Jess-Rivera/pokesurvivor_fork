@@ -5,36 +5,45 @@ the issue holds the detail, this file never copies it. Live backlog: `gh issue l
 (the board wins for "what's next"). Old long-form notes (frozen 2026-11-08): docs/TODO-notes-2026-11.md, search only.
 
 ## Getting up to date (either machine)
-Run `node tools/catchup.js` (prints the briefing and the exact sync commands, writes catchup-latest.md). Quick cannot run
-node or gh: Jess runs it and points Quick at catchup-latest.md. Before leaving a machine: commit and push.
+Jess normally runs `node tools/catchup.js` before the session and tells the assistant "catchup is fresh". The assistant
+then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
+with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Workflow (Jess 2026-11-29)
-Done 2026-11-29: harness-runner, spec-oracle, pokeapi-lookup, doc-drift built; standing permission for read-only
-agents and harness-runner (CLAUDE.md "Subagents"). Try each on real work; ui-shot, test-author, plan-checker wait.
-
-## Next (branch feature/166-run-telemetry; Jess 2026-11-30)
-0. #166 closed 2026-11-30: Jess merges feature/166-run-telemetry into main. Triage the new #183 (keep both held
-   items), #184 (dodge at Speed +6), #185 (HP at run level 100+); run 3's Silver pile feeds #131. #182 (plan-checker agent) is ready. #142, #143, #177, #178 wait for a later evolution branch (item 3).
-   #174 shiny catches and #175 manual aim are ready and need slice openings. #179 Items Bag grid filed (ready).
-   Triage done 2026-11-29: nothing left in needs-triage. Ready: #100 #105 #158 #174 #175. Blocked on an
-   owner decision or issue (named in a comment on each): #74 #75 #93 #99 #101 #102 #107 #156 #165 #171 #176.
-1. #172 (split from the closed upgrades rework): Character Upgrades (account-wide list: Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets),
-   then the #150 starting-move picker (needs a learnset rebake with levels and egg-move unlock data). Split out: #164
-   (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades, blocked on slice C).
-2. #126 UI unify (#61 first), then #127 Main Menu v3.0. #129 architecture review. #130 regions and map selection.
-   Parked: #111, then #122.
-3. Later evolution branch: #177 Luxury Ball (1.5x friendship gains), #178 Rage Fist / Psyshield Bash imports (then
-   Annihilape and Wyrdeer flags), #142 Shedinja, #143 Kingambit, #162 gym stones, #163 evolution materials shop tab
-   (needs the type-to-material map and the shop price). #144 is deferred (cloud).
-4. Board fixes (Jess, on GitHub): #160 duplicates #159 (close one); #151 #152 #153 and older closed issues still
-   carry needs-playtest; #155 closed but labeled ready; no type label on #10 #79 #86 #110 #120 #121 #122 #131
-   #159 #160; #29 in Blocked with no label. Tooltips: Jess to say what is wrong in general (new issue, or #102 and
-   #158 under #126).
-5. Owner decisions: the full list is in STATE.md "Open owner decisions" (catchup.js prints it with titles).
-6. Small issue ideas: "A Adamant Eevee" (An before a vowel nature, rescue and Lost toasts); region type maps,
-   PARKED; Kanto T6 rolls no hordes; tools/make_seo_pages.py is missing;
-   the 16 old tools/smoke-ui.js failures (run shops, catch window height, Shop items and balls) have no issue.
-7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" must become gyms cleared on the final loop once #24 lands.
-
-## Deferred (cloud and multiplayer phase, do not start)
-Open an issue labeled `deferred`; old notes are in docs/TODO-notes-2026-11.md.
+## Next (Jess 2026-12-01, updated 2026-12-09)
+The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order for this parent branch:
+0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
+   - #255 the Profile tab returns in the cloud phase (deferred).
+   - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
+     grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
+   - #222 is closed, so the merge into main is next (STATE.md START HERE).
+   - After the merge, on a new parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
+     (decision 2026-12-08-244-camera-test-layer-line).
+   - Then, on that branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
+     #234, #230, #221 (umbrella #105), #179, #180
+   - Other: #260 the keys in the two-step menus (ready). #253 dead chip CSS (ready). #252 the teal text and the Cards Taken tooltips of the pause detail
+     (ready, its tooltip text is open). #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214,
+     #110.
+   - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
+   - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251 #259.
+   - Later: #158, #210, #249 and #261 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
+   - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
+1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
+   - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
+   - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
+2. #126 UI work, the umbrella tracker (children #105 #156 #158 #179 #180 #230 #237 #245 to #248). Then #127 Main Menu v3.0.
+   - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
+     Leader AI.
+   - Triage #203 (a possible HUD cooldown bug). #130 regions and map selection. Parked: #111, then #122.
+3. Later evolution branch:
+   - #177 Luxury Ball (1.5x friendship gains)
+   - #178 Rage Fist and Psyshield Bash imports, then the Annihilape and Wyrdeer flags
+   - #142 Shedinja, #143 Kingambit, #162 gym stones
+   - #163 evolution materials shop tab (it needs the type-to-material map and the shop price)
+   - Deferred: #144 (cloud) and #226 (co-op corner)
+4. Board cleanup done 2026-12-01: #160 closed as a #159 duplicate, #29 to Accepted, #72 closed (no touch).
+5. Owner decisions: STATE.md "Open owner decisions" holds the full list. catchup.js prints it with titles.
+6. Small issue ideas:
+   - "A Adamant Eevee": "An" before a vowel nature, in the rescue and Lost toasts
+   - Region type maps (parked). Kanto T6 rolls no hordes.
+   - `gacha-ui.js` berry pocket hex to the `color.rim.pocketBerries` token
+7. Deferred hook (closed #91, part 2 C): Region Best's "gyms" becomes the gyms cleared on the final loop once #24 lands.

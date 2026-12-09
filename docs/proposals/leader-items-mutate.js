@@ -29,7 +29,6 @@ const M = [
   ['Regen allowed at one mon', GY, 'Math.min(Number(k), roster.length) < 2)', 'Math.min(Number(k), roster.length) < 1)'],
   ['Regen never allowed', GY, "else if (c.id === 'regen' && Math.min(Number(k), roster.length) < 2)", "else if (c.id === 'regen')"],
   ['the ban list keeps Re-Do', GY, '  const LEADER_ITEM_BAN = {\n', "  const LEADER_ITEM_BAN = {\n    redo: 'it reads a team',\n"],
-  ['the 3+ warning is dropped', GY, 'if (!idle.length || size >= min) return null;', 'return null;'],
 ];
 
 require('../../tools/mutate-runner.js')({

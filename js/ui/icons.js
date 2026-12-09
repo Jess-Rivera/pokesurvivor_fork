@@ -1,17 +1,17 @@
-/* ============ icons.js — iconos pixel art (sustituyen a los emojis) ============
+/* ============ icons.js: pixel art icons (they replace the emojis) ============
  * Everything is drawn from character maps, like the tiles: this way the
  * interface shares its style with the Mystery Dungeon sprites.
  *
  *   G.Icons.html('coin', 18)     <img> for the DOM
  *   G.Icons.draw(ctx, 'coin', x, y, 18)   on the canvas
- *   G.Icons.url('star')          data URL (para CSS)
+ *   G.Icons.url('star')          data URL (for CSS)
  *   'move:<id>'                  type emblem + family badge
  *   'type:<type>'                the emblem only
  */
 G.Icons = (() => {
   const K = '#1b1528'; // contorno
 
-  // ---------------- iconos de interfaz (12×12) ----------------
+  // ---------------- interface icons (12×12) ----------------
   const MEDAL = [
     '.kkk....kkk.',
     '.krk....kqk.',
@@ -217,24 +217,6 @@ G.Icons = (() => {
         '..kgggggggk.',
         '...kkkkkkk..',
         '............',
-      ],
-    },
-    // Link (reward from gym wins): two linked chain links.
-    bond: {
-      pal: { y: '#ffd23f', w: '#fff3b0', p: '#ff8ad8', q: '#ffd3f1' },
-      rows: [
-        '.kkkkk......',
-        'kwyyyyk.....',
-        'kykkkyk.....',
-        'kyk.kyk.....',
-        'kykkkyk.....',
-        'kyyyyykkkkk.',
-        '.kkkkkqppppk',
-        '.....kpkkkpk',
-        '.....kpk.kpk',
-        '.....kpkkkpk',
-        '.....kpppppk',
-        '......kkkkk.',
       ],
     },
     clock: {
@@ -853,7 +835,7 @@ G.Icons = (() => {
         '............',
       ],
     },
-    // ---------- medallas de logros (bronce, plata, oro) ----------
+    // ---------- achievement medals (bronze, silver, gold) ----------
     medal1: {
       pal: { r: '#ff5f6d', q: '#b8283a', m: '#d08a4a', n: '#8a5226', w: '#ffd0a0', s: '#ffe8c8' },
       rows: MEDAL,
@@ -922,7 +904,7 @@ G.Icons = (() => {
       ],
     },
   };
-  // Variantes de paleta.
+  // Palette variants.
   UI.starDim = { rows: UI.star.rows, pal: { y: '#3a4870', o: '#2a3458', w: '#4a5a88' } };
   // Half star: the left half bright, the right half dim (capital letters = the dim colors).
   UI.starHalf = {
@@ -954,7 +936,11 @@ G.Icons = (() => {
     fairy: ['...#....', '...#....', '..###...', '#######.', '..###...', '..#.#...', '.#...#..', '........'],
   };
 
-  // Move family badge (5x5).
+  // Move family badge (5x5), drawn on a 7x7 badge: the outline, the square and the glyph. The glyph takes yellow.base
+  // (#218, decision 2026-11-20-155-move-slots-dim-the-inactive-and-wells-clear-the-bands); the square keeps its own
+  // colour, since no Unified colour holds it yet.
+  const BADGE_SQUARE = '#2b3454';
+  const badgeGlyph = () => G.Tokens.color('color.yellow.base');
   const KIND_GLYPH = {
     projectile: ['..#..', '...#.', '#####', '...#.', '..#..'],
     melee: ['....#', '...#.', '..#..', '.#...', '#....'],
@@ -1979,7 +1965,7 @@ G.Icons = (() => {
 
   // ---------------- render ----------------
 
-  const cache = new Map(); // clave -> canvas a 1×
+  const cache = new Map(); // key -> canvas at 1×
   const urls = new Map();
 
   function shade(hex, k) {
@@ -1997,7 +1983,7 @@ G.Icons = (() => {
     const cv = document.createElement('canvas');
     cv.width = w + pad * 2;
     cv.height = h + pad * 2;
-    const c = cv.getContext('2d', { willReadFrequently: true }); // se lee en svgOf()
+    const c = cv.getContext('2d', { willReadFrequently: true }); // read in svgOf()
     const pal = Object.assign({ k: K }, def.pal);
     if (def.outline) {
       c.fillStyle = K;
@@ -2033,9 +2019,9 @@ G.Icons = (() => {
         const c = cv.getContext('2d', { willReadFrequently: true });
         c.fillStyle = K;
         c.fillRect(11, 11, 7, 7);
-        c.fillStyle = '#2b3454';
+        c.fillStyle = BADGE_SQUARE;
         c.fillRect(12, 12, 5, 5);
-        c.fillStyle = '#ffd23f';
+        c.fillStyle = badgeGlyph();
         KIND_GLYPH[kind].forEach((row, y) =>
           [...row].forEach((ch, x) => {
             if (ch === '#') c.fillRect(x + 12, y + 12, 1, 1);
@@ -2047,7 +2033,7 @@ G.Icons = (() => {
     const S = 16;
     const cv = document.createElement('canvas');
     cv.width = cv.height = S;
-    const c = cv.getContext('2d', { willReadFrequently: true }); // se lee en svgOf()
+    const c = cv.getContext('2d', { willReadFrequently: true }); // read in svgOf()
     const col = G.U.TYPE_COLOR[type] || G.U.TYPE_COLOR.normal;
     const dark = shade(col, 0.55),
       lite = shade(col, 1.3);
@@ -2081,9 +2067,9 @@ G.Icons = (() => {
     if (kind && KIND_GLYPH[kind]) {
       c.fillStyle = K;
       c.fillRect(9, 9, 7, 7);
-      c.fillStyle = '#2b3454';
+      c.fillStyle = BADGE_SQUARE;
       c.fillRect(10, 10, 5, 5);
-      c.fillStyle = '#ffd23f';
+      c.fillStyle = badgeGlyph();
       KIND_GLYPH[kind].forEach((row, y) =>
         [...row].forEach((ch, x) => {
           if (ch === '#') c.fillRect(x + 10, y + 10, 1, 1);
@@ -2155,9 +2141,9 @@ G.Icons = (() => {
       const c = cv.getContext('2d', { willReadFrequently: true }); // read in svgOf()
       c.fillStyle = K;
       c.fillRect(0, 0, 7, 7);
-      c.fillStyle = '#2b3454';
+      c.fillStyle = BADGE_SQUARE;
       c.fillRect(1, 1, 5, 5);
-      c.fillStyle = '#ffd23f';
+      c.fillStyle = badgeGlyph();
       KIND_GLYPH[kind].forEach((row, y) =>
         [...row].forEach((ch, x) => {
           if (ch === '#') c.fillRect(x + 1, y + 1, 1, 1);
@@ -2348,7 +2334,8 @@ G.Icons = (() => {
    */
   const RARITY_BALL = { 1: 'ball', 2: 'ball2', 3: 'ball3', 4: 'ballLux', 5: 'ball4' };
   function rarity(n, size = 12) {
-    return `<span class="rarity-ball" title="${(G.Copies && G.Copies.RARITY_NAME[n]) || ''}">${html(RARITY_BALL[n] || 'ball', size)}</span>`;
+    // the name passes through G.T: RARITY_NAME is a Spanish data table until #211 (data-tip is not rewritten by i18n)
+    return `<span class="rarity-ball" data-tip="${G.T((G.Copies && G.Copies.RARITY_NAME[n]) || '')}">${html(RARITY_BALL[n] || 'ball', size)}</span>`;
   }
 
   /**
@@ -2363,7 +2350,7 @@ G.Icons = (() => {
       const name = halves >= (i + 1) * 2 ? 'star' : halves === i * 2 + 1 ? 'starHalf' : 'starDim';
       out += html(name, size);
     }
-    return `<span class="bst-stars" title="BST ${bst} · ${halves / 2} / 7 stars">${out}</span>`;
+    return `<span class="bst-stars" data-tip="BST ${bst} · ${halves / 2} / 7 stars">${out}</span>`;
   }
 
   /** Publishes to CSS the icons used by the stylesheets. */
@@ -2373,5 +2360,21 @@ G.Icons = (() => {
     r.setProperty('--ico-cursor', `url("${url('cursor')}")`);
   }
 
-  return { canvas, url, badge, html, draw, twinkle, rarity, bstStars, RARITY_BALL, installCss, UI, TYPE_GLYPH };
+  const BOND_URL = 'assets/icons/bond/bond.png'; // Jess's bond icon (#222): smooth art, never pixelated
+
+  return {
+    BOND_URL,
+    canvas,
+    url,
+    badge,
+    html,
+    draw,
+    twinkle,
+    rarity,
+    bstStars,
+    RARITY_BALL,
+    installCss,
+    UI,
+    TYPE_GLYPH,
+  };
 })();

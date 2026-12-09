@@ -1,6 +1,6 @@
-/* ============ PokéSurvivor — interfaz estilo Mundo Misterioso ============
- * Cajas azules con doble borde blanco, como los menús de PMD, y fuente pixel
- * local (Silver).
+/* ============ PokéSurvivor: the Mystery Dungeon style interface ============
+ * Blue boxes with a double white border, like the PMD menus, and a local pixel
+ * font (Silver).
  */
 /* The game font (Jess, 2026-11-03). Silver draws small for its size, so size-adjust makes every font size in the CSS and on canvases
    read about as large as it did with the old font. Its own line metrics sit far below the baseline, so the overrides centre capitals in
@@ -88,7 +88,7 @@ input {
   font: inherit;
 }
 
-/* ---------- capas de pantalla ---------- */
+/* ---------- screen layers ---------- */
 .scr {
   position: fixed;
   inset: 0;
@@ -102,10 +102,9 @@ input {
 .scr.hidden {
   display: none;
 }
-/* Pantallas que se abren con la barra superior a la vista: empiezan debajo de ella. */
+/* Screens that open with the top bar in view: they start below it. */
 @media (min-height: 521px) {
   #scr-goals,
-  #scr-dex,
   #scr-gacha,
   #scr-inventory,
   #scr-friends,
@@ -137,7 +136,7 @@ input {
   }
 }
 
-/* ---------- caja PMD ---------- */
+/* ---------- the PMD box ---------- */
 .box {
   position: relative;
   background: linear-gradient(180deg, var(--box1), var(--box2));
@@ -241,7 +240,7 @@ input {
   flex: 1;
 }
 
-/* Lista de menú con cursor (flecha pixel art), como en PMD */
+/* A menu list with a cursor (a pixel art arrow), as in PMD */
 .menu-list {
   display: flex;
   flex-direction: column;
@@ -362,7 +361,7 @@ label {
   margin-top: 14px;
 }
 
-/* ---------- pantalla de inicio ---------- */
+/* ---------- the start screen ---------- */
 .logo {
   text-align: center;
   margin-bottom: 18px;
@@ -443,7 +442,7 @@ label {
   display: inline-block;
 }
 
-/* ---------- test de personalidad ---------- */
+/* ---------- the personality test ---------- */
 .test-box {
   width: min(620px, 100%);
 }
@@ -514,7 +513,7 @@ label {
 .stage {
   display: block;
   margin: 8px auto 6px;
-  /* Recuadro estilo PMD: fondo oscuro y borde del color del tipo (--stage-c). */
+  /* A PMD style frame: a dark body and a border in the type's colour (--stage-c). */
   background:
     radial-gradient(ellipse at 50% 88%, rgba(120, 170, 255, 0.22), transparent 60%),
     linear-gradient(180deg, rgba(20, 36, 78, 0.88), rgba(8, 14, 34, 0.92));
@@ -532,7 +531,7 @@ label {
     inset 0 0 0 2px rgba(255, 255, 255, 0.08);
 }
 
-/* ---------- rejilla de Pokémon ---------- */
+/* ---------- the Pokémon grid ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -740,7 +739,7 @@ label {
   color: var(--gold);
 }
 
-/* ---------- menú principal ---------- */
+/* ---------- the main menu ---------- */
 #scr-menu {
   justify-content: space-between;
   align-items: stretch;
@@ -803,8 +802,8 @@ label {
   width: min(380px, 100%);
   display: flex;
   flex-direction: column;
-  /* Arriba deja sitio a la barra superior; si no cabe todo, se desplaza
-     (los márgenes auto lo centran sin que se salga por arriba). */
+  /* Leaves room above for the top bar; when it does not all fit, it scrolls
+     (the auto margins centre it without it leaving through the top). */
   padding: 70px 24px 18px;
   gap: 14px;
   overflow-y: auto;
@@ -816,7 +815,7 @@ label {
 .menu-right > :last-child {
   margin-bottom: auto;
 }
-/* Portátiles con poca altura: menú más compacto y, si hace falta, en dos columnas. */
+/* Short laptops: a more compact menu and, when needed, two columns. */
 @media (max-height: 780px) and (min-height: 521px) {
   .menu-right {
     padding-top: 62px;
@@ -927,41 +926,7 @@ label {
   background: var(--gold);
 }
 
-/* Mensaje de apoyo al acabar una partida (run-ui.js). */
-.support-ask {
-  position: relative;
-  margin-top: 4px;
-  padding: 10px 34px 12px 12px;
-  border-radius: 10px;
-  text-align: center;
-  background: rgba(255, 210, 63, 0.08);
-  border: 2px solid rgba(255, 210, 63, 0.45);
-}
-.support-ask p {
-  margin: 0 0 8px;
-  font-size: 13px;
-  color: var(--ink);
-  line-height: 1.35;
-}
-.support-ask .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-}
-.support-ask .x {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  background: none;
-  border: 0;
-  color: var(--muted);
-  font-size: 18px;
-  cursor: pointer;
-  padding: 2px 6px;
-}
-
-/* ---------- cartas de nivel ---------- */
+/* ---------- level-up cards ---------- */
 .cards {
   display: flex;
   flex-direction: column;
@@ -1128,7 +1093,7 @@ img.pix {
   justify-content: center;
 }
 
-/* ============ pestañas de generación ============ */
+/* ============ generation tabs ============ */
 .gen-tabs {
   display: flex;
   gap: 5px;
@@ -1324,7 +1289,7 @@ input[type='range']::-moz-range-thumb {
 }
 #scr-legal {
   z-index: 65;
-} /* por delante de Ajustes y Apoyar (60) */
+} /* in front of Settings and Support (60) */
 .boot {
   position: fixed;
   inset: 0;
@@ -1337,7 +1302,7 @@ input[type='range']::-moz-range-thumb {
   font-size: 18px;
 }
 
-/* ---------- amigos, sala, invitaciones y ranking ---------- */
+/* ---------- friends, rooms, invitations and the leaderboard ---------- */
 .fr-list {
   display: flex;
   flex-direction: column;
@@ -1572,10 +1537,6 @@ input[type='range']::-moz-range-thumb {
   opacity: 1;
   border-color: var(--gold);
 }
-#lvl-wait {
-  color: var(--gold);
-  font-size: 15px;
-}
 
 @media (max-width: 760px) {
   .lobby-members {
@@ -1587,7 +1548,7 @@ input[type='range']::-moz-range-thumb {
   }
 }
 
-/* ---------- mejoras por Pokémon ---------- */
+/* ---------- upgrades per Pokémon ---------- */
 
 .upg-head {
   display: flex;
@@ -1604,87 +1565,9 @@ select.field {
   font-family: var(--font);
 }
 
-/* ---------- misiones, logros, perfil y objetos ---------- */
-.goals-body {
-  max-height: 62vh;
-  overflow-y: auto;
-  padding-right: 6px;
-}
-.goals-h {
-  margin: 6px 0 4px;
-}
-.goals-h h3 {
-  margin: 0;
-}
-.mission {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 14px;
-  align-items: center;
-  padding: 10px 12px;
-  margin-bottom: 6px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.22);
-  border: 2px solid rgba(244, 248, 255, 0.14);
-}
-.mission.ready {
-  border-color: var(--gold);
-  background: rgba(255, 210, 63, 0.1);
-}
-.mission.claimed {
-  opacity: 0.55;
-}
-.mission small,
-.ach small {
-  color: var(--muted);
-  font-size: 12px;
-}
-.mission .bar,
-.ach .bar {
-  height: 7px;
-  background: rgba(0, 0, 0, 0.4);
-  border-radius: 6px;
-  overflow: hidden;
-  margin: 4px 0 2px;
-}
-.mission .bar i,
-.ach .bar i {
-  display: block;
-  height: 100%;
-  background: var(--gold);
-}
-.m-rw,
-.a-rw {
-  font-size: 13px;
-  color: var(--ink);
-}
-.m-rw img,
-.a-rw img,
+/* ---------- legendaries, the public profile and items ---------- */
 .tag-chip img {
   vertical-align: middle;
-}
-.ach-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 8px;
-}
-.ach {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.2);
-  border: 2px solid rgba(244, 248, 255, 0.1);
-}
-.ach.ok {
-  border-color: rgba(255, 210, 63, 0.6);
-}
-.ach .a-txt {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
 }
 .leg-grid {
   display: grid;
@@ -1831,40 +1714,13 @@ a.plink:hover {
 .card.evo .nm {
   color: var(--gold);
 }
-/* Vínculo (premio de los legendarios): rosa */
-.bond-title {
-  color: #ff8ad8;
-}
-.card.bond {
-  border-color: #ff8ad8;
-  background: linear-gradient(90deg, rgba(255, 138, 216, 0.18), rgba(255, 138, 216, 0.04));
-}
-.card.bond .nm {
-  color: #ff8ad8;
-}
-@media (max-height: 520px) {
-  #scr-bond .bond-hint {
-    display: none;
-  }
-  #scr-bond .box {
-    width: min(820px, 100%);
-  }
-  #bond-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-}
 @media (max-width: 760px) {
-  .mission {
-    grid-template-columns: 1fr;
-  }
   .prof-marks {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* ================= móvil y táctil ================= */
+/* ================= mobile and touch ================= */
 html,
 body {
   overscroll-behavior: none;
@@ -1874,8 +1730,8 @@ body {
 body {
   touch-action: manipulation;
 }
-/* iPhone: sin esto, mantener el dedo en el joystick sacaba "Copiar / Seleccionar
-   todo" (Safari sólo hace caso a la versión -webkit- y no lo hereda bien). */
+/* iPhone: without this, holding a finger on the joystick brought up "Copy / Select
+   all" (Safari only follows the -webkit- version and does not inherit it well). */
 body,
 body * {
   -webkit-user-select: none;
@@ -1889,7 +1745,7 @@ textarea,
   user-select: text;
   -webkit-touch-callout: default;
 }
-/* Con táctil no tienen sentido las pistas de teclas. */
+/* With touch, the key hints make no sense. */
 body.touch kbd,
 body.touch .card .key,
 body.touch .kbd-hint {
@@ -1925,7 +1781,7 @@ body.touch .kbd-hint {
   }
 }
 
-/* Colocar los botones (layout-ui.js): por delante de Ajustes */
+/* Place Buttons (layout-ui.js): in front of Settings */
 #scr-layout {
   z-index: 66;
   display: block;
@@ -2101,20 +1957,19 @@ a.btn {
   color: var(--ink);
 }
 
-/* ================= pantallas bajas (móvil en horizontal) =================
- * Todo más compacto: la barra superior deja sitio, el menú va en dos
- * columnas y la línea de créditos se esconde (está en Ajustes → Acerca de). */
+/* ================= short screens (a phone in landscape) =================
+ * Everything more compact: the top bar leaves room, the menu goes in two
+ * columns and the credits line hides (it is in Settings, About). */
 @media (max-height: 520px) {
   .scr {
     padding: 50px 10px 6px;
   }
-  /* Sin barra superior encima: no hace falta dejarle hueco. */
+  /* No top bar above: no room needed for it. */
   #scr-login,
   #scr-test,
   #scr-result,
   #scr-starters,
   #scr-nick,
-  #scr-levelup,
   #scr-pause,
   #scr-over,
   #scr-item,
@@ -2250,7 +2105,7 @@ a.btn {
     max-height: calc(100dvh - 12px);
   }
 }
-/* Móviles muy bajos (iPhone SE y similares): sin subtítulos en el menú, para que quepa entero. */
+/* Very short phones (iPhone SE and the like): no menu subtitles, so it all fits. */
 @media (max-height: 400px) {
   .menu-right {
     padding-top: 48px;
@@ -2270,7 +2125,7 @@ a.btn {
   }
 }
 
-/* ---------- pantalla de carga (lo primero que se ve y lo que lee Google) ---------- */
+/* ---------- the loading screen (the first thing seen, and what Google reads) ---------- */
 .boot-in {
   text-align: center;
   padding: 20px;
@@ -2299,7 +2154,7 @@ a.btn {
 .boot.noscript {
   z-index: 90;
 }
-/* "Pulsa para empezar": encima de todo, se ve el mundo de fondo. */
+/* "Tap to start": above everything, the world shows behind it. */
 .tapstart {
   position: fixed;
   inset: 0;
@@ -2341,14 +2196,7 @@ a.btn {
   color: #9fd4ff;
 }
 
-/* ---------- apoyar el proyecto ---------- */
-#scr-support {
-  z-index: 60;
-}
-.box.support {
-  width: min(560px, 100%);
-}
-/* Mejoras: botones y veto */
+/* Upgrades: buttons and veto */
 .upg-btns {
   display: flex;
   gap: 6px;
@@ -2403,263 +2251,12 @@ a.btn {
   color: #ffd3d8;
   text-decoration: line-through;
 }
-/* Novedades */
-.news-btn {
-  position: relative;
-}
-.news-btn .dot {
-  display: none;
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 8px;
-  height: 8px;
-  background: #ff5f6d;
-  box-shadow: 0 0 0 2px var(--shadow);
-}
-.news-btn.new .dot {
-  display: block;
-}
-.box.news-box {
-  width: min(640px, 100%);
-  max-height: calc(100dvh - 90px);
-  display: flex;
-  flex-direction: column;
-}
-.news-body {
-  overflow-y: auto;
-  padding-right: 4px;
-}
-.news-day {
-  padding-bottom: 6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.news-day:last-child {
-  border-bottom: 0;
-}
-.news-day h3 {
-  color: var(--gold);
-  margin: 14px 0 6px;
-  font-size: 18px;
-}
-.news-day h3 small {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 400;
-  margin-top: 2px;
-}
-.news-part {
-  margin: 6px 0 8px;
-}
-.news-tag {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 1px 8px;
-  border-radius: 4px;
-  color: #0b1020;
-  text-shadow: none;
-}
-.news-tag.new {
-  background: #5fe08a;
-}
-.news-tag.chg {
-  background: #4fb4ff;
-}
-.news-tag.fix {
-  background: #ffb347;
-}
-.news-day ul {
-  margin: 0;
-  padding-left: 20px;
-}
-.news-day li {
-  margin: 4px 0;
-  line-height: 1.35;
-  font-size: 15px;
-}
-@media (max-width: 760px) {
-  .news-btn span {
-    display: none;
-  }
-}
-.sup-tab {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 6px 0 10px;
-  font-size: 15px;
-}
-.sup-tab td {
-  padding: 5px 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.sup-tab td.num {
-  text-align: right;
-  white-space: nowrap;
-}
-.sup-tab tr.tot td {
-  font-weight: 700;
-  color: var(--gold);
-  border-bottom: 0;
-}
-#btn-support span {
-  margin-left: 2px;
-}
-@media (max-height: 520px) {
-  #btn-support span {
-    display: none;
-  }
-}
-/* ============ Pokémon en móvil horizontal ============
- * La lista a la izquierda y la ficha (con "Elegir de compañero") a la derecha,
- * siempre a la vista: antes la ficha quedaba debajo de la lista y había que
- * bajar hasta el borde para encontrar el botón. */
-@media (max-height: 520px) {
-  #scr-dex .box {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 8px 10px;
-  }
-  #scr-dex .gen-tabs {
-    margin-top: 2px;
-    padding-bottom: 4px;
-    flex: 0 0 auto;
-  }
-  #scr-dex .split {
-    grid-template-columns: 1fr minmax(190px, 36%);
-    gap: 8px;
-    flex: 1;
-    min-height: 0;
-    margin-top: 2px !important;
-  }
-  #scr-dex .split > div:first-child {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    min-width: 0;
-  }
-  #scr-dex .gen-tabs,
-  #scr-dex .filters {
-    scrollbar-width: none;
-  }
-  #scr-dex .gen-tabs::-webkit-scrollbar,
-  #scr-dex .filters::-webkit-scrollbar {
-    display: none;
-  }
-  #scr-dex .filters {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin-bottom: 4px;
-    flex: 0 0 auto;
-  }
-  #scr-dex .chip {
-    flex: 0 0 auto;
-    padding: 2px 8px;
-    font-size: 12px;
-  }
-  #scr-dex .grid {
-    max-height: none;
-    flex: 1;
-    min-height: 0;
-    align-content: start;
-    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
-    gap: 5px;
-  }
-  #scr-dex .cell canvas {
-    width: 69px;
-    height: 60px;
-  }
-  #scr-dex .cell b {
-    font-size: 11px;
-  }
-  #dex-detail {
-    min-height: 0;
-    overflow-y: auto;
-    padding: 6px 8px;
-    display: flex;
-    flex-direction: column;
-  }
-  #dex-detail .stage {
-    width: 132px;
-    height: 114px;
-    margin: 2px auto 4px;
-  }
-  #dex-detail h3 {
-    margin: 0;
-  }
-  #dex-detail .stat {
-    grid-template-columns: 62px 1fr 34px;
-    gap: 4px;
-    font-size: 12px;
-    margin: 2px 0;
-  }
-  #dex-detail p {
-    margin: 4px 0 !important;
-    font-size: 12px !important;
-  }
-  #dex-detail .move-icons {
-    margin-bottom: 4px;
-  }
-  /* El botón de elegir, pegado abajo de la ficha: se ve aunque la ficha no quepa. */
-  #dex-detail .btn {
-    position: sticky;
-    bottom: 0;
-    order: 9;
-    margin-top: auto;
-    padding: 8px 6px;
-    font-size: 15px;
-    box-shadow: 0 -6px 10px rgba(5, 10, 25, 0.6);
-  }
-}
 
-/* ---------- Pokedex controls (redesign 2026-10-17) ---------- */
-#scr-dex .box.wide {
-  width: min(1600px, 98vw);
-}
-.dex-controls {
-  margin: 6px 0 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.dex-controls .ctrl-row {
-  flex-wrap: nowrap;
-}
-.dex-controls .ctrl-row .field {
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-  font-size: 14px;
-  padding: 7px 10px;
-}
-.dex-dir {
-  flex: 0 0 auto;
-  min-width: 34px;
-  font-weight: 700;
-}
-.dex-controls .ctrl-row #dex-clear {
-  flex: 0 0 auto;
-}
-.dex-chipset {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.dex-filter-rows {
-  gap: 18px;
-  align-items: flex-start;
-}
 .chip.type-chip.on {
   border-color: var(--tc);
   color: var(--tc);
 }
-.dex-count {
-  margin: 0 0 6px;
-  font-size: 12px;
-  opacity: 0.8;
-}
+
 .chip.bst-chip {
   display: inline-flex;
   align-items: center;
@@ -2669,14 +2266,6 @@ a.btn {
 .chip.bst-chip img,
 .chip.bst-chip canvas {
   vertical-align: middle;
-}
-@media (max-width: 760px) {
-  .dex-controls .ctrl-row {
-    flex-wrap: wrap;
-  }
-  .dex-controls .ctrl-row .field {
-    flex: 1 1 140px;
-  }
 }
 
 /* ---------- team summary sheet (pause screen, end-of-run team view) ---------- */
@@ -2903,49 +2492,10 @@ a.btn {
   font-weight: 700;
   color: #9fe8ff;
 }
-/* Hover / tap detail panel: full stat breakdown with base (with item) deltas. Matches the sheet chrome. */
 .sh-move .txt {
   min-width: 0;
 }
-.sh-detail {
-  /* position: fixed escapes the nested overflow clipping of .sh-scroll / .sh-moves, so the panel is a top
-     layer that is never cut off. JS (sheet.js placePanel) sets top/left to the hovered row. */
-  position: fixed;
-  z-index: 200;
-  width: 300px;
-  max-width: 70vw;
-  background: #0e1422;
-  border: 2px solid var(--gold);
-  border-radius: 10px;
-  padding: 8px 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  display: none;
-  pointer-events: none;
-}
-/* the move's damage class badge, 28 x 14 art at 2x (#145) */
-.sh-detail .sh-cat-icon {
-  display: block;
-  width: 56px;
-  height: 28px;
-  margin-bottom: 4px;
-  image-rendering: pixelated;
-}
-.sh-detail .ds {
-  font-size: 13px;
-  color: var(--muted);
-  margin-bottom: 2px;
-}
-.sh-detail .ail {
-  font-size: 13px;
-  color: #ffb27a;
-}
-.sh-detail .hit {
-  font-size: 13px;
-  font-weight: 700;
-  color: #9fe8ff;
-  margin-top: 2px;
-}
-/* display is driven by JS (sheet.js showFor/hideAll) since the fixed panel must be positioned to the row; no CSS :hover rule. */
+/* a move row's full detail is its tooltip in the page's one layer (#102, js/ui/sheet.js moveTipOf) */
 .sh-stats {
   align-items: center;
 }
@@ -3187,13 +2737,7 @@ a.btn {
   flex-direction: column;
   align-items: center;
 }
-#scr-dex .dex-chipset {
-  gap: 8px;
-}
-#scr-dex .chip.icon {
-  padding: 0;
-  font-size: inherit;
-}
+
 .bst-grid .r {
   display: flex;
 }
@@ -3207,14 +2751,7 @@ a.btn {
 .chip.icon .rarity-ball {
   display: flex;
 }
-/* the Pokedex: the search, selects and buttons are the same 36 px as the icon chips (the art) */
-#scr-dex .ctrl-row .field,
-#scr-dex .ctrl-row button {
-  box-sizing: border-box;
-  height: 36px;
-  padding-top: 0;
-  padding-bottom: 0;
-}
+
 /* ---- Item chooser (run + pokemon tier): NEW item on row 1, your held item(s) on row 2; the highlighted card is your pick ---- */
 .item-chip {
   flex: 0 0 auto;
@@ -3286,64 +2823,4 @@ a.btn {
 /* ---- In-game confirm dialog (G.UI.ask): its look is modal.dialog (js/ui/lib/primitives/modal/modal.css) ---- */
 #scr-ask {
   z-index: 62;
-}
-
-/* Move Shop step 4: the Move Trainer and TM Mart screens (js/ui/shop-ui.js). Prefix mshop-, apart from the PokeCoin shop's shop- rules. */
-#scr-shop .mshop-box {
-  width: min(920px, 96vw);
-}
-.mshop-silver {
-  color: #e8eef7;
-  margin-bottom: 6px;
-}
-.mshop-cols {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-.mshop-cols .mshop-team {
-  flex: 0 0 240px;
-  width: 240px;
-}
-.mshop-cols .mshop-offers {
-  flex: 1;
-  width: auto;
-}
-.card.mshop-sel {
-  border-color: var(--edge);
-  background: rgba(255, 255, 255, 0.14);
-}
-.card.mshop-na {
-  opacity: 0.45;
-  cursor: default;
-}
-.card.mshop-na:hover {
-  transform: none;
-}
-.mshop-price {
-  margin-left: auto;
-  font-size: 14px;
-  color: #e8eef7;
-  white-space: nowrap;
-}
-.mshop-coin {
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  vertical-align: middle;
-  background: url('../assets/items/pickups/silver16.png') 0 0 / 213px 24px no-repeat;
-  image-rendering: pixelated;
-}
-.mshop-empty {
-  padding: 12px;
-}
-@media (max-width: 680px) {
-  .mshop-cols {
-    flex-direction: column;
-  }
-  .mshop-cols .mshop-team {
-    flex: none;
-    width: 100%;
-  }
 }

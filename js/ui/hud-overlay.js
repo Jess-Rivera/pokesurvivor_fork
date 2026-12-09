@@ -7,10 +7,11 @@
  * read. Panels live in their own files and register with addPanel():
  *   js/ui/hud-boss-panel.js    the enemy name bar and leader portrait circles (#64)
  *   js/ui/hud-player-panel.js  the character info panel, bottom centre (#62)
- *   js/ui/hud-roster-panel.js  the team roster, held items and berry bag, lower left (#63)
- *   js/ui/hud-run-items-panel.js  the run item column, lower right (#63)
+ *   js/ui/hud-roster-panel.js  the team roster, compact circles top left (#63, #218)
+ *   js/ui/hud-bags-panel.js    the team items pocket and the berry pocket, bottom right (#63, #218)
  *   js/ui/hud-map-panel.js     World Level, Region, Map and the weather card (top right), the kills line (#65)
- *   js/ui/hud-dps-panel.js     the DPS-Upgrades panel: DPS sparkline and the run's team upgrade cards (top left) (#66)
+ *   js/ui/hud-dps-panel.js     the DPS-Upgrades panel: DPS sparkline and the run's team upgrade cards, at the place the
+ *                              DPS Panel Position setting names (#66, #218)
  *
  * Read only: G.HudOverlay.sync(inRun) runs once per frame from G.Game after the canvas is drawn. Each panel copies what it
  * shows into signals and never writes game state. Unchanged values touch nothing on the page.
@@ -81,9 +82,7 @@ G.HudOverlay = (() => {
     'FAINTED_RIM',
     'PixelShape',
     'moveSlotRow',
-    'SLANTED_BUTTON',
     'REST_RIM',
-    'SlantedButton',
     'RoundedButton',
     'SlantedPanel',
     'RoundPortrait',
@@ -95,15 +94,20 @@ G.HudOverlay = (() => {
     'RunItemBox',
     'RUN_BOX_ROWS',
     'BallSprite',
+    'FieldBall',
+    'caughtBall',
     'BALL_BELT',
     'BallBelt',
     'BeltBall',
     'ItemSquare',
     'ItemGrid',
+    'Pocket',
+    'pocketSize',
     'ScrollBox',
     'SearchBar',
     'showTooltip',
     'hideTooltip',
+    'leaveTooltip',
     'tooltipHandlers',
     'Cursor',
     'inputMode',
@@ -115,7 +119,6 @@ G.HudOverlay = (() => {
     'letterRows',
     'rosterFill',
     'hasChip',
-    'Chip',
     'createChipReader',
     'createEffectChipReader',
     'createLifeBar',

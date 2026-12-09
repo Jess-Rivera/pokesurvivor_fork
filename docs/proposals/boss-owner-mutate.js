@@ -35,7 +35,7 @@ const M = [
   ['burn and poison go through the control table', 'fx', [['if (DOT.has(fx.id)) {', 'if (false) {']]],
   ['foe drops skip the player', 'fx', [['    flinch: flinchPlayer,\n    stat,', '    flinch: flinchPlayer,\n    stat: inDamage,']]],
   ['the leader drain heals nothing', 'brain', [['e.hp = Math.min(e.maxHp, e.hp + n);', '']]],
-  ['Hex ignores your ailment', 'fx', [['(sb && G.Status.majorKind(e) ? sb.multiplier : 1)', '1']]],
+  ['Hex ignores your ailment', 'fx', [['(statusBonusHolds(sb, e) ? sb.multiplier : 1)', '1']]],
   ['leader crits deal no extra damage', 'fx', [['critMul: CRIT_MUL * (o.critDmgMul || 1),', 'critMul: 1,']]],
   ['leader hits get a base crit chance', 'fx', [['crit: c > 0 && rng() < c,', 'crit: rng() < c + 0.05,']]],
   ['no flinch roll gap', 'fx', [['now - last[inst.spec.id] < FLINCH_GAP - EPS', 'false']]],
@@ -61,7 +61,7 @@ const M = [
   ['the strike spot never reaches the sim', 'sim', [['castSlot(o, slot, def, now, target ? { aim, target, point: { x: target.x, y: target.y } } : { aim, target });', 'castSlot(o, slot, def, now, { aim, target: null });']]],
   ['chain hops search the enemy grid', 'sim', [['eachFoe(o, prev.x, prev.y, R, (e) => {', 'G.EnemyMgr.queryCircleEach(prev.x, prev.y, R, (e) => {']]],
   ['homing ignores the caster foes', 'sim', [['inst.steer = nearest(inst.cast.owner,', 'inst.steer = nearest(null,']]],
-  ['Brock loop 1 cards changed', 'gyms', [['cards: { 1: { damage: 6, count: 2, velocity: 3, area: 2 } }', 'cards: { 1: { damage: 6, count: 2, velocity: 1, area: 2 } }']]],
+  // #213 (2026-12-02): 'Brock loop 1 cards changed' is gone: it pinned his authored cards, and the harness now uses a made-up pool
   ['the card pool does not accumulate across loops', 'gyms', [['if (Number(k) > want) continue;', 'if (Number(k) !== want) continue;']]],
   ['the card cap ignores earlier loops', 'gyms', [['total[id] = (total[id] || 0) + n;', 'total[id] = n;']]],
   ['freshness ignores the cooldown', 'brain', [['/ Math.max(0.05, d.cd * this.e.cdMul)', '/ 1']]],

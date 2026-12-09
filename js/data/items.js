@@ -1179,7 +1179,7 @@ G.Items = (() => {
       const what = id === 'brassknuckles' ? 'dmg' : 'spd';
       out.live =
         roster.length < HP_TEAM_MIN
-          ? 'inactive \u2014 needs ' + HP_TEAM_MIN + '+ team'
+          ? 'inactive, needs ' + HP_TEAM_MIN + '+ team'
           : '+' + pct(teamHpMul(pl)) + '% ' + what;
     } else if (id === 'pikachustear') {
       let n = 0;
