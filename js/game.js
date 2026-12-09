@@ -61,7 +61,12 @@ G.Game = (() => {
       () => quitRun() // a click passes its event, which must not read as keepsEvs
     );
     if (G.PauseMenu.ready)
-      G.PauseMenu.wire({ resume: togglePause, endRun: endRunFromPause, settings: () => G.SettingsUI.open('sound') });
+      G.PauseMenu.wire({
+        resume: togglePause,
+        endRun: endRunFromPause,
+        settings: () => G.SettingsUI.open('sound'),
+        bond: openBondScreen,
+      });
     Backdrop.init();
     last = performance.now();
     requestAnimationFrame(loop);
@@ -163,6 +168,7 @@ G.Game = (() => {
     awayBy = null;
     openItem = null; // an item choice or queued items left by the last run never carry over
     laterItems.length = 0;
+    bondOfferDue = false;
     redoUsed = false; // Re-Do available again this run
     if (G.Items.resetRun) G.Items.resetRun(); // reset the Snowball Badge counter
     const save = G.DB.save;
@@ -483,7 +489,7 @@ G.Game = (() => {
       const mine = G.UI.isOpen('scr-bond');
       if (holdBy.length) {
         if (state === 'playing') state = 'held';
-        if (pl && pl.bonds > 0) offerBond(true); // if you also have a link, you choose at the same time
+        if (pl && pl.bonds > 0) offerBond(); // if you also have a link, you choose at the same time
         const others = holdBy.filter((n) => n !== (G.Social.me && G.Social.me.name) && n !== 'Tú');
         if (!mine && others.length)
           G.Spawner.say(
@@ -753,37 +759,66 @@ G.Game = (() => {
 
   // ---------------- links ----------------
 
-  /**
-   * A gym win's link: you choose which moves fuse.
-   * If it cannot happen now (there are not two free), it is held until you learn
-   * another move. It is checked every frame: if another screen covers it (group
-   * level cards, pause), it shows again on closing it.
-   * @param quiet  do not warn if it still cannot happen
-   */
-  function offerBond(quiet = false) {
-    if (!pl || pl.bonds <= 0 || pl.dead || (state !== 'playing' && state !== 'held') || G.GymArena.inArena) return;
+  const BOND_REFUSALS = Object.freeze({
+    none: 'No bond to use. Beat a Gym Leader to earn one.',
+    inGym: "You can't bond during a gym fight.",
+    nobody: 'No one can bond yet. Learn another move first.',
+  });
+  let bondOfferDue = false; // a gym win's bond has not been offered yet (another screen is in the way)
+
+  const someoneCanBond = () => roster.some((member) => !member.dead && member.bondOptions());
+  /** Why the team cannot bond now, or null. */
+  function bondRefusal() {
+    if (pl.bonds <= 0) return BOND_REFUSALS.none;
+    if (G.GymArena.inArena) return BOND_REFUSALS.inGym;
+    return someoneCanBond() ? null : BOND_REFUSALS.nobody;
+  }
+
+  /** A gym win offers its bond once (#222): now, or on the first frame with no other screen in the way. After that a
+   *  bond waits for the bond key or the pause menu's bond well. */
+  function offerBond() {
+    bondOfferDue = !!pl && pl.bonds > 0;
+    if (!bondOfferDue || pl.dead || (state !== 'playing' && state !== 'held') || G.GymArena.inArena) return;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return; // a shop or a catch holds it back until you leave
-    // The link belongs to the team: any living member that can bond now may take it (picked on the screen).
-    const choices = roster.filter((f) => !f.dead).map((f) => ({ f, opt: f.bondOptions() }));
-    if (!choices.some((c) => c.opt)) {
-      if (!quiet) G.Spawner.say('Bond saved: learn another move to use it', 3, true);
-      return;
-    }
-    // The game stops; in a group, for everyone until each one picks (G.Coop.holdStart).
-    state = 'choice';
-    if (G.Coop.active) G.Coop.holdStart();
+    bondOfferDue = false;
+    if (!someoneCanBond()) return G.Spawner.say('Bond saved: learn another move to use it', 3, true);
     G.Audio.sfx('levelup');
-    G.RunUI.showBond(choices, (f, opt, picked) => {
-      const left = Math.max(0, pl.bonds - 1);
-      const group = f.fuse(picked, opt.group);
-      pl.bonds = left; // fuse() spends the chosen member's copy; the live count is the one on the field
-      G.Audio.sfx('legend');
-      G.FX.ring(pl.x, pl.y, 8, 130, G.Tokens.color('color.pink.base'), 0.8, 6);
-      G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, G.Tokens.color('color.pink.light'), 40, 240);
-      G.Spawner.say('Bond! ' + group.length + ' moves at once', 2.6, true);
-      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
-      if (G.Coop.active) G.Coop.holdEnd();
+    showBondScreen();
+  }
+
+  /** The bond key or the pause menu's bond well (anchor: the well, which a refusal's toast sits by). */
+  function openBondScreen(anchor) {
+    const refusal = bondRefusal();
+    G.Audio.sfx(refusal ? 'error' : 'confirm');
+    if (refusal) G.UI.toast(refusal, undefined, 'bad', { anchor, id: 'refusal:bond' });
+    else showBondScreen();
+  }
+
+  /** The bond screen over the run, which stops (in a group, for everyone until each one picks: G.Coop.holdStart), or
+   *  over the pause menu, which it returns to. */
+  function showBondScreen() {
+    if (!G.BondUI.ready) return;
+    const overRun = state !== 'paused';
+    if (overRun) state = 'choice';
+    if (overRun && G.Coop.active) G.Coop.holdStart();
+    G.BondUI.open(roster, {
+      onBond: spendBond,
+      onClose() {
+        screenJustClosed = true;
+        if (!overRun) G.PauseMenu.refresh();
+        else if (G.Coop.active) G.Coop.holdEnd();
+      },
     });
+  }
+
+  function spendBond(member, option, moves) {
+    const left = Math.max(0, pl.bonds - 1);
+    const group = member.fuse(moves, option.group);
+    pl.bonds = left; // fuse() spends the chosen member's copy; the live count is the one on the field
+    G.Audio.sfx('legend');
+    G.FX.ring(pl.x, pl.y, 8, 130, G.Tokens.color('color.pink.base'), 0.8, 6);
+    G.FX.burst(pl.x, pl.y - pl.bodyH * 0.5, G.Tokens.color('color.pink.light'), 40, 240);
+    G.Spawner.say('Bond! ' + group.length + ' moves at once', 2.6, true);
   }
 
   // ---------------- Move Shop (step 4) ----------------
@@ -791,7 +826,7 @@ G.Game = (() => {
   /**
    * Walking into a shop (js/systems/shops.js) opens its screen (js/ui/shop-ui.js) and pauses the run, like the bond screen.
    * It never opens over another screen: false, so the visit is not used up and it tries again next frame. On Leave the run
-   * goes on; a held bond that a purchase made usable opens on the next frame (offerBond, as today).
+   * goes on; a purchase that makes a held bond usable only shows a toast (#222, js/ui/shop-ui.js).
    */
   function openShop(shop) {
     if (!pl || pl.dead || state !== 'playing' || G.Coop.active || !G.ShopUI.ready) return false;
@@ -800,7 +835,7 @@ G.Game = (() => {
     G.Audio.sfx('confirm');
     // #228: the run resumes on the frame after the close, so the key that closed the shop (Esc, Space) is gone
     G.ShopUI.open(shop, () => {
-      if (state === 'choice') shopJustClosed = true;
+      screenJustClosed = true;
     });
     return true;
   }
@@ -1032,10 +1067,11 @@ G.Game = (() => {
   // ---------------- keyboard ----------------
 
   let settingsWasOpen = false; // Settings' own key listener closes it on Esc before this frame reads the same Esc
-  // #228: the shop closed on a keydown; this frame still holds that key, so it reads no key and the next resumes the run
-  let shopJustClosed = false;
+  // #228, #222: a shop or the bond screen closed on a keydown; this frame still holds that key, so it reads no key and
+  // the next resumes the run
+  let screenJustClosed = false;
   function handleKeys() {
-    if (shopJustClosed) return;
+    if (screenJustClosed) return;
     if (G.SettingsUI.isOpen) {
       settingsWasOpen = true;
       if (G.Input.tap('escape')) G.SettingsUI.close();
@@ -1058,11 +1094,7 @@ G.Game = (() => {
       return;
     }
     if (G.UI.isOpen('scr-bond')) {
-      // Pokemon step: the team keys (1 to 6); move steps: the attack keys.
-      const mon = G.RunUI.bondPickingMon();
-      for (let i = 0; i < (mon ? 6 : 4); i++) {
-        if (G.Input.action((mon ? 'swap_' : 'attack_') + (i + 1))) G.RunUI.pickBond(i);
-      }
+      G.BondUI.keys();
       return;
     }
     if (G.UI.isOpen('scr-item')) {
@@ -1096,6 +1128,7 @@ G.Game = (() => {
       return;
     } // the summary sheet's keys (solo pause, end-of-run team view)
     if (state !== 'playing' || !pl) return;
+    if (G.Input.action('bond') && !pl.dead) return openBondScreen();
     // Move slots (slice 3, D4): the member's controller lists the slot keys and cycle keys that went down this frame, in key order.
     pl.takeSlotInput();
   }
@@ -1188,9 +1221,9 @@ G.Game = (() => {
     syncToastHold();
 
     G.Input.endFrame();
-    if (shopJustClosed) {
-      shopJustClosed = false;
-      if (state === 'choice') state = 'playing';
+    if (screenJustClosed) {
+      screenJustClosed = false;
+      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
     }
   }
 
@@ -1300,7 +1333,7 @@ G.Game = (() => {
       G.GymArena.inArena ? 'gym' : G.EnemyMgr.bossAlive() ? 'boss' : G.BIOME_MUSIC[biome % G.BIOME_MUSIC.length]
     );
     if (!coop || G.Coop.isHost) maybeLevelUp();
-    if (pl.bonds > 0) offerBond(true);
+    if (bondOfferDue) offerBond();
     if (G.Coop.isHost) checkAllDown(dt);
   }
 

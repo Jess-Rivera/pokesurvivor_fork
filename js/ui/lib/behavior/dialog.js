@@ -4,7 +4,7 @@
  *   open({ count, opening, redraw, answer })  count buttons, the focus on opening; redraw() draws again from focus()
  *     and focusShown(); answer(confirmed) once a button is pressed (true for the confirm) or Esc (false). Gives back
  *     focus(), focusShown(), moveTo(index) and press(index) for the drawing's onHover and onPress, and stop().
- * Keys: Left and Right move the focus; Enter or Space presses it; Esc cancels at once. The focus shows only while the
+ * Keys: Left and Right (the arrows or the movement keys, as in every menu) move the focus; Enter or Space presses it; Esc cancels at once. The focus shows only while the
  * keyboard is in use (G.Lib.Input): with the mouse no button shows it. A key after the mouse first shows the focus
  * (Enter or Space only reveal it, an arrow reveals and moves it), from the last button the mouse touched (decision
  * 2026-11-19-155-dialog-clean-cancel-state-and-input-modes). Reads G.Audio only when called.
@@ -15,7 +15,6 @@ G.Lib.Dialog = (() => {
     input = G.Lib.Input;
   if (!preactSignals || !input || !input.ready) return { ready: false };
   const { inputMode } = input;
-  const STEPS = { ArrowLeft: -1, ArrowRight: 1 };
 
   function open({ count, opening, redraw, answer }) {
     let focus = opening,
@@ -39,7 +38,8 @@ G.Lib.Dialog = (() => {
       preactSignals.untracked(redraw); // the redraw reads no signal this effect should follow
     });
     const onKey = (event) => {
-      const step = STEPS[event.key],
+      const direction = G.Lib.MenuCursor.directionOf(event),
+        step = direction ? direction[0] : 0,
         pressKey = event.key === 'Enter' || event.key === ' ';
       if (event.key === 'Escape') answer(false);
       else if (!focusShown && (step || pressKey)) {

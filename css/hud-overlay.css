@@ -340,9 +340,6 @@
   align-items: center;
   gap: 4px;
 }
-.hud-bond img {
-  image-rendering: pixelated;
-}
 
 /* Silver: the spinning coin at 2x and the count in BoldPixels 32, popping from its bottom right on each gain */
 .hud-silver-coin {

@@ -1714,34 +1714,6 @@ a.plink:hover {
 .card.evo .nm {
   color: var(--gold);
 }
-/* Bond (the legendaries' reward): pink */
-.bond-title {
-  color: var(--color-pink-base);
-}
-.card.bond {
-  border-color: var(--color-pink-base);
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--color-pink-base) 18%, transparent),
-    color-mix(in srgb, var(--color-pink-base) 4%, transparent)
-  );
-}
-.card.bond .nm {
-  color: var(--color-pink-base);
-}
-@media (max-height: 520px) {
-  #scr-bond .bond-hint {
-    display: none;
-  }
-  #scr-bond .box {
-    width: min(820px, 100%);
-  }
-  #bond-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-}
 @media (max-width: 760px) {
   .prof-marks {
     grid-template-columns: repeat(2, 1fr);

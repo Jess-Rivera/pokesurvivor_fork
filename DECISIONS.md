@@ -6,6 +6,7 @@ The full original text of every entry is in docs/DECISIONS-archive.md, which is 
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
+- [2026-12-09, #222 slice opening: the board design in the Move Trainer's two steps, nothing final until Bond, a bond can wait, new refusal reasons (Jess)](docs/decisions/2026-12-09-222-bond-pick-slice-opening.md)
 - [2026-12-08, #244 the camera test sets the layer line: the world renderer draws what moves with the camera, the Preact HUD overlay draws what is fixed to the screen (Jess)](docs/decisions/2026-12-08-244-camera-test-layer-line.md)
 - [2026-12-08, #240 Missions and Achievements design: the Settings window, no Profile tab, missions as rows, achievements as a grid, no title prizes (Jess)](docs/decisions/2026-12-08-240-goals-design.md)
 - [2026-12-08, #239 Settings design: layout A, a cycler for more than 2 values, toggle buttons for 2, new tab and slider pieces, Q and E change the tab (Jess)](docs/decisions/2026-12-08-239-settings-design.md)

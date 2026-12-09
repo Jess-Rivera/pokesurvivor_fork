@@ -74,7 +74,8 @@
 .run-shop-slot {
   cursor: pointer;
 }
-.run-shop-card.is-empty {
+.run-shop-card.is-empty,
+.run-shop-slot.is-fixed {
   cursor: default;
 }
 .run-shop-row-body {

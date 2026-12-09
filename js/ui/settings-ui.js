@@ -131,6 +131,7 @@ G.SettingsUI = (() => {
     swap_6: 'Swap to slot 6',
     shake_off: 'Shake off (tap fast)',
     reroll: 'Reroll',
+    bond: 'Bond moves',
   };
   // Pretty-print a key code (e.g. 'keyw' -> 'W', 'arrowup' -> '↑').
   function keyName(code) {

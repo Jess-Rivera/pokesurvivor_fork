@@ -7,6 +7,34 @@
  */
 G.CHANGELOG = [
   {
+    d: '2026-12-09',
+    title: ['The bond screen', 'The bond screen'],
+    new: [
+      [
+        'You can now save a bond for later. Press B during a run, or pick the bond icon under your team in the pause menu, to use it.',
+        'You can now save a bond for later. Press B during a run, or pick the bond icon under your team in the pause menu, to use it.',
+      ],
+      [
+        'In the pause menu, Left moves to your team, where Up and Down change the Pokémon.',
+        'In the pause menu, Left moves to your team, where Up and Down change the Pokémon.',
+      ],
+    ],
+    chg: [
+      [
+        'The bond screen has a new look and asks before it bonds your moves. Anything that cannot bond tells you why when you pick it.',
+        'The bond screen has a new look and asks before it bonds your moves. Anything that cannot bond tells you why when you pick it.',
+      ],
+      [
+        'The bond screen now opens by itself only after you beat a gym. If a move you learn lets a Pokémon use a saved bond, a message tells you.',
+        'The bond screen now opens by itself only after you beat a gym. If a move you learn lets a Pokémon use a saved bond, a message tells you.',
+      ],
+      [
+        'A and D now move between the answers in every confirmation popup.',
+        'A and D now move between the answers in every confirmation popup.',
+      ],
+    ],
+  },
+  {
     d: '2026-12-08',
     title: ['The level-up cards', 'The level-up cards'],
     chg: [

@@ -108,6 +108,21 @@ body.er-open .hud-overlay {
   cursor: pointer;
 }
 
+/* the bond well (#222): hung below the column, so the faces stay where they are with or without it */
+.pm-bond-well {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 16px);
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+.pm-bond-count {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 /* ---------- the button panel: panel.clean.rest holding the button.glitch column ---------- */
 .pm-button-panel {
   position: relative;

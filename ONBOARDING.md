@@ -156,7 +156,7 @@ directly in English, with no `lang-en.js` entry.
   Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`; the kit's
   `TabbedWindow` is the window of Settings and of Missions and Achievements, #239 #240),
   `run-ui.js`, the run shops (#228: `run-shop-kit.js`, `G.RunShopKit`, the library pieces, then `shop-ui.js`,
-  `G.ShopUI`, the Move Trainer and TR Shop screens; style `css/bw-run-shops.css`), `social-ui.js`, `ranking-ui.js`, `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240, and `G.ProfileUI`),
+  `G.ShopUI`, the Move Trainer and TR Shop screens, and `bond-ui.js`, `G.BondUI`, the bond screen, #222; style `css/bw-run-shops.css`), `social-ui.js`, `ranking-ui.js`, `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240, and `G.ProfileUI`),
   `layout-ui.js`, `mod-ui.js` and `slots.js` (gacha slot machine).
 - The HTML HUD: the kit `hud-kit.js` (`G.HudKit`: library check, palette, shapes, buttons, cursor, portraits),
   `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and

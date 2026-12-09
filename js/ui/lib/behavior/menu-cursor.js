@@ -5,6 +5,7 @@
  *   create  keys, mouse, arrows to the nearest item, areas, search stops, scrolling into view, refusals, the delayed
  *           cursor tooltip
  *   refuse  a press a button turns down: the error sound and its toast, by the element refused (#209)
+ *   directionOf  the way a key moves a menu ([x, y]): an arrow or a bound movement key; the dialog reads it too
  *   refusalId  a refused button's toast id: its screen and its cursor id, so a repeat updates its one toast
  * Reads G.Input, G.Audio and G.UI only when called (this file loads before js/core).
  */
@@ -61,6 +62,8 @@ G.Lib.MenuCursor = (() => {
    *   escape()      Esc
    *   keys          more keys: { lower-case key: () => {} } (the Shop's Q and E)
    *   tipFor(id)    the tooltip for an item the cursor rests on by keys, or null (shown after the Tooltip Delay)
+   *   nextItem(from, x, y)  the screen's own arrow steps: the id the way [x, y] from an item, or null for none (the
+   *                 bond screen, #222). Left out, the arrows go to the nearest item on the screen
    *   scrollMargin  px kept between a scrolled-to item and its scroll box's edge (room for the corners)
    *   showTooltip(element, tip), hideTooltip(element)  the tooltip that tipFor's text shows in (G.Lib.TooltipLayer, which
    *                 applies the Tooltip Delay and the warm window)
@@ -79,6 +82,7 @@ G.Lib.MenuCursor = (() => {
     escape,
     keys = {},
     tipFor,
+    nextItem,
     scrollMargin,
     showTooltip,
     hideTooltip,
@@ -128,6 +132,12 @@ G.Lib.MenuCursor = (() => {
       const from = cursorOn() || focus.value,
         fromElement = elementOf(from);
       if (!fromElement) return;
+      if (nextItem) {
+        const next = nextItem(from, directionX, directionY);
+        if (!next || !eligibleItems().includes(next)) return;
+        focus.value = next;
+        return G.Audio.sfx('hover');
+      }
       // An item marked data-cursor-anchor="right" is measured from its right edge, where its cursor bar shows (the Team
       // menu's slots: their own buttons sit left of it, the grid right; Jess 2026-11-26). Others from their centre.
       const centre = (element) => {
@@ -256,5 +266,5 @@ G.Lib.MenuCursor = (() => {
     };
   }
 
-  return { ready: true, create, refuse, refusalId };
+  return { ready: true, create, refuse, refusalId, directionOf };
 })();
