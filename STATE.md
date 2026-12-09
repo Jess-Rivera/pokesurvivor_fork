@@ -4,12 +4,12 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-08, session end (Claude Code, home). Branch: feature/126-ui-work-2 (after Jess merges #243 + #244).
 
 ## START HERE
-The build of #243 + #244 is in commit aa7609da, and Jess passed the feel test. The next slice is #257.
-1. Open #257 with Jess: the goal, the done-condition and the test, written first. Decision
-   2026-12-08-244-camera-test-layer-line sets the layer line.
-2. Branch: `git checkout -b feature/257-hud-overlay-parts` off `feature/126-ui-work-2`.
-3. #258 is fixed (commit 401d4cf6). #259 (the pause roster keeps the old team) waits in Triage.
-4. Jess's order: #222 (the bond pick screen) next, then the merge of `feature/126-ui-work-2` into main, then #257.
+#243 + #244 are merged, and #258 is fixed. Jess's order: #222 (the bond pick screen), then the merge of
+`feature/126-ui-work-2` into main, then #257 on the next parent branch.
+1. Open #222 with Jess: the goal, the done-condition and the test, written first. One decision: the board design
+   (`tools/library/bond-draft.js`: one popup, the team rows, a "Bond move?" confirm) or a reskin of the two steps.
+2. Branch: `git checkout -b feature/222-bond-pick-library` off `feature/126-ui-work-2`.
+3. #259 (the pause roster keeps the old team) waits in Triage. It has no parent issue.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
