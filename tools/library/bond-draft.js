@@ -64,7 +64,7 @@ const bondHeight = () => bondBackTop() + SHOP.buttonHeight + RUN_SHOP.inset;
 function bondSlot(slot, id, left, top) {
   const look = RUN_SHOP.popup.slot,
     pink = slot.moves.length > 1 || slot.pick === 'first',
-    rim = pink ? 'bond' : typeRamp(slot.moves[0].type),
+    rim = !slot.moves.length ? 'empty' : pink ? 'bond' : typeRamp(slot.moves[0].type),
     wells = Array.from({ length: AREA.wells.perSlot }, (_, well) => areaWell(slot.moves[well], well)).join(''),
     brightness = slot.pick ? BOND_LOOK.lit : BOND_LOOK.dimmed;
   return `<div class="lib-area-piece" style="${place(left, top)};width:${px(slotWidth())};
@@ -113,6 +113,59 @@ const bondAsk = () =>
   `<div style="position:absolute;inset:0;background:${rgbaOf(greyTone('ink'), 0.6)};z-index:10"></div>
     <div style="position:absolute;inset:0;z-index:11;display:flex;align-items:center;justify-content:center">
     ${modalHtml(BOND_ASK)}</div>`;
+
+// ---------- step 1 options (#222, Jess 2026-12-09: show both) ----------
+// The team step, the ring on Pikachu's face. Option A: the four slots empty and dimmed, as the Move Trainer's empty
+// step 1 cards. Option B: the slots of the row under the cursor, dimmed, as a preview. Both: no card (empty space
+// until a move is picked, Jess 2026-12-09) and no Back (the team step is the first step).
+const BOND_EMPTY_SLOTS = BOND_SLOTS.map((slot) => ({ key: slot.key, moves: [] }));
+const BOND_PREVIEW_SLOTS = BOND_SLOTS.map((slot) => ({ key: slot.key, moves: slot.moves }));
+function bondStepOnePopup(stageId, slots) {
+  const width = runShopWidth(),
+    inset = RUN_SHOP.inset,
+    header = RUN_SHOP.header,
+    left = (width - bondRowWidth()) / 2,
+    rowTeam = (index) => ({ chosen: index === 0, brightness: BOND_LOOK[index === 5 ? 'disabled' : 'lit'] });
+  return cleanBox(
+    0,
+    0,
+    width,
+    bondHeight(),
+    `${shopText(BOND_TEXT.title, 24, SHOP_COLOURS.text, place(inset, header.titleTop))}
+    ${shopText(BOND_TEXT.line, SHOP.text.line, SHOP_COLOURS.name, place(inset, header.lineTop))}
+    ${divider(inset, inset, header.dividerTop)}
+    ${runShopTeam(RUN_SHOP.contentTop, rowTeam)}
+    ${slots
+      .map((slot, index) =>
+        bondSlot(slot, `bond-${stageId}-${index}`, left + index * (slotWidth() + AREA.slots.columnGap), bondSlotsTop())
+      )
+      .join('')}`
+  );
+}
+function bondStepOneSection() {
+  const width = runShopWidth(),
+    height = bondHeight();
+  return `<section class="lib-story" data-draft="run.hud.bondSelection">
+    <h3>${nameButton('run.hud.bondSelection')} ${draftTag('step 1 options (a board copy)')}</h3>
+    <h4>A: the slots empty and dimmed (the Move Trainer's empty step 1 cards)</h4>
+    <div class="lib-area-scroll">${runShopStage(
+      'run.hud.bondSelection:step-one-empty',
+      width,
+      height,
+      bondStepOnePopup('one-empty', BOND_EMPTY_SLOTS)
+    )}</div>
+    <h4>B: the slots of the row under the cursor (Pikachu), dimmed, as a preview</h4>
+    <div class="lib-area-scroll">${runShopStage(
+      'run.hud.bondSelection:step-one-preview',
+      width,
+      height,
+      bondStepOnePopup('one-preview', BOND_PREVIEW_SLOTS)
+    )}</div>
+    <dl class="lib-facts">
+      ${bondFact('Both', 'The ring on the face of the row under the cursor. Gyarados (bottom right) cannot bond: darker, and the ring skips it. No card and no Back on this step')}
+      ${bondFact('B', 'The slots follow the cursor or the mouse: a move to another row shows that row’s slots')}
+    </dl></section>`;
+}
 
 // ---------- the page ----------
 const bondFact = (title, body) => `<dt>${title}</dt><dd>${body}</dd>`;
@@ -180,6 +233,9 @@ const BOND_NOTE = 'APPROVED (Jess 2026-11-21): decision 2026-11-21-155-run-hud-b
 const bondSelectionPage = (tab) =>
   tabbedPage(
     'run.hud.bondSelection',
-    [{ id: 'unified', title: 'Rough draft', note: BOND_NOTE, draw: bondSelectionSection }],
+    [
+      { id: 'unified', title: 'Rough draft', note: BOND_NOTE, draw: bondSelectionSection },
+      { id: 'step-one', title: 'Step 1: A or B', draw: bondStepOneSection },
+    ],
     tab
   );

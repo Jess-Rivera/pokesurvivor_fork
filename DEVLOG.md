@@ -549,3 +549,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - `TypeWell` now insets the glyph by the share of the HUD slot (2 of 32 px each side). The fix also covers the forget popup and the level-up Type cards (commit 401d4cf6).
 - `move-trainer-look` checks the glyph size and center. Jess approved the new `move-trainer-look` and `forget-move-look` images. `tr-shop-look` failed one time in the group run (the shimmer) and passed alone.
 - Jess: #222 is next, before the main merge, because it is the last old screen in a run. #222 opens with one decision: the board design (one popup and a confirm) or a reskin of the two steps.
+
+## 2026-12-09 (Claude Code, home), #222 opening
+- Drift fix: TODO.md and STATE.md no longer name the closed #239 to #244 and #258 (commit 0167f379).
+- Jess picked the board design for #222, in the Move Trainer's two steps. The rulings are in decision 2026-12-09-222-bond-pick-slice-opening.
+- Another row changes the Pokemon, and nothing is final until Bond. Back goes one step at a time. Step 1 shows empty dimmed slots and no card.
+- Jess removed the rule that a bond must be spent at once. A bond can wait. The way back (pause menu button, HUD key, or both) is open.
+- The refusal reasons and their text get a rework in #222 (open).
+- Board: `tools/library/bond-draft.js` has a new tab "Step 1: A or B". Jess picked A.

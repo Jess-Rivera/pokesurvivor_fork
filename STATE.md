@@ -1,14 +1,17 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-09, session start (Claude Code, home). Branch: feature/222-bond-pick-library.
+Last updated: 2026-12-09, session end (Claude Code, home). Branch: feature/222-bond-pick-library.
 
 ## START HERE
 Jess's order: #222 (the bond pick screen), then the merge of `feature/126-ui-work-2` into main, then #257 on the
-next parent branch.
-1. Open #222 with Jess: the goal, the done-condition and the test, written first. One decision: the board design
-   (`tools/library/bond-draft.js`: one popup, the team rows, a "Bond move?" confirm) or a reskin of the two steps.
-2. #259 (the pause roster keeps the old team) waits in Triage. It has no parent issue.
+next parent branch. The #222 opening is half done (decision 2026-12-09-222-bond-pick-slice-opening).
+1. Ask Jess the two open items. The way back to a held bond: a pause menu button, a HUD key, or both. The refusal
+   reasons: how many, and the text of each.
+2. Write the goal, the done-condition and the test into the #222 issue body. The test is a new smoke in
+   `tools/smokes/bond/`. It also covers the "Later" exit and the way back.
+3. Then the prose plan in `docs/AI Outputs/Issue-222/`. The board tab "Step 1: A or B" shows the step 1 slots.
+4. #259 (the pause roster keeps the old team) waits in Triage. It has no parent issue.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 

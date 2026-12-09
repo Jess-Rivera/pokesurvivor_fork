@@ -15,7 +15,8 @@ The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
-   - #222 (next, STATE.md START HERE) the bond pick screen, on `feature/222-bond-pick-library`.
+   - #222 (next, STATE.md START HERE) the bond pick screen, on `feature/222-bond-pick-library`. Two open items
+     first: the way back to a held bond, and the refusal reasons.
    - After the merge, on a new parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
      (decision 2026-12-08-244-camera-test-layer-line).
    - Then, on that branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
