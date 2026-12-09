@@ -12,11 +12,6 @@
 .level-up-picture {
   position: relative;
 }
-/* a Type card's glyph fills its well, as the run shops' type wells */
-.level-up-picture .well img:not(.level-up-icon) {
-  width: 100%;
-  height: 100%;
-}
 /* every icon on this screen scales smoothly (Jess 2026-12-08): the stage scales it to an odd size, where pixelated
    drops whole rows; this undoes the library's pixelated canvas rule for the Vitamin sprites (panel.css) here only */
 .level-up-picture canvas {
