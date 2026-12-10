@@ -10,13 +10,12 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-09)
-The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order for this parent branch:
-0. Next slices, in order, then merge feature/126-ui-work-2 into main (#126 stays open):
+The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
+0. #130 maps first, on explore/130-test-maps (STATE.md START HERE). feature/126-ui-work-2 is in main. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
-   - #222 is closed, so the merge into main is next (STATE.md START HERE).
-   - After the merge, on a new parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
+   - On a new UI parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
      (decision 2026-12-08-244-camera-test-layer-line).
    - Then, on that branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
      #234, #230, #221 (umbrella #105), #179, #180

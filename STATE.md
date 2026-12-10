@@ -1,19 +1,21 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-09, #222 closed (Claude Code, home). Branch: feature/222-bond-pick-library.
+Last updated: 2026-12-09, map design talk for #130 (Claude Code, home). Branch: explore/130-test-maps.
 
 ## START HERE
-Jess's order: the merge of `feature/126-ui-work-2` into main, then #257 on the next parent branch.
-1. #222 (the bond screen) is built, committed and closed. Jess merges its branch into `feature/126-ui-work-2`.
-2. #260 (ready): the keys go to the wrong items in the two-step menus. #222 corrected the bond screen only.
-3. #259 (the pause roster keeps the old team) waits in Triage. It has no parent issue.
+Jess merged `feature/126-ui-work-2` into main. Jess wants game function before UI, and maps are the work now (#130).
+1. Read `docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md`. It holds the full talk.
+2. Jess thinks about the heightmap (`tools/gen_heightmap.py`) first. Start with the Open list of that file.
+3. This is the plan and talk phase. Do not write code or make a map until Jess asks.
+- #257 and the other UI slices wait. #260 and #259 (two menu bugs) are still open.
+- Jess found the gym work (#111) too large for now.
 - The board page `tools/library/levelup-mockups.js` still shows "Works on:" and "Team-wide". It is a board copy.
 - `tools/library/team-detail-draft.js` is not prettier-clean (from before the pause menu rebuild).
 
 ## Owed by Jess
 - The folder audit: pick findings 1 to 6, 8 and 11, and a rule for names.
-- `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1).
+- `git rm -r --cached tools/out` untracks the 80 MB `tools/out/` folder (audit item 1). Wait for the #130 heightmap decision.
 
 ## Watch
 - `run-review/run-review-look` and `move-shop/tr-shop-look` (the portrait shimmer) can fail in a group run and pass alone.

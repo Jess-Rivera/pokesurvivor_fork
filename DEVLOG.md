@@ -564,3 +564,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-05
 - Feel test: the arrows and the A and D keys now work in the bond screen, the pause roster and each `G.UI.ask` popup. The other two-step menus are #260.
 - New options: `nextItem` of the menu cursor, and `opensOnCancel` of `G.UI.ask`. Co-op is #261 (deferred).
 - Checks: 349 of 349 smokes passed, and check.js passed. Six of the smokes are new, in `tools/smokes/bond/`.
+
+## 2026-12-09 (Claude Code, home), map design talk (#130)
+- Before the merge: check.js passed, 349 of 349 smokes passed, and the built index.html got to the starter choice with no errors. Jess merged `feature/126-ui-work-2` into main.
+- Jess moved from UI to game function, then to maps. The branch is `explore/130-test-maps`. No code changed.
+- New direction: less horde survivor, more Diablo in the maps, with gym duels and Path of Exile style legendaries. Details: `docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md`.
+- Jess ruled on separate rooms with camera pans, a static Room 1, Pokemon as keys, and no arrow to the gym. The art is Grass Land 2.0.
+- Stopped at: Jess thinks about the heightmap work in `tools/out`.
