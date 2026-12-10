@@ -1,6 +1,6 @@
 # 130: Game direction and maps
 
-Design talk between Jess and Claude Code on 2026-12-09. This file is a record of ideas. It is not a spec, and it changes no rule.
+Design talks between Jess and the AI agents: talk 1 on 2026-12-09 (Claude Code) and talk 2 on 2026-12-10 (Amazon Quick). This file is a record of ideas. It is not a spec, and it changes no rule.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -255,11 +255,199 @@ Source: Boris the Brave, "Dungeon Generation in Unexplored" (https://www.boristh
 
 A hard lock stops the player. A soft lock only helps.
 
+## Talk 2: height, stairs and the room graph (2026-12-10)
+
+Design talk between Jess and the PokeSurvivor agent in Amazon Quick. The labels **Jess** and **Idea** have the same meaning as above. Jess made no final call in this talk. Each Jess item is the current direction, and it can change.
+
+### Height (Jess)
+
+- Height is real gameplay. Each level of land is a gameplay level, not only art.
+- High ground gives an advantage. Jess did not select the type of advantage.
+- Enemies obey the same stair rule as the player.
+- Jess wants each item in this list:
+  - Discrete levels
+  - One-way ledges
+  - High ground and line of sight
+  - Bridges
+  - A continuous height (z) for jump arcs, shadows and lob shots
+
+Ideas:
+
+| Idea | Note |
+|---|---|
+| Discrete levels | Each tile and each entity has a level number. Collision checks one level only. A stair tile changes the level. Zelda: A Link to the Past and the GBA Pokemon games use this pattern. |
+| About 3 levels in one room | The Level Design Book advises 3 floor planes or fewer in one area of a map. |
+| Enemy mobility at ledges | Hades gave each Asphodel enemy its own way to cross the lava, in place of more bridges. A Pokemon can hop down a ledge or burrow. |
+| Types of advantage | Cover, range, damage or sight. A design can use more than one. |
+
+### Facts about the art pack (Jess)
+
+- The ERW pack has stairs, ramps and bridges in all four directions.
+- The raw pack has no shading. The shading in the mockup of the artist is only a demonstration.
+- The art uses an oblique 3/4 view. In the mockup, a south cliff face is about 3 tiles tall (the agent measured 90 to 95 px). A north edge is about 1 tile. Thus a south stair is long, and a north stair is short.
+
+### Stair speed (Jess)
+
+- Climb time is a tuning value. The default is 1.0x. At 1.0x, a stair tile is the same as a floor tile.
+- At 1.0x, a climb from the south takes about 3 tiles of walk, and a climb from the north takes about 1 tile.
+
+The talk compared these systems (Idea):
+
+| System | Example game | Climb time north and south |
+|---|---|---|
+| Stairs are floor | Pokemon Emerald | Different (3 to 1) |
+| Flat stair slowdown | FireRed and LeafGreen, A Link to the Past | Different, and the gap gets larger |
+| Speed for each stair type | None found | Same |
+| Logic grid apart from the art grid | None found | Same |
+| Constant-time hop | GBA Pokemon ledges, CrossCode | Same |
+| Symmetric stair art | None found | Same |
+
+The 1.0x default is the first row. A value below 1.0x gives the second row.
+
+### Renderer and light (no direction yet)
+
+- Jess wants dynamic lights at a low cost. Jess did not select a renderer.
+- The options are Canvas 2D (the current renderer), Pixi and three.js.
+- Idea: a light layer gives dynamic light in each of the three options. The game draws the world. Then it draws the lights into a second texture, and multiplies that texture over the world.
+
+### Map generation: the room graph (Jess)
+
+- The heightmap generator (`tools/gen_heightmap.py`) is on hold for now.
+- A map is a graph of nodes. A room has no location, and it does not fit a layout. The Tardis rule of talk 1 stays.
+- Jess leans to constraint satisfaction (CSP). A solver finds a map that obeys the rules in the next table.
+- The solver finds the optimal path. The generator does not put down a set chain first.
+- Jess also suggested a second WFC pass inside each room. The talk did not continue on that topic.
+
+| ID | Rule (Jess) |
+|---|---|
+| G1 | Each gym map has one Start node and one Gym Leader node. |
+| G2 | The Start node has 1 link. The Gym Leader node has 1 link. |
+| G3 | N is the length of the optimal path when the player has the path key. Each gym has a constant N. The generator does not roll N. |
+| G4 | N increases by the same amount in each loop. The step is a tuning value. The first value is 1.5x, thus each loop adds 0.5 of the loop 1 value. |
+| G5 | The optimal path has at least one lock. A lock is on a link, not on a room. |
+| G6 | Each link on the optimal path between the first link and the last link has a bypass loop. Thus each of those links can hold the lock. |
+| G7 | A route to the gym is always open when the player has no key. That route is longer than N. The lock location changes from map to map, thus the cost of the detour changes too. |
+| G8 | A route shorter than N is rare. A key always opens that route. |
+| G9 | A key that goes around the path lock is a high difficulty key. A key that the player uses in addition to the path key can be a lower difficulty key. |
+| G10 | Off the optimal path, there is one type of branch: a wrong turn. A wrong turn has a variable length. A map has short and long wrong turns. |
+| G11 | Most wrong turns longer than 2 rooms loop back to a room near the optimal path. Some loop back onto the path. |
+| G12 | Jess permits links between regions. G8 applies to them. |
+| G13 | The target is about 2.6 to 2.7 links for each room. A small map (N = 7 or 8) can have fewer. |
+| G14 | A loop has 12 maps: 8 gyms, then the Elite Four. The Elite Four is one large map that holds all four members as bosses. The player can fight them in any order. |
+
+Jess put the Elite Four aside as a special case for the generator.
+
+Example for G4 (Brock, loop 1 N = 7):
+
+| Loop | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| N | 7 | 10.5 | 14 | 17.5 | 21 |
+
+Ideas for the solver:
+
+| Idea | Note |
+|---|---|
+| Loop count | Loops = links minus rooms plus 1. A tree has 0 loops. |
+| Lock check (G5, G7) | Remove the locked link. The Gym Leader node stays reachable. A link that has no loop around it can never hold a lock. |
+| Shortcut check (G8) | Remove each shortcut link. Then no room on the optimal path is nearer to the gym than its distance along the path. |
+| Key tier check (G9) | Remove the link of the path lock. If a route through a shortcut still gets to the gym, the shortcut key is high difficulty. |
+| Room count as an output | Rooms = N plus the detour plus the wrong turns. Then no roll can be too small. |
+| Wrong turn controls | The number of forks on the path, the length of each wrong turn, and the room where it ends. |
+
+### Room count (open)
+
+The extra rooms are not only side content. They make the maze race to the gym (Jess). Jess tried two ideas:
+
+1. Each gym has its own range. Each range is a bit larger than the range before it, and the ranges overlap. Loop 2 gym 1 has about the size of loop 1 gym 8 or 9.
+2. Each loop has one range, and the gym number weights the roll from low to high.
+
+Idea 2 has a problem. A late gym can roll near the bottom of the range. That roll can be smaller than N plus the detour of that gym, and then the solver cannot make the map. Jess stopped at that point.
+
+### Example sketch (Jess)
+
+Jess drew this graph. The agent assumes that room 0 is the Start node and room 7 is the Gym Leader node. Thick lines show the optimal path. The dotted line shows the lock in the example of Jess.
+
+```mermaid
+graph TD
+  n0((0 Start)) === n1((1))
+  n1 === n2((2))
+  n2 === n3((3))
+  n3 -. lock .- n4((4))
+  n4 === n5((5))
+  n5 === n6((6))
+  n6 === n7((7 Gym))
+  n1 --- n9((9))
+  n9 --- n10((10))
+  n10 --- n2
+  n10 --- n18((18))
+  n18 --- n19((19))
+  n19 --- n24((24))
+  n24 --- n32((32))
+  n1 --- n8((8))
+  n8 --- n25((25))
+  n25 --- n29((29))
+  n29 --- n33((33))
+  n33 --- n8
+  n8 --- n30((30))
+  n30 --- n31((31))
+  n31 --- n3
+  n33 --- n28((28))
+  n28 --- n12((12))
+  n31 --- n12
+  n12 --- n26((26))
+  n26 --- n11((11))
+  n11 --- n3
+  n3 --- n17((17))
+  n17 --- n20((20))
+  n20 --- n21((21))
+  n21 --- n23((23))
+  n23 --- n4
+  n23 --- n35((35))
+  n4 --- n14((14))
+  n14 --- n15((15))
+  n15 --- n13((13))
+  n13 --- n6
+  n5 --- n22((22))
+  n22 --- n6
+```
+
+The sketch has 33 rooms and 40 links, thus 8 loops and about 2.4 links for each room. N is 8, and no route is shorter. The example of Jess puts the lock on the link 3 to 4. Then the route that has no key is 0, 1, 2, 3, 17, 20, 21, 23, 4, 5, 6, 7 (12 rooms, 1.5x N).
+
+Each other link that can hold the lock:
+
+| Locked link | Detour | Extra rooms |
+|---|---|---|
+| 1 to 2 | 1, 9, 10, 2 | 2 |
+| 2 to 3 | 1, 8, 30, 31, 3 | 2 |
+| 3 to 4 | 3, 17, 20, 21, 23, 4 | 4 |
+| 4 to 5 | 4, 14, 15, 13, 6 | 2 |
+| 5 to 6 | 5, 22, 6 | 1 |
+
+Jess kept G1 and G2 from the sketch. The other patterns of the sketch are accidents of the drawing.
+
+### Sources (talk 2)
+
+| Source | Fact |
+|---|---|
+| The Level Design Book, "Verticality" (https://book.leveldesignbook.com/process/layout/flow/verticality) | Most maps use 3 floor planes or fewer in one area. |
+| Kotaku, "Hades' Level Design Is Less Random Than It Seems" (https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545) | Supergiant gave each Asphodel enemy its own way to cross the lava. |
+| PoE Wiki, "Projectile" (https://www.poewiki.net/wiki/Projectile) | Airborne projectiles go up and down cliffs. Ground projectiles stop at the terrain. |
+| ALttP Speedrunning Wiki, "Stair Drag" (https://alttp-wiki.net/index.php/Stair_Drag) | Link walks at 1.5 px for each frame, and at about 0.69 px on stairs. |
+| CrossCode, "Why do we use auto jump" (https://www.moddb.com/games/crosscode/news/crossquestion-why-do-we-use-auto-jump-in-crosscode) | A small number of height layers that do not change keeps the fight mostly 2D, because the player can read it. |
+| PokeCommunity, sideways stairs for pokeemerald (https://www.pokecommunity.com/showthread.php?p=10175673) | FireRed and LeafGreen make the player slower on stairs. |
+
 ## Open
 
-- [Open] What does the heightmap do? Jess will think about this first.
-- [Open] Which method makes the room plan, and does the project need WFC?
+- [Open] What does the heightmap do? Talk 2 put the heightmap generator on hold.
+- [Open] Which method makes the room plan, and does the project need WFC? In talk 2, Jess leans to a CSP node graph. Jess also suggested WFC inside each room.
 - [Open] What was "Fact 2" about map generation? Jess forgot it. It was not about the last room.
 - [Open] Does the time penalty reset after each gym, or does it last for the full run?
 - [Open] What makes the maze walls: trees, cliffs, or the two together?
-- [Open] Does the new direction change the order "PixiJS (#256) before tilesets (#8)"?
+- [Open] Does the new direction change the order "PixiJS (#256) before tilesets (#8)"? Talk 2 adds three.js as an option.
+- [Open] How does the room count of a map come from the loop and the gym? (See "Room count (open)".)
+- [Open] What does high ground give: cover, range, damage or sight? Does the advantage apply to the player only, to enemies too, or also in gym duels?
+- [Open] Do flyers, ghosts and bosses obey the stair rule, or do they ignore the terrain as they do now?
+- [Open] Which renderer, and which light features?
+- [Open] How many difficulty tiers do keys have?
+- [Open] How does the generator round N (G4)?
+- [Open] How far from the optimal path is "near" for a wrong turn (G11)?
