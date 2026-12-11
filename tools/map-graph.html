@@ -1,0 +1,357 @@
+<!doctype html>
+<!-- Map Graph Lab (#130, dev tool, never ships). Draws one room graph from tools/map-graph.js: the optimal path green,
+     every other room and link grey (Jess 2026-12-11). Open it from the repo (double-click). Regenerate rolls a new seed;
+     a change to any box rebuilds the map with the seed in the Seed box. Colours: js/ui/lib/tokens/tokens.js.
+     Layout (Jess 2026-12-11, readable over zero crossings): the optimal path is one straight line, and each branch is
+     an arc above or below it. Two arcs on one side cross only when their spans interleave, so a branch goes on the side
+     where it interleaves fewer arcs (below on a tie). An arc that encloses another is drawn one level further out.
+     A branch that leaves or rejoins a branch arc it is not enclosed by goes outside that arc too. A branch whose two
+     ends are under one path step apart (a dead end, a loop back to its own room) is a petal: its rooms sit in a short
+     row at its level. Then each arc in turn is flipped to the other side, and a flip stays when it lowers the
+     readability cost (link crossings, links drawn through a room they do not touch, rooms that overlap). Cytoscape
+     (tools/vendor/cytoscape.min.js) only draws the positions. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Graph Lab</title>
+<style>
+  :root { color-scheme: dark; --bg: #121218; --card: #1b1b23; --surface: #23232d; --text: #ececf1; --dim: #9a9aa6; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; }
+  header { padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--surface); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; }
+  header label { color: var(--dim); font-size: 12px; display: inline-flex; gap: 4px; align-items: center; }
+  header input { width: 64px; background: var(--surface); color: var(--text); border: 1px solid #33333f; border-radius: 4px; padding: 3px 5px; }
+  header input#seed { width: 110px; }
+  button { background: var(--surface); color: var(--text); border: 1px solid #33333f; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+  button:hover { border-color: var(--color-green-base); }
+  #stats { padding: 6px 16px; color: var(--dim); border-bottom: 1px solid var(--surface); }
+  #stats b { color: var(--text); font-weight: 600; }
+  .legend { display: inline-flex; gap: 12px; margin-left: auto; color: var(--dim); font-size: 12px; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  #graph { flex: 1; min-height: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Map Graph Lab</h1>
+  <label>N <input id="optimalPathLength" type="number" min="2" max="40" step="1"></label>
+  <label>Seed <input id="seed" type="number" min="0" step="1"></label>
+  <label>Branches <input id="branchCount" type="number" min="0" max="60" step="1"></label>
+  <label>Rejoin chance <input id="rejoinChance" type="number" min="0" max="1" step="0.05"></label>
+  <label>Length cap <input id="branchLengthCap" type="number" min="1" max="20" step="1"></label>
+  <button id="regenerate">Regenerate</button>
+  <span class="legend">
+    <span><span class="swatch" style="background: var(--color-green-base)"></span>Optimal path</span>
+    <span><span class="swatch" style="background: var(--color-attack-status-base)"></span>Branch</span>
+  </span>
+</header>
+<div id="stats"></div>
+<div id="graph"></div>
+<script src="vendor/cytoscape.min.js"></script>
+<script src="../js/ui/lib/tokens/tokens.js"></script>
+<script src="map-graph.js"></script>
+<script>
+  'use strict';
+  const OPTIMAL_COLOUR = G.Tokens.color('color.green.base');
+  const BRANCH_COLOUR = G.Tokens.color('color.attack.status.base');
+  const TEXT_COLOUR = '#ececf1';
+  const LAYOUT = Object.freeze({
+    minPathStep: 90, // px between optimal path rooms; wider when an arc needs the space for its rooms
+    roomStep: 45, // px between rooms along an arc or a petal
+    levelSpacing: 60, // px from one arc level to the next, out from the optimal path
+    minArcSpan: 1, // optimal path steps; a branch whose ends are closer than this is drawn as a petal
+    padding: 40,
+    roomRadius: 13, // px; Start and Gym use endRoomRadius (STYLE draws both)
+    endRoomRadius: 22,
+    // The readability cost of a drawing (lower reads better). The side flips keep a flip only when it lowers this.
+    crossingCost: 1,
+    throughRoomCost: 3, // a link drawn over a room it does not touch reads as a false connection
+    overlapCost: 5,
+    roomGap: 4, // px of clear space a room keeps from another room or a passing link
+  });
+  const ABOVE = -1; // screen y grows down
+  const BELOW = 1;
+  // Each box: its MapGraph setting, its limits, and whether it takes whole numbers only.
+  const SETTINGS = [
+    { id: 'optimalPathLength', min: 2, max: 40, whole: true },
+    { id: 'branchCount', min: 0, max: 60, whole: true },
+    { id: 'rejoinChance', min: 0, max: 1, whole: false },
+    { id: 'branchLengthCap', min: 1, max: 20, whole: true },
+  ];
+  const roomSize = 2 * LAYOUT.roomRadius;
+  const endRoomSize = 2 * LAYOUT.endRoomRadius;
+  const STYLE = [
+    { selector: 'node', style: { 'background-color': 'data(colour)', label: 'data(label)', color: TEXT_COLOUR,
+      'font-size': 11, 'text-valign': 'center', 'text-halign': 'center', width: roomSize, height: roomSize } },
+    { selector: 'node.start, node.gym',
+      style: { width: endRoomSize, height: endRoomSize, 'font-size': 12, 'font-weight': 'bold' } },
+    { selector: 'edge', style: { 'line-color': 'data(colour)', width: 2, 'curve-style': 'bezier' } },
+    { selector: 'edge.optimal', style: { width: 4 } },
+  ];
+  const seedBox = document.getElementById('seed');
+  const container = document.getElementById('graph');
+  const randomSeed = () => Math.floor(Math.random() * 2147483647);
+  let view = null;
+
+  function readSetting(setting) {
+    const box = document.getElementById(setting.id);
+    const parsed = Number(box.value);
+    const fallback = Number.isFinite(parsed) ? parsed : MapGraph.TUNE[setting.id];
+    const value = Math.min(setting.max, Math.max(setting.min, setting.whole ? Math.round(fallback) : fallback));
+    box.value = value;
+    return value;
+  }
+
+  // ---------- layout: the optimal path on one line, each branch an arc above or below it ----------
+  /** True when an arc's span and [lo, hi] interleave: drawn on one side, the two must cross. */
+  const interleaves = (arc, lo, hi) =>
+    (arc.lo < lo && lo < arc.hi && arc.hi < hi) || (lo < arc.lo && arc.lo < hi && hi < arc.hi);
+  const encloses = (outer, inner) => inner.lo >= outer.lo && inner.hi <= outer.hi;
+
+  /** The side where [lo, hi] interleaves fewer of the arcs placed so far; below on a tie. */
+  function chooseSide(arcs, lo, hi) {
+    const clashes = (side) => arcs.filter((arc) => arc.side === side && interleaves(arc, lo, hi)).length;
+    return clashes(BELOW) <= clashes(ABOVE) ? BELOW : ABOVE;
+  }
+
+  /** Where one branch room sits: x in optimal path steps, offset in px (petals only), and its arc. */
+  function roomPlace(arc, fromX, toX, index) {
+    const count = arc.rooms.length;
+    if (arc.petal) {
+      return { x: (fromX + toX) / 2, offset: (index - (count - 1) / 2) * LAYOUT.roomStep, side: arc.side, arc };
+    }
+    return { x: fromX + ((toX - fromX) * (index + 1)) / (count + 1), offset: 0, side: arc.side, arc };
+  }
+
+  /** One arc per branch, in the order the branches grew, so a branch's two ends are placed before it. An optimal path
+   *  room's x is its step on the path; a branch room's x lies between its arc's ends. An arc's side is forcedSides[its
+   *  order] when set, else the side of a branch room it leaves or rejoins, else chooseSide. parents: the branch arcs
+   *  it leaves or rejoins. Returns { arcs, place }, place indexed by room id. */
+  function buildArcs(graph, forcedSides) {
+    const place = [];
+    for (const room of graph.rooms) if (room.optimal) place[room.id] = { x: room.id, offset: 0, side: 0, arc: null };
+    const arcs = [];
+    graph.branches.forEach((branch, order) => {
+      const from = place[branch.origin];
+      const endsInItself = branch.target === null || branch.rooms.includes(branch.target);
+      const to = endsInItself ? from : place[branch.target];
+      const lo = Math.min(from.x, to.x);
+      const hi = Math.max(from.x, to.x);
+      const side = forcedSides[order] || from.side || to.side || chooseSide(arcs, lo, hi);
+      const parents = [from.arc, to.arc].filter((parent) => parent !== null);
+      const arc = { lo, hi, side, petal: hi - lo < LAYOUT.minArcSpan, rooms: branch.rooms, order, depth: 1, parents };
+      arcs.push(arc);
+      branch.rooms.forEach((roomId, index) => (place[roomId] = roomPlace(arc, from.x, to.x, index)));
+    });
+    return { arcs, place };
+  }
+
+  /** The deepest arc this one must go outside: each arc it encloses on its side (of two with one span, the later goes
+   *  outside), and each parent arc that does not enclose it. */
+  function depthNeeded(arcs, arc) {
+    const inner = arcs.filter(
+      (other) =>
+        other !== arc &&
+        other.side === arc.side &&
+        encloses(arc, other) &&
+        (!encloses(other, arc) || other.order < arc.order)
+    );
+    const outerParents = arc.parents.filter((parent) => !encloses(parent, arc));
+    return 1 + Math.max(0, ...inner.map((other) => other.depth), ...outerParents.map((parent) => parent.depth));
+  }
+
+  /** An arc's depth (its level out from the path), repeated until no depth changes. A cycle of needs stops after
+   *  arcs.length passes. */
+  function assignDepths(arcs) {
+    for (let pass = 0; pass < arcs.length; pass++) {
+      let changed = false;
+      for (const arc of arcs) {
+        const depth = depthNeeded(arcs, arc);
+        if (depth !== arc.depth) changed = true;
+        arc.depth = depth;
+      }
+      if (!changed) return;
+    }
+  }
+
+  /** Px per optimal path step: wide enough that each arc's rooms sit at least LAYOUT.roomStep apart. */
+  function pathStep(arcs) {
+    const needs = arcs
+      .filter((arc) => !arc.petal)
+      .map((arc) => (LAYOUT.roomStep * (arc.rooms.length + 1)) / (arc.hi - arc.lo));
+    return Math.max(LAYOUT.minPathStep, ...needs);
+  }
+
+  /** The drawing for one set of forced sides: { arcs, position }, position in px indexed by room id. */
+  function drawingFor(graph, forcedSides) {
+    const { arcs, place } = buildArcs(graph, forcedSides);
+    assignDepths(arcs);
+    const stepPx = pathStep(arcs);
+    const position = place.map((spot) => ({
+      x: spot.x * stepPx + spot.offset,
+      y: spot.arc ? spot.side * spot.arc.depth * LAYOUT.levelSpacing : 0,
+    }));
+    return { arcs, position };
+  }
+
+  // ---------- readability cost ----------
+  /** -1, 0 or 1: which side of the line p to q the point r is on. */
+  const sideOfLine = (p, q, r) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  const sharesRoom = (a, b) => a.from === b.from || a.from === b.to || a.to === b.from || a.to === b.to;
+
+  /** True when two links cross. Links that share a room meet there and do not count. */
+  function linksCross(a, b) {
+    if (sharesRoom(a, b)) return false;
+    return (
+      sideOfLine(a.from, a.to, b.from) * sideOfLine(a.from, a.to, b.to) < 0 &&
+      sideOfLine(b.from, b.to, a.from) * sideOfLine(b.from, b.to, a.to) < 0
+    );
+  }
+
+  /** The distance from a room's centre to the nearest point of a link. */
+  function distanceToLink(room, link) {
+    const dx = link.to.x - link.from.x;
+    const dy = link.to.y - link.from.y;
+    const lengthSquared = dx * dx + dy * dy;
+    const along =
+      lengthSquared === 0
+        ? 0
+        : Math.max(0, Math.min(1, ((room.x - link.from.x) * dx + (room.y - link.from.y) * dy) / lengthSquared));
+    return Math.hypot(room.x - (link.from.x + along * dx), room.y - (link.from.y + along * dy));
+  }
+
+  function countCrossings(links) {
+    let count = 0;
+    for (let first = 0; first < links.length; first++) {
+      for (let second = first + 1; second < links.length; second++) {
+        if (linksCross(links[first], links[second])) count++;
+      }
+    }
+    return count;
+  }
+
+  function countLinksThroughRooms(rooms, links) {
+    let count = 0;
+    for (const link of links) {
+      for (const room of rooms) {
+        const endpoint = room === link.from || room === link.to;
+        if (!endpoint && distanceToLink(room, link) < room.radius + LAYOUT.roomGap) count++;
+      }
+    }
+    return count;
+  }
+
+  function countOverlaps(rooms) {
+    let count = 0;
+    for (let first = 0; first < rooms.length; first++) {
+      for (let second = first + 1; second < rooms.length; second++) {
+        const a = rooms[first];
+        const b = rooms[second];
+        if (Math.hypot(a.x - b.x, a.y - b.y) < a.radius + b.radius + LAYOUT.roomGap) count++;
+      }
+    }
+    return count;
+  }
+
+  /** A drawing's readability cost: lower reads better. */
+  function readabilityCost(graph, position) {
+    const rooms = graph.rooms.map((room) => ({
+      ...position[room.id],
+      radius: room.kind === 'room' ? LAYOUT.roomRadius : LAYOUT.endRoomRadius,
+    }));
+    const links = graph.links.map((link) => ({ from: rooms[link.from], to: rooms[link.to] }));
+    return (
+      countCrossings(links) * LAYOUT.crossingCost +
+      countLinksThroughRooms(rooms, links) * LAYOUT.throughRoomCost +
+      countOverlaps(rooms) * LAYOUT.overlapCost
+    );
+  }
+
+  /** A px position per room, indexed by room id. It starts from the chosen sides, then flips one arc at a time to the
+   *  other side and keeps each flip that lowers the readability cost, until no flip helps. */
+  function layoutPositions(graph) {
+    const first = drawingFor(graph, []);
+    const forcedSides = first.arcs.map((arc) => arc.side);
+    let best = { position: first.position, cost: readabilityCost(graph, first.position) };
+    for (let improved = true; improved; ) {
+      improved = false;
+      for (let order = 0; order < forcedSides.length; order++) {
+        forcedSides[order] = -forcedSides[order];
+        const position = drawingFor(graph, forcedSides).position;
+        const cost = readabilityCost(graph, position);
+        if (cost < best.cost) {
+          best = { position, cost };
+          improved = true;
+        } else forcedSides[order] = -forcedSides[order];
+      }
+    }
+    return best.position;
+  }
+
+  // ---------- drawing ----------
+  function roomLabel(room) {
+    if (room.kind === 'start') return 'Start';
+    if (room.kind === 'gym') return 'Gym';
+    return String(room.id);
+  }
+
+  function elements(graph) {
+    const position = layoutPositions(graph);
+    const nodes = graph.rooms.map((room) => ({
+      data: { id: 'r' + room.id, label: roomLabel(room), colour: room.optimal ? OPTIMAL_COLOUR : BRANCH_COLOUR },
+      classes: room.kind,
+      position: position[room.id],
+    }));
+    const edges = graph.links.map((link, index) => ({
+      data: { id: 'l' + index, source: 'r' + link.from, target: 'r' + link.to,
+        colour: link.optimal ? OPTIMAL_COLOUR : BRANCH_COLOUR },
+      classes: link.optimal ? 'optimal' : 'branch',
+    }));
+    return nodes.concat(edges);
+  }
+
+  function showStats(stats) {
+    const parts = [
+      ['Rooms', stats.rooms],
+      ['Links', stats.links],
+      ['Loops', stats.loops],
+      ['Links per room', stats.linksPerRoom.toFixed(2)],
+      ['Shortest route', stats.shortestRouteNodes + ' nodes'],
+      ['Shortcut links', stats.shortcutLinks],
+      ['Branches', stats.branches + ' (' + stats.rejoins + ' rejoined, ' + stats.deadEnds + ' dead ends)'],
+    ];
+    document.getElementById('stats').innerHTML =
+      parts.map(([name, value]) => name + ' <b>' + value + '</b>').join(' &nbsp;|&nbsp; ');
+  }
+
+  function build() {
+    const options = {};
+    for (const setting of SETTINGS) options[setting.id] = readSetting(setting);
+    const seed = Math.max(0, Math.floor(Number(seedBox.value) || 0));
+    seedBox.value = seed;
+    const graph = MapGraph.generate(seed, options);
+    showStats(MapGraph.stats(graph));
+    if (view) view.destroy();
+    view = cytoscape({
+      container,
+      elements: elements(graph),
+      style: STYLE,
+      layout: { name: 'preset', fit: true, padding: LAYOUT.padding },
+      wheelSensitivity: 0.2,
+    });
+  }
+
+  for (const setting of SETTINGS) document.getElementById(setting.id).value = MapGraph.TUNE[setting.id];
+  seedBox.value = randomSeed();
+  for (const box of document.querySelectorAll('header input')) box.addEventListener('change', build);
+  document.getElementById('regenerate').addEventListener('click', () => {
+    seedBox.value = randomSeed();
+    build();
+  });
+  build();
+</script>
+</body>
+</html>
