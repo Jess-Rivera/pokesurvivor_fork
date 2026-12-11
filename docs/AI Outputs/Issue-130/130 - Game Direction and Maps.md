@@ -553,6 +553,142 @@ Facts from the hand layouts:
 | DMP and Tutte in JS | No crossings for each planar map. A large piece of code. |
 | A Python layout step (networkx) | A step in `tools/` writes the positions for the page. The step runs outside the browser. |
 
+### Readability and the minimap (Jess)
+
+- A straight optimal path is not a requirement. The page draws it straight, but other layouts are also correct.
+- At most 1 crossing is a goal for readability and planning. It is not a hard requirement.
+- Jess can add a minimap later. Thus the layout code can move into the game later.
+- A crossing is only a mark on the minimap and in the lab. A crossing adds no room and changes nothing in the world.
+- If a bridge room comes back later, a bridge room on the optimal path does not count toward N. It is a passage.
+- The current generator stays. A switch for each map, "Must have 0 crossings", is off by default. Jess wants the switch for maps where a bridge does not make sense.
+
+Earlier notes that the minimap affects:
+
+| Earlier note | Effect |
+|---|---|
+| Talk 1 Idea: no minimap shows the location of the gym | A minimap like a subway map shows rooms and links, not locations. Thus a minimap is possible. |
+| Talk 1 Jess: no arrow points to the gym | A minimap that shows unvisited rooms or the Gym breaks this rule. |
+
+Ideas:
+
+| Idea | Note |
+|---|---|
+| The minimap shows only visited rooms | The maze race stays. A full minimap changes the race into route planning. |
+| The layout runs one time on the full graph at map load | Rooms stay in place when the minimap shows them. |
+
+Options for the switch (Idea):
+
+| Option | How | Trade-off |
+|---|---|---|
+| A: Reroll | Test planarity, and use the next seed on a fail | The shapes stay as they are now. Big maps reroll often (table below). It needs a planarity test in JS (DMP). |
+| B: Filter rejoins | Before each rejoin, remove each target that breaks planarity | One pass. Fewer long loops. With the switch on, a seed gives a different map. It needs DMP for each target. |
+| C: Track faces | Keep one flat drawing, and permit a rejoin only to a room on the face of the branch | One pass, and the fastest. The drawer gets the flat drawing. It is the strictest option. |
+
+With the switch on, the lab also needs a flat drawer, because the arc layout drew the planar seed 1301368788 with 7 crossings.
+
+Maps that a drawing can show with 1 crossing or fewer (1,500 seeds for each row):
+
+| Settings | Planar | 1 crossing found | Neither |
+|---|---|---|---|
+| N 8, 6 branches, length cap 4 | 89% | 11% | 0% |
+| N 8, 8 branches, length cap 8 | 62% | 35% | 3% |
+| N 14, 12 branches, length cap 8 | 12% | 33% | 55% |
+
+The test for 1 crossing tries one flat drawing for each removed link. Thus it can miss a map that has a drawing with 1 crossing.
+
+### The chain generator does not scale (facts)
+
+400 seeds for each row, rejoin chance 0.6, length cap 4:
+
+| N | Branches | Rooms | Links per room | Planar | Shortest route |
+|---|---|---|---|---|---|
+| 8 | 6 | 18 | 2.55 | 88% | 7.0 nodes |
+| 14 | 10 | 30 | 2.58 | 34% | 8.4 nodes |
+| 21 | 16 | 47 | 2.62 | 0.5% | 9.0 nodes |
+| 30 | 22 | 66 | 2.62 | 0% | 9.7 nodes |
+| 30 | 30 | 79 | 2.72 | 0% | 9.2 nodes |
+
+A length cap of 8 gives almost the same results. At N 30, 30 branches and length cap 8 (300 seeds), all 80 branch links are shortcut links, and the shortest route is 9.1 nodes. Thus the green chain is not the optimal path, and G3 and G8 fail.
+
+- The cause: a rejoin selects its target from all rooms with equal chance. On a long chain, most targets are far down the path.
+- A far target makes a shortcut. Each branch that grows from that branch also gets the shortcut.
+- The same far rejoins make the map not planar.
+- Speed is not a problem. The generator, the planarity test and the arc layout stay fast at 80 rooms.
+
+Jess: the project backs out of this form of generation and looks for a better method. Only the inside of `generate` in `tools/map-graph.js` changes. The page, the seed, the controls, the stats line and the arc layout stay.
+
+Methods that keep the rules true at each step (Idea):
+
+| Method | How | Trade-off |
+|---|---|---|
+| A: Cyclic generation (Unexplored) | Start with one loop from Start to Gym. One side is the optimal path, and the other side is the route with no key. Then replace links and rooms with small patterns. | A set of rules to write and tune. In talk 1, Jess did not feel strongly about it. |
+| B: Graph grammar | Rewrite rules, for example "link to link plus bypass". Each rule is a table entry. | The most flexible method. It also has the most to design. |
+| C: Abstract grid | Rooms sit on a hidden grid for generation only. Links join only grid neighbors. | Always planar, and the minimap layout is free. The shapes look like a grid. |
+| D: Patch the chain generator | A bypass from path room i to path room j has a length of j minus i plus 1 or more. Rejoins stay in a window. | The smallest change. Planarity is not sure. |
+
+### Graph grammars
+
+Jess watched a video on Paul Merrell and a video on the Kiberon graph-grammar engine. Two lines of work use the name "graph grammar":
+
+| Work | Input | Output | Global rules (N, locks, shortest route) |
+|---|---|---|---|
+| Hand rules (Dormans, the game Unexplored) | Rewrite rules: a pattern to find, and a result to put in its place | Each graph that the rules permit | True when each rule keeps them true |
+| Merrell 2023, example-based (from his 2007 model synthesis paper, the source of WFC) | One example graph | New graphs, and each small area of a new graph matches a small area of the example | Not sure. Local match says nothing about the full map. |
+
+Source: Merrell, "Technical Companion to Example-Based Procedural Modeling Using Graph Grammars" (https://arxiv.org/abs/2309.00275).
+
+Idea: the hand layouts of Jess can be the examples for the method of Merrell. The agent did not read the paper closely, thus the fit to room graphs is not known.
+
+The G rules as rewrite rules (Idea):
+
+| Rule | Rewrite | What it keeps |
+|---|---|---|
+| G6 bypass | Link a to b gets a second route a, x, y, b | No route gets shorter. N and planarity stay. |
+| G10 wrong turn | Room a gets a chain a, x, y | The same |
+| G11 loop back | The end of a wrong turn links to a room near its start | Planar only when the target is on the same face. The project must define "near". |
+| G8 shortcut | Two path rooms get a direct link with a lock | Only this rule can make a route shorter than N |
+
+A rule matches a local pattern. Thus a rule cannot check "N is the shortest route". That rule stays true when no rule except the shortcut rule can make a route shorter.
+
+### The Kiberon graph-grammar engine (facts)
+
+Source: https://github.com/Kiberon-Labs/graph-grammar (npm package `graph-grammar` 1.1.0).
+
+| Item | Fact |
+|---|---|
+| Engine | A graph rewriting engine in TypeScript. A rule has a pattern to find and a result. VF2++ finds the matches. It has NACs (patterns that stop a rule), property expressions, and strategies (`random`, `priority`, `sequential`, `maximal`). |
+| Other parts | A visual React editor (live at https://gg.kiberonlabs.com), a Rust port, and a package for quest generation |
+| Dependency | `zod` only |
+| Format | ES modules only. The build keeps `zod` external. The game loads classic `<script>` files, and the lab opens from `file://`. Thus the engine needs a bundle into one classic script. |
+| Seed | A `seed` in the grammar config controls each random choice. The same grammar and seed give the same result. |
+| Maturity | Published by GitHub Actions with provenance, with a test suite. 5 stars, 0 forks, last push July 2026. |
+| Dungeon example | Phases by priority: the spine (7 rooms or fewer), side rooms (chance 0.6, 8 or fewer), a boss room, treasure in dead ends, 3 locks and keys or fewer, monsters. A side room is always a leaf, thus the dungeon has no loops. |
+| Limit | A rule cannot call our code. Thus a check such as "N is the shortest route" runs after the engine, or between calls to `engine.step()`. |
+| Limit | In `engine.ts`, a NAC stops a rule when its pattern is anywhere in the graph. The agent read only `engine.ts`, thus the matcher can also have a local form. |
+
+License:
+
+- `package.json` and the two READMEs say MIT. The root README says "MIT © Kiberon Labs".
+- The repo root and the JS package have no LICENSE file. Thus GitHub shows no license.
+- `packages/graph-grammar-native/LICENSE` (the Rust port) has the standard MIT text with the line "Copyright (c) 2026 Kiberon Labs".
+- MIT requires the notice in each copy. A vendored bundle MUST have these notices, in the pattern of `tools/vendor/cytoscape.LICENSE`:
+
+| File | Source |
+|---|---|
+| `tools/vendor/graph-grammar.LICENSE` | A copy of `packages/graph-grammar-native/LICENSE` |
+| `tools/vendor/zod.LICENSE` | The `zod` package, only when the bundle holds `zod` |
+
+- Our own engine from the same ideas needs no notice, if it copies no code.
+
+Options for the engine (Idea):
+
+| Option | What it needs | Trade-off |
+|---|---|---|
+| A: Vendor a bundle | npm and a bundler in `tools/`, one classic script in `tools/vendor/`, and the two notices | The visual editor helps to design rules. It adds a build step and a young dependency. |
+| B: Write our own engine | Our rules match 1 to 3 rooms. A few hundred lines in the style of `tools/map-graph.js`. | No dependency, and it can move into the game. No visual editor. |
+| C: Design in the Kiberon editor, build our own engine | Rules go from the editor into option B | The editor helps, and nothing new goes into the repo. The project writes each rule two times. |
+| D: Ask Kiberon for a LICENSE file in the JS package | An issue on their repo | It settles the notice for option A. It does not change the format. |
+
 ## Open
 
 - [Open] What does the heightmap do? Talk 2 put the heightmap generator on hold.
@@ -568,8 +704,12 @@ Facts from the hand layouts:
 - [Open] How many difficulty tiers do keys have?
 - [Open] How does the generator round N (G4)?
 - [Open] How far from the optimal path is "near" for a wrong turn (G11)?
-- [Open] Must each map be planar? Talk 3 found that 37% of the maps at the test settings are not planar.
+- [Open] How does the switch "Must have 0 crossings" make a map planar: reroll, filter rejoins, or track faces? Which drawer draws a map when the switch is off?
 - [Open] Which layout method does the lab use next?
 - [Open] Must the optimal path be the only shortest route, with each bypass at least one room longer?
 - [Open] How rare is a shortcut (G8): 0 or 1 for each map, exactly 1, or a tuning value for each gym?
 - [Open] Can one map have shortcuts with keys of the two difficulty tiers (G9)?
+- [Open] Which method replaces the chain generator: cyclic generation, a graph grammar, an abstract grid, or a patch?
+- [Open] Which grammar engine: the Kiberon bundle, our own engine, or the Kiberon editor for design and our own engine?
+- [Open] What does a minimap show: visited rooms only, the full map, or also the Gym?
+- [Open] When does a minimap layout run: one time on the full graph at map load, or after each new room?
