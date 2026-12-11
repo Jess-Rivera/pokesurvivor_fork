@@ -1,6 +1,6 @@
 # 130: Game direction and maps
 
-Design talks between Jess and the AI agents: talk 1 on 2026-12-09 (Claude Code) and talk 2 on 2026-12-10 (Amazon Quick). This file is a record of ideas. It is not a spec, and it changes no rule.
+Design talks between Jess and the AI agents: talk 1 on 2026-12-09 (Claude Code), talk 2 on 2026-12-10 (Amazon Quick) and talk 3 on 2026-12-11 (Amazon Quick). This file is a record of ideas. It is not a spec, and it changes no rule.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -436,6 +436,123 @@ Jess kept G1 and G2 from the sketch. The other patterns of the sketch are accide
 | CrossCode, "Why do we use auto jump" (https://www.moddb.com/games/crosscode/news/crossquestion-why-do-we-use-auto-jump-in-crosscode) | A small number of height layers that do not change keeps the fight mostly 2D, because the player can read it. |
 | PokeCommunity, sideways stairs for pokeemerald (https://www.pokecommunity.com/showthread.php?p=10175673) | FireRed and LeafGreen make the player slower on stairs. |
 
+## Talk 3: the room graph lab (2026-12-11)
+
+Design talk between Jess and the PokeSurvivor agent in Amazon Quick. The labels **Jess** and **Idea** have the same meaning as above.
+
+### The lab (Jess)
+
+- The first generator puts down only rooms and links. Later work adds locks, keys and the other G rules.
+- The lab is two files in `tools/`, thus they do not ship:
+
+| File | Job |
+|---|---|
+| `tools/map-graph.js` | The generator. It uses a seeded source (mulberry32). It loads in the browser and in Node. |
+| `tools/map-graph.html` | The page. It draws one map with the vendored Cytoscape (`tools/vendor/cytoscape.min.js`, MIT license). |
+
+- N is the number of nodes on the optimal path. N includes Start and Gym. In the sketch of talk 2, N is 8.
+- The generator lays the optimal path as a chain of N nodes. Then it grows branches.
+- At each step, a branch rejoins a room (a loop) or adds one more room. At the length cap, the branch stops as a dead end.
+- A branch can leave or rejoin each room except Start and Gym. Thus loops can grow on loops, and G2 stays true.
+- The generator does not reject a link that makes a route shorter than N. G8 and G9 permit a shortcut, and a later lock pass puts a key on it.
+- The optimal path uses `color.green.base` (the board name is `color.baseGreen.base`).
+- All other rooms and links use `color.attack.status.base` (the board name is `color.attackStatus.base`). A shortcut has the branch color.
+- The page controls are N, Seed, Branches, Rejoin chance, Length cap and Regenerate.
+- The stats line shows rooms, links, loops, links per room, the shortest route and the number of shortcut links. It does not show the number of crossings.
+- Only the lab draws the graph. The game uses only the graph data, because the camera shows one room and no minimap exists.
+
+Results at the default values (N 8, 6 branches, rejoin chance 0.6, length cap 4, 60 seeds):
+
+| Rooms | Links per room | Loops | Shortcut links |
+|---|---|---|---|
+| 17.6 | 2.57 | 5.9 | 3.4 |
+
+Links per room is near the G13 target (2.6 to 2.7). Most maps have a shortcut.
+
+### Layout: readable, not zero crossings (Jess)
+
+- Jess wants a map that a person can read. One or two crossings are acceptable.
+- Jess found a rule for a straight optimal path: a branch that encloses more of the path goes further out.
+- The agent made the rule more exact. The nesting of two arcs on one side sets their order. The length of a span does not:
+
+| Two arcs on one side | Result |
+|---|---|
+| One arc encloses the other arc | The outer arc goes one level further out. |
+| The spans do not touch | No order. The two arcs can stay near the path. |
+| The spans interleave | The arcs cross. One arc goes to the other side. |
+
+The page layout:
+
+1. The optimal path is one straight line.
+2. Each branch is an arc above or below the line. A branch goes on the side where fewer arcs interleave it.
+3. An arc goes one level further out than the deepest arc that it encloses.
+4. The page flips one arc at a time to the other side. It keeps a flip that lowers the readability cost.
+
+| Problem in the drawing | Cost |
+|---|---|
+| Two links cross | 1 |
+| A link crosses a room that it does not touch | 3 |
+| Two rooms overlap | 5 |
+
+Results of the page layout (300 seeds for each row):
+
+| Settings | Mean crossings | Maps with 0 crossings | Links through a room | Overlaps |
+|---|---|---|---|---|
+| Default values | 2.4 | 15% | 1.2 | 0.01 |
+| 8 branches, length cap 6 | 5.2 | 2% | 2.2 | 0.03 |
+| N 14, 12 branches | 10.6 | 0% | 3.0 | 0.02 |
+
+### Hand layouts (Jess)
+
+Jess moved the rooms by hand on four seeds. On each seed, the hand layout had the minimum number of crossings. The page did not.
+
+| Seed | N, branches, rejoin chance, length cap | Page | Jess |
+|---|---|---|---|
+| 289285506 | 8, 8, 0.6, 6 | 2 | 0 |
+| 1301368788 | 8, 8, 0.6, 8 | 7 | 0 |
+| 1434239873 | 8, 8, 0.6, 8 | 6 | 0 |
+| 21 | 8, 8, 0.6, 8 | Not measured | 1 |
+
+Facts from the hand layouts:
+
+- On seed 1434239873, Jess put room 9 above the path and room 10 below the path. The link from 9 to 10 goes around the Gym.
+- The wrap is possible because Start and Gym have one link each (G2). Thus the area above the path and the area below the path join at each end of the path.
+- One wrap fits at each end. A second wrap must cross the first wrap or go inside it.
+- A page arc cannot go to the two sides, and it cannot wrap around an end.
+- The page searches only its arc model. Jess uses moves outside the model: a branch on the two sides, a hub room in open space, and one large outer loop.
+
+### Flat maps (facts)
+
+- A planar map has a drawing with no crossings.
+- The agent tested 200,000 seeds at N 8, 8 branches, rejoin chance 0.6 and length cap 8. Of these maps, 73,342 (37%) are not planar. Thus each drawing of those maps has a crossing.
+- Seed 21 is the smallest of those maps (16 rooms, 23 links). It holds a K3,3: rooms 4, 11 and 12 connect to rooms 3, 6 and 8 by routes that share no room.
+- Thus each drawing of seed 21 has 1 or more crossings. The hand layout of Jess has 1 crossing, the minimum.
+- The two known drawings of seed 21 with 1 crossing put the crossing on the optimal path. The agent did not look for a drawing with the crossing off the optimal path.
+
+### Layout methods (facts)
+
+| Method | Job | Guarantee | Note |
+|---|---|---|---|
+| Boyer-Myrvold, or the left-right test | Tests if a map is planar. It gives the order of the links around each room, or a K5 or a K3,3. | Exact, linear time | Hard to write. The agent used the left-right test of networkx (Python) on seed 21. |
+| Demoucron-Malgrange-Pertuiset (DMP) | The same job | Exact, O(n²) | Shorter to write. Its speed is sufficient for 40 rooms. |
+| Planarization | Removes links until the map is planar. Then it adds each link back on the route with the fewest crossings. | Near the minimum | It found the drawing of seed 21 with 1 crossing. |
+| Tutte embedding | Pins the outer face on a convex polygon. Then it moves each other room to the mean position of its neighbors. | No crossings when the map is 3-connected | Rooms deep inside go near the middle. Rooms with 1 link, and chains of rooms with 2 links, need more steps. |
+| Schnyder, de Fraysseix-Pach-Pollack | Put each room on a grid of whole numbers. They need a triangulation first. | No crossings, a grid of size n | The drawing fills one large triangle and has sharp angles. |
+
+- In general, the minimum number of crossings is an NP-hard problem.
+- The strong tools are in C++ (OGDF) or commercial (yFiles). The agent knows of no maintained JS library for planarization.
+- The choice of the outer face is the main readability choice. The hand layouts of Jess also start from one outer loop.
+
+### Ideas
+
+| Idea | Note |
+|---|---|
+| The generator makes only planar maps | A rejoin targets only a room on the same face as the branch. Thus each map is planar, and the lab knows its flat drawing. |
+| A planar map is a map that a player can draw on paper | Rooms have no location in the game (the Tardis rule), thus a player cannot see planarity in play. Only the map of Sabrina is not planar. |
+| Try each side combination | Exact for the arc model. 8 to 12 branches give 256 to 4,096 tries. It cannot split or wrap a branch. |
+| DMP and Tutte in JS | No crossings for each planar map. A large piece of code. |
+| A Python layout step (networkx) | A step in `tools/` writes the positions for the page. The step runs outside the browser. |
+
 ## Open
 
 - [Open] What does the heightmap do? Talk 2 put the heightmap generator on hold.
@@ -451,3 +568,8 @@ Jess kept G1 and G2 from the sketch. The other patterns of the sketch are accide
 - [Open] How many difficulty tiers do keys have?
 - [Open] How does the generator round N (G4)?
 - [Open] How far from the optimal path is "near" for a wrong turn (G11)?
+- [Open] Must each map be planar? Talk 3 found that 37% of the maps at the test settings are not planar.
+- [Open] Which layout method does the lab use next?
+- [Open] Must the optimal path be the only shortest route, with each bypass at least one room longer?
+- [Open] How rare is a shortcut (G8): 0 or 1 for each map, exactly 1, or a tuning value for each gym?
+- [Open] Can one map have shortcuts with keys of the two difficulty tiers (G9)?
