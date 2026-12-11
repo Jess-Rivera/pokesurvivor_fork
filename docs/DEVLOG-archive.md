@@ -2672,3 +2672,179 @@ Independent cooldowns + swap hold (combat.js tick, player.js setActive/SWAP_LOCK
 - Built test first: statusBonus statuses (D1), breaksGuard (D2), crit stage tracker and Dragon Cheer (D4), taunt status
   on wild foes and leaders (D5), mimic copy and turn-back (D6). Harnesses gained dmgVs and basePower; five mutants retargeted.
 - Stopped at: Jess's feel test and Move Review sign-off of Dragon Cheer, Taunt and Mimic.
+
+---
+
+<!-- Rotated out of DEVLOG.md on 2026-12-11 -->
+
+## 2026-11-29 (Claude Code, home), #141 closed: Part D signed off
+- Jess signed off Dragon Cheer, Taunt and Mimic in chat (official sign-off; the page's Sign off clicks had not saved).
+  Recorded straight in the batch file (status signed-off, inPools true) and batchReviewed in move-intent-scenarios.json.
+- All 8 evolution moves are now in the learnsets (tools/export_learnsets.js rebake: 966 species, 186 moves).
+- Checks: check.js passed, smoke-move-review passed, move_report shows 0 routed moves needing a batch review.
+- Next: #140 (Link Cable, Shed Shell, evolution items), then #139 8b.
+
+## 2026-11-29 (Claude Code, home), Move Review label fix, #140 opening and plan
+- Move Review: sign-offs saved but the list kept saying "MOVE-INTENT entry"; the label now shows the review state first.
+  smoke-move-review checks it on a move with an entry (red before the fix, green after).
+- #140 opened: goal, done, test on the issue. Rulings: Pokemon Box Link replaces the Link Cable; 39 items sold (the spec
+  list plus Pots, Teacups, Peat Block, Metal Alloy, Scrolls, all Sweets); mail sprites stand in for the 10 with none;
+  Team Items tab, own block, counts on owned squares, 100k placeholder, all used up. #176 filed (pre-run held items).
+- Tests written first (red): evo-items-harness (skipped in check.js until built), smoke-ui #140 checks. Grid sheet
+  assets/items/pokesprite-inventory-grid.png. Stopped at: Jess's OK on the build plan; a new session builds.
+
+## 2026-11-29 (Claude Code, home), #140 built
+- Jess OK'd the build plan. Built A to E: mail cells in the sprite index; G.EvoItems (39 items, 100k placeholder, buy,
+  count, clean) in js/systems/evo-items.js; save.evoItems on new and migrated saves; the Team Items tab's Evolution Items
+  block with counts on the owned squares; a changelog line. VerticalCard and ItemCard gained an optional className.
+- Tests: evo-items-harness green (KNOWN_STALE entry removed); smoke-ui #140 checks green after two test fixes (guest
+  saves never reach localStorage; the evo bag is emptied before the older team item checks). smoke-ui stays at its 15 old fails.
+- Stopped at: Jess's feel test of the Team Items tab; "Unremarkable Teacup" overlaps its card text.
+
+## 2026-11-29 (Claude Code, home), #140 closed, two UI fixes
+- Jess feel-tested the Team Items tab; #140 closed. Two fixes, each with a check written red first:
+  a card name that wraps (Unremarkable Teacup) now pushes its description down (VerticalCard puts name and description
+  in one column; smoke-ui check), and a selected uncaught species keeps its silhouette in the Team menu Pokedex tab
+  (RoundPortrait gains a silhouette flag apart from its state; smoke-team-menu-keys check). Changelog fix lines added.
+- Checks: check.js passed; smoke-ui at its 15 old fails (baseline run confirmed); smoke-team-menu-keys and
+  smoke-upgrade-popup green. Stopped at: #139 8b, to open in a new session.
+
+## 2026-11-29 (Claude Code, home), triage pass
+- Triaged all 18 needs-triage issues on GitHub (no code). Ready, on Accepted: #100 #105 #158 #166 #170 #174 #175.
+  Blocked, each with a comment naming the decision or issue it waits on: #74 #75 #93 #99 #101 #102 #107 #156 #165
+  #171 #176. Label fixes: #156 got type feature, #175 kept only area:moves.
+- Stopped at: #139 8b, still the next slice to open.
+
+## 2026-11-29 (Claude Code, home), #139 8b opened, ruled and planned
+- Opening (goal, done, test E1 to E12) agreed and posted on #139. Rulings D1 to D8 plus build 1a and 2b in decision
+  2026-11-29-139-8b-evolve-rulings: every #140 item line in, greyed Evolve with a tooltip, an up arrow ready mark and a
+  toast, confirm then an evolve sequence, a branch popup, Wurmple by uid, Nincada waits for #142, the ten regional-form
+  lines have no route (spec section 1 fixed; section 6 gains the Evolve button block).
+- Tests written first, red: docs/proposals/evolve-harness.js (KNOWN_STALE in check.js) and tools/smoke-evolve.js.
+- Build plan approved. Stopped at: the build, for a fresh session.
+
+## 2026-11-29 (Claude Code, home), #139 8b Evolve built
+- Built parts A to E: tools/evolutions_data.js writes js/data/evolutions.js (423 species); G.Evolution (branches,
+  isReady, evolve) in js/systems/evolution.js; G.Copies.setSpecies, G.EvoItems.spend; js/ui/menu-team-evolve.js (button
+  and tooltip, green up arrow mark, branch popup, confirm, 2.5 s sequence); ready note on Level Up, candy and Shop toasts.
+- Data rule refined: evolved-regional and region-only rows dropped (Cubone kept its level 28), Feebas keeps the Prism
+  Scale trade (D1 b). Tests fixed where they were wrong (stats.js load, Hitmontop's 0, the smoke's XL candy). Both green.
+- Stopped at: Jess's feel test of 8b; then friendship grilling and 8c.
+
+## 2026-11-29 (Claude Code, home, late), 8b signed off; D9 abilities on evolve; #170 closed
+- Jess feel-tested #139 8b: passes.
+- D9 (decision 2026-11-29-139-8b-evolve-rulings): the ability slot survives evolving, as in mainline (checked against
+  Bulbapedia, pasted by Jess). A stage without the slot shows slot 1, not marked hidden; a later stage shows it again.
+  Built in G.Copies (shownAbilitySlot); evolve-harness D9 written first. Spec section 6 gains the rule. No repair.
+- #170 closed: smoke-pause-menu runs to the end (null-safe ask read, raised base stats, toast rim read from tokens).
+- DEVLOG rotated (2026-11-16 to 2026-11-21 to the archive). Stopped at: the friendship grilling, a new session.
+
+## 2026-11-29 (home, Claude Code, night): #139 8c slice opening agreed
+- Changed: wrote the 8c opening doc, decisions 2026-11-29-139-8c-opening-rulings and 2026-11-29-139-8c-feat-lines,
+  spec section 6 (in-run feats, Alcremie 5 s, the #141 move line fixed), BALANCE (prices, feat numbers). Filed #178.
+- Decided: time lines wait for #101; in-run flags and one ready popup join 8c; bag menu with an Items Bag; run-end
+  screen shows the change; a black down arrow marks exhausted copies everywhere; one adapted rule per feat line.
+- Broke: nothing. No game code touched. #178 still needs linking as a sub-issue of #128 (hook blocks gh api writes).
+- Stopped at: the 8c build plan, next session.
+
+## 2026-11-30 (home, Claude Code): #139 8c part 1 built (friendship and fatigue)
+- Changed: G.Friendship (js/systems/friendship.js) settles friendship and fatigue at every solo run end, off-team copies
+  recover; copies save w (fatigue) and q (caught-in ball: the throw's, Poke Ball for starters and Lost); evolutions.js
+  regenerated with friendship thresholds; Evolve tooltip names the points to go; G.Debug.friendship for feel-tests.
+- Tests: friendship-harness F1 to F6, F10, F11; evolve-harness F8; friendship-mutate 32/32; keep-sell check 12 updated.
+- Decided: clamping lives only in the G.Copies setters (mutation run showed the duplicates were dead weight).
+- Broke: nothing; check.js passes, four smokes pass, Jess feel-tested. Stopped at: the part 2 plan.
+
+## 2026-11-30 (home, Claude Code): #139 8c part 2 built (fatigue items, Bag menu, Items Bag)
+- Changed: G.FatigueItems (Moomoo Milk, Lava Cookie, Old Gateau; save.fatigueItems); the Bag button opens EXP Bag or
+  Items Bag (menu-team-bag.js, two pockets on one input engine); the Items Bag is an inventory of fatigue and evolution
+  items; an evolution item dropped on a Pokemon runs its Evolve (pressWithItem); Shop Fatigue Items heading; token
+  color.rim.pocketItems replaces the Shop's hard-coded Items pocket rim.
+- Decided (Jess): inventory bag, Shift takes 10 like candy, Items pocket rim, own Shop heading, evolution items usable.
+- Tests: friendship-harness F7, friendship-mutate 48/48, smoke-evolve bag block. Broke: nothing; check.js passes.
+- Feel-test: all good but the empty Items Bag's line clipped when wrapped (a row's line height); fixed.
+  Rulings filed: decision 2026-11-30-139-8c-items-bag-rulings. Stopped at: the part 3 plan (bars, arrow, F9).
+
+## 2026-11-30 (home, Claude Code): #139 8c part 3 built (hearts, fatigue bar, exhausted arrow)
+- Changed: from the team-menu-v2 mockup, friendship as 8 binary hearts and the fatigue bar (new token color.statusSleep)
+  with an 80% tick, both with tooltips; G.Friendship.isExhausted / copyIsExhausted; the round portrait's `exhausted`
+  option puts the down arrow on every copy portrait (Team menu, Upgrade popup, TMs shop, HUD, pause menu); Bag reads Bags.
+- Decided (Jess): binary hearts replace F9's threshold tick; shared tooltip look; Items Bag grid split to #179.
+- Tests: friendship-harness F9, friendship-mutate 50/50, smoke-evolve and smoke-pause-menu blocks. Broke: nothing.
+- Feel-test fixes: hearts red dark with an ink stroke spanning the deep end, marks shrunk to the corner, bottom deep end
+  holds Moves and Evolve, fatigue bar bordered. Rulings: decision 2026-11-30-139-8c-part-3-display-rulings.
+  Stopped at: part 3 feel test of the fixes, then the part 4 plan (F12, F13).
+
+## 2026-11-30 (home), #139 8c part 4 built; part 5 split out
+- Changed: G.EvoFlags (js/systems/evo-flags.js) tracks move, party and four feat flags in a run, saved on the copy (`z`);
+  the generator emits `needs`; Inkay is OOR 30 alone; one ready toast per copy after a run. evolve-harness F12 F13,
+  friendship-mutate 61/61, smoke-evolve part 4 block, check.js all pass. Filed #180 and #181 under #126.
+- Decided: a quit keeps flags; the bench counts; Alcremie stubbed; toasts not a popup, after the catch toast; F14 to
+  #181 (decisions 2026-11-30-139-8c-part-4-rulings, -part-5-split).
+- Stopped at: Jess feel-tested part 4 and closed #139 and #161. Next: the #142 slice opening.
+
+## 2026-11-30 (home), merge to main; #166 run telemetry built
+- Merged feature/138-146 to main (Jess); #142, #143, #177, #178 dropped back to a later evolution branch. New branch
+  feature/166-run-telemetry. Slice opened, plan written, checked by a trial plan-checker (18 findings, all real; #182
+  builds the agent), revised, built: the run trace listens on G.SimBus under ?dev (light 10 s, heavy 60 s, ~22 event
+  kinds, gym rows for both sides, end reason, payout); tools/telemetry-dashboard.js writes out/telemetry/dashboard.html;
+  run-pace-summary.js retired; out/ no longer ignored. smoke-run-trace (3 runs, every event) passes; check.js passes.
+- Open: #166 closes after Jess saves two real runs and we read the dashboard. A faint by a leader's move or a DoT tick has no attacker.
+
+## 2026-11-30 (home, Claude Code, late): #166 read and closed
+- Changed: faint rows carry byClass (a foeClass getter on WildEntity, Elite, UberElite, GymLeader; old gym bodies read
+  gym leader); dashboard shows "Name (class)"; damage-by-minute holds an ended run at its end-of-run totals with a
+  running column; a reroll emits card:offer (reroll: true). smoke-run-trace and elite-class-harness updated; pass.
+- Read: run 3 (52 min, 8 gyms, fell to a wild Gengar): 239 PokeCoins/min, Silver piles up late, fire 88% of damage.
+- Filed: #183 (keep both held items), #184 (dodge at Speed +6), #185 (HP at run level 100+, balance).
+- Stopped at: #166 closed; the branch waits for Jess's merge.
+
+## 2026-11-30 (home, Claude Code, night): #126 reshaped, behavior layer planned, plan-checker built
+- Changed: #126 is a standing UI tracker; #61 closed; HUD-STYLE retires slice by slice; tools/ui-library.html deleted
+  (ONBOARDING and HUD-STYLE point at tools/library/index.html). plan-checker agent built (Opus, writes its Check report).
+- Decided: a shared behavior layer in js/ui/lib/behavior/ (split by reach, our cursor leads browser focus, ARIA on menus,
+  controller later); first slice #186 moves Input, MenuCursor, Dialog with no behavior change. Four decision files.
+- Checked: the 126a plan's check found 14 issues, all verified (one was my wrong claim about askFlow), all folded in.
+- Stopped at: #186's plan awaits Jess's go. No game code touched.
+
+## 2026-12-01 (home), #28 skill adopted; #129 run 1 (combat loop)
+- Changed: .claude/skills/improve-codebase-architecture (adapted: Markdown report, scope groups fanned out to the
+  read-only architecture-scout agent on Sonnet, cheap Design It Twice, ends at issue filing). Report:
+  docs/AI Outputs/Issue-129/Combat Loop Architecture Review.md (18 candidates, every citation checked).
+- Decided (Jess): one area per run, Leader AI its own run, presentation out; grilling waits for pickup; candidates are
+  own issues (#187 to #202, ready), O and P a comment on #46; #203 suspected HUD bug, #204 cleanup. #28 closed.
+- Stopped: branch feature/129-architecture-review, to merge back into feature/126-ui-work-2 before #186.
+
+## 2026-12-01 (home, Claude Code): #186 (126a) behavior layer move built
+- Changed: js/ui/lib/behavior/ (input.js, menu-cursor.js, dialog.js; G.Lib.Input, MenuCursor, Dialog); hud-kit.js,
+  menu-window-kit.js and G.UI.ask only pass them on (the kit wraps create with CURSOR_ROOM, tooltip and cornersIf).
+- Tests: check.js behavior guard (no looks in the folder, the moved code gone from its old homes; bites on HEAD~);
+  smoke-ui askFlow adds the mouse-mode ask and the identity check. Six smokes pass; smoke-ui only its 16 known.
+- Raised: a script smoke runner with a known-failures baseline would replace most harness-runner spawns (~19k tokens).
+- Stopped at: #186 closed (Jess's feel test passed). #182 stays open: plan-checker has not had its real run yet.
+
+## 2026-12-01 (home, Claude Code): #205 smoke runner
+- Changed: tools/run-smokes.js (names or the menus group; one line per smoke, NEW failures in full, known ones counted,
+  stale baseline entries reported, logs in the OS temp folder, exit 1 on NEW or crash); tools/smoke-known-failures.json
+  holds smoke-ui's 16. harness-runner now diagnoses only.
+- Found: smokes run beside check.js fail with ERR_NO_BUFFER_SPACE (two NEW console-error lines); alone they pass.
+
+## 2026-12-01 (home, Claude Code): session end
+- Closed: #186 (Jess's feel test passed), #205. #182 stays open for plan-checker's first real run (next #126 plan).
+- Decided: a branch per slice merged back with --no-ff, "Merge #N: title" (CLAUDE.md Git; decision
+  2026-12-01-branch-per-slice-no-ff-merge). Jess set merge.ff false and pull.ff only here.
+- Stopped at: next #126 slice not opened; it starts on its own branch.
+
+## 2026-12-01 (home, Claude Code): #206 opened, session end
+- Opened #206 (126b, Main Menu rows and region picker onto Preact and MenuCursor) on feature/206-main-menu-preact;
+  plan checked by plan-checker (first real run; a steered run was stopped, the neutral one found 14 points, folded in).
+- Decided: Main Menu keys match the other menus (no wrap, mouse rule, WASD in the picker); Spanish goes as we touch it
+  (strings, comments, unclear names), Spanish retired as a language (#207); GEN_NAMES later (#208). #182 closed.
+- plan-checker now gets the plan path, issue number and verbatim issue body, no hints. Stopped at: the #206 build.
+
+## 2026-12-01 (home, Claude Code): #206 built and closed
+- Built #206: Main Menu rows and region cards are Preact pieces on two G.Lib.MenuCursors; English strings, 15
+  Main-Menu-only lang-en.js entries removed, 8 dev.html row buttons gone. regionFlow +5 checks; menus group green.
+- Found in the build: by centre Left jumped to Play (its wider left margin). Jess: Left and Right do nothing, as before;
+  rows carry data-cursor-anchor="right" (plan updated). Jess's feel test passed; #206 closed.
+- Decided: the lead session plans and builds on Opus (memory). Stopped at: the --no-ff merge into feature/126-ui-work-2.
