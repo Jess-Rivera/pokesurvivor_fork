@@ -84,4 +84,5 @@ Facts from the labels:
 - [Open] What is a signature rule for a gym map?
 - [Open] What does Max apps 0 mean in Kiberon?
 - [Open] Does Prob change a run under the `priority` strategy?
+- [Open] G3 (2026-12-12): Jess plans a new ruling on N. In the editor, Seal can share a priority with Extend, and the weights then set the spine length. Thus N can change for each seed. That result breaks G3 ("each gym has a constant N"), and G4 then needs new text too. Jess did not rule yet.
 - The other Open items of #130 stay in the Open list of `130 - Game Direction and Maps.md`.
