@@ -407,3 +407,11 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-11
 - Decided (Jess): drop the chain generator for a graph grammar, with our own engine in `tools/map-graph.js` and the Kiberon editor for rule sketches. Kiberon is MIT (2026 Kiberon Labs) and ES modules only.
 - Talk 2 (2026-12-10, Quick) had no wrap-up. Its record is in the #130 talk file.
 - Stopped at: the grammar rule set. The #130 talk file is at 39.6 KB, so talk 4 gets a new file.
+
+## 2026-12-11 (Quick, work), map talk 4 (#130): the Kiberon walkthrough
+- Jess stopped the grill of the grammar rule set, because the topic is new to him. He learns the Kiberon editor and builds a base map one rule at a time. Record: `docs/AI Outputs/Issue-130/130 - Talk 4 Kiberon Walkthrough.md`.
+- Built in the editor: the start graph Start to Tip, then Extend (Max apps 6), Seal (1) and Bypass (5), strategy `priority`. The spine works: Start, 6 Path nodes, Gym.
+- Found: an axiom drawn as a rule (empty LHS) never fires. Seal fired before Extend. A Bypass RHS without mapped Path nodes deletes them and breaks the map.
+- Jess leans to a shared base rule set plus 1 or more signature rules for each gym map. The clues stay separate. Not a ruling.
+- No js/ or tools/ change. check.js not run (docs only).
+- Stopped at: the Bypass fix is not tested.

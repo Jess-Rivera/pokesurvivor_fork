@@ -709,7 +709,8 @@ Options for the engine (Idea):
 - [Open] Must the optimal path be the only shortest route, with each bypass at least one room longer?
 - [Open] How rare is a shortcut (G8): 0 or 1 for each map, exactly 1, or a tuning value for each gym?
 - [Open] Can one map have shortcuts with keys of the two difficulty tiers (G9)?
-- [Open] Which method replaces the chain generator: cyclic generation, a graph grammar, an abstract grid, or a patch?
-- [Open] Which grammar engine: the Kiberon bundle, our own engine, or the Kiberon editor for design and our own engine?
+- [Approved] A graph grammar replaces the chain generator (decision 2026-12-11-130-room-graph-grammar).
+- [Approved] The engine is our own engine. The Kiberon editor MAY help to sketch rules (decision 2026-12-11-130-room-graph-grammar).
 - [Open] What does a minimap show: visited rooms only, the full map, or also the Gym?
 - [Open] When does a minimap layout run: one time on the full graph at map load, or after each new room?
+- Talk 4 continues in `130 - Talk 4 Kiberon Walkthrough.md`, with its own Open list.
