@@ -13,5 +13,6 @@ canonical: "docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md (talk 3)"
 - Each map gets a switch "Must have 0 crossings", off by default (`[Approved]`). How the switch makes a map planar is `[Open]`.
 - A graph grammar MUST replace the chain generator in `tools/map-graph.js` (`[Approved]`). The engine is our own small engine. The Kiberon editor (https://gg.kiberonlabs.com) MAY help to sketch rules. No Kiberon code goes into the repo.
 - The rule set is `[Open]`.
+- Superseded in part 2026-12-19 by 2026-12-19-130-drop-graph-grammar: the graph grammar line and the Kiberon line above. The other rulings stay.
 
 Canonical: docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md (talk 3).

@@ -622,72 +622,10 @@ Methods that keep the rules true at each step (Idea):
 | Method | How | Trade-off |
 |---|---|---|
 | A: Cyclic generation (Unexplored) | Start with one loop from Start to Gym. One side is the optimal path, and the other side is the route with no key. Then replace links and rooms with small patterns. | A set of rules to write and tune. In talk 1, Jess did not feel strongly about it. |
-| B: Graph grammar | Rewrite rules, for example "link to link plus bypass". Each rule is a table entry. | The most flexible method. It also has the most to design. |
 | C: Abstract grid | Rooms sit on a hidden grid for generation only. Links join only grid neighbors. | Always planar, and the minimap layout is free. The shapes look like a grid. |
 | D: Patch the chain generator | A bypass from path room i to path room j has a length of j minus i plus 1 or more. Rejoins stay in a window. | The smallest change. Planarity is not sure. |
 
-### Graph grammars
-
-Jess watched a video on Paul Merrell and a video on the Kiberon graph-grammar engine. Two lines of work use the name "graph grammar":
-
-| Work | Input | Output | Global rules (N, locks, shortest route) |
-|---|---|---|---|
-| Hand rules (Dormans, the game Unexplored) | Rewrite rules: a pattern to find, and a result to put in its place | Each graph that the rules permit | True when each rule keeps them true |
-| Merrell 2023, example-based (from his 2007 model synthesis paper, the source of WFC) | One example graph | New graphs, and each small area of a new graph matches a small area of the example | Not sure. Local match says nothing about the full map. |
-
-Source: Merrell, "Technical Companion to Example-Based Procedural Modeling Using Graph Grammars" (https://arxiv.org/abs/2309.00275).
-
-Idea: the hand layouts of Jess can be the examples for the method of Merrell. The agent did not read the paper closely, thus the fit to room graphs is not known.
-
-The G rules as rewrite rules (Idea):
-
-| Rule | Rewrite | What it keeps |
-|---|---|---|
-| G6 bypass | Link a to b gets a second route a, x, y, b | No route gets shorter. N and planarity stay. |
-| G10 wrong turn | Room a gets a chain a, x, y | The same |
-| G11 loop back | The end of a wrong turn links to a room near its start | Planar only when the target is on the same face. The project must define "near". |
-| G8 shortcut | Two path rooms get a direct link with a lock | Only this rule can make a route shorter than N |
-
-A rule matches a local pattern. Thus a rule cannot check "N is the shortest route". That rule stays true when no rule except the shortcut rule can make a route shorter.
-
-### The Kiberon graph-grammar engine (facts)
-
-Source: https://github.com/Kiberon-Labs/graph-grammar (npm package `graph-grammar` 1.1.0).
-
-| Item | Fact |
-|---|---|
-| Engine | A graph rewriting engine in TypeScript. A rule has a pattern to find and a result. VF2++ finds the matches. It has NACs (patterns that stop a rule), property expressions, and strategies (`random`, `priority`, `sequential`, `maximal`). |
-| Other parts | A visual React editor (live at https://gg.kiberonlabs.com), a Rust port, and a package for quest generation |
-| Dependency | `zod` only |
-| Format | ES modules only. The build keeps `zod` external. The game loads classic `<script>` files, and the lab opens from `file://`. Thus the engine needs a bundle into one classic script. |
-| Seed | A `seed` in the grammar config controls each random choice. The same grammar and seed give the same result. |
-| Maturity | Published by GitHub Actions with provenance, with a test suite. 5 stars, 0 forks, last push July 2026. |
-| Dungeon example | Phases by priority: the spine (7 rooms or fewer), side rooms (chance 0.6, 8 or fewer), a boss room, treasure in dead ends, 3 locks and keys or fewer, monsters. A side room is always a leaf, thus the dungeon has no loops. |
-| Limit | A rule cannot call our code. Thus a check such as "N is the shortest route" runs after the engine, or between calls to `engine.step()`. |
-| Limit | In `engine.ts`, a NAC stops a rule when its pattern is anywhere in the graph. The agent read only `engine.ts`, thus the matcher can also have a local form. |
-
-License:
-
-- `package.json` and the two READMEs say MIT. The root README says "MIT © Kiberon Labs".
-- The repo root and the JS package have no LICENSE file. Thus GitHub shows no license.
-- `packages/graph-grammar-native/LICENSE` (the Rust port) has the standard MIT text with the line "Copyright (c) 2026 Kiberon Labs".
-- MIT requires the notice in each copy. A vendored bundle MUST have these notices, in the pattern of `tools/vendor/cytoscape.LICENSE`:
-
-| File | Source |
-|---|---|
-| `tools/vendor/graph-grammar.LICENSE` | A copy of `packages/graph-grammar-native/LICENSE` |
-| `tools/vendor/zod.LICENSE` | The `zod` package, only when the bundle holds `zod` |
-
-- Our own engine from the same ideas needs no notice, if it copies no code.
-
-Options for the engine (Idea):
-
-| Option | What it needs | Trade-off |
-|---|---|---|
-| A: Vendor a bundle | npm and a bundler in `tools/`, one classic script in `tools/vendor/`, and the two notices | The visual editor helps to design rules. It adds a build step and a young dependency. |
-| B: Write our own engine | Our rules match 1 to 3 rooms. A few hundred lines in the style of `tools/map-graph.js`. | No dependency, and it can move into the game. No visual editor. |
-| C: Design in the Kiberon editor, build our own engine | Rules go from the editor into option B | The editor helps, and nothing new goes into the repo. The project writes each rule two times. |
-| D: Ask Kiberon for a LICENSE file in the JS package | An issue on their repo | It settles the notice for option A. It does not change the format. |
+Jess dropped method B (graph grammar) on 2026-12-19. The record is in `130 - Scrapped Ideas.md`.
 
 ## Open
 
@@ -706,11 +644,9 @@ Options for the engine (Idea):
 - [Open] How far from the optimal path is "near" for a wrong turn (G11)?
 - [Open] How does the switch "Must have 0 crossings" make a map planar: reroll, filter rejoins, or track faces? Which drawer draws a map when the switch is off?
 - [Open] Which layout method does the lab use next?
+- [Open] Which method replaces the chain generator in `generate`? Methods A, C and D stay on the table.
 - [Open] Must the optimal path be the only shortest route, with each bypass at least one room longer?
 - [Open] How rare is a shortcut (G8): 0 or 1 for each map, exactly 1, or a tuning value for each gym?
 - [Open] Can one map have shortcuts with keys of the two difficulty tiers (G9)?
-- [Approved] A graph grammar replaces the chain generator (decision 2026-12-11-130-room-graph-grammar).
-- [Approved] The engine is our own engine. The Kiberon editor MAY help to sketch rules (decision 2026-12-11-130-room-graph-grammar).
 - [Open] What does a minimap show: visited rooms only, the full map, or also the Gym?
 - [Open] When does a minimap layout run: one time on the full graph at map load, or after each new room?
-- Talk 4 continues in `130 - Talk 4 Kiberon Walkthrough.md`, with its own Open list.
