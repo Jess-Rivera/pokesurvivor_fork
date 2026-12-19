@@ -1,6 +1,6 @@
 # DEVLOG archive
 
-Older DEVLOG entries rotated out of DEVLOG.md in several batches (first on 2026-10-17, most recently on 2026-11-29) to keep the session-start read short. Verbatim. Each batch was appended as its own block, so the file is not in one global date order (the first block starts at 2026-10-21 and runs oldest first).
+Older DEVLOG entries rotated out of DEVLOG.md in several batches (first on 2026-10-17, most recently on 2026-12-19) to keep the session-start read short. Verbatim. Each batch was appended as its own block, so the file is not in one global date order (the first block starts at 2026-10-21 and runs oldest first).
 Not part of the session-start ritual.
 
 ---
@@ -2848,3 +2848,143 @@ Independent cooldowns + swap hold (combat.js tick, player.js setActive/SWAP_LOCK
 - Found in the build: by centre Left jumped to Play (its wider left margin). Jess: Left and Right do nothing, as before;
   rows carry data-cursor-anchor="right" (plan updated). Jess's feel test passed; #206 closed.
 - Decided: the lead session plans and builds on Opus (memory). Stopped at: the --no-ff merge into feature/126-ui-work-2.
+
+## 2026-12-01 (home, Claude Code): #102 tooltips opened, board built, plan approved
+- Changed: GitHub cleanup (#160 closed as a duplicate, stale status labels off 70 closed issues, type labels, #29 to
+  Accepted). Board: Tooltip page gets a live Placement tab (Base UI placement and timing, tunable) and the move badge.
+  Plan for #102 written, checked (16 findings folded in) and approved. Filed #209 to #212.
+- Decided: tooltips modelled on Base UI (top, flip, across, slide; 400 ms delay as a 0 to 2 s slider; 600 ms warm
+  window; arrow; animation; the box takes the pointer; one component that grows into #158); look approved; touch and
+  mobile not supported (#72 closed).
+- Broke: nothing; no game code touched. Stopped at: #102 build, next session.
+
+## 2026-12-01 (home, Claude Code): #102 tooltips built and closed
+- Built #102: G.Lib.TooltipLayer (behavior: Base UI placement, 0.4 s delay, 600 ms warm window, leave rule, Esc,
+  data-tip) and G.Lib.Tooltip (board look); every caller loses its place and variant; the old sheet's .sh-detail
+  popup became moveTipOf; Tooltip Delay is a 0 to 2 s slider, a saved 1 s moves to 0.4 s once; title tips to data-tip,
+  5 lang-en entries gone; touched files' Spanish comments in English. Tests: tools/smoke-tooltip-checks.js shared.
+- Beyond the plan: hideTooltip(anchor) closes only that anchor's (the cursor cancelled a waiting mouse tooltip).
+- Found: most smoke failures were the tests, not the game; smoke-ui is 3,430 lines and far too slow: #213 filed,
+  #102's own checks trimmed (one tooltipFlow, no small-window reruns). Jess's feel test passed; #102 closed.
+
+## 2026-12-01 (home, Claude Code): #213 smoke rebuild opened, runner built, 10 smokes migrated
+- Changed: #213 widened to the whole smoke system. tools/run-smokes.js is the new runner (one Chromium, a fresh context
+  per test, 6 lanes, files served from memory, --failed, look tests with a contact sheet) with its self-test; the old
+  runner is tools/run-old-smokes.js. 62 tests replace 10 old smokes (27 s); berry slot buying moved to items-f3d3-harness.
+- Decided: the four rules, tests only test game functionality, no known failures (decision 2026-12-01-213-smoke-tests-
+  four-rules); smoke-newcombat and smoke-move-review deleted; no plan-checker on small or tools-only plans.
+- Fixed: dev.html preloads the game font over http only (the file:// CORS error on every boot). Stopped at: run-trace.
+
+## 2026-12-01 (home, Claude Code): #213 run-trace and pause-inventory migrated
+- Changed: smoke-pause-inventory became 17 tests in tools/smokes/pause-inventory/ (shared steps in
+  lib/pause-inventory.js); smoke-run-trace became 3 tests in tools/smokes/dev-gate/. Tests can now boot without ?dev
+  (devTools: false, read by lib/boot.js). 82 tests green in 32 s; both old files deleted, ledger filled.
+- Decided (Jess): run-trace keeps only the shipped-game checks (boost off by default, no trace and no boost switch
+  without ?dev); the trace, the dashboard and the boost switch are dev tooling, 41 checks deleted for review.
+- Broke: nothing. Stopped at: evolve.
+
+## 2026-12-01 (home, Claude Code): #213 evolve migrated
+- Changed: smoke-evolve became 16 tests: 11 in tools/smokes/evolve/ (lib/evolve.js), 5 Bags, hearts and fatigue ones
+  in team-menu/. setTeam takes level, fatigue and friendship and returns uids. Ledger: 45 kept, 5 rewritten, 2 folded.
+- Fixed: the Tangela test waits for evo:ready before quitting (flags settle on a frame); the runner ignores requests
+  the page cancels (net::ERR_ABORTED, a false team/faint-swap failure). 99 tests green in 37 s.
+- Seen once in four full runs: status-fx/enemy-status-places drew freeze and trap off their spot. Stopped at: hud-overlay.
+
+## 2026-12-01 (home, Claude Code): #213 hud-overlay migrated
+- Changed: smoke-hud-overlay became 33 tests in tools/smokes/hud/ (boss, player, roster, map, dps, elite; lib/hud.js).
+  The runner takes a viewport per test: the HUD tests run at 1920 x 1080, where HUD-STYLE measures its fixed sizes.
+  Ledger: 138 kept, 6 rewritten, 4 folded, 8 deleted. 132 tests green in about 53 s.
+- Deleted for review: the G.Debug.hudOverlay toggle (dev tool), the kit-file overlap check, and the opt-in --built
+  index.html checks (proposed as a post-build check in tools/build.js). Broke: nothing. Stopped at: pause-menu.
+
+## 2026-12-01 (home, Claude Code): #213 pause-menu migrated
+- Changed: smoke-pause-menu became 56 tests (pause/, pause-detail/, run-info/, end-run/, run-review/, ev-screen/,
+  toast/; libs pause-menu, pause-detail, run-info, end-run, ev-screen). Ledger: 173 kept, 21 rewritten, 9 folded, 2
+  deleted (the move list scroll-hide that never ran, the old Team sheet). 188 tests green in about 78 s, three runs.
+- Test plumbing: tapKey holds a key two frames (menus read G.Input.tap once a frame); openPauseMenu waits for the
+  slide-in to end; hoverTooltip lets scrollIntoView's scroll land first. Fixed flakes: hud/boss/heal-grows-fill
+  (raced the half-bar draw, hits and Life Orb), pause-inventory/click-give-swaps (dragged mid-slide). Stopped at: ui.
+
+## 2026-12-01 (home, Claude Code, late): #213 ui migrated, last old smoke gone
+- Changed: smoke-ui became 120 tests (moves/, move-shop/, main-menu/, region/, login/, onboarding/, catch/, shop/,
+  inventory/, ask/, tooltips/; new libs move-shop, main-menu, first-launch, shop-balls, shop-tms, inventory, ask).
+  Ledger: 154 kept, 18 rewritten, 10 folded, 4 deleted (rows 11 and 12 the old pause sheet, 68 G.Debug.catchMath,
+  166 the input-module wiring). Its 16 known failures were the old check's fault except the catch window.
+- Removed: tools/smoke-ui.js, tools/run-old-smokes.js, tools/smoke-known-failures.json. smoke-tooltip-checks.js is
+  now tools/smokes/lib/tooltip-checks.js. setTeam marks its members owned (the Pokedex card hid moves otherwise).
+- Suite: 307 / 308 in about 110 s. Red: catch/window-look, a real 2 px bug (panel.clean's 1 px border sits inside
+  the 424 px window, so 18 px under the belts, not 20). Stopped at: Jess's call on that fix.
+
+## 2026-12-01 (home, Claude Code, session end): #213 catch window ruled; Quick catch-up
+- Decided (Jess): the catch window keeps its 1 px border inside; catch/window-look measures the outer edge, 308 / 308
+  green. Jess approved the ledger deletes.
+- Wrote amazon-quick-catch-up.md (the 2026-11-22 to 12-01 work and #213 in detail) for Quick's next session; STATE and
+  TODO point to it. Stopped at: #213's harness and check.js review, next session on Quick.
+
+## 2026-12-02 (work, Quick): #213 review, laptop timing fixes, the retune test, harness rewrites
+- Reviewed check.js and all 74 harnesses against the four rules (ledger). Fixed two checks that could not fail
+  (move-riders String Shot sat behind a comment; status-sliceE1 rebind). KNOWN_STALE removed.
+- Laptop (weak AMD GPU, 4 lanes) turned timing tests red: status-fx, shake-off-bar, moves-popup-rows, the team swap
+  tests, pause opening and closing, weather-change, ask-answered-no now wait on the game, not wall time. 307 / 307.
+- Decided (Jess): looks run on the home machine only (tools/cache/smokes-machine.json); the retune test (relations
+  first, never a number a retune would change). Engineering calls on the 20 review questions are in the ledger.
+- check.js: lint errors and format drift now fail; dropped move_parity, gym_colors, library_doc_colours, dashboard.
+  Deleted catchup, hooks, debug-movechecker harnesses. Applied rewrites to about 60 harnesses (about 110 mutants cut).
+- NOT RUN: the harness rewrites and the last check.js edit. No js/ game code changed all session.
+  Stopped at: run check.js, the risky harnesses and every mutate file (STATE START HERE).
+
+## 2026-12-02 (home, Claude Code): #213 rewrites run, mutation pass, CLAUDE.md trim
+- CLAUDE.md trimmed (repeats and who-and-when tags out); the old "Spanish messages stay G.T() keys" line removed, and
+  the 2026-10-21 dialogs decision notes the 2026-12-01 Spanish decision supersedes it. Memory files trimmed to match.
+- check.js: one red, player-entity compared the DODGE getter by identity (a new object each read); now by value.
+  team-harness reads SWAP_LOCK and SWAP_IFRAME (retune test). Mutation pass: 7 MISSED, 22 STALE; 8 removed, 21
+  refreshed, all 41 scripts clean. New unchecked behaviors listed on #110; redundant move-sim branches on #204.
+- Filed #215 (mutation pass is 9 min, leader-ai 424 s). Stopped at: Jess running run-smokes.js.
+
+## 2026-12-03 (work, Quick): #213 closed
+- run-smokes 307 / 307 twice (laptop, 4 lanes, 273.2 s, slowest 9.0 s; the look test skipped here). --failed
+  self-test green; check-runner.js now prints only failures. TEST-FIRST names the new runner.
+- Close comment posted on #213 (comment 7378153372: end-goal results, 82 smoke deletes
+  plus 3 harnesses and 4 check.js steps with reasons, bugs found). Jess reviewed the deletes and closed #213.
+- Filed #216 (post-build check for the built index.html, replacing hud-overlay 152 to 154). No game code changed.
+  Stopped at: the --no-ff merge into feature/126-ui-work-2, then #209 toasts.
+
+## 2026-12-03 (work, Quick): #209 toasts opened, board Toast page approved
+- Read Base UI's toast docs and source (store.ts, ToastRoot, ToastProvider, ToastPositioner). Decision
+  2026-12-03-209-toasts-replicate-base-ui: Base UI's behavior, our look, interactive, 5000 ms, bottom left, anchored
+  refusals 1500 ms. Opening agreed and posted on #209. Reference: docs/AI Outputs/Issue-209/.
+- Board: tools/library toast-draft.js and .css (Look and Live tabs); placeTooltip takes an optional behaviour.
+- Blast Radius written (coding-principles plan check): 2 new files, ~10 refusal sites change, ~10 smokes move to one
+  reader. No js/ game code changed; check.js not run. Stopped at: Jess's two decisions, then the build plan (home).
+
+## 2026-12-04 (work, Quick): #209 build plan, run HUD layout ruled
+- Board: Full Screen Mockups replaces the Basic Editor stub; In Run - Active has six tabs (today, roster right,
+  compact row, column, full on demand, roster top left with a selectable DPS place). HUD comparables research saved.
+- Decided: the run HUD corners layout (#218 filed); toasts bottom left everywhere; no swipe, any stop holds them;
+  anchored refusals keep a caller's time; English-only toast box, no F6, focus by a click. Five decision files.
+- #209 build plan written, checked twice by a fresh plan-checker (Check.md, Recheck.md), now revision 4.
+- No js/ game code changed (tools/library only); check.js and format not run here. Stopped at: Jess's approval of
+  plan revision 4, then the build with tests first.
+
+## 2026-12-04 (work, Quick): #209 toasts built
+- Built plan parts A to L, tests first: G.Lib.ToastStore (26-test harness, 12/12 mutants caught), ToastLayer, Toast;
+  any stop of the run holds toasts; refusals sit by their button (MenuCursor.refuse); three Spanish toast lines English.
+- Decided: anchored toasts run on under the stack's pause, close then remove; smoke timing judged at home (2 files).
+- Broke and fixed: an unbound clearTimeout, markup in a behavior file, a hover before slide-in, frame-averaged timing.
+  Split ball-sell (4 tests) and ball-arrows-reach-all (2). check.js all passed; toast 19/19; full suite 326/328.
+- Jess feel-tested. Stopped at: commit, the #209 close comment and close, the --no-ff merge into feature/126-ui-work-2.
+
+## 2026-12-04 evening (work, Quick): UI issue review, pixelfx move visuals (#220)
+- Catch-up: #209 merged and pushed. Reviewed the 25 open area:ui issues. #105 is already built (G.UI.ask draws
+  modal.dialog); the old yellow ask Jess still sees is the item choice (#scr-item), which has no issue yet.
+- Talked pixelfx (MIT): upgrade the vfx.js move effects, ported top-down, sized from the hitbox fields, rebaked on
+  an upgrade pick, canvas sized by measuring with a kept pivot. Jess filed #220 with the porting rules.
+- No js/ or tools/ change; check.js not run. Stopped at: picking #218, the #220 lab, or #219.
+
+## 2026-12-05 early (home, Claude Code): tracker cleanup, folder audit
+- Tracker: #95 unblocked (#97 closed, perksHp gone). #105 rescoped (Jess) as the umbrella for choice screens that
+  bypass G.UI.ask; filed #221 item choice and #222 bond pick under it. #126 sub-issues and list fixed.
+- Folder audit written (docs/AI Outputs/Repo-Structure). Removed ohmyposh transfer/, landing-skills/, quick skills/,
+  art_test_mockups/ (Jess ran the git rm; the hook blocks it), the empty _delete_/ and ignored local leftovers.
+- Decided: out/telemetry/ stays (decision 2026-11-30-166-telemetry-rulings). No game code; check.js not run.
+- Stopped at: Jess's picks on the audit findings; DEVLOG is past 40 KB and wants a rotation.
