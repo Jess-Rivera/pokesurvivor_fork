@@ -289,3 +289,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Decided: room cards need a full ECS rewrite, a Vite dev server for development, and bitECS as the lean. The rulings stay in the talk file until a method wins.
 - No js/ or tools/ change. check.js not run (docs only). explore/130-test-maps merged to main.
 - Stopped at: the choice between the two map methods.
+
+## 2026-12-26 (Quick, work), repo restructure talk (#262)
+- Changed: a research report and two working lists (`naming-rules.md`, `folder-structure.md`) in `docs/AI Outputs/Repo-Structure/`. Filed #262 and opened `chore/262-repo-restructure`. Tag `cloud-phase-reference` marks the last commit that has the cloud code.
+- Decided (Jess): lowercase kebab names except the 11 ALL CAPS root files, and `docs/` by kind and area. Also a generated DECISIONS index, a self-contained UI library and a hosted build only (#216 closes). Decisions 2026-12-26-262-repo-restructure-rules and 2026-12-26-216-hosted-build-only.
+- Decided: the current tests and the loose tools/ scripts stay put until the ECS branch.
+- No js/ or tools/ change. check.js not run (docs only).
+- Stopped at: the decision that replaces the HUD-STYLE retirement rule, then the two code plans.

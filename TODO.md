@@ -11,20 +11,19 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-26)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 maps first. explore/130-test-maps is in main. Jess picks the map method (STATE.md START HERE), then a new
+0. #262 repo restructure first, on chore/262-repo-restructure (STATE.md START HERE). Then #130 maps: Jess picks the map method, then a new
    branch opens from main. Room cards need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
    - On a new UI parent branch, #257 is first: the screen-fixed canvas HUD parts move to the overlay
      (decision 2026-12-08-244-camera-test-layer-line).
-   - Then, on that branch: #245 start screen, #246 starter choice, #247, #248 (after #216), #237,
+   - Then, on that branch: #245 start screen, #246 starter choice, #247, #248, #237,
      #234, #230, #221 (umbrella #105), #179, #180
    - Other: #260 the keys in the two-step menus (ready). #253 dead chip CSS (ready). #252 the teal text and the Cards Taken tooltips of the pause detail
      (ready, its tooltip text is open). #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214,
      #110.
-   - Folder audit (docs/AI Outputs/Repo-Structure): Jess picks the findings.
-   - Triage: #183 #184 #185 #203 #215 #216 #220 #231 #251 #259.
+   - Triage: #183 #184 #185 #203 #215 #220 #231 #251 #259.
    - Later: #158, #210, #249 and #261 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
    - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
