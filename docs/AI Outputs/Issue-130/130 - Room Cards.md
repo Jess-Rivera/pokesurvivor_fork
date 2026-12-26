@@ -1,6 +1,6 @@
 # 130: Room cards (talk 6)
 
-Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has three parts: the card stage, the board, and the room cards. Two grill rounds closed it. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130 - Game Direction and Maps.md`.
+Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has five parts: the card stage, the board, the room cards, the modifier tags and the ECS direction. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130 - Game Direction and Maps.md`.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -210,6 +210,8 @@ The pocket stage of (1,2) has 15 empty cells for its placements.
 
 ## Room cards (Jess)
 
+Each number in the examples of this file is a placeholder. The numbers of the player and of the leader get tuning later.
+
 A room card shows a footprint: a 3x3 grid. The center cell is the main effect. The shaded cells are the adjacency effect. The four example shapes from Jess:
 
 | Shape | Adjacency cells | Count |
@@ -255,12 +257,90 @@ Respawn and an HP/sec modifier are two separate modifiers. One card can hold the
 - The enemies of a respawned room MUST chase the player out of the room.
 - A kill of the last enemy of the room MUST count as a clear, inside or outside the room. The clear adds 1 to the respawn counter. The room re-arms when the player is out of it.
 - A chaser follows until the player kills it. A leash distance is `[Open]`.
-- Each modifier MUST state if it moves with a chaser.
+- A stamped modifier MUST move with a chaser. A room modifier MUST NOT move with a chaser (see "Modifiers and tags").
 
 ## De-level (Jess)
 
 - A de-level MUST remove the last level-up card that the player took.
 - When the player gets the lost level again, the player MUST get a new pick.
+
+## The effect pool (Jess)
+
+The first draft of the effect pool for player cards:
+
+| Main effect | Adjacency effect |
+|---|---|
+| +1% XP | +1% XP |
+| +1% PokeCoin | +1% PokeCoin |
+| +1% Silver | +1% Silver |
+| Place a Move Trainer | +5% move speed |
+| Place a TR Shop | +5% dodge distance |
+| Place a PokeCenter (a new building that heals) | +10% {stat} |
+| Place a small chest | Reduce a negative modifier by 10 points |
+| Place a large chest | |
+| +5% move speed | |
+| +5% dodge distance | |
+| +10% {stat} | |
+| Place N typed objects, for example grass tufts that boost Grass types, or lava puddles that boost Fire types | |
+
+- A card MUST roll its main effect, its adjacency effect and its shape from pools. The model is the affix roll of Diablo.
+- An effect that reduces a negative modifier MUST take points off the total. For example, 10 points change a -15% XP total to -5%.
+- A typed object MUST boost a Pokemon only while the Pokemon stands in the area of the object.
+
+## Modifiers and tags (Jess)
+
+- Each modifier MUST have tags.
+- A room, a card or a spawned Pokemon MUST collect each active modifier. Then it MUST apply each modifier that has matching tags.
+
+The tags in the talk:
+
+| Group | Tags |
+|---|---|
+| Target | player, enemies, all |
+| Scope | room, stamped, onetime |
+
+| Scope | Rule |
+|---|---|
+| Room | The modifier applies at once, and only inside the boundary of the room. |
+| Stamped | The modifier goes on a Pokemon when the Pokemon spawns. The modifier moves with the Pokemon from room to room. |
+| Onetime | Jess gave the tag in an example. The rule is `[Open]`. |
+
+Example modifier list of one room, from Jess:
+
+| Modifier | Tags |
+|---|---|
+| Mod1 | player, room |
+| Mod2 | all, room |
+| Mod3 | enemies, stamped |
+| Mod4 | player, onetime |
+
+- XP, PokeCoin and Silver modifiers MUST be room modifiers. Thus a kill pays the rate of the room where the kill happens.
+- Idea: the scope of a typed object fits as an area tag, and a type tag (for example Grass) fits in the target group.
+
+## ECS direction (Jess)
+
+- If Jess selects room cards, the game MUST get a full rewrite to an ECS (entity component system). The Poisson disc and height method does not need the rewrite.
+- The game moves to rooms of the size of Hades or The Binding of Isaac. Thus hundreds of enemies and tens of thousands of projectiles are not a concern.
+- Terrain stays with the map work (the tileset and WFC side). The Leader AI stays its own modules.
+- Code structure calls belong to Jess.
+- Jess wants some tests, but not hundreds.
+
+Facts from the talk (Idea). None of these items ranks an option.
+
+| Topic | Fact |
+|---|---|
+| Language | JavaScript can run an ECS. At the scale of a Hades room, the gain of an ECS is structure, not speed. |
+| Libraries | bitECS keeps components in TypedArrays and holds numbers only. miniplex keeps components as plain objects. koota is between the two. An own ECS adds no dependency. |
+| Current entities | `WildEntity` has the subclass `Elite`, and `Elite` has the subclass `UberElite`. `PlayerEntity` has the subclasses `HumanPlayer` and `GymLeader`. In an ECS, Elite and Uber-Elite become components. |
+| Attack and defense | Today two attacker functions exist: `G.Stats.attackFactor` for the player and `G.Stats.enemyAttackFactor` for enemies (Power 27, `ENEMY_POWER`). `extraMul` multiplies five modifier sources. In an ECS, a wild attack becomes a move entity, and one attack path serves wild, leader and player. |
+| Moves | `docs/MOVE-AXIS-SCHEMA.md` splits each move into the axes Space, Delivery and Payload. Each axis fits as a component. An upgrade card fits as a tagged modifier on a move field. |
+| Relations | Team stores (`G.Team.link`), move instances that a slot owns (combat-architecture:H25) and bond groups become relation components. |
+| Order rules | H25 end reasons, D29 (the burst only at a natural end), R6 (children wait for the end of the step) and "active group first" (`activeGroup`) become the spec for the system order. A wrong order shows as a bug one frame late, not as a crash. |
+| Tests now | `tools/smokes/` holds 391 files. Most of the files read class fields, and thus most of them break in the rewrite. |
+| Ways to limit tests | A cap for each system. One file for each system. A check only after a bug gets past a feel test. Only the four kinds of the 2026-11-14 rule, with the retune test. |
+| Other work | The rewrite can absorb or waste #111, #187 to #204 and #219. #256 (PixiJS) also changes the renderer. |
+| Deferred code | `js/net/` reads entities directly. Under local-first, the code stays broken until the cloud phase. |
+| Saves | Saves hold copies, not live entities. Thus the save format does not change. |
 
 ## Effects of the rules (Idea)
 
@@ -321,7 +401,6 @@ Games that use a similar pattern:
 - [Open] Rotation: does a shape that is not the same as its mirror image also need a flip rule?
 - [Open] The names in the card terminology pass: "card", "pocket" and "board".
 - [Open] Can a card also read its neighbors, or does it only put effects on them?
-- [Open] Which currency does "Gold" mean: PokeCoin or Silver?
 - [Open] Can the player use a de-level to get a new pick, or does a limit apply?
 - [Open] A leash distance for chasers.
 - [Open] `js/world/world.js` says that flying Pokemon, ghosts and bosses ignore the terrain. Can chasers of those kinds cross walls?
@@ -330,4 +409,17 @@ Games that use a similar pattern:
 - [Open] The contents of the leader's deck, and its size for each loop and gym.
 - [Open] The weights that the leader uses to skip the gym card.
 - [Open] A stuck map: Jess checks it in his sketch.
+- [Open] The rule of the onetime scope.
+- [Open] Rarity tiers for rolled cards.
+- [Open] Where does the leader's deck come from: cards for each leader, a roll from pools for each leader, or a roll from shared pools? GLOSSARY.md "Leader principle" says that a person authors each difference of a leader by hand, for each gym.
+- [Open] Can an effect that reduces a negative modifier take a total above 0? Which tags does the effect hit?
+- [Open] "+10% Common monster spawn" needs a spawn tier. `js/systems/spawner.js` has no Common, Uncommon or Rare tier now.
+- [Open] Does a lava puddle still burn a Pokemon that is not a Fire type? In `js/world/world.js`, lava burns in the volcano biome.
+- [Open] Is a room that has a shop or a PokeCenter also a fight room?
+- [Open] ECS: does a projectile keep the attacker stats from the cast, or read them at the hit?
+- [Open] ECS: how do modifier sources combine? Today the five sources of `extraMul` multiply. The room card rule adds modifiers of the same stat.
+- [Open] ECS: do stage multipliers stay their own component, or become timed modifiers?
+- [Open] ECS: does a system keep derived stats in a component, or compute them at each read?
+- [Open] ECS: which library, or an own ECS?
+- [Open] The rule that limits the test count.
 - [Open] The room content model of 2026-12-19 uses routes A and B. A map from cards has no fixed routes. What happens to the room content ruling file that STATE.md lists as owed?
