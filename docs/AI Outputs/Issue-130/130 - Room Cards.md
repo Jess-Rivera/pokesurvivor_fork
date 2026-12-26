@@ -29,6 +29,7 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 - The gym is a card in the leader's deck. The leader does not want to play the gym card. The goal of the leader is to drain the resources of the player before the fight.
 - Some cards in the deck of the player help to force the gym card out of the leader's deck.
 - The flow of the card stage MAY change later. Jess said that the picks can get tuning.
+- The spawn system MUST get a rework for the room card method. The drip from a ring, the tides and the cap of 64 live enemies in `js/systems/spawner.js` describe the current game.
 
 ## Terms
 
@@ -55,6 +56,7 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 | Modifier | A change to a stat of a room, for example +5% XP. It stays on its cell for the map. |
 | Content | Enemies or objects that an effect puts in a room. The player beats them or uses them. |
 | Respawn | A keyword on a card. A cleared room in the footprint gets its content again. |
+| Spawn Level points | A cost on each card. When a side plays the card, the points raise the monster level of the map. |
 | Chaser | An enemy of a respawned room or an unvisited room that follows the player out of that room. |
 
 Jess: the card terms need a full terminology pass. GLOSSARY.md already uses three of the words for other things:
@@ -162,7 +164,10 @@ Current rule (decision 2026-10-22-gym-gate-is-a-pressure-mechanic-escalation-not
 Jess calls these rules the initial call for this version.
 
 - Each leader MUST have a set level. The set level comes from the target level of that gym in the current format, which uses time.
-- The base level of wild Pokemon MUST ramp with the count of room cards that the leader did not place yet.
+- Each card MUST have Spawn Level points. When a side plays the card, the points add to a total for the map.
+- Each 100 points MUST add 1 level to the monsters of the map.
+- A strong card SHOULD have more points than a weak card. Placeholder examples from Jess: a weak card +5, a strong card +20, an uber card +180.
+- The Spawn Level points replace an earlier answer of this talk: a ramp from the count of room cards that the leader did not place.
 
 Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon spawn at the run level. A gym fight is at the run level + 4 (GLOSSARY.md "Gym"). A change to the rule needs a new decision.
 
@@ -193,6 +198,7 @@ Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon 
 - In a pocket stage, the card that wins the blind draw of step 4 MUST go on a random empty cell next to any room.
 - The pocket reach MUST apply only to a cleared room that has 0 open doors. In a room that has 1 door, the side that loses the coin flip places no card.
 - The player MAY walk across an unvisited room and not clear it. The enemies of that room MUST chase the player, as the chasers of a respawned room do.
+- A kill of the last enemy of a room MUST start the card stage of that room, inside or outside the room. A respawned room is the exception (see "Respawn").
 - Room cards MUST stay face up after their owner places them.
 - Room card modifiers MAY depend on the board. Thus a pocket becomes a choice of risk and reward, not a placement rule.
 - A stuck map does not need a rule now. Jess checks it in his sketch first.
@@ -237,6 +243,7 @@ Example cards from Jess:
 | Leader | (not given) | -0.5% HP/sec. Cleared rooms respawn. |
 
 - `[Proposed]` The placer SHOULD turn the footprint before the placement. Jess leans to rotation. Without rotation, one effect can need a card for each facing.
+- A shape that is not the same as its mirror image MUST also have a flip. Such a shape has up to 8 facings. The four example shapes do not need a flip, because a turn already gives the mirror image of each one.
 - An adjacency effect on an empty cell MUST stay on that cell. The effect MUST apply to each room that a card puts on the cell later.
 - Modifiers of the same stat MUST add. The total has no cap.
 - A total below 0 MUST apply. For example, -120% XP takes XP from the player.
@@ -257,6 +264,7 @@ Respawn and an HP/sec modifier are two separate modifiers. One card can hold the
 - The enemies of a respawned room MUST chase the player out of the room.
 - A kill of the last enemy of the room MUST count as a clear, inside or outside the room. The clear adds 1 to the respawn counter. The room re-arms when the player is out of it.
 - A chaser follows until the player kills it. A leash distance is `[Open]`.
+- A chaser MUST follow the player through doors.
 - A stamped modifier MUST move with a chaser. A room modifier MUST NOT move with a chaser (see "Modifiers and tags").
 
 ## De-level (Jess)
@@ -357,9 +365,10 @@ Facts from the talk. None of these items ranks an option.
 | Information | The discard piles, the Buried piles and the board are face up. A player who knows the leader's deck list can count the cards that stay in the leader's draw pile and hand. |
 | Reshuffle | Top removal on an empty draw pile shuffles first. Thus the gym card can come back from the discard pile and show on the same removal. |
 | Map shape | A coin flip decides a room that has 1 door. When the leader wins the flip, its card is the only placement, and the leader stalls for free. A map that has many 1-door rooms gives the leader more stalls. |
-| Stalls cost the leader | The wild level ramps with the leader's room cards that are not placed. Thus each card that the leader places makes the next rooms harder. |
+| Each card has a cost | Each played card adds Spawn Level points. Thus a strong player card and a leader card that stalls both raise the monster level of the map. |
+| Level sources | Spawn Level points, gym escalation (+1 for each card stage after the gym card) and the respawn counter (+1 for each respawn) all raise monster levels. |
 | Facings | Rotation gives 1 facing to the plus and the X, and 4 facings to the corner and the C. |
-| Clear from a distance | A kill anywhere clears a room. Thus a kill of the chasers of an unvisited room can clear that room while the player is in a different room. |
+| Clear from a distance | A kill anywhere clears a room and starts its card stage. Thus the player can start the card stage of a room from a different room. A kill of the last chasers of two rooms gives two card stages. |
 | Gym position | The player places a gym card that a removal reveals. Thus the player selects where the gym fight sits. |
 | Where pockets form | A pocket forms on the inside of a bend in the path of the player. A room that a card puts into the inside corner of an L starts with 2 sides full. |
 | Few open doors | A normal card stage fills each empty side of the cleared room when the two sides have cards. Thus a cleared room seldom keeps an open door. |
@@ -396,15 +405,11 @@ Games that use a similar pattern:
 
 ## Open
 
-- [Open] The direction of the wild level ramp. Do removed cards, action cards and the gym card count toward it?
-- [Open] A kill of the chasers of an unvisited room clears that room. Does that clear start a card stage at the doors of that room?
-- [Open] Rotation: does a shape that is not the same as its mirror image also need a flip rule?
 - [Open] The names in the card terminology pass: "card", "pocket" and "board".
 - [Open] Can a card also read its neighbors, or does it only put effects on them?
 - [Open] Can the player use a de-level to get a new pick, or does a limit apply?
 - [Open] A leash distance for chasers.
 - [Open] `js/world/world.js` says that flying Pokemon, ghosts and bosses ignore the terrain. Can chasers of those kinds cross walls?
-- [Open] How do chasers cross a door when the camera pans to the next room (talk 1)?
 - [Open] The kinds of content, and the contents of action cards.
 - [Open] The contents of the leader's deck, and its size for each loop and gym.
 - [Open] The weights that the leader uses to skip the gym card.
@@ -422,4 +427,7 @@ Games that use a similar pattern:
 - [Open] ECS: does a system keep derived stats in a component, or compute them at each read?
 - [Open] ECS: which library, or an own ECS?
 - [Open] The rule that limits the test count.
+- [Open] Do Spawn Level points also raise the leader's set level?
+- [Open] Does the Spawn Level total carry to the next map?
+- [Open] Does a removed card add its Spawn Level points? Does the gym card have points?
 - [Open] The room content model of 2026-12-19 uses routes A and B. A map from cards has no fixed routes. What happens to the room content ruling file that STATE.md lists as owed?
