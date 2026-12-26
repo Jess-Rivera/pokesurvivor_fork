@@ -9,10 +9,10 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-19)
+## Next (Jess 2026-12-01, updated 2026-12-26)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 maps first, on explore/130-test-maps (STATE.md START HERE): the open room content items, then the room
-   content ruling file. The method for `generate` is still open. feature/126-ui-work-2 is in main. The UI slices wait:
+0. #130 maps first. explore/130-test-maps is in main. Jess picks the map method (STATE.md START HERE), then a new
+   branch opens from main. Room cards need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/AI Outputs/Issue-254/254 - Grilling Findings.md.

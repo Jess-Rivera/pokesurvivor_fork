@@ -282,3 +282,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Decided (Jess, in chat): the model above, no Gym Leader or Legendary in the boss kinds, and difficulty changes counts and tiers. The ruling file waits for his OK.
 - No js/ or tools/ change. check.js not run (docs only). The oldest DEVLOG entries moved to docs/DEVLOG-archive.md.
 - Stopped at: the open room content items in STATE.md.
+
+## 2026-12-26 (Quick, work), map talk 6 (#130): room cards and ECS
+- Jess brought back his Poisson disc plus height method. Then he proposed room cards: the player and the Gym Leader build a grid map in a card stage after each room. Record: `docs/AI Outputs/Issue-130/130 - Room Cards.md`.
+- Settled in chat: the card stage and piles, the gym card, the board (no edge, pockets), 3x3 footprints, respawn, modifier tags and Spawn Level points.
+- Decided: room cards need a full ECS rewrite, a Vite dev server for development, and bitECS as the lean. The rulings stay in the talk file until a method wins.
+- No js/ or tools/ change. check.js not run (docs only). explore/130-test-maps merged to main.
+- Stopped at: the choice between the two map methods.
