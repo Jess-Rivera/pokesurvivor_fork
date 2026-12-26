@@ -245,7 +245,7 @@ Example cards from Jess:
 - `[Proposed]` The placer SHOULD turn the footprint before the placement. Jess leans to rotation. Without rotation, one effect can need a card for each facing.
 - A shape that is not the same as its mirror image MUST also have a flip. Such a shape has up to 8 facings. The four example shapes do not need a flip, because a turn already gives the mirror image of each one.
 - An adjacency effect on an empty cell MUST stay on that cell. The effect MUST apply to each room that a card puts on the cell later.
-- Modifiers of the same stat MUST add. The total has no cap.
+- Modifiers of the same stat MUST add. The total has no cap. In the ECS model, the rule is the "increased" step (see "ECS direction").
 - A total below 0 MUST apply. For example, -120% XP takes XP from the player.
 - Negative XP MAY de-level the team (see "De-level").
 - An HP/sec modifier MUST apply only while the player is in that room.
@@ -333,12 +333,28 @@ Example modifier list of one room, from Jess:
 - Code structure calls belong to Jess.
 - Jess wants some tests, but not hundreds.
 
+ECS rules from Jess:
+
+- A projectile MUST keep the attacker stats from the cast. The current `G.Stats.attackFactor` already works this way. Thus a shot that crosses a door keeps the modifiers of the room where the cast happened.
+- Modifiers MUST combine in the order of Path of Exile:
+  1. Flat values add.
+  2. All "increased" percents add into one sum.
+  3. Each "more" percent multiplies the result on its own.
+- Stage multipliers MUST become timed modifiers. The move to a manual attack and aim system comes before the ECS rewrite or with it (#175).
+- A system MUST compute derived stats (for example Atk) at each read. A system MUST NOT keep them in a component. The current getters (for example `get atk()`) work this way.
+- Development MUST use a Vite dev server. Jess uses Vite in other projects.
+- The shipped build MUST still boot on `file://` (#216).
+- `[Proposed]` Jess leans to bitECS for the ECS library.
+
 Facts from the talk (Idea). None of these items ranks an option.
 
 | Topic | Fact |
 |---|---|
+| Increased or more | Card text must say "increased" or "more". The five sources of `extraMul` multiply now, so they are all "more". If one source becomes "increased", the current damage numbers change. |
+| Stages | Mainline stages are not linear: +1 is x1.5 and -1 is x0.67. Thus a stage modifier fits in the "more" step, with its value from the stage table. |
+| Read at each read | A derived stat cannot be stale, because room modifiers change at each door and stages run out. At the scale of a Hades room, the cost is small. |
 | Language | JavaScript can run an ECS. At the scale of a Hades room, the gain of an ECS is structure, not speed. |
-| Libraries | bitECS keeps components in TypedArrays and holds numbers only. miniplex keeps components as plain objects. koota is between the two. An own ECS adds no dependency. |
+| Libraries | See "ECS libraries". |
 | Current entities | `WildEntity` has the subclass `Elite`, and `Elite` has the subclass `UberElite`. `PlayerEntity` has the subclasses `HumanPlayer` and `GymLeader`. In an ECS, Elite and Uber-Elite become components. |
 | Attack and defense | Today two attacker functions exist: `G.Stats.attackFactor` for the player and `G.Stats.enemyAttackFactor` for enemies (Power 27, `ENEMY_POWER`). `extraMul` multiplies five modifier sources. In an ECS, a wild attack becomes a move entity, and one attack path serves wild, leader and player. |
 | Moves | `docs/MOVE-AXIS-SCHEMA.md` splits each move into the axes Space, Delivery and Payload. Each axis fits as a component. An upgrade card fits as a tagged modifier on a move field. |
@@ -349,6 +365,64 @@ Facts from the talk (Idea). None of these items ranks an option.
 | Other work | The rewrite can absorb or waste #111, #187 to #204 and #219. #256 (PixiJS) also changes the renderer. |
 | Deferred code | `js/net/` reads entities directly. Under local-first, the code stays broken until the cloud phase. |
 | Saves | Saves hold copies, not live entities. Thus the save format does not change. |
+
+### ECS libraries (Idea)
+
+GitHub figures on 2026-12-26. The library choice is `[Open]`. Jess decides it. None of these rows ranks an option.
+
+| Option | GitHub stars | Last push | License | Status | Component storage | Relations |
+|---|---|---|---|---|---|---|
+| [bitECS](https://github.com/NateTheGreatt/bitECS) | 1561 | 2026-08 | MPL-2.0 | Active (0.4) | Number IDs. A store can be any shape. TypedArrays are the fast path ([docs](https://github.com/NateTheGreatt/bitECS/blob/main/docs/Intro.md)). | Yes: `createRelation`. A `Hierarchy` query gives parents before children. |
+| [miniplex](https://github.com/hmans/miniplex) | 1074 | 2026-04 | MIT | Active, slow | Plain JS objects | Not found in the docs |
+| [koota](https://github.com/pmndrs/koota) | 781 | 2026-12-26 | ISC | Active (v0.6.6) | Object traits, and tag traits that have no data | Yes: `relation` |
+| [Becsy](https://lastolivegames.github.io/becsy/guide/introduction) | 301 | 2026-10 | MIT | Active (v0.16) | ArrayBuffer, plus references to JS objects | Two-way entity references. It orders systems from the data that each system reads and writes. |
+| [apecs](https://github.com/diffusionstudio/apecs) | 89 | 2026-09 | MIT | New (v0.1.0) | Numbers in typed arrays | Yes, plus a scheduler and change detection |
+| [geotic](https://github.com/ddmills/geotic) | 199 | 2025-03 | MIT | Last release 2021 | Class components | Not found |
+| [Ape-ECS](https://github.com/fritzy/ape-ecs) | 312 | 2023-03 | MIT | Last release 2020 | Plain object components | Entity reference values |
+| [ECSY](https://github.com/ecsyjs/ecsy) | 1151 | 2025-04 | MIT | Archived | Class components | N/A |
+| [wolf-ecs](https://github.com/EnderShadow8/wolf-ecs) | 143 | 2022-09 | MIT | Archived | Typed arrays | N/A |
+| Own ECS | N/A | N/A | Own | N/A | The choice of Jess | The relations that Jess builds |
+
+Facts for each library:
+
+- Each library is an npm package in TypeScript or ESM. Under Vite, the game can import a library from `node_modules`.
+- The game already has runtime libraries. `js/vendor/` holds minified copies of Preact, the Preact hooks, htm and the two Preact signals files, each with its license file. `tools/vendor/` holds cytoscape for tools only. `package.json` lists only dev dependencies.
+- The React bindings of koota and the React and Solid bindings of apecs do not help, because the overlay uses Preact.
+
+An own ECS needs these parts:
+
+- Entity IDs, component maps and tag queries
+- A relation and cleanup system for `Owner{slot}`, `TeamMember` and `Group`
+- A command buffer that waits for the end of the step (rule R6)
+
+An own ECS adds no dependency and keeps the vanilla `G.*` style. It has no library docs, no community and no debug tools.
+
+Facts about bitECS (Idea):
+
+| Topic | Fact |
+|---|---|
+| Relations | `createRelation` fits `Owner{slot}`, `TeamMember` and `Group`. A `Hierarchy` query gives parents before children. |
+| Stores | A store can be any shape. Thus a modifier list can be an array of objects for each entity. |
+| Systems | bitECS has queries and no system type. The game writes the system order as a list of functions. |
+| Removal | A removed entity stays in the current query results. It leaves at the next query. Rule R6 defers spawns, not removals. |
+| Builds | Version 0.4.0 ships ESM and CommonJS builds only ([package.json](https://github.com/NateTheGreatt/bitECS/blob/main/package.json)). A Vite build bundles it. |
+| License | MPL-2.0 applies to each file. An unchanged copy keeps its license file. A change to a bitECS file stays MPL-2.0 and public. |
+
+### Vite (Idea)
+
+Facts from the talk. None of these items ranks an option.
+
+| Topic | Fact |
+|---|---|
+| Entry | Vite uses an HTML file as its entry. `dev.html` becomes that entry. |
+| Imports | `import` statements replace the `<script>` list of `dev.html` and the `NEED` list in `js/main.js`. |
+| Console | The `G` namespace on `dev.html` is the debug path. Modules must put the parts that Jess reads on `window.G`. |
+| Default build | `vite build` writes `<script type="module">` and chunk files that have hashes. A browser blocks module scripts on `file://`. Thus the default output fails #216. |
+| Build fixes | `vite-plugin-singlefile` puts all JS and CSS into one `index.html`. An IIFE output with `inlineDynamicImports` gives one classic script, as `js/app.min.js` is now. |
+| `tools/build.js` | It writes `index.html`, `js/app.min.js` and `version.json`. A Vite build replaces it or runs inside it. |
+| Other files | `sw.js` may list file names to cache. ONBOARDING.md section 3 says that the game has no build step. The `format` script lists globs for the current files. |
+| Vendored libraries | Preact, the hooks, htm and signals can move to npm or stay in `js/vendor/`. |
+| TypeScript | Vite supports TypeScript. The graph-grammar scripts use `// @ts-check` on plain JS. |
 
 ## Effects of the rules (Idea)
 
@@ -421,11 +495,10 @@ Games that use a similar pattern:
 - [Open] "+10% Common monster spawn" needs a spawn tier. `js/systems/spawner.js` has no Common, Uncommon or Rare tier now.
 - [Open] Does a lava puddle still burn a Pokemon that is not a Fire type? In `js/world/world.js`, lava burns in the volcano biome.
 - [Open] Is a room that has a shop or a PokeCenter also a fight room?
-- [Open] ECS: does a projectile keep the attacker stats from the cast, or read them at the hit?
-- [Open] ECS: how do modifier sources combine? Today the five sources of `extraMul` multiply. The room card rule adds modifiers of the same stat.
-- [Open] ECS: do stage multipliers stay their own component, or become timed modifiers?
-- [Open] ECS: does a system keep derived stats in a component, or compute them at each read?
-- [Open] ECS: which library, or an own ECS?
+- [Open] ECS: which library, or an own ECS? Jess leans to bitECS (see "ECS libraries").
+- [Open] Vite: which build gives a single file that boots on `file://`: `vite-plugin-singlefile` or an IIFE output?
+- [Open] Vite: do Preact, the hooks, htm and signals move to npm or stay in `js/vendor/`?
+- [Open] Vite: plain JS with `// @ts-check`, or TypeScript?
 - [Open] The rule that limits the test count.
 - [Open] Do Spawn Level points also raise the leader's set level?
 - [Open] Does the Spawn Level total carry to the next map?
