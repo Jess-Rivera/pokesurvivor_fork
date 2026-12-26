@@ -1,9 +1,11 @@
 # 130: Room cards (talk 6)
 
-Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130 - Game Direction and Maps.md`.
+Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has three parts: the card stage, the board, and the room cards. Two grill rounds closed it. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130 - Game Direction and Maps.md`.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
+
+Jess: the rulings stay in this file until one map method wins. Then a docs/decisions file records them.
 
 ## Background
 
@@ -14,6 +16,8 @@ Before talk 6, Jess tested a map method outside this repo. Jess liked this versi
 3. Height: a second noise field sets the height of each site. The slope between two neighbors makes an open link, a ledge (one way, high to low) or a cliff (no link).
 
 The result is a semi-open map of rooms. The talk 6 idea is different. The map does not come from a generator before the run. The player and the Gym Leader make the map during play, one room at a time.
+
+Jess: the two methods (room cards, and the Poisson disc and height) are both on the table.
 
 Current game (`js/world/world.js`): the world is one open arena that has no edge. The game makes terrain from noise in chunks of 16 by 16 tiles. `G.World.setArena` makes a round arena that has walls for a gym fight. The game has no rooms now.
 
@@ -39,10 +43,27 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 | Hand | The cards that one side holds. The full size is 3. Jess chose 3 from the rule of 3 that roguelikes use. |
 | Discard pile | The face-up pile of one side. The two discard piles are face up. |
 | Board | The room cards that are on doors. A card on the board is not in its draw pile or its discard pile. |
-| Spent pile | The pile for action cards after their effect. The pile is face up. The name is `[Open]` (Jess also said "exile"). |
+| Buried pile | The pile for action cards after their effect. The pile is face up. Jess chose the name. It replaces "exhausted", because GLOSSARY.md "Fatigue" uses "exhausted" for a copy at 80% fatigue or more. |
 | Stack | A term from Magic: The Gathering. A card that a side picked is on the stack until the side puts it on a door. |
 | Response window | A step in which the other side can play a card. Jess models the windows on the priority system of Magic: The Gathering. |
 | Collection | The cards that the player keeps for all runs. |
+| Pocket | A cleared room that has no open door. Rooms hold all 4 sides of a pocket. |
+| Pocket stage | The card stage after the player clears a pocket. |
+| Footprint | The 3x3 grid that a room card shows. |
+| Main effect | The effect of the center cell of a footprint. It applies to the room of the card. |
+| Adjacency effect | The effect of the shaded cells of a footprint. Each shaded cell touches the center cell by a side or by a corner. |
+| Modifier | A change to a stat of a room, for example +5% XP. It stays on its cell for the map. |
+| Content | Enemies or objects that an effect puts in a room. The player beats them or uses them. |
+| Respawn | A keyword on a card. A cleared room in the footprint gets its content again. |
+| Chaser | An enemy of a respawned room or an unvisited room that follows the player out of that room. |
+
+Jess: the card terms need a full terminology pass. GLOSSARY.md already uses three of the words for other things:
+
+| Word | Other meaning in GLOSSARY.md |
+|---|---|
+| Card | Level-up cards (Cards Taken, Card Reroll) and the cards of a leader mon |
+| Pocket | The pockets of the Character Upgrades |
+| Board | The UI library board. The PokeSwarm board is also a board. |
 
 ## The card stage (Jess)
 
@@ -79,12 +100,14 @@ flowchart TD
   E --> H[Leader discards its hand and draws 3]
 ```
 
+- Each response window MUST allow one response at most. A response MUST NOT get a response. Jess wants the card stage short and simple.
+
 ## Hands and piles (Jess)
 
 - A hand of 3 cards MUST cover the full card stage. A response costs a card that the side can also put on a door.
 - A room card on the board MUST NOT go back to its draw pile or its discard pile on that map.
-- After an action card has its effect, the card MUST go to the spent pile.
-- The board and the spent pile MUST go back to their owner at the start of the next map.
+- After an action card has its effect, the card MUST go to the Buried pile.
+- The board and the Buried pile MUST go back to their owner at the start of the next map.
 - The card that loses the blind draw of step 4 MUST go to the discard pile of its owner.
 - If a draw pile has fewer than 3 cards, the side MUST draw the cards that are there. The side plays the card stage with a short hand.
 - A side MUST shuffle its discard pile into a new draw pile only when its draw pile has 0 cards.
@@ -108,6 +131,8 @@ Other action cards MAY lower the hand size of the leader.
 - If the leader's draw pile has 0 cards, top removal MUST shuffle the leader's discard pile into a new draw pile first.
 - A card that the leader picked is on the stack. Hand removal MUST NOT see or remove the card on the stack. It sees only the other cards in the hand.
 - A normal card MUST NOT act on the stack. Very rare cards MAY act on the stack.
+- If the gym card takes the last open door, the card on the stack MUST go on an empty cell next to any room (the pocket reach).
+- A removal can reveal the gym card at 3a1 or 3b1. Then the leader's card on the stack MUST still go on another open door, if one is open. If the gym card takes the third door, step 4 does not run.
 
 ## The gym card (Jess)
 
@@ -118,6 +143,7 @@ Other action cards MAY lower the hand size of the leader.
   - The player goes into the gym.
   - The player and the leader have no cards. Then the only next step is the fight with the leader.
 - In this version of the game, regeneration of HP for each second MUST NOT be a persistent buff that the player can get.
+- A timer MUST NOT be a pressure. The decks and escalation are the only pressure.
 
 ### Escalation after the gym card (Jess)
 
@@ -127,7 +153,18 @@ The pressure after the gym card is a choice of the player, not a timer:
 2. The player goes into a room that the player did not clear before. A card stage follows the room. Escalation is 1.
 3. The player can walk across cleared rooms to the gym. Or the player can go into a new room, and the next card stage adds 1 to escalation.
 
-Current rule (decision 2026-10-22-gym-gate-is-a-pressure-mechanic-escalation-not-come-when, canonical BOSS-REWORK.md "3f. Gate escalation"): a gym gate opens a 37 s grace. Then every 10 s, the wild spawn level and the leader's locked level rise by 1, with no cap. The talk 6 idea replaces the timer with a step for each card stage. A change to the rule needs a new decision.
+- Each step of escalation MUST add 1 to the wild spawn level and 1 to the leader's locked level, as the current bump does.
+
+Current rule (decision 2026-10-22-gym-gate-is-a-pressure-mechanic-escalation-not-come-when, canonical BOSS-REWORK.md "3f. Gate escalation"): a gym gate opens a 37 s grace. Then every 10 s, the wild spawn level and the leader's locked level rise by 1, with no cap. `G.Gym.escBump()` holds one shared value. The game reads the value at wild spawn and at gym entry. The talk 6 idea keeps the bump and replaces the timer with a step for each card stage. A change to the rule needs a new decision.
+
+## Levels (Jess)
+
+Jess calls these rules the initial call for this version.
+
+- Each leader MUST have a set level. The set level comes from the target level of that gym in the current format, which uses time.
+- The base level of wild Pokemon MUST ramp with the count of room cards that the leader did not place yet.
+
+Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon spawn at the run level. A gym fight is at the run level + 4 (GLOSSARY.md "Gym"). A change to the rule needs a new decision.
 
 ## Between maps (Jess)
 
@@ -141,6 +178,90 @@ Current rule (decision 2026-10-22-gym-gate-is-a-pressure-mechanic-escalation-not
 - The leader's deck MUST get better (harder) as the loop number and the gym number rise.
 - The game MUST NOT show the leader's deck list. The player learns the list from play. Jess calls the knowledge implicit progression: something that the real player gains. Explicit progression is something that the player earns in the game.
 
+## The board (Jess)
+
+- The grid MUST have no edge.
+- The Start room MUST be at (0,0). The map grows from Start.
+- Start MUST have 4 doors: right (1,0), left (-1,0), up (0,1) and down (0,-1).
+- Start MUST hold a fight, as each other room does. The first card stage follows that fight.
+- A card stage fills 3 doors at most. Thus the 4th door of Start stays open. A card stage at a neighbor of that cell can fill it, and a pocket stage can fill it.
+- Each empty side of a room MUST be a door. A side MUST NOT be a wall.
+
+### Pockets (Jess)
+
+- In a pocket stage, each placement MAY go on any empty cell next to any room on the map. The rule applies to the player and the leader.
+- In a pocket stage, the card that wins the blind draw of step 4 MUST go on a random empty cell next to any room.
+- The pocket reach MUST apply only to a cleared room that has 0 open doors. In a room that has 1 door, the side that loses the coin flip places no card.
+- The player MAY walk across an unvisited room and not clear it. The enemies of that room MUST chase the player, as the chasers of a respawned room do.
+- Room cards MUST stay face up after their owner places them.
+- Room card modifiers MAY depend on the board. Thus a pocket becomes a choice of risk and reward, not a placement rule.
+- A stuck map does not need a rule now. Jess checks it in his sketch first.
+
+Example from Jess's sketch: after 6 card stages, the map has 17 rooms, and the player cleared 6 of them. Room (1,2) becomes a pocket when the player clears it:
+
+| Side of (1,2) | Room there | Placed after the clear of |
+|---|---|---|
+| Down | (1,1) | Room 1 |
+| Left | (0,2) | Room 1 |
+| Right | (2,2) | Room 3 |
+| Up | (1,3) | Room 5 |
+
+The pocket stage of (1,2) has 15 empty cells for its placements.
+
+## Room cards (Jess)
+
+A room card shows a footprint: a 3x3 grid. The center cell is the main effect. The shaded cells are the adjacency effect. The four example shapes from Jess:
+
+| Shape | Adjacency cells | Count |
+|---|---|---|
+| Plus | up, down, left, right | 4 |
+| Corner | up-left, up, left | 3 |
+| C | up, up-right, right, down-right, down | 5 |
+| X | the 4 corners | 4 |
+
+An effect gives modifiers or content to a room:
+
+| Output | Examples | Life |
+|---|---|---|
+| Modifier | +5% XP, +10% Common spawns, -15% XP, -0.5% HP/sec | Stays on its cell for the map |
+| Content | Enemies and objects | The player beats it or uses it |
+
+Example cards from Jess:
+
+| Owner | Main effect | Adjacency effect |
+|---|---|---|
+| Player | +5% XP | +5% Gold |
+| Leader | +10% Common monster spawn | -15% XP |
+| Leader | (not given) | -0.5% HP/sec. Cleared rooms respawn. |
+
+- `[Proposed]` The placer SHOULD turn the footprint before the placement. Jess leans to rotation. Without rotation, one effect can need a card for each facing.
+- An adjacency effect on an empty cell MUST stay on that cell. The effect MUST apply to each room that a card puts on the cell later.
+- Modifiers of the same stat MUST add. The total has no cap.
+- A total below 0 MUST apply. For example, -120% XP takes XP from the player.
+- Negative XP MAY de-level the team (see "De-level").
+- An HP/sec modifier MUST apply only while the player is in that room.
+- A card MUST NOT re-arm a cleared room, unless the card has the respawn keyword.
+
+## Respawn (Jess)
+
+Respawn and an HP/sec modifier are two separate modifiers. One card can hold the two.
+
+- Only leader cards MAY have the respawn keyword.
+- Respawn MUST apply on each clear of a room in its footprint, for the full map.
+- A respawned room MUST re-arm when the player leaves it. A clear stays clear while the player is in the room.
+- A clear of a respawned room MUST NOT start a card stage.
+- Each respawned room MUST have its own respawn counter. Each respawn MUST add 1 enemy level in that room. The respawn counter is not the gym escalation.
+- The player MAY walk across a respawned room and not clear it.
+- The enemies of a respawned room MUST chase the player out of the room.
+- A kill of the last enemy of the room MUST count as a clear, inside or outside the room. The clear adds 1 to the respawn counter. The room re-arms when the player is out of it.
+- A chaser follows until the player kills it. A leash distance is `[Open]`.
+- Each modifier MUST state if it moves with a chaser.
+
+## De-level (Jess)
+
+- A de-level MUST remove the last level-up card that the player took.
+- When the player gets the lost level again, the player MUST get a new pick.
+
 ## Effects of the rules (Idea)
 
 Facts from the talk. None of these items ranks an option.
@@ -153,39 +274,60 @@ Facts from the talk. None of these items ranks an option.
 | Grow or push | A removal card means one less room. Thus the player gets less drain, but also less XP, fewer catches and less loot. |
 | The leader's own clock | Leader responses at 2a1 and 2b1 also take cards from the leader's deck. Thus a leader that responds brings its gym card nearer. |
 | The player's clock | The player's deck also gets smaller on each map. If the player's deck becomes empty first, the leader puts cards on more doors. A thin deck at a shop gives better cards but fewer doors that the player controls. |
-| Information | The discard piles, the spent piles and the board are face up. A player who knows the leader's deck list can count the cards that stay in the leader's draw pile and hand. |
+| Information | The discard piles, the Buried piles and the board are face up. A player who knows the leader's deck list can count the cards that stay in the leader's draw pile and hand. |
 | Reshuffle | Top removal on an empty draw pile shuffles first. Thus the gym card can come back from the discard pile and show on the same removal. |
 | Map shape | A coin flip decides a room that has 1 door. When the leader wins the flip, its card is the only placement, and the leader stalls for free. A map that has many 1-door rooms gives the leader more stalls. |
+| Stalls cost the leader | The wild level ramps with the leader's room cards that are not placed. Thus each card that the leader places makes the next rooms harder. |
+| Facings | Rotation gives 1 facing to the plus and the X, and 4 facings to the corner and the C. |
+| Clear from a distance | A kill anywhere clears a room. Thus a kill of the chasers of an unvisited room can clear that room while the player is in a different room. |
 | Gym position | The player places a gym card that a removal reveals. Thus the player selects where the gym fight sits. |
+| Where pockets form | A pocket forms on the inside of a bend in the path of the player. A room that a card puts into the inside corner of an L starts with 2 sides full. |
+| Few open doors | A normal card stage fills each empty side of the cleared room when the two sides have cards. Thus a cleared room seldom keeps an open door. |
+| No lock | If the player clears every room, the cleared rooms are the full map. A finite map on a grid that has no edge always has empty cells around it. Each empty side is a door. |
+| Stacks on empty cells | Adjacency effects from several cards add on one empty cell. The next card on that cell gets the full stack. The leader can put drain on the empty cells next to the likely doors of the player. |
+| Pockets stack most | A pocket is in range of up to 8 footprints. A room at the edge of the map has fewer neighbors. |
+| Leader rooms | An adjacency effect of the player can land on a leader room. Thus a leader room can pay the player. |
+| Farms | Only the leader can make a respawned room. A farm exists only where a leader respawn room is in range of the player's +XP footprints. |
+| Toll on the path | A respawned room on the path to the gym costs one more enemy level each time the player clears it. |
+| Two fights at once | Chasers follow the player into the next room. If that room is live, the player fights the two groups together. |
+| Spawn floor | A spawn modifier below 0 cannot make fewer than 0 enemies. Thus spawn stats stop at 0, and XP and currency go negative. |
+| De-level cost | Team level sets max HP (`js/entities/player.js:maxHpAt`) and damage (`G.Stats.attackFactor`). The XP curve is Medium Fast, total n^3 (`G.Stats.xpToNext`). Thus a fixed percentage drain takes more XP late in a run. |
+| De-level reroll | The player can go into a -XP room on purpose, lose the last level-up card, and get a new pick. |
 | Feel risk: downtime | A card stage has up to 3 picks and 4 response windows after each room. If rooms are short, the card stage can take longer than the fight. |
 | Feel risk: walks back | Doors that link back can make long walks through cleared rooms to the gym. |
+| Feel risk: small numbers | The player cannot feel +5% XP in a fight. The room may need to show its stack of modifiers. |
 
 Games that use a similar pattern:
 
 | Game | Pattern |
 |---|---|
-| Loop Hero | The player builds the map from a deck of cards. Each card adds danger and loot. |
+| Loop Hero | The player builds the map from a deck of cards. Each card adds danger and loot, and some tiles change the tiles next to them. |
 | Darkest Dungeon | Supplies drain over an expedition before the boss. |
 | Hades | A door shows the reward behind it before the player selects it. |
 | Halls of Torment | A "Time Remaining" counter shows how near the final boss is. A count of the leader's deck could show the same thing. |
+| Islanders | A building scores from the buildings in an area around it. |
 
 ## Links to other #130 work (Idea)
 
 - Talk 3, method C (abstract grid): rooms sit on a grid, and links join only grid neighbors. The talk 6 grid uses the same shape.
-- The room content model of 2026-12-19 (STATE.md) gives each route a role table: encounter, obstacle, puzzle, gate and boss. The role tables MAY become the contents of room cards and of the leader's deck.
+- The room content model of 2026-12-19 (STATE.md) gives each route a role table: encounter, obstacle, puzzle, gate and boss. A map from cards has no fixed routes. The role tables MAY become the content kinds of room cards.
+- The props in `js/world/world.js` (rock, chest, grass, altar, spring, bigchest, trap) MAY become content.
 - Fatigue and the Morale panel (#237) MAY be the resources that the leader drains.
 
 ## Open
 
-- [Open] A cleared room can have no open door. Then the gym card or a room card has no place. Jess said that the problem has a solution.
-- [Open] Response chains: one response for each window, or a chain as on the stack of Magic: The Gathering? A hand of 3 limits a chain.
-- [Open] A removal can reveal the gym card at 3a1 or 3b1. Then what happens to the card on the stack? Does step 4 still run?
-- [Open] What does one step of escalation do? Is it +1 level, as in the current gate rule?
-- [Open] The contents of room cards and of action cards.
+- [Open] The direction of the wild level ramp. Do removed cards, action cards and the gym card count toward it?
+- [Open] A kill of the chasers of an unvisited room clears that room. Does that clear start a card stage at the doors of that room?
+- [Open] Rotation: does a shape that is not the same as its mirror image also need a flip rule?
+- [Open] The names in the card terminology pass: "card", "pocket" and "board".
+- [Open] Can a card also read its neighbors, or does it only put effects on them?
+- [Open] Which currency does "Gold" mean: PokeCoin or Silver?
+- [Open] Can the player use a de-level to get a new pick, or does a limit apply?
+- [Open] A leash distance for chasers.
+- [Open] `js/world/world.js` says that flying Pokemon, ghosts and bosses ignore the terrain. Can chasers of those kinds cross walls?
+- [Open] How do chasers cross a door when the camera pans to the next room (talk 1)?
+- [Open] The kinds of content, and the contents of action cards.
 - [Open] The contents of the leader's deck, and its size for each loop and gym.
 - [Open] The weights that the leader uses to skip the gym card.
-- [Open] What makes a room behind a leader door worth a visit?
-- [Open] The size of the grid, the Start cell and the edge of the map.
-- [Open] The name of the spent pile.
-- [Open] Does the Poisson disc and height method still have a job, for example the shape of the room inside each grid cell?
-- [Open] Talk 1 says that a slow player gets a large penalty. How does that penalty fit when time is not the pressure?
+- [Open] A stuck map: Jess checks it in his sketch.
+- [Open] The room content model of 2026-12-19 uses routes A and B. A map from cards has no fixed routes. What happens to the room content ruling file that STATE.md lists as owed?
