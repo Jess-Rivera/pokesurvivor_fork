@@ -31,8 +31,13 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 - The UI library (`tools/library.html`, `tools/library/` and `js/ui/lib/`) MUST be the self-contained UI source. A library page MUST NOT read a doc. A doc that repeats library data is a copy, and the library wins.
 - The restructure MUST delete `tools/type_colors.js` and its line in `tools/check.js` (line 164). `js/ui/lib/tokens/tokens.js` holds the 18 type colors. The comments in `js/core/util.js` (line 83) and `tokens.js` (line 260) that name the tool MUST change in the path-fix commit.
 
-- The data of the Reference Not in Game tab MUST move into a data file in `tools/library/`. After the move, the restructure MUST delete `tools/library_doc_colours.js`, `tools/library/doc-colours.js` and `docs/UI-PALETTES.md` (all 8 sections).
+- The board MUST NOT change. `tools/library/doc-colours.js` MUST hold the `docs/UI-PALETTES.md` colors that the Reference Not in Game tab reads, as a hand-kept file. Then the restructure MUST delete `tools/library_doc_colours.js`, `docs/UI-PALETTES.md` (all 8 sections) and `docs/HUD-STYLE.md`.
+- The `source` text of the canon swatches (`PALETTES_DOC` in `tools/library/colours-canon.js`) MUST stay. After the delete, it names a file that does not exist.
 - The 38 `canonical:` fields that name `docs/HUD-STYLE.md` MUST point at the library: `tools/library.html`, or the `js/ui/lib/tokens/tokens.js` entry that holds the rule.
+- The UI library is the only UI source. A HUD-STYLE rule that the library does not hold MUST go with the file. The agent MUST NOT map the sections of the file against the library (D1).
+- The Psychic rim item MUST become a note at the Psychic entry in `js/ui/lib/tokens/tokens.js`. The note says that Psychic's rim `#EF4179` and the bond pink `#ff8ad8` read close at 2x, and that Jess judges the pair in the feel test (D2).
+- The 3 other `[Open]` items of `docs/HUD-STYLE.md` (lines 456, 737 and 830) MUST go with the file. They MUST NOT move to the library (D3).
+- The path-fix commit MUST delete the HUD-STYLE reference from each comment that names the file: 27 files in `js/` and `css/`, and 26 files in `tools/` and `tools/smokes/`. The comment MUST NOT get a new pointer (D4).
 
 - Only `docs/specs/` and `docs/ideas/` MUST have area subfolders. `docs/process/`, `docs/decisions/` and `docs/reference/` MUST stay flat.
 - The area words MUST be the board words plus two new words: `ui`, `gyms`, `moves`, `items`, `enemies`, `engine`, `world` and `progression`. The folders, `AREAS` in `tools/decision-frontmatter.js` and the `area:` labels on the board MUST use the same list.
@@ -77,6 +82,7 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 - One of the 28 lines, "Region-select scope + sparse-band fallback (DESIGNED, not built)" (2026-10-17), overlaps #130. After the delete, its text is only in git. The command `git log --all -- docs/DECISIONS-archive.md` finds the last commit that holds the file.
 - Decision `2026-11-18-155-unified-palette` keeps three tabs on the Colours page: Unified, Fold Map and Reference Not in Game. It retired the "Style docs" tab.
 - `tools/library_doc_colours.js` reads `docs/HUD-STYLE.md` and `docs/UI-PALETTES.md` and writes `tools/library/doc-colours.js`. `tools/library/index.html` loads that file. Only the Reference Not in Game tab uses it, and the tab reads only the `UI-PALETTES.md` entries. `tools/check.js` does not run the tool. Only a comment names it.
+- Now `tools/library/doc-colours.js` is a hand-kept file (2026-12-26). It holds the 200 `UI-PALETTES.md` entries. The 128 `HUD-STYLE.md` entries had no reader, and the file does not hold them. The tab code filters on the `doc` field, so each entry keeps `"doc": "UI-PALETTES.md"`.
 - `tools/check.js` finds harnesses with a walk of `docs/` for `harness*.js`. A colocated `*.test.js` file in `js/` does not run until `tools/check.js` also walks `js/` for `*.test.js`.
 - `tools/build.js` bundles only the scripts that `dev.html` lists. Vite bundles only the files that the game imports. Thus a `*.test.js` file does not go into the shipped build.
 - On the TypeScript and ECS stack, `tsc` does most of the shape checks and part of the wiring checks. Stryker makes its own mutants and runs the normal tests again. Thus the ECS branch needs no hand-written mutation files.
@@ -87,16 +93,14 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 
 ## Open
 1. The subfolders of `test/`. The ECS branch decides them.
-2. Blockers for the delete of `docs/HUD-STYLE.md` (66 KB):
-   - `tools/library_doc_colours.js` (line 48) reads the file. Item 6 holds the change.
+2. The delete of `docs/HUD-STYLE.md` (66 KB). Decision `2026-12-26-262-repo-restructure-rules` supersedes the slice-by-slice retirement in decision `2026-11-30-126-hud-style-retires-slice-by-slice`. Thus the delete needs no new decision file. The old decision has a "Superseded in part" line.
+   - `tools/library_doc_colours.js` (line 48) reads the file. Item 6 holds the change. `tools/type_colors.js` (line 11) also reads the file, and the restructure deletes that tool.
    - 38 files in `docs/decisions/` name `HUD-STYLE.md` in their `canonical:` field. 36 of them date from 2026-11-10 to 2026-11-21, before the retirement. Jess chose the library as the new target.
-   - 27 files in `js/` and `css/` name it in comments. 26 files in `tools/` and `tools/smokes/` name it.
-   - Decision `2026-11-30-126-hud-style-retires-slice-by-slice` says that the file goes only when nothing live points at it. A delete now replaces that ruling. Thus the delete needs a new decision file.
-   - `STATE.md` holds one HUD-STYLE `[Open]` item (Psychic rim against the bond pink).
+   - Jess answered D1 to D4 (see "Jess"). The delete waits for the D2 note in `tokens.js`, the 38 `canonical:` fields and the D4 comment edits.
 3. Other text that names the deleted files. `CONTEXT.md` names `MP-PARKED-NOTES` and the TODO archive as search-only archives. `TODO.md` points to `docs/TODO-notes-2026-11.md`. `ONBOARDING.md` and `docs/UI-PALETTES.md` point to `docs/HUD-STYLE.md`. 30 files name `Old txt files`.
 4. `docs/move_rework_holding/` is data, not docs. `js/data/moves.js`, `js/data/moves-generated.js`, `tools/export_moves.js`, `tools/export_learnsets.js` and `tools/kanto_batch1.js` name the folder. The folder also holds `move-intent-scenarios.json`, which the harnesses use. A delete of game data MUST follow the CLAUDE.md plan rule. Options: move the files that code reads (to `js/data/` or `tools/`), then delete the rest.
 5. The plan for the cloud code removal. `dev.html` loads all 6 files. `js/core/db.js`, `js/ui/social-ui.js`, `js/ui/mod-ui.js`, `js/ui/ui.js`, `js/systems/gym-arena.js` and `sw.js` also name cloud code. The plan MUST name each call site and the change at each one.
-6. The file name and the format of the new library data file for the Reference Not in Game tab. The tab code (`tools/library/colours-pages.js`, `paletteRows`) reads `window.LIBRARY_DOC_COLOURS` now, and MUST read the new file after the move.
+6. Closed 2026-12-26. The board reads no doc now (see "Facts").
 
 ## Candidate: the `src/` layout for the ECS branch
 

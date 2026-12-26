@@ -296,3 +296,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Decided: the current tests and the loose tools/ scripts stay put until the ECS branch.
 - No js/ or tools/ change. check.js not run (docs only).
 - Stopped at: the decision that replaces the HUD-STYLE retirement rule, then the two code plans.
+
+## 2026-12-26 (Quick, work), HUD-STYLE and UI-PALETTES prep (#262)
+- Changed: `tools/library/doc-colours.js` is hand-kept now, with the 200 UI-PALETTES entries only. The board code did not change. `folder-structure.md` records Jess's answers. Decision 2026-11-30-126-hud-style-retires-slice-by-slice has a "Superseded in part" line.
+- Decided (Jess): no new decision file, because decision 2026-12-26-262-repo-restructure-rules already rules the delete. A rule that the library does not hold goes with the file. The Psychic rim item becomes a `tokens.js` note. The other `[Open]` items go. Comment references get deleted. The board stays as it is.
+- Dropped: the "colours" to "colors" rename in the library (75 files, game code too). Jess said never mind.
+- tools/ changed (one data file). check.js: Jess runs it.
+- Stopped at: the 3 HUD-STYLE items in STATE.md, then the two code plans.
