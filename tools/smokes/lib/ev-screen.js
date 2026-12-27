@@ -1,4 +1,4 @@
-// tools/smokes/lib/ev-screen.js: steps the EV screen tests share (#213, from #103 and #104; spec docs/PAUSE-MENU.md
+// tools/smokes/lib/ev-screen.js: steps the EV screen tests share (#213, from #103 and #104; spec docs/specs/ui/pause-menu.md
 // section 7). The run falls with EVs banked and every member holding a Pokebox copy, End Run offers Learn from the
 // Loss, and Learn opens the EV screen. Stats are in save order (HP Atk Def SpA SpD Spe); a cell is (stat, team slot).
 'use strict';

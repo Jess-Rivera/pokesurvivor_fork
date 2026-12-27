@@ -1,5 +1,5 @@
 /* ============ run-stats.js: the run's counters for the pause menu (G.RunStats, #91) ============
- * Spec: docs/PAUSE-MENU.md sections 4 (Run Stats box) and 6 (Run Info). Maps: docs/AI Outputs/91c, 91d, 91-1.
+ * Spec: docs/specs/ui/pause-menu.md sections 4 (Run Stats box) and 6 (Run Info). Maps: docs/AI Outputs/91c, 91d, 91-1.
  * What the DPS record (G.DpsHistory) already holds is never counted here: each member's damage and time on the field are
  * read from it. This file keeps the rest, per team member (keyed by teamSlot, as the DPS record is) and for the whole run.
  * Run state only, never saved. Leader teams get no record, so every hook is a no-op for them.

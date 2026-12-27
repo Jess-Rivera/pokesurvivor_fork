@@ -469,6 +469,6 @@ Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in 
 
 ## Notes for the import work
 
-- Each import goes through the move data pipeline (`docs/MOVE-AXIS-SCHEMA.md`, the source JSON under `tools/move-data/`, then `tools/export_moves.js`) and the move review rule in CLAUDE.md.
+- Each import goes through the move data pipeline (`docs/specs/moves/move-axis-schema.md`, the source JSON under `tools/move-data/`, then `tools/export_moves.js`) and the move review rule in CLAUDE.md.
 - A move also needs a gym form (`G.Gyms.formOf`: melee, nova, strike, shot or buff) before a leader can cast it. Status moves that are not self raises (Thunder Wave, Hypnosis, Confuse Ray, Reflect, Screech) have no leader form today.
 - The rulings in "Decisions needed" become MOVE-INTENT entries, so each move is owned from then on (CLAUDE.md "Move review rule").

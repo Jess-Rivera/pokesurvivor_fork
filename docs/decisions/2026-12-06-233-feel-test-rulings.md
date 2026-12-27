@@ -3,7 +3,7 @@ title: "#233 feel test: the entry time, the stats box, the selection ring, the f
 date: 2026-12-06
 issues: [233]
 area: ui
-canonical: "docs/PAUSE-MENU.md sections 1 to 5, and the board pages mockups/pause and mockups/in-run-active"
+canonical: "docs/specs/ui/pause-menu.md sections 1 to 5, and the board pages mockups/pause and mockups/in-run-active"
 ---
 # 2026-12-06: #233 feel test rulings (Jess)
 
@@ -20,4 +20,4 @@ canonical: "docs/PAUSE-MENU.md sections 1 to 5, and the board pages mockups/paus
 
 - Why: Jess played the #233 build and asked for these changes.
 
-Canonical: docs/PAUSE-MENU.md sections 1 to 5, and the board pages mockups/pause and mockups/in-run-active.
+Canonical: docs/specs/ui/pause-menu.md sections 1 to 5, and the board pages mockups/pause and mockups/in-run-active.

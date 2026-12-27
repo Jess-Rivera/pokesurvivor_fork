@@ -3,7 +3,7 @@ title: "the retune test: relations first, a hard number only as the last resort 
 date: 2026-12-02
 issues: [213, 110]
 area: engine
-canonical: "docs/TEST-FIRST.md, The cycle, step 3."
+canonical: "docs/process/test-first.md, The cycle, step 3."
 ---
 # 2026-12-02: the retune test, relations first and never a retunable number (Jess)
 
@@ -20,4 +20,4 @@ canonical: "docs/TEST-FIRST.md, The cycle, step 3."
 - Not wiring: greps of how files are connected (dev.html order, NEED entries, regexes on game.js); those are cut.
 - How a leader or a move reads in play stays Jess's feel test.
 - Why: early tests pinned a number where a relation fit, so every retune turned them red with nothing wrong.
-- Canonical: docs/TEST-FIRST.md, The cycle, step 3.
+- Canonical: docs/process/test-first.md, The cycle, step 3.

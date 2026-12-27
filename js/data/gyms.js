@@ -1,5 +1,5 @@
 /* ============ gyms.js: hand-authored gym leaders (feature/boss-rework) ============
- * One entry per gym, in region order. Format and rules: docs/BOSS-AUTHORING.md. Roster DESIGN (who, in what order, why): docs/GYM-ROSTERS.md.
+ * One entry per gym, in region order. Format and rules: docs/specs/gyms/boss-authoring.md. Roster DESIGN (who, in what order, why): docs/specs/gyms/gym-rosters.md.
  * Slice 7a (D-ENEMY, Jess 2026-10-31): a leader's mon plays like the player. Moves are ids from G.MoveDefs (the new move data); each
  * move line is the id plus an optional hpBelow (the move joins the mon's moves only below that fraction of max HP). Per-loop sets
  * (Jess 2026-11-02): a slot's `sets` maps a loop number to its move lines, starting at the loop the slot enters (slot N enters loop N);
@@ -23,9 +23,9 @@ G.Gyms = (() => {
   const LEVEL_OFFSET = 4;
   const TTK = 60; // target seconds of focused fire (Jess, 2026-10-19: about 60 s for the pilot)
   const ENRAGE_AFTER = 120; // seconds after engagement
-  const LOOPS = 6; // loops per region (BOSS-REWORK.md section 4a); loop N fields N roster slots
+  const LOOPS = 6; // loops per region (docs/specs/progression/boss-rework.md section 4a); loop N fields N roster slots
   const MAX_MOVES = 4;
-  // Placeholder stage bands (TUNE, docs/GYM-ROSTERS.md): a 2-stage line shows its final form at 35; a 3-stage line shows its mid form at 20.
+  // Placeholder stage bands (TUNE, docs/specs/gyms/gym-rosters.md): a 2-stage line shows its final form at 35; a 3-stage line shows its mid form at 20.
   const STAGE_BANDS = { mid: 20, final: 35 };
   const STANCES = ['close', 'far', 'mixed'];
   const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -290,7 +290,7 @@ G.Gyms = (() => {
             2: [{ id: 'tackle' }, { id: 'rock-throw' }, { id: 'harden' }],
           },
         },
-        // Slots 2 to 6 (Gen-1 order, docs/GYM-ROSTERS.md): PROVISIONAL move sets (TUNE; they hold the gym's card pool from the loop they enter). Balance pass pending.
+        // Slots 2 to 6 (Gen-1 order, docs/specs/gyms/gym-rosters.md): PROVISIONAL move sets (TUNE; they hold the gym's card pool from the loop they enter). Balance pass pending.
         // Slot 2: Onix -> Steelix (Gen-2 line-completion), the Defense wall.
         {
           line: ladder([95, 208]),

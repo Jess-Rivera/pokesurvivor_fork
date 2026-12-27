@@ -3,7 +3,7 @@ title: "#53: a trigger's set may not name intelligence, and a set reflex keeps t
 date: 2026-11-13
 issues: [53]
 area: gyms
-canonical: "docs/LEADER-AI.md TRIGGERS."
+canonical: "docs/specs/gyms/leader-ai.md TRIGGERS."
 ---
 ## 2026-11-13, #53: a trigger's set may not name intelligence, and a set reflex keeps the 0.1 s floor (Jess)
 From the #53 plan check (T1, T2). T1: `intelligence` resolves once, at fight start, into the five settings it drives, so
@@ -13,4 +13,4 @@ get under REFLEX_FLOOR_SECONDS (0.1 s); the validator now holds it to the floor,
 touches existing data (the only trigger set in gyms.js sets aggression). The other limits on a set, and a set dodgeRead or
 predictCap doing nothing (their bags are built once), are #107.
 Plan: docs/AI Outputs/Issue-53/53 - Plan Check.txt.
-Canonical: docs/LEADER-AI.md TRIGGERS.
+Canonical: docs/specs/gyms/leader-ai.md TRIGGERS.

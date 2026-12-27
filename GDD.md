@@ -2,7 +2,7 @@
 
 - **Role:** Living umbrella for the game: short summaries and pointers. Where a subsystem spec covers a topic, the subsystem spec wins (QA-02).
 - **Owns:** Game concept, screen flow, world, enemies summary, items, economy and meta summaries.
-- **Does not own:** Combat math, status effects and stat stages (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); move runtime (docs/specs/moves/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); run progression, gyms, elites and loops (BOSS-REWORK.md); tuned numbers (BALANCE.md); decision history (DECISIONS.md).
+- **Does not own:** Combat math, status effects and stat stages (docs/specs/moves/combat-rules.md); move data grammar (docs/specs/moves/move-axis-schema.md); move runtime (docs/specs/moves/combat-architecture.md); per-move rulings (docs/specs/moves/move-intent.md); run progression, gyms, elites and loops (docs/specs/progression/boss-rework.md); tuned numbers (BALANCE.md); decision history (DECISIONS.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** 2026-10-28 (Phase 4 B6a, bounded read of S-13, S-14, S-15 and D-07 against code; rulings at CP5)
 
@@ -16,12 +16,12 @@
 
 | Subject | Owner |
 |---|---|
-| Stats, HP, damage, type chart, statuses, DoT, stat stages, swap rule | docs/COMBAT-RULES.md |
-| Move data grammar and fields | docs/MOVE-AXIS-SCHEMA.md |
+| Stats, HP, damage, type chart, statuses, DoT, stat stages, swap rule | docs/specs/moves/combat-rules.md |
+| Move data grammar and fields | docs/specs/moves/move-axis-schema.md |
 | Move runtime (how moves execute) | docs/specs/moves/combat-architecture.md |
-| Per-move rulings | docs/MOVE-INTENT.md |
-| Run progression: level curve, elites, Density Bonus, gyms, badges, Elite Four, end of region, loops | BOSS-REWORK.md |
-| Gym rosters | docs/GYM-ROSTERS.md |
+| Per-move rulings | docs/specs/moves/move-intent.md |
+| Run progression: level curve, elites, Density Bonus, gyms, badges, Elite Four, end of region, loops | docs/specs/progression/boss-rework.md |
+| Gym rosters | docs/specs/gyms/gym-rosters.md |
 | Tuned numbers | BALANCE.md and the js/data files named below |
 | Open work and status | STATE.md, the TODO.md handoff and the PokeSwarm board |
 
@@ -89,7 +89,7 @@ Upstream time-survived ranking (Solo / Group, daily to all-time, friends, by Pok
 
 ## 3. Combat
 
-Summary only. Combat rules: docs/COMBAT-RULES.md. Moves: docs/MOVE-AXIS-SCHEMA.md (data), combat-architecture (runtime), docs/MOVE-INTENT.md (per-move rulings).
+Summary only. Combat rules: docs/specs/moves/combat-rules.md. Moves: docs/specs/moves/move-axis-schema.md (data), combat-architecture (runtime), docs/specs/moves/move-intent.md (per-move rulings).
 
 - The Pokemon **attacks on its own** with its moves; the team swaps Pokemon in and out (swap rule: COMBAT-RULES).
 - Each attack plays the corresponding **PMD animation**: `Attack`, `Shoot` or `Charge`.
@@ -171,11 +171,11 @@ It affects everyone (you and the enemies). Each biome prefers certain weather.
 The visuals are soft: a light tint and few pixel particles.
 
 ### 4.2 Type chart
-Owned by docs/COMBAT-RULES.md, "Type chart" (the softened chart is live; the canonical chart is on hold).
+Owned by docs/specs/moves/combat-rules.md, "Type chart" (the softened chart is live; the canonical chart is on hold).
 
 ## 5. Enemies
 
-Summary. Tuned numbers: BALANCE.md and js/data/enemies.js. Enemy level curve, opening HP discount, elites and the Density Bonus: BOSS-REWORK.md sections 1 and 2. Statuses enemies inflict: docs/COMBAT-RULES.md.
+Summary. Tuned numbers: BALANCE.md and js/data/enemies.js. Enemy level curve, opening HP discount, elites and the Density Bonus: docs/specs/progression/boss-rework.md sections 1 and 2. Statuses enemies inflict: docs/specs/moves/combat-rules.md.
 
 - **Pool** `[Approved]`: wild Pokemon come from the run's region pool (the chosen generation and every earlier one, section 2).
 - **Cast** `[Approved]`: six tiers by base stat total. Each run draws a cast of 9 species per tier: 1-2 support, 3-5 melee, 3-5 range (usually 1 / 4 / 4). From tier 2 on, at least one melee slot is a Charger, Jumper or Bomber and at least one range slot is a Beamer, Zoner or Fan; tier 1 stays plain (ease-in). Current value: see js/data/enemies.js (TIERS, rollRun).
@@ -185,7 +185,7 @@ Summary. Tuned numbers: BALANCE.md and js/data/enemies.js. Enemy level curve, op
   - Delivery follows the family, so contact vs ranged is tied to the higher stat. The one exception is the Bomber, picked on evidence regardless of stats (Electrode has SpA > Atk but still runs at you). This answers the 2026-10-17 "STILL OPEN" delivery question (CP5-6).
   - Modifiers, not classes: Tank (high HP, low Speed; damage x1.2, XP x1.3) and Flanker (the fastest Plain and the fastest Shooter of each tier's cast, never a Tank; at most 2 act as flankers at once). Current value: see js/data/enemies.js (FLANK).
 - **Speed** `[Approved]`: fixed species identity from the real base Speed, on the same scale as the player, with no in-run time ramp. Difficulty comes from HP, damage and density, not creeping speed.
-- **AI principle** `[Approved]`: "Enemy AI stays simple and readable (survivor-like reference): no dodging, no group tactics. Identity comes from WHERE a class stands and what it telegraphs." This covers Wild entities. Gym Leaders are Player entities and do dodge and swap (Jess, 2026-11-05, docs/COMBAT-RULES.md "Host model"). The Director proposal's coordinating enemies conflict with this rule: `[Open]`, to settle before the Director is planned.
+- **AI principle** `[Approved]`: "Enemy AI stays simple and readable (survivor-like reference): no dodging, no group tactics. Identity comes from WHERE a class stands and what it telegraphs." This covers Wild entities. Gym Leaders are Player entities and do dodge and swap (Jess, 2026-11-05, docs/specs/moves/combat-rules.md "Host model"). The Director proposal's coordinating enemies conflict with this rule: `[Open]`, to settle before the Director is planned.
   - Ranged and support classes hold a per-class distance band measured on screen; they approach at full speed and retreat slower, so you can chase them down. Ability gates follow the band. Current value: see js/data/enemies.js (BANDS).
   - Warned attacks (charger beam, zones, beams, kamikaze, jumps) are shown on the ground beforehand.
 - **Status carriers** `[Approved]`: Status-class species carry one hand-authored status. Only 2 primary carriers are active at a time (haste exempt); inactive ones act as plain chasers. A secondary Status rides on another class at half duration. Current value: see js/data/enemies.js (CARRIER, CARRIER_OF).
@@ -215,7 +215,7 @@ Current behavior.
 
 ## 7. Progression
 
-In-run progression (level curve, gyms, badges, elites, Elite Four, end of region, loops): BOSS-REWORK.md. This section covers the economy, items and upgrades.
+In-run progression (level curve, gyms, badges, elites, Elite Four, end of region, loops): docs/specs/progression/boss-rework.md. This section covers the economy, items and upgrades.
 
 ### 7.1 Poke-coins
 Current behavior. On finishing a run: `time/5 + defeated/4 + 80 per boss + coins collected`,
@@ -324,7 +324,7 @@ Current behavior.
 
 ## 10. Technical
 
-Current behavior. Architecture: ONBOARDING.md.
+Current behavior. Architecture: docs/process/onboarding.md.
 
 - Vanilla HTML + CSS + JavaScript on Canvas 2D. No dependencies.
 - **Sprites:** [SpriteCollab](https://github.com/PMDCollab/SpriteCollab), 966
@@ -341,7 +341,7 @@ Open work is tracked in STATE.md, the TODO.md handoff and the PokeSwarm board, n
 
 ## 12. Meta and endgame (approved, not built)
 
-Recorded from QA-08 (2026-10-28) and Q9 to Q11. Every `[Approved]` line is approved, not built (code differs, see TODO: none of it exists). The loop rules it builds on (six loops per region, Return Home, Next Region, Unlock Safeties, Keep Going) are owned by BOSS-REWORK.md section 4a.
+Recorded from QA-08 (2026-10-28) and Q9 to Q11. Every `[Approved]` line is approved, not built (code differs, see TODO: none of it exists). The loop rules it builds on (six loops per region, Return Home, Next Region, Unlock Safeties, Keep Going) are owned by docs/specs/progression/boss-rework.md section 4a.
 
 - **Legendary Boss** `[Approved]`: once a player beats the final Post Gym Boss on Loop 6 AND has completed every earlier loop in the same run (no return to the main menu), they are offered a Legendary Boss: a unique arena against a Legendary Pokemon of the region. Win: that Legendary is added to the player's Pokedex as a selection for future teams. Lose: back to the main menu with the Loop 6 completion bonus.
 - **The Climb** `[Approved]`: defeating every region's Legendary Boss tells the player "Arceus awaits" and unlocks The Climb, a playthrough of every region through all 6 loops on a single team. The team is locked in once chosen; changing any member erases all Climb progress. A completion point is earned for each region cleared from Loop 1 through Loop 6.

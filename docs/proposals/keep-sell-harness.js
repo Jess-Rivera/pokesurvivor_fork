@@ -1,7 +1,7 @@
 // Keep-or-sell list (#146) offline checks (Node only). Usage from the repo root:  node docs/proposals/keep-sell-harness.js .
 // Real js/systems/catch.js, js/systems/copies.js and js/core/db.js (a guest save, never stored) with the data files they
 // read. Every check is a relation from the slice opening's end-goal test (docs/AI Outputs/Issue-146/146 - Keep or Sell
-// Slice Opening.md; docs/TEST-FIRST.md): placed or sold never both or neither, placed at most the free places, the box
+// Slice Opening.md; docs/process/test-first.md): placed or sold never both or neither, placed at most the free places, the box
 // grows by the placed count, coins rise by the sold prices, copies already in the box never change. No number is read
 // back from the code's own output.
 const fs = require('fs'),

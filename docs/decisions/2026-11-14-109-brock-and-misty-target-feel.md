@@ -3,7 +3,7 @@ title: "#109 target feel: Brock a ranged wall, Misty a fast aggressor (Jess)"
 date: 2026-11-14
 issues: [109]
 area: gyms
-canonical: "docs/LEADER-AI.md \"Authoring a leader\"; #109."
+canonical: "docs/specs/gyms/leader-ai.md \"Authoring a leader\"; #109."
 ---
 # 2026-11-14, #109 target feel: Brock a ranged wall, Misty a fast aggressor (Jess)
 
@@ -16,4 +16,4 @@ Brock keeps his ranged wall (slow, holds, throws Rock Throw); he closes only to 
 are #109's done-condition, judged by Jess's feel test at loop 1. Round 1 numbers approved as in the tune plan. Per-loop
 levers (cards and the rest) are for #122.
 
-Canonical: docs/LEADER-AI.md "Authoring a leader"; #109.
+Canonical: docs/specs/gyms/leader-ai.md "Authoring a leader"; #109.

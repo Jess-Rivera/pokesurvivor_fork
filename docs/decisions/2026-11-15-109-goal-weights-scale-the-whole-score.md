@@ -3,7 +3,7 @@ title: "#109: goal weights scale the whole score, not just the value (Jess)"
 date: 2026-11-15
 issues: [109]
 area: gyms
-canonical: "docs/LEADER-AI.md \"GOAL VALUE AND SCORE\" and \"CHOICE\"; #109."
+canonical: "docs/specs/gyms/leader-ai.md \"GOAL VALUE AND SCORE\" and \"CHOICE\"; #109."
 ---
 # 2026-11-15, #109: goal weights scale the whole score, not just the value (Jess)
 
@@ -16,4 +16,4 @@ scales cost too. The #59 reflex reads a plan's worth by the same rule. Brock's F
 fresh natural-gate traces (tools/replay-leader-trace.js), not in this ruling.
 Plan: docs/AI Outputs/Issue-109/109 - Weights Scale The Whole Score Plan.md.
 
-Canonical: docs/LEADER-AI.md "GOAL VALUE AND SCORE" and "CHOICE"; #109.
+Canonical: docs/specs/gyms/leader-ai.md "GOAL VALUE AND SCORE" and "CHOICE"; #109.

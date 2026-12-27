@@ -149,7 +149,7 @@ if (/addEventListener\('keydown'/.test(askBody)) {
 }
 info('behavior guard: ok unless listed above');
 // 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar;
-// the gym contact mask must match its PNG, and docs/ITEMS.md must match the item and drop data.
+// the gym contact mask must match its PNG, and docs/specs/items/items.md must match the item and drop data.
 let mbad = 0;
 for (const [name, args, show] of [
   ['export_moves.js', ['--check'], /current/],

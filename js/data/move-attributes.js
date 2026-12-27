@@ -1,7 +1,7 @@
 /* ============ move-attributes.js, the move grammar (groundwork for the move-schema rewrite, #2) ============
  *
  * What a move definition may contain: legal fields, value types, documented defaults and the cross-field rules.
- * Design source: docs/MOVE-AXIS-SCHEMA.md. This file is data plus one constant, no behavior.
+ * Design source: docs/specs/moves/move-axis-schema.md. This file is data plus one constant, no behavior.
  * tools/validate_moves.js checks js/data/moves-generated.js against it; the resolver will do the same later.
  * GROUNDWORK: not listed in dev.html and read by nothing in the game yet. Any field not listed here is rejected,
  * which is how retired fields (kind, hitCap) stay out.
@@ -415,7 +415,7 @@
       then: { not: { has: 'space' } },
       msg: 'anchor self is a shapeless cast and rejects space',
     },
-    // slice 4c-1: the persistent lifecycle (combat-architecture:H25) and the combination rules (docs/MOVE-AXIS-SCHEMA.md)
+    // slice 4c-1: the persistent lifecycle (combat-architecture:H25) and the combination rules (docs/specs/moves/move-axis-schema.md)
     {
       id: 'self-has-no-end',
       when: { eq: ['delivery.anchor', 'self'] },

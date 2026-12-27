@@ -1,5 +1,5 @@
 /* ============ leader-belief.js: what a leader's AI player believes (G.LeaderBelief) ============
- * Spec: docs/LEADER-AI.md "The Decider (#49)" (BELIEF, COOLDOWN WINDOW, OPPONENT MODEL); #50, #49 slice 1. One per fight, between
+ * Spec: docs/specs/gyms/leader-ai.md "The Decider (#49)" (BELIEF, COOLDOWN WINDOW, OPPONENT MODEL); #50, #49 slice 1. One per fight, between
  * G.LeaderInfo (perception: what the screen shows) and the Decider (G.LeaderAI), and the Decider's only door to what it knows. It only
  * derives; G.LeaderInfo and the run store (G.LeaderMemory) keep the raw observations, so retuning applies to old ones too.
  *   PASS-THROUGH  the fight's events, the rolling windows, your threats, your reveals, the run record and the key of a mon of yours.

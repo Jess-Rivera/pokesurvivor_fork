@@ -32,4 +32,4 @@ Last updated: 2026-12-27, the data folder move and the cloud code removal for #2
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 
-Rules: CLAUDE.md. Tests: docs/TEST-FIRST.md and decision 2026-12-02-213-the-retune-test.
+Rules: CLAUDE.md. Tests: docs/process/test-first.md and decision 2026-12-02-213-the-retune-test.

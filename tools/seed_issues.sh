@@ -31,7 +31,7 @@ mk "Moves import: resolver + 4 data files + 64-move conversion harness" \
 
 Resolver must null-guard: 110/937 moves have meta==null; 1 has no flavor_text; stat_chance==0 on a status move = guaranteed (not never); ~13 ailments are outside our status model.
 
-See docs/MOVES-IMPORT-PLAN.md and docs/MOVE-AXIS-SCHEMA.md. Blocks resuming gyms."
+See docs/MOVES-IMPORT-PLAN.md and docs/specs/moves/move-axis-schema.md. Blocks resuming gyms."
 
 mk "Review the remaining pending moves in move-decisions.json" \
 "design,area:moves,ready" \
@@ -61,7 +61,7 @@ mk "Tileset loader + map generator cleanup" \
 
 mk "Regional forms (blocks Lorelei, Agatha, Bruno gym builds)" \
 "feature,area:gyms,blocked" \
-"docs/GYM-ROSTERS.md needs Alolan Sandslash (Lorelei), Alolan Marowak (Agatha), Alolan Geodude line (Bruno slot 6). pokedex.js has NO regional forms (one entry per national dex number). Needs a plan: form data (types/stats from pokeapi-master -alola ids), sprites, evolution handling, gym-only vs collectible. Until built, gym data uses the regular form as a stand-in."
+"docs/specs/gyms/gym-rosters.md needs Alolan Sandslash (Lorelei), Alolan Marowak (Agatha), Alolan Geodude line (Bruno slot 6). pokedex.js has NO regional forms (one entry per national dex number). Needs a plan: form data (types/stats from pokeapi-master -alola ids), sprites, evolution handling, gym-only vs collectible. Until built, gym data uses the regular form as a stand-in."
 
 mk "Canonical type chart (0.5 / 2.0 / immune) — on hold" \
 "balance,area:engine,blocked" \

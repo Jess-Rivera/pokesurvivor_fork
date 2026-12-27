@@ -7,7 +7,7 @@
 <body>
 <main>
 <h1>Leader AI: shape map <span class="tag">js/entities/leader-ai.js</span> <span class="tag">feature/gym-leader-ai</span> <span class="pill info">Reading aid, 2026-11-14</span></h1>
-<p class="lede">The file itself: what G.LeaderAI holds, the order of one think() frame, what it answers through your controller, who calls in, and the tangles. For the design (Belief, planner, goals) see the Gym Leader AI refresher map and LEADER-AI.md. No code changes; leader-ai.js wins wherever this differs.</p>
+<p class="lede">The file itself: what G.LeaderAI holds, the order of one think() frame, what it answers through your controller, who calls in, and the tangles. For the design (Belief, planner, goals) see the Gym Leader AI refresher map and docs/specs/gyms/leader-ai.md. No code changes; leader-ai.js wins wherever this differs.</p>
 <style>
   /* Standalone page (opened from file://): theme tokens are set here because the app does not inject them. */
   :root {
@@ -282,7 +282,7 @@
   <h2>8. Where the tangles are</h2>
   <table>
     <tr><th style="width:36px">#</th><th>Tangle</th><th>Where</th><th>Untangle by</th></tr>
-    <tr><td class="rank">1</td><td><b>The header is a history log.</b> 49 lines of slices 1 to #59, with "GONE:" lists. Reading the top tells you what used to exist.</td><td class="f">1-49</td><td>a short "what it is now" header pointing at LEADER-AI.md; history stays in DEVLOG</td></tr>
+    <tr><td class="rank">1</td><td><b>The header is a history log.</b> 49 lines of slices 1 to #59, with "GONE:" lists. Reading the top tells you what used to exist.</td><td class="f">1-49</td><td>a short "what it is now" header pointing at docs/specs/gyms/leader-ai.md; history stays in DEVLOG</td></tr>
     <tr><td class="rank">2</td><td><b>Presentation and dev text inside the AI.</b> Banner lines through <code>G.Spawner</code>, plus about 75 lines building overlay strings.</td><td class="f">say, flushLines, status, overlayLines, windowBars, planText, stepText</td><td>a <code>leader:line</code> event on SimBus; overlay text moves next to move-render. Frees about 100 lines (the 1086-line watch item)</td></tr>
     <tr><td class="rank">3</td><td><b><code>e.heading</code> is written twice a frame.</b> The plan heading (step 8), then the dodge overwrites it (step 9). It works only because of the order.</td><td class="f">think 154, watch 661</td><td>collect the frame's answers, combine once at the end</td></tr>
     <tr><td class="rank">4</td><td><b>Settings live here, but a fifth are read elsewhere,</b> and triggers rewrite them mid-fight. Config and live state in one object.</td><td class="f">BASE 970, settings 916, fireTriggers 865</td><td>authored settings read-only; trigger overrides as a layer on top</td></tr>

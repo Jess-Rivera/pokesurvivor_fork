@@ -1,5 +1,5 @@
 {
-  "schema": "MOVE-AXIS-SCHEMA.md (canonical, 2026-10-24)",
+  "schema": "docs/specs/moves/move-axis-schema.md (canonical, 2026-10-24)",
   "note": "Feel-first conversions. Jess describes the intended feel per move; agent maps to schema values. One move at a time. Source of truth for the #2 importer.",
   "generated_by": "hand (feel-described pass)",
   "moves": {

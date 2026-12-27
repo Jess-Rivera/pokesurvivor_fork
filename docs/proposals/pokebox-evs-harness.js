@@ -1,5 +1,5 @@
 // Pokebox step 5 (EVs), offline checks (Node only). Usage from the repo root:  node docs/proposals/pokebox-evs-harness.js .
-// Rules: docs/COMBAT-RULES.md "Stats and HP" (Jess, 2026-11-04).
+// Rules: docs/specs/moves/combat-rules.md "Stats and HP" (Jess, 2026-11-04).
 // Loads the REAL js/core/stats.js, types.js, status.js, stages.js, js/entities/player.js, js/data/species-traits.js and
 // js/systems/copies.js with stubs (pattern: pokebox-stats-harness.js). Expected numbers are hand-derived, never read from the code under test:
 //   stat = floor((2B + IV + floor(EV / 4)) x L / 100) + 5, then the nature;  HP = (floor((2B + IV + floor(EV / 4)) x L / 100) + L + 10) x 2;

@@ -2,13 +2,13 @@
 
 - **Role:** Developer architecture guide.
 - **Owns:** Module map, load order, G namespace, build and run instructions.
-- **Does not own:** Game design (GDD.md); combat rules (docs/COMBAT-RULES.md); sim and present direction (docs/SIM-PRESENT-BOUNDARY.md); agent rules (CLAUDE.md).
+- **Does not own:** Game design (GDD.md); combat rules (docs/specs/moves/combat-rules.md); sim and present direction (docs/specs/engine/sim-present-boundary.md); agent rules (CLAUDE.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 
 A practical map of the PokeSurvivor codebase for an English-speaking developer who
 wants to fork it and add features. Pair this with GLOSSARY.md (the game language),
-docs/SPANISH-CODE-REFERENCE.md (Spanish to English code names) and GDD.md (game design). Written from reading the source.
+docs/reference/spanish-code-reference.md (Spanish to English code names) and GDD.md (game design). Written from reading the source.
 
 Open this reference only when a task needs architecture, module routing, load-order,
 or build-pipeline information. Do not include it in routine chat startup context.
@@ -99,7 +99,7 @@ directly in English, with no `lang-en.js` entry.
 
 ### `js/core/` (engine services)
 - `util.js` creates `G` (so does `js/ui/lib/tokens/tokens.js`, which loads first: the UI library's design tokens, `G.Tokens`, #155; util.js reads the type colours from it), shared helpers. `stats.js` (`G.Stats`) the shared combat-stat formulas (HP, attack factor, damage).
-- `simbus.js` (`G.SimBus`) the sim-to-presentation event bus (docs/SIM-PRESENT-BOUNDARY.md). `debug.js` (`G.Debug`) dev tools behind `?dev` (plus `debug-run-screens.js`, `debug-leader.js`, `debug-leader-trace.js` and `debug-run-trace.js` (#124, #166, the run telemetry trace: `G.Debug.runTrace()`; it listens on G.SimBus under ?dev, saves go in out/telemetry/ and `node tools/telemetry-dashboard.js` builds out/telemetry/dashboard.html), which add their commands onto `G.Debug`; F6, 2026-11-14), including `G.Debug.newcombat(set)` (move test scenes; the name outlived the removed flag).
+- `simbus.js` (`G.SimBus`) the sim-to-presentation event bus (docs/specs/engine/sim-present-boundary.md). `debug.js` (`G.Debug`) dev tools behind `?dev` (plus `debug-run-screens.js`, `debug-leader.js`, `debug-leader-trace.js` and `debug-run-trace.js` (#124, #166, the run telemetry trace: `G.Debug.runTrace()`; it listens on G.SimBus under ?dev, saves go in out/telemetry/ and `node tools/telemetry-dashboard.js` builds out/telemetry/dashboard.html), which add their commands onto `G.Debug`; F6, 2026-11-14), including `G.Debug.newcombat(set)` (move test scenes; the name outlived the removed flag).
 - `db.js` the save layer (localStorage, salted SHA-256 passwords). A save's Pokemon copies (`save.box`) are read only through `js/systems/copies.js` (G.Copies), rolled from the generated `js/data/species-traits.js` (`tools/species_traits.js`). The game font is the face GameFont in `css/style.css`, a trimmed Silver (`tools/subset_silver.py`).
 - `audio.js` Web Audio synthesizer + sound effects (scores live in `js/data/music.js`).
 - `input.js` keyboard/mouse, `touch.js` mobile joystick + touch controls.
@@ -115,16 +115,16 @@ directly in English, with no `lang-en.js` entry.
 - `pokedex.js` the 966 Pokemon (stats, names, types; `leg` = legendary flag). Generated.
 - `sprites-meta.js` sprite sheet metadata (`hv` hover flag, `sa` shiny-alt geometry). Generated, large, skip when reading.
 - `moves.js` (`G.Moves`) since slice 7b: the learn pools per type, `RETIRED` (retired id to replacement, Bubble and Hail), the starting move per type and a slim slot instance (id, name, type, cd, timer) read from `G.MoveDefs`. It holds no move data; display reads `G.MoveInfo`. The old legacy table is archived at tools/move-data/legacy-moves.js for the tools.
-- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/MOVE-AXIS-SCHEMA.md), `moves-generated.js` (`G.MoveData`, generated from tools/move-data/move-conversions-described.json by `tools/export_moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
+- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/specs/moves/move-axis-schema.md), `moves-generated.js` (`G.MoveData`, generated from tools/move-data/move-conversions-described.json by `tools/export_moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
 - `enemies.js` enemy roster and tiers. `starters.js` the 29 starters + personality test.
 - `leader-ai-settings.js` (`G.LeaderSettings`) the leader AI's baseline settings, tuning tables and per-gym `ai` resolution (LEADER-AI "Authoring a leader"); each name is also on `G.LeaderAI`. Loads after gyms.js.
-- `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/ITEMS.md is generated from these by tools/items_report.js.
+- `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/specs/items/items.md is generated from these by tools/items_report.js.
 - `ball-sprites.js` (`G.BALL_SPRITES`, generated) the Poke Ball animation strips. `balls.js` (`G.BALL_CATALOG`) every ball the Main Menu Shop shows, with its name and line; which balls a throw can use is `G.Catch`'s.
 - `achievements.js`, `missions.js` quests/achievements. `changelog.js` the player-facing change record (no screen shows it since #242; js/core/debug-run-trace.js reads its newest date as the build stamp).
 - `types.js` the type chart. `music.js` the song scores. `lang-en.js` the i18n dictionary.
 
 ### `js/entities/`
-- `player.js`, `enemy.js` (`G.WildEntity`, also named `G.Enemy`, plus the `EnemyMgr` manager), `elite.js` (`G.Elite`, a `WildEntity` holding only its mods), `gym-leader.js` (`G.GymLeader`, a `PlayerEntity` driven through your controls by its AI player, for a gym with `playerEntity` in gyms.js; loads after player.js), `leader-ai.js` (`G.LeaderAI`, the AI player, one per leader team: it wraps the GymBrain's heading and slot choice as controller answers, docs/LEADER-AI.md; loads after gym-leader.js), `boss-ai.js` (`G.Boss`: `G.Boss.make` spawns a boss as an
+- `player.js`, `enemy.js` (`G.WildEntity`, also named `G.Enemy`, plus the `EnemyMgr` manager), `elite.js` (`G.Elite`, a `WildEntity` holding only its mods), `gym-leader.js` (`G.GymLeader`, a `PlayerEntity` driven through your controls by its AI player, for a gym with `playerEntity` in gyms.js; loads after player.js), `leader-ai.js` (`G.LeaderAI`, the AI player, one per leader team: it wraps the GymBrain's heading and slot choice as controller answers, docs/specs/gyms/leader-ai.md; loads after gym-leader.js), `boss-ai.js` (`G.Boss`: `G.Boss.make` spawns a boss as an
   enemy.js body plus a brain; the GymBrain makes every gym leader decision), `projectile.js` (enemy shots in flight; player moves live in G.MoveSim),
   `pickup.js`, `fx.js` and `vfx.js` (the 23 pixel-art attack shapes).
 
@@ -134,7 +134,7 @@ directly in English, with no `lang-en.js` entry.
   `weather.js`, `events.js` (mid-run events), `hazards.js` (traps/altars/springs),
   `interact.js`, `pathing.js` (BFS distance-field pathfinding), `progress.js`
   (coins/tickets/profile), `status.js` and `stages.js` (ailments and stat stages), `leader-memory.js` (`G.LeaderMemory`, what each leader remembers of you for the run, started and dropped by startRun and endRun, written only by leader-info.js; loads just before it), `leader-info.js` (`G.LeaderInfo`, what a leader's AI player can see: both rosters and your reveals, fed by the SimBus; loads after team.js), `leader-belief.js` (`G.LeaderBelief`, #50: what it believes, derived from leader-info.js and the run memory: cooldown windows, matchup, danger, opportunity; the Decider's only door; loads right after leader-info.js), `leader-planner.js` (`G.LeaderPlanner`, #51: the Decider's goal choice and plans, pure, read only from Belief's snapshot; loads right after leader-belief.js),
-  `elites.js`, `gym.js` (run progression, BOSS-REWORK.md), `log.js` (dev logger).
+  `elites.js`, `gym.js` (run progression, docs/specs/progression/boss-rework.md), `log.js` (dev logger).
 - The move system (every move, player and gym leader, since slice 7b): `move-route.js` (`G.MoveRoute`, the per-frame entry and `routed(id)`: a resolved def that is not retired), `move-sim.js` (`G.MoveSim`, headless casts, instances, motion, collision, persistent upkeep; `castAt` for an enemy owner), `move-geom.js` (shapes and containment), `move-effects.js` (payload appliers, hits on the player too), `move-render.js` (drawing only), `team-cards.js` (`G.TeamCards`, the team card store, the fold onto a def and `STATS`, the Vitamins card's six stats). Rules: docs/specs/moves/combat-architecture.md.
 
 ### `js/world/`
@@ -188,13 +188,13 @@ propose or implement cloud or multiplayer work during the local-first phase.
 - Firebase project is **pokesurvivor-free**. **Never enable "Identity Platform"**
   (or MFA / blocking functions / "Upgrade to enable"): it bills per user. The free
   tier is a hard design constraint, and the code is tuned to minimize reads/writes
-  (see docs/FIREBASE.md for the measured budget).
-- Cloudflare TURN worker is capped at **$5/month** (see docs/TURN.md).
+  (the measured budget is in FIREBASE.md at the git tag `cloud-phase-reference`).
+- Cloudflare TURN worker is capped at **$5/month** (TURN.md at the same tag).
 - `MAINTENANCE` flag lives in `js/main.js`; `?dev` lets you in to test during maintenance.
 
 ## 7. Where do I add a new feature?
 
-- **New move:** while the move schema branch is live, author it in tools/move-data/move-conversions-described.json (grammar: docs/MOVE-AXIS-SCHEMA.md),
+- **New move:** while the move schema branch is live, author it in tools/move-data/move-conversions-described.json (grammar: docs/specs/moves/move-axis-schema.md),
   run `node tools/export_moves.js`, add hand-set fields to `js/data/move-overrides.js`, and give it a MOVE-INTENT entry if it needs a ruling.
   It runs as soon as it has a resolved def (G.MoveRoute.routed), and gets an intent scenario; add it to a type pool in `js/data/moves.js` so Pokemon can learn it.
   Its card text, icon badge and sheet rows
@@ -209,7 +209,7 @@ propose or implement cloud or multiplayer work during the local-first phase.
 - **New UI screen:** add a `*-ui.js` under `js/ui/`, register it on `G`, add its
   `<script>` to `dev.html`, and wire it into the flow in `js/game.js`. Draw any
   icons in `js/ui/icons.js`. Remember to add it to the `NEED` list in `js/main.js`.
-- **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/BOSS-AUTHORING.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
+- **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/specs/gyms/boss-authoring.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
   terrain in `js/world/`.
 - **Anything with new on-screen text:** author it directly in English. Inherited Spanish
   literals you touch become their English (see section 4).

@@ -1,5 +1,5 @@
 /* ============ leader-ai.js: the AI player that drives a Player-entity leader (G.LeaderAI) ============
- * Spec: docs/LEADER-AI.md (Jess 2026-11-08). One AI player per leader team; it acts only through the controller your keyboard
+ * Spec: docs/specs/gyms/leader-ai.md (Jess 2026-11-08). One AI player per leader team; it acts only through the controller your keyboard
  * answers, the seven calls of G.PlayerEntity.IDLE, so your rules (slot hold, swap lock, trap, Fly, stuns, dodge charges) decide every
  * press. What it can see: G.LeaderBelief (#50), its only door; Belief derives from G.LeaderInfo, which it never reads itself.
  * Slice 1 (#22): the controls layer. It wraps G.Boss.GymBrain: the brain's heading becomes `axis` and its slot choice `slots`, so

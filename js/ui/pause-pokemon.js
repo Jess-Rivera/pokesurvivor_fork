@@ -1,5 +1,5 @@
 /* ============ pause-pokemon.js: the pause menu's Pokemon views (#82, slice 2 #89; library rebuild #233) ============
- * Spec: docs/PAUSE-MENU.md sections 4 and 5. Layout: the board page mockups/pause (decision
+ * Spec: docs/specs/ui/pause-menu.md sections 4 and 5. Layout: the board page mockups/pause (decision
  * 2026-12-06-233-pause-menu-mockup-rulings). js/ui/pause-menu.js mounts three of these into its CRT panels:
  *   RosterColumn     the first column: the six team slots as portrait.round faces (96 px), each rimmed in its types
  *                    (split for two types). The shown Pokemon wears the `selected` state (the yellow ring and the

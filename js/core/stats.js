@@ -9,7 +9,7 @@
  * SPEED is a FIXED species identity (constant within a run): r = Speed/SPEED_MEDIAN
  * (level cancels), soft-saturated by g(r) toward asymmetric bounds. Movement is BASE_PX px/s x g(r) inside a narrow
  * band (#123); the same g(r) with wider bounds is the dodge recharge rate, where Speed's identity now shows.
- * See docs/COMBAT-RULES.md, BALANCE.md, DECISIONS.md.
+ * See docs/specs/moves/combat-rules.md, BALANCE.md, DECISIONS.md.
  *
  * IVs, EVs and the nature come from the copy of a Pokemon on the team (pokebox steps 4 and 5): G.Copies.profileOf builds a
  * profile(), G.Player carries it as statProf. Enemies pass none and play neutral (0 IV, 0 EV, no nature).

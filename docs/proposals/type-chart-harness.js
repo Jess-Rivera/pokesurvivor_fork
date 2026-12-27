@@ -1,6 +1,6 @@
 // Entity model slice 4b: the mainline type chart, true immunity and STAB everywhere (Node only). Usage from the repo root:
 //   node docs/proposals/type-chart-harness.js
-// Rules (Jess 2026-11-06, docs/COMBAT-RULES.md "Damage" and "Type chart"): x2 / x0.5 / x0 both ways, dual types multiply and clamp to
+// Rules (Jess 2026-11-06, docs/specs/moves/combat-rules.md "Damage" and "Type chart"): x2 / x0.5 / x0 both ways, dual types multiply and clamp to
 // [x0.25, x4] unless immune; an immune hit does 0 (it beats the floor of 1), has no side effects and no hurt feedback, shows a grey
 // Immune note at most once per 0.5 s per target, and applies on every target class; Power Stone pierces immunity for its type;
 // fixed-damage moves check immunity only; STAB 1.5 from every attacker after the +2; the stand-in wild Power is 27; flat damage

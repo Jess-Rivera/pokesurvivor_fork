@@ -364,7 +364,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
 // ===== 9. cut (#213): the debug set was a G.Debug check =====
 
 // ===== 10. #83 (Jess 2026-11-12): what the cards changed on a move, and the pause menu's Cards Taken rows =====
-// Expected values are hand-derived from the step table (docs/UPGRADE-CARDS.md) and the synthetic moves below.
+// Expected values are hand-derived from the step table (docs/specs/moves/upgrade-cards.md) and the synthetic moves below.
 { const own = picks => ({ teamCards: storeWith(picks) });
   const texts = (picks, id) => TC.changes(own(picks), id).map(c => c.text);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

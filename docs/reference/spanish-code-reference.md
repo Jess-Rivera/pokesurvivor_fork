@@ -48,7 +48,7 @@ The game language (what terms mean in the design) lives in GLOSSARY.md. This fil
 | nivel | level |
 | experiencia | experience / XP |
 | enemigo / enemigos | enemy / enemies |
-| jefe / jefes | boss / bosses (REMOVED as a timed spawn, see BOSS-REWORK.md; the word survives in code) |
+| jefe / jefes | boss / bosses (REMOVED as a timed spawn, see docs/specs/progression/boss-rework.md; the word survives in code) |
 | oleada / marea | wave / tide (of enemies) |
 | grieta | rift (REMOVED 2026-10-31 with rift.js; gym gates use the gym arena, js/systems/gym-arena.js) |
 | arena | arena |
@@ -159,7 +159,7 @@ code readable even though they are not renamed.
 | `exp` | experience |
 | `enem` | enemy (enemigo) |
 | `jug` / `jugador` | player |
-| `jefe` | boss (system removed, see BOSS-REWORK.md) |
+| `jefe` | boss (system removed, see docs/specs/progression/boss-rework.md) |
 | `mov` | move (movimiento) |
 | `mej` | upgrade (mejora) |
 | `tipo` | type |

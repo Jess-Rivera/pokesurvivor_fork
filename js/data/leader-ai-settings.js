@@ -1,6 +1,6 @@
 /* ============ leader-ai-settings.js: the leader AI's settings (G.LeaderSettings) ============
  * The baseline settings every Player-entity leader starts from, the AI's tuning tables, and how a gym's authored `ai`
- * (js/data/gyms.js) resolves into one leader's settings for a loop. Spec: docs/LEADER-AI.md "Authoring a leader". The
+ * (js/data/gyms.js) resolves into one leader's settings for a loop. Spec: docs/specs/gyms/leader-ai.md "Authoring a leader". The
  * numbers are TUNE (BALANCE.md "Leader AI"). Moved out of js/entities/leader-ai.js on 2026-11-14 (structural review
  * F2, decision 2026-11-14-structural-review-new-files-count): G.LeaderAI keeps every name here as an alias, so its
  * readers are unchanged. G.U and G.Gyms are read only when a function is called, so this loads with the data files.

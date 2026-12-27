@@ -20,7 +20,7 @@ const importer = require('./move_import.js');
 const { PATTERNS, PATTERN_OPTIONS, COMMON_OPTIONS } = require('./move-import-patterns.js');
 const DEFAULT_PORT = 8790;
 const SCENARIOS = path.join(root, 'tools/move-data/move-intent-scenarios.json');
-const INTENT = path.join(root, 'docs/MOVE-INTENT.md');
+const INTENT = path.join(root, 'docs/specs/moves/move-intent.md');
 const SOURCE = path.join(root, 'tools/move-data/move-conversions-described.json');
 const GENERATED = path.join(root, 'js/data/moves-generated.js');
 const OVERRIDES = path.join(root, 'js/data/move-overrides.js');
@@ -55,7 +55,7 @@ const runNode = (args) => cp.spawnSync(process.execPath, args, { cwd: root, enco
 const batchFile = (name) => importer.listBatches().find((file) => file === name || file === name + '.json');
 
 // ---------- the review state (run in a fresh child process, so every require reads the files as they are now) ----------
-/** MOVE-INTENT.md entries by move id (the text under each `### id` heading, up to the next heading). */
+/** docs/specs/moves/move-intent.md entries by move id (the text under each `### id` heading, up to the next heading). */
 function intentEntries() {
   const entries = {};
   for (const part of fs.readFileSync(INTENT, 'utf8').split(/^### /m).slice(1)) {

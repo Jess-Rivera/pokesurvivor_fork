@@ -10,7 +10,7 @@ never edit and never write files: everything you find goes in your reply, and th
 
 Vocabulary: use GLOSSARY.md "Design language" exactly (module, interface, seam, depth, leverage, locality, deletion
 test) and GLOSSARY.md domain terms for the game's concepts. Do not say component, service, API or boundary
-(docs/SIM-PRESENT-BOUNDARY.md keeps "boundary" as its own name). Testability rules: docs/TEST-FIRST.md "Designing for
+(docs/specs/engine/sim-present-boundary.md keeps "boundary" as its own name). Testability rules: docs/process/test-first.md "Designing for
 testability". Where these differ from general practice, ours win: tests are kept and converted when modules merge,
 never deleted wholesale.
 
@@ -19,7 +19,7 @@ Input: your scope group's files, the neighbor files (other scouts scan those; yo
 but do not scan them), the hot-spot counts from `git log` the lead ran, and any decisions or specs to respect.
 
 Read:
-- ONBOARDING.md's module map, then the scoped files by range (grep first; heavy files are blocked from whole reads).
+- docs/process/onboarding.md's module map, then the scoped files by range (grep first; heavy files are blocked from whole reads).
   Follow direct callers only where a seam question needs it.
 - The decisions in docs/decisions/ that touch the scoped area (grep the file names and bodies for the module name).
   A candidate that contradicts one is listed only when the friction is real enough to reopen it, and says so.

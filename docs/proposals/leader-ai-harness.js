@@ -1,6 +1,6 @@
 // Leader AI slice 1 (#22): the controls layer and the information model (Node only). Usage from the repo root:
 //   node docs/proposals/leader-ai-harness.js             run every check
-// Spec: docs/LEADER-AI.md ("The AI player", "What it can see", "Build order" 1). Written at the slice's start as its end-goal test
+// Spec: docs/specs/gyms/leader-ai.md ("The AI player", "What it can see", "Build order" 1). Written at the slice's start as its end-goal test
 // (CLAUDE.md "Slice shape"). Loads the real engine as leader-team-harness.js does, then:
 //   1 parity: retired in #51 (history); section 15's determinism duel replaces it
 //   2 controls: a slot change arrives only through slots()
@@ -1872,7 +1872,7 @@ if (built2) {
   }
 }
 
-// ---------------- 14. #50 (#49 slice 1): Belief, the Decider's only door (docs/LEADER-AI.md BELIEF, COOLDOWN WINDOW) ----------------
+// ---------------- 14. #50 (#49 slice 1): Belief, the Decider's only door (docs/specs/gyms/leader-ai.md BELIEF, COOLDOWN WINDOW) ----------------
 // Written at the slice's start. Expected values are hand-derived from the spec and decision
 // 2026-11-09-50-cooldown-window-memoryuse-and-baseline (memoryUse 0.5 baseline, start width 1.8 s, min width 0.2 s), never from code
 // output. Gaps and readiness run on your mon's field time (the live bench rule: a benched mon's cooldowns wait).
@@ -2002,7 +2002,7 @@ if (built2) {
   }
 }
 
-// ---------------- 15. #51 (#49 slice 2): goals, the planner and the executor (docs/LEADER-AI.md "The Decider (#49)") ----------------
+// ---------------- 15. #51 (#49 slice 2): goals, the planner and the executor (docs/specs/gyms/leader-ai.md "The Decider (#49)") ----------------
 // Written at the slice's start (issue #51). Expected values are hand-derived from the spec, decision
 // 2026-11-09-51-opening-stance-traces-and-set-trigger and the #51 plan's starting numbers (G.LeaderPlanner PROFILE, BASE_VALUE, TUNE),
 // never from code output. The worlds are hand-made snapshots (Belief's shape), so every number below can be checked on paper.
@@ -2267,7 +2267,7 @@ if (G.LeaderPlanner) {
     ok(near(u('pressure'), 1.4) && near(u('finish'), 1.4) && near(u('conserve'), 0.6) && near(u('endurance'), 0.6) && u('kite') === 1, '15m: confidence 0.9 raises Pressure and Finish to 1.4, lowers Conserve and Endurance to 0.6');
   }
 
-  // ---------------- 16. #52 (#49 slice 3): swap, dash, draw and dodge (docs/LEADER-AI.md ACTIONS, REFLEX) ----------------
+  // ---------------- 16. #52 (#49 slice 3): swap, dash, draw and dodge (docs/specs/gyms/leader-ai.md ACTIONS, REFLEX) ----------------
   // Written at the slice's start (issue #52; decision 2026-11-09-52-opening-stall-guards-dodge-cost-swap-value). Hand-derived from
   // the spec, that decision and the #52 plan's numbers: one dodge 150 px in 0.5 s (G.PlayerEntity.DODGE), the swap's send-in
   // i-frames 0.5 s (G.Team), the swap cost 0.03 x swapWill, the kept-back charge your best hit x 0.5 (B), a step that takes the
@@ -2857,7 +2857,7 @@ if (G.LeaderPlanner) {
       }
     }
   }
-  // ---------------- 17. #53 (#49 slice 4): intelligence, its curves and misjudge (docs/LEADER-AI.md "The Decider (#49)") ----------------
+  // ---------------- 17. #53 (#49 slice 4): intelligence, its curves and misjudge (docs/specs/gyms/leader-ai.md "The Decider (#49)") ----------------
   // Written at the slice's start (issue #53). Expected numbers are hand-derived from decision
   // 2026-11-13-53-leader-intelligence-one-score-with-overrides and the map "53 - Intelligence and Misjudge Build Plan", never from
   // code output: two straight lines per setting, meeting at intelligence 0.5. At 0 / 0.25 / 0.5 / 0.75 / 1: misjudge 0.30 0.20

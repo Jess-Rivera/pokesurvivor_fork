@@ -13,6 +13,6 @@ canonical: "CLAUDE.md, Subagents"
 - Measured (Sonnet, same one-read task): every tool 42,055 tokens; 7 tools with Bash and Skill 20,444; Read, Grep,
   Glob only 10,310. Tool descriptions are the main cost, so each agent gets the smallest list that does its job.
 - [Approved] Build harness-runner, spec-oracle, pokeapi-lookup and doc-drift now (.claude/agents/). ui-shot,
-  test-author and plan-checker stay candidates (docs/AI Outputs/Agent Workflow/Subagent candidates.md).
+  test-author and plan-checker stay candidates (docs/process/subagent-candidates.md).
 
 Canonical: CLAUDE.md, Subagents

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 <!-- Adapted from mattpocock/skills (upstream improve-codebase-architecture, the untouched original) on
 2026-12-01 for #28. Changes: the codebase-design vocabulary points at GLOSSARY.md "Design language" and
-docs/TEST-FIRST.md instead of a second skill; the temp-dir HTML report (Tailwind and Mermaid by CDN) becomes Markdown
+docs/process/test-first.md instead of a second skill; the temp-dir HTML report (Tailwind and Mermaid by CDN) becomes Markdown
 with Mermaid in docs/AI Outputs/Issue-129/ (CLAUDE.md "Output format"); ADRs are docs/decisions/ files; the
 domain-modeling skill is replaced by direct GLOSSARY edits; exploration fans out to the read-only architecture-scout
 agent (Sonnet) by scope group; Design It Twice runs as one scout call with two designs, in prose; a grilled candidate
@@ -19,7 +19,7 @@ changes are local and the harnesses can test through one interface. Every refact
 behavior-neutral and goes through the normal slice shape, prose plan and plan-checker.
 
 Vocabulary: GLOSSARY.md "Design language" (module, interface, seam, depth, leverage, locality, deletion test) for the
-architecture, GLOSSARY.md domain terms for the game. Testability rules: docs/TEST-FIRST.md "Designing for testability".
+architecture, GLOSSARY.md domain terms for the game. Testability rules: docs/process/test-first.md "Designing for testability".
 Not this skill's job: a branch's own diff before merge (structural-review) or bugs in a diff (the built-in
 /code-review).
 
@@ -67,7 +67,7 @@ harnesses test through, load-order and save risk. The answers rewrite the issue'
   "not now" and self-evident reasons.
 
 ## 6. End
-- Each candidate Jess accepts becomes its own issue (docs/PM-WORKFLOW.md labels): the problem and direction from the
+- Each candidate Jess accepts becomes its own issue (docs/process/pm-workflow.md labels): the problem and direction from the
   report, a draft done-condition marked for the pickup grilling, a link to the report section, #129 and any
   overlapping issues. More than about five at once: draft them for Jess first. Small non-architecture findings go in
   one cleanup issue; a suspected bug gets its own needs-triage issue.

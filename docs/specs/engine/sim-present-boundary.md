@@ -2,7 +2,7 @@
 
 - **Role:** Active architecture-direction doc (R-12): direction, not a committed refactor.
 - **Owns:** The sim and present boundary and the language-direction reasoning.
-- **Does not own:** Module map, build and run (ONBOARDING.md); combat rules (docs/COMBAT-RULES.md); agent rules (CLAUDE.md).
+- **Does not own:** Module map, build and run (docs/process/onboarding.md); combat rules (docs/specs/moves/combat-rules.md); agent rules (CLAUDE.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 

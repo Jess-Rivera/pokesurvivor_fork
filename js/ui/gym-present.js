@@ -1,4 +1,4 @@
-/* ============ gym-present.js: presentation for the gym sim events (docs/SIM-PRESENT-BOUNDARY.md) ============
+/* ============ gym-present.js: presentation for the gym sim events (docs/specs/engine/sim-present-boundary.md) ============
  * systems/gym.js (the sim) emits plain-data events on G.SimBus; this file turns them into toasts and sounds. It owns every word and sound
  * of the gym schedule. Registered once at boot. Engine globals are read lazily when an event arrives.
  * Events: 'gym:escalate' { leader, bump }, 'gym:calm' { leader }, 'gym:badge' { badge, stat, pct } (stat and pct are null without a boost).

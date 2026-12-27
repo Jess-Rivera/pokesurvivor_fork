@@ -3,7 +3,7 @@ title: "#52 opening: stall guards stay gates, the planned dodge's cost, what a s
 date: 2026-11-09
 issues: [52]
 area: gyms
-canonical: "docs/LEADER-AI.md \"The Decider (#49)\", ACTIONS; \"Fairness\", STALL GUARDS"
+canonical: "docs/specs/gyms/leader-ai.md \"The Decider (#49)\", ACTIONS; \"Fairness\", STALL GUARDS"
 ---
 ## 2026-11-09, #52 opening: stall guards stay gates, the planned dodge's cost, what a swap is worth (Jess)
 Jess approved the #52 opening (goal, done-condition, test on the issue) and four calls:
@@ -15,4 +15,4 @@ Plan calls approved with the build go-ahead:
 5. (A) Damage taken that would bring the leader mon to 0 HP adds the KO bonus (0.3) to that step's damage taken, mirroring Finish, so a nearly fainted mon values swapping out or healing (the old low-HP trigger, as a score).
 6. (B) The extra charge kept back is a soft cost: a dodge or dash that spends down to `dodgeReserve` costs your best hit x 0.5.
 7. (C) The lead exploit's swap still skips `minField`, as before.
-Canonical: docs/LEADER-AI.md "The Decider (#49)", ACTIONS; "Fairness", STALL GUARDS
+Canonical: docs/specs/gyms/leader-ai.md "The Decider (#49)", ACTIONS; "Fairness", STALL GUARDS

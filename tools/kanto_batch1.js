@@ -1,4 +1,4 @@
-// tools/kanto_batch1.js: Kanto import batch 1 (docs/KANTO-BOSS-MOVE-IMPORTS.md, "Maps to the schema"), 110 moves.
+// tools/kanto_batch1.js: Kanto import batch 1 (docs/specs/gyms/kanto-boss-move-imports.md, "Maps to the schema"), 110 moves.
 // Each move takes its facts from pokeapi (api-move-dataset.json) and its shape from a pattern copied off a catalog move.
 // Usage: node tools/kanto_batch1.js            write tools/kanto-batch1-data.js for tools/kanto-batch1-review.html
 //        node tools/kanto_batch1.js --apply    also write the moves into move-conversions-described.json (then run export_moves.js)

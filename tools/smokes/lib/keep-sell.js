@@ -1,5 +1,5 @@
 // tools/smokes/lib/keep-sell.js: steps the keep-or-sell list tests share (#213, from #146 and #173). Relations, not
-// numbers (docs/TEST-FIRST.md): prices are read from G.Copies, never typed here.
+// numbers (docs/process/test-first.md): prices are read from G.Copies, never typed here.
 'use strict';
 const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
 const { expectState } = require('./expect.js');

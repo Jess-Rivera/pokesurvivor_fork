@@ -3,7 +3,7 @@ title: "#53: one intelligence score per leader drives its sharpness, with overri
 date: 2026-11-13
 issues: [53]
 area: gyms
-canonical: "docs/LEADER-AI.md \"The Decider (#49)\" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and \"Authoring a leader\"."
+canonical: "docs/specs/gyms/leader-ai.md \"The Decider (#49)\" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and \"Authoring a leader\"."
 ---
 ## 2026-11-13, #53: one intelligence score per leader drives its sharpness, with overrides; misjudge on by default (Jess)
 Replaces the per-setting shape of decision 2026-11-09-49-leader-sharpness-base-plus-loop-growth (that file stays as history).
@@ -29,4 +29,4 @@ Chosen over intelligence with no overrides (cannot say "Misty reads you fast but
 per-setting shape (too many numbers to tune by feel, no single difficulty number). Maps: docs/AI Outputs/53 - Intelligence vs
 Per-Setting Sharpness.txt (the comparison), 53 - How Intelligence Drives the Four Settings.txt (the curves; it covers all five),
 53 - Intelligence and Misjudge Build Plan.txt (the plan).
-Canonical: docs/LEADER-AI.md "The Decider (#49)" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and "Authoring a leader".
+Canonical: docs/specs/gyms/leader-ai.md "The Decider (#49)" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and "Authoring a leader".

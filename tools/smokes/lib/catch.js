@@ -1,5 +1,5 @@
 // tools/smokes/lib/catch.js: steps the catch screen (#scr-catch, #173 side panels) tests share (#213). Relations only
-// (docs/TEST-FIRST.md): names and natures are read from the game's own copies, never typed here.
+// (docs/process/test-first.md): names and natures are read from the game's own copies, never typed here.
 'use strict';
 const { startTestRun, waitUntil, pollUntil } = require('./setup.js');
 const { NEWEST_TOAST } = require('./toast.js');

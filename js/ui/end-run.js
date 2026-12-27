@@ -1,5 +1,5 @@
 /* ============ end-run.js: the End Run screen, shown when a solo run ends (#103; library rebuild #236) ============
- * Spec: docs/PAUSE-MENU.md section 7. Look: the board page mockups/end-run (decision 2026-12-07-236-end-screen-mockup-picks).
+ * Spec: docs/specs/ui/pause-menu.md section 7. Look: the board page mockups/end-run (decision 2026-12-07-236-end-screen-mockup-picks).
  * Co-op keeps the old results card (scr-over) while multiplayer is deferred.
  *
  * Full grey.ink over the run (the run HUD hides as it does for the pause menu). The title "EXPEDITION OVER" (Michroma,

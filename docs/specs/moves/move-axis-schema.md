@@ -2,7 +2,7 @@
 
 - **Role:** Move data grammar spec.
 - **Owns:** Per-move data shape, axes, fields and enums, file roles, validator rules.
-- **Does not own:** Runtime pipeline rules (docs/specs/moves/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); general combat rules (docs/COMBAT-RULES.md).
+- **Does not own:** Runtime pipeline rules (docs/specs/moves/combat-architecture.md); per-move rulings (docs/specs/moves/move-intent.md); general combat rules (docs/specs/moves/combat-rules.md).
 - **Last reconciled:** not yet
 
 **Updated:** Oct 24, 2026 (canonical; merged from the Oct 23 revision + the original from-scratch draft)  
@@ -110,7 +110,7 @@ An ordered list of effect records. Payload effects are decoupled from geometry, 
 | `damage` | Uses source `power` and the game's damage formula unless a named handler overrides it. | Default direct-damage effect. |
 | `knockback` | Distance in px | Push applied to the affected target. Omit or use `0` for no push. |
 | `ailment` | Ailment ID, chance, `side`, optional `duration` | Burn/poison/paralysis/trap/etc. Chance comes from source data where available; the game's proc model owns application. Applied ailments have their own duration/tick rules and are not tied to the originating hitbox's lifetime. |
-| `stat` | Stat ID, `stages`, `side`, explicit `scope`, optional `chance` | Stage change. `chance` is the percent proc chance when the stage change is a rider (absent means it always applies). `stages` is what one success gives (pokeapi). How a change behaves over time (trackers, Gate, Duration, the Cap) is a combat rule, docs/COMBAT-RULES.md "Stat stages", not a move field. `duration` and `maxStacks` are retired (see "Retired stat fields" below). Scope is explicit (`caster`, `individual`, `team`, or another validated target scope); it is never inferred from the sign of `stages`. |
+| `stat` | Stat ID, `stages`, `side`, explicit `scope`, optional `chance` | Stage change. `chance` is the percent proc chance when the stage change is a rider (absent means it always applies). `stages` is what one success gives (pokeapi). How a change behaves over time (trackers, Gate, Duration, the Cap) is a combat rule, docs/specs/moves/combat-rules.md "Stat stages", not a move field. `duration` and `maxStacks` are retired (see "Retired stat fields" below). Scope is explicit (`caster`, `individual`, `team`, or another validated target scope); it is never inferred from the sign of `stages`. |
 | `heal` | Amount formula and `side` | Recovery from damage dealt, a flat amount, or a fraction of max HP. Drain is a heal with `from: dealt`, not a separate primitive. |
 | `shield` | Amount formula, optional `max`, `regen`, `absorbsAll`, `overflow`, `blocksStatus`, and `duration` | Temporary HP pool. `regen` is HP/s. `absorbsAll` routes incoming HP loss through the shield but does not prevent status application. `overflow` lets excess damage spill into real HP. `blocksStatus` prevents new ailments while active. `duration` controls shield expiration independently of the move instance. |
 | `flinch` | Chance and optional duration | Lost-action roll. Resolve as a target effect, independent of the source hitbox lifetime. |
@@ -133,7 +133,7 @@ An ordered list of effect records. Payload effects are decoupled from geometry, 
 
 Formerly "maxStacks field rule"; a pointer to that title means this section.
 
-- [Approved] `maxStacks` and the `stat` effect's `duration` are retired by the stat stage tracker model: the Cap, the Gate and the Duration are global combat rules (docs/COMBAT-RULES.md "Stat stages", SS1 to SS7), so no move authors either field. (Jess, 2026-10-30) Code differs, see TODO: removed in slice 5 from the new-path data, the resolver defaults and the overrides once the tracker harness passes; the validator then rejects both fields. The legacy table's own fields go with the legacy path in slice 7b. (Jess, 2026-10-30)
+- [Approved] `maxStacks` and the `stat` effect's `duration` are retired by the stat stage tracker model: the Cap, the Gate and the Duration are global combat rules (docs/specs/moves/combat-rules.md "Stat stages", SS1 to SS7), so no move authors either field. (Jess, 2026-10-30) Code differs, see TODO: removed in slice 5 from the new-path data, the resolver defaults and the overrides once the tracker harness passes; the validator then rejects both fields. The legacy table's own fields go with the legacy path in slice 7b. (Jess, 2026-10-30)
 - Removed 2026-10-31 (slice 5a pass 2): the grammar has neither field, the resolver fills neither, and tools/validate_moves.js rejects both as unknown fields. Before that `maxStacks` defaulted to 1 on self-side `stat` effects (foe caps only when authored: Ice Beam, Bug Buzz) and `duration` to 6 s. (Q14; D-FOECAP; combat-architecture:H24)
 - History: the default of 6 (this file before 2026-10-28, review section 9.1 Q4), then Q14, Q15, Q16 and D-FOECAP.
 
@@ -325,7 +325,7 @@ Add stress tests with realistic late-game entity counts. The schema itself does 
 
 ## Grammar decisions absorbed from review section 9 (2026-10-28)
 
-Source: the move consistency review, section 9 (Checkpoints 1 to 3), now only in git history. Rulings about one move live in docs/MOVE-INTENT.md; runtime rules live in combat-architecture.md section H.
+Source: the move consistency review, section 9 (Checkpoints 1 to 3), now only in git history. Rulings about one move live in docs/specs/moves/move-intent.md; runtime rules live in combat-architecture.md section H.
 
 - [Approved] Grow start (CP1-Q1): the authored dimension is the START value and `grow.max` is the end. Nova start value 1 px (Jess, 2026-10-26); it passes the existing `radRadius` greater-than-0 rule, so no grammar change is needed. See the `grow` row.
 - Stat riders (CP1-Q4): `duration` and `maxStacks` are gone (retired 2026-10-30, removed 2026-10-31), see "Retired stat fields".

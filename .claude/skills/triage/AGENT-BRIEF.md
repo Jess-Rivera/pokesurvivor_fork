@@ -13,7 +13,7 @@ A brief says **what to do**. It does not authorize building game code: the prose
 
 The issue may sit for days or weeks and the code will change. Make the brief survive file moves and refactors.
 
-- **Do** link the spec that owns the rule: a docs/MOVE-INTENT.md entry, a docs/COMBAT-RULES.md section, a BOSS-REWORK.md section, a docs/GYM-ROSTERS.md row, or a DECISIONS.md entry by its `<file>:<ID>`.
+- **Do** link the spec that owns the rule: a docs/specs/moves/move-intent.md entry, a docs/specs/moves/combat-rules.md section, a docs/specs/progression/boss-rework.md section, a docs/specs/gyms/gym-rosters.md row, or a DECISIONS.md entry by its `<file>:<ID>`.
 - **Do** describe behavior and name the data shapes or modules involved (`G.Stats`, `G.GymLeader`, a move's axis fields), not their locations.
 - **Don't** reference file paths, line numbers, or code. CLAUDE.md bans code in plans; a brief is a plan.
 - **Don't** assume the current structure will remain.

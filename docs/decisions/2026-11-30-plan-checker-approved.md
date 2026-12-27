@@ -3,7 +3,7 @@ title: "plan-checker subagent approved after its trial on the #166 plan (Jess)"
 date: 2026-11-30
 issues: [166]
 area: docs
-canonical: "docs/AI Outputs/Agent Workflow/Subagent candidates.md"
+canonical: "docs/process/subagent-candidates.md"
 ---
 # 2026-11-30: plan-checker subagent approved (Jess)
 
@@ -14,4 +14,4 @@ canonical: "docs/AI Outputs/Agent Workflow/Subagent candidates.md"
 - [Proposed] Tools Read, Grep, Glob only (inside the read-only standing permission); the lead passes the issue text
   in, since `gh issue view` needs Bash. The lead sorts its findings with the review-feedback skill.
 
-Canonical: docs/AI Outputs/Agent Workflow/Subagent candidates.md
+Canonical: docs/process/subagent-candidates.md

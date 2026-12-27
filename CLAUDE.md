@@ -3,7 +3,7 @@
 Main session: START WITH CONTEXT.md (session start and end rituals). Subagents: skip the rituals and read only what
 your task names. These rules bind every AI tool on this English fork
 (Claude Code at home, the PokeSurvivor agent in Amazon Quick). Sections ending "Full text" have their long text in
-docs/AGENT-RULES-REFERENCE.md.
+docs/process/agent-rules-reference.md.
 
 ## Two tools, one repo
 Jess works in Amazon Quick (work machine; Quick cannot run node or gh, Jess runs them) and Claude Code (home). The
@@ -37,7 +37,7 @@ Spanish or unclear identifier gets a descriptive English name once every use is 
 2026-12-01-spanish-goes-as-we-touch-it.
 
 ## Move review rule
-A move is reviewed when it matches its docs/MOVE-INTENT.md entry, or (no entry) when Jess signs off its batch in
+A move is reviewed when it matches its docs/specs/moves/move-intent.md entry, or (no entry) when Jess signs off its batch in
 `batchReviewed`. A scenario waiting on an open owner decision is marked blocked, never guessed. Full text.
 
 ## Slice shape
@@ -74,7 +74,7 @@ files, decision front matter, the git allowlist. A build plan or plan check also
 
 ## Project management and issue tracking
 The assistant is also Jess's PM: agreed work becomes an issue on the "PokeSwarm" board (the board wins for what's
-next), a ruling a docs/decisions/ file, and TODO.md is only the next-session handoff. Read docs/PM-WORKFLOW.md before
+next), a ruling a docs/decisions/ file, and TODO.md is only the next-session handoff. Read docs/process/pm-workflow.md before
 any tracker write.
 
 ## Performance stance
@@ -97,9 +97,9 @@ Cite an ID outside its defining file as `<file name without .md>:<ID>` (e.g. `co
 by file name alone. Full text.
 
 ## Where current rules live
-Combat: docs/COMBAT-RULES.md. Per move: docs/MOVE-INTENT.md. Move data shape: docs/MOVE-AXIS-SCHEMA.md. Move runtime:
-docs/specs/moves/combat-architecture.md. Progression: BOSS-REWORK.md. Leader AI: docs/LEADER-AI.md.
-Tests: docs/TEST-FIRST.md. Modules and build: ONBOARDING.md. Terms: GLOSSARY.md. Tuning: BALANCE.md. The rest: full text.
+Combat: docs/specs/moves/combat-rules.md. Per move: docs/specs/moves/move-intent.md. Move data shape: docs/specs/moves/move-axis-schema.md. Move runtime:
+docs/specs/moves/combat-architecture.md. Progression: docs/specs/progression/boss-rework.md. Leader AI: docs/specs/gyms/leader-ai.md.
+Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: GLOSSARY.md. Tuning: BALANCE.md. The rest: full text.
 
 ## Which document wins
 A decision's `Canonical:` spec beats the log; MOVE-INTENT beats COMBAT-RULES for its move; COMBAT-RULES beats the other

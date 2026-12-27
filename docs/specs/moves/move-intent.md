@@ -2,10 +2,10 @@
 
 - **Role:** The single home for rulings about specific moves (QA-04). Filled in Phase 4 batch B4a from the sources named in the filling note below.
 - **Owns:** Per-move intended behavior, keyed by move id, for moves that need specific disambiguation. Moves with no entry here are defined solely by the move data file.
-- **Does not own:** General combat rules (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); runtime pipeline rules (docs/specs/moves/combat-architecture.md); validation scenarios (tools/move-data/move-intent-scenarios.json).
+- **Does not own:** General combat rules (docs/specs/moves/combat-rules.md); move data grammar (docs/specs/moves/move-axis-schema.md); runtime pipeline rules (docs/specs/moves/combat-architecture.md); validation scenarios (tools/move-data/move-intent-scenarios.json).
 - **Last reconciled:** 2026-10-28 (B4a), against js/data/move-attributes.js and the resolved G.MoveDefs.
 
-Precedence: a ruling here beats docs/COMBAT-RULES.md and grammar defaults for the named move, but cannot require anything the grammar cannot express. If a ruling needs something the grammar cannot express, it is recorded as an [Open] grammar gap.
+Precedence: a ruling here beats docs/specs/moves/combat-rules.md and grammar defaults for the named move, but cannot require anything the grammar cannot express. If a ruling needs something the grammar cannot express, it is recorded as an [Open] grammar gap.
 
 Name collision: tools/move-data/move-intent-scenarios.json is a different file. It holds validation scenarios, not rulings.
 
@@ -126,7 +126,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from the move consistency review, the vali
 
 ### fire-spin
 - [Approved] Burn at the full standard length (half-burn dropped), trap, no strip. The persistent orbit damage stays as authored. (Q17; QA-10)
-- New-path data already matches: damage, burn 100% and trap 100% on the foe (slice-4c-1-codehandoff.md:10, :46). The trap and burn rules themselves are in docs/COMBAT-RULES.md "Trap, enemies" and "Damage over time".
+- New-path data already matches: damage, burn 100% and trap 100% on the foe (slice-4c-1-codehandoff.md:10, :46). The trap and burn rules themselves are in docs/specs/moves/combat-rules.md "Trap, enemies" and "Damage over time".
 - History (removed in slice 7b-2a, 2026-11-01): the legacy path stripped every beneficial stat stage and burned for half the normal length (`strip`, `burnHalf`).
 - Ledger: B4-I06
 

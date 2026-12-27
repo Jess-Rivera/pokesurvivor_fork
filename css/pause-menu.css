@@ -1,5 +1,5 @@
 /* ============ pause-menu.css: the in-run pause menu (#82; library rebuild #233), js/ui/pause-menu.js ============
- * Spec: docs/PAUSE-MENU.md. Layout: the board page mockups/pause. Places are 1080p pixels on a 1920x1080 stage that
+ * Spec: docs/specs/ui/pause-menu.md. Layout: the board page mockups/pause. Places are 1080p pixels on a 1920x1080 stage that
  * shrinks to fit a smaller window (--pm-scale, never above 1). Four columns, centred, 24 px apart: the roster, the
  * detail panel, the middle column and Run Info. Each [data-crt] panel plays the CRT (the board's lib-pause-crt): its
  * length and delay come from pause-menu.js (CRT), as --crt-ms and --crt-delay.

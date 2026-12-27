@@ -2,13 +2,13 @@
 
 - **Role:** Authoring format and validation for writing a gym or Elite Four encounter.
 - **Owns:** The authoring template and which fields the game derives.
-- **Does not own:** Roster contents (docs/GYM-ROSTERS.md); progression and encounter rules (BOSS-REWORK.md); combat rules (docs/COMBAT-RULES.md).
+- **Does not own:** Roster contents (docs/specs/gyms/gym-rosters.md); progression and encounter rules (docs/specs/progression/boss-rework.md); combat rules (docs/specs/moves/combat-rules.md).
 - **Status home:** STATE.md.
 - **Implemented for Brock:** the schema is implemented for Kanto gym 1, Brock (js/data/gyms.js); other gyms and the Elite Four are not authored in game data yet.
 - **Last reconciled:** not yet
 
 This is the human-friendly form you fill in. Claude turns it into game data later (js/data/gyms.js, propose-first since it is game data).
-Design background: BOSS-REWORK.md sections 3, 3a and 4. Built so far (2026-10-22): Kanto gym 1, Brock, with the full six-slot roster in js/data/gyms.js (slots 2 to 6 have provisional moves). Roster design for every gym and Elite Four member: docs/GYM-ROSTERS.md.
+Design background: docs/specs/progression/boss-rework.md sections 3, 3a and 4. Built so far (2026-10-22): Kanto gym 1, Brock, with the full six-slot roster in js/data/gyms.js (slots 2 to 6 have provisional moves). Roster design for every gym and Elite Four member: docs/specs/gyms/gym-rosters.md.
 
 ## What you author and what the game derives
 
@@ -23,7 +23,7 @@ The game derives (never type these):
 - HP: species HP at that level times the tier HP multiplier (set by the 20 to 30 s time-to-kill target).
 - Damage: the move's Power and category, the species Attack or Sp. Atk at that level, the player's defense, the type chart, times the tier power multiplier. A playerEntity leader uses the player's attack formula instead (IVs, EVs, nature, Vitamins, items), with no power multiplier (entity model slice 6).
 - Size: from the tier table (sized up, 0.5 steps).
-- Cooldowns and telegraph timing: from the catalog and the kind's boss form (BOSS-REWORK.md 3a).
+- Cooldowns and telegraph timing: from the catalog and the kind's boss form (docs/specs/progression/boss-rework.md 3a).
 - The badge package (boost, guaranteed item, guaranteed level, a Bond, and the full revive for gym leaders only) comes from the tier table. Override only if you want a specific badge to differ.
 
 ## Encounter fields

@@ -3,7 +3,7 @@ title: "the split debug files stay out of NEED (Jess)"
 date: 2026-11-14
 issues: []
 area: engine
-canonical: "ONBOARDING.md, the NEED rule and its exception."
+canonical: "docs/process/onboarding.md, the NEED rule and its exception."
 ---
 # 2026-11-14, the split debug files stay out of NEED (Jess)
 
@@ -14,4 +14,4 @@ docs/proposals/debug-registry-harness.js checks the wiring instead (every docume
 no game reads without ?dev). An exception to the add-every-script-to-NEED rule (ONBOARDING). debug.js stays at about
 1346 lines, inherited; moving the move-system tools out is its own issue.
 
-Canonical: ONBOARDING.md, the NEED rule and its exception.
+Canonical: docs/process/onboarding.md, the NEED rule and its exception.

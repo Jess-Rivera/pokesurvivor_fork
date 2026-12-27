@@ -8,11 +8,11 @@ Rules: CLAUDE.md. Current handoff: STATE.md. This file is only the start and end
    the gitignored catchup-latest.md (in Claude Code the hook hands it over) and do not run the script. Otherwise run
    the script (it prints the briefing and writes that file; a tool that cannot run node asks Jess to run it). Relay
    the briefing with a line or two of judgment: which items first, which drift matters. If the script is unavailable,
-   build the briefing by hand per docs/AGENT-RULES-REFERENCE.md "Manual catch-up briefing".
-3. If the tree may be behind (a tool switch), give Jess the update commands from docs/AGENT-RULES-REFERENCE.md
+   build the briefing by hand per docs/process/agent-rules-reference.md "Manual catch-up briefing".
+3. If the tree may be behind (a tool switch), give Jess the update commands from docs/process/agent-rules-reference.md
    "Bringing a machine up to date".
 Search DEVLOG.md and BALANCE.md by keyword, never read them whole. DECISIONS.md is an index; open the one file in
-docs/decisions/ for a ruling. docs/DEVLOG-archive.md is search only.
+docs/decisions/ for a ruling. docs/devlog-archive.md is search only.
 
 ## Session end (before stopping or switching machines)
 1. Rewrite STATE.md (under 3 KB, replace, do not append) and TODO.md (what is next, as issue numbers; file an issue

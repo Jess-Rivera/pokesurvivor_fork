@@ -1,6 +1,6 @@
 // tools/move-import-patterns.js: the shape patterns a move import builds its proposals from (moved out of tools/kanto_batch1.js
 // for #141, so every import uses the same rules). Each move takes its facts from pokeapi (api-move-dataset.json) and its shape
-// from a pattern copied off a catalog move. Shape rules: docs/KANTO-BOSS-MOVE-IMPORTS.md "Batch 1 shape rules".
+// from a pattern copied off a catalog move. Shape rules: docs/specs/gyms/kanto-boss-move-imports.md "Batch 1 shape rules".
 // Users: tools/kanto_batch1.js (Kanto batch 1) and tools/move_import.js (the batch files under tools/move-data/import-batches/).
 const fs = require('fs'),
   path = require('path');
@@ -92,7 +92,7 @@ function payloadOf(id, a) {
 
 const ends = (t) => [{ time: t }, { contact: 'wall' }, { offScreen: true }];
 
-// Shape rules (Jess 2026-11-02, docs/KANTO-BOSS-MOVE-IMPORTS.md "Batch 1 shape rules").
+// Shape rules (Jess 2026-11-02, docs/specs/gyms/kanto-boss-move-imports.md "Batch 1 shape rules").
 // Rule 1: Tackle (arc 1.7, reach 54) is the default swing. Each extra (ailment, flinch, crit, drain, foe stat drop) costs area:
 // one small-chance extra keeps 80%, a strong one (50%+ chance, a drain, a trap) or two extras keep 65%. Drawbacks (recoil,
 // own stat drops) cost nothing. The move's name picks which way it gives the area up.

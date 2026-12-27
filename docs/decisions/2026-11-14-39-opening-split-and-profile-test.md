@@ -3,7 +3,7 @@ title: "#39 opening: split into 39a and 39b, judged by a seeded duel profile (Je
 date: 2026-11-14
 issues: [39]
 area: gyms
-canonical: "docs/LEADER-AI.md \"Authoring a leader\" and Build order 5b; #39."
+canonical: "docs/specs/gyms/leader-ai.md \"Authoring a leader\" and Build order 5b; #39."
 ---
 # 2026-11-14, #39 opening: split into 39a and 39b, judged by a seeded duel profile (Jess)
 
@@ -13,4 +13,4 @@ tag multipliers authorable and authors Brock (wall) and Misty (tempo); signature
 built only if the 39a feel test needs them. D3: 39b names its key. D4 and D6: a seeded duel profile against the default
 leader (recorded first) checks "distinct" beside the feel test. D5: a trigger may not set the new keys in 39a.
 
-Canonical: docs/LEADER-AI.md "Authoring a leader" and Build order 5b; #39.
+Canonical: docs/specs/gyms/leader-ai.md "Authoring a leader" and Build order 5b; #39.

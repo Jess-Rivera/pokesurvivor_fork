@@ -3,7 +3,7 @@ title: "#141 Part D rulings: crit stages, Dragon Cheer, Taunt, Mimic, Rollout (J
 date: 2026-11-29
 issues: [141]
 area: moves
-canonical: "docs/COMBAT-RULES.md crit line; docs/MOVE-INTENT.md dragon-cheer, focus-energy, mimic, rollout, taunt"
+canonical: "docs/specs/moves/combat-rules.md crit line; docs/specs/moves/move-intent.md dragon-cheer, focus-energy, mimic, rollout, taunt"
 ---
 ## 2026-11-29, #141 Part D rulings (Jess)
 Crit stages come back as a flat pool: one crit stage adds 10% crit chance, capped at stage 3 (30%), on top of cards and
@@ -15,4 +15,4 @@ it nothing. Rollout stays the flight placeholder until the Quick Attack and Aeri
 D3 (ramping) leaves Part D. Rollout and Mimic were kept as saved in the Move Review page. Build calls Jess approved after
 the build: Hyper Drill leaves a shield untouched; a leader with Mimic copies your moves; a copy pauses on the bench; Barb
 Barrage and Hyper Drill stay signed off.
-Canonical: docs/COMBAT-RULES.md crit line; docs/MOVE-INTENT.md dragon-cheer, focus-energy, mimic, rollout, taunt
+Canonical: docs/specs/moves/combat-rules.md crit line; docs/specs/moves/move-intent.md dragon-cheer, focus-energy, mimic, rollout, taunt

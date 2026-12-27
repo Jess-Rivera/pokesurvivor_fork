@@ -37,11 +37,11 @@ Unsure: pick fewer moving parts and say why in the plan.
 - DRY is about knowledge: look-alike blocks that mean different things stay apart. Extract on the third real repeat.
   A helper needing several boolean flags to serve its callers means the copies were simpler; keep them.
 - Data over branching: behavior varying by move, species or leader lives in a js/data table or a schema axis
-  (docs/MOVE-AXIS-SCHEMA.md), never in id checks in code. Code follows the owning spec; it never restates it.
+  (docs/specs/moves/move-axis-schema.md), never in id checks in code. Code follows the owning spec; it never restates it.
 
 ## Separation of concerns and SOLID (vanilla JS modules on G)
 - Data in js/data, rules and formulas in the owning system, drawing in js/ui and the overlays. Simulation never reads
-  presentation, nor the reverse (docs/SIM-PRESENT-BOUNDARY.md).
+  presentation, nor the reverse (docs/specs/engine/sim-present-boundary.md).
 - The leader AI's four roles (Decider, Controller, Body, SimPass) stay blind to each other's jobs (LEADER-AI "FRAME").
   The planner reads only Belief's snapshot. A Player-entity leader is the player frame plus authored differences and
   works wherever the player's code path expects a Player.

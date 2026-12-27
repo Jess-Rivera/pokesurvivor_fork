@@ -3,7 +3,7 @@ title: "#109: a planned hit deals no more than your HP left; Brock's Finish weig
 date: 2026-11-15
 issues: [109]
 area: gyms
-canonical: "docs/LEADER-AI.md \"COST\"; BALANCE.md \"Leader AI\"; #109."
+canonical: "docs/specs/gyms/leader-ai.md \"COST\"; BALANCE.md \"Leader AI\"; #109."
 ---
 # 2026-11-15, #109: a planned hit deals no more than your HP left; Brock's Finish weight 0.35 (Jess)
 
@@ -13,4 +13,4 @@ same plan, for every goal. With that, Finish wins near a KO on its own. Brock's 
 trace: Maintain 73%, Finish 22%, from Finish 57% at weight 1). Misty keeps Finish at 1. Approved without a separate plan
 (minor change; trace findings section "Overkill counts as damage dealt").
 
-Canonical: docs/LEADER-AI.md "COST"; BALANCE.md "Leader AI"; #109.
+Canonical: docs/specs/gyms/leader-ai.md "COST"; BALANCE.md "Leader AI"; #109.

@@ -52,9 +52,9 @@ const RULES = [
     id: 'moves',
     matches: (rel) => /^js\/data\/move[^/]*\.js$/.test(rel) || /^js\/systems\/move-[^/]+\.js$/.test(rel),
     text:
-      '[rule:moves] Move work: per-move rulings are docs/MOVE-INTENT.md (beats COMBAT-RULES for that move); data shape is ' +
-      'docs/MOVE-AXIS-SCHEMA.md; runtime is docs/specs/moves/combat-architecture.md. A move is reviewed when its ' +
-      'data and code match its MOVE-INTENT entry; checks assert relations, not values copied from code output (docs/TEST-FIRST.md).',
+      '[rule:moves] Move work: per-move rulings are docs/specs/moves/move-intent.md (beats COMBAT-RULES for that move); data shape is ' +
+      'docs/specs/moves/move-axis-schema.md; runtime is docs/specs/moves/combat-architecture.md. A move is reviewed when its ' +
+      'data and code match its MOVE-INTENT entry; checks assert relations, not values copied from code output (docs/process/test-first.md).',
   },
   {
     id: 'tools',

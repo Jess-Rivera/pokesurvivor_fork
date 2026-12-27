@@ -1,5 +1,5 @@
 /* ============ leader-memory.js: what each leader remembers of you for the rest of the run (G.LeaderMemory) ============
- * Spec: docs/LEADER-AI.md "Run memory and behavior tracking" (Jess 2026-11-08). Slice 4 (#33). In memory only, run-scoped like
+ * Spec: docs/specs/gyms/leader-ai.md "Run memory and behavior tracking" (Jess 2026-11-08). Slice 4 (#33). In memory only, run-scoped like
  * Silver: start() at G.Game.startRun makes an empty store, end() at endRun drops it, and nothing is ever written to the save. With no
  * store (outside a run, and in a harness that never starts one) record() is null and nothing is remembered.
  *   RECORD  one per leader, keyed by gym id: { fights, mons, team, cap }. `fights` counts the fights booked so far (the one running is

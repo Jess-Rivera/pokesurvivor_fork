@@ -1,5 +1,5 @@
 /* ============ ev-screen.js: the EV screen at the end of a solo run (#104; library rebuild #236) ============
- * Spec: docs/PAUSE-MENU.md section 7 "EV screen" and "EV buttons". Look: the board page mockups/ev-screen, the Columns
+ * Spec: docs/specs/ui/pause-menu.md section 7 "EV screen" and "EV buttons". Look: the board page mockups/ev-screen, the Columns
  * pick with end.evCell's Bar look (decision 2026-12-07-236-end-screen-mockup-picks). It replaces the old allocation
  * screen (scr-evs in run-ui.js).
  *

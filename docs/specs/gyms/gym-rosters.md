@@ -2,11 +2,11 @@
 
 - **Role:** Per-leader roster data for gyms and the Elite Four.
 - **Owns:** Rosters, slot order and roster-only conventions.
-- **Does not own:** The rules that consume rosters (BOSS-REWORK.md); the authoring format (docs/BOSS-AUTHORING.md); combat rules (docs/COMBAT-RULES.md).
+- **Does not own:** The rules that consume rosters (docs/specs/progression/boss-rework.md); the authoring format (docs/specs/gyms/boss-authoring.md); combat rules (docs/specs/moves/combat-rules.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 
-Per-leader rosters for the boss rework. Companion to BOSS-REWORK.md (gym framework,
+Per-leader rosters for the boss rework. Companion to docs/specs/progression/boss-rework.md (gym framework,
 locked design) and its section 4a (loop/region scope). This file is the
 roster DATA; the rules that consume it live there. Species, types and
 base stats are sourced from pokeapi-master (data/v2/csv); the roster CHOICE (which
@@ -14,7 +14,7 @@ mons, in what order) is a design decision per leader.
 
 ## Rules that apply to every roster here (do not relitigate; see the source docs)
 
-- LOOPS, ALL AT ONCE and CATALOG MOVES (rules that consume rosters): see BOSS-REWORK.md section 3e (loop N fields the first N mons, in slot order, all at once; arena size, win condition and shared enrage), section 4a (six loops per region, loop N) and section 3a (catalog moves and existing warning shapes only). Twelve boss fights per loop (8 gyms + 4 Elite Four) is from docs/FULL-GAME-STRUCT.md. Loop 1 = slot 1 only; loop 6 = the full six.
+- LOOPS, ALL AT ONCE and CATALOG MOVES (rules that consume rosters): see docs/specs/progression/boss-rework.md section 3e (loop N fields the first N mons, in slot order, all at once; arena size, win condition and shared enrage), section 4a (six loops per region, loop N) and section 3a (catalog moves and existing warning shapes only). Twelve boss fights per loop (8 gyms + 4 Elite Four) is from docs/specs/progression/boss-rework.md section 4a. Loop 1 = slot 1 only; loop 6 = the full six.
 - SLOT ORDER = send-out order. The roster below is written top-to-bottom in that order.
 - GEN-1 ORDER (LOCKED 2026-10-31, Jess): slot order follows the leader's Red/Blue (English)
   send-out order, one slot per evolution line (repeats of a line share its slot; Lance's
@@ -33,7 +33,7 @@ mons, in what order) is a design decision per leader.
   leader simply has the stage the level calls for (he is a leader, not a wild catch).
 - Gym leader mons use ONLY catalog moves and the existing warning shapes
   (rule owned by BOSS-REWORK section 3a). Authored moves and upgrade cards per mon live in gyms.js /
-  docs/BOSS-AUTHORING.md, NOT here (D-ENEMY amendment, 2026-10-31: each mon holds its own cards under the
+  docs/specs/gyms/boss-authoring.md, NOT here (D-ENEMY amendment, 2026-10-31: each mon holds its own cards under the
   player's card rules; Brock slot 1 is tuned; Brock slots 2 to 6 and Kanto gyms 2 to 8 (authored 2026-11-01) have
   PROVISIONAL move sets from catalog moves with a gym form). This file is the roster line-up only.
 - Stage thresholds per line (the level at which a slot shows its next stage) are a
@@ -67,7 +67,7 @@ mons, in what order) is a design decision per leader.
 - LEGENDARY RULE REAFFIRMED (2026-10-22, Jess): Mewtwo was considered as a gym mon
   (Blaine for the Cinnabar lab, Giovanni for the anime Team Rocket link) and REJECTED.
   Reason: regional legendaries are bespoke scripted fights and a post-loop-6 unlock
-  (BOSS-REWORK.md section 4a); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
+  (docs/specs/progression/boss-rework.md section 4a); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
   achievement. No exceptions are open.
 
 - ELITE FOUR OUTSIDE GEN-1 (LOCKED 2026-10-22, Jess): the E4 is the final round before
@@ -615,4 +615,4 @@ follow the same six-line / loop-N-fields-first-N rule.
 
 Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea. Each gets the same
 six-slot roster-line structure when authored. Per-region legendary counts and the
-loop/legendary scope are in BOSS-REWORK.md section 4a.
+loop/legendary scope are in docs/specs/progression/boss-rework.md section 4a.

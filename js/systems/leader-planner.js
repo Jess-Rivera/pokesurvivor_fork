@@ -1,5 +1,5 @@
 /* ============ leader-planner.js: the Decider's goal choice and planner (G.LeaderPlanner) ============
- * Spec: docs/LEADER-AI.md "The Decider (#49)" (GOALS, GOAL VALUE AND SCORE, COST, CHOICE, PLANS, ACTIONS); #51, #49 slice 2.
+ * Spec: docs/specs/gyms/leader-ai.md "The Decider (#49)" (GOALS, GOAL VALUE AND SCORE, COST, CHOICE, PLANS, ACTIONS); #51, #49 slice 2.
  * Pure: it reads only the snapshot G.LeaderBelief hands it (never the game), so the harness can hand-derive every outcome.
  *   GOALS    nine, fixed in code (GOALS, in tie-break order); a leader only weights them (the default leader: every weight 1).
  *   ACTIONS  ten verbs: close (to a slot's reach), hold (at the preferred range), backOff (outside your reach), wait (for its own

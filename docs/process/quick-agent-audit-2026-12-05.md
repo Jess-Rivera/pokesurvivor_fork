@@ -1,7 +1,7 @@
 # Quick agent audit, 2026-12-05
 
 Scope: the PokeSurvivor agent in Amazon Quick (its instructions, its Quick skills, its memory) checked against
-CLAUDE.md, CONTEXT.md, docs/AGENT-RULES-REFERENCE.md, .claude/hooks and .claude/skills. Read-only audit, nothing fixed yet.
+CLAUDE.md, CONTEXT.md, docs/process/agent-rules-reference.md, .claude/hooks and .claude/skills. Read-only audit, nothing fixed yet.
 
 ## Status (same session)
 - A1 to A7: agent instructions slimmed to Quick-only deltas (draft, Jess publishes). CLAUDE.md now carries the rules.
@@ -56,7 +56,7 @@ flowchart LR
 | C3 | Low | Hooks, heavy reads | Quick's "never whole" list covers DEVLOG, BALANCE, DECISIONS only. Hook list adds the archives, move_rework_holding, sprites-meta, pokedex, pokesprite-index, moves-generated, learnsets, app.min.js. | Covered by reading CLAUDE.md "Efficient repository exploration" plus C1. |
 | D1 | Med | Repo, .claude/hooks/rules.js | The lang-en rule still says "do not translate in place", so Claude Code at home gets the pre-2026-12-01 rule injected. | Update the rule text to match CLAUDE.md. |
 | D2 | Low | Repo, CLAUDE.md | "Edit boundary" says prose plan in chat; "Output format" says a real plan is a Mermaid .md in docs/AI Outputs. | Jess picks one wording. |
-| D3 | Low | Repo, AGENT-RULES-REFERENCE | "Commit a copy of the design reference under docs/ if needed": already at docs/survivor-like-design-reference.md. | Drop the clause. |
+| D3 | Low | Repo, AGENT-RULES-REFERENCE | "Commit a copy of the design reference under docs/ if needed": already at docs/reference/survivor-like-design-reference.md. | Drop the clause. |
 | D4 | Low | Repo, doc size | DEVLOG 42.3 KB, DECISIONS.md 63.9 KB, BALANCE 64.5 KB, all past the ~40 KB archive line. STATE flags DEVLOG only. | Rotate at next session end. |
 | E1 | Low | Quick memory | Output-format memory points at docs/ASCII Concept Maps/ (folder gone); CLAUDE.md says docs/AI Outputs/Issue-N/. | Edit the memory. |
 

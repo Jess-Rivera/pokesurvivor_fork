@@ -2,7 +2,7 @@
  * Mainline stat stages (-6 to +6) for Atk, Def, SpA, SpD and Spe, on any host that G.Status can carry (wild enemies, elites,
  * bosses, gym leaders). Accuracy and evasion are skipped (the game has no accuracy stat).
  *
- * Stage model: docs/COMBAT-RULES.md "Stat stages". Moves use stat stage TRACKERS (move schema slice 5a, SS1 to SS13,
+ * Stage model: docs/specs/moves/combat-rules.md "Stat stages". Moves use stat stage TRACKERS (move schema slice 5a, SS1 to SS13,
  * combat-architecture:H26), one per (Pokemon, move, stat) on each recipient: { n, g, d } = its stages, Gate left, Duration left. The first
  * success applies the move's stages and starts both timers; every success resets Duration; a success with the Gate open also climbs (adds the
  * stages again, restarts the Gate); a Duration with no success removes that tracker only. Each tracker is clamped to +-6 on its own and the

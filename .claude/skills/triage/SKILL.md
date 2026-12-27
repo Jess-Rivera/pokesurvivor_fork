@@ -10,7 +10,7 @@ docs/out-of-scope/, disclaimer dropped. Hook and permission rules: CLAUDE.md "Gi
 
 # Triage
 
-Move issues on the GitHub tracker (Jess-Rivera/pokesurvivor_fork, board "PokeSwarm" = project 2) through a small state machine. Jess is the maintainer. Playtesters file issues through the templates in .github/ISSUE_TEMPLATE; those arrive labeled `needs-triage` in the board's Triage column. Label vocabulary and board columns: docs/PM-WORKFLOW.md and CONTRIBUTING.md.
+Move issues on the GitHub tracker (Jess-Rivera/pokesurvivor_fork, board "PokeSwarm" = project 2) through a small state machine. Jess is the maintainer. Playtesters file issues through the templates in .github/ISSUE_TEMPLATE; those arrive labeled `needs-triage` in the board's Triage column. Label vocabulary and board columns: docs/process/pm-workflow.md and CONTRIBUTING.md.
 
 Triage comments carry no AI disclaimer. Follow CLAUDE.md prose style (no em-dashes) in everything posted.
 
@@ -55,7 +55,7 @@ Query the tracker (`gh issue list`) and present four buckets, oldest first, with
 3. **`needs-info` with a reply since the last triage note**: needs re-evaluation.
 4. **`blocked` where every blocker is closed**: probably stale. Read the issue body and links for the blockers and check each one's state.
 
-Let Jess pick. The manual catch-up briefing (docs/AGENT-RULES-REFERENCE.md) runs these same four buckets read-only, so keep the two in step.
+Let Jess pick. The manual catch-up briefing (docs/process/agent-rules-reference.md) runs these same four buckets read-only, so keep the two in step.
 
 ## Triage a specific issue
 

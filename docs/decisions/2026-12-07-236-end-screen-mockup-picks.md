@@ -3,7 +3,7 @@ title: "#236 mockup picks: the End Run intro, the EV screen columns and the Mora
 date: 2026-12-07
 issues: [236, 181]
 area: ui
-canonical: "docs/PAUSE-MENU.md"
+canonical: "docs/specs/ui/pause-menu.md"
 ---
 # 2026-12-07: the #236 mockup picks (Jess)
 
@@ -19,4 +19,4 @@ canonical: "docs/PAUSE-MENU.md"
 - [Approved] #236 MUST remove `SlantedButton` (`button.slanted`) from the library, the kit and the board, because no screen uses it after the slice.
 - Why: Jess reviewed the board pages and picked these looks in chat. Jess answered the key questions before the red tests.
 
-Canonical: docs/PAUSE-MENU.md.
+Canonical: docs/specs/ui/pause-menu.md.

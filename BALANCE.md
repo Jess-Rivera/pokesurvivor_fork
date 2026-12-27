@@ -2,7 +2,7 @@
 
 - **Role:** Record of tuned numbers and the reasons for them.
 - **Owns:** Tuned values and their dated reasoning.
-- **Does not own:** Rule text, which lives in the owning spec (docs/COMBAT-RULES.md, BOSS-REWORK.md and others); live values, which are in code (current value: see the code file).
+- **Does not own:** Rule text, which lives in the owning spec (docs/specs/moves/combat-rules.md, docs/specs/progression/boss-rework.md and others); live values, which are in code (current value: see the code file).
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 
@@ -39,7 +39,7 @@ re-tune later.
   baseline); melee radius/arc x1.25 bumps kept.
 
 ### New move path cooldowns (move schema, rulings 2026-10-29)
-Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in js/data/move-overrides.js. Since slice 7b the only move path.
+Owner of the rulings: docs/specs/moves/move-intent.md (per-move entries); the values live in js/data/move-overrides.js. Since slice 7b the only move path.
 - String Shot cd 1.1 (legacy value restored; 0.5 was a regression).
 - Dragon Rage cd 3.5 (legacy 1), intended: flat 40 to everything in its band.
 - Gust cd 0.5 (formula; legacy 0.26 was an orbit re-hit), intended. Spikes cd 1.1 (legacy 1.2), intended.
@@ -192,7 +192,7 @@ Owner of the rulings: docs/MOVE-INTENT.md (per-move entries); the values live in
 - 150 px over 0.5 s (300 px/s), 2 charges, 7 s cooldown each (Jess's band 5 to 10 s), 0.2 s gap, body circle 20% for the first 0.3 s. One place: Player.DODGE in js/entities/player.js. Ice glide holds 300 px/s.
 
 ## Leader AI (feature/gym-leader-ai slice 2, #31, built 2026-11-08; all TUNE by feel)
-Baselines in G.LeaderSettings.BASE (js/data/leader-ai-settings.js, also G.LeaderAI.BASE); a gym overrides any of them as `ai` in js/data/gyms.js, each a number or keyed by loop. Spec: docs/LEADER-AI.md.
+Baselines in G.LeaderSettings.BASE (js/data/leader-ai-settings.js, also G.LeaderAI.BASE); a gym overrides any of them as `ai` in js/data/gyms.js, each a number or keyed by loop. Spec: docs/specs/gyms/leader-ai.md.
 - Timing: think tick 0.25 s, reflex 0.15 s, threat window 0.6 s (a shot that reaches the body within it is a threat).
 - Dodge: dodgeRead 6 per block of 10 threats (seeded shuffle bag, no streak cap), dodgeReserve 0.
 - Swaps: minField 8 s, swapLimit none. (History, gone in #52: STAY 1, margin 1.1.) Triggers (history, gone in #52): asleep or frozen with 1.5 s+ left (score 3, to the healthiest); under 25% HP with no self heal, once per mon (score 2.5, to the best matchup at 50%+); a bench matchup 2x or better at 40%+ (score: the ratio).

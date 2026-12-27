@@ -4,7 +4,7 @@
  * Mystery Dungeon attack that applies (Attack, Shoot or Charge).
  */
 /* Base-stats model (Speed -> movement px/s, HP -> maxHp) lives in js/core/stats.js
- * as G.Stats, shared with enemies. See docs/COMBAT-RULES.md, BALANCE.md. */
+ * as G.Stats, shared with enemies. See docs/specs/moves/combat-rules.md, BALANCE.md. */
 /* Entity model slice 3 (Jess 2026-11-06): G.PlayerEntity holds the rules every Player entity
  * follows (stats, HP, moves, slots, links, dodge, Fly, statuses, hurt); it moves by this.controller and aims at this.aimTargets().
  * G.HumanPlayer (below) is you: the keyboard controller, XP, coins, kills, pickup magnets, the hurt sound and camera

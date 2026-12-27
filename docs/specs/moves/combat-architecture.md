@@ -2,12 +2,12 @@
 
 - **Role:** Move runtime pipeline spec for the new combat path.
 - **Owns:** Runtime invariants, data flow, executors and move-path specifics.
-- **Does not own:** General combat math, status effects and stat stages (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); per-move rulings (docs/MOVE-INTENT.md).
+- **Does not own:** General combat math, status effects and stat stages (docs/specs/moves/combat-rules.md); move data grammar (docs/specs/moves/move-axis-schema.md); per-move rulings (docs/specs/moves/move-intent.md).
 - **Last reconciled:** not yet
 
 Date: 2026-10-26. Branch: feature-test/new-move-schema. Status: APPROVED by Jess 2026-10-26 (items first written as proposals were accepted as written and are labeled ACCEPTED). Current runtime rulings: section H. Build status: STATE.md (slices 3a to 4b are built).
 IDs that start with `move-consistency-review:` name the Checkpoint 1 review, now only in git history.
-Inputs: that review, docs/MOVE-AXIS-SCHEMA.md, js/data/move-attributes.js, js/data/move-resolver.js, legacy js/systems/combat.js, js/entities/projectile.js, js/systems/stages.js, js/systems/status.js, js/core/stats.js, js/core/simbus.js, docs/SIM-PRESENT-BOUNDARY.md.
+Inputs: that review, docs/specs/moves/move-axis-schema.md, js/data/move-attributes.js, js/data/move-resolver.js, legacy js/systems/combat.js, js/entities/projectile.js, js/systems/stages.js, js/systems/status.js, js/core/stats.js, js/core/simbus.js, docs/specs/engine/sim-present-boundary.md.
 Section G below is history (see its banner).
 
 Labels used below: EXISTING = in the code today (file named). ACCEPTED = proposed in this document, accepted by Jess 2026-10-26 (relabeled from PROPOSED on 2026-10-29). DECIDED = Jess's Checkpoint 1 answer. OPEN = needs a decision, with a recommendation.
@@ -30,7 +30,7 @@ Labels used below: EXISTING = in the code today (file named). ACCEPTED = propose
 - I5. Instance lifetime and effect lifetime are independent (schema rule): ending an instance never removes an ailment, stage, shield, heal-over-time or weather it applied.
 - I6. Collision geometry is authoritative and lives in the sim. The renderer draws from the same instance fields and never computes hits.
 - I7. Every sim step takes `dt` and the current time as arguments, and every random roll goes through one injectable random function. No requestAnimationFrame, performance.now(), Math.random() or camera calls inside the sim modules.
-- I8. Sim emits plain-data SimBus events ('move:...' types) for facts presentation needs. It does not call G.FX, G.Audio or the Animator directly. EXCEPTION (EXISTING offender, documented in SIM-PRESENT-BOUNDARY.md): Enemy.hurt() still draws its own number and spark; the new path calls it as-is and does not refactor it.
+- I8. Sim emits plain-data SimBus events ('move:...' types) for facts presentation needs. It does not call G.FX, G.Audio or the Animator directly. EXCEPTION (EXISTING offender, documented in docs/specs/engine/sim-present-boundary.md): Enemy.hurt() still draws its own number and spark; the new path calls it as-is and does not refactor it.
 - I9. Units: pixels, seconds, radians, px/s, rad/s. Angles from atan2 on the ground plane. Chances in the data are percent (1 to 100) and are divided by 100 at exactly one place.
 - I10. Saves are untouched. Move ids do not change.
 
@@ -119,8 +119,8 @@ Timing and determinism: sim functions take (dt, now, rng). Harnesses step with a
 - Lifetime: the carrying instance's (an emitter is its instance, DECIDED move-consistency-review:CP1-Q7).
 
 ### C7. Events (SimBus, plain data, I8)
-- 'move:cast' { moveId, ownerId, ownerUid, ownerSlot, rival, x, y, aim, enemy }. ownerUid and ownerSlot (the owner's copy uid and team slot, null when absent) and rival key the leader AI's reveals, since your mons carry no id (docs/LEADER-AI.md, slice 1).
-- 'slot:switch' { ownerUid, ownerSlot, rival, slot }: a Player entity's setActive, the switch its ring shows (the leader AI's bond rule, docs/LEADER-AI.md REVEALS).
+- 'move:cast' { moveId, ownerId, ownerUid, ownerSlot, rival, x, y, aim, enemy }. ownerUid and ownerSlot (the owner's copy uid and team slot, null when absent) and rival key the leader AI's reveals, since your mons carry no id (docs/specs/gyms/leader-ai.md, slice 1).
+- 'slot:switch' { ownerUid, ownerSlot, rival, slot }: a Player entity's setActive, the switch its ring shows (the leader AI's bond rule, docs/specs/gyms/leader-ai.md REVEALS).
 - 'move:hit' { moveId, instId, enemyId, dmg, crit, typeMult, x, y, hop } (hop = chain index, 0 for a direct hit).
 - 'move:emit' { moveId, parentId, x, y, count }.
 - 'move:end' { moveId, instId, reason, x, y }.
@@ -357,7 +357,7 @@ Dependencies: 3a -> 3b -> 3c -> 3d -> 4a -> (4b, 4c in either order) -> 4d -> 5 
 
 ## H. Runtime decisions absorbed from review section 9 (2026-10-28)
 
-Source: the move consistency review, section 9 (Checkpoints 1 to 3, slices 3b to 4b), plus the slice-3d.md decision that closed a 9.2 open item. Each row is copied from the source. Where a row and an older D or R row above disagree, the row here wins. Grammar decisions live in docs/MOVE-AXIS-SCHEMA.md ("Grammar decisions absorbed from review section 9"); rulings about one move live in docs/MOVE-INTENT.md; general combat rules (trap, stages, damage) live in docs/COMBAT-RULES.md.
+Source: the move consistency review, section 9 (Checkpoints 1 to 3, slices 3b to 4b), plus the slice-3d.md decision that closed a 9.2 open item. Each row is copied from the source. Where a row and an older D or R row above disagree, the row here wins. Grammar decisions live in docs/specs/moves/move-axis-schema.md ("Grammar decisions absorbed from review section 9"); rulings about one move live in docs/specs/moves/move-intent.md; general combat rules (trap, stages, damage) live in docs/specs/moves/combat-rules.md.
 
 | id | rule | tag | source |
 | --- | --- | --- | --- |
@@ -392,7 +392,7 @@ Source: the move consistency review, section 9 (Checkpoints 1 to 3, slices 3b to
 
 ## Summary for approval
 
-> **HISTORY (2026-10-26 approval record).** The open decisions listed here are settled or moved: runtime rulings in section H, grammar in docs/MOVE-AXIS-SCHEMA.md, per-move rulings in docs/MOVE-INTENT.md. Nothing below is blocking.
+> **HISTORY (2026-10-26 approval record).** The open decisions listed here are settled or moved: runtime rulings in section H, grammar in docs/specs/moves/move-axis-schema.md, per-move rulings in docs/specs/moves/move-intent.md. Nothing below is blocking.
 
 Recommended architecture: four small modules (pure geometry, sim, effects, render) driven by one table per axis, with a short, closed list of cross-axis rules (R1 to R9), reusing the existing damage, stage, status, hurt and SimBus systems, running behind a dev flag until the flip.
 

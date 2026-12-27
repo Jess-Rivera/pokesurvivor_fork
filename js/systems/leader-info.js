@@ -1,5 +1,5 @@
 /* ============ leader-info.js: what a leader's AI player can see (G.LeaderInfo) ============
- * Spec: docs/LEADER-AI.md "What it can see" (Jess 2026-11-08). The one information layer: everything the AI player and (slice 4) its
+ * Spec: docs/specs/gyms/leader-ai.md "What it can see" (Jess 2026-11-08). The one information layer: everything the AI player and (slice 4) its
  * memory read comes from here, so nothing reaches the AI around it. Slice 1 (#22), per fight:
  *   ROSTERS  both teams from the fight's start: each mon's species and whether it is active, on the bench or fainted
  *   REVEALS  per mon of yours, keyed by its copy uid (the team slot when that is null):

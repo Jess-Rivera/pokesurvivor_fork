@@ -3,7 +3,7 @@ title: "#52 build: a swap's matchup over the long window, the duels' shape, plan
 date: 2026-11-09
 issues: [52]
 area: gyms
-canonical: "docs/LEADER-AI.md \"The Decider (#49)\", ACTIONS and TESTS"
+canonical: "docs/specs/gyms/leader-ai.md \"The Decider (#49)\", ACTIONS and TESTS"
 ---
 ## 2026-11-09, #52 build: a swap's matchup over the long window, the duels' shape, planner cost (Jess)
 Three calls made during the #52 build, on gaps found in it:
@@ -11,4 +11,4 @@ Three calls made during the #52 build, on gaps found in it:
 2. Duels, option (a): Bait counts a wait for your move as its draw when Brock already stands in your reach; the counter-play and learning duels run against Fire Blast (3.5 s), since Ember's 0.7 s leaves almost no cooldown to read.
 3. Planner cost: about 3.4 ms a choice on average, 10.4 ms at worst (Misty close). Accepted; watched at the feel test.
 4. Option 1 (after the build): Bait, counter-play and learning stay blocked on #59 (reflex dodges spend the charges a planned dodge needs; the hits Brock lands cannot depend on what you do while he fires whenever ready in your reach); #52 goes to the feel test without them.
-Canonical: docs/LEADER-AI.md "The Decider (#49)", ACTIONS and TESTS
+Canonical: docs/specs/gyms/leader-ai.md "The Decider (#49)", ACTIONS and TESTS

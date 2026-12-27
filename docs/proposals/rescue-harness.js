@@ -2,7 +2,7 @@
 // Real js/systems/rescue.js, js/systems/catch.js, js/systems/copies.js, js/core/db.js (a guest save, never stored),
 // js/data/stage-one.js, js/data/pokedex.js, js/data/sprites-meta.js and js/data/species-traits.js, with stubbed engine globals.
 // The expected values come from the acquisition spec (#128: the cadence figures, the pool table, the 8:4:2:1 weights, the nature buckets, a 6-ball start) and from pokeapi's
-// pokemon_species.csv read here on its own, never from what the modules print. Part 6 checks relations (docs/TEST-FIRST.md).
+// pokemon_species.csv read here on its own, never from what the modules print. Part 6 checks relations (docs/process/test-first.md).
 // #213: a clean run prints only the final line; the co-op check is cut (co-op is deferred).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';

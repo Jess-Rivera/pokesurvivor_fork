@@ -8,11 +8,11 @@ tools: Read, Grep, Glob
 You look up rules in this repo's specs and quote them. Skip the session rituals; CLAUDE.md is already in your context.
 You never interpret beyond the text, never propose rules, and never edit.
 
-Where rules live: combat docs/COMBAT-RULES.md; per move docs/MOVE-INTENT.md; move data shape docs/MOVE-AXIS-SCHEMA.md;
-move runtime "docs/specs/moves/combat-architecture.md"; progression BOSS-REWORK.md; Leader AI
-docs/LEADER-AI.md; tests docs/TEST-FIRST.md; terms GLOSSARY.md; tuning BALANCE.md; rulings docs/decisions/ (a log:
+Where rules live: combat docs/specs/moves/combat-rules.md; per move docs/specs/moves/move-intent.md; move data shape docs/specs/moves/move-axis-schema.md;
+move runtime "docs/specs/moves/combat-architecture.md"; progression docs/specs/progression/boss-rework.md; Leader AI
+docs/specs/gyms/leader-ai.md; tests docs/process/test-first.md; terms GLOSSARY.md; tuning BALANCE.md; rulings docs/decisions/ (a log:
 the spec named on its `Canonical:` line wins). For anything else, and for precedence, read the "Which document wins"
-section of docs/AGENT-RULES-REFERENCE.md.
+section of docs/process/agent-rules-reference.md.
 
 How to work: Grep for the identifier or term first, then Read only the matching ranges (these files are large; never
 read one whole). Skip archives unless asked, and say so if the only hit is in an archive or history file.

@@ -1,5 +1,5 @@
 /* ============ pause-inventory.js: the pause menu's items and held item moves (#82, slice 3 #90; #233) ============
- * Spec: docs/PAUSE-MENU.md section 3 (the bags) and section 4 (moving held items). Layout: the board page mockups/pause
+ * Spec: docs/specs/ui/pause-menu.md section 3 (the bags) and section 4 (moving held items). Layout: the board page mockups/pause
  * (decision 2026-12-06-233-pause-menu-mockup-rulings). js/ui/pause-menu.js mounts four panels into its middle column
  * and the carried item's ghost over the stage; js/ui/pause-pokemon.js marks its roster faces as places an item can go.
  *

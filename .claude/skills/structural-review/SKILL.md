@@ -32,18 +32,18 @@ This is review only. It never edits game code. CLAUDE.md wins wherever this file
 ## What to look for, in priority order
 1. Structural regressions: the branch made a module harder to follow, more coupled, or more stateful.
 2. A missed big simplification: a reframing that makes whole branches, flags, helpers, or modes disappear. Typical
-   here: a move special case in an executor that should be a data axis (docs/MOVE-AXIS-SCHEMA.md); a per-entity stat
+   here: a move special case in an executor that should be a data axis (docs/specs/moves/move-axis-schema.md); a per-entity stat
    formula that belongs in G.Stats; a chain of checks on species or move id that wants a table in js/data.
 3. Spaghetti growth: new one-off conditionals, booleans, or nullable modes inserted into a busy existing flow (the
    main loop in game.js, combat, the enemy update, the HUD draw, the leader AI tick).
 4. Boundary and contract problems (this repo's stand-in for type checks):
    - Loose ad-hoc object shapes where a documented shape exists (move data per MOVE-AXIS-SCHEMA, leaders per
-     docs/LEADER-AI.md).
+     docs/specs/gyms/leader-ai.md).
    - Silent fallbacks (a default of zero, an empty catch) that hide a broken invariant instead of making the
      boundary explicit. Save-data defaults are the opposite case: they are required.
    - A save load that reads a new field without null-checking and defaulting it (CLAUDE.md "Save-data migration
      safety"). Always a blocker.
-   - Simulation logic leaking into presentation or the reverse (docs/SIM-PRESENT-BOUNDARY.md).
+   - Simulation logic leaking into presentation or the reverse (docs/specs/engine/sim-present-boundary.md).
    - Feature logic leaking into a shared module (G.UI, util, input, the UI kit).
 5. File size: see the rule below.
 6. Duplication: copy-pasted logic, or a bespoke helper where the canonical one exists (G.UI.ask, G.Stats, the kit's

@@ -1,6 +1,6 @@
-// tools/items_report.js: regenerates docs/ITEMS.md (every item, what it does, where it drops, how often) from the live data.
-// Usage from the repo root:  node tools/items_report.js         (writes docs/ITEMS.md)
-//                            node tools/items_report.js --check (exit 1 if docs/ITEMS.md is out of date)
+// tools/items_report.js: regenerates docs/specs/items/items.md (every item, what it does, where it drops, how often) from the live data.
+// Usage from the repo root:  node tools/items_report.js         (writes docs/specs/items/items.md)
+//                            node tools/items_report.js --check (exit 1 if docs/specs/items/items.md is out of date)
 // Reads data/items.js, data/ground-items.js and data/drops.js with stubbed engine globals. Edit the data, then re-run this.
 const fs = require('fs'),
   vm = require('vm'),
@@ -222,15 +222,17 @@ out.push(
 );
 out.push('');
 const body = out.join('\n') + '\n';
-const file = path.join(root, 'docs', 'ITEMS.md');
+const file = path.join(root, 'docs', 'specs', 'items', 'items.md');
 if (process.argv.includes('--check')) {
   const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : '';
   if (cur !== body) {
-    console.log('docs/ITEMS.md is out of date: run node tools/items_report.js');
+    console.log('docs/specs/items/items.md is out of date: run node tools/items_report.js');
     process.exit(1);
   }
-  console.log('docs/ITEMS.md is current');
+  console.log('docs/specs/items/items.md is current');
 } else {
   fs.writeFileSync(file, body);
-  console.log('wrote docs/ITEMS.md (' + ground.length + ' ground, ' + nP + ' pokemon, ' + nR + ' run items)');
+  console.log(
+    'wrote docs/specs/items/items.md (' + ground.length + ' ground, ' + nP + ' pokemon, ' + nR + ' run items)'
+  );
 }

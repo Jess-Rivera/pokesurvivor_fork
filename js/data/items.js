@@ -634,7 +634,7 @@ G.Items = (() => {
         p.xpMul /= 1.3;
       },
     },
-    // ---- F3c run items (2026-10-21): team-wide, whole-run. See docs/RUN-ITEM-THINK-DOC.md. ----
+    // ---- F3c run items (2026-10-21): team-wide, whole-run. See docs/ideas/items/run-item-think-doc.md. ----
     {
       id: 'sharpscissors',
       tier: 'run',
