@@ -125,7 +125,7 @@ js/
   entities/ player, enemy, projectile, pickup, fx
   systems/  combat, spawner, levelup, gacha
   ui/       icons (pixel art), ui, hud, login, test, menu, gacha-ui, run-ui,
-            social-ui, ranking-ui
+            settings-ui, goals-ui
   game.js   flow and main loop
 tools/      scripts that regenerate the files marked with *
 ```

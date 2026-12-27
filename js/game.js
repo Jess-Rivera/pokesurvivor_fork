@@ -909,12 +909,7 @@ G.Game = (() => {
       // Esc on a menu subscreen returns to the menu. (Upgrades handles its own Esc: it goes back to the Team screen. The
       // Inventory handles its own too: Esc first cancels a swap in progress, #149d. So does the Shop: Esc first closes an
       // open filter list, #149 149f.)
-      if (
-        G.Input.tap('escape') &&
-        !G.UI.isOpen('scr-profile') &&
-        ['scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
-      )
-        G.MenuUI.open();
+      if (G.Input.tap('escape') && G.UI.isOpen('scr-goals')) G.MenuUI.open();
       return;
     }
     if (G.Input.action('pause')) {
@@ -1461,11 +1456,7 @@ G.Flow = {
     G.GachaUI.init();
     G.InventoryUI.init();
     G.KeepSellUI.init();
-    G.SocialUI.init();
-    G.RankingUI.init();
-    G.ModUI.init();
     G.GoalsUI.init();
-    G.ProfileUI.init();
     G.SettingsUI.init();
     G.Updater.init();
     G.Audio.music('village'); // plays after the first click (the browser requires it)

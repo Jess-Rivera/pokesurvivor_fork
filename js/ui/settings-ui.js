@@ -422,7 +422,7 @@ G.SettingsUI = (() => {
           { id: 'sign-in', label: 'Sign In or Create Account', onPress: signOut },
         ]),
       ];
-    const nickname = G.Social.me ? G.Social.me.name : G.DB.user || '',
+    const nickname = G.DB.user || '',
       accountType = G.DB.mode === 'local' ? 'This browser' : G.DB.nameAccount ? 'Name and password' : 'Google',
       syncState = G.DB.syncState;
     return [

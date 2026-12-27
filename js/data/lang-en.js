@@ -197,7 +197,7 @@ G.I18n.add({
   'Has caído…': 'You fell…', 'Run terminada': 'Run over', 'Volver al menú': 'Back to menu', 'Salir de la partida': 'Leave the game',
   'Tiempo': 'Time', 'Nivel': 'Level', 'Derrotados': 'Defeated', 'Jefes': 'Bosses', 'Pokémonedas ganadas': 'PokéCoins earned',
   'Movimientos': 'Moves', '¡Nuevo récord de tiempo!': 'New time record!', '· ¡nuevo!': '· new!', '{x} Shinies conseguidos': '{x} shinies caught',
-  'Tickets del gacha': 'Gacha tickets', 'Nivel máximo': 'Max level',
+  'Tickets del gacha': 'Gacha tickets',
 
   // ---------------- sign-in and test ----------------
   'Mundo Misterioso': 'Mystery Dungeon', 'Entrar': 'Log in', 'Crear cuenta': 'Sign up', 'Nombre': 'Name', 'Contraseña': 'Password',
@@ -290,8 +290,7 @@ G.I18n.add({
 
   // ---------------- misiones, logros y perfil ----------------
   'Legendarios vencidos {x} / {x}': 'Legendaries defeated {x} / {x}', '· ¡vencido!': '· defeated!',
-  'Este jugador aún no tiene perfil.': 'This player has no profile yet.', 'Sin favoritos todavía.': 'No favorites yet.', 'Aún sin medallas.': 'No medals yet.',
-  'Medallas': 'Medals', 'Mejor tiempo': 'Best time', 'En grupo': 'In a group', 'Legendarios': 'Legendaries', 'Cerrar': 'Close',
+  'Medallas': 'Medals', 'En grupo': 'In a group', 'Legendarios': 'Legendaries', 'Cerrar': 'Close',
   // misiones
   'Abre {x} cofres con candado': 'Open {x} locked chests',
   'Gana una pelea en una grieta': 'Win a rift battle', 'Gana {x} peleas en grietas': 'Win {x} rift battles', 'Evoluciona un movimiento': 'Evolve a move',
@@ -319,15 +318,12 @@ G.I18n.add({
   'Haz 100 tiradas en el gacha.': 'Make 100 gacha pulls.',
 
   // ---------------- friends, room and invitations ----------------
-  'Elige tu apodo': 'Choose your nickname', 'Guardar apodo': 'Save nickname', 'Ahora no': 'Not now',
-  'Es el nombre que verán tus amigos y el que sale en el ranking. Tu nombre y tu correo de Google no se enseñan a nadie.': 'It\'s the name your friends will see and the one on the leaderboard. Your real name and Google email are never shown to anyone.',
-  'Tu apodo:': 'Your nickname:', '· dáselo a tus amigos para que te añadan.': '· give it to your friends so they can add you.', 'Tu apodo es {x}': 'Your nickname is {x}',
-  'Apodo de tu amigo': 'Your friend\'s nickname', 'Añadir amigo': 'Add friend', 'Aún no tienes amigos añadidos. Escribe arriba el apodo de un amigo.': 'You haven\'t added any friends yet. Type a friend\'s nickname above.',
-  'Quiere ser tu amigo': 'Wants to be your friend', 'Solicitud enviada': 'Request sent', 'Desconectado': 'Offline', 'Jugando': 'Playing', 'En línea': 'Online',
+  'Elige tu apodo': 'Choose your nickname', 'Ahora no': 'Not now',
+  'Solicitud enviada': 'Request sent', 'Desconectado': 'Offline', 'Jugando': 'Playing', 'En línea': 'Online',
   'Visto hace {x} min': 'Seen {x} min ago', 'Visto hace {x} h': 'Seen {x} h ago', 'Visto hace {x} días': 'Seen {x} days ago',
-  'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago', 'hace {x} días': '{x} days ago', 'Visto': 'Seen',
-  'Aceptar': 'Accept', 'Rechazar': 'Decline', 'Quitar': 'Remove', 'Invitar': 'Invite', 'En la sala': 'In the room', 'En tu sala': 'In your room',
-  '¿Quitar a {x} de tus amigos?': 'Remove {x} from your friends?', 'Cancelar': 'Cancel',
+  'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago', 'Visto': 'Seen',
+  'Aceptar': 'Accept', 'Quitar': 'Remove', 'Invitar': 'Invite', 'En la sala': 'In the room',
+  'Cancelar': 'Cancel',
   'Primero elige tu apodo.': 'Choose your nickname first.', 'Escribe el apodo exacto de tu amigo.': 'Type your friend\'s exact nickname.',
   'No hay ningún jugador con ese apodo.': 'There\'s no player with that nickname.', 'Ese eres tú.': 'That\'s you.', 'Ya sois amigos.': 'You\'re already friends.',
   'Ya le enviaste una solicitud.': 'You already sent them a request.', 'Solicitud enviada a {x}': 'Request sent to {x}', 'Ahora eres amigo de {x}': 'You\'re now friends with {x}',
@@ -335,29 +331,19 @@ G.I18n.add({
   'Ese apodo ya lo tiene otro jugador.': 'That nickname is already taken.', 'No se pudo guardar el apodo ({x}).': 'Couldn\'t save the nickname ({x}).',
   'No se pudo enviar ({x}).': 'Couldn\'t send it ({x}).', 'No se pudo aceptar ({x}).': 'Couldn\'t accept it ({x}).', 'No se pudo borrar ({x}).': 'Couldn\'t remove it ({x}).',
   'No se pudo invitar ({x}).': 'Couldn\'t send the invite ({x}).',
-  'Sala': 'Room', 'Menú': 'Menu', 'Salir de la sala': 'Leave the room', 'Invitar amigos': 'Invite friends', 'Empezar partida': 'Start game',
-  'Empezar partida ({x})': 'Start game ({x})', 'Anfitrión': 'Host', 'Libre': 'Free', 'Tú': 'You', 'Conectado': 'Connected', 'Conectado (por servidor)': 'Connected (via server)',
-  'Conectando…': 'Connecting…', 'Conectando con tus amigos…': 'Connecting to your friends…', 'Ningún amigo en línea ahora mismo.': 'No friends online right now.',
-  'Eres el anfitrión. Invita a tus amigos (hasta {x}) y empezad cuando estéis.': 'You\'re the host. Invite your friends (up to {x}) and start when you\'re ready.',
-  'Estás en la sala de {x}. El anfitrión empezará la partida.': 'You\'re in {x}\'s room. The host will start the game.',
-  'Cuando el anfitrión empiece, entraréis todos a la vez.': 'When the host starts, you\'ll all join at the same time.', 'La partida empieza para todos a la vez.': 'The game starts for everyone at once.',
-  'Necesitas al menos un amigo en la sala.': 'You need at least one friend in the room.', 'La sala se ha cerrado': 'The room has been closed',
+  'Sala': 'Room', 'Menú': 'Menu',
+  'Anfitrión': 'Host', 'Libre': 'Free', 'Tú': 'You', 'Conectado': 'Connected',
   'Invitación enviada a {x}': 'Invite sent to {x}', 'Sólo puedes invitar a tus amigos.': 'You can only invite your friends.', 'La sala está llena.': 'The room is full.',
   'Sólo el anfitrión de la sala puede invitar.': 'Only the room host can invite.', 'La invitación ha caducado.': 'The invite has expired.',
   'Esa sala ya no existe.': 'That room no longer exists.', 'La partida de esa sala ya ha empezado.': 'That room\'s game has already started.',
   'No se pudo entrar en la sala.': 'Couldn\'t join the room.', 'La sala está llena (máximo {x}).': 'The room is full (max {x}).',
-  '{x} te invita a jugar en su sala': '{x} invites you to play in their room', 'te invita a jugar en su sala': 'invites you to play in their room',
-  'Unirme': 'Join', 'No, gracias': 'No, thanks', 'Ir a la sala': 'Go to the room',
 
   // ---------------- ranking ----------------
-  'tiempo aguantado': 'survival time', '· tiempo aguantado': '· survival time', 'Diario': 'Daily', 'Semanal': 'Weekly', 'Mensual': 'Monthly', 'Anual': 'Yearly',
-  'Histórico': 'All-time', 'Sólo amigos': 'Friends only', 'Filtrar por Pokémon (histórico)': 'Filter by Pokémon (all-time)', 'Quitar filtro': 'Clear filter',
-  '{x} Solo': '{x} Solo', '{x} Grupo': '{x} Group', 'Grupo': 'Group', 'Todavía no hay marcas aquí. ¡Sé el primero!': 'No records here yet. Be the first!',
-  'No hay ningún Pokémon con ese nombre': 'There\'s no Pokémon with that name', 'No se pudo cargar el ranking ({x}).': 'Couldn\'t load the leaderboard ({x}).',
-  'Elige un apodo (en Amigos) para salir en el ranking.': 'Choose a nickname (in Friends) to appear on the leaderboard.',
-  'Tu mejor puesto {x} {x}:': 'Your best rank {x} {x}:', 'Aún no tienes marca {x} {x}.': 'You don\'t have a record {x} {x} yet.',
-  'de hoy': 'today', 'de esta semana': 'this week', 'de este mes': 'this month', 'de este año': 'this year', 'de siempre': 'of all time',
-  'en solitario': 'solo', 'en grupo': 'in a group', 'Nv. {x} · {x} derrotados': 'Lv. {x} · {x} defeated',
+  'Diario': 'Daily', 'Semanal': 'Weekly', 'Mensual': 'Monthly', 'Anual': 'Yearly',
+  'Histórico': 'All-time',
+  '{x} Solo': '{x} Solo', '{x} Grupo': '{x} Group', 'Grupo': 'Group',
+  'de hoy': 'today',
+  'en grupo': 'in a group', 'Nv. {x} · {x} derrotados': 'Lv. {x} · {x} defeated',
   '¡Nueva mejor marca {x} en el ranking!': 'New best record {x} on the leaderboard!', 'de la semana': 'of the week', 'del mes': 'of the month', 'del año': 'of the year', 'histórico': 'all-time',
 
   // ---------------- ajustes ----------------
@@ -481,9 +467,6 @@ G.I18n.add({
   'Este mes ya no quedan plazas para cuentas nuevas (vuelven el 1 de {x}). Mientras, puedes jugar como invitado.': 'There are no new account slots left this month (they reopen on {x} 1). Meanwhile, you can play as a guest.',
   'Pausa: esperando a {x} (anfitrión)…': 'Paused: waiting for {x} (host)…',
   'Novedades': "What's new",
-  'No se pudo conectar (reintentando…)': 'Could not connect (retrying…)',
-  'No se puede conectar con algún amigo: su red (o la tuya) no deja jugar en grupo. Probad con otra wifi o datos móviles; se reintenta solo.':
-    "Can't connect to one of your friends: their network (or yours) doesn't allow group play. Try another Wi-Fi or mobile data; it retries automatically.",
   'Ahora mismo no se pueden crear cuentas nuevas. Si ya tienes cuenta, entra normal; si no, puedes jugar como invitado.':
     'New accounts cannot be created right now. If you already have an account, sign in as usual; otherwise, you can play as a guest.',
   'Atajos de movimientos': 'Move shortcuts',
@@ -522,7 +505,4 @@ G.I18n.add({
   'Inicia sesión primero.': 'Sign in first.',
 
   // ---------------- report ranking records ----------------
-  'Reportar marca sospechosa': 'Report suspicious record', 'Ya la has reportado': 'You already reported it',
-  'Ya has reportado esta marca': 'You already reported this record',
-  '¿Reportar la marca de {x} como trampa?': "Report {x}'s record as cheating?", 'Gracias: la revisaremos': 'Thanks: we will review it'
 });

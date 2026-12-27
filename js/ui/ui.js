@@ -19,14 +19,9 @@ G.UI = (() => {
     'scr-team',
     'scr-roster',
     'scr-over',
-    'scr-nick',
-    'scr-friends',
-    'scr-lobby',
-    'scr-rank',
     'scr-item',
     'scr-goals',
     'scr-bond',
-    'scr-mod',
     'scr-inventory',
     'scr-shop', // Move Shop step 4 (js/ui/shop-ui.js), so hideAll closes it too
     'scr-catch', // #136 (js/ui/catch-ui.js), so hideAll closes it too
@@ -190,7 +185,7 @@ G.UI = (() => {
 
   // ---------------- interface sound ----------------
 
-  const CLICKABLE = '.btn, .menu-item, .bw-row, .tab, .chip, .card, .cell:not(.locked), .answer, .gen-tab';
+  const CLICKABLE = '.btn, .menu-item, .bw-row, .tab, .card, .cell:not(.locked), .answer';
   let lastHover = null;
 
   function wireSounds() {
@@ -210,7 +205,7 @@ G.UI = (() => {
         }
         // The buttons with their own sound (buy, pull, choose...) set it themselves.
         if (el.dataset.sfx === 'none') return;
-        G.Audio.sfx(el.matches('[data-back]') ? 'back' : el.dataset.sfx || 'click');
+        G.Audio.sfx(el.dataset.sfx || 'click');
       },
       true
     );

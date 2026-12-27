@@ -430,7 +430,7 @@ G.Tokens = (() => {
     { name: 'layer.ask', value: 62, job: 'The shared ask dialog (G.UI.ask)', usedBy: '#scr-ask' },
     { name: 'layer.legal', value: 65, job: 'The legal screen', usedBy: '#scr-legal' },
     { name: 'layer.layoutEditor', value: 66, job: 'The touch layout editor', usedBy: '#scr-layout' },
-    { name: 'layer.boot', value: 70, job: 'The boot screen; invites', usedBy: '.boot, .invite-pop' },
+    { name: 'layer.boot', value: 70, job: 'The boot screen', usedBy: '.boot' },
     { name: 'layer.popup', value: 80, job: 'Achievement pop-ups; tap to start', usedBy: '.ach-pop, .tapstart' },
     { name: 'layer.noscript', value: 90, job: 'The no-script boot message', usedBy: '.boot.noscript' },
     {

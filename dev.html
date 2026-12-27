@@ -393,132 +393,8 @@
       </div>
     </noscript>
 
-    <!-- ====== Nickname (for friends and the leaderboard) ====== -->
-    <section id="scr-nick" class="scr dim hidden">
-      <div class="box" style="width: min(440px, 100%)">
-        <h2>Elige tu apodo</h2>
-        <p class="sub">
-          Es el nombre que verán tus amigos y el que sale en el ranking. Tu nombre y tu correo de Google no se enseñan a
-          nadie.
-        </p>
-        <form id="nick-form" autocomplete="off">
-          <input id="nick-in" class="field" maxlength="16" spellcheck="false" placeholder="3-16 letras, números o _" />
-          <p id="nick-err" class="err"></p>
-          <div class="row"><button id="nick-ok" class="btn gold grow" type="submit">Guardar apodo</button></div>
-        </form>
-        <div class="row" style="margin-top: 8px">
-          <button id="nick-later" class="btn ghost grow" type="button">Ahora no</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====== Amigos ====== -->
-    <section id="scr-friends" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Amigos</h2>
-          <div class="row">
-            <button id="fr-room" class="btn small gold hidden">Ir a la sala</button
-            ><button class="btn small ghost" data-back>Volver</button>
-          </div>
-        </div>
-        <p class="sub" id="fr-me"></p>
-        <form id="fr-add" class="row" autocomplete="off">
-          <input id="fr-name" class="field grow" maxlength="16" spellcheck="false" placeholder="Apodo de tu amigo" />
-          <button class="btn gold" type="submit" data-sfx="confirm">Añadir amigo</button>
-        </form>
-        <p id="fr-msg" class="note"></p>
-        <div id="fr-list" class="fr-list"></div>
-      </div>
-    </section>
-
-    <!-- ====== Room (a group game) ====== -->
-    <section id="scr-lobby" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Sala</h2>
-          <div class="row">
-            <button id="lobby-menu" class="btn small ghost">Menú</button
-            ><button id="lobby-leave" class="btn small ghost">Salir de la sala</button>
-          </div>
-        </div>
-        <p class="sub" id="lobby-sub"></p>
-        <div id="lobby-members" class="lobby-members"></div>
-        <h3 id="lobby-inv-title" style="margin: 14px 0 6px">Invitar amigos</h3>
-        <div id="lobby-invite" class="fr-list"></div>
-        <div class="row" style="margin-top: 14px">
-          <button id="lobby-start" class="btn gold grow">Empezar partida</button>
-        </div>
-        <p class="note" id="lobby-note"></p>
-      </div>
-    </section>
-
-    <!-- ====== Ranking ====== -->
-    <section id="scr-rank" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Ranking <span class="sub" style="font-size: 15px">· tiempo aguantado</span></h2>
-          <span class="row" style="gap: 6px"
-            ><button id="rk-mod" class="btn small ghost hidden">Moderación</button
-            ><button class="btn small ghost" data-back>Volver</button></span
-          >
-        </div>
-        <div class="gen-tabs" id="rk-mode"></div>
-        <div class="filters" id="rk-period"></div>
-        <div class="row rk-tools">
-          <div class="filters" id="rk-scope" style="margin: 0"></div>
-          <input
-            id="rk-poke"
-            class="field"
-            list="rk-dl"
-            placeholder="Filtrar por Pokémon (histórico)"
-            spellcheck="false"
-          />
-          <datalist id="rk-dl"></datalist>
-          <button id="rk-clear" class="btn small ghost hidden">Quitar filtro</button>
-        </div>
-        <div id="rk-list" class="rk-list"></div>
-        <div id="rk-me" class="rk-me"></div>
-      </div>
-    </section>
-
-    <!-- ====== Leaderboard moderation (the admin account only, see js/ui/mod-ui.js) ====== -->
-    <section id="scr-mod" class="scr dim hidden">
-      <div class="box wide">
-        <div class="row between">
-          <h2>Moderación</h2>
-          <span class="row" style="gap: 6px"
-            ><button class="btn small danger" id="mod-purge">Quitar marcas de más de 1 hora</button
-            ><button class="btn small ghost" id="mod-back">Volver</button></span
-          >
-        </div>
-        <div class="tabs" id="mod-tabs">
-          <div class="tab on" data-tab="rep">Reportes</div>
-          <div class="tab" data-tab="sus">Baneados</div>
-        </div>
-        <div id="mod-list" class="rk-list" style="max-height: 60vh"></div>
-      </div>
-    </section>
-
     <!-- ====== Missions and achievements (js/ui/goals-ui.js draws its window into this section) ====== -->
     <section id="scr-goals" class="scr dim hidden"></section>
-
-    <!-- ====== A player's public profile ====== -->
-    <section id="scr-profile" class="scr dim hidden">
-      <div class="box profile-box">
-        <div class="row end"><button class="btn small ghost" id="prof-close">Cerrar</button></div>
-        <div id="prof-body"></div>
-      </div>
-    </section>
-
-    <!-- ====== Invitation received ====== -->
-    <div id="invite-pop" class="box invite-pop hidden">
-      <div id="inv-text"></div>
-      <div class="row" style="margin-top: 10px">
-        <button id="inv-yes" class="btn gold small grow" data-sfx="confirm">Unirme</button>
-        <button id="inv-no" class="btn ghost small">No, gracias</button>
-      </div>
-    </div>
 
     <!-- ====== Inventory (Main Menu, #149d; js/ui/inventory-ui.js, css/bw-inventory.css): the pre-run team item loadout,
          the Shop's window on the 1920 x 1080 stage over the Main Menu. Everything in it is drawn into #inv-window. ====== -->
@@ -860,9 +736,6 @@
     <script defer src="js/ui/level-up-screen.js"></script>
     <script defer src="js/ui/catch-ui.js"></script>
     <script defer src="js/ui/keep-sell-ui.js"></script>
-    <script defer src="js/ui/social-ui.js"></script>
-    <script defer src="js/ui/ranking-ui.js"></script>
-    <script defer src="js/ui/mod-ui.js"></script>
     <script defer src="js/ui/goals-ui.js"></script>
     <script defer src="js/ui/settings-ui.js"></script>
     <script defer src="js/ui/layout-ui.js"></script>
