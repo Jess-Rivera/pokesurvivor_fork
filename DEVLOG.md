@@ -354,3 +354,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): decision 2026-12-27-263-card-stage-test-rulings.
 - Broke: nothing. Finding: leader rooms give no reason to go in, and the leader is not a threat.
 - Stopped at: a design talk on grid bonuses and better cards.
+
+## 2026-12-27 late (Claude Code, home): #130 talk 8, the board and the Gym call
+- Decided (Jess): decision 2026-12-27-130-board-and-gym-call. Cards go anywhere and come back, and each side can call the Gym.
+- Changed: docs only. The new rules are in `130-board-and-gym-call.md`. #263 is closed.
+- Broke: nothing. No check ran, because no code changed.
+- Stopped at: height, cell bonuses and the real cards.

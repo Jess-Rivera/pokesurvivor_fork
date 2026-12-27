@@ -7,6 +7,8 @@ Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk
 
 Jess selected room cards on 2026-12-27 (decision `2026-12-27-130-room-cards-are-the-map-method`). The rulings of talk 7 are in "Fights and doors (talk 7)".
 
+Talk 8 changed many of these rules on 2026-12-27. The newest rules are in `130-board-and-gym-call.md`, and that file wins. Its section "Old rules that this talk replaces" lists each change.
+
 ## Background
 
 Before talk 6, Jess tested a map method outside this repo. Jess liked this version best:
@@ -429,10 +431,7 @@ A run of 500 automatic maps used the step times of Jess from maps 2 and 3. The m
 - The gym card MUST NOT be in the first hand of the leader.
 - An action card counts as a card. If a side has only action cards, the rule "the two sides have no cards" does not apply. The map continues, and an empty card stage still adds 1 to escalation.
 
-### Open (card stage test)
-
-- [Open] The grid bonuses concept.
-- [Open] The reason to go into a leader room.
+Talk 8 replaced the two rulings, and it answers the findings. See `130-board-and-gym-call.md`.
 
 ## Runs, saves and modes (talk 7)
 

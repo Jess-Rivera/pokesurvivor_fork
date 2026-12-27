@@ -1,14 +1,14 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, the #263 card stage test (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-27, #130 talk 8 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-The card stage test (#263) is done. The card stage is short enough: the median was 7.9 s. But Jess never felt a reason to go into a leader room, and the leader was not a threat.
-The next step is a design talk for #130: the grid bonuses concept, and better cards. The results are in "Card stage test (#263)" of `docs/issue-files/issue-130/130-room-cards.md`.
+Talk 8 of #130 changed the room card method. The board has an edge, the cards come back, and a Gym call locks the levels. Read `docs/issue-files/issue-130/130-board-and-gym-call.md`. It wins over `130-room-cards.md`.
+The next step is the "Open" list of that file: height and cell bonuses first, then the real cards. The test page of #263 did its job, and it gets no more work.
 
 ## Done this session
-- The test page is built: `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`.
+- #263 is closed. The test page is built: `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`.
 - Two rulings: decision 2026-12-27-263-card-stage-test-rulings.
 - Two proposals of the agent have no ruling yet: a slice with one fight room, and a pause of new work on the current game.
 
@@ -23,7 +23,7 @@ The next step is a design talk for #130: the grid bonuses concept, and better ca
 
 ## Open owner decisions
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
-- #130: the "Open" lists in `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
+- #130: the "Open" lists in `130-board-and-gym-call.md` and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 
