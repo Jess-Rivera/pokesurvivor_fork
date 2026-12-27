@@ -1,7 +1,7 @@
 # #109 Brock and Misty template check: slice opening and tune plan
 
-Not approved. Target feel: decision 2026-11-14-109-brock-and-misty-target-feel (tables in "109 - Brock and Misty Target
-Feel.md"). Scope: decision 2026-11-14-template-check-then-gyms-then-full-tuning (dials only, numbers provisional).
+Not approved. Target feel: decision 2026-11-14-109-brock-and-misty-target-feel (tables in
+"109-brock-and-misty-target-feel.md"). Scope: decision 2026-11-14-template-check-then-gyms-then-full-tuning (dials only, numbers provisional).
 Spec: docs/LEADER-AI.md "The Decider (#49)". Replaces the earlier draft of this page (39a's R1 to R5 were written for a
 kiting Misty).
 

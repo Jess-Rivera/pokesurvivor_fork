@@ -6,8 +6,8 @@
  * By mouse a row is dragged (Shift: 10), or Ctrl-click takes it in hand (Ctrl+Shift: 10) and a click puts it down. By
  * keys Enter lifts it as it does a Pokemon, with the same Ctrl and Shift. An evolution item is always taken one at a
  * time. Nothing leaves a pocket until it is given. Sketch: assets/excalidraw/team-menu.excalidraw; decisions
- * 2026-11-24-139-part-f-candy-in-the-team-menu and 2026-11-29-139-8c-opening-rulings (D4); plan docs/AI Outputs/
- * Issue-139/139 - 8c Build Plan Part 2.md. Pinning is #158.
+ * 2026-11-24-139-part-f-candy-in-the-team-menu and 2026-11-29-139-8c-opening-rulings (D4); plan
+ * docs/issue-files/issue-139/139-8c-build-plan-part-2.md. Pinning is #158.
  * The rules are G.Candy's, G.FatigueItems' and G.Evolution's; js/ui/menu-team.js makes one bag (create) and hands it
  * to the drawn pieces as `menu.bag`.
  */

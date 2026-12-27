@@ -274,4 +274,4 @@ Hard reload dev.html?dev. No fresh save is needed. Start a run, then fire a resc
 > well's selected state, the toast, modal.dialog (every ask: intents, opens on the back-out for a loss, keys only show
 > focus), and a shared BallBelt. Done when the three decisions hold in the game, the catch rules are unchanged, and
 > Jess's feel test passes. Tests: smoke-ui catch and ask sections, the roster check, pixel-dither harness and
-> mutation runner; check.js all passed. Plan: docs/AI Outputs/Issue-136/catch.window Plan.md.
+> mutation runner; check.js all passed. Plan: docs/issue-files/issue-136/catch-window-plan.md.

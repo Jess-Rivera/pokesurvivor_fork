@@ -1,6 +1,6 @@
 # 146 - Keep or Sell Slice Opening (child of #128, 2026-11-26, AGREED 2026-11-26)
 
-Branch feature/138-146-lost-and-full-box. Rules: spec "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt" section 3
+Branch feature/138-146-lost-and-full-box. Rules: spec "docs/issue-files/issue-128/acquisition-v2-spec.txt" section 3
 ("Catches are held until the run ends"), decision 2026-11-15-136-catch-on-contact-and-held-catch-rulings (C11 split this
 out). Opening only: goal, done, test, and the open decisions. The prose build plan follows once these are agreed.
 

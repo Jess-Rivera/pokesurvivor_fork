@@ -1,8 +1,8 @@
 # UI Library v2: slice opening (draft for Jess, 2026-11-17)
 
 A shared design language between Jess and the assistant. The library defines the look, and the game follows it.
-Child of #126 (UI unify). Inputs: Jess's Shop pain (four tabs took over a day), docs/AI Outputs/UI Component
-Inventory.md, Jess's reference layout (tokens / primitives / hud / menus, one folder per piece).
+Child of #126 (UI unify). Inputs: Jess's Shop pain (four tabs took over a day),
+docs/issue-files/issue-155/ui-component-inventory.md, Jess's reference layout (tokens / primitives / hud / menus, one folder per piece).
 
 ## The new flow
 

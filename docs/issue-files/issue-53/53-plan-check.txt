@@ -1,5 +1,5 @@
 53 - PLAN CHECK  (coding-principles, Quick, 2026-11-13, branch feature/gym-leader-ai)
-Plan checked: 53 - Intelligence and Misjudge Build Plan.txt (approved). Rulebook: .claude/skills/coding-principles.
+Plan checked: 53-intelligence-and-misjudge-build-plan.txt (approved). Rulebook: .claude/skills/coding-principles.
 Result: sound. Three additions to its scope and two trigger rules to settle, then build.
 
 =====================================================================================

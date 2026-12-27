@@ -166,7 +166,7 @@ Owner of the rulings: docs/specs/moves/move-intent.md (per-move entries); the va
   of its cards' weight. The cards are weighted down, not removed, so a small pool still fills the hand of 3.
 
 ## Per-copy upgrades (#97 slice C, built 2026-11-26; [Proposed], TUNE with #166 data)
-- Numbers: "97 - Upgrade System Design.md" "Numbers (draft)", in js/data/upgrades.js. Base stat +1.5% a level (10),
+- Numbers: "97-upgrade-system-design.md" "Numbers (draft)", in js/data/upgrades.js. Base stat +1.5% a level (10),
   Critical Hit +2% (5), Reflexes -2% move cooldowns (5), Regeneration++ +0.1% max HP a second (5), Starting Moves (2).
 - Prices: base stats 50 growing x1.6, the other three 100 growing x2, Starting Moves 300 then 2,000; each listed
   3-star price rounded to 10, then times BST stars / 3 (3 to 7), rounded to 10.
@@ -334,7 +334,7 @@ feel with the interactive tuner over the real 966-species roster:
 - Rate (0 to 255) = capture rate x time term ((3 - 2 x share of the fight clock used) / 3) x ball x star (1, 0.75, 0.5, 0.25) x
   badge cap penalty (0.85 per 4 World Levels over the cap, up to 6 steps) x early World Level bonus (max(1, (36 - 2 x WL) / 10)).
 - One throw: a critical catch first (sure; rate x 0.5 to 2.5 / 6 out of 256, from 31 species owned), else 3 shakes at (rate / 255) ^ 3/16.
-- Levers: the star multipliers, the badge caps, the time term's 2, the early bonus. Worked odds: docs/AI Outputs/Issue-148/148 - Catch Odds Slice Opening.md.
+- Levers: the star multipliers, the badge caps, the time term's 2, the early bonus. Worked odds: docs/issue-files/issue-148/148-catch-odds-slice-opening.md.
 
 ## Lost Pokemon recruit (#138, built 2026-11-21; TUNE by feel)
 - Chance a delivered Lost Pokemon joins you, by star (pokedex rarity): 1 star 20% | 2 star 12% | 3 star 6% (js/systems/events.js RECRUIT_ODDS; spec section 5). Rolled once at delivery; a recruit is held like a catch.

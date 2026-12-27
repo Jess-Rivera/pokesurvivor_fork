@@ -1,7 +1,7 @@
 // tools/evolutions_data.js: regenerates js/data/evolutions.js (#139 8b: Evolve in the Team menu) from pokeapi.
 // One entry per species in the game that can evolve into another species in the game: each next species with what it
 // needs, or why it cannot evolve yet. Rules: decision 2026-11-29-139-8b-evolve-rulings; plan
-// docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md part A; spec section 6 "Data" (Acquisition v2 - Spec.txt).
+// docs/issue-files/issue-139/139-8b-evolve-build-plan.md part A; spec section 6 "Data" (acquisition-v2-spec.txt).
 // Usage from the repo root:  node tools/evolutions_data.js          (writes js/data/evolutions.js)
 //                            node tools/evolutions_data.js --check  (exit 1 if the file is out of date)
 const fs = require('fs'),

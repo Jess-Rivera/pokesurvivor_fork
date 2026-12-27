@@ -1,7 +1,7 @@
 # 148 - Catch Odds Slice Opening
 
 Issue #148 (parent #136). Branch feature/128-acquisition.
-Formula: Jess's, in `docs/AI Outputs/Old txt files/pokeball-math-human-made.txt`, with the rulings in decision
+Formula: Jess's, in `pokeball-math-human-made.txt` (deleted at #262, kept in git), with the rulings in decision
 2026-11-16-148-catch-odds-mainline-shake-formula. Options A to C (star bands retuned) were dropped for it.
 
 ## 1. Slice opening (agree these three before any build)
@@ -73,4 +73,4 @@ The 6b flee, 6c belt and 6d held checks stay as they are.
 ## 6. Open
 
 Resolved 2026-11-16 (Jess): the Timer Ball is the ball for a fight that went long (strongest on a slow win, built with
-#137); section 1 agreed. Build plan: `148 - Catch Odds Build Plan.md`.
+#137); section 1 agreed. Build plan: `148-catch-odds-build-plan.md`.

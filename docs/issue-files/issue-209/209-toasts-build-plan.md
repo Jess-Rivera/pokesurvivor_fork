@@ -13,16 +13,16 @@ Parts K and L built 2026-12-04. Beyond the plan: two more Spanish comments in ui
 oculta") and changelog.js's header became English; the board's Timers fact now names the run's hold. Timing ruling
 made at the close: decision 2026-12-04-209-smoke-timing-on-the-home-machine.
 
-Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check ("209 - Toasts Build Plan
-Check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4
-answers the targeted recheck ("209 - Toasts Build Plan Recheck.md": 1 blocker, 4 should-fix, 5 nits) and Jess's
+Date: 2026-12-04, work (Quick). Revision 4. Revision 2 answered plan-checker's first check
+("209-toasts-build-plan-check.md": 1 blocker, 10 should-fix, 8 nits), revision 3 took Jess's answers (English-only box, no F6), and revision 4
+answers the targeted recheck ("209-toasts-build-plan-recheck.md": 1 blocker, 4 should-fix, 5 nits) and Jess's
 answer on it (a toast takes focus by a click only). Both checks' findings are listed at the end. For Jess's approval.
 No code.
 Rulings: 2026-12-03-209-toasts-replicate-base-ui, 2026-12-04-209-toasts-bottom-left-everywhere,
 2026-12-04-209-no-swipe-pause-holds-toasts, 2026-12-04-209-anchored-refusals-keep-caller-time,
 2026-12-04-209-toast-box-english-only-no-f6. Behavior reference:
-"209 - Base UI Toast Reference.md" and the board's Toast page (Live tab). Look: the board's Toast page, approved
-2026-12-03. Scope check: "209 - Blast Radius.md".
+"209-base-ui-toast-reference.md" and the board's Toast page (Live tab). Look: the board's Toast page, approved
+2026-12-03. Scope check: "209-blast-radius.md".
 
 ## Shape
 ```mermaid

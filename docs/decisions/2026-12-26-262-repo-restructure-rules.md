@@ -3,7 +3,7 @@ title: "#262 repo restructure: kebab names, docs by kind and area, a generated D
 date: 2026-12-26
 issues: [262]
 area: docs
-canonical: "docs/AI Outputs/Repo-Structure/folder-structure.md and naming-rules.md"
+canonical: "docs/issue-files/issue-262/folder-structure.md and naming-rules.md"
 ---
 # 2026-12-26: #262 repo restructure rules (Jess)
 
@@ -15,4 +15,4 @@ canonical: "docs/AI Outputs/Repo-Structure/folder-structure.md and naming-rules.
 - End-to-end and multi-file tests go in `test/`. A unit test sits next to its file as `name.test.js` (`[Approved]`).
 - The full list of deletes and moves is in the canonical files.
 
-Canonical: `docs/AI Outputs/Repo-Structure/folder-structure.md` and `naming-rules.md` (after the move: `docs/issue-files/issue-262/`).
+Canonical: `docs/issue-files/issue-262/folder-structure.md` and `naming-rules.md`.

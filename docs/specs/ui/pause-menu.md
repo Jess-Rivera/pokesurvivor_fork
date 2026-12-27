@@ -101,7 +101,7 @@ stats box, Cards Taken, Moves, and the Q and E arrows in the bottom deep end. No
 - [Approved] Move list rows: today's per-move numbers plus the hit damage against a typical enemy. The move tooltip
   rework is a separate issue.
 - [Approved] `pause.pokemonRunStats` (#233: the last panel of the middle column) holds the shown Pokemon's name, a
-  divider and its run rows (map docs/AI Outputs/Issue-91/91d - Run Stats Box (detail panel).txt), 26 px each. Super eff. is a share of its HIT damage, burn
+  divider and its run rows (map docs/issue-files/issue-91/91d-run-stats-box-detail-panel.txt), 26 px each. Super eff. is a share of its HIT damage, burn
   and poison ticks left out (RS1); every row shows at zero ("0", "0:00", "--"), so the box never changes (RS3). Rows: Kills, Field, Damage, Share, Best hit, Super
   eff., Taken, Healed, Faints, Down, Statuses (one total, per kind on hover), DoT dmg. Numbers past 9,999 read
   compact (41.2k, 1.3M).
@@ -139,7 +139,7 @@ stats box, Cards Taken, Moves, and the Q and E arrows in the bottom deep end. No
 - [Approved] Scope (Jess, 2026-11-12): everything about the run, or team wide / run wide. Anything about one Pokemon
   goes to the detail panel; a per-Pokemon stat shows here only as its team total.
 - [Approved] Layout (Jess, 2026-11-12): sections Progress, Combat, Faints, Statuses Inflicted, Loot, EVs Earned,
-  Region Best, as in docs/AI Outputs/Issue-91/91c - Run Info Panel (left).txt. 24 px text, 36 px rows; the panel
+  Region Best, as in docs/issue-files/issue-91/91c-run-info-panel-left.txt. 24 px text, 36 px rows; the panel
   scrolls. Faints shows the team total, Most Faints and time fainted, tracked per Pokemon for the Run Stats box.
   Statuses Inflicted aggregates the per-Pokemon counts per kind, plus damage over time.
 - [Approved] Counting rules (Jess, 2026-11-12):

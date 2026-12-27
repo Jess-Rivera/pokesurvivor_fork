@@ -2,7 +2,7 @@ KANTO BOSSES (GYMS 2-8 + ELITE FOUR): LORE MOVESETS BY LOOP   (PLANNING DRAFT 20
 ================================================================================
 !! STALE ORDER (2026-10-31): docs/GYM-ROSTERS.md moved to the Gen-1 order. Slot numbers and
 !! loop walks below use the OLD order and need redoing (TODO.md).
-Planning only. Same method as "Brock Movesets by Loop.txt" (Gym 1 lives there).
+Planning only. Same method as "brock-movesets-by-loop.txt" (Gym 1 lives there).
 Rosters: docs/GYM-ROSTERS.md. Catalog coverage ignored on purpose.
 
   RULE: each mon walks ITS OWN history with that trainer, weakest set first,

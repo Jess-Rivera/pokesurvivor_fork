@@ -1,8 +1,8 @@
 // Keep-or-sell list (#146) offline checks (Node only). Usage from the repo root:  node docs/proposals/keep-sell-harness.js .
 // Real js/systems/catch.js, js/systems/copies.js and js/core/db.js (a guest save, never stored) with the data files they
-// read. Every check is a relation from the slice opening's end-goal test (docs/AI Outputs/Issue-146/146 - Keep or Sell
-// Slice Opening.md; docs/process/test-first.md): placed or sold never both or neither, placed at most the free places, the box
-// grows by the placed count, coins rise by the sold prices, copies already in the box never change. No number is read
+// read. Every check is a relation from the slice opening's end-goal test
+// (docs/issue-files/issue-146/146-keep-or-sell-slice-opening.md; docs/process/test-first.md): placed or sold never both
+// or neither, placed at most the free places, the box grows by the placed count, coins rise by the sold prices, copies already in the box never change. No number is read
 // back from the code's own output.
 const fs = require('fs'),
   vm = require('vm');
@@ -159,7 +159,7 @@ const priceOf = (mon) => Copies.priceFor(mon.dex, false);
   if (JSON.stringify(old) !== oldSnapshot || none.sold.length || none.coins) bad('7 an old save without the field is unchanged');
 }
 
-// ---------- #173: a held catch is a whole copy (docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md) ----------
+// ---------- #173: a held catch is a whole copy (docs/issue-files/issue-173/173-held-catch-compare-slice-opening.md) ----------
 const COPY_FIELDS = ['u', 'd', 't', 'm', 'n', 'i', 'g', 'x', 'y', 'a'];
 /** Every field a box copy has, each in range, read through G.Copies.read (the game's own view of a copy). */
 function wholeCopyProblems(held) {

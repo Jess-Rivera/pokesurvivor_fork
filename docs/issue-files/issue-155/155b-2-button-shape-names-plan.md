@@ -39,7 +39,7 @@ flowchart LR
 | D. Board | tools/library.html | One comment naming the components |
 | E. CSS comments | button.css, bw-shop.css, hud-overlay.css, pause-menu.css; menu-window-kit.js comment | Comments only: the new board names. Classes stay `pm-button`, `hud-team-button` (155b decision 3) |
 | F. smoke-ui-library | tools/smoke-ui-library.js, BUTTON_STATES and BUTTON_RIMS keys, the `team` helper | Keys renamed; the relations stay the same |
-| G. Docs | UI Component Inventory.md (button rows), 155 Build Plan and 155b plan (a dated rename note, history kept), a new docs/decisions file plus its DECISIONS.md index line | The naming rule below |
+| G. Docs | ui-component-inventory.md (button rows), 155 Build Plan and 155b plan (a dated rename note, history kept), a new docs/decisions file plus its DECISIONS.md index line | The naming rule below |
 
 ## Decisions for Jess
 

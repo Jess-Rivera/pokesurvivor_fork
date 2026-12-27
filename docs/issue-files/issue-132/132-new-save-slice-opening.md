@@ -1,6 +1,6 @@
 # 132 - New Save Slice Opening and Plan (S1 of #128, 2026-11-15)
 
-Rules: acquisition spec section 9 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt), precedent
+Rules: acquisition spec section 9 (docs/issue-files/issue-128/acquisition-v2-spec.txt), precedent
 docs/decisions/2026-11-03-pokebox-is-a-clean-save-checkpoint.md. No code.
 
 ## Rulings (Jess, 2026-11-15)

@@ -1,7 +1,7 @@
 # #139 8c build plan, part 3: friendship hearts, the fatigue bar and the exhausted arrow (draft 2026-11-30)
 
 Mockup: assets/excalidraw/team-menu-v2.excalidraw (the detail panel's notes; diff in team-menu-semantic-comparison.txt).
-Opening: 139 - 8c Friendship Slice Opening.md (F9, D8). Rules: G.Friendship (js/systems/friendship.js).
+Opening: 139-8c-friendship-slice-opening.md (F9, D8). Rules: G.Friendship (js/systems/friendship.js).
 
 ## Built 2026-11-30 (differences from the plan)
 - G.Friendship gained copyIsExhausted(copy) beside isExhausted(save, uid), as G.Evolution.copyIsReady: the grid, the

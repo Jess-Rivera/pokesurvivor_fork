@@ -1,7 +1,7 @@
 # #139 8b: Evolve, build plan (2026-11-29)
 
 Status: built 2026-11-29 (evolve-harness and smoke-evolve green; see "Built" at the end). [Approved] by Jess 2026-11-29 (decisions: 1a, 2b; decision 2026-11-29-139-8b-evolve-rulings). Opening, rulings and the end-goal test:
-docs/AI Outputs/Issue-139/139 - 8b Evolve Slice Opening.md, decision 2026-11-29-139-8b-evolve-rulings.
+docs/issue-files/issue-139/139-8b-evolve-slice-opening.md, decision 2026-11-29-139-8b-evolve-rulings.
 Tests written first, both red today: docs/proposals/evolve-harness.js (the rules, skipped in check.js until built) and
 tools/smoke-evolve.js (the Team menu, headless). No code in this file.
 

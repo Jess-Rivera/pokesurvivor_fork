@@ -1,6 +1,6 @@
 # 136 - Catch Phase Slice Opening (S5 of #128, 2026-11-15)
 
-Rules: acquisition spec sections 3 and 4 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt), changed by Jess's
+Rules: acquisition spec sections 3 and 4 (docs/issue-files/issue-128/acquisition-v2-spec.txt), changed by Jess's
 design below (contact opens the catch, not an automatic pause). No code.
 
 **Status: built 2026-11-15, every recommendation approved (Jess).** Ruling: docs/decisions/2026-11-15-136-catch-on-contact-and-held-catch-rulings.md.

@@ -1,7 +1,7 @@
 # 97-139 - Team Menu Sketch Gap Review (2026-11-23)
 
 Reviewed: assets/excalidraw/team-menu.excalidraw and assets/excalidraw/poke-upgrade.excalidraw, against
-"97 - Upgrade System Design.md", "139a - Candy Build Plan.md" (Part F) and "139 - Candy and Evolution Slice Opening.md"
+"97-upgrade-system-design.md", "139a-candy-build-plan.md" (Part F) and "139-candy-and-evolution-slice-opening.md"
 (8b, 8c). No code. Questions are listed at the end, with no default.
 
 ## Resolved (Jess, 2026-11-23)

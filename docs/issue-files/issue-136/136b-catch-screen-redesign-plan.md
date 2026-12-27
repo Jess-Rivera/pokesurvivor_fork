@@ -159,11 +159,11 @@ the species' types (already in the dex data). No save change.
 | 3 | Wrong buttons | I used the pause menu's buttons. The team menu's button is the B/W rip `assets/ui/team/btn.png` | A new kit button drawn from that rip's pixel layout at 4 px per art pixel (268 x 72), recoloured per the mockup: rim white ramp at rest, Throw focused green ramp, Let It Go focused red ramp with the dark red body; body `#181818`; text left-aligned like the team menu; no X or U icons. |
 | 3b | Font (#99): every text on the catch screen in Monogram or Silver, at about today's sizes | | See "Font" below; one face for the whole screen. |
 
-`136b - belt size options.png` (left A, right B; B chosen).
+`136b-belt-size-options.png` (left A, right B; B chosen).
 
 ### Font (#99 pilot on the catch screen)
 
-`136b - catch font options.png`: today's HudText, then Monogram and Silver (GameFont) at sizes on their pixel grids.
+`136b-catch-font-options.png`: today's HudText, then Monogram and Silver (GameFont) at sizes on their pixel grids.
 
 | Text (today) | Monogram | Silver (GameFont) |
 |---|---|---|
@@ -180,7 +180,7 @@ HUD-STYLE "Fonts" ([Proposed]); the rest of #99 stays open.
 
 ### Catch rate today (question 4)
 
-> Replaced by #148 (2026-11-16): Jess's shake formula, capture_rate back. See `148 - Catch Odds Build Plan.md`. Kept below as history.
+> Replaced by #148 (2026-11-16): Jess's shake formula, capture_rate back. See `148-catch-odds-build-plan.md`. Kept below as history.
 
 ```mermaid
 flowchart LR

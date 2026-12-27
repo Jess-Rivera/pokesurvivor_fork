@@ -54,7 +54,7 @@ flowchart LR
 | F. Loading | dev.html, tools/ui-library.html | square.css with the library links, square.js after panel.js |
 | G. Board | tools/library.html | The pattern definitions once; panel.flat and card.horizontal on the Panels page; a new Primitives, Squares page; square.story.js. Pictures are placeholders (the board has no icon code) |
 | H. smoke-ui-library | tools/smoke-ui-library.js | New checks (Tests below); the raw-colour check covers square.css |
-| I. Docs | UI Component Inventory.md (panel.window, grid.item, square.item rows), the 155 build plan | Names and an as-built note |
+| I. Docs | ui-component-inventory.md (panel.window, grid.item, square.item rows), the 155 build plan | Names and an as-built note |
 
 ## Stories
 

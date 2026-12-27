@@ -1,6 +1,6 @@
 # TMs tab: right card cut off (plan for Jess's OK, 2026-11-18, Quick)
 
-Shop, TMs tab (js/ui/shop-tms.js). Same cause as the Pokeballs tab (Pokeballs Tab Card Clip Fix Plan.md). No code here.
+Shop, TMs tab (js/ui/shop-tms.js). Same cause as the Pokeballs tab (pokeballs-tab-card-clip-fix-plan.md). No code here.
 Goal: the TM cards' right column shows whole. Done when the scroll bar clears the cards and the Pokemon panel, and
 smoke-ui passes with the new relation. Test: smoke-ui (one new check), feel test.
 

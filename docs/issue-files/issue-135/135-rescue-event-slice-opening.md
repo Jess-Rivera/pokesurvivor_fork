@@ -1,6 +1,6 @@
 # 135 - Rescue Event Slice Opening (S4 of #128, 2026-11-15)
 
-Rules: acquisition spec section 2 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt). No code.
+Rules: acquisition spec section 2 (docs/issue-files/issue-128/acquisition-v2-spec.txt). No code.
 
 ## What the slice is
 

@@ -1,6 +1,6 @@
 # 139a - Candy Build Plan (S8 8a of #128, 2026-11-22, APPROVED by Jess, building)
 
-Opening, rulings and numbers: docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md and decision
+Opening, rulings and numbers: docs/issue-files/issue-139/139-candy-and-evolution-slice-opening.md and decision
 2026-11-22-139-candy-target-and-drop-model. No code in this plan. Principles applied: .claude/skills/coding-principles.
 
 # Summary of 8a: the system and the decisions

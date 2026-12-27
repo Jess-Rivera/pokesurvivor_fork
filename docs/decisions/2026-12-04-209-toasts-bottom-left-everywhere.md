@@ -3,7 +3,7 @@ title: "#209 the toast stack sits bottom left on every screen, a run included (J
 date: 2026-12-04
 issues: [209]
 area: ui
-canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look)."
+canonical: "docs/issue-files/issue-209/209-base-ui-toast-reference.md (behavior) and the board's Toast page, tools/library (look)."
 ---
 # 2026-12-04: #209 the toast stack sits bottom left on every screen, a run included (Jess)
 
@@ -12,6 +12,6 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior
 - The run HUD makes room for it: 2026-12-04-126-run-hud-corners-layout leaves the bottom left with no HUD piece.
   Until that lands, in-run toasts cover today's lower roster rows.
 - Where a toast meets the DPS panel or the bags, the toast draws on top.
-- Answers decision 1 of docs/AI Outputs/Issue-209/209 - Blast Radius.md. Adds to 2026-12-03-209-toasts-replicate-base-ui.
+- Answers decision 1 of docs/issue-files/issue-209/209-blast-radius.md. Adds to 2026-12-03-209-toasts-replicate-base-ui.
 
-Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look).
+Canonical: docs/issue-files/issue-209/209-base-ui-toast-reference.md (behavior) and the board's Toast page, tools/library (look).

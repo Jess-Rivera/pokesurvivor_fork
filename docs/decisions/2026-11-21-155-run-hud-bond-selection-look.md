@@ -23,6 +23,6 @@ canonical: "this file until #126 applies it; then tools/library.html."
   be undone. Cancel returns to the slots. Back (Neutral, Leave size, bottom right) returns to the team and is hidden
   when that step was skipped. No way to leave without bonding, as today.
 - Board: tools/library/bond-draft.js (run-shops-draft.js's team row takes a brightness; forgetCard takes a move, line
-  and width). Plan: docs/AI Outputs/Issue-155/155 - Bond Selection Layout.md. Applied at #126 (js/ui/run-ui.js showBond).
+  and width). Plan: docs/issue-files/issue-155/155-bond-selection-layout.md. Applied at #126 (js/ui/run-ui.js showBond).
 
 Canonical: this file until #126 applies it; then tools/library.html.

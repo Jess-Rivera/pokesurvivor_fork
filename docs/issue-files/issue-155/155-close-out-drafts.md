@@ -30,7 +30,7 @@ flowchart LR
 - Body:
 
 > Child of #126. Mockup: assets/excalidraw/team-menu.excalidraw. Rulings: decision
-> 2026-11-21-team-menu-rebuild-rulings. Notes: docs/AI Outputs/Issue-155/155 - Team Menu Rebuild Opening.md.
+> 2026-11-21-team-menu-rebuild-rulings. Notes: docs/issue-files/issue-155/155-team-menu-rebuild-opening.md.
 >
 > Built in the game from the #155 primitives, with no board page first (decision
 > 2026-11-21-155-board-ends-at-primitives). Move List mode and the copy actions come after the default screen.

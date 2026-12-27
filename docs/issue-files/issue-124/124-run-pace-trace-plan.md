@@ -1,7 +1,7 @@
 # #124 Run pace trace: plan (dev tool, needs Jess's OK)
 
 Purpose: record an average player's kills per minute and Silver per shop visit, so #124's prices are set from Jess's
-real runs (E3, E4, E6 in "124 - Economy Slice Opening.md"). Dev only: nothing happens without ?dev.
+real runs (E3, E4, E6 in "124-economy-slice-opening.md"). Dev only: nothing happens without ?dev.
 
 ```mermaid
 flowchart LR

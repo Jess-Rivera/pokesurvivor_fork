@@ -3,7 +3,7 @@ title: "#130 room graph: N includes Start and Gym, a crossing is a minimap mark 
 date: 2026-12-11
 issues: [130]
 area: engine
-canonical: "docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md (talk 3)"
+canonical: "docs/issue-files/issue-130/130-game-direction-and-maps.md (talk 3)"
 ---
 # 2026-12-11: #130 room graph generator (Jess)
 
@@ -15,4 +15,4 @@ canonical: "docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md (talk 3)"
 - The rule set is `[Open]`.
 - Superseded in part 2026-12-19 by 2026-12-19-130-drop-graph-grammar: the graph grammar line and the Kiberon line above. The other rulings stay.
 
-Canonical: docs/AI Outputs/Issue-130/130 - Game Direction and Maps.md (talk 3).
+Canonical: docs/issue-files/issue-130/130-game-direction-and-maps.md (talk 3).

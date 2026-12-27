@@ -10,7 +10,7 @@ const isGameCode = (rel) =>
 
 // Development text that the asd-ste100 skill covers (its Modes table). Game text is never STE.
 const isSteDoc = (rel) =>
-  /^docs\/AI Outputs\/.*\.md$/.test(rel) ||
+  /^docs\/issue-files\/.*\.md$/.test(rel) ||
   /^docs\/decisions\/[^/]+\.md$/.test(rel) ||
   /^\.ste\/drafts\/.*\.md$/.test(rel) ||
   ['DEVLOG.md', 'STATE.md', 'TODO.md'].includes(rel);

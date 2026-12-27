@@ -13,7 +13,7 @@ sees remote state only through the local checkout (catchup-latest.md from `node 
 ## Subagents
 Standing permission: the main session may spawn without asking any project agent in .claude/agents whose `tools:` list
 is read-only (no Edit, Write or Bash), harness-runner (runs checks only) and plan-checker (writes only its one
-"<plan> Check.md" report). Other agents need Jess to ask.
+"<plan>-check.md" report). Other agents need Jess to ask.
 
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.
@@ -86,8 +86,8 @@ No em-dashes, anywhere (chat included). Use commas, parentheses, "since"/"becaus
 
 ## Output format
 Quick questions (about 20 lines or less): answer in chat. A real plan, concept map, review or report: Markdown with
-Mermaid diagrams in docs/AI Outputs/Issue-N/ (a letter suffix shares the parent's folder; two issues: Issue-133-134;
-no issue: a topic folder). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
+Mermaid diagrams in docs/issue-files/issue-N/ (a letter suffix shares the parent's folder; two issues: issue-133-134;
+no issue: a topic folder; kebab-case names). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
 
 ## Requirement tags
 Spec rules carry `[Approved]`, `[Legacy behavior]`, `[Proposed]` or `[Open]`; the later dated owner decision wins. Full text.

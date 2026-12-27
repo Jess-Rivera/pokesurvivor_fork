@@ -1,6 +1,6 @@
 # #228 Run Shops: build plan
 
-Issue: #228. Branch: `feature/228-run-shops`. Rules: the #228 body, decisions `2026-12-05-228-shop-refusals-and-key-overlays` and `2026-12-06-228-shop-steps-and-learn-status`. Looks: `tools/library/run-shops-draft.js` (`run.hud.moveMart`, `run.hud.trMart`, `run.hud.forgetMove`), approved by Jess on 2026-12-06. Check: `228 - Run Shops Build Plan Check.md` (version 1 of this plan). This version answers each finding of the check.
+Issue: #228. Branch: `feature/228-run-shops`. Rules: the #228 body, decisions `2026-12-05-228-shop-refusals-and-key-overlays` and `2026-12-06-228-shop-steps-and-learn-status`. Looks: `tools/library/run-shops-draft.js` (`run.hud.moveMart`, `run.hud.trMart`, `run.hud.forgetMove`), approved by Jess on 2026-12-06. Check: `228-run-shops-build-plan-check.md` (version 1 of this plan). This version answers each finding of the check.
 
 This plan holds no code. Each part gives the files, the places, the changes and the risks.
 

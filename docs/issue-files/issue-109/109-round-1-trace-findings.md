@@ -143,7 +143,7 @@ leader-trace-Misty-2026-11-14T20-35-49-258Z.json (91.5 s, 362 choices). No marks
 the done-condition; this is the evidence beside it.
 
 Feel verdict (Jess, 2026-11-14): Brock felt a lot more stable; walk away and he shoots for a while, then comes in.
-Misty clung to you. Next: "109 - Leader Reads Its Whole Kit Plan.md" (Jess: the planner must read the whole kit).
+Misty clung to you. Next: "109-leader-reads-its-whole-kit-plan.md" (Jess: the planner must read the whole kit).
 
 ## The numbers
 

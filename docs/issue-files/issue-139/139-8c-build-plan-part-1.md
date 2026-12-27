@@ -13,7 +13,7 @@ Status: approved 2026-11-30 and built the same day; Jess to feel-test.
 - Tests: docs/proposals/friendship-harness.js (F1 to F6, F10, F11), evolve-harness.js F8 block,
   docs/proposals/friendship-mutate.js (32 mutants, all caught).
 - Feel-test aid: G.Debug.friendship(slot, friendship, fatiguePercent) on dev.html?dev.
-Opening: 139 - 8c Friendship Slice Opening.md (this folder). Rules: decisions 2026-11-29-139-8c-friendship-fatigue-model
+Opening: 139-8c-friendship-slice-opening.md (this folder). Rules: decisions 2026-11-29-139-8c-friendship-fatigue-model
 and 2026-11-29-139-8c-opening-rulings. Closes #161 when 8c closes.
 
 ## Parts of 8c (this file is part 1)

@@ -9,7 +9,7 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 | Cloud code, cloud docs and move data | Done |
 | Deletes of docs, folders, archives, proposals and the dashboard tool | Done |
 | Doc moves to `specs/`, `process/`, `ideas/` and `reference/` | Done, except the three splits |
-| `docs/AI Outputs/` to `docs/issue-files/` | Open |
+| `docs/AI Outputs/` to `docs/issue-files/` | Done |
 | Splits of GDD, GLOSSARY and BALANCE, and their horde-era deletes | Open |
 | Generated `DECISIONS.md`, its drift warning and the two new area words | Open |
 | Kebab names in `tools/` | Open |
@@ -100,7 +100,7 @@ The "Facts" and "Open" sections below describe the repo before these steps.
 - `tools/check.js` finds harnesses with a walk of `docs/` for `harness*.js`. A colocated `*.test.js` file in `js/` does not run until `tools/check.js` also walks `js/` for `*.test.js`.
 - `tools/build.js` bundles only the scripts that `dev.html` lists. Vite bundles only the files that the game imports. Thus a `*.test.js` file does not go into the shipped build.
 - On the TypeScript and ECS stack, `tsc` does most of the shape checks and part of the wiring checks. Stryker makes its own mutants and runs the normal tests again. Thus the ECS branch needs no hand-written mutation files.
-- Two texts still state the old `file://` rule. `docs/AI Outputs/Issue-130/130 - Room Cards.md` ("ECS rules from Jess") says that the shipped build MUST still boot on `file://`. README line 156 and decision `2026-11-10-hud-on-preact-and-pngs-as-design-basis` give `file://` as the reason for `.js` metadata and for vendored Preact. Both describe the current code.
+- Two texts still state the old `file://` rule. `docs/issue-files/issue-130/130-room-cards.md` ("ECS rules from Jess") says that the shipped build MUST still boot on `file://`. README line 156 and decision `2026-11-10-hud-on-preact-and-pngs-as-design-basis` give `file://` as the reason for `.js` metadata and for vendored Preact. Both describe the current code.
 - The header of `DECISIONS.md` tells the reader to search `docs/DECISIONS-archive.md` by keyword. The delete MUST also delete that line.
 - Amazon Quick cannot run node. Thus Jess runs the index script after a session in Quick writes a decision file.
 - Each file in `docs/decisions/` has front matter with `title`, `date`, `issues`, `area` and `canonical` (`tools/decision-frontmatter.js`). `DECISIONS.md` (68 KB) holds one hand-kept index line for each file, newest first, plus about 25 older lines that have no file.

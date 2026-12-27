@@ -153,7 +153,7 @@ Hard reload dev.html?dev. No fresh save is needed.
 > 2026-11-19-155-dialog-clean-cancel-state-and-input-modes). Done when: every point of the look decision holds, buys
 > persist after a reload, and Jess's feel test passes (clears #137's owed playtest). Test: smoke-ui.js Pokeballs
 > section rewritten, plus docs/proposals/ball-sprites-harness.js and tokens-harness.js; check.js all passed.
-> Plan: docs/AI Outputs/Issue-128/128 - Shop Pokeballs Look Plan.md.
+> Plan: docs/issue-files/issue-128/128-shop-pokeballs-look-plan.md.
 
 **Issue draft (only if you want it filed): "Split shopFlow out of tools/smoke-ui.js"**
 > smoke-ui.js is 2714 lines; shopFlow alone is about 1380. Move it to tools/smoke-shop.js with the shared boot and

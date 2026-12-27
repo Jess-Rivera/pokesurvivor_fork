@@ -8,7 +8,7 @@
  * Moved from js/ui/hud-kit.js (155b; it passes them on to the screens), plus button.rounded's refused. #236 removed
  * button.slanted (SlantedButton), the move slot shape at 1.5x, once End Run and the EV screen moved to button.glitch.
  * Colours: js/ui/lib/tokens/tokens.js. Style: button.css. Board: tools/library.html, Primitives, Buttons (stories in
- * button.story.js). Plan: docs/AI Outputs/Issue-155/155b - Buttons Plan.md.
+ * button.story.js). Plan: docs/issue-files/issue-155/155b-buttons-plan.md.
  */
 G.Lib = G.Lib || {};
 G.Lib.Button = (() => {

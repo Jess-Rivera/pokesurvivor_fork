@@ -17,5 +17,5 @@ canonical: "tools/library.html (the tooltip rules) and js/ui/hud-kit-items.js."
   yet; when they are, the tooltip state becomes a stack.
 - #102 (tooltips outside the pause menu) now has the layer to move onto; it stays open for the old team sheet's tooltips.
 
-Plan: docs/AI Outputs/Issue-136/136b - Catch Screen Redesign Plan.md, "Bug 1".
+Plan: docs/issue-files/issue-136/136b-catch-screen-redesign-plan.md, "Bug 1".
 Canonical: tools/library.html (the tooltip rules) and js/ui/hud-kit-items.js.

@@ -1,6 +1,6 @@
 # 138 - Lost Pokemon Build Plan (S7 of #128, 2026-11-21, APPROVED and BUILT)
 
-Opening (goal, done, test): docs/AI Outputs/Issue-138/138 - Lost Pokemon Slice Opening.md. Rulings: decision
+Opening (goal, done, test): docs/issue-files/issue-138/138-lost-pokemon-slice-opening.md. Rulings: decision
 2026-11-21-138-floater-escort-hover-and-water-spots. No code in this plan.
 
 ## Flow after the change

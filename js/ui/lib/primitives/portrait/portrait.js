@@ -16,7 +16,7 @@
  * have no face of their own), its fallback, the size and the colours. Each screen keeps its own states on top (the
  * boss circles' active rim and flicker, the pause menu's shimmer, the TMs tab's chosen and hover rims).
  * Style: portrait.css. Board: tools/library.html, Primitives, Portraits (portrait.story.js).
- * Plan: docs/AI Outputs/Issue-155/155c-5 - Slanted Panel and Round Portrait Plan.md.
+ * Plan: docs/issue-files/issue-155/155c-5-slanted-panel-and-round-portrait-plan.md.
  */
 G.Lib = G.Lib || {};
 G.Lib.Portrait = (() => {

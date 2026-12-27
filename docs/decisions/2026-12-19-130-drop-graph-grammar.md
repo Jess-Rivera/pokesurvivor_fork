@@ -3,7 +3,7 @@ title: "#130 room graph: drop the graph grammar and the Kiberon editor, the meth
 date: 2026-12-19
 issues: [130]
 area: engine
-canonical: "docs/AI Outputs/Issue-130/130 - Scrapped Ideas.md (Graph grammar)"
+canonical: "docs/issue-files/issue-130/130-scrapped-ideas.md (Graph grammar)"
 ---
 # 2026-12-19: #130 drop the graph grammar (Jess)
 
@@ -12,4 +12,4 @@ canonical: "docs/AI Outputs/Issue-130/130 - Scrapped Ideas.md (Graph grammar)"
 - The method for `generate` in `tools/map-graph.js` is `[Open]`.
 - This decision supersedes two lines of 2026-12-11-130-room-graph-grammar: the grammar line and the Kiberon line. The other rulings of that decision stay.
 
-Canonical: docs/AI Outputs/Issue-130/130 - Scrapped Ideas.md (Graph grammar).
+Canonical: docs/issue-files/issue-130/130-scrapped-ideas.md (Graph grammar).

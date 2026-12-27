@@ -1,6 +1,6 @@
 # #155 step 155b: Buttons (plan for Jess's OK, 2026-11-18, Quick)
 
-Parent plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md (155b row). No code here.
+Parent plan: docs/issue-files/issue-155/155-ui-library-v2-build-plan.md (155b row). No code here.
 Goal: the two pixel-art buttons live in the library, take props only, and show on the board in every state.
 Done when: the board's Buttons page draws both buttons in every state with no game scripts, and every screen that
 uses them looks and behaves as before. Test: smoke-ui-library (changed, below), smoke-ui unchanged, your feel test.

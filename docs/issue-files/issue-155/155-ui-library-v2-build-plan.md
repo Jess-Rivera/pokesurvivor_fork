@@ -1,6 +1,6 @@
 # #155 UI Library v2: build plan (for Jess's OK, 2026-11-17)
 
-Opening (goal, done-when, test, decisions A to D): docs/AI Outputs/Issue-155/UI Library v2 - Slice Opening.md.
+Opening (goal, done-when, test, decisions A to D): docs/issue-files/issue-155/ui-library-v2-slice-opening.md.
 This plan says how to build it. No code here.
 
 ## What the code looks like today
@@ -131,7 +131,7 @@ Differences from the plan:
 
 ## As built: 155b (2026-11-18, Quick)
 
-Step plan: docs/AI Outputs/Issue-155/155b - Buttons Plan.md (approved with part H skipped: itch.io on hold).
+Step plan: docs/issue-files/issue-155/155b-buttons-plan.md (approved with part H skipped: itch.io on hold).
 
 | Planned | Built |
 | --- | --- |
@@ -166,16 +166,16 @@ refusedFocus (new: a refused button under the cursor, #151), disabled. The board
 (button.rounded.focusPositive), click to copy. button.slanted's states are unchanged for now.
 
 155c built 2026-11-18 (Quick): panel.pixel, panel.thin and card.vertical in js/ui/lib/primitives/panel/, the Panels page.
-As built: docs/AI Outputs/Issue-155/155c - Panels Plan.md. Next: 155d, the main.shop.pokeball composite.
+As built: docs/issue-files/issue-155/155c-panels-plan.md. Next: 155d, the main.shop.pokeball composite.
 
 155c-2 built 2026-11-18 (Quick): panel.flat, card.horizontal, square.item and grid.item, the shared fills in the pixels
-primitive, a Squares page. As built: docs/AI Outputs/Issue-155/155c-2 - Flat Panel, Item Squares and Slot Box Plan.md.
+primitive, a Squares page. As built: docs/issue-files/issue-155/155c-2-flat-panel-item-squares-and-slot-box-plan.md.
 
 155c-3 built 2026-11-18 (Quick): bar.life and bar.timer in js/ui/lib/primitives/bar/, the Bars page. As built:
-docs/AI Outputs/Issue-155/155c-3 - Bars Plan.md.
+docs/issue-files/issue-155/155c-3-bars-plan.md.
 
 155c-4 built 2026-11-18 (Quick): modal.dialog in js/ui/lib/primitives/modal/, drawn by G.UI.ask; the Modal page. Every
-primitive page on the board is now live. As built: docs/AI Outputs/Issue-155/155c-4 - Modal Plan.md.
+primitive page on the board is now live. As built: docs/issue-files/issue-155/155c-4-modal-plan.md.
 
 155c-5 built 2026-11-18 (Quick): panel.slanted and portrait.round; the Portraits page; the Pause composite group. As
-built: docs/AI Outputs/Issue-155/155c-5 - Slanted Panel and Round Portrait Plan.md.
+built: docs/issue-files/issue-155/155c-5-slanted-panel-and-round-portrait-plan.md.

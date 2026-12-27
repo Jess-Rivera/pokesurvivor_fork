@@ -1,7 +1,7 @@
 # #139 8b: Evolve in the Team menu, slice opening (agreed 2026-11-29)
 
 Status: decisions D1 to D8 ruled by Jess 2026-11-29 (decision 2026-11-29-139-8b-evolve-rulings): D1 b, D2 b, D3 b and c (the mark: an up arrow at the portrait's top right), D4 b, D5 a, D6 b, D7 b, D8 a. Goal, done and test (E1 to E12) agreed by Jess 2026-11-29.
-Rules it builds on: spec section 6 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt), decisions
+Rules it builds on: spec section 6 (docs/issue-files/issue-128/acquisition-v2-spec.txt), decisions
 2026-11-21-139-candy-opening-rulings (D8: no-level evolutions take no candy), 2026-11-29-140-evolution-items-shop-rulings
 (every evolution item and the Box Link is used up at evolution).
 

@@ -2,7 +2,7 @@
 
 Branch feature/138-146-lost-and-full-box (covers #138 to #146). Rules: decision
 2026-11-12-acquisition-no-gacha-catch-candy-legendaries (A9, A10, T4 to T6, T5b, T5c), decision
-2026-11-15-128-exp-candy-unparked-97-ships-with-new-save, spec "Acquisition v2 - Spec.txt" section 6.
+2026-11-15-128-exp-candy-unparked-97-ships-with-new-save, spec "acquisition-v2-spec.txt" section 6.
 Opening only: scope, goal, done, test, decisions. The prose build plan follows once these are agreed.
 
 ## Revised by the grilling (Jess 2026-11-21)
@@ -112,7 +112,7 @@ toward its evolution, shown as a meter in the Team menu.
 
 ## Friendship minutes (T5b, for 8c, asked now so 8c is not blocked)
 Ruled 2026-11-21: cumulative across runs (F0), 45 min at base 70, inverse, cap 90 (F1). F2 to F9 open in
-docs/AI Outputs/Issue-139/139 - Friendship Minutes Deep Dive.md.
+docs/issue-files/issue-139/139-friendship-minutes-deep-dive.md.
 
 ## Notes
 - Save: candy XP is a new field on each copy (absent from old saves, read as 0) and the bag is a new save field

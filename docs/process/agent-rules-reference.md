@@ -55,7 +55,7 @@ blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev to
 - catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up". When the prompt
   starts with "catchup is fresh" (or "catchup-latest.md is fresh"), it hands over catchup-latest.md and runs nothing.
 - guard-git.js is the git and gh allowlist below.
-- The STE docs (rules.js isSteDoc: docs/AI Outputs, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
+- The STE docs (rules.js isSteDoc: docs/issue-files, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
   the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with
   tools/ste-lint-grammar.py (medium model) and reports the hard findings and British spellings on the edited lines only.
   ste-lint-commit.js blocks a git commit whose message has a hard STE finding. Both fail open without Python or spaCy.

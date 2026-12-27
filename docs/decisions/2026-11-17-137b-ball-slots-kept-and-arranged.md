@@ -3,7 +3,7 @@ title: "#137b each ball keeps its own slot; the player arranges them in the Shop
 date: 2026-11-17
 issues: [137]
 area: items
-canonical: "js/systems/catch.js header (belt) and js/ui/shop-balls.js header (arrange). Plan: docs/AI Outputs/Issue-137/137b - Belt Slots and Rearranging Plan.md."
+canonical: "js/systems/catch.js header (belt) and js/ui/shop-balls.js header (arrange). Plan: docs/issue-files/issue-137/137b-belt-slots-and-rearranging-plan.md."
 ---
 # 2026-11-17: #137b each ball keeps its own slot; the player arranges them in the Shop (Jess)
 
@@ -15,4 +15,4 @@ canonical: "js/systems/catch.js header (belt) and js/ui/shop-balls.js header (ar
 - A throw empties its own slot in the save until a buy fills it. The catch screen shows the saved layout and starts on
   the best ball's first slot.
 
-Canonical: js/systems/catch.js header (belt) and js/ui/shop-balls.js header (arrange). Plan: docs/AI Outputs/Issue-137/137b - Belt Slots and Rearranging Plan.md.
+Canonical: js/systems/catch.js header (belt) and js/ui/shop-balls.js header (arrange). Plan: docs/issue-files/issue-137/137b-belt-slots-and-rearranging-plan.md.

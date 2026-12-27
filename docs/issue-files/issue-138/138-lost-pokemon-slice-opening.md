@@ -1,7 +1,7 @@
 # 138 - Lost Pokemon Slice Opening (S7 of #128, 2026-11-21, AGREED)
 
 Branch feature/138-146-lost-and-full-box. Rules: decision 2026-11-12-acquisition-no-gacha-catch-candy-legendaries,
-spec "Acquisition v2 - Spec.txt" section 5, decision 2026-11-21-138-floater-escort-hover-and-water-spots (H1, H2).
+spec "acquisition-v2-spec.txt" section 5, decision 2026-11-21-138-floater-escort-hover-and-water-spots (H1, H2).
 Opening only: goal, done, test. The prose build plan follows once these are agreed.
 
 ## What the code does today vs the slice
@@ -69,7 +69,7 @@ Where: a new harness beside the others in docs/proposals/ (dev check, never ship
 | D5 | Star | The pokedex rarity, 1 to 3 |
 
 Recorded in decision 2026-11-21-138-floater-escort-hover-and-water-spots. Build plan:
-docs/AI Outputs/Issue-138/138 - Lost Pokemon Build Plan.md.
+docs/issue-files/issue-138/138-lost-pokemon-build-plan.md.
 
 ## Notes
 - Correction to the earlier summary: ground collision only pushes out of walls and solid props, and water only

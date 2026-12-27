@@ -1,7 +1,7 @@
 # 148 - Catch Odds Build Plan
 
 Issue #148. Status: **built 2026-11-16**, waiting on Jess's feel test. Calls 1, 2 and 4 as picked; call 3: separate rolls plus the honest wobble count (Jess). Opening agreed 2026-11-16 (goal, done, test:
-`148 - Catch Odds Slice Opening.md` section 1). Rulings: decision 2026-11-16-148-catch-odds-mainline-shake-formula.
+`148-catch-odds-slice-opening.md` section 1). Rulings: decision 2026-11-16-148-catch-odds-mainline-shake-formula.
 Formula: `pokeball-math-human-made.txt`, step 1 flipped to time used. Coding principles applied (plan check, section 5).
 
 ## 1. Shape

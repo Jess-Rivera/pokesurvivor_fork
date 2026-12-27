@@ -3,7 +3,7 @@ title: "#97 slice C open questions: starting moves buyable early, 3-star floor, 
 date: 2026-11-26
 issues: [97, 150, 169]
 area: engine
-canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97 build lands, then the js/data/upgrades.js header."
+canonical: "docs/issue-files/issue-97/97-upgrade-system-design.md until the #97 build lands, then the js/data/upgrades.js header."
 ---
 # 2026-11-26, #97 slice C open questions (Jess, grilling the Upgrade Popup Plan)
 
@@ -15,4 +15,4 @@ canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97
   being read, with no refund; the four come back in Character Upgrades. Nobody plays until the upgrade chain is done.
 - [Approved] Leaders authored with upgrades leave slice C (#169); leaders keep a neutral profile.
 
-Canonical: docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97 build lands.
+Canonical: docs/issue-files/issue-97/97-upgrade-system-design.md until the #97 build lands.

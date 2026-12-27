@@ -3,7 +3,7 @@ title: "#139 8c friendship and fatigue: the run-end formula, fatigue build and r
 date: 2026-11-29
 issues: [139, 161, 128]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6"
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt section 6"
 ---
 # 2026-11-29: #139 8c friendship and fatigue model (Jess)
 
@@ -24,6 +24,6 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6"
   bar under it (0 to 100%, a tick at 80%) on the detail panel; an exhausted copy's team slot gets a warning mark;
   the Evolve tooltip names friendship. 8c builds friendship, fatigue and the items (closes the #161 stub).
 - Resolves the [Open] items of 2026-11-21-139-oor-level-candy-sources-friendship-model. Grilling and charts:
-  docs/AI Outputs/Issue-139/139 - Friendship Formula.md, tools/friendship-sim.js.
+  docs/issue-files/issue-139/139-friendship-formula.md, tools/friendship-sim.js.
 
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt section 6

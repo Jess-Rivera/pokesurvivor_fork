@@ -17,6 +17,6 @@ canonical: "this file until #218 closes, then tools/library.html."
 - Each chip band keeps its fixed place, with two lines always reserved, as today.
 - The shared HP, track, Lv and badge colours fold to Unified on every screen. The new bar is bar.hpExp.
 - The last two points close the two open items of 2026-11-19-155-player-active-area-aligns-to-the-slots.
-- docs/AI Outputs/Issue-218/218 - Slice Start.md "Part 2" holds the rules and the end-goal test.
+- docs/issue-files/issue-218/218-slice-start.md "Part 2" holds the rules and the end-goal test.
 
 Canonical: this file until #218 closes, then tools/library.html.

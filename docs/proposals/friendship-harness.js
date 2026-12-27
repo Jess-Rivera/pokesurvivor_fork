@@ -2,10 +2,11 @@
 // the repo root:  node docs/proposals/friendship-harness.js .
 // Written first, before the build (red until js/systems/friendship.js exists). It loads the real data files, copies.js,
 // db.js (a guest save, never stored), catch.js and friendship.js. Expected outcomes are hand derived from decision
-// 2026-11-29-139-8c-friendship-fatigue-model and the slice opening's test table (docs/AI Outputs/Issue-139/139 - 8c
-// Friendship Slice Opening.md), never read back from the code. F8 (friendship evolutions) is in evolve-harness.js.
+// 2026-11-29-139-8c-friendship-fatigue-model and the slice opening's test table
+// (docs/issue-files/issue-139/139-8c-friendship-slice-opening.md), never read back from the code. F8 (friendship
+// evolutions) is in evolve-harness.js.
 // #213: F4 (a grep of endRun in js/game.js) is cut; a clean run prints only the final line.
-// The contract it tests (named in docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 1.md):
+// The contract it tests (named in docs/issue-files/issue-139/139-8c-build-plan-part-1.md):
 //   G.Friendship.settleRun(save, { runSeconds, team: [{ uid, fieldSeconds, faintedSeconds, faints }] })
 //     -> [{ uid, friendshipBefore, friendshipAfter, fatigueBefore, fatigueAfter }], one per team copy; every owned
 //     copy not on the team recovers fatigue
@@ -401,9 +402,9 @@ function runOne(save, uid, minutes) {
 }
 
 // ---------- F9 the exhausted line (part 3): 80% or more, the one rule every portrait's down arrow reads ----------
-// Rules: decision 2026-11-29-139-8c-opening-rulings (D8) and part 3's plan (docs/AI Outputs/Issue-139/139 - 8c Build
-// Plan Part 3.md). Contract: G.Friendship.isExhausted(save, uid) -> true from 8000 hundredths of a percent; a missing
-// copy is false. The hearts, the bar and the arrows on screen are checked headless in tools/smokes/team-menu/.
+// Rules: decision 2026-11-29-139-8c-opening-rulings (D8) and part 3's plan
+// (docs/issue-files/issue-139/139-8c-build-plan-part-3.md). Contract: G.Friendship.isExhausted(save, uid) -> true from
+// 8000 hundredths of a percent; a missing copy is false. The hearts, the bar and the arrows on screen are checked headless in tools/smokes/team-menu/.
 {
   if (typeof G.Friendship.isExhausted !== 'function') bad('F9 G.Friendship.isExhausted is missing');
   else {

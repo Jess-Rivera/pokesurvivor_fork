@@ -1,11 +1,11 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, the doc deletes and doc moves for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
+Last updated: 2026-12-27, the `docs/issue-files/` rename for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
 
 ## START HERE
-#262 (repo restructure) comes before the #130 map method. The rules and the "Progress" list are in `docs/AI Outputs/Repo-Structure/folder-structure.md`. The names follow `naming-rules.md` in the same folder. Do these steps in order:
-1. Rename `docs/AI Outputs/` to `docs/issue-files/`, with kebab names for the folders and files in it. Code comments, `.claude/hooks/rules.js`, `tools/friendship-sim.js` and CLAUDE.md name the old path. Some comments break the path across two lines.
+#262 (repo restructure) comes before the #130 map method. The rules and the "Progress" list are in `docs/issue-files/issue-262/folder-structure.md`. The names follow `naming-rules.md` in the same folder. Do these steps in order:
+1. Done 2026-12-27: `docs/AI Outputs/` is now `docs/issue-files/`, with kebab names. A plan check report is now `<plan>-check.md`.
 2. Split GDD, GLOSSARY and BALANCE into the area folders of `docs/specs/`. Delete their horde-era sections.
 3. Write the script that generates `DECISIONS.md`. Add `world` and `progression` to `AREAS` in `tools/decision-frontmatter.js` and to the board labels.
 4. In `tools/`, give kebab names to the JS files that use snake_case, and to `Move Review.cmd`.

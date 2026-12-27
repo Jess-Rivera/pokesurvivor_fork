@@ -3,7 +3,7 @@ title: "#126 a shared UI behavior layer beside the library's looks: split by rea
 date: 2026-11-30
 issues: [126]
 area: ui
-canonical: "docs/AI Outputs/Issue-126/126 - UI Behavior Layer Assessment.md, until the layer's own file headers hold it."
+canonical: "docs/issue-files/issue-126/126-ui-behavior-layer-assessment.md, until the layer's own file headers hold it."
 ---
 # 2026-11-30: #126 a shared UI behavior layer beside the library's looks (Jess)
 
@@ -18,4 +18,4 @@ canonical: "docs/AI Outputs/Issue-126/126 - UI Behavior Layer Assessment.md, unt
   by their job.
 - First slice: move the existing shared behavior into the layer with no behavior change; screens migrate per slice.
 
-Canonical: docs/AI Outputs/Issue-126/126 - UI Behavior Layer Assessment.md, until the layer's own file headers hold it.
+Canonical: docs/issue-files/issue-126/126-ui-behavior-layer-assessment.md, until the layer's own file headers hold it.

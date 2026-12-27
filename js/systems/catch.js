@@ -1,6 +1,6 @@
 /* ============ catch.js: the catch phase, the belt and the held catches (G.Catch) ============
- * Acquisition rework, slice S5 (#136). Spec: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt sections 3 and 4;
- * plan and rulings: docs/AI Outputs/Issue-136/136 - Catch Phase Slice Opening.md.
+ * Acquisition rework, slice S5 (#136). Spec: docs/issue-files/issue-128/acquisition-v2-spec.txt sections 3 and 4;
+ * plan and rulings: docs/issue-files/issue-136/136-catch-phase-slice-opening.md.
  *
  * A won rescue (js/systems/rescue.js) leaves its Stage 1 waiting; touching it opens the catch screen (js/ui/catch-ui.js) with the
  * run paused. This file holds every rule; the screen only draws and routes input.
@@ -12,7 +12,7 @@
  *   band     the screen never shows the exact chance: a range 2 x bandAccuracy points wide (K.bandAccuracy, 15 to start, a
  *            #97 meta upgrade later) that always holds it. Where the true chance sits inside is rolled once per catch
  *            (session.bandShift) and shared by every ball, so a better ball always reads better (Jess, 2026-11-16, plan
- *            docs/AI Outputs/Issue-136/136b - Catch Screen Redesign Plan.md). The range slides to stay inside 0 to 100.
+ *            docs/issue-files/issue-136/136b-catch-screen-redesign-plan.md). The range slides to stay inside 0 to 100.
  *   flee     misses allowed by the rescued Pokemon's nature (FLEE). The last allowed miss, or a miss that empties the belt,
  *            and it runs off.
  *   belt     save.belt: { size, slots, unlocked }. size is the slots bought, six per belt, three belts at most; slots

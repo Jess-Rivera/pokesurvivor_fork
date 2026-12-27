@@ -2738,7 +2738,7 @@ if (G.LeaderPlanner) {
       ok(!!during && during.kite === triggerWeights.kite && Object.keys(ownWeights).every((goal) => during[goal] === ownWeights[goal]),
         '16f-g: a trigger sets the goal weights it names and keeps the rest (fired at ' + firedAt + ' s): ' + JSON.stringify(during));
       ok(same(after, ownWeights), "16f-g: the leader's own goal weights come back when the trigger's time runs out: " + JSON.stringify(after));
-      // 16i (#109, plan "109 - Leader Reads Its Whole Kit Plan.md", decisions K1 and K3): the leader reads its own whole kit
+      // 16i (#109, plan "109-leader-reads-its-whole-kit-plan.md", decisions K1 and K3): the leader reads its own whole kit
       // and your side as seen. Relations only: a made-up change to Misty's test-leader mon moves Belief's numbers the way the
       // real hit moves; made-up shots for the fan. No tuning data is read and no expected number is written here.
       const kitArena = open('Misty', 1, 200);

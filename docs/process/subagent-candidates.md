@@ -2,7 +2,7 @@
 
 Status: built 2026-11-29 (.claude/agents/, Sonnet): `mechanical-editor`, `harness-runner`, `spec-oracle`,
 `pokeapi-lookup`, `doc-drift`. plan-checker built 2026-11-30 (Opus; Read, Grep, Glob and Write
-for its one "<plan> Check.md" report; decision 2026-11-30-plan-checker-built), first real run pending. Still `[Proposed]`: ui-shot, test-author. Every agent stays on Sonnet unless noted.
+for its one "<plan>-check.md" report; decision 2026-11-30-plan-checker-built), first real run pending. Still `[Proposed]`: ui-shot, test-author. Every agent stays on Sonnet unless noted.
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
 
 ## plan-checker trial (2026-11-30, #166)
 - A fresh Opus session played the agent (read-only list, one report file) on the #166 Run Telemetry plan:
-  docs/AI Outputs/Issue-166/166 - Plan Check (trial).md. 18 findings (1 blocker, 11 should-fix, 6 nits); the lead
+  docs/issue-files/issue-166/166-plan-check-trial.md. 18 findings (1 blocker, 11 should-fix, 6 nits); the lead
   verified the key ones against the code and all 18 held, 0 false. It caught two false claims in the plan and a
   blocker (leader swaps and dodges read from the wrong side).
 - Cost: $1.61, about 4 minutes, about 30 tool calls (cost file beside the report).

@@ -1,6 +1,6 @@
 # #155 step 155c: Panels (plan for Jess's OK, 2026-11-18, Quick)
 
-Parent plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md (155c row). No code here.
+Parent plan: docs/issue-files/issue-155/155-ui-library-v2-build-plan.md (155c row). No code here.
 Goal: the game's two panel looks and the item card live in the library, take props only, and show on the board in
 every state. Done when: the board's Panels page draws them all with no game scripts, and every screen that uses them
 looks and works as before. Test: smoke-ui-library (new Panels checks), smoke-ui, smoke-pause-menu and

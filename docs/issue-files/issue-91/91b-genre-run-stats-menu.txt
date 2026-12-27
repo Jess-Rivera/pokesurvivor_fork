@@ -1,6 +1,6 @@
 #91b: RUN STATS THE GENRE SHOWS, AND WHAT TRANSLATES (2026-11-12, Quick)  [Proposed, a menu to pick from]
 =====================================================================================================
-Companion to "91 - Run Info and Per Pokemon Run Stats.txt". Nothing here is approved yet.
+Companion to "91-run-info-and-per-pokemon-run-stats.txt". Nothing here is approved yet.
 
 WHAT THE GENRE ACTUALLY SHOWS  (sourced)
 -----------------------------------------------------------------------------------------------------

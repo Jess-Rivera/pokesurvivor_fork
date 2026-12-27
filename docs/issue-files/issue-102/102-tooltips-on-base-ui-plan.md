@@ -4,7 +4,7 @@ Issue: #102 (part of #126; its body holds the goal, done-condition and end-goal 
 decision 2026-12-01-102-tooltips-modelled-on-base-ui. Approved board: tools/library Tooltip page, Unified and Placement
 tabs (look, numbers and behaviour). Later: #158 (pin, nested, keyboard into a tooltip), #93 (move tooltip content),
 #209 (toasts), #210 (online screens' title tips, deferred), #211 (TYPE_NAME and RARITY_NAME to English). Checked:
-"102 - Tooltips on Base UI Plan Check.md" (neutral run, not ready: 2 blockers, 9 should-fix, 5 nits); every finding
+"102-tooltips-on-base-ui-plan-check.md" (neutral run, not ready: 2 blockers, 9 should-fix, 5 nits); every finding
 is folded in below (the last section maps them).
 
 ## What changes, in one picture

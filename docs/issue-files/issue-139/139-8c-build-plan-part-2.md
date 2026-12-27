@@ -13,7 +13,7 @@ Status: approved and built 2026-11-30; Jess to feel-test.
 - The 0.01% floor is only reachable with a share over 50%, so it has no mutant (rounding keeps today's items above 0).
 - Tests: friendship-harness F7; friendship-mutate 48/48 (16 new); smoke-evolve part 2 block (bag list, Items Bag
   rows, drag, refusal, Q5 Onix and Sinistea). check.js passes.
-Opening: 139 - 8c Friendship Slice Opening.md (this folder). Part 1: 139 - 8c Build Plan Part 1.md. Rules: decisions
+Opening: 139-8c-friendship-slice-opening.md (this folder). Part 1: 139-8c-build-plan-part-1.md. Rules: decisions
 2026-11-29-139-8c-friendship-fatigue-model (items, shares, prices) and 2026-11-29-139-8c-opening-rulings (D4, D7, R7).
 Test: F7 (each cuts its share of current fatigue, 20, 30, 50%, spends one, never reaches 0 from above 0).
 

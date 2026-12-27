@@ -1,7 +1,7 @@
 # 97 - Upgrade System Design (2026-11-23, grilled with Jess, rounds 1 to 4)
 
 The redesign of the permanent upgrades. Replaces the 13 placeholders in js/data/upgrades.js (review:
-97 - Upgrade System Review.md). Decision: 2026-11-23-97-upgrade-system-redesign. No code. Ships with the #128 new
+97-upgrade-system-review.md). Decision: 2026-11-23-97-upgrade-system-redesign. No code. Ships with the #128 new
 save, so old upgrade levels need no migration (2026-11-15-128-exp-candy-unparked-97-ships-with-new-save).
 
 ## The system

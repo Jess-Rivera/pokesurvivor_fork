@@ -1,6 +1,6 @@
 # #218 Build Plan: the run HUD corners layout
 
-Sources: decision 2026-12-04-126-run-hud-corners-layout, decision 2026-12-05-218-run-hud-slice-start, and `218 - Slice Start.md`. That file holds the rules R1 to R12 and the end-goal test. Branch: `feature/218-run-hud-layout`.
+Sources: decision 2026-12-04-126-run-hud-corners-layout, decision 2026-12-05-218-run-hud-slice-start, and `218-slice-start.md`. That file holds the rules R1 to R12 and the end-goal test. Branch: `feature/218-run-hud-layout`.
 
 ## Module map
 
@@ -54,7 +54,7 @@ flowchart TD
 
 ## Part 2: Smokes first
 
-The end-goal test in `218 - Slice Start.md` names each smoke. Jess MUST run each new or rewritten smoke once before Part 3. Each one MUST fail on the HUD of today.
+The end-goal test in `218-slice-start.md` names each smoke. Jess MUST run each new or rewritten smoke once before Part 3. Each one MUST fail on the HUD of today.
 
 | Smoke | Change | Reason |
 |---|---|---|

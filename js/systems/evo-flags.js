@@ -5,7 +5,7 @@
  * reads the flags and names a missing one with needText.
  * Rules: the slice opening's R2 (a move held at any moment), R3 (both on the team at any moment; the bench counts,
  * decision 2026-11-30-139-8c-part-4-rulings), decision 2026-11-29-139-8c-feat-lines (the feats). A quit keeps the
- * run's flags, as friendship does. Plan: docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 4.md.
+ * run's flags, as friendship does. Plan: docs/issue-files/issue-139/139-8c-build-plan-part-4.md.
  * Pure: game.js hands each frame in as plain data (the step's `frame`); nothing here reads the run or the UI.
  */
 G.EvoFlags = (() => {

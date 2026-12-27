@@ -1,6 +1,6 @@
 # #139 8c build plan, part 4: in-run evolution flags and the ready toast (built 2026-11-30)
 
-Opening: 139 - 8c Friendship Slice Opening.md (F12, F13, R1 to R5). Feats: decision 2026-11-29-139-8c-feat-lines.
+Opening: 139-8c-friendship-slice-opening.md (F12, F13, R1 to R5). Feats: decision 2026-11-29-139-8c-feat-lines.
 Rules it extends: G.Evolution (js/systems/evolution.js), the generated G.EvolutionData (tools/evolutions_data.js).
 Status: Q1 to Q5 answered 2026-11-30 (decision 2026-11-30-139-8c-part-4-rulings); Q6, Q7 answered and plan approved 2026-11-30: build.
 Part 4 is the last 8c part: F14 moved to #181 (decision 2026-11-30-139-8c-part-5-split).

@@ -7,7 +7,7 @@ disable-model-invocation: true
 <!-- Adapted from mattpocock/skills (upstream improve-codebase-architecture, the untouched original) on
 2026-12-01 for #28. Changes: the codebase-design vocabulary points at GLOSSARY.md "Design language" and
 docs/process/test-first.md instead of a second skill; the temp-dir HTML report (Tailwind and Mermaid by CDN) becomes Markdown
-with Mermaid in docs/AI Outputs/Issue-129/ (CLAUDE.md "Output format"); ADRs are docs/decisions/ files; the
+with Mermaid in docs/issue-files/issue-129/ (CLAUDE.md "Output format"); ADRs are docs/decisions/ files; the
 domain-modeling skill is replaced by direct GLOSSARY edits; exploration fans out to the read-only architecture-scout
 agent (Sonnet) by scope group; Design It Twice runs as one scout call with two designs, in prose; a grilled candidate
 ends as an issue, never as code. CLAUDE.md wins wherever this file differs. -->
@@ -47,7 +47,7 @@ live").
 - Rank: Strong, Worth exploring, Speculative. Pick a top recommendation.
 
 ## 4. Write the report
-`docs/AI Outputs/Issue-129/<Area> Architecture Review.md`. Markdown, Mermaid, tables fine, prose minimal, no code.
+`docs/issue-files/issue-129/<area>-architecture-review.md`. Markdown, Mermaid, tables fine, prose minimal, no code.
 - Header: area, date, scope groups and files, hot spots, what was left out.
 - One section per candidate: name, strength, files, problem, solution (no interface yet), benefits (locality,
   leverage, tests), before and after Mermaid graphs side by side in sequence, cost, overlapping issues, decision

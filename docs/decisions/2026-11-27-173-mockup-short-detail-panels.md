@@ -3,7 +3,7 @@ title: "#173 mockup rulings: short detail panels on both screens, owned Sell on 
 date: 2026-11-27
 issues: [173]
 area: ui
-canonical: "docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md"
+canonical: "docs/issue-files/issue-173/173-held-catch-compare-slice-opening.md"
 ---
 # 2026-11-27, #173 mockup rulings (Jess)
 
@@ -19,4 +19,4 @@ canonical: "docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md"
 - [Approved] The owned box scrolls past 16 copies. #173 stays one slice.
 - Replaces the 2026-11-27-173 line "hovering a copy in that box shows its stats, nature and ability" (no tooltip now).
 
-Canonical: docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md.
+Canonical: docs/issue-files/issue-173/173-held-catch-compare-slice-opening.md.

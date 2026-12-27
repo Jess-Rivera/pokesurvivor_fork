@@ -12,7 +12,7 @@ issue and decision files involved. If the input lacks the old value or wording, 
 guess.
 
 Where to search: the root Markdown files (STATE.md, TODO.md, GLOSSARY.md, BALANCE.md, docs/specs/progression/boss-rework.md, docs/process/onboarding.md,
-DECISIONS.md, the rest) and docs/ (specs, docs/decisions/, docs/AI Outputs/). Skip assets/, pokeapi-master/,
+DECISIONS.md, the rest) and docs/ (specs, docs/decisions/, docs/issue-files/). Skip assets/, pokeapi-master/,
 _delete_/, node_modules/, archives and history files (names with archive, history or a frozen date) and
 tools/move-data/. Grep for each identifier, the old value and key phrases of the old rule; Read only the
 matching ranges.

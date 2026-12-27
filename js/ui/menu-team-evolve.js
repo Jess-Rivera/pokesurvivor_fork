@@ -2,7 +2,7 @@
  * The detail panel's Evolve button and its tooltip, the ready mark on slot and box portraits, the branch popup, the
  * confirm and the evolve sequence. The rules are G.Evolution's; js/ui/menu-team.js makes one flow (create) and hands it
  * to the drawn pieces as `menu.evolve`.
- * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md parts C
+ * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/issue-files/issue-139/139-8b-evolve-build-plan.md parts C
  * to E. ShortPanel (the catch screen, keep-or-sell) has no Evolve.
  */
 G.MenuTeamEvolve = (() => {

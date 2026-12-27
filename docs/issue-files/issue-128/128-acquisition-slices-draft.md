@@ -1,7 +1,7 @@
 # 128 - Acquisition Slices Draft (2026-11-15)
 
 The child issues for #128, drafted for Jess to approve before filing. Source: decision
-2026-11-12-acquisition-no-gacha-catch-candy-legendaries and its spec, docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt
+2026-11-12-acquisition-no-gacha-catch-candy-legendaries and its spec, docs/issue-files/issue-128/acquisition-v2-spec.txt
 (section 12 "Build work this spawns"). Every slice still opens with its goal, done and end-goal test agreed with Jess.
 
 ## Order

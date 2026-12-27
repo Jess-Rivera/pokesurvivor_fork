@@ -1,9 +1,9 @@
 // Fills one smoke's verdicts in the #213 Check ledger.md (a slice tool, deleted at the close).
-// Usage from the repo root: node "docs/AI Outputs/Issue-213/fill-ledger.js" <verdicts.json>
+// Usage from the repo root: node "docs/issue-files/issue-213/fill-ledger.js" <verdicts.json>
 // verdicts.json: { "smoke": "smoke-x.js", "rows": { "1": ["keep", "area/test"], ... }, "note": "optional text" }
 // The progress row's status is counted from the verdicts.
 const fs = require('fs');
-const ledgerPath = require('path').join(__dirname, 'Check ledger.md');
+const ledgerPath = require('path').join(__dirname, 'check-ledger.md');
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 let text = fs.readFileSync(ledgerPath, 'utf8');
 const start = text.indexOf('## ' + spec.smoke + '\n');

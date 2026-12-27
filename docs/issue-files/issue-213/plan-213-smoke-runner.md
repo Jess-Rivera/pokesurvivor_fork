@@ -119,7 +119,7 @@ still behaves (decided with numbers, reported to Jess).
 
 ## Step 3. The check ledger
 
-`docs/AI Outputs/Issue-213/Check ledger.md`: one table per old smoke, every check line from the current file (about
+`docs/issue-files/issue-213/check-ledger.md`: one table per old smoke, every check line from the current file (about
 1,000 across 18 smokes), and for each: verdict (keep, rewrite, delete, folded into the runner), the new test name, and
 for every delete the one-line reason against the four rules. Also a section for the 74 harnesses and the check.js
 checks. This is the list Jess reviews at the close. Each area migration (step 4) starts by filling its table, then

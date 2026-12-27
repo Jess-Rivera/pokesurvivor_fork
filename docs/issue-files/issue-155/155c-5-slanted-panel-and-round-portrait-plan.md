@@ -56,7 +56,7 @@ flowchart LR
 | F. Loading | dev.html, tools/ui-library.html | portrait.css and portrait.js after the panel files |
 | G. Board | tools/library.html | Panels gains panel.slanted; a new Primitives, Portraits page; a new Composites, Pause group: `pause.pokemonDetail`, `pause.runInfo`, `pause.inventory`, each marked "later" |
 | H. smoke-ui-library | tools/smoke-ui-library.js | New checks (Tests below); the mockup-entries list gains Portraits and the Pause group; the raw-colour check covers portrait.css |
-| I. Docs | UI Component Inventory.md, the 155 build plan, the slice opening (the Pause group) | Names and as-built notes |
+| I. Docs | ui-component-inventory.md, the 155 build plan, the slice opening (the Pause group) | Names and as-built notes |
 
 ## Stories
 

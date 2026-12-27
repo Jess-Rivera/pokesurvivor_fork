@@ -1,8 +1,8 @@
 # 126b (#206): Main Menu rows and region picker on Preact and MenuCursor (plan)
 
 Issue: #206 (part of #126). Rulings: decision 2026-12-01-206-main-menu-keys-match-the-other-menus,
-decision 2026-12-01-spanish-goes-as-we-touch-it. Visual changes wait for #127. Checked: "126b - Main Menu Preact Plan
-Check.md" (neutral run); its findings are folded in below; Jess answered its three open points (2026-12-01).
+decision 2026-12-01-spanish-goes-as-we-touch-it. Visual changes wait for #127. Checked:
+"126b-main-menu-preact-plan-check.md" (neutral run); its findings are folded in below; Jess answered its three open points (2026-12-01).
 
 ## What changes, in one picture
 

@@ -3,7 +3,7 @@ title: "#135: the rescue event's first-build rulings (Jess)"
 date: 2026-11-15
 issues: [135]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 2 and js/systems/rescue.js (K)."
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt section 2 and js/systems/rescue.js (K)."
 ---
 # 2026-11-15, #135: the rescue event's first-build rulings (Jess)
 
@@ -16,4 +16,4 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 2 and js
 - The arrow is the shop and gym arrow format in green (HUD-STYLE "Wayfinding arrows", Rescue row, a first pick by eye, [Proposed]).
 - All regions runs pool every gen's Stage 1s (the spec names only the single-region rule). Accelgor is not Stage 1.
 
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 2 and js/systems/rescue.js (K).
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt section 2 and js/systems/rescue.js (K).

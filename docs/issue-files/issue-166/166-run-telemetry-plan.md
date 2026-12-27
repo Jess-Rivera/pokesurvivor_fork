@@ -1,6 +1,6 @@
 # #166 Run Telemetry: build plan
 
-Status: revision 2 (2026-11-30), after the plan-checker trial (166 - Plan Check (trial).md, 18 findings, all
+Status: revision 2 (2026-11-30), after the plan-checker trial (166-plan-check-trial.md, 18 findings, all
 verified) and Jess's rulings on it. Waiting on Jess's OK to build. Slice opening (goal, done, end-goal test): the
 #166 issue body. Branch: feature/166-run-telemetry. Builds on #124 (js/core/debug-run-trace.js).
 

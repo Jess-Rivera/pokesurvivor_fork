@@ -625,7 +625,7 @@ Methods that keep the rules true at each step (Idea):
 | C: Abstract grid | Rooms sit on a hidden grid for generation only. Links join only grid neighbors. | Always planar, and the minimap layout is free. The shapes look like a grid. |
 | D: Patch the chain generator | A bypass from path room i to path room j has a length of j minus i plus 1 or more. Rejoins stay in a window. | The smallest change. Planarity is not sure. |
 
-Jess dropped method B (graph grammar) on 2026-12-19. The record is in `130 - Scrapped Ideas.md`.
+Jess dropped method B (graph grammar) on 2026-12-19. The record is in `130-scrapped-ideas.md`.
 
 ## Open
 

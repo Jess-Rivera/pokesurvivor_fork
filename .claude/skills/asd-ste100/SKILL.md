@@ -14,7 +14,7 @@ STE removes two causes of misreading: words with more than one meaning, and sent
 
 | Text | Mode |
 |---|---|
-| Plans, specs, audits and reviews in `docs/AI Outputs/` | Strict |
+| Plans, specs, audits and reviews in `docs/issue-files/` | Strict |
 | Procedure steps and command lists for Jess | Strict |
 | `docs/decisions/` files | Strict |
 | Issue drafts and comment drafts | Strict |

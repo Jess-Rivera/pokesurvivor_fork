@@ -3,9 +3,9 @@
 Status: agreed 2026-11-29. D1 to D8 and R1 to R7 ruled by Jess (decision 2026-11-29-139-8c-opening-rulings), feat
 lines grilled (decision 2026-11-29-139-8c-feat-lines). F14 moved to #181 (decision 2026-11-30-139-8c-part-5-split). Goal, done and test (F1 to F14) agreed. Next: the build plan.
 Rules it builds on: decision 2026-11-29-139-8c-friendship-fatigue-model (the formula, fatigue, items, bars), spec
-section 6 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt), decision 2026-11-21-139-candy-opening-rulings D8
+section 6 (docs/issue-files/issue-128/acquisition-v2-spec.txt), decision 2026-11-21-139-candy-opening-rulings D8
 (friendship lines take no candy), decision 2026-11-29-139-8b-evolve-rulings (the Evolve button, tooltip, ready mark).
-Grilling record: 139 - Friendship Formula.md (this folder).
+Grilling record: 139-friendship-formula.md (this folder).
 
 ## Where 8c sits
 

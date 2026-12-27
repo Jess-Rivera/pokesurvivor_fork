@@ -1,6 +1,6 @@
 # 130: Room cards (talk 6)
 
-Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has five parts: the card stage, the board, the room cards, the modifier tags and the ECS direction. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130 - Game Direction and Maps.md`.
+Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has five parts: the card stage, the board, the room cards, the modifier tags and the ECS direction. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130-game-direction-and-maps.md`.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -35,7 +35,7 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 
 | Term | Meaning |
 |---|---|
-| Door | Jess's word for an Exit (the Terms table of `130 - Game Direction and Maps.md`: the point where one room meets another). A grid room has up to 4 doors. |
+| Door | Jess's word for an Exit (the Terms table of `130-game-direction-and-maps.md`: the point where one room meets another). A grid room has up to 4 doors. |
 | Card stage | The phase between two rooms, when the two sides play cards. Cards play only in a card stage. |
 | Room card | A card that its owner puts on a door. The card sets the room behind that door. |
 | Action card | A card that has an effect when its owner plays it. It does not go on a door. |

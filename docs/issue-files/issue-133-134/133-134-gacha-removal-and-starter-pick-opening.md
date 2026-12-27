@@ -1,6 +1,6 @@
 # 133 and 134 - Gacha Removal and Starter Pick, Slice Openings (2026-11-15)
 
-Rules: acquisition spec sections 8 and 9 (docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt). No code.
+Rules: acquisition spec sections 8 and 9 (docs/issue-files/issue-128/acquisition-v2-spec.txt). No code.
 
 ## Finding first: #134 is already built
 

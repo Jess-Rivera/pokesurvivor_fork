@@ -13,7 +13,7 @@ A record of the map ideas that Jess dropped. Each section gives the date, the re
 - The Kiberon editor and the Kiberon graph-grammar repo leave the project. Jess MAY keep a copy of the repo on his machine as a reference. The current docs, the code and `tools/` MUST NOT cite the repo.
 - Decision 2026-12-19-130-drop-graph-grammar records the drop. It supersedes two lines of decision 2026-12-11-130-room-graph-grammar: the grammar line and the Kiberon line.
 - The other rulings of 2026-12-11 stay. N counts Start and Gym. A crossing is only a mark on the minimap. Each map has the switch "Must have 0 crossings".
-- The G rules (G1 to G14 in `130 - Game Direction and Maps.md`) stay, because they describe the map and not the method.
+- The G rules (G1 to G14 in `130-game-direction-and-maps.md`) stay, because they describe the map and not the method.
 
 ### Method B (talk 3)
 

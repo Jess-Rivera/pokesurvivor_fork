@@ -14,7 +14,7 @@ CLAUDE.md, CONTEXT.md, docs/process/agent-rules-reference.md, .claude/hooks and 
   wrap-up pointed rulings at DECISIONS.md "after the split slice".
 - D2: closed, no change (Jess). The plan is talked through in chat until agreed, then written once as the file.
 - D4: closed, no change (Jess). DECISIONS.md and BALANCE.md stay as they are.
-- E1: output-format memory now points at docs/AI Outputs.
+- E1: output-format memory now points at docs/issue-files.
 
 ## How rules reach each tool
 
@@ -55,10 +55,10 @@ flowchart LR
 | C2 | Med | Hooks, decision front matter | New docs/decisions files need front matter (title, date, issues, area, canonical); check.js fails without it. No Quick skill knows. | Add to end-of-session and any decision write. |
 | C3 | Low | Hooks, heavy reads | Quick's "never whole" list covers DEVLOG, BALANCE, DECISIONS only. Hook list adds the archives, move_rework_holding, sprites-meta, pokedex, pokesprite-index, moves-generated, learnsets, app.min.js. | Covered by reading CLAUDE.md "Efficient repository exploration" plus C1. |
 | D1 | Med | Repo, .claude/hooks/rules.js | The lang-en rule still says "do not translate in place", so Claude Code at home gets the pre-2026-12-01 rule injected. | Update the rule text to match CLAUDE.md. |
-| D2 | Low | Repo, CLAUDE.md | "Edit boundary" says prose plan in chat; "Output format" says a real plan is a Mermaid .md in docs/AI Outputs. | Jess picks one wording. |
+| D2 | Low | Repo, CLAUDE.md | "Edit boundary" says prose plan in chat; "Output format" says a real plan is a Mermaid .md in docs/issue-files. | Jess picks one wording. |
 | D3 | Low | Repo, AGENT-RULES-REFERENCE | "Commit a copy of the design reference under docs/ if needed": already at docs/reference/survivor-like-design-reference.md. | Drop the clause. |
 | D4 | Low | Repo, doc size | DEVLOG 42.3 KB, DECISIONS.md 63.9 KB, BALANCE 64.5 KB, all past the ~40 KB archive line. STATE flags DEVLOG only. | Rotate at next session end. |
-| E1 | Low | Quick memory | Output-format memory points at docs/ASCII Concept Maps/ (folder gone); CLAUDE.md says docs/AI Outputs/Issue-N/. | Edit the memory. |
+| E1 | Low | Quick memory | Output-format memory points at docs/ASCII Concept Maps/ (folder gone); CLAUDE.md says docs/issue-files/issue-N/. | Edit the memory. |
 
 ## Already in line
 
@@ -70,4 +70,4 @@ coding-principles / structural-review / review-feedback / writing-check wrappers
 
 1. A2: slim the agent instructions to Quick-only deltas, or keep the restatement and just patch A1, A3 to A7?
 2. B1: retire board-sync, or repurpose it as a Next-list check?
-3. D2: plans in chat or as a docs/AI Outputs file?
+3. D2: plans in chat or as a docs/issue-files file?

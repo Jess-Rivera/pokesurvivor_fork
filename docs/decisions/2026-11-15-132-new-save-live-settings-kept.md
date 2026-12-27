@@ -3,7 +3,7 @@ title: "#132: the new save goes live with S1; settings are kept; no new harness 
 date: 2026-11-15
 issues: [132]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 9."
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt section 9."
 ---
 # 2026-11-15, #132: the new save goes live with S1; settings are kept; no new harness (Jess)
 
@@ -13,4 +13,4 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 9."
 - Settings (ps.settings: volume, language, layout) are a separate key and are kept. Accounts and the session are untouched.
 - No new test file: pokebox-copies-harness.js section 7 already covers the reset and now seeds a v3 save with a Pokebox.
 
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 9.
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt section 9.

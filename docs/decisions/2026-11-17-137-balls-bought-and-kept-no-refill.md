@@ -3,7 +3,7 @@ title: "#137 balls and belts are bought in the Shop and kept between runs; no fr
 date: 2026-11-17
 issues: [137]
 area: items
-canonical: "js/systems/catch.js header (belt, shop) and js/data/balls.js (prices). Plan: docs/AI Outputs/Issue-137/137 - Shop Balls Plan.md."
+canonical: "js/systems/catch.js header (belt, shop) and js/data/balls.js (prices). Plan: docs/issue-files/issue-137/137-shop-balls-plan.md."
 ---
 # 2026-11-17: #137 balls and belts are bought in the Shop and kept between runs; no free refill (Jess)
 
@@ -15,4 +15,4 @@ canonical: "js/systems/catch.js header (belt, shop) and js/data/balls.js (prices
   unlock or a belt asks first; a shift-click skips the question. No order between the Great and Ultra unlocks.
 - The other 14 balls stay "Coming soon.". It all lives on the Shop's Pokeballs tab.
 
-Canonical: js/systems/catch.js header (belt, shop) and js/data/balls.js (prices). Plan: docs/AI Outputs/Issue-137/137 - Shop Balls Plan.md.
+Canonical: js/systems/catch.js header (belt, shop) and js/data/balls.js (prices). Plan: docs/issue-files/issue-137/137-shop-balls-plan.md.

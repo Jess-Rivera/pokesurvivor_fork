@@ -3,7 +3,7 @@
 Issue: #233 (covers #227). Branch: `feature/233-pause-menu-library`. Done-condition: #233 D1 to D14.
 Layout source: board page `mockups/pause`, decision 2026-12-06-233-pause-menu-mockup-rulings.
 End-goal tests (written, red today): `tools/smokes/pause/opening-steps.js`, `tools/smokes/pause-inventory/store-tooltips.js`.
-Plan check: `233 - Pause Menu Build Plan Check.md` (revision 2 answers each finding, see section 8).
+Plan check: `233-pause-menu-build-plan-check.md` (revision 2 answers each finding, see section 8).
 
 ## 1. Module map after the build
 

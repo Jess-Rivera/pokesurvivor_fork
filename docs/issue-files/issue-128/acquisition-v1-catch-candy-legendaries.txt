@@ -1,6 +1,6 @@
 ACQUISITION v1: CATCH, CANDY, LEGENDARIES (2026-11-12, design only, no code)
 ============================================================================
-HISTORY (2026-11-13): superseded by "Acquisition v2 - Spec.txt", which holds the final rules only.
+HISTORY (2026-11-13): superseded by "acquisition-v2-spec.txt", which holds the final rules only.
 This file keeps the 35 rounds of reasoning; several rulings below were overturned later in it.
 
 Direction (Jess, 2026-11-12): remove the gacha. A gacha pull can hand out an end-game mon

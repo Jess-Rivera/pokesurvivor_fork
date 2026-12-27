@@ -3,7 +3,7 @@ title: "#233 the build plan rulings: the stat hex, the EXP ring, Run Review, Q a
 date: 2026-12-06
 issues: [233, 227, 236]
 area: ui
-canonical: "docs/AI Outputs/Issue-233/233 - Pause Menu Build Plan.md, section 9, and the #233 issue body (D1 to D14)"
+canonical: "docs/issue-files/issue-233/233-pause-menu-build-plan.md, section 9, and the #233 issue body (D1 to D14)"
 ---
 # 2026-12-06: #233 build plan rulings (Jess)
 
@@ -19,4 +19,4 @@ canonical: "docs/AI Outputs/Issue-233/233 - Pause Menu Build Plan.md, section 9,
 
 - Why: Jess answered the open points of the build plan.
 
-Canonical: `docs/AI Outputs/Issue-233/233 - Pause Menu Build Plan.md`, section 9, and the #233 issue body (D1 to D14).
+Canonical: `docs/issue-files/issue-233/233-pause-menu-build-plan.md`, section 9, and the #233 issue body (D1 to D14).

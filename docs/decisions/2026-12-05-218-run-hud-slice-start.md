@@ -18,7 +18,7 @@ canonical: "this file and 2026-12-04-126-run-hud-corners-layout until #218 close
 - Each pocket of 2026-11-20-155-team-items-and-berries-stacked-pixel-pockets-lower-right holds its bought wells in one
   row, icons only. The live trackers wait for the pause menu rework, so no screen shows them until it lands.
 - The checks run at 1920 x 1080 only.
-- This file answers the two `[Open]` items of 2026-12-04-126-run-hud-corners-layout. docs/AI Outputs/Issue-218/218 -
-  Slice Start.md holds the rulings and the end-goal test.
+- This file answers the two `[Open]` items of 2026-12-04-126-run-hud-corners-layout.
+  docs/issue-files/issue-218/218-slice-start.md holds the rulings and the end-goal test.
 
 Canonical: this file and 2026-12-04-126-run-hud-corners-layout until #218 closes, then tools/library.html.

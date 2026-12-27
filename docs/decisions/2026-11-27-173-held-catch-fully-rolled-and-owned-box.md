@@ -3,7 +3,7 @@ title: "#173 a held catch is a fully rolled copy; the keep-or-sell list shows th
 date: 2026-11-27
 issues: [173]
 area: ui
-canonical: "docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md"
+canonical: "docs/issue-files/issue-173/173-held-catch-compare-slice-opening.md"
 ---
 # 2026-11-27, #173 held catch compare (Jess)
 
@@ -22,4 +22,4 @@ canonical: "docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md"
   catch shows its own rolls and what the tooltips hold are decided on that sketch.
 - Replaces the 2026-11-26-146 line "a held catch's own stars roll only when placed".
 
-Canonical: docs/AI Outputs/Issue-173/173 - Held Catch Compare Slice Opening.md.
+Canonical: docs/issue-files/issue-173/173-held-catch-compare-slice-opening.md.

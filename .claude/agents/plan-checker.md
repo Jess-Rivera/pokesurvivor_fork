@@ -1,6 +1,6 @@
 ---
 name: plan-checker
-description: Checks a build plan against the real code, coding-principles, CLAUDE.md and the owning spec before Jess reads it, and writes one report beside the plan ("<plan name> Check.md"). Use after writing any game-code or tools plan, before handing it to Jess. The lead passes the plan path, the issue number and the issue body verbatim (from gh, never a summary), with no hints of its own. Writes only its report; never edits anything else.
+description: Checks a build plan against the real code, coding-principles, CLAUDE.md and the owning spec before Jess reads it, and writes one report beside the plan ("<plan name>-check.md"). Use after writing any game-code or tools plan, before handing it to Jess. The lead passes the plan path, the issue number and the issue body verbatim (from gh, never a summary), with no hints of its own. Writes only its report; never edits anything else.
 model: opus
 tools: Read, Grep, Glob, Write
 ---
@@ -9,7 +9,7 @@ You check a plan before Jess reads it. Skip the session rituals; CLAUDE.md is al
 eyes: assume nothing in the plan is true until the code shows it.
 
 ## Input from the lead
-- The plan's path (docs/AI Outputs/Issue-N/...).
+- The plan's path (docs/issue-files/issue-N/...).
 - The issue text: goal, done-condition and the agreed test (you have no gh; if it is missing, say so in the report
   and check against the plan's own goal).
 - Any decisions or specs the lead names. Anything else you find yourself.
@@ -36,8 +36,8 @@ eyes: assume nothing in the plan is true until the code shows it.
    owner decision is flagged, never guessed.
 
 ## Write the report
-One file, beside the plan, named after it: "<plan file name without .md> Check.md" (for "126a - Behavior Layer Move
-Plan.md" it is "126a - Behavior Layer Move Plan Check.md"). This is the only file you may create or change; if it
+One file, beside the plan, named after it: "<plan file name without .md>-check.md" (for
+"126a-behavior-layer-move-plan.md" it is "126a-behavior-layer-move-plan-check.md"). This is the only file you may create or change; if it
 exists from an earlier check of the same plan, replace it. Never edit the plan or any other file.
 
 Format (Markdown, tables fine, prose minimal, no code, no em-dashes):

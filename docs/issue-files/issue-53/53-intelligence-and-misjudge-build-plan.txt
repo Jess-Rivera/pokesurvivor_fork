@@ -1,7 +1,7 @@
 53 - INTELLIGENCE AND MISJUDGE BUILD PLAN  (Quick, 2026-11-13, branch feature/gym-leader-ai)
 Issue #53 (#49 slice 4). Decision: 2026-11-13-53-leader-intelligence-one-score-with-overrides.
 Spec: docs/LEADER-AI.md "The Decider (#49)" (MISJUDGMENT, INTELLIGENCE AND STYLE) and "Authoring a leader".
-Curves: docs/AI Outputs/Issue-53/53 - How Intelligence Drives the Four Settings.txt.
+Curves: docs/issue-files/issue-53/53-how-intelligence-drives-the-four-settings.txt.
 Status: BUILT and CLOSED 2026-11-13 (Quick), with the plan check's A1 to A3, T1 and T2 (map "53 - Plan Check").
 check.js: only the two #30 harnesses red. Jess's feel test passed.
 

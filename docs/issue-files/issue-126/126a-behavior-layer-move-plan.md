@@ -1,8 +1,8 @@
 # 126a: move Input, MenuCursor and Dialog into js/ui/lib/behavior (plan, no behavior change)
 
-Issue #186 (part of #126). Decision 2026-11-30-126-ui-behaviour-layer. Assessment: 126 - UI Behavior Layer Assessment.md.
+Issue #186 (part of #126). Decision 2026-11-30-126-ui-behaviour-layer. Assessment: 126-ui-behavior-layer-assessment.md.
 The issue's goal, done-condition and test are agreed; this plan says how. Revised 2026-11-30 after the plan check
-(126a - Behavior Layer Move Plan Check.md): every finding verified and taken.
+(126a-behavior-layer-move-plan-check.md): every finding verified and taken.
 
 ## Shape after the move
 

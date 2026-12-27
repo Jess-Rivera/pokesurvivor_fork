@@ -1,7 +1,7 @@
 # #137 Shop balls: restock, Great and Ultra unlocks, belt size (plan)
 
 Branch feature/128-acquisition. Child of #128 (slice S6). Rulings B1 to B8 agreed by Jess 2026-11-17.
-Spec: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt sections 4 and 10.
+Spec: docs/issue-files/issue-128/acquisition-v2-spec.txt sections 4 and 10.
 
 ## Opening (agreed)
 

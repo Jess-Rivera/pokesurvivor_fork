@@ -55,7 +55,7 @@ flowchart LR
 | F. Loading | dev.html, tools/ui-library.html | bar.css with the library links, bar.js after square.js |
 | G. Board | tools/library.html | Loads bar.js and the story; the Bars entry shows the page |
 | H. smoke-ui-library | tools/smoke-ui-library.js | Bars checks (Tests below); the raw-colour check covers bar.css |
-| I. Docs | UI Component Inventory.md, the 155 build plan | The two pieces' names and an as-built note |
+| I. Docs | ui-component-inventory.md, the 155 build plan | The two pieces' names and an as-built note |
 
 ## Stories
 

@@ -1,7 +1,7 @@
 # #109 The leader reads its whole kit: plan
 
 Not approved. Jess, 2026-11-14, after round 1: "for the calculations they're running, they need to understand their whole
-kit, all upgrades and items and everything." Evidence: "109 - Round 1 Trace Findings.md". Branch:
+kit, all upgrades and items and everything." Evidence: "109-round-1-trace-findings.md". Branch:
 balance/109-template-check. Spec: docs/LEADER-AI.md BELIEF ("its own exact state") and COST. Round 1 numbers stay as
 they are; this is the missing dial the template check was meant to catch.
 

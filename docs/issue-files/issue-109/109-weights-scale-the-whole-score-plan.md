@@ -1,7 +1,7 @@
 # #109: goal weights scale the whole score (plan)
 
 Prose plan, no code. Opens the scale fix ruled in chat 2026-11-15 (option 1 of STATE.md START HERE).
-Evidence: "109 - Round 1 Trace Findings.md", top section.
+Evidence: "109-round-1-trace-findings.md", top section.
 
 ## Slice opening
 

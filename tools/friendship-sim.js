@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const OUT_PAGE = path.join(__dirname, '..', 'docs', 'AI Outputs', 'Issue-139', '139 - Friendship Charts.html');
+const OUT_PAGE = path.join(__dirname, '..', 'docs', 'issue-files', 'issue-139', '139-friendship-charts.html');
 
 const MODEL = {
   gainPerFieldMinute: 0.75, // R (round 2: 120 field minutes for the common 90 points)

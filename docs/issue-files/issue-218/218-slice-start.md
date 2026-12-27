@@ -88,7 +88,7 @@ Answers 13 and 14 close the two `[Open]` items of decision 2026-11-19-155-player
 | R21 | Each chip in the panel is `StatusChip`. The chip styles take their colours from tokens at the Fold Map landings. | [Approved] |
 | R22 | The ten `hud/player` smokes read the layout tables of the panel. The `PANEL` numbers in `tools/smokes/lib/hud.js` go. | [Approved] |
 | R23 | The family badge square keeps #2b3454 as a named constant, because no Unified colour exists for it yet. | [Approved] |
-| R24 | The order stays: board copy, then smokes, then code. The plan goes in `218 - Build Plan Part 2.md`. | [Approved] |
+| R24 | The order stays: board copy, then smokes, then code. The plan goes in `218-build-plan-part-2.md`. | [Approved] |
 
 ### Done when (added)
 7. The bottom panel at 1920 x 1080 MUST match the Unified tab of `run.hud.playerActive.area`.

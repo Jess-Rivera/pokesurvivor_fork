@@ -1,7 +1,7 @@
 ACQUISITION v2: SPEC (final rules only, 2026-11-13)
 =====================================================
 Canonical spec for how a Pokemon is obtained, and how it evolves past Stage 1.
-History and the reasoning behind each rule: "Acquisition v1 - Catch, Candy, Legendaries.txt" (rounds 1 to 35).
+History and the reasoning behind each rule: "acquisition-v1-catch-candy-legendaries.txt" (rounds 1 to 35).
 Decision: docs/decisions/2026-11-12-acquisition-no-gacha-catch-candy-legendaries.md
 Tags: every rule is [Approved], not built (code differs, see TODO), unless marked [Open] or [Parked].
 Data facts are from pokedex.js, enemy-classes.js, sprites-meta.js and the pokeapi csvs, read 2026-11-12/13.

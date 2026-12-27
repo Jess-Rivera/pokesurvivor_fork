@@ -95,10 +95,10 @@ The two read apart through position: Brock owns a spot, Misty owns the tempo.
 |---|---|---|
 | T1 | Misty is a fast aggressor (G1), not a kiter | AGREED (Jess, 2026-11-14) |
 | T2 | Brock keeps his ranged wall (G2) | AGREED (Jess, 2026-11-14) |
-| T3 | Brock's half-HP push stays, but ends back at holding (G3) | AGREED; built by letting his half-HP trigger set goal weights (Jess, D2 b), plan in "109 - Trigger Goal Weights Plan.md" |
+| T3 | Brock's half-HP push stays, but ends back at holding (G3) | AGREED; built by letting his half-HP trigger set goal weights (Jess, D2 b), plan in "109-trigger-goal-weights-plan.md" |
 | T4 | The two tables above are #109's done-condition, judged by your feel test at loop 1 | AGREED (Jess, 2026-11-14) |
 
-Recorded: decision 2026-11-14-109-brock-and-misty-target-feel. Tune plan: "109 - Template Check Slice Opening.md".
+Recorded: decision 2026-11-14-109-brock-and-misty-target-feel. Tune plan: "109-template-check-slice-opening.md".
 
 ## Later: the per-loop levers for #122 (recorded, not #109's job)
 

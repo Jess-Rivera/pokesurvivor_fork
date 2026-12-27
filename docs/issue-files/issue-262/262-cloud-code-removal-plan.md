@@ -1,6 +1,6 @@
 # 262: Cloud code removal plan
 
-Status: approved by Jess, 2026-12-27. Rules: `docs/AI Outputs/Repo-Structure/folder-structure.md`, "Jess" and "Open" item 5.
+Status: approved by Jess, 2026-12-27. Rules: `docs/issue-files/issue-262/folder-structure.md`, "Jess" and "Open" item 5.
 
 ## Goal
 

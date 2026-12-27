@@ -46,7 +46,7 @@ flowchart LR
 | E. Old style | css/style.css (.box.ask, .ask-msg, .ask-note, 3380 to 3390) | Removed; #scr-ask's layer rule stays |
 | F. Loading | dev.html, tools/ui-library.html, tools/library.html | modal.css with the library links, modal.js after bar.js; the board loads the story; the Modal entry shows the page |
 | G. Changelog | js/data/changelog.js, today's chg list | "Confirm windows now use the game's pixel-art look. Arrow keys pick the button, Enter or Space presses it, Esc cancels." |
-| H. Docs | UI Component Inventory.md, the 155 build plan | modal.dialog's row and an as-built note |
+| H. Docs | ui-component-inventory.md, the 155 build plan | modal.dialog's row and an as-built note |
 
 ## Stories
 

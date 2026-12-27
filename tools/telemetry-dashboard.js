@@ -1,5 +1,5 @@
 // tools/telemetry-dashboard.js: builds the run telemetry dashboard from saved run traces (#166, dev only).
-// Plan: docs/AI Outputs/Issue-166/166 - Run Telemetry Plan.md; the trace shape: js/core/debug-run-trace.js.
+// Plan: docs/issue-files/issue-166/166-run-telemetry-plan.md; the trace shape: js/core/debug-run-trace.js.
 //
 //   node tools/telemetry-dashboard.js [folder]
 //

@@ -85,7 +85,7 @@
 </style>
 <div class="callout">Run from Git Bash, any folder (each command names the repo). D and E only after you push the commit that holds 39a.</div>
 <div class="card"><h2>A. Replace the title and body of #39</h2><p class="step">Done-condition 4 now reads "the two read as distinct"; the attack-time half moves to B.</p><div class="copybox"><button class="copy" data-target="cmdA">Copy</button><pre id="cmdA">gh issue edit 39 --repo Jess-Rivera/pokesurvivor_fork --title &quot;Leader AI slice 5b (39a): Brock and Misty personalities on the Decider&quot; --body-file - &lt;&lt;&#x27;EOF&#x27;
-Spec: docs/LEADER-AI.md (&quot;Authoring a leader&quot;, Build order 5b). Opening: docs/AI Outputs/Issue-39/39 - Slice Opening.html, decision 2026-11-14-39-opening-split-and-profile-test.
+Spec: docs/LEADER-AI.md (&quot;Authoring a leader&quot;, Build order 5b). Opening: docs/issue-files/issue-39/39-slice-opening.html, decision 2026-11-14-39-opening-split-and-profile-test.
 
 **Goal:** Brock and Misty each get an authored personality on the Decider. Brock is a wall (patient, mid range, buffs early, rarely swaps, a little slow to react). Misty is tempo (kites at Water Pulse range, pushes when ahead, swaps for matchups, reads you fast). Built from goal weights, tag multipliers, `range`, `swapWill`, `risk`, `stubbornness` and an intelligence base plus growth. Signature actions and per-action overrides are not built (decision 2026-11-14-39-closes-on-feel-test-no-39b).
 
@@ -103,7 +103,7 @@ Picks up from #39 (decision 2026-11-14-39-closes-on-feel-test-no-39b). Jess&#x27
 - Brock closes the distance too much for a wall.
 - Misty spends too long moving and not enough fighting (the half of #39&#x27;s done-condition 4 that is not met yet).
 
-Starting notes, not approved: docs/AI Outputs/Issue-39/39a - Feel Test Retune Plan.html (Brock: range 250, approach x1.5, dash x2; Misty: Kite weight 1.2, retreat x1, risk 1.0). Read the overlay&#x27;s goal and step in play before changing a number.
+Starting notes, not approved: docs/issue-files/issue-39/39a-feel-test-retune-plan.html (Brock: range 250, approach x1.5, dash x2; Misty: Kite weight 1.2, retreat x1, risk 1.0). Read the overlay&#x27;s goal and step in play before changing a number.
 
 **Done when:** Jess&#x27;s feel test says Brock holds his spot and throws from range, and Misty stands and trades more than she runs. BALANCE.md &quot;Leader AI&quot; holds the final numbers, and leader-ai-harness 16f-a, 16f-b and 16f-c have their expected values re-worked by hand for them.
 EOF</pre></div></div>

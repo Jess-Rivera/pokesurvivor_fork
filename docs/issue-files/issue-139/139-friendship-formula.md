@@ -2,7 +2,7 @@
 
 Canonical: decision 2026-11-29-139-8c-friendship-fatigue-model and Acquisition v2 spec section 6. This file is the
 grilling record.
-Simulation and charts: `node tools/friendship-sim.js` writes `139 - Friendship Charts.html` (this folder) and prints
+Simulation and charts: `node tools/friendship-sim.js` writes `139-friendship-charts.html` (this folder) and prints
 the tables below. Change MODEL at the top of the script to try other numbers.
 
 ## Answers (Jess, 2026-11-29)

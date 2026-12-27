@@ -1,6 +1,6 @@
 # 173 - Held Catch Compare Plan (2026-11-27, BUILT, awaiting feel test)
 
-Opening (goal, done, test): `173 - Held Catch Compare Slice Opening.md`, agreed by Jess 2026-11-27. Rulings: decisions
+Opening (goal, done, test): `173-held-catch-compare-slice-opening.md`, agreed by Jess 2026-11-27. Rulings: decisions
 2026-11-27-173-held-catch-fully-rolled-and-owned-box and 2026-11-27-173-mockup-short-detail-panels. Mockups: this folder.
 No code here. Decisions answered at the end.
 

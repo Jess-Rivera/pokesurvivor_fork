@@ -1,6 +1,6 @@
 # #218 Build Plan Part 2: the bottom panel and the enemy bar
 
-Sources: decision 2026-12-05-218-bottom-panel-joins-the-slice, the five #155 decisions it names, and `218 - Slice Start.md` "Part 2". Board: `run.hud.playerActive.area`, Unified tab (`tools/library/hud-area-draft.js`). Branch: `feature/218-run-hud-layout`.
+Sources: decision 2026-12-05-218-bottom-panel-joins-the-slice, the five #155 decisions it names, and `218-slice-start.md` "Part 2". Board: `run.hud.playerActive.area`, Unified tab (`tools/library/hud-area-draft.js`). Branch: `feature/218-run-hud-layout`.
 
 ## Module map
 
@@ -48,12 +48,12 @@ flowchart TD
 
 ## Part 8: Board copy (tools, direct edit)
 
-- The facts on the area tab MUST state answers 13 and 14 of `218 - Slice Start.md`.
+- The facts on the area tab MUST state answers 13 and 14 of `218-slice-start.md`.
 - The tab sample keeps Pikachu. The portrait story already shows the split rim.
 
 ## Part 9: Smokes first
 
-The end-goal test in `218 - Slice Start.md` "Part 2" names each smoke. Jess MUST run them once before Part 10. Each rewrite MUST fail on the HUD of today.
+The end-goal test in `218-slice-start.md` "Part 2" names each smoke. Jess MUST run them once before Part 10. Each rewrite MUST fail on the HUD of today.
 
 | Smoke | Change | Reason |
 |---|---|---|

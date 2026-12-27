@@ -2,7 +2,7 @@
 
 **Verdict: not ready** (1 blocker, 4 should-fix, 5 nits). Revision 3 closes most of the first check: the settings blocker, the default times, the stack-only limit, the English-only root, the Escape phase and the docs list all hold against the code. One ruled behavior cannot work as planned: the game swallows Tab, so no toast can take focus by Tab, and the Escape smoke built on it cannot pass. Several rows of Part I also name an anchor the code does not hand over.
 
-Targeted recheck, 2026-12-04, against the working tree, the issue body as the lead gave it (verbatim from GitHub), the five #209 rulings and the first check ("209 - Toasts Build Plan Check.md"). The plan's own "findings, answered" table was not trusted; each answer was read against the code.
+Targeted recheck, 2026-12-04, against the working tree, the issue body as the lead gave it (verbatim from GitHub), the five #209 rulings and the first check ("209-toasts-build-plan-check.md"). The plan's own "findings, answered" table was not trusted; each answer was read against the code.
 
 ## Findings
 
