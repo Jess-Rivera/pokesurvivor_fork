@@ -70,7 +70,7 @@ const RULES = [
     text:
       '[rule:decisions] One file per decision, about 10 lines, cited by file name alone and never renamed. It opens with ' +
       'front matter (title, date, issues, area, canonical; see tools/decision-frontmatter.js, areas are the board labels) and ' +
-      'keeps a `Canonical:` line naming the spec that holds the rule. DECISIONS.md gets an index line. The task it implies goes in an issue.',
+      'keeps a `Canonical:` line naming the spec that holds the rule. Then run node tools/decisions-index.js, which writes DECISIONS.md (never edit it by hand). The task it implies goes in an issue.',
   },
   {
     id: 'ste',

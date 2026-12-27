@@ -6,8 +6,8 @@ Last updated: 2026-12-27, the `docs/issue-files/` rename for #262 (Claude Code, 
 ## START HERE
 #262 (repo restructure) comes before the #130 map method. The rules and the "Progress" list are in `docs/issue-files/issue-262/folder-structure.md`. The names follow `naming-rules.md` in the same folder. Do these steps in order:
 1. Done 2026-12-27: `docs/issue-files/` replaces the old issue folder, with kebab names. A plan check report is now `<plan>-check.md`.
-2. Done 2026-12-27: GDD, GLOSSARY and BALANCE are split into `docs/specs/`. The indexes are `glossary.md` and `balance.md`. If the 3 root files still exist, Jess deletes them with `git rm`.
-3. Write the script that generates `DECISIONS.md`. Add `world` and `progression` to `AREAS` in `tools/decision-frontmatter.js` and to the board labels.
+2. Done 2026-12-27: GDD, GLOSSARY and BALANCE are split into `docs/specs/`. The indexes are `glossary.md` and `balance.md`.
+3. Done 2026-12-27: `node tools/decisions-index.js` writes `DECISIONS.md`. Run it after each new decision file. The areas `world` and `progression` have no decision files yet.
 4. In `tools/`, give kebab names to the JS files that use snake_case, and to `Move Review.cmd`.
 5. Close the slice: correct the old paths in #111, #29 and #38, run the end-goal test of #262, then give Jess the merge commands.
 

@@ -18,5 +18,5 @@ docs/decisions/ for a ruling. docs/devlog-archive.md is search only.
 1. Rewrite STATE.md (under 3 KB, replace, do not append) and TODO.md (what is next, as issue numbers; file an issue
    for anything agreed that has none).
 2. Append a DEVLOG.md entry (about 6 lines: changed, decided, broke, stopped). A new ruling is a docs/decisions/ file
-   plus an index line in DECISIONS.md.
+   plus a run of `node tools/decisions-index.js`, which writes DECISIONS.md (after a Quick session, Jess runs it).
 3. Commit and remind Jess to push. If STATE.md looks stale after a pull, suspect the other tool skipped this.

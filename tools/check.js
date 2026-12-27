@@ -114,6 +114,10 @@ for (const name of decisionFiles) {
   }
 }
 info('decision front matter: ' + decisionFiles.length + ' file(s) checked');
+// The generated index: a warning only, since Amazon Quick cannot run the script (#262). A file with bad front matter
+// already failed above, and the index cannot be built from it.
+if (!kbad && !require('./decisions-index.js').isCurrent())
+  console.log('WARNING DECISIONS.md is out of date: run node tools/decisions-index.js');
 // 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour,
 // no G.Tokens read) and no markup (no html tagged template); and the moved code's
 // old homes only pass it on (no direction reader or nearest-item step in the window kit, no jitter rule in the HUD
