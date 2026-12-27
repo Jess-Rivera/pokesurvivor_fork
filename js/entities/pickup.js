@@ -2,10 +2,6 @@
  * The orbs stay still until you enter the magnet radius; then
  * accelerate toward you. So thousands do not pile up, past MAX they merge
  * the oldest ones. XP orbs use pl.magnet, everything else pl.itemMagnet.
- *
- * Co-op: the objects are created by the host (each with its id) and the
- * others receive a copy. They all fly toward the nearest player; who
- * decides who picked it up is the host.
  */
 G.Pickups = (() => {
   let list = [];

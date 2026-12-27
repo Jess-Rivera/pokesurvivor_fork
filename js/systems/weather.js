@@ -11,8 +11,6 @@
  *
  * Each biome has its most likely weather (the volcano, sun and sand...).
  * The visuals are soft on purpose: a light tint and few particles.
- *
- * Co-op: the host decides it and sends it with 'wx'.
  */
 G.Weather = (() => {
   const KINDS = {

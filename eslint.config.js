@@ -45,7 +45,7 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 2020,
       sourceType: 'script',
-      globals: { ...globals.browser, G: 'writable', firebase: 'readonly' },
+      globals: { ...globals.browser, G: 'writable' },
     },
     rules,
   },

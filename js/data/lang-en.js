@@ -108,7 +108,7 @@ G.I18n.add({
   'Imán': 'Magnet', 'Aprendizaje': 'Learning',
 
   // ---------------- level-up cards ----------------
-  'EVOLUCIÓN': 'EVOLUTION', 'Evoluciona': 'Evolves', 'Mejora': 'Upgrade', 'Nuevo · {x}': 'New · {x}', 'Nv.': 'Lv.',
+  'EVOLUCIÓN': 'EVOLUTION', 'Evoluciona': 'Evolves', 'Mejora': 'Upgrade', 'Nuevo · {x}': 'New · {x}',
   '+20 de vida máxima (y la recupera).': '+20 max HP (and heals it).', '+10% de daño con todos los movimientos.': '+10% damage with every move.',
   '+7% de velocidad de movimiento.': '+7% movement speed.', '-8% de recarga en todos los movimientos.': '-8% cooldown on every move.',
   '+6% de reducción de daño recibido.': '+6% damage reduction.', '+0.9 de vida regenerada por segundo.': '+0.9 HP regenerated per second.',
@@ -181,15 +181,13 @@ G.I18n.add({
   'PokéSurvivor no tiene ninguna criptomoneda, token ni NFT oficial, y su autor no ha creado ninguno. Cualquier token que use el nombre del juego lo han creado terceros: no nos hacemos cargo de ninguna compra, venta o inversión que hagas con ellos, y nada de lo que hay aquí es una recomendación de inversión.':
     "PokéSurvivor has no official cryptocurrency, token or NFT, and its author has not created any. Any token using the game's name was created by third parties: we take no responsibility for any purchase, sale or investment you make with them, and nothing here is investment advice.",
   '¡Se ha abierto una grieta misteriosa!': 'A mysterious rift has opened!', 'Has entrado en la grieta…': 'You entered the rift…',
-  'La grieta os ha expulsado…': 'The rift threw you out…', '{x} ha dejado la partida': '{x} left the game',
+  'La grieta os ha expulsado…': 'The rift threw you out…',
   '+1 ticket': '+1 ticket', '¡Ticket ×10!': 'Ticket ×10!', '· ×{x} Fortuna': '· ×{x} Fortune',
-  'Has caído: un compañero puede levantarte': 'You\'re down: a teammate can revive you', 'Habéis caído todos…': 'Everyone is down…',
-  '¡{x} necesita ayuda! · {x} m': '{x} needs help! · {x} m', 'CAÍDO': 'DOWN', 'Quédate a su lado': 'Stay by their side',
+  '¡{x} necesita ayuda! · {x} m': '{x} needs help! · {x} m',
   'Grieta · {x} m · {x} s': 'Rift · {x} m · {x} s', 'DERROTADOS ·': 'DEFEATED ·', 'MONEDAS': 'COINS',
   '{x} · {x} DERROTADOS · {x} MONEDAS': '{x} · {x} DEFEATED · {x} COINS',
   'Arrastra el dedo para moverte · toca un ataque para cambiarlo': 'Drag your finger to move · tap a move to switch',
   'WASD moverse · 1-4 / Q / E o clic en un ataque para cambiarlo · Esc pausa': 'WASD move · 1-4 / Q / E or click a move to switch · Esc pause',
-  'El anfitrión ha terminado la partida': 'The host has ended the game', 'Se ha perdido la conexión con el anfitrión.': 'Lost connection to the host.',
 
   // ---------------- pausa y fin ----------------
   'Pausa': 'Pause', 'Continuar': 'Continue', 'Abandonar run': 'Quit run', 'moverse ·': 'move ·', 'movimiento ·': 'move ·', 'ciclar ·': 'cycle ·', 'pausa': 'pause',
@@ -201,7 +199,7 @@ G.I18n.add({
 
   // ---------------- sign-in and test ----------------
   'Mundo Misterioso': 'Mystery Dungeon', 'Entrar': 'Log in', 'Crear cuenta': 'Sign up', 'Nombre': 'Name', 'Contraseña': 'Password',
-  'Jugar como invitado': 'Play as guest', '3-16 letras, números o _': '3-16 letters, numbers or _',
+  'Jugar como invitado': 'Play as guest',
   'Sobrevive a las hordas con tu compañero Pokémon · gratis, en PC y móvil': 'Survive the hordes with your partner Pokémon · free, on PC and mobile',
   'Juego de supervivencia con Pokémon, gratis en el navegador y en el móvil.': 'A Pokémon survival game, free in your browser and on mobile.',
   'Cargando…': 'Loading…', 'Guía': 'Guide', 'Aviso legal y privacidad': 'Legal notice & privacy',
@@ -304,33 +302,21 @@ G.I18n.add({
   'Haz 100 tiradas en el gacha.': 'Make 100 gacha pulls.',
 
   // ---------------- friends, room and invitations ----------------
-  'Elige tu apodo': 'Choose your nickname',
-  'Solicitud enviada': 'Request sent', 'Desconectado': 'Offline', 'Jugando': 'Playing', 'En línea': 'Online',
+  'Desconectado': 'Offline', 'Jugando': 'Playing', 'En línea': 'Online',
   'Visto hace {x} min': 'Seen {x} min ago', 'Visto hace {x} h': 'Seen {x} h ago', 'Visto hace {x} días': 'Seen {x} days ago',
-  'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago', 'Visto': 'Seen',
-  'Aceptar': 'Accept', 'Quitar': 'Remove', 'Invitar': 'Invite', 'En la sala': 'In the room',
+  'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago',
+  'Quitar': 'Remove',
   'Cancelar': 'Cancel',
-  'Primero elige tu apodo.': 'Choose your nickname first.', 'Escribe el apodo exacto de tu amigo.': 'Type your friend\'s exact nickname.',
-  'No hay ningún jugador con ese apodo.': 'There\'s no player with that nickname.', 'Ese eres tú.': 'That\'s you.', 'Ya sois amigos.': 'You\'re already friends.',
-  'Ya le enviaste una solicitud.': 'You already sent them a request.', 'Solicitud enviada a {x}': 'Request sent to {x}', 'Ahora eres amigo de {x}': 'You\'re now friends with {x}',
-  'No hay solicitud.': 'There\'s no request.', 'El apodo debe tener 3-16 letras, números o _.': 'The nickname must be 3-16 letters, numbers or _.',
-  'Ese apodo ya lo tiene otro jugador.': 'That nickname is already taken.', 'No se pudo guardar el apodo ({x}).': 'Couldn\'t save the nickname ({x}).',
-  'No se pudo enviar ({x}).': 'Couldn\'t send it ({x}).', 'No se pudo aceptar ({x}).': 'Couldn\'t accept it ({x}).', 'No se pudo borrar ({x}).': 'Couldn\'t remove it ({x}).',
-  'No se pudo invitar ({x}).': 'Couldn\'t send the invite ({x}).',
   'Sala': 'Room', 'Menú': 'Menu',
   'Anfitrión': 'Host', 'Libre': 'Free', 'Tú': 'You', 'Conectado': 'Connected',
-  'Invitación enviada a {x}': 'Invite sent to {x}', 'Sólo puedes invitar a tus amigos.': 'You can only invite your friends.', 'La sala está llena.': 'The room is full.',
-  'Sólo el anfitrión de la sala puede invitar.': 'Only the room host can invite.', 'La invitación ha caducado.': 'The invite has expired.',
-  'Esa sala ya no existe.': 'That room no longer exists.', 'La partida de esa sala ya ha empezado.': 'That room\'s game has already started.',
-  'No se pudo entrar en la sala.': 'Couldn\'t join the room.', 'La sala está llena (máximo {x}).': 'The room is full (max {x}).',
 
   // ---------------- ranking ----------------
-  'Diario': 'Daily', 'Semanal': 'Weekly', 'Mensual': 'Monthly', 'Anual': 'Yearly',
+  'Semanal': 'Weekly', 'Anual': 'Yearly',
   'Histórico': 'All-time',
   '{x} Solo': '{x} Solo', '{x} Grupo': '{x} Group', 'Grupo': 'Group',
   'de hoy': 'today',
-  'en grupo': 'in a group', 'Nv. {x} · {x} derrotados': 'Lv. {x} · {x} defeated',
-  '¡Nueva mejor marca {x} en el ranking!': 'New best record {x} on the leaderboard!', 'de la semana': 'of the week', 'del mes': 'of the month', 'del año': 'of the year', 'histórico': 'all-time',
+  'en grupo': 'in a group',
+  'de la semana': 'of the week', 'del mes': 'of the month', 'del año': 'of the year', 'histórico': 'all-time',
 
   // ---------------- ajustes ----------------
   'Gráficos': 'Graphics', 'Controles': 'Controls', 'Cuenta': 'Account', 'Acerca de': 'About', 'Música': 'Music', 'Efectos': 'Effects',
@@ -354,7 +340,6 @@ G.I18n.add({
   ': tu progreso no se guarda al salir.': ': your progress isn\'t saved when you leave.', 'invitado': 'guest',
   'Pendiente de subir (se sube al salir del juego)': 'Waiting to upload (uploads when you leave the game)',
   'Cambiar opciones (': 'Reroll (',
-  'Pausa: {x} está eligiendo…': 'Paused: {x} is choosing…', 'Pausa: {x} están eligiendo…': 'Paused: {x} are choosing…',
   'Cuenta borrada': 'Account deleted',
   'Inicia sesión para poder borrar tu cuenta.': 'Log in to be able to delete your account.',
   'Versión {x}': 'Version {x}', 'Juego de fans': 'Fan game', 'gratuito y sin ánimo de lucro': 'free and non-profit',
@@ -446,7 +431,6 @@ G.I18n.add({
   'Marca · {x} m': 'Marker · {x} m',
   '¿Te está gustando PokéSurvivor? Lo hago yo solo y los servidores cuestan dinero. Si quieres, puedes ayudarme a mantenerlo en línea.': "Enjoying PokéSurvivor? I make it on my own and the servers cost money. If you'd like, you can help keep it online.",
   'Apoyar en Ko-fi': 'Support on Ko-fi',
-  'Pausa: esperando a {x} (anfitrión)…': 'Paused: waiting for {x} (host)…',
   'Novedades': "What's new",
   'Atajos de movimientos': 'Move shortcuts',
   'Elige qué movimiento va siempre en cada hueco (teclas 1-4 o los iconos de abajo), para la memoria muscular. Si aún no tienes tantos movimientos, va al hueco más cercano.':
