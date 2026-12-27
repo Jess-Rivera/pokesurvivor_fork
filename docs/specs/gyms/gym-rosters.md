@@ -14,7 +14,7 @@ mons, in what order) is a design decision per leader.
 
 ## Rules that apply to every roster here (do not relitigate; see the source docs)
 
-- LOOPS, ALL AT ONCE and CATALOG MOVES (rules that consume rosters): see docs/specs/progression/boss-rework.md section 3e (loop N fields the first N mons, in slot order, all at once; arena size, win condition and shared enrage), section 4a (six loops per region, loop N) and section 3a (catalog moves and existing warning shapes only). Twelve boss fights per loop (8 gyms + 4 Elite Four) is from docs/specs/progression/boss-rework.md section 4a. Loop 1 = slot 1 only; loop 6 = the full six.
+- LOOPS, ALL AT ONCE and CATALOG MOVES (rules that consume rosters): see docs/specs/progression/boss-rework.md section 3e (loop N fields the first N mons, in slot order, all at once; arena size, win condition and shared enrage), section 4a (six loops per region, loop N) and section 3a (catalog moves and existing warning shapes only). Twelve boss fights per loop (8 gyms + 4 Elite Four). Loop 1 = slot 1 only; loop 6 = the full six.
 - SLOT ORDER = send-out order. The roster below is written top-to-bottom in that order.
 - GEN-1 ORDER (LOCKED 2026-10-31, Jess): slot order follows the leader's Red/Blue (English)
   send-out order, one slot per evolution line (repeats of a line share its slot; Lance's
@@ -67,7 +67,7 @@ mons, in what order) is a design decision per leader.
 - LEGENDARY RULE REAFFIRMED (2026-10-22, Jess): Mewtwo was considered as a gym mon
   (Blaine for the Cinnabar lab, Giovanni for the anime Team Rocket link) and REJECTED.
   Reason: regional legendaries are bespoke scripted fights and a post-loop-6 unlock
-  (docs/specs/progression/boss-rework.md section 4a); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
+  (GDD.md); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
   achievement. No exceptions are open.
 
 - ELITE FOUR OUTSIDE GEN-1 (LOCKED 2026-10-22, Jess): the E4 is the final round before
@@ -615,4 +615,4 @@ follow the same six-line / loop-N-fields-first-N rule.
 
 Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea. Each gets the same
 six-slot roster-line structure when authored. Per-region legendary counts and the
-loop/legendary scope are in docs/specs/progression/boss-rework.md section 4a.
+loop scope are in docs/specs/progression/boss-rework.md section 4a, and the legendary scope is in GDD.md.
