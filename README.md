@@ -80,19 +80,10 @@ it is lost.
 In `videos/` there are recordings of the game (with their music): a boss fight,
 catching a wild shiny and a shiny in the gacha.
 
-## Cloud save and publishing
+## Saves
 
-- **Database (Firebase):** accounts with name + password or Google, and the
-  save follows you on any computer. Steps in [docs/FIREBASE.md](docs/FIREBASE.md).
-  With no setup, the game saves only in the browser, as before.
-- **Playing with friends (up to 4) and ranking:** with a cloud account, the
-  **Friends** menu (add by nickname, invite to your room) and **Ranking** (time
-  survived: solo or group, from today to all-time, friends, by Pokemon).
-- **Publishing free on GitHub Pages:** [docs/PUBLICAR.md](docs/PUBLICAR.md).
-- If you play on two computers at once or offline, the saves are **merged**:
-  collections are joined (you never lose a Pokemon or a shiny), upgrades and
-  stats keep the maximum, and coins and companion keep the most recent version.
-  Changes from another computer arrive live.
+All saves are stored locally, in the browser. The online features of the original game (cloud
+saves, friends, co-op and the leaderboard) are not in this version.
 
 ## License
 
@@ -115,8 +106,6 @@ assets/pokemon/{dex}/   PMD sprite sheets (Idle, Walk, Attack, Shoot, Charge, Hu
 assets/pokemon/{dex}/s/ the same in shiny version
 assets/fonts/           Pixelify Sans (OFL) and its version with redrawn numbers (tools/make_font.py)
 js/
-  net/      social (nickname, friends, rooms), net (WebRTC + relay),
-            coop (group game), ranking
   core/     util, db (save), audio (synthesizer + effects), input,
             sprites (PMD animator), camera
   data/     pokedex*, sprites-meta*, moves, starters (+ test), enemies,

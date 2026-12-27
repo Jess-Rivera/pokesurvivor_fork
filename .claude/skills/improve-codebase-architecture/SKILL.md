@@ -30,7 +30,7 @@ Not this skill's job: a branch's own diff before merge (structural-review) or bu
 - Split the area into scope groups of roughly 4,000 lines or less, by subsystem (loop and entities, move system,
   shared rules, and so on). One group per scout keeps each read deep. At most three groups per run; a bigger area is
   two runs.
-- Always out: js/net/ (deferred), generated data, and what CLAUDE.md "Efficient repository exploration" skips.
+- Always out: generated data, and what CLAUDE.md "Efficient repository exploration" skips.
 - State the groups, files and line counts to Jess before spawning.
 
 ## 2. Explore (fan out)

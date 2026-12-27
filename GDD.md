@@ -82,7 +82,7 @@ Current behavior.
   from the 9 generations + Psyduck + Slowpoke. You can refuse and choose another.
 
 ### 2.3 Co-op multiplayer (deferred, cloud phase)
-Upstream co-op for up to 4 friends (host-run game, shared experience, revive a downed teammate) exists in js/net/ but is out of scope until the cloud phase. Not exercised against the fork's newer systems. History: docs/DECISIONS-archive.md, "GDD decision log".
+Upstream co-op for up to 4 friends (host-run game, shared experience, revive a downed teammate) is at the git tag `cloud-phase-reference` (#262 removed it from the game) and is out of scope until the cloud phase. Not exercised against the fork's newer systems. History: docs/DECISIONS-archive.md, "GDD decision log".
 
 ### 2.4 Ranking (deferred, cloud phase)
 Upstream time-survived ranking (Solo / Group, daily to all-time, friends, by Pokemon). Out of scope until the cloud phase.

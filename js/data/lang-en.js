@@ -274,7 +274,7 @@ G.I18n.add({
 
   // ---------------- misiones, logros y perfil ----------------
   'Legendarios vencidos {x} / {x}': 'Legendaries defeated {x} / {x}', '· ¡vencido!': '· defeated!',
-  'Medallas': 'Medals', 'En grupo': 'In a group', 'Legendarios': 'Legendaries', 'Cerrar': 'Close',
+  'Medallas': 'Medals', 'Legendarios': 'Legendaries', 'Cerrar': 'Close',
   // misiones
   'Abre {x} cofres con candado': 'Open {x} locked chests',
   'Gana una pelea en una grieta': 'Win a rift battle', 'Gana {x} peleas en grietas': 'Win {x} rift battles', 'Evoluciona un movimiento': 'Evolve a move',
@@ -302,7 +302,7 @@ G.I18n.add({
   'Haz 100 tiradas en el gacha.': 'Make 100 gacha pulls.',
 
   // ---------------- friends, room and invitations ----------------
-  'Desconectado': 'Offline', 'Jugando': 'Playing', 'En línea': 'Online',
+  'Desconectado': 'Offline', 'Jugando': 'Playing',
   'Visto hace {x} min': 'Seen {x} min ago', 'Visto hace {x} h': 'Seen {x} h ago', 'Visto hace {x} días': 'Seen {x} days ago',
   'hace {x} min': '{x} min ago', 'hace {x} h': '{x} h ago',
   'Quitar': 'Remove',
@@ -315,7 +315,6 @@ G.I18n.add({
   'Histórico': 'All-time',
   '{x} Solo': '{x} Solo', '{x} Grupo': '{x} Group', 'Grupo': 'Group',
   'de hoy': 'today',
-  'en grupo': 'in a group',
   'de la semana': 'of the week', 'del mes': 'of the month', 'del año': 'of the year', 'histórico': 'all-time',
 
   // ---------------- ajustes ----------------
@@ -333,7 +332,7 @@ G.I18n.add({
   'Normal': 'Normal', 'Grande': 'Large', 'o flechas': 'or arrow keys', 'moverse': 'move', 'o clic en el icono': 'or click its icon', 'elegir ataque': 'choose move',
   'ataque anterior / siguiente': 'previous / next move', 'elegir carta al subir de nivel': 'choose a card when leveling up',
   'Pon el dedo en cualquier parte y arrastra para moverte: el joystick aparece donde tocas. Toca un ataque de abajo para cambiarlo y el botón de arriba a la derecha para pausar. Se juega en horizontal.': 'Put your finger anywhere and drag to move: the joystick appears where you touch. Tap a move at the bottom to switch to it and the top-right button to pause. Play in landscape.',
-  'Apodo': 'Nickname', 'Es único y no se puede cambiar.': 'It\'s unique and can\'t be changed.', 'Tipo de cuenta': 'Account type', 'Partida': 'Save',
+  'Es único y no se puede cambiar.': 'It\'s unique and can\'t be changed.', 'Tipo de cuenta': 'Account type', 'Partida': 'Save',
   'Cuenta de este navegador': 'This browser\'s account', 'Nombre y contraseña': 'Name and password', 'Google': 'Google',
   'Cerrar sesión': 'Log out', 'Crear cuenta o entrar': 'Sign up or log in',
   'Estás jugando como': 'You\'re playing as', 'Estás jugando como {x}: tu progreso no se guarda al salir.': 'You\'re playing as a {x}: your progress isn\'t saved when you leave.',
@@ -361,22 +360,15 @@ G.I18n.add({
   'Contacto y retirada de contenido': 'Contact and content removal',
   'Si eres titular de derechos y quieres que retiremos algo, escríbenos y lo quitaremos lo antes posible:': 'If you are a rights holder and want something removed, write to us and we\'ll take it down as soon as possible:',
   'Código fuente:': 'Source code:', 'Privacidad': 'Privacy',
-  'Si creas una cuenta, guardamos tu nombre de jugador y tu partida (colección, monedas, mejoras y estadísticas) en Google Firebase para que puedas seguir en cualquier ordenador. Si entras con Google, Firebase guarda también tu correo de Google para identificarte (nunca se enseña a otros jugadores). No usamos tus datos para nada más, ni los compartimos, ni hay publicidad ni seguimiento. Como invitado no se guarda nada fuera de tu navegador.': 'If you create an account, we store your player name and your game (collection, coins, upgrades and stats) in Google Firebase so you can continue on any computer. If you sign in with Google, Firebase also stores your Google email to identify you (it is never shown to other players). We don\'t use your data for anything else, we don\'t share it, and there are no ads or tracking. As a guest, nothing is stored outside your browser.',
-  'Amigos y ranking: tu': 'Friends and leaderboard: your',
-  'es público para otros jugadores. Guardamos tu lista de amigos, si estás en línea y tus mejores tiempos (con tu apodo y tu Pokémon).': 'is public to other players. We store your friends list, whether you\'re online and your best times (with your nickname and your Pokémon).',
-  'Partidas en grupo: tu navegador se conecta': 'Group games: your browser connects',
-  'con el de tus compañeros (como en una videollamada), así que cada uno puede llegar a ver la dirección IP del otro. Juega en grupo sólo con gente que conozcas. Si la conexión directa no es posible, la partida pasa por los servidores de Firebase.': 'to your teammates\' browsers (like a video call), so each of you may be able to see the others\' IP address. Only play in a group with people you know. If a direct connection isn\'t possible, the game goes through Firebase\'s servers.',
-  'Puedes borrar tu cuenta cuando quieras (se borran también tu apodo, tus amigos y tus marcas):': 'You can delete your account whenever you want (your nickname, friends and records are deleted too):',
   'Borrar mi cuenta y mi partida': 'Delete my account and my game',
   'PokéSurvivor necesita JavaScript para funcionar. Actívalo para jugar.': 'PokéSurvivor needs JavaScript to work. Please enable it to play.',
-  'Fan game gratuito de supervivencia con 966 Pokémon de las 9 regiones: elige tu compañero, sobrevive a las hordas, evoluciona tus ataques, enfréntate a legendarios y juega en cooperativo con hasta 4 amigos.': 'A free survival fan game with 966 Pokémon from all 9 regions: choose your partner, survive the hordes, evolve your moves, take on legendaries and play co-op with up to 4 friends.',
   'Guía del juego': 'Game guide',
   // donaciones
   'gratis': 'free',
   'servidores y el dominio': 'servers and the domain',
   'Juego de fans {x}: sin anuncios ni compras. Pokémon y sus personajes son propiedad de Nintendo, Creatures y GAME FREAK; este proyecto no está afiliado a ellos.': 'Fan game {x}: no ads or purchases. Pokémon and its characters are owned by Nintendo, Creatures and GAME FREAK; this project is not affiliated with them.',
   ': sin anuncios ni compras. Pokémon y sus personajes son propiedad de Nintendo, Creatures y GAME FREAK; este proyecto no está afiliado a ellos.': ': no ads or purchases. Pokémon and its characters are owned by Nintendo, Creatures and GAME FREAK; this project is not affiliated with them.',
-  '. No tiene anuncios ni compras. Se puede apoyar con donaciones voluntarias, que se usan sólo para pagar los servidores y el dominio, y que no dan ninguna ventaja en el juego.': '. It has no ads or purchases. You can support it with voluntary donations, which are used only to pay for the servers and the domain and give no advantage in the game.', 'tickets y': 'tickets and', 'directamente': 'directly', 'Tienes': 'You have',
+  '. No tiene anuncios ni compras. Se puede apoyar con donaciones voluntarias, que se usan sólo para pagar los servidores y el dominio, y que no dan ninguna ventaja en el juego.': '. It has no ads or purchases. You can support it with voluntary donations, which are used only to pay for the servers and the domain and give no advantage in the game.', 'tickets y': 'tickets and', 'Tienes': 'You have',
   'Juego de fans {x} — sin anuncios ni pagos.': 'Fan game {x} — no ads or payments.', 'Pokédex: todos los Pokémon jugables': 'Pokédex: every playable Pokémon',
 
   // ---------------- 2026-10-10: rifts, bosses, start screen, new moves ----------------

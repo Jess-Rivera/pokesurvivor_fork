@@ -3,7 +3,7 @@
 Main session: START WITH CONTEXT.md (session start and end rituals). Subagents: skip the rituals and read only what
 your task names. These rules bind every AI tool on this English fork
 (Claude Code at home, the PokeSurvivor agent in Amazon Quick). Sections ending "Full text" have their long text in
-docs/AGENT-RULES-REFERENCE.md. Original owner's publish/servers rules: docs/ORIGINAL-OWNER-RULES.md (cloud phase only).
+docs/AGENT-RULES-REFERENCE.md.
 
 ## Two tools, one repo
 Jess works in Amazon Quick (work machine; Quick cannot run node or gh, Jess runs them) and Claude Code (home). The
@@ -24,9 +24,9 @@ relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives
 (js/data/sprites-meta.js, js/data/pokedex.js, tools/move-data/) unless the task needs them, then read by range.
 
 ## Local-first (hard scope boundary)
-Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and all of
-js/net/ (multiplayer, co-op, friends, rooms, online leaderboards). Never propose or write those; open a `deferred` issue
-for any hook into them.
+Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and
+multiplayer (co-op, friends, rooms, online leaderboards). Never propose or write those; open a `deferred` issue for any
+hook into them. #262 removed their code and docs; the git tag `cloud-phase-reference` holds them.
 
 ## English-native i18n (Spanish is retired; it goes as we touch it)
 Inherited Spanish strings are still translation keys (js/core/i18n.js with js/data/lang-en.js). A slice that touches one

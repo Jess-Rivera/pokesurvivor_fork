@@ -27,7 +27,7 @@ This is review only. It never edits game code. CLAUDE.md wins wherever this file
   Do not tour the repo. Skip what CLAUDE.md "Efficient repository exploration" says to skip.
 - Inherited code the branch did not touch is out of scope. A problem spotted there becomes a one-line follow-up
   (an issue draft), never a blocker for this branch, so an approved plan's scope stays intact.
-- Deferred cloud and multiplayer code (js/net/) is out of scope.
+- Deferred cloud and multiplayer work is out of scope.
 
 ## What to look for, in priority order
 1. Structural regressions: the branch made a module harder to follow, more coupled, or more stateful.

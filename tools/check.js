@@ -19,8 +19,6 @@ const SKIP = new Set([
   'old-bottom-up',
   'review-build',
   'shots2b',
-  'functions',
-  'cloudflare',
   '__pycache__',
 ]);
 

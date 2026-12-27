@@ -19,8 +19,6 @@ module.exports = [
     ignores: [
       'node_modules/',
       'pokeapi-master/',
-      'functions/',
-      'cloudflare/',
       '_delete_/',
       'assets/',
       'tools/out/',

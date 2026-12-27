@@ -207,7 +207,7 @@ live queue, cross-reference the issue number.
   solo region (harmless while MP is dormant). Decide region handling for co-op in the MP phase
   (host picks? reset to All?).
 
-- MP connection reliability, hosting-provider research, and FPS/CPU/cost reasoning (parked design notes, 2026-10-17): moved to docs/MP-PARKED-NOTES.md. Not read at session start. Open it when the cloud/MP phase begins.
+- MP connection reliability, hosting-provider research, and FPS/CPU/cost reasoning (parked design notes, 2026-10-17): moved to docs/MP-PARKED-NOTES.md (at the git tag `cloud-phase-reference` since #262). Not read at session start. Open it when the cloud/MP phase begins.
 
 ## Done
 Recent entries only; the full list (back to 2026-10-17) is in docs/TODO-archive.md.

@@ -11,8 +11,7 @@ __pycache__/
 /js/app.min.js
 /version.json
 
-# Firebase / emulador / logs
-.firebase/
+# Logs
 *-debug.log
 *.log
 node_modules/

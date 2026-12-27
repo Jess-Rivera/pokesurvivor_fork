@@ -23,7 +23,7 @@ Read:
   Follow direct callers only where a seam question needs it.
 - The decisions in docs/decisions/ that touch the scoped area (grep the file names and bodies for the module name).
   A candidate that contradicts one is listed only when the friction is real enough to reopen it, and says so.
-- Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives, generated bulk data, and js/net/ (deferred).
+- Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data.
 
 Look, without a fixed checklist, for:
 - One concept that needs bouncing between many small modules to understand.

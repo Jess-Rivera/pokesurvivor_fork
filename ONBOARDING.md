@@ -25,9 +25,9 @@ per-region gacha.
   no build step to run it, no runtime dependencies. Opening `index.html` works.
 - **Everything local:** sprites, data, font, music and save all ship with the game.
   The game makes no internet request to play.
-- **Deferred cloud:** Firebase, Cloudflare, accounts, cloud saves, friends, co-op,
-  and leaderboards remain in the repository but are out of scope until Jess explicitly
-  starts the cloud phase. The active project scope is the local single-player game.
+- **Deferred cloud:** cloud accounts and saves, friends, co-op and leaderboards are out of scope until Jess
+  explicitly starts the cloud phase. #262 removed their code. The git tag `cloud-phase-reference` holds all of it.
+  The active project scope is the local single-player game.
 
 ## 2. How the code is wired (the `G` namespace)
 
@@ -100,7 +100,7 @@ directly in English, with no `lang-en.js` entry.
 ### `js/core/` (engine services)
 - `util.js` creates `G` (so does `js/ui/lib/tokens/tokens.js`, which loads first: the UI library's design tokens, `G.Tokens`, #155; util.js reads the type colours from it), shared helpers. `stats.js` (`G.Stats`) the shared combat-stat formulas (HP, attack factor, damage).
 - `simbus.js` (`G.SimBus`) the sim-to-presentation event bus (docs/SIM-PRESENT-BOUNDARY.md). `debug.js` (`G.Debug`) dev tools behind `?dev` (plus `debug-run-screens.js`, `debug-leader.js`, `debug-leader-trace.js` and `debug-run-trace.js` (#124, #166, the run telemetry trace: `G.Debug.runTrace()`; it listens on G.SimBus under ?dev, saves go in out/telemetry/ and `node tools/telemetry-dashboard.js` builds out/telemetry/dashboard.html), which add their commands onto `G.Debug`; F6, 2026-11-14), including `G.Debug.newcombat(set)` (move test scenes; the name outlived the removed flag).
-- `db.js` the save layer (localStorage, salted SHA-256 passwords; also the merge logic). A save's Pokemon copies (`save.box`) are read only through `js/systems/copies.js` (G.Copies), rolled from the generated `js/data/species-traits.js` (`tools/species_traits.js`). The game font is the face GameFont in `css/style.css`, a trimmed Silver (`tools/subset_silver.py`).
+- `db.js` the save layer (localStorage, salted SHA-256 passwords). A save's Pokemon copies (`save.box`) are read only through `js/systems/copies.js` (G.Copies), rolled from the generated `js/data/species-traits.js` (`tools/species_traits.js`). The game font is the face GameFont in `css/style.css`, a trimmed Silver (`tools/subset_silver.py`).
 - `audio.js` Web Audio synthesizer + sound effects (scores live in `js/data/music.js`).
 - `input.js` keyboard/mouse, `touch.js` mobile joystick + touch controls.
 - `sprites.js` the PMD sprite animator (8 directions, per-animation frame sizes,
@@ -108,7 +108,6 @@ directly in English, with no `lang-en.js` entry.
 - `camera.js` camera/viewport.
 - `settings.js` user settings (sound, graphics quality, controls).
 - `i18n.js` runtime translation (see section 4).
-- `firebase-config.js` Firebase keys (null = local-only mode).
 - `updater.js` polls `version.json` every 5 min and reloads players onto new builds
   without data loss (see CLAUDE.md for the exact behavior rules).
 
@@ -138,11 +137,6 @@ directly in English, with no `lang-en.js` entry.
   `elites.js`, `gym.js` (run progression, BOSS-REWORK.md), `log.js` (dev logger).
 - The move system (every move, player and gym leader, since slice 7b): `move-route.js` (`G.MoveRoute`, the per-frame entry and `routed(id)`: a resolved def that is not retired), `move-sim.js` (`G.MoveSim`, headless casts, instances, motion, collision, persistent upkeep; `castAt` for an enemy owner), `move-geom.js` (shapes and containment), `move-effects.js` (payload appliers, hits on the player too), `move-render.js` (drawing only), `team-cards.js` (`G.TeamCards`, the team card store, the fold onto a def and `STATS`, the Vitamins card's six stats). Rules: docs/current feature planning/combat-architecture.md.
 
-### `js/net/` (online, all optional)
-- `social.js` nicknames/friends, `net.js` WebRTC + relay + TURN handshake,
-  `coop.js` the group-game authority model (host runs the sim), `ranking.js`
-  leaderboards, `signups.js` account creation flows.
-
 ### `js/world/`
 - `tiles.js` pixel-art terrain painted in code, `world.js` terrain generation,
   objects and collisions (16x16 tile chunks baked to ImageData).
@@ -156,7 +150,7 @@ directly in English, with no `lang-en.js` entry.
   Pokeballs tab in `shop-balls.js` and the pieces it shares with the Inventory in `menu-window-kit.js`; the kit's
   `TabbedWindow` is the window of Settings and of Missions and Achievements, #239 #240),
   `run-ui.js`, the run shops (#228: `run-shop-kit.js`, `G.RunShopKit`, the library pieces, then `shop-ui.js`,
-  `G.ShopUI`, the Move Trainer and TR Shop screens, and `bond-ui.js`, `G.BondUI`, the bond screen, #222; style `css/bw-run-shops.css`), `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240, and `G.ProfileUI`),
+  `G.ShopUI`, the Move Trainer and TR Shop screens, and `bond-ui.js`, `G.BondUI`, the bond screen, #222; style `css/bw-run-shops.css`), `settings-ui.js` (`G.SettingsUI`, Preact rows from one table since #239), `goals-ui.js` (`G.GoalsUI`, Missions and Achievements since #240),
   `layout-ui.js` and `slots.js` (gacha slot machine).
 - The HTML HUD: the kit `hud-kit.js` (`G.HudKit`: library check, palette, shapes, buttons, cursor, portraits),
   `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
@@ -176,8 +170,7 @@ directly in English, with no `lang-en.js` entry.
 
 ### Top level
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).
-- `functions/` Firebase Cloud Functions. `cloudflare/turn-worker.js` the TURN +
-  online-counter Worker. `sw.js` the PWA service worker.
+- `sw.js` the PWA service worker.
 - `tools/` the generators and build scripts (build.js, export_data.js,
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
   `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
@@ -188,7 +181,8 @@ directly in English, with no `lang-en.js` entry.
 
 ## 6. Deferred server/ops facts
 
-This material is reference-only until Jess explicitly starts the cloud phase. Do not
+This material is reference-only until Jess explicitly starts the cloud phase. The code and the docs it names are at the
+git tag `cloud-phase-reference`. Do not
 propose or implement cloud or multiplayer work during the local-first phase.
 
 - Firebase project is **pokesurvivor-free**. **Never enable "Identity Platform"**

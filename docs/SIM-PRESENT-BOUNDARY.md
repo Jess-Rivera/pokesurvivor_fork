@@ -41,13 +41,13 @@ These are the concrete places where sim reaches into presentation. They are the 
 ## Scope guardrails (so this does not blow up SP)
 - This is DIRECTION. Do not open a big-bang refactor on feature/items mid-flight (Jess is close to SP MVP). Pay it down as you naturally touch a file.
 - When you do touch a sim method that calls FX/Audio/Animator, prefer converting it to emit an event over leaving the inline call, and note it here.
-- Co-op is already interleaved into game.js (G.Coop branches in hurt(), host/guest sync in the loop). The event boundary SUBSUMES this: once the sim emits events, the host can serialize the same events. Do not design a second parallel path.
+- Co-op was interleaved into game.js (G.Coop branches in hurt(), host/guest sync in the loop) until #262 removed it. The event boundary SUBSUMES this: once the sim emits events, the host can serialize the same events. Do not design a second parallel path.
 - First concrete candidate when ready: lift hurt()/showHurt() onto an event emitter, and point the existing harnesses at the real path. Measure before/after that "NOT run in a browser" shrinks.
 
 ## Pointers
 - Worked examples live in js/entities/enemy.js (hurt, showHurt, die, update) and js/game.js (loop, frame, update, render, drawScene).
 - Related TODO: "More accurate hitboxes" (per-species collision radius from opaque pixels, offline into a data file) is the same work as offender #2, do them together.
-- MP background: docs/MP-PARKED-NOTES.md (read when the cloud/MP phase begins).
+- MP background: docs/MP-PARKED-NOTES.md at the git tag `cloud-phase-reference` (read when the cloud/MP phase begins).
 
 ## Paid down (log)
 - 2026-10-22, rework/gym-progression: the event channel EXISTS now: js/core/simbus.js (G.SimBus: on, off, emit, record, stopRecording). Named SimBus because G.Events is the mid-game events system (horde, golden hour). Rules for events are in the simbus.js header: type 'area:name', plain-data payload that carries facts never display text, synchronous, a throwing subscriber is isolated, subscribers register once at boot.
