@@ -1,6 +1,6 @@
 # 263: Card stage test page (plan)
 
-Status on 2026-12-27: the plan waits for the approval of Jess. No file is built.
+Status on 2026-12-27: Jess approved the plan and its four assumptions. The three files are in `tools/`. Jess played three maps, and the results are in "Card stage test (#263)" of `130-room-cards.md`.
 
 Issue #263, part of #130. The rules come from `docs/issue-files/issue-130/130-room-cards.md`. The page is a throwaway tool. The game does not change.
 
@@ -143,3 +143,29 @@ Edge cases for the page:
 2. The player turns the footprint at the placement, after the first response window.
 3. The leader sees the card that the player picked, because the card is on the stack.
 4. The "Card Stage" prompt of a safe room works one time only.
+
+## Rule readings in the build
+
+The room cards doc did not fully answer these cases. The page uses the readings below, and Jess can change each one.
+
+| Case | Reading |
+|---|---|
+| A side draws when its draw pile has 0 cards | The side shuffles its discard pile first, then draws. Top removal has the same rule. |
+| A removal takes a card that is not the gym card | The card goes to the Buried pile of the leader. It adds no Spawn Level points. |
+| The blind draw selects a card | The owner of the card selects the door and turns the card. In a pocket stage, the cell is random. |
+| The adjacency effect of the +10% Speed card | It acts on the negative total that costs the player the most. It does not lift the total above 0. 10 points are 0.5% HP each second. |
+| The score of the leader | A cleared room does not count. |
+| The automatic player has a removal card | It plays the card at each chance. |
+| No side has a room card to place | The card stage is empty. The median does not include it, but it adds 1 to escalation. |
+
+## First automatic run
+
+The run had 5,000 maps, from seed 1. The automatic player made each choice of the player.
+
+| Measure | Result |
+|---|---|
+| Stuck maps | 0 |
+| Card stages until the gym card is on the board | Median 4, range 1 to 11 |
+| Maps that have the gym card on the board in card stage 1 | 723 (14%). After the ruling on the first hand: 272 (5%), because a top removal can still show the card. |
+| Card stages that placed a card, until the player enters the gym | Median 7 |
+| Empty card stages in a map | Median 8 |

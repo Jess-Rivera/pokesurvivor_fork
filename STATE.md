@@ -1,16 +1,16 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, #130 talk 7 and the #263 plan (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-27, the #263 card stage test (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Jess selected room cards as the map method of #130. The next step is #263, the test page for the card stage. Its plan is `docs/issue-files/issue-263/263-card-stage-test-page-plan.md`. The plan waits for the OK of Jess on its four assumptions. Then build it.
-The rules are in `docs/issue-files/issue-130/130-room-cards.md`. Talk 7 is the newest part.
+The card stage test (#263) is done. The card stage is short enough: the median was 7.9 s. But Jess never felt a reason to go into a leader room, and the leader was not a threat.
+The next step is a design talk for #130: the grid bonuses concept, and better cards. The results are in "Card stage test (#263)" of `docs/issue-files/issue-130/130-room-cards.md`.
 
 ## Done this session
-- #262 is merged and closed.
-- Talk 7 of #130: locked doors, pure mainline combat, a run over many sessions with three modes, safe rooms, and the first deck sizes.
-- Two proposals of the agent have no ruling yet: a slice with one fight room after #263, and a pause of new work on the current game.
+- The test page is built: `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`.
+- Two rulings: decision 2026-12-27-263-card-stage-test-rulings.
+- Two proposals of the agent have no ruling yet: a slice with one fight room, and a pause of new work on the current game.
 
 ## Owed by Jess
 - An issue for the terminology of room cards.

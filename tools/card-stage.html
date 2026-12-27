@@ -1,0 +1,497 @@
+<!doctype html>
+<!-- Card stage test page (#263, part of #130; a throwaway dev tool, never ships). Plays one map of room cards without
+     the fights, and times each card stage. Open it from the repo (double-click). Rules: tools/card-stage.js. The
+     leader's choices and the automatic run: tools/card-stage-auto.js. Colours: js/ui/lib/tokens/tokens.js. The report
+     stays in memory: a reload clears it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Stage Test</title>
+<style>
+  :root { color-scheme: dark; --owner: var(--color-grey-mid); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--color-grey-ink); color: var(--color-grey-paper); font: 13px/1.35 system-ui, sans-serif;
+    display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) 330px; }
+  header { grid-column: 1 / 3; padding: 8px 16px; background: var(--color-grey-panel); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0; }
+  h2 { font-size: 13px; margin: 12px 0 4px; color: var(--color-teal-base); }
+  input { width: 110px; background: var(--color-grey-raised); color: inherit; border: 1px solid var(--color-grey-slate); border-radius: 4px; padding: 3px 5px; }
+  button { font: inherit; background: var(--color-grey-raised); color: var(--color-grey-white); border: 1px solid var(--color-grey-slate); border-radius: 4px; padding: 5px 12px; cursor: pointer; }
+  button:hover:enabled { border-color: var(--color-green-base); }
+  button:disabled { cursor: default; color: inherit; }
+  #counters b { color: var(--color-grey-white); }
+  #counters span { margin-right: 14px; }
+
+  #boardArea { overflow: auto; display: flex; }
+  #board { position: relative; margin: auto; flex: none; }
+  .cell { position: absolute; padding: 3px; }
+  .face { position: relative; width: 100%; height: 100%; border: 1px dashed transparent; border-radius: 6px; padding: 5px 7px; font-size: 11px; line-height: 1.25; overflow: hidden; }
+  .room .face { background: var(--color-grey-panel); border: 2px solid var(--owner); }
+  .cleared .face { background: var(--color-grey-raised); }
+  .room:not(.cleared):not(.open) .face { opacity: .75; }
+  .here .face { box-shadow: 0 0 0 2px var(--color-grey-white); }
+  .open .face, .target .face { cursor: pointer; }
+  .open .face:hover { background: var(--color-grey-slate); }
+  .target .face { border-color: var(--color-yellow-base); }
+  .ghost .face { background: var(--color-grey-slate); border: 2px solid var(--color-yellow-base); }
+  .touched .face { outline: 2px solid var(--color-yellow-base); }
+  .player { --owner: var(--color-green-base); }
+  .leader { --owner: var(--color-red-base); }
+  .gym { --owner: var(--color-yellow-base); }
+  .owner { color: var(--owner); font-weight: 600; }
+  .main { color: var(--color-grey-white); font-weight: 600; }
+  .new { color: var(--color-yellow-base); }
+  .lock, .way { position: absolute; z-index: 1; transform: translate(-50%, -50%); pointer-events: none; }
+  .lock { font-size: 12px; }
+  .way { width: 14px; height: 14px; background: var(--color-grey-mid); border-radius: 3px; }
+
+  aside { grid-row: 2 / 4; grid-column: 2; overflow: auto; padding: 4px 14px 14px; background: var(--color-grey-panel); }
+  aside pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 11px/1.4 ui-monospace, monospace; margin: 4px 0; }
+  .pile { margin: 2px 0; }
+  footer { padding: 8px 16px 12px; background: var(--color-grey-panel); }
+  #promptLine { display: flex; gap: 12px; align-items: center; min-height: 32px; font-size: 15px; color: var(--color-grey-white); }
+  #cards { display: flex; gap: 24px; margin-top: 6px; min-height: 144px; }
+  .row { display: flex; gap: 8px; }
+  .card { --owner: var(--color-green-base); width: 176px; height: 122px; text-align: left; border: 2px solid var(--color-grey-slate); padding: 6px 8px; display: flex; flex-direction: column; font-size: 11px; }
+  .card.leader { --owner: var(--color-red-base); }
+  .card:enabled { border-color: var(--owner); }
+  .card .main { font-size: 13px; }
+  .card .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; }
+  .print { display: grid; grid-template-columns: repeat(3, 10px); gap: 2px; }
+  .print i { height: 10px; background: var(--color-grey-slate); border-radius: 2px; }
+  .print i.on { background: var(--color-teal-base); }
+  .print i.center { background: var(--owner); }
+  .label { color: var(--color-teal-base); margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Card Stage Test</h1>
+  <label>Seed <input id="seed" type="number" min="0" step="1"></label>
+  <button id="startSeed">Start this seed</button>
+  <button id="newMap">New map</button>
+  <span id="counters"></span>
+</header>
+<main id="boardArea"><div id="board"></div></main>
+<aside>
+  <div id="piles"></div>
+  <h2>Last events</h2>
+  <div id="log"></div>
+  <h2>Report</h2>
+  <button id="copy">Copy the report</button>
+  <button id="autoRun">Automatic run</button>
+  <pre id="report"></pre>
+  <pre id="autoReport"></pre>
+</aside>
+<footer>
+  <div id="promptLine"><span id="prompt"></span><button id="action"></button></div>
+  <div id="cards"></div>
+</footer>
+<script src="../js/ui/lib/tokens/tokens.js"></script>
+<script src="card-stage.js"></script>
+<script src="card-stage-auto.js"></script>
+<script>
+  'use strict';
+  const CELL_LIMITS = Object.freeze({ min: 104, max: 132 }); // px; the board scrolls when the smallest cells do not fit
+  const LEADER_STEP_MS = 500; // a leader turn is a pick and a placement: about 1 second
+  const WHEEL_GAP_MS = 120; // one wheel notch or trackpad swipe is one turn
+  const AUTO_BATCH = 250; // maps between two updates of the page
+  const LOG_LINES = 7;
+  const MAX_SEED = 2147483647;
+
+  const element = (id) => document.getElementById(id);
+  const reports = []; // { map, stages: [{ number, openDoors, seconds, steps }], result }, one for each map
+  let cellSize = CELL_LIMITS.max;
+  let map = null;
+  let report = null;
+  let stage = null; // the running card stage: { flow, request, startedAt, stepStartedAt, steps }
+  let leaderTimer = 0;
+  let turn = 0; // quarter turns of the card on the stack
+  let hovered = null; // the target cell under the mouse, { x, y }
+  let lastWheelAt = 0;
+  let autoText = '';
+
+  // ---------- the course of a map ----------
+  function startMap(seed) {
+    clearTimeout(leaderTimer);
+    map = CardStage.createMap(seed);
+    report = { map, stages: [], result: 'not finished' };
+    reports.push(report);
+    stage = null;
+    hovered = null;
+    element('seed').value = seed;
+    render();
+  }
+
+  function startStage() {
+    const now = performance.now();
+    stage = { flow: CardStage.cardStage(map), request: null, startedAt: now, stepStartedAt: now, steps: [] };
+    advance();
+  }
+
+  /** The name of a step in the report. */
+  function stepName(request) {
+    if (request.type === 'place' && request.card.kind === 'gym') return request.side + ' places the gym';
+    const names = { pick: 'pick', place: 'place', respond: 'response', remove: 'removal choice' };
+    return request.side + ' ' + (request.blind ? 'blind ' : '') + names[request.type];
+  }
+
+  /** Sends an answer to the card stage and shows the next request. */
+  function advance(answer) {
+    const now = performance.now();
+    const answered = stage.request;
+    if (answered) {
+      const seconds = (now - stage.stepStartedAt) / 1000;
+      stage.steps.push({ name: stepName(answered), seconds, isStop: answered.side === 'player' });
+    }
+    const step = stage.flow.next(answer);
+    stage.stepStartedAt = now;
+    hovered = null;
+    if (step.done) return endStage(now);
+    stage.request = step.value;
+    if (step.value.type === 'place') turn = 0;
+    if (step.value.side === 'leader') return leaderStep(step.value);
+    render();
+  }
+
+  /** The leader answers after a short wait. A pass and the blind pick show nothing, so they do not wait. */
+  function leaderStep(request) {
+    const answer = CardStageAuto.choose(map, request);
+    if (request.blind || answer === null) return advance(answer);
+    render();
+    leaderTimer = setTimeout(() => advance(answer), LEADER_STEP_MS);
+  }
+
+  function endStage(now) {
+    const seconds = (now - stage.startedAt) / 1000;
+    report.stages.push({ ...map.stages[map.stages.length - 1], seconds, steps: stage.steps });
+    stage = null;
+    checkStuck();
+    render();
+  }
+
+  function checkStuck() {
+    if (CardStage.isStuck(map)) report.result = 'STUCK';
+  }
+
+  function clickAction() {
+    if (stage) return advance(null); // pass
+    if (!map.position.cleared) CardStage.clearRoom(map);
+    startStage();
+  }
+
+  function clickCard(id) {
+    const { request } = stage;
+    const card = request.cards.find((option) => option.id === id);
+    advance(request.type === 'respond' ? { card } : card);
+  }
+
+  function clickCell(x, y) {
+    if (stage) {
+      if (targetCells().some((cell) => cell.x === x && cell.y === y)) advance({ x, y, turn });
+      return;
+    }
+    const room = CardStage.roomAt(map, x, y);
+    if (!room || map.finished || !(CardStage.openRooms(map).includes(room) || canWalkTo(room))) return;
+    CardStage.enterRoom(map, room);
+    if (map.finished) report.result = 'finished';
+    checkStuck();
+    render();
+  }
+
+  const canWalkTo = (room) => room.cleared && map.position.cleared && room !== map.position;
+
+  /** The cells that the player can put the card on now. */
+  function targetCells() {
+    const request = stage && stage.request;
+    return request && request.type === 'place' && request.side === 'player' ? request.cells : [];
+  }
+
+  function turnCard(quarters) {
+    if (targetCells().length === 0) return;
+    turn = (turn + quarters + 4) % 4;
+    renderBoard();
+    renderCards();
+  }
+
+  // ---------- the board ----------
+  const same = (first, second) => !!first && !!second && first.x === second.x && first.y === second.y;
+
+  /** The board with the card on the hovered door, as a room that is only tried. Null when there is none. */
+  const triedRoom = () =>
+    hovered && targetCells().length > 0 ? { ...hovered, card: stage.request.card, turn, cleared: false } : null;
+
+  function totalsHtml(x, y, tried) {
+    const now = CardStage.totalsText(CardStage.totalsAt(map.rooms, x, y)).join('<br>');
+    if (!tried) return { html: now, changed: false };
+    const next = CardStage.totalsText(CardStage.totalsAt([...map.rooms, tried], x, y)).join('<br>') || 'No modifiers';
+    const changed = next !== (now || 'No modifiers');
+    return { html: changed ? '<span class="new">' + next + '</span>' : now, changed };
+  }
+
+  function roomTitle(room) {
+    if (!room.card) return '<span class="owner">Start</span>';
+    const owner = room.card.kind === 'gym' ? 'Leader' : room.card.owner === 'player' ? 'Player' : 'Leader';
+    return '<span class="owner">' + owner + '</span><br><span class="main">' + CardStage.cardName(room.card) + '</span>';
+  }
+
+  function cellHtml(x, y, box, open, tried) {
+    const room = CardStage.roomAt(map, x, y);
+    const isTried = same(tried, { x, y });
+    const totals = totalsHtml(x, y, tried);
+    const isTarget = targetCells().some((cell) => same(cell, { x, y }));
+    if (!room && !isTarget && !totals.html) return '';
+    const shown = room || (isTried ? tried : null);
+    const classes = ['cell'];
+    if (room) classes.push('room');
+    if (shown && shown.card) classes.push(shown.card.kind === 'gym' ? 'gym' : shown.card.owner);
+    if (room && room.cleared) classes.push('cleared');
+    if (room && room === map.position) classes.push('here');
+    if (room && (open.includes(room) || (!stage && canWalkTo(room)))) classes.push('open');
+    if (isTarget) classes.push('target');
+    if (isTried) classes.push('ghost');
+    else if (totals.changed) classes.push('touched');
+    const style = 'left:' + (x - box.left) * cellSize + 'px;top:' + (box.top - y) * cellSize + 'px;width:' + cellSize +
+      'px;height:' + cellSize + 'px';
+    return '<div class="' + classes.join(' ') + '" style="' + style + '" data-x="' + x + '" data-y="' + y +
+      '"><div class="face">' + (shown ? roomTitle(shown) + '<br>' : '') + totals.html + '</div></div>';
+  }
+
+  /** The doors of the rooms the player was in: a way to the next room, or a lock on a closed door. */
+  function doorsHtml(box) {
+    const targets = targetCells();
+    const marks = [];
+    for (const room of map.rooms) {
+      if (!room.cleared && room !== map.position) continue;
+      for (const [stepX, stepY] of CardStage.SHAPES.plus.cells) {
+        const next = { x: room.x + stepX, y: room.y + stepY };
+        if (targets.some((cell) => same(cell, next))) continue;
+        if (room.cleared && same(next, map.position) && !map.position.cleared) continue; // that room draws its own lock
+        const isWay = room.cleared && CardStage.roomAt(map, next.x, next.y);
+        const left = (room.x - box.left + 0.5 + stepX / 2) * cellSize;
+        const top = (box.top - room.y + 0.5 - stepY / 2) * cellSize;
+        const mark = isWay ? '<div class="way" ' : '<div class="lock" ';
+        marks.push(mark + 'style="left:' + left + 'px;top:' + top + 'px">' + (isWay ? '' : '&#x1F512;') + '</div>');
+      }
+    }
+    return marks.join('');
+  }
+
+  function renderBoard() {
+    const columns = map.rooms.map((room) => room.x);
+    const rows = map.rooms.map((room) => room.y);
+    // one empty cell on each side, because each empty side of a room is a door
+    const box = { left: Math.min(...columns) - 1, right: Math.max(...columns) + 1, bottom: Math.min(...rows) - 1, top: Math.max(...rows) + 1 };
+    const area = element('boardArea');
+    const fit = Math.min(area.clientWidth / (box.right - box.left + 1), area.clientHeight / (box.top - box.bottom + 1));
+    cellSize = Math.max(CELL_LIMITS.min, Math.min(CELL_LIMITS.max, Math.floor(fit)));
+    const open = stage ? [] : CardStage.openRooms(map);
+    const tried = triedRoom();
+    let html = '';
+    for (let y = box.top; y >= box.bottom; y--)
+      for (let x = box.left; x <= box.right; x++) html += cellHtml(x, y, box, open, tried);
+    const board = element('board');
+    board.style.width = (box.right - box.left + 1) * cellSize + 'px';
+    board.style.height = (box.top - box.bottom + 1) * cellSize + 'px';
+    board.innerHTML = html + doorsHtml(box);
+  }
+
+  /** Keeps the current room in view. The wheel turns a card in a placement, so it cannot scroll the board then. */
+  const showPosition = () => document.querySelector('.here').scrollIntoView({ block: 'center', inline: 'center' });
+
+  // ---------- the hand and the prompt ----------
+  function footprintHtml(card, cardTurn) {
+    const lit = CardStage.footprintCells(card, 0, 0, cardTurn);
+    let html = '<span class="print">';
+    for (let y = 1; y >= -1; y--)
+      for (let x = -1; x <= 1; x++) {
+        const isLit = lit.some((cell) => same(cell, { x, y }));
+        html += '<i class="' + (x === 0 && y === 0 ? 'center' : isLit ? 'on' : '') + '"></i>';
+      }
+    return html + '</span>';
+  }
+
+  function cardHtml(card, isPlayable, cardTurn = 0) {
+    const detail = card.kind === 'action' ? CardStage.ACTIONS[card.action].text
+      : card.kind === 'gym' ? 'The room of the gym' : 'Adjacent: ' + CardStage.effectText(card.adjacency);
+    return '<button class="card ' + card.owner + '" data-card="' + card.id + '"' + (isPlayable ? '' : ' disabled') +
+      '><span class="main">' + CardStage.cardName(card) + '</span><span>' + detail + '</span><span class="foot"><span>' +
+      card.points + ' points</span>' + (card.shape ? footprintHtml(card, cardTurn) : '') + '</span></button>';
+  }
+
+  function renderCards() {
+    const request = stage && stage.request.side === 'player' ? stage.request : null;
+    const options = (request && request.cards) || [];
+    const row = (label, cards) => '<div><div class="label">' + label + '</div><div class="row">' + cards + '</div></div>';
+    const cardsOf = (cards) => cards.map((card) => cardHtml(card, options.includes(card))).join('');
+    let html = row('Your hand', cardsOf(map.player.hand) || 'No cards');
+    if (request && request.type === 'remove') html += row('The leader hand: remove 1 card', cardsOf(request.cards));
+    const placing = request && request.type === 'place' ? request.card : null;
+    if (map.stack && map.stack.card !== placing)
+      html += row('Picked by the ' + map.stack.side, cardHtml(map.stack.card, false));
+    if (placing) html += row('Your card to place', cardHtml(placing, false, turn));
+    element('cards').innerHTML = html;
+  }
+
+  const PLAYER_PROMPTS = {
+    pick: 'Select a room card.',
+    place: 'Click a yellow door. Turn the card with R or the mouse wheel.',
+    respond: 'You can respond with an action card, or pass.',
+    remove: 'Select the card to remove.',
+  };
+
+  /** The prompt text, and the label of the action button ('' hides it). */
+  function promptNow() {
+    if (stage) {
+      const { request } = stage;
+      if (request.side === 'leader') return ['The leader plays.', ''];
+      if (request.blind) return ['Blind draw: select a room card. One of the two cards goes on the door.', ''];
+      if (request.type === 'place' && request.card.kind === 'gym') return ['Gym card: click a yellow door for the gym.', ''];
+      return [PLAYER_PROMPTS[request.type], request.type === 'respond' ? 'Pass' : ''];
+    }
+    if (map.finished) return ['You are in the gym. The map ends. The report is on the right.', ''];
+    if (report.result === 'STUCK') return ['This map is stuck: no room to enter and no card stage to start.', ''];
+    if (!map.position.cleared) return ['The doors are locked.', 'Clear room'];
+    if (map.position.stageReady) return ['Safe room. Start the card stage, or go to a different room.', 'Card Stage'];
+    return ['Click an open room to enter it.', ''];
+  }
+
+  function renderPrompt() {
+    const [text, action] = promptNow();
+    element('prompt').textContent = text;
+    element('action').textContent = action;
+    element('action').hidden = !action;
+  }
+
+  // ---------- the side panel ----------
+  function pilesHtml(side, title) {
+    const piles = map[side];
+    const names = (cards) => cards.map(CardStage.cardName).join('; ') || 'none';
+    return '<h2>' + title + '</h2><div class="pile">Draw pile: ' + piles.draw.length + ' &nbsp; Hand: ' +
+      piles.hand.length + '</div><div class="pile">Discard (' + piles.discard.length + '): ' + names(piles.discard) +
+      '</div><div class="pile">Buried (' + piles.buried.length + '): ' + names(piles.buried) + '</div>';
+  }
+
+  function renderPanel() {
+    element('counters').innerHTML =
+      '<span>Spawn Level points <b>' + map.spawnPoints + '</b> (monsters <b>+' + CardStage.monsterLevels(map) +
+      '</b>)</span><span>Escalation <b>' + map.escalation + '</b></span><span>Card stages <b>' + map.stages.length + '</b></span>';
+    element('piles').innerHTML = pilesHtml('player', 'Your piles') + pilesHtml('leader', 'Leader piles');
+    element('log').innerHTML = map.log.slice(-LOG_LINES).reverse().join('<br>');
+    element('report').textContent = reportText();
+    element('autoReport').textContent = autoText;
+  }
+
+  // ---------- the report ----------
+  const seconds = (value) => value.toFixed(1) + ' s';
+  /** The times that count for the median: an empty card stage has nothing to do and takes 0 s. */
+  const stageTimes = (entry) => entry.stages.filter((item) => !item.isEmpty).map((item) => item.seconds);
+
+  function stageText(entry) {
+    if (entry.isEmpty) return ['  Card stage ' + entry.number + ': empty, open doors ' + entry.openDoors];
+    const stops = entry.steps.filter((step) => step.isStop).length;
+    const steps = entry.steps.map((step) => '    ' + step.name + ': ' + seconds(step.seconds));
+    return ['  Card stage ' + entry.number + ': ' + seconds(entry.seconds) + ', stops ' + stops + ', open doors ' + entry.openDoors, ...steps];
+  }
+
+  function mapText(entry, index) {
+    const times = stageTimes(entry);
+    const emptyCount = entry.stages.length - times.length;
+    const gym = entry.map.gym;
+    return [
+      'Map ' + (index + 1) + ' (seed ' + entry.map.seed + '): ' + entry.result,
+      '  Card stages: ' + times.length + (emptyCount ? ' and ' + emptyCount + ' empty' : '') +
+        (times.length ? ', median ' + seconds(CardStageAuto.median(times)) + ', longest ' + seconds(Math.max(...times)) : ''),
+      '  Gym card: ' + (gym ? gym.cause + ', in card stage ' + gym.stage : 'not on the board'),
+      ...entry.stages.flatMap(stageText),
+    ];
+  }
+
+  /** Every map with a card stage. The pass line leaves out the first map. */
+  function reportText() {
+    const played = reports.filter((entry) => entry.stages.length > 0);
+    if (played.length === 0) return 'No card stage yet.';
+    const later = played.slice(1).flatMap(stageTimes);
+    const summary = later.length ? ['Median after the first map: ' + seconds(CardStageAuto.median(later))] : [];
+    return [...summary, ...played.flatMap(mapText)].join('\n');
+  }
+
+  async function copyReport() {
+    const text = [reportText(), autoText].filter(Boolean).join('\n\n');
+    const button = element('copy');
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+    } catch {
+      getSelection().setBaseAndExtent(element('report'), 0, element('autoReport'), element('autoReport').childNodes.length);
+      button.textContent = 'Press Ctrl+C';
+    }
+    setTimeout(() => (button.textContent = 'Copy the report'), 1500);
+  }
+
+  /** Plays the automatic maps in batches, so that the page stays alive. */
+  function runAutomaticMaps() {
+    const results = CardStageAuto.newResults();
+    element('autoRun').disabled = true;
+    const playBatch = () => {
+      CardStageAuto.playInto(results, AUTO_BATCH, results.maps + 1);
+      const isDone = results.maps >= CardStageAuto.DEFAULT_MAPS;
+      autoText = isDone ? CardStageAuto.resultsText(results) : 'Automatic run: ' + results.maps + ' maps';
+      element('autoReport').textContent = autoText;
+      if (isDone) element('autoRun').disabled = false;
+      else setTimeout(playBatch);
+    };
+    playBatch();
+  }
+
+  // ---------- the page ----------
+  function render() {
+    renderCards();
+    renderPrompt();
+    renderBoard();
+    showPosition();
+    renderPanel();
+  }
+
+  const newSeed = () => Math.floor(Math.random() * MAX_SEED);
+  const cellUnder = (event) => {
+    const cell = event.target.closest('.cell');
+    return cell && { x: Number(cell.dataset.x), y: Number(cell.dataset.y) };
+  };
+
+  element('newMap').onclick = () => startMap(newSeed());
+  element('startSeed').onclick = () => startMap(Number(element('seed').value) || 0);
+  element('action').onclick = clickAction;
+  element('copy').onclick = copyReport;
+  element('autoRun').onclick = runAutomaticMaps;
+  element('cards').onclick = (event) => {
+    const card = event.target.closest('.card:enabled');
+    if (card) clickCard(card.dataset.card);
+  };
+  element('board').onclick = (event) => {
+    const cell = cellUnder(event);
+    if (cell) clickCell(cell.x, cell.y);
+  };
+  element('board').onmousemove = (event) => {
+    const cell = cellUnder(event);
+    const target = cell && targetCells().some((option) => same(option, cell)) ? cell : null;
+    if (target === hovered || same(target, hovered)) return;
+    hovered = target;
+    renderBoard();
+  };
+  element('boardArea').addEventListener('wheel', (event) => {
+    if (targetCells().length === 0) return; // the wheel scrolls the board outside a placement
+    event.preventDefault();
+    if (performance.now() - lastWheelAt < WHEEL_GAP_MS) return;
+    lastWheelAt = performance.now();
+    turnCard(event.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+  document.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey) turnCard(1);
+  });
+  startMap(newSeed());
+</script>
+</body>
+</html>

@@ -139,6 +139,7 @@ Other action cards MAY lower the hand size of the leader.
 ## The gym card (Jess)
 
 - The leader SHOULD skip the gym card when it can. If the leader's weights and the blind draw of step 4 select the gym card, the player fights the gym earlier, with more resources.
+- The gym card MUST NOT be in the first hand of the leader (Jess, 2026-12-27, after the #263 test).
 - The board takes each card that a side plays. Thus the leader's deck becomes smaller, and the leader must play the gym card at the end.
 - The gym door is a door that the player can go to when the player is ready. The gym is not the forced next room.
 - Card stages MUST continue until one of these events:
@@ -400,6 +401,38 @@ The player's damage has no multiplier now (DMG_SCALAR is 1.0).
 - [Open] The exact swap delay. The first test value from the agent is 1 s.
 - [Open] The number of waves, and the number of enemies in each wave.
 - [Open] The list of level-up card effects, and the size of the damage bonuses.
+
+## Card stage test (#263)
+
+Jess played three maps on `tools/card-stage.html` on 2026-12-27. The page has no fights, and its cards are placeholders.
+
+### Results
+
+| Question | Result |
+|---|---|
+| Is a card stage short enough? | Yes. The median after the first map is 7.9 s, and the limit was 20 s. |
+| How many card stages does a map of gym 1 have? | 5, 5 and 8. The target is about 5. |
+| Can a map get stuck? | 0 stuck maps in 5,000 automatic maps |
+| Do the choices matter? | Not yet. See the findings. |
+
+A run of 500 automatic maps used the step times of Jess from maps 2 and 3. The median card stage was 9.6 s, and 8% of the card stages took more than 20 s. The times come from one player and 13 card stages, thus they are a first result.
+
+### Findings (Jess)
+
+- Jess never felt a reason to go into a room that the leader placed.
+- The leader never made Jess think "oh shoot". Jess said that the cause is probably the prototype.
+- Better cards and the grid bonuses concept may solve the two problems. Jess and the agent did not discuss grid bonuses yet.
+- The page has a lot of text. The text made the card stages of the first map longer.
+
+### Rulings (Jess)
+
+- The gym card MUST NOT be in the first hand of the leader.
+- An action card counts as a card. If a side has only action cards, the rule "the two sides have no cards" does not apply. The map continues, and an empty card stage still adds 1 to escalation.
+
+### Open (card stage test)
+
+- [Open] The grid bonuses concept.
+- [Open] The reason to go into a leader room.
 
 ## Runs, saves and modes (talk 7)
 

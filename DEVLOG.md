@@ -347,3 +347,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Changed: docs only. #263 is filed, and its plan is written.
 - Broke: nothing. No check ran, because no code changed.
 - Stopped at: the approval of the #263 plan.
+
+## 2026-12-27 night (Claude Code, home): #263 card stage test page
+- Changed: built `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`. The game did not change.
+- Result: Jess played three maps. The median card stage after the first map was 7.9 s, and 5,000 automatic maps had 0 stuck maps.
+- Decided (Jess): decision 2026-12-27-263-card-stage-test-rulings.
+- Broke: nothing. Finding: leader rooms give no reason to go in, and the leader is not a threat.
+- Stopped at: a design talk on grid bonuses and better cards.

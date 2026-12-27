@@ -345,6 +345,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 ## world
 
 - [2026-12-27, #130 room cards are the map method, and a new room locks its doors until the last wave (Jess)](docs/decisions/2026-12-27-130-room-cards-are-the-map-method.md)
+- [2026-12-27, #263 the gym card stays out of the first hand of the leader, and action cards count as cards (Jess)](docs/decisions/2026-12-27-263-card-stage-test-rulings.md) (#130)
 
 ## docs
 
