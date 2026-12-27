@@ -7,11 +7,22 @@ In-run progression (level curve, gyms, badges, elites, Elite Four, end of region
 
 ## Poke-coins
 Current behavior. On finishing a run: `time/5 + defeated/4 + 80 per boss + coins collected`,
-multiplied by the Fortune upgrade. "Per boss" now counts overworld elites and gym leaders. New account: 500 as a gift.
-Coins buy the permanent upgrades and the Shop's Team Items and Team Upgrades tabs.
+times 1.5 while the run holds the Amulet Coin. "Per boss" now counts overworld elites and gym leaders. New account: 500 as a gift.
+Coins buy the permanent upgrades, everything in the Main Menu Shop (its tabs are Pokeballs, Character Upgrades, Team Items
+and TMs) and more Pokebox boxes. Prices: docs/specs/items/balance.md.
 
-## Permanent upgrades, per Pokemon
-Placeholder behavior (CP5-8). The upstream Upgrades screen (opened from the Upgrade button on a Pokemon in the Team screen since 2026-11-01; no main menu entry) is live with 13 per-Pokemon upgrades: Vitality, Strength, Stride, Reflexes, Carapace, Synthesis, Magnet, Wisdom, Fortune, Repertoire (start with 2 moves), Critical Hit, Card Reroll and Veto (block a move from the cards). Each Pokemon has its own and they only count when you play with it. Current value: see js/data/upgrades.js. The meta-progression redesign is deferred to its own branch (2026-10-18, Upgrade rework).
+## Permanent upgrades, per copy
+Current behavior (#97). Each upgrade is bought with PokeCoins for one copy, in the Team menu's Upgrade popup, and it is lost if the copy
+is sold or released. Prices, steps and level bands: current value, see js/data/upgrades.js and docs/specs/progression/balance.md
+"Per-copy upgrades" (the numbers are `[Proposed]` until #166 has run data).
+
+- **Base stats** (10 levels each): HP++, Atk++, Def++, Sp.Atk++, Sp.Def++ and Speed++.
+- **Power** (5 levels each): Critical Hit++, Cooldown++ and Regeneration++.
+- **Starting Moves** (2 levels): Starting Move Choice, then Second Starting Move. Both can be bought now, and they start to act
+  with the start move picker (#150).
+- The level caps of the base stats and the power upgrades open as the copy's OOR level rises. A price follows the species' base stat total.
+- The old per-species upgrades, and the account-wide Magnet, Fortune, Card Reroll and Veto levels, are no longer read. Those four
+  return as Character Upgrades (#172).
 
 ## Level-up and in-run upgrades
 `[Approved]` (team cards, slice 5b, Jess 2026-10-30 and 2026-10-31; the family draft and unlimited upgrades carry over from the 2026-10-18 upgrade rework). Card rules: combat-architecture D4.
