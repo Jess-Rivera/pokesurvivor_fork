@@ -368,3 +368,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): Start and the height map are random, and each leader has height weights. The last empty cell becomes the Gym.
 - Broke: nothing. No code changed.
 - Stopped: at the points talk, with 4 open questions.
+
+## 2026-12-27 late night (Claude Code, home): #130 talk 10, points, cell bonuses and cards
+- Changed: new files `130-cell-bonuses.md` and `130-card-design.md`. `130-board-and-gym-call.md` points to them. CLAUDE.md says that Jess decides when the agent writes.
+- Decided (Jess): decision 2026-12-27-130-card-design-restart (four card types, Class cards, the timer and the gauge). The points rulings are in 2026-12-27-130-board-and-gym-call.
+- Broke: nothing. No code changed.
+- Stopped: at the open list of `130-card-design.md`.

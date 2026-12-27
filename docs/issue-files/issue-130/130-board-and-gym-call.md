@@ -2,6 +2,13 @@
 
 Design talk between Jess and the AI agent on 2026-12-27 (Claude Code), after the card stage test (#263). This file holds the newest rules of the room card method. If it disagrees with `130-room-cards.md`, this file wins. It is not a spec, and no code uses it.
 
+Two newer files win over this file (talk 10):
+
+| File | What it replaces here |
+|---|---|
+| `130-card-design.md` | The card stage, the card types, and the hand and discard rules |
+| `130-cell-bonuses.md` | The kinds of cell bonuses and their lists |
+
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
 
@@ -86,8 +93,9 @@ The number of Response cards sets how frequently the game stops the player (Idea
 
 - Each card MUST have a point cost. Action cards and Response cards have one too.
 - The points move the level of the monsters and of the leader. The current placeholder is 100 points for 1 level.
-- The level also rises by a fixed amount at each card stage (the steady rise).
-- Jess considers a negative point cost for the cards of the leader. This part is not final. The two sides then share one rope:
+- The level also rises by a constant amount at each card stage (the steady rise). The amount MUST match the number of levels that an average player gets in one card stage cycle.
+- The cards of the leader MUST have a negative point cost. Thus the two sides share one rope.
+- After the lock, the points move only the wild level. The lock applies only to the player and the leader.
 
 | Side | A strong card | The price |
 |---|---|---|
@@ -169,24 +177,14 @@ Effects of the rules (Idea):
 
 - A cell bonus is an independent thing on a cell. It MUST fire one time only.
 - The player MUST see each cell bonus from the start of the map, as the player sees the heights.
-- A bonus cell MUST show two halves: one for the player and one for the leader. The side that puts a card on the cell gets its half.
-- The two halves MUST roll independently. Thus one half can be `onPlace` while the other half is `onClear`.
-- A bonus fires at one of two times: `onPlace` or `onClear`. No bonus is for the Gym.
+- An `onPlace` cell MUST show two halves: one for the player and one for the leader. The side that puts a card on the cell gets its half.
+- A bonus cell is one of two kinds: `onPlace` or `onClear`. No bonus is for the Gym.
+- An `onClear` cell has one curseboon for the player, not two halves (Jess, talk 10).
 - If a bonus cannot work in the room, it is lost. For example, an `onClear` bonus is lost in a room that has no fight.
 - About 5% to 15% of the cells SHOULD have a bonus.
 - There MUST be 2 or more empty cells between Start and a bonus cell. Thus the shortest route from Start to the bonus is 3 steps or more.
 
-Example bonuses from Jess. A row does not make a pair, because the two halves roll independently. The full list gets its own talk, as the card contents do.
-
-| Time | Player half | Leader half |
-|---|---|---|
-| `onPlace` | Extra small chests | {type} bonus for the wild Pokemon |
-| `onPlace` | 1 more large chest | 1 more respawn |
-| `onPlace` | {type} bonus for the Pokemon of the player | An environmental hazard |
-| `onPlace` | Heal a small percent on the first entry (very rare) | |
-| `onPlace` | Silver costs are 10% lower | |
-| `onClear` | 20% more PokeCoins | [Open] |
-| `onClear` | Heal a small percent on the first clear | [Open] |
+The lists are in `130-cell-bonuses.md`.
 
 - A {type} bonus MUST apply only until the first clear of that room.
 - The PokeCoin bonus MUST pay 20% of the PokeCoins that the room paid. It pays after the clear.
@@ -209,12 +207,9 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 
 ## Open
 
-- [Open] The amount of the steady rise. The agent proposes the number of levels that an average player gets in one card stage cycle.
-- [Open] The negative point cost of the leader cards. The agent proposes yes, because each strong leader card then has a price.
-- [Open] The effect of the points after the lock. The agent proposes that they move only the wild level.
-- [Open] Does the board continue to grow in each loop, or does it start again at 5 x 5? Jess said that 5 x 5 is only for gym 1 of loop 1.
+- [Open, later] The size of the board in loop 2 and after it. Jess wants to complete the design of loop 1 first.
 - [Open] The gym at which the board first has a +2 cell. Idea: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
-- [Open] The full list of cell bonuses (its own talk). The `onClear` bonuses of the leader half have no example from Jess. The agent proposes a reward for the player who clears the room. The clear can remove the bad adjacency effects of that card, lower the level by some points, or copy that card for the map.
+- [Open] More cell bonuses, and how a curseboon rolls (`130-cell-bonuses.md`).
 - [Open] How the weights of each leader change the noise field (its own talk).
 - [Open] The minimum size of a deck.
 - [Open] The real cards of the three types, most of all leader cards that are a threat.
