@@ -781,9 +781,6 @@ G.Social = (() => {
     return v;
   }
 
-  // On signing out or deleting the account.
-  G.DB.onLeave((why) => stop(why));
-
   return {
     start,
     stop,

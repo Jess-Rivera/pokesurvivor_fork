@@ -1170,11 +1170,6 @@ input[type='range']::-moz-range-thumb {
 }
 
 /* ============ nube, aviso legal ============ */
-.btn.google {
-  background: linear-gradient(180deg, #ffffff, #dfe6f2);
-  color: #1f2a44;
-  text-shadow: none;
-}
 .sync {
   display: inline-block;
   width: 9px;
@@ -1183,16 +1178,6 @@ input[type='range']::-moz-range-thumb {
   border-radius: 2px;
   box-shadow: 0 0 0 2px #0b1838;
   vertical-align: 1px;
-}
-.sync.ok {
-  background: #5fe08a;
-}
-.sync.syncing,
-.sync.pending {
-  background: #ffd23f;
-}
-.sync.offline {
-  background: #ff5f6d;
 }
 .sync.local {
   background: #9fb1c9;

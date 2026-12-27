@@ -1461,7 +1461,7 @@ G.Flow = {
     G.Updater.init();
     G.Audio.music('village'); // plays after the first click (the browser requires it)
     G.Game.init();
-    // The database (cloud or local) restores the previous session.
+    // The database restores the previous session.
     G.DB.ready().then((restored) => {
       document.getElementById('boot').classList.add('hidden');
       // In another task: creating the sound to check it costs ~60 ms and must not block loading.
@@ -1527,7 +1527,6 @@ G.Flow = {
     if (G.Game.state !== 'ui') G.Game.toUI();
     G.Audio.music('village');
     G.MenuUI.open();
-    G.LoginUI.offerRecovery();
   },
   play() {
     G.Game.startRun();

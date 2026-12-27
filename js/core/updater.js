@@ -6,14 +6,10 @@
  *     by GitHub Pages: it costs nothing).
  *   - If NOT in a game: a "updating in 5 s…" notice and it reloads.
  *     If in the Shop, the upgrade shop, the settings or typing in
- *     a field, it waits until done. In a co-op room, it reloads
- *     anyway (decision of 2026-10-12).
+ *     a field, it waits until done.
  *   - If IN A GAME: it is not touched. On finishing, the run is saved as
- *     always (records, coins, ranking) and, on returning to the menu, it
+ *     always (records, coins) and, on returning to the menu, it
  *     reloads.
- *   - Before reloading it waits for the saved game to upload to the cloud
- *     (a few seconds at most; otherwise it stays in this browser and uploads on
- *     entering).
  * It only works on the published site (with app.min.js); in dev.html or by
  * double-click (file://) it does nothing.
  */
@@ -53,19 +49,6 @@ G.Updater = (() => {
     return true;
   }
 
-  async function reload() {
-    // Let the saved data upload to the cloud before reloading (6 s at most).
-    const dirty = G.DB.syncState && G.DB.syncState !== 'ok' && G.DB.syncState !== 'local';
-    if (dirty) {
-      try {
-        await Promise.race([G.DB.flush(), new Promise((r) => setTimeout(r, 6000))]);
-      } catch (e) {
-        /* stays in this browser */
-      }
-    }
-    location.reload();
-  }
-
   function countdown() {
     counting = true;
     let n = COUNTDOWN;
@@ -76,7 +59,7 @@ G.Updater = (() => {
         return;
       } // a game has started: it waits
       if (n <= 0) {
-        reload();
+        location.reload();
         return;
       }
       G.UI.toast('A new version of the game is out: updating in ' + n + ' s…', 1500, '', { id: COUNTDOWN_TOAST_ID });
