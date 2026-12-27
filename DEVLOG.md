@@ -333,3 +333,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Broke: a script moved the end quote of 50 `canonical:` fields to the next line. The repair came before the commit.
 - `js/` changed in comments only. `node tools/check.js` passed. No smoke ran.
 - Stopped at: the kebab names in `tools/`. Two questions for Jess are in STATE.md.
+
+## 2026-12-27 close (Claude Code, home): #262 complete
+- Changed: 22 scripts and the Move Review launcher in `tools/` have kebab names. The Shop lines in `item-rules.md` match the code.
+- Changed: the old paths are gone from the live docs, the UI library board, and issues #111, #29 and #38.
+- Decided (Jess): the old-name search skips `docs/issue-files/`. The new areas for old decisions can wait.
+- Broke: nothing. `node tools/check.js` passed. Jess ran `dev.html` and `tools/library.html`, and both are good.
+- Stopped at: the merge into `main`. Next is the map method of #130.

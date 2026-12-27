@@ -1,13 +1,13 @@
-// tools/library/colours-canon.js: the canon reference sets from docs/UI-PALETTES.md. A plain script sharing the board's globals; index.html
+// tools/library/colours-canon.js: the canon reference sets. A plain script sharing the board's globals; index.html
 // loads the board's files in order, board.js first and start.js last.
 'use strict';
-// ---------- canon reference sets from docs/UI-PALETTES.md (Bulbapedia three-tone palettes; not counted) ----------
-const PALETTES_DOC = 'docs/UI-PALETTES.md';
-/** A canon set's swatch: [light, base, dark] as written in UI-PALETTES.md. */
+// ---------- canon reference sets (Bulbapedia three-tone palettes; not counted) ----------
+const PALETTES_SOURCE = 'Bulbapedia palettes';
+/** A canon set's swatch: [light, base, dark] as Bulbapedia lists them. */
 const canonRamp = (label, job, [lightHex, baseHex, darkHex], section) => ({
   label,
   job,
-  source: PALETTES_DOC + ' "' + section + '"',
+  source: PALETTES_SOURCE + ' "' + section + '"',
   colours: [
     ['light', null, lightHex],
     ['base', null, baseHex],

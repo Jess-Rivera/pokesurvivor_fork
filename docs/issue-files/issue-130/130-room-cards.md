@@ -363,7 +363,7 @@ Facts from the talk (Idea). None of these items ranks an option.
 | Tests now | `tools/smokes/` holds 391 files. Most of the files read class fields, and thus most of them break in the rewrite. |
 | Ways to limit tests | A cap for each system. One file for each system. A check only after a bug gets past a feel test. Only the four kinds of the 2026-11-14 rule, with the retune test. |
 | Other work | The rewrite can absorb or waste #111, #187 to #204 and #219. #256 (PixiJS) also changes the renderer. |
-| Deferred code | `js/net/` reads entities directly. Under local-first, the code stays broken until the cloud phase. |
+| Deferred code | The old network code read entities directly. #262 removed it, and the git tag `cloud-phase-reference` holds it. |
 | Saves | Saves hold copies, not live entities. Thus the save format does not change. |
 
 ### ECS libraries (Idea)

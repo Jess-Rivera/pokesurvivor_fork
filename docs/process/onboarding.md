@@ -188,8 +188,8 @@ propose or implement cloud or multiplayer work during the local-first phase.
 - Firebase project is **pokesurvivor-free**. **Never enable "Identity Platform"**
   (or MFA / blocking functions / "Upgrade to enable"): it bills per user. The free
   tier is a hard design constraint, and the code is tuned to minimize reads/writes
-  (the measured budget is in FIREBASE.md at the git tag `cloud-phase-reference`).
-- Cloudflare TURN worker is capped at **$5/month** (TURN.md at the same tag).
+  (the measured budget is in the Firebase doc at the git tag `cloud-phase-reference`).
+- Cloudflare TURN worker is capped at **$5/month** (the TURN doc at the same tag).
 - `MAINTENANCE` flag lives in `js/main.js`; `?dev` lets you in to test during maintenance.
 
 ## 7. Where do I add a new feature?

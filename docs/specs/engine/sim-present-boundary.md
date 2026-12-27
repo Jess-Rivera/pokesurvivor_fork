@@ -47,7 +47,7 @@ These are the concrete places where sim reaches into presentation. They are the 
 ## Pointers
 - Worked examples live in js/entities/enemy.js (hurt, showHurt, die, update) and js/game.js (loop, frame, update, render, drawScene).
 - Related TODO: "More accurate hitboxes" (per-species collision radius from opaque pixels, offline into a data file) is the same work as offender #2, do them together.
-- MP background: docs/MP-PARKED-NOTES.md at the git tag `cloud-phase-reference` (read when the cloud/MP phase begins).
+- MP background: the parked multiplayer notes in `docs/` at the git tag `cloud-phase-reference` (read when the cloud/MP phase begins).
 
 ## Paid down (log)
 - 2026-10-22, rework/gym-progression: the event channel EXISTS now: js/core/simbus.js (G.SimBus: on, off, emit, record, stopRecording). Named SimBus because G.Events is the mid-game events system (horde, golden hour). Rules for events are in the simbus.js header: type 'area:name', plain-data payload that carries facts never display text, synchronous, a throwing subscriber is isolated, subscribers register once at boot.

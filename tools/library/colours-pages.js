@@ -1,8 +1,8 @@
 // tools/library/colours-pages.js: the Colours pages: Reference Not in Game, Unified and the Fold Map. A plain script sharing the board's globals; index.html
 // loads the board's files in order, board.js first and start.js last.
 'use strict';
-// ---------- Reference Not in Game: the UI-PALETTES sets the game does not use (Jess 2026-11-18) ----------
-// Read from the board's doc data (doc-colours.js, generated from docs/UI-PALETTES.md), so the tab follows the doc.
+// ---------- Reference Not in Game: the canon palette sets the game does not use (Jess 2026-11-18) ----------
+// Read from the board's doc data (doc-colours.js, hand-kept), so the tab follows that file.
 const unaccent = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const camelName = (text) =>
   unaccent(text)
@@ -10,10 +10,10 @@ const camelName = (text) =>
     .filter(Boolean)
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join('');
-/** A UI-PALETTES section's rows as [name, [light, base, dark]] (each row is listed once per hex in the doc data). */
+/** A canon palette section's rows as [name, [light, base, dark]] (each row is listed once per hex in the doc data). */
 function paletteRows(section) {
   const lines = (window.LIBRARY_DOC_COLOURS || [])
-    .filter((entry) => entry.doc === 'UI-PALETTES.md' && entry.section === section)
+    .filter((entry) => entry.doc === 'canon-palettes' && entry.section === section)
     .map((entry) => entry.line);
   return [...new Set(lines)]
     .map((line) => line.split('|').map((cell) => cell.trim()))
@@ -274,9 +274,9 @@ const COLOUR_TABS = [
     id: 'reference',
     title: 'Reference Not in Game',
     note:
-      'Every docs/UI-PALETTES.md set the game does not use: Seasons, Regions, Egg Groups, the bag pockets outside ' +
-      'Generation IV and the Gen I Special stat. Read from the doc, so it follows any edit there (rerun ' +
-      'tools/library_doc_colours.js).',
+      'Every canon palette set the game does not use: Seasons, Regions, Egg Groups, the bag pockets outside ' +
+      'Generation IV and the Gen I Special stat. Read from ' +
+      'tools/library/doc-colours.js, so it follows any edit there.',
     draw: referencePage,
   },
 ];
