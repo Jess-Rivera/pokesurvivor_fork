@@ -55,7 +55,7 @@ python tools/make_seo_pages.py # builds the Spanish + English SEO pages, en/inde
 
 Move Lab (dev tool, never shipped): open `tools/move-lab.html` (double-click or the local server). It loads the real move scripts, lists every routed move, loads a gym leader's lineup for any loop and level (each mon with its own moves and cards), and folds upgrade cards into each mon's moves, with base vs effective fields, the leader form and reach, and a paste-ready `moves` / `cards` block for js/data/gyms.js.
 
-Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (docs/move_rework_holding/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
+Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (tools/move-data/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
 
 UI Library (dev tool, never shipped, #155): open `tools/library/index.html` (double-click; `tools/library.html` redirects there). The board: the tokens, every G.Lib primitive drawn by the real piece with placeholder data, and the approved composites, each by its board name. The UI reference since #126 (decision 2026-11-30-126-hud-style-retires-slice-by-slice). Design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board). The older one-page tools/ui-library.html (#147) was deleted 2026-11-30.
 
@@ -115,8 +115,8 @@ directly in English, with no `lang-en.js` entry.
 ### `js/data/` (static game data; some generated)
 - `pokedex.js` the 966 Pokemon (stats, names, types; `leg` = legendary flag). Generated.
 - `sprites-meta.js` sprite sheet metadata (`hv` hover flag, `sa` shiny-alt geometry). Generated, large, skip when reading.
-- `moves.js` (`G.Moves`) since slice 7b: the learn pools per type, `RETIRED` (retired id to replacement, Bubble and Hail), the starting move per type and a slim slot instance (id, name, type, cd, timer) read from `G.MoveDefs`. It holds no move data; display reads `G.MoveInfo`. The old legacy table is archived at docs/move_rework_holding/legacy-moves.js for the tools.
-- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/MOVE-AXIS-SCHEMA.md), `moves-generated.js` (`G.MoveData`, generated from docs/move_rework_holding/move-conversions-described.json by `tools/export_moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
+- `moves.js` (`G.Moves`) since slice 7b: the learn pools per type, `RETIRED` (retired id to replacement, Bubble and Hail), the starting move per type and a slim slot instance (id, name, type, cd, timer) read from `G.MoveDefs`. It holds no move data; display reads `G.MoveInfo`. The old legacy table is archived at tools/move-data/legacy-moves.js for the tools.
+- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/MOVE-AXIS-SCHEMA.md), `moves-generated.js` (`G.MoveData`, generated from tools/move-data/move-conversions-described.json by `tools/export_moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
 - `enemies.js` enemy roster and tiers. `starters.js` the 29 starters + personality test.
 - `leader-ai-settings.js` (`G.LeaderSettings`) the leader AI's baseline settings, tuning tables and per-gym `ai` resolution (LEADER-AI "Authoring a leader"); each name is also on `G.LeaderAI`. Loads after gyms.js.
 - `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/ITEMS.md is generated from these by tools/items_report.js.
@@ -200,7 +200,7 @@ propose or implement cloud or multiplayer work during the local-first phase.
 
 ## 7. Where do I add a new feature?
 
-- **New move:** while the move schema branch is live, author it in docs/move_rework_holding/move-conversions-described.json (grammar: docs/MOVE-AXIS-SCHEMA.md),
+- **New move:** while the move schema branch is live, author it in tools/move-data/move-conversions-described.json (grammar: docs/MOVE-AXIS-SCHEMA.md),
   run `node tools/export_moves.js`, add hand-set fields to `js/data/move-overrides.js`, and give it a MOVE-INTENT entry if it needs a ruling.
   It runs as soon as it has a resolved def (G.MoveRoute.routed), and gets an intent scenario; add it to a type pool in `js/data/moves.js` so Pokemon can learn it.
   Its card text, icon badge and sheet rows

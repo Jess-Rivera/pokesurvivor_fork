@@ -9,6 +9,7 @@ art_test_mockups/
 ohmyposh transfer/
 tools/out/
 tools/cache/
+tools/move-data/
 js/data/pokedex.js
 js/data/sprites-meta.js
 js/data/moves-generated.js

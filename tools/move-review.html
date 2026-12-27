@@ -928,7 +928,7 @@ ${plan.note ? '\n' + escapeHtml(plan.note) : ''}</div>
       $('#copy-json').onclick = async () => {
         const shown = $('#copy-status');
         try {
-          const response = await fetch('/docs/move_rework_holding/import-batches/' + encodeURIComponent(batchName()));
+          const response = await fetch('/tools/move-data/import-batches/' + encodeURIComponent(batchName()));
           if (!response.ok) throw new Error('could not read the batch file');
           await navigator.clipboard.writeText(await response.text());
           shown.textContent = 'copied ' + batchName();

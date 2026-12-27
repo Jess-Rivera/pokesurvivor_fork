@@ -1,13 +1,13 @@
 // Stage 0 intent scenarios (docs/current feature planning/move-schema-post-auth/stage-0.md), offline checks (Node only).
 // Usage from the repo root:  node docs/proposals/move-intent-harness.js .
-// Runs every scenario in docs/move_rework_holding/move-intent-scenarios.json whose move is routed (G.MoveRoute.routed: a resolved def, not retired; until 7b-2b read from
+// Runs every scenario in tools/move-data/move-intent-scenarios.json whose move is routed (G.MoveRoute.routed: a resolved def, not retired; until 7b-2b read from
 // js/systems/move-route.js as text) against the REAL sim, effects, stages, status, enemy and player code, at dt 1/60 and 1/30; the
 // hit counts must agree between the two. Scenarios for unrouted moves, with `waitsFor` (a later slice) or with `blockedBy` (an open
 // owner decision) are skipped. Engine setup copied from docs/proposals/move-selfcast-harness.js (stubs for the enemy
 // manager, world, weather, audio, camera and FX). Expected outcomes are hand-written in the JSON, never derived here.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
-const SCEN = process.env.MOVE_INTENT_SCENARIOS || R + '/docs/move_rework_holding/move-intent-scenarios.json';
+const SCEN = process.env.MOVE_INTENT_SCENARIOS || R + '/tools/move-data/move-intent-scenarios.json';
 const load = p => vm.runInThisContext(fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 const TYPES = ['normal','fire','water','grass','electric','ice','fighting','poison','ground','flying','psychic','bug','rock','ghost','dragon','dark','steel','fairy'];

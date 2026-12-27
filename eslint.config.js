@@ -25,6 +25,7 @@ module.exports = [
       'assets/',
       'tools/out/',
       'tools/cache/',
+      'tools/move-data/',
       'docs/',
       'art_test_mockups/',
       'ohmyposh transfer/',

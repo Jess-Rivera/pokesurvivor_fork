@@ -1,8 +1,8 @@
 // tools/kanto_batch1.js: Kanto import batch 1 (docs/KANTO-BOSS-MOVE-IMPORTS.md, "Maps to the schema"), 110 moves.
-// Each move takes its facts from pokeapi (api_move_dataset.json) and its shape from a pattern copied off a catalog move.
+// Each move takes its facts from pokeapi (api-move-dataset.json) and its shape from a pattern copied off a catalog move.
 // Usage: node tools/kanto_batch1.js            write tools/kanto-batch1-data.js for tools/kanto-batch1-review.html
 //        node tools/kanto_batch1.js --apply    also write the moves into move-conversions-described.json (then run export_moves.js)
-// Overrides: docs/move_rework_holding/kanto-batch1-overrides.json (exported from the review page). A pattern override is applied
+// Overrides: tools/move-data/kanto-batch1-overrides.json (exported from the review page). A pattern override is applied
 // here; a `json` override replaces those top-level fields; plain-text notes are listed for the agent to apply by hand.
 // Do not --apply again (found 2026-11-27): ring sizes were retuned in the source json after the batch, and --apply would put
 // the old ones back. Later imports use tools/move_import.js.
@@ -10,7 +10,7 @@ const fs = require('fs'),
   path = require('path');
 const root = path.resolve(__dirname, '..');
 const { PATTERNS, entry, applyToSource, loadApi, SRC } = require('./move-import-patterns.js'); // the shared shape patterns (#141)
-const OVR = path.join(root, 'docs/move_rework_holding/kanto-batch1-overrides.json');
+const OVR = path.join(root, 'tools/move-data/kanto-batch1-overrides.json');
 const OUT = path.join(__dirname, 'kanto-batch1-data.js');
 const LABEL = 'Kanto batch 1';
 const api = loadApi();

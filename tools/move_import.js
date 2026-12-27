@@ -1,5 +1,5 @@
 // tools/move_import.js: a move import batch (#141) -> catalog proposals. A batch is one JSON file in
-// docs/move_rework_holding/import-batches/: per move its shape pattern and options (the patterns of tools/move-import-patterns.js),
+// tools/move-data/import-batches/: per move its shape pattern and options (the patterns of tools/move-import-patterns.js),
 // the facts pokeapi leaves out (Gen 9 rows have no effect data), and the edits saved from the Move Review page
 // (tools/move-review.html): `json` replaces those top-level fields of the built entry, `cd` and `cdWhy` become a row in
 // js/data/move-overrides.js, `status` and `note` are the review's own. A move whose pattern is null waits for its ruling: the
@@ -16,7 +16,7 @@ const fs = require('fs'),
   cp = require('child_process');
 const root = path.resolve(__dirname, '..');
 const { entry, applyToSource, loadApi, SRC } = require('./move-import-patterns.js');
-const BATCH_DIR = path.join(root, 'docs/move_rework_holding/import-batches');
+const BATCH_DIR = path.join(root, 'tools/move-data/import-batches');
 const OVERRIDES = path.join(root, 'js/data/move-overrides.js');
 // What a pokeapi row without effect data (meta null) reads as: no ailment, flinch, crit, drain, healing or stat chance.
 const NO_META = {

@@ -450,7 +450,7 @@ Plain damage; damage with riders (burn, poison, paralysis, freeze, confusion, fl
 Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in the catalog, held out of player pools (`G.Moves.HELD`, js/data/moves.js) until pools follow mainline learnsets. Held back to later slices: Mud-Slap, Mirror Shot, Hone Claws (accuracy trackers), Throat Chop (silence).
 
 - Source: `tools/kanto_batch1.js` builds each move from pokeapi plus a pattern copied off a catalog move (melee swing, shot, beam, strike, falls, ring, burst, status shot, self-cast, multi-hit). `--apply` splices them into move-conversions-described.json; then `node tools/export_moves.js`.
-- Review: `tools/kanto-batch1-review.html` shows each move's facts, the proposal in words, and override slots (pattern, shape, delivery, payload, cooldown, note). Export saves `kanto-batch1-overrides.json`; put it in docs/move_rework_holding/ and rerun the generator. Plain-text overrides are applied by hand.
+- Review: `tools/kanto-batch1-review.html` shows each move's facts, the proposal in words, and override slots (pattern, shape, delivery, payload, cooldown, note). Export saves `kanto-batch1-overrides.json`; put it in tools/move-data/ and rerun the generator. Plain-text overrides are applied by hand.
 - Runtime added: `sleep` is a legal ailment in the grammar; recoil `trigger: hit` pays a fraction of the damage dealt (gym leaders pay nothing yet, they have no payHp). Self heals (Recover, Synthesis, Moonlight) are one 0.1 s heal-over-time tick of 50% max HP.
 - Status cooldowns (move-overrides.js, signed off 2026-11-02): sleep shots 4 s; paralysis, poison, confusion and trap shots 3.5 s; foe drops 3 s; heals 12 s. Pure raises have none (they cast when their Gate opens).
 - Review (Jess, 2026-11-02): all 111 shapes kept as built (no overrides file). Every move has a hand-derived scenario (shape, plus a rolled-riders scenario where a rider has a chance); flinch is not checked (the harness has no flinch key). Batch signed off in batchReviewed; Sand Tomb cd 2.5 (MOVE-INTENT sand-tomb). The moves stay held until learnset pools.
@@ -469,6 +469,6 @@ Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in 
 
 ## Notes for the import work
 
-- Each import goes through the move data pipeline (`docs/MOVE-AXIS-SCHEMA.md`, the source JSON under `docs/move_rework_holding/`, then `tools/export_moves.js`) and the move review rule in CLAUDE.md.
+- Each import goes through the move data pipeline (`docs/MOVE-AXIS-SCHEMA.md`, the source JSON under `tools/move-data/`, then `tools/export_moves.js`) and the move review rule in CLAUDE.md.
 - A move also needs a gym form (`G.Gyms.formOf`: melee, nova, strike, shot or buff) before a leader can cast it. Status moves that are not self raises (Thunder Wave, Hypnosis, Confuse Ray, Reflect, Screech) have no leader form today.
 - The rulings in "Decisions needed" become MOVE-INTENT entries, so each move is owned from then on (CLAUDE.md "Move review rule").

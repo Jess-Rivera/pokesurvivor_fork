@@ -2,7 +2,7 @@
 // Usage: node tools/move-review-server.js [--port 8790]     then open the printed address
 //        node tools/move-review-server.js --state <batch>   (internal) print one batch's review state as JSON
 // It serves the repo folder (like the python server the smokes use) on 127.0.0.1 only, plus a small API:
-//   GET  /api/batches                   the import batches (docs/move_rework_holding/import-batches/)
+//   GET  /api/batches                   the import batches (tools/move-data/import-batches/)
 //   GET  /api/state?batch=<name>        per move: facts, MOVE-INTENT entry, batch plan, built entry, resolved def, scenarios
 //   POST /api/save    {batch, id, edit} the page's edits into the batch file, then the import, the export and the validator
 //   POST /api/status  {batch, id, status}  proposed, needs-ruling or signed-off (signed-off also writes batchReviewed)
@@ -19,9 +19,9 @@ const root = path.resolve(__dirname, '..');
 const importer = require('./move_import.js');
 const { PATTERNS, PATTERN_OPTIONS, COMMON_OPTIONS } = require('./move-import-patterns.js');
 const DEFAULT_PORT = 8790;
-const SCENARIOS = path.join(root, 'docs/move_rework_holding/move-intent-scenarios.json');
+const SCENARIOS = path.join(root, 'tools/move-data/move-intent-scenarios.json');
 const INTENT = path.join(root, 'docs/MOVE-INTENT.md');
-const SOURCE = path.join(root, 'docs/move_rework_holding/move-conversions-described.json');
+const SOURCE = path.join(root, 'tools/move-data/move-conversions-described.json');
 const GENERATED = path.join(root, 'js/data/moves-generated.js');
 const OVERRIDES = path.join(root, 'js/data/move-overrides.js');
 // The top-level entry fields a `json` edit may replace (the shape, delivery and payload axes, and the two numbers).

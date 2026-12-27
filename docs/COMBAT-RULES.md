@@ -10,7 +10,7 @@ Precedence: this file beats BOSS-REWORK section 3c, the decisions archive, docs/
 
 Tags are defined in CLAUDE.md: [Approved], [Legacy behavior], [Proposed], [Open].
 
-Paths: since slice 7b (2026-11-01) there is one move path, the move schema path (js/systems/move-*.js). "The legacy path" in history notes means the deleted move code (the old js/data/moves.js table and the player half of js/systems/combat.js; a frozen copy of the table is docs/move_rework_holding/legacy-moves.js).
+Paths: since slice 7b (2026-11-01) there is one move path, the move schema path (js/systems/move-*.js). "The legacy path" in history notes means the deleted move code (the old js/data/moves.js table and the player half of js/systems/combat.js; a frozen copy of the table is tools/move-data/legacy-moves.js).
 
 ## Stats and HP
 

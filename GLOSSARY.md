@@ -340,7 +340,7 @@ A move after defaults, derived values (cd, basePower, range) and overrides; `G.M
 `G.MoveRoute.routed(id)`: the move has a resolved def and is not retired, so G.MoveSim runs it. The ROUTED list and the `?newcombat` flag were removed in slice 7b.
 
 **legacy path**:
-The old `kind`-based player-move code (the player half of combat.js, the old moves.js table, kinds.js, mechanics.js), deleted in slice 7b (2026-11-01). Its table is archived at docs/move_rework_holding/legacy-moves.js for the tools.
+The old `kind`-based player-move code (the player half of combat.js, the old moves.js table, kinds.js, mechanics.js), deleted in slice 7b (2026-11-01). Its table is archived at tools/move-data/legacy-moves.js for the tools.
 
 **G.MoveInfo**:
 js/ui/move-info.js: what the menus, cards, icons and cast animation show about a move (name, type, badge, generated text), read from `G.MoveDefs`.

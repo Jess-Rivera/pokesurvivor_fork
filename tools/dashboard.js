@@ -16,7 +16,7 @@ const SKIP_DIRS = new Set([
   'out',
   '.git',
   '_delete_',
-  'move_rework_holding',
+  'move-data',
 ]);
 // History and logs are not specs: their tags and paths describe the past, so they stay out of the design map.
 const HISTORY_DOC =

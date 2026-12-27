@@ -21,7 +21,7 @@ DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/en
 ## Efficient repository exploration
 After startup, search for the task's feature or identifier and open only the matches, their direct callers and the
 relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data
-(js/data/sprites-meta.js, js/data/pokedex.js, docs/move_rework_holding/) unless the task needs them, then read by range.
+(js/data/sprites-meta.js, js/data/pokedex.js, tools/move-data/) unless the task needs them, then read by range.
 
 ## Local-first (hard scope boundary)
 Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and all of
