@@ -27,7 +27,7 @@ const base = { U: null, Sprites: { Animator: class { update() { } loop() { } pla
   Game: { player: pl, st: { get time() { return clock; } }, everyone: () => [pl], grantLevels: n => { log.levels += n; }, reviveTeam: () => { log.revives++; }, badgeBoost: (st, pc) => log.boosts.push(st + ':' + pc), offerBond: () => { log.bondOffers++; }, flash() { } },
   Pickups: { drop() { }, dropXp() { }, pullAll() { } }, Items: { roll: () => 'x' }, Log: { on: false },
   UI: { $: id => document.getElementById(id), show() { }, spriteCanvas: () => mkEl('canvas'), toast() { }, isOpen: () => false },
-  Icons: { html: () => '' }, Ranking: { periodIds: () => ({ d: 'd-2026-10-31', w: 'w-2026-44' }) },
+  Icons: { html: () => '' },
   Social: { me: null, profileData: () => ({ name: 'Tester', best: {}, medals: [] }) }, DB: { save: null, online: false, commit() { } } };
 global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
 try { load('js/ui/lib/tokens/tokens.js'); load('js/core/util.js'); } catch (e) { }
@@ -54,8 +54,19 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
   ok(!G.AchDefs.CATS.some(c => ['grietas', 'legendarios'].includes(c[0])), 'removed achievement categories back');
   ok(!M.some(m => m.id === 'wrift' || ['rift', 'judge', 'judgeEnd'].includes(m.ev)) && !G.MissionDefs.BY.wrift, 'removed mission back'); }
 
+// 3b. the mission ids keep the text saves already store (#262: taken from the old ranking.js code), across a Madrid midnight,
+// a week and a year
+for (const [moment, day, week] of [['2026-12-27T22:59:00Z','d20261227','w2026-52'],
+  ['2026-12-27T23:00:00Z','d20261228','w2026-53'],
+  ['2027-01-03T12:00:00Z','d20270103','w2026-53'],
+  ['2027-01-04T12:00:00Z','d20270104','w2027-01'],
+  ['2026-07-05T21:59:00Z','d20260705','w2026-27'],
+  ['2026-07-05T22:00:00Z','d20260706','w2026-28']]) {
+  const ids = G.Progress.periodIds(new Date(moment));
+  ok(ids.d === day && ids.w === week, 'mission ids at ' + moment + ': ' + JSON.stringify(ids)); }
+
 // 4. an old save holding the removed ids and fields
-{ const ids = G.Ranking.periodIds();
+{ const ids = G.Progress.periodIds();
   const save = { created: 1, coins: 0, tickets: { t1: 0, t10: 0 }, owned: { 1: 1 }, shiny: {}, legends: { 150: 1, 249: 2 }, arenas: { rock: 1 },
     stats: { runs: 3, bestTime: 400, bestLevel: 12, totalKills: 900, pulls: 0, coinsEarned: 0, shinies: 0, bossesTotal: 2, riftWins: 7, judged: 1, judgeTime: 40, judgeBosses: 2, evolutions: 0, missionsDone: 0, groupRuns: 0 },
     ach: { own1: 1, rift1: 1, rift10: 1, arenas: 1, leg10: 1, leg_150: 1, legAll: 1, judge: 1, judge60: 1 },
