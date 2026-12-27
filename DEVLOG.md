@@ -325,3 +325,11 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Deleted with no copy in git: `api_learnset_dataset.json`, 15 ignored files in `docs/proposals/` and 3 snapshots.
 - Broke: nothing. `node tools/check.js` passed after the path fixes. No smoke ran.
 - Stopped at: the rename of `docs/AI Outputs/`. STATE.md lists the five steps that are left.
+
+## 2026-12-27 later (Claude Code, home): #262 steps 1 to 3
+- Changed: 183 files moved to `docs/issue-files/` with kebab names. GDD, GLOSSARY and BALANCE became area files in
+  `docs/specs/`. `tools/decisions-index.js` now writes `DECISIONS.md`. The upgrade, coin and shiny specs match the game.
+- Decided (Jess): the gacha sections go. The restructure notes do not quote the old folder name.
+- Broke: a script moved the end quote of 50 `canonical:` fields to the next line. The repair came before the commit.
+- `js/` changed in comments only. `node tools/check.js` passed. No smoke ran.
+- Stopped at: the kebab names in `tools/`. Two questions for Jess are in STATE.md.

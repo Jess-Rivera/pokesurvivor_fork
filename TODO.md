@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-27)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #262 repo restructure first, on chore/262-repo-restructure (STATE.md START HERE). The deletes and the first doc moves are complete. Five steps are left, and STATE.md lists them. Then #130 maps: Jess picks the map method, then a new
+0. #262 repo restructure first, on chore/262-repo-restructure (STATE.md START HERE). Two steps are left, and STATE.md lists them. Then #130 maps: Jess picks the map method, then a new
    branch opens from main. Room cards need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
