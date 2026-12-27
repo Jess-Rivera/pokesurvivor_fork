@@ -8,7 +8,7 @@
  * from the game but the graphics quality (G.Settings.fx) for the piece count.
  */
 G.Confetti = (() => {
-  // HUD-STYLE palette: Lv yellow, EXP blue, HP green, bond pink, white
+  // Lv yellow, EXP blue, HP green, bond pink, white
   const COLOURS = ['#f3b200', '#00baf3', '#00fb49', '#ff8ad8', '#ffffff'];
   const PIECES_PER_CORNER = 45,
     QUALITY_SHARE = [0.35, 0.65, 1], // low, medium, high, as the game's particles (js/entities/fx.js)

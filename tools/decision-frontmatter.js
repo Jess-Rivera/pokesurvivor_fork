@@ -9,7 +9,7 @@
 //   area: engine              (one of AREAS, the same words as the board's area: labels)
 //   canonical: "the spec that holds the rule"
 //   ---
-const AREAS = ['moves', 'gyms', 'enemies', 'items', 'ui', 'engine', 'docs'];
+const AREAS = ['moves', 'gyms', 'enemies', 'items', 'ui', 'engine', 'world', 'progression', 'docs'];
 const REQUIRED_KEYS = ['title', 'date', 'issues', 'area', 'canonical'];
 const FRONT_MATTER_PATTERN = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
 
@@ -71,4 +71,4 @@ function build({ title, date, issues, area, canonical }, lineEnding = '\n') {
   );
 }
 
-module.exports = { AREAS, REQUIRED_KEYS, parse, problems, build };
+module.exports = { AREAS, REQUIRED_KEYS, parse, unquote, problems, build };

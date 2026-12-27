@@ -1,4 +1,4 @@
-"""tools/status_icon_preview.py: preview the twelve on-sprite status icons (#71, docs/HUD-STYLE.md "On-sprite status icons").
+"""tools/status_icon_preview.py: preview the twelve on-sprite status icons (#71).
 
 Cuts the reference rows out of the ripped Rescue Team sheet (assets/raw/PMDRR status.png), draws the new pieces
 (paralysis lightning wrap, haste arrow, the text Z's for sleep and drowsy) and writes, into a git-ignored folder since
@@ -6,7 +6,7 @@ most of it is ripped art:
     status_icons_sheet.png   every status's frames in a row, labelled, at 3x
     status_icons_1x.png      the same frames at 1x, unlabelled, plus status_icons.json with each frame's rectangle
     status_icons_preview.gif all twelve animating on a Pikachu, at 3x
-The ripped rows are reference for the look only: the shipped icons get redrawn as original art (HUD-STYLE).
+The ripped rows are reference for the look only: the shipped icons get redrawn as original art.
 Usage: python tools/status_icon_preview.py
 """
 

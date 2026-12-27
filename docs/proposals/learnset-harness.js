@@ -1,6 +1,6 @@
 // Learnset pools (Move Shop step 1) offline checks (Node only). Usage from the repo root:  node docs/proposals/learnset-harness.js
 // Real data/learnsets.js and data/moves.js over the real resolved moves. Expected species facts are from the main games
-// and the rules in docs/proposals/move-shop-plan.md "Pools", never copied from the code's output.
+// and the Move Shop pool rules, never copied from the code's output.
 const fs = require('fs'), vm = require('vm');
 const load = p => vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: p });
 global.window = global; global.G = {};
@@ -38,7 +38,7 @@ const attack = id => G.MoveDefs[id].power != null;
   const reach = new Set();
   for (const p of G.DEX) { M.poolFor(p).forEach(id => reach.add(id)); M.tmList().forEach(id => { if (M.canUseTm(p, id)) reach.add(id); }); }
   // a move import batch under review ("inPools": false, #141) is out of every learnset on purpose until it is signed off
-  const held = require(__dirname + '/../../tools/move_import.js').heldIds();
+  const held = require(__dirname + '/../../tools/move-import.js').heldIds();
   const live = Object.keys(G.MoveDefs).filter(id => !M.RETIRED[id] && !held.has(id));
   const miss = live.filter(id => !reach.has(id));
   ok(!miss.length, 'every live move has a learner: ' + miss);

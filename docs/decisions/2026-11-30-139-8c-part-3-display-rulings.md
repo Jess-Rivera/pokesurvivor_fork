@@ -3,7 +3,7 @@ title: "#139 8c part 3 rulings: friendship as 8 binary hearts, the fatigue bar i
 date: 2026-11-30
 issues: [139, 179]
 area: engine
-canonical: "docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 3.md"
+canonical: "docs/issue-files/issue-139/139-8c-build-plan-part-3.md"
 ---
 # 2026-11-30: #139 8c part 3 display rulings (Jess)
 
@@ -16,4 +16,4 @@ canonical: "docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 3.md"
 - [Approved] The hearts and fatigue tooltips use the shared tooltip look, not the mockup's yellow Michroma title.
 - [Approved] The Items Bag as a 4 x 5 well grid is its own follow-up (#179); pinning stays with #158.
 
-Canonical: docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 3.md
+Canonical: docs/issue-files/issue-139/139-8c-build-plan-part-3.md

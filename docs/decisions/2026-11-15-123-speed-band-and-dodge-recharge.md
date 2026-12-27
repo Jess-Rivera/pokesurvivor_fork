@@ -3,7 +3,7 @@ title: "#123: move speed 0.95x to 1.05x for everyone; Speed sets dodge recharge 
 date: 2026-11-15
 issues: [123]
 area: engine
-canonical: "docs/COMBAT-RULES.md \"SPEED\"; BALANCE.md movement and dodge lines; #123."
+canonical: "docs/specs/moves/combat-rules.md \"SPEED\"; docs/specs/moves/balance.md movement and dodge lines; #123."
 ---
 # 2026-11-15, #123: move speed 0.95x to 1.05x for everyone; Speed sets dodge recharge (Jess)
 
@@ -14,4 +14,4 @@ from the class behavior multipliers applied after it. Speed's identity moves to 
 charges come back sooner (bounds set in the #123 plan). Folded into balance/109-template-check, since leader and
 starter speeds feed #109's feel test.
 
-Canonical: docs/COMBAT-RULES.md "SPEED"; BALANCE.md movement and dodge lines; #123.
+Canonical: docs/specs/moves/combat-rules.md "SPEED"; docs/specs/moves/balance.md movement and dodge lines; #123.

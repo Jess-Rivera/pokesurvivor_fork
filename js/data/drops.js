@@ -27,7 +27,8 @@
 G.Drops = (() => {
   const K = {
     groundBase: 0.004, // extra ground item roll per wild kill (Jess 2026-11-04, playtest: 0.4%, was 1%)
-    // The drop function's one global chance set, per roll (#139 8a, TUNE, BALANCE.md "Drop tiers"); common has none.
+    // The drop function's one global chance set, per roll (#139 8a, TUNE, docs/specs/items/balance.md "Drop tiers");
+    // common has none.
     tierChance: { uncommon: 0.01, rare: 0.004, epic: 0.001, jackpot: 0.0002 },
     runBoss: 0.05, // placeholder chance a boss item is a RUN item (boss will become run-only later)
     runGym: 0.1, // placeholder chance a gym item is a RUN item
@@ -67,7 +68,7 @@ G.Drops = (() => {
       { pickup: 'ground', p: (ctx) => K.groundBase + G.Grounds.dropBonus(ctx.lead), value: 'ground', jx: 10, jy: 6 },
     ],
     // Elites and UberElites: one mixed table, its whole drop (it replaced the berry, ground item and 50% item; #139 8a).
-    // Common is a weighted pick, the rarer tiers Exp Candy. TUNE (BALANCE.md "Drop tiers").
+    // Common is a weighted pick, the rarer tiers Exp Candy. TUNE (docs/specs/items/balance.md "Drop tiers").
     elite: [
       {
         tiers: {

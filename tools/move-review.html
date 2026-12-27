@@ -627,7 +627,7 @@ ${plan.note ? '\n' + escapeHtml(plan.note) : ''}</div>
       // ---------- live preview: the arena tries the typed shape before any Save ----------
       let previewTimer = null;
       let cardBuilt = null; // the built entry the card's shape fields show: the saved one, or one built for a new pattern
-      const AUTHORING_FIELDS = ['kind', 'feel', 'reviewStatus', 'note']; // in the catalog, never in the game data (export_moves)
+      const AUTHORING_FIELDS = ['kind', 'feel', 'reviewStatus', 'note']; // in the catalog, never in the game data (export-moves)
       /** A built catalog entry as the game data holds it: authoring fields dropped, "Infinity" back to the number. */
       function gameEntryOf(built) {
         const entry = JSON.parse(JSON.stringify(built), (key, value) => (value === 'Infinity' ? Infinity : value));
@@ -928,7 +928,7 @@ ${plan.note ? '\n' + escapeHtml(plan.note) : ''}</div>
       $('#copy-json').onclick = async () => {
         const shown = $('#copy-status');
         try {
-          const response = await fetch('/docs/move_rework_holding/import-batches/' + encodeURIComponent(batchName()));
+          const response = await fetch('/tools/move-data/import-batches/' + encodeURIComponent(batchName()));
           if (!response.ok) throw new Error('could not read the batch file');
           await navigator.clipboard.writeText(await response.text());
           shown.textContent = 'copied ' + batchName();

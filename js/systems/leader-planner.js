@@ -1,5 +1,5 @@
 /* ============ leader-planner.js: the Decider's goal choice and planner (G.LeaderPlanner) ============
- * Spec: docs/LEADER-AI.md "The Decider (#49)" (GOALS, GOAL VALUE AND SCORE, COST, CHOICE, PLANS, ACTIONS); #51, #49 slice 2.
+ * Spec: docs/specs/gyms/leader-ai.md "The Decider (#49)" (GOALS, GOAL VALUE AND SCORE, COST, CHOICE, PLANS, ACTIONS); #51, #49 slice 2.
  * Pure: it reads only the snapshot G.LeaderBelief hands it (never the game), so the harness can hand-derive every outcome.
  *   GOALS    nine, fixed in code (GOALS, in tie-break order); a leader only weights them (the default leader: every weight 1).
  *   ACTIONS  ten verbs: close (to a slot's reach), hold (at the preferred range), backOff (outside your reach), wait (for its own
@@ -22,7 +22,7 @@
  *            #60) is never ranked. #53: `misjudge` reads each plan's cost
  *            as cost x (1 + misjudge x a seeded draw in -1 to 1) before the ranking, one draw per plan per think tick
  *            (MISJUDGMENT).
- * All numbers are TUNE (BALANCE.md "Leader AI").
+ * All numbers are TUNE (docs/specs/gyms/balance.md "Leader AI").
  */
 G.LeaderPlanner = (() => {
   const GOALS = Object.freeze([

@@ -1,6 +1,6 @@
 /* ============ bar.js: the bars (G.Lib.Bar; #155 155c-3, #218) ============
  * The library's bars, named as Jess chose (2026-11-18):
- *   bar.life   the B2 dark HP bar (b2-upper A1 to L3, HUD-STYLE "Enemy name bar"): the B2 background (outline,
+ *   bar.life   the B2 dark HP bar (b2-upper A1 to L3): the B2 background (outline,
  *              checker, body row, drop shadow), the HP tab (3 x 5 pixel letters on an ink plate) and a 5-row track
  *              with a fill in the HP band's colours (decision
  *              2026-11-19-155-bar-life-keeps-the-b2-background-with-the-new-hp-part): any width, 14 art rows. The
@@ -14,7 +14,7 @@
  * 2026-11-19-155-bars-unified-and-the-hit-flash; BAR_MOTION). Props only, never game state. The HUD kit's
  * createLifeBar (js/ui/hud-kit-hp-bars.js) keeps the per-frame reading and the falling pieces' list, and draws these
  * pieces. Style: bar.css. Board: tools/library.html, Bars (bars-draft.js) and run.hud.playerActive.bar
- * (hud-exp-draft.js); Primitives, Bars (bar.story.js). Look and motion: docs/HUD-STYLE.md "Motion".
+ * (hud-exp-draft.js); Primitives, Bars (bar.story.js).
  */
 G.Lib = G.Lib || {};
 G.Lib.Bar = (() => {

@@ -5,9 +5,9 @@
  * ends the run. There is no arena timer: 120 s after the first hit the leader enrages (damage ramps). A switched gym (G.GymLeader)
  * enrages only when it authors `enrage` (slice 6, Q1).
  * The gate and the arena themselves are systems/gym-arena.js; this module owns the schedule, the leader's def and the rewards.
- * Kanto gyms 1 to 8 (js/data/gyms.js), opened in list order. The badge boost is a team-wide stat bonus (Player.badge). See BOSS-REWORK.md section 3 and docs/BOSS-AUTHORING.md.
+ * Kanto gyms 1 to 8 (js/data/gyms.js), opened in list order. The badge boost is a team-wide stat bonus (Player.badge). See docs/specs/progression/boss-rework.md section 3 and docs/specs/gyms/boss-authoring.md.
  * SIM/PRESENT: this module is simulation only. Everything the player sees or hears about the gym schedule (escalation toast and sound,
- * the badge line, the calm line) is EMITTED as a plain-data event on G.SimBus and rendered by ui/gym-present.js (docs/SIM-PRESENT-BOUNDARY.md).
+ * the badge line, the calm line) is EMITTED as a plain-data event on G.SimBus and rendered by ui/gym-present.js (docs/specs/engine/sim-present-boundary.md).
  */
 G.Gym = (() => {
   const FIRST_AT = 240,

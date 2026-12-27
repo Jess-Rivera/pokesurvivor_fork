@@ -2,7 +2,7 @@
  * The detail panel's Evolve button and its tooltip, the ready mark on slot and box portraits, the branch popup, the
  * confirm and the evolve sequence. The rules are G.Evolution's; js/ui/menu-team.js makes one flow (create) and hands it
  * to the drawn pieces as `menu.evolve`.
- * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/AI Outputs/Issue-139/139 - 8b Evolve Build Plan.md parts C
+ * Rules: decision 2026-11-29-139-8b-evolve-rulings; plan docs/issue-files/issue-139/139-8b-evolve-build-plan.md parts C
  * to E. ShortPanel (the catch screen, keep-or-sell) has no Evolve.
  */
 G.MenuTeamEvolve = (() => {
@@ -25,8 +25,8 @@ G.MenuTeamEvolve = (() => {
     },
     SPRITE = { size: 320, scale: 4 },
     MARK = { size: 20 };
-  // The evolve sequence (BALANCE.md "Evolve sequence"): the two sprites swap as white silhouettes, faster each time,
-  // until the new species shows with the starburst. Input is held for all of it.
+  // The evolve sequence (docs/specs/items/balance.md "Evolve sequence"): the two sprites swap as white silhouettes,
+  // faster each time, until the new species shows with the starburst. Input is held for all of it.
   const SEQUENCE = Object.freeze({ allMs: 2500, flashMs: 1700, firstSwapMs: 320, speedUp: 0.78, leastSwapMs: 40 });
   const BRANCH_ID = 'evo-branch-',
     CLOSE_ID = 'evo-close';

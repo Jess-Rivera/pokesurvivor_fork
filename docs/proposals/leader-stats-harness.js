@@ -1,5 +1,5 @@
 // Entity model slice 6: leader stats and cards (Node only). Usage from the repo root:  node docs/proposals/leader-stats-harness.js
-// Plan: docs/AI Outputs/Gym Leader AI/Entity Model Slice 6 - Leader Stats and Cards.txt (approved 2026-11-07).
+// Plan: docs/issue-files/gym-leader-ai/entity-model-slice-6-leader-stats-and-cards.txt (approved 2026-11-07).
 // Section a (step 0) is the neutral parity case; it passed on the code BEFORE slice 6 moved anything. A plain G.PlayerEntity and a G.GymLeader built from the same inputs (Staryu, level 20, neutral IVs, EVs and nature, no
 // cards, no items) must give the same HP before hpMult, the same attack factor before power and enrage, and take the same damage by
 // Def and by Sp. Def. Sections b to g (step A): profile, cards, items, restrictions, enrage, validator.
@@ -51,7 +51,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() {}, sees: () => true, outerRadius: () => 400 },
-  Coop: { active: false, isHost: false },
   World: { collide: () => false, isLiquid: () => false, isFree: () => true, projectileBlock: () => null, propsInCircle: () => [], TS: 32 },
   Path: { dirFor: () => null },
   GymArena: { inArena: true, arena: null },

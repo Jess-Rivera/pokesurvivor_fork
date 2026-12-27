@@ -1,5 +1,5 @@
 /* ============ gyms.js: hand-authored gym leaders (feature/boss-rework) ============
- * One entry per gym, in region order. Format and rules: docs/BOSS-AUTHORING.md. Roster DESIGN (who, in what order, why): docs/GYM-ROSTERS.md.
+ * One entry per gym, in region order. Format and rules: docs/specs/gyms/boss-authoring.md. Roster DESIGN (who, in what order, why): docs/specs/gyms/gym-rosters.md.
  * Slice 7a (D-ENEMY, Jess 2026-10-31): a leader's mon plays like the player. Moves are ids from G.MoveDefs (the new move data); each
  * move line is the id plus an optional hpBelow (the move joins the mon's moves only below that fraction of max HP). Per-loop sets
  * (Jess 2026-11-02): a slot's `sets` maps a loop number to its move lines, starting at the loop the slot enters (slot N enters loop N);
@@ -23,9 +23,9 @@ G.Gyms = (() => {
   const LEVEL_OFFSET = 4;
   const TTK = 60; // target seconds of focused fire (Jess, 2026-10-19: about 60 s for the pilot)
   const ENRAGE_AFTER = 120; // seconds after engagement
-  const LOOPS = 6; // loops per region (docs/FULL-GAME-STRUCT.md); loop N fields N roster slots
+  const LOOPS = 6; // loops per region (docs/specs/progression/boss-rework.md section 4a); loop N fields N roster slots
   const MAX_MOVES = 4;
-  // Placeholder stage bands (TUNE, docs/GYM-ROSTERS.md): a 2-stage line shows its final form at 35; a 3-stage line shows its mid form at 20.
+  // Placeholder stage bands (TUNE, docs/specs/gyms/gym-rosters.md): a 2-stage line shows its final form at 35; a 3-stage line shows its mid form at 20.
   const STAGE_BANDS = { mid: 20, final: 35 };
   const STANCES = ['close', 'far', 'mixed'];
   const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
@@ -237,7 +237,7 @@ G.Gyms = (() => {
       badge: 'Boulder Badge',
       arena: 'rock',
       boost: { stat: 'atk', pct: 0.1 },
-      // Entity model close-out (Jess 2026-11-07, map: docs/AI Outputs/Gym Leader AI/Entity Model Close-Out - Brock Switch.txt):
+      // Entity model close-out (Jess 2026-11-07, map: docs/issue-files/gym-leader-ai/entity-model-close-out-brock-switch.txt):
       // Brock joins Misty on G.GymLeader. hpMult from the old 60 s model at his gate level (Geodude L12: 1029 / 62),
       // loop 2 scaled as Misty's was; TUNE by feel. Status: Misty's restriction set (B2). No enrage (B3), no touch (B4).
       playerEntity: true,
@@ -251,7 +251,7 @@ G.Gyms = (() => {
         // 39a (#39, decision 2026-11-14-39-opening-split-and-profile-test): the wall. Patient, buffs early, rarely backs off
         // or swaps, a little slow to react, sharper each loop. #109 round 1 (decision
         // 2026-11-14-109-brock-and-misty-target-feel): a ranged wall, he closes only to throwing distance (range 250) and
-        // walking in or dashing costs more. Provisional, TUNE (BALANCE.md "Leader AI")
+        // walking in or dashing costs more. Provisional, TUNE (docs/specs/gyms/balance.md "Leader AI")
         // finish 0.35 (#109, 2026-11-15): from the replay of his trace, so he holds instead of opening in Finish at full HP
         goalWeights: { endurance: 1.4, maintain: 1.2, pressure: 0.7, kite: 0.6, buff: 1.5, finish: 0.35 },
         tagMultipliers: { retreat: 1.4, buff: 0.8, approach: 1.5, dash: 2 },
@@ -290,7 +290,7 @@ G.Gyms = (() => {
             2: [{ id: 'tackle' }, { id: 'rock-throw' }, { id: 'harden' }],
           },
         },
-        // Slots 2 to 6 (Gen-1 order, docs/GYM-ROSTERS.md): PROVISIONAL move sets (TUNE; they hold the gym's card pool from the loop they enter). Balance pass pending.
+        // Slots 2 to 6 (Gen-1 order, docs/specs/gyms/gym-rosters.md): PROVISIONAL move sets (TUNE; they hold the gym's card pool from the loop they enter). Balance pass pending.
         // Slot 2: Onix -> Steelix (Gen-2 line-completion), the Defense wall.
         {
           line: ladder([95, 208]),
@@ -351,7 +351,8 @@ G.Gyms = (() => {
         learnRate: 2,
         // 39a (#39): swaps readily, reads you fast, sharper each loop (intelligence 1.0 at loop 6). #109 round 1 (decision
         // 2026-11-14-109-brock-and-misty-target-feel): a fast aggressor, Pressure on top, keeps firing at Water Pulse range
-        // (its reach is about 420 px) and backs off only between shots. Provisional, TUNE (BALANCE.md "Leader AI")
+        // (its reach is about 420 px) and backs off only between shots. Provisional, TUNE (docs/specs/gyms/balance.md
+        // "Leader AI")
         goalWeights: { endurance: 0.7, pressure: 1.5, kite: 1, buff: 0.6 },
         tagMultipliers: { retreat: 1, position: 0.8, approach: 1 },
         range: 260,

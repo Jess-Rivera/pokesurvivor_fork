@@ -3,7 +3,7 @@ title: "#209 the toast box is English-only, its local Spanish callers become Eng
 date: 2026-12-04
 issues: [209]
 area: ui
-canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look)."
+canonical: "docs/issue-files/issue-209/209-base-ui-toast-reference.md (behavior) and the board's Toast page, tools/library (look)."
 ---
 # 2026-12-04: #209 the toast box is English-only, its local Spanish callers become English; no toast key (Jess)
 
@@ -15,4 +15,4 @@ canonical: "docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior
   game's (input.js cancels it outside a text field, and in a run it is cycle-next). Escape on a focused toast closes
   it (amended 2026-12-04 after the plan recheck: the first wording said Tab).
 
-Canonical: docs/AI Outputs/Issue-209/209 - Base UI Toast Reference.md (behavior) and the board's Toast page, tools/library (look).
+Canonical: docs/issue-files/issue-209/209-base-ui-toast-reference.md (behavior) and the board's Toast page, tools/library (look).

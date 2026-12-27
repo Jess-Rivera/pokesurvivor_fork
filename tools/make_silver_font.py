@@ -1,4 +1,4 @@
-"""tools/make_silver_font.py: build the Pokemon tier's text font (#155 155e, docs/HUD-STYLE.md "Fonts").
+"""tools/make_silver_font.py: build the Pokemon tier's text font (#155 155e).
 
 Reads assets/fonts/Silver-game.ttf (left untouched; the game loads it until #126) and writes
 assets/fonts/Silver-10px.ttf with three changes:

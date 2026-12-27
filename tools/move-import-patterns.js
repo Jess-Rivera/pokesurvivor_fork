@@ -1,11 +1,11 @@
-// tools/move-import-patterns.js: the shape patterns a move import builds its proposals from (moved out of tools/kanto_batch1.js
-// for #141, so every import uses the same rules). Each move takes its facts from pokeapi (api_move_dataset.json) and its shape
-// from a pattern copied off a catalog move. Shape rules: docs/KANTO-BOSS-MOVE-IMPORTS.md "Batch 1 shape rules".
-// Users: tools/kanto_batch1.js (Kanto batch 1) and tools/move_import.js (the batch files under docs/move_rework_holding/import-batches/).
+// tools/move-import-patterns.js: the shape patterns a move import builds its proposals from (moved out of tools/kanto-batch1.js
+// for #141, so every import uses the same rules). Each move takes its facts from pokeapi (api-move-dataset.json) and its shape
+// from a pattern copied off a catalog move. Shape rules: docs/specs/gyms/kanto-boss-move-imports.md "Batch 1 shape rules".
+// Users: tools/kanto-batch1.js (Kanto batch 1) and tools/move-import.js (the batch files under tools/move-data/import-batches/).
 const fs = require('fs'),
   path = require('path');
 const root = path.resolve(__dirname, '..');
-const SRC = path.join(root, 'docs/move_rework_holding/move-conversions-described.json');
+const SRC = path.join(root, 'tools/move-data/move-conversions-described.json');
 const TAU = 6.2832;
 
 const PATTERNS = {
@@ -92,7 +92,7 @@ function payloadOf(id, a) {
 
 const ends = (t) => [{ time: t }, { contact: 'wall' }, { offScreen: true }];
 
-// Shape rules (Jess 2026-11-02, docs/KANTO-BOSS-MOVE-IMPORTS.md "Batch 1 shape rules").
+// Shape rules (Jess 2026-11-02, docs/specs/gyms/kanto-boss-move-imports.md "Batch 1 shape rules").
 // Rule 1: Tackle (arc 1.7, reach 54) is the default swing. Each extra (ailment, flinch, crit, drain, foe stat drop) costs area:
 // one small-chance extra keeps 80%, a strong one (50%+ chance, a drain, a trap) or two extras keep 65%. Drawbacks (recoil,
 // own stat drops) cost nothing. The move's name picks which way it gives the area up.
@@ -466,7 +466,7 @@ function applyToSource(moves) {
 /** pokeapi's move facts by move id. */
 function loadApi() {
   const byId = {};
-  const dataset = require(path.join(root, 'docs/move_rework_holding/api_move_dataset.json'));
+  const dataset = require(path.join(root, 'tools/move-data/api-move-dataset.json'));
   for (const move of Object.values(dataset.moves)) byId[move.source.identifier] = move;
   return byId;
 }

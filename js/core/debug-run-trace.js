@@ -1,5 +1,5 @@
 /* ============ debug-run-trace.js: the run telemetry trace (dev only, with ?dev) ============
- * #166 (plan docs/AI Outputs/Issue-166/166 - Run Telemetry Plan.md, decision 2026-11-30-166-telemetry-rulings), built on
+ * #166 (plan docs/issue-files/issue-166/166-run-telemetry-plan.md, decision 2026-11-30-166-telemetry-rulings), built on
  * #124: under ?dev every run keeps a start row, a light row each 10 s of run clock, a heavy row each 60 s, one event row
  * per fact the sim reports, a gym row per fight, and the end and payout rows. The last TRACE.runsKept runs are kept.
  * It only LISTENS: the sim emits plain-data events on G.SimBus (always loaded, so nothing depends on this file), and this

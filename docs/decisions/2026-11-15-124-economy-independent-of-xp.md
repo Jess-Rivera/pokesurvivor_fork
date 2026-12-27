@@ -3,7 +3,7 @@ title: "#124: the economy is independent of XP; good play earns surplus, poor pl
 date: 2026-11-15
 issues: [124]
 area: items
-canonical: "#124 until the economy pass lands, then BALANCE.md economy lines."
+canonical: "#124 until the economy pass lands, then docs/specs/items/balance.md economy lines."
 ---
 # 2026-11-15, #124: the economy is independent of XP; good play earns surplus, poor play grinds but can finish (Jess)
 
@@ -12,4 +12,4 @@ Ruling: prices and Silver income do not depend on your level. A good player is r
 spend; a poor player has to grind but can still complete the run. XP is its own system
 (2026-11-15-125-xp-tracks-skill-against-the-world-level).
 
-Canonical: #124 until the economy pass lands, then BALANCE.md economy lines.
+Canonical: #124 until the economy pass lands, then docs/specs/items/balance.md economy lines.

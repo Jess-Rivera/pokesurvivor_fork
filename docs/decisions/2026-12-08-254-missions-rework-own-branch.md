@@ -3,7 +3,7 @@ title: "#254 missions rework leaves the #239 + #240 slice and gets its own branc
 date: 2026-12-08
 issues: [254, 239, 240]
 area: ui
-canonical: "docs/AI Outputs/Issue-254/254 - Grilling Findings.md (answers M1 to M15, open branches O1 to O13)"
+canonical: "docs/issue-files/issue-254/254-grilling-findings.md (answers M1 to M15, open branches O1 to O13)"
 ---
 # 2026-12-08: #254 missions rework gets its own branch (Jess)
 
@@ -13,4 +13,4 @@ canonical: "docs/AI Outputs/Issue-254/254 - Grilling Findings.md (answers M1 to 
 - Design direction (`[Approved]`): a count of runs starts each new set (no clock). Three tiers: `Single-Run Missions`, `Multi-Run Missions` and `Achievements` (names `[Proposed]`). Rerolls cost PokeCoins on a rising curve, and each claim lowers the cost by one step.
 - The 13 mission templates and the 30 achievements retire. Each tracked telemetry value MAY become a mission. The goals are count, constraint, build and record goals.
 
-Canonical: docs/AI Outputs/Issue-254/254 - Grilling Findings.md.
+Canonical: docs/issue-files/issue-254/254-grilling-findings.md.

@@ -5,7 +5,7 @@
  * Output is the new definition only: no kind, no flat projection in old field names, no damage normalization
  * (power stays the raw Power; whether normalization is needed waits for a damage simulator). Accuracy, flavor_text and
  * every other raw fact pass through untouched. The resolver checks only its own inputs and throws on an unknown override
- * move or field, an unknown handler name, a cooldown freeze naming an unknown move, or a bad registry entry. Grammar validation stays in tools/validate_moves.js.
+ * move or field, an unknown handler name, a cooldown freeze naming an unknown move, or a bad registry entry. Grammar validation stays in tools/validate-moves.js.
  * Load order: move-attributes.js, moves-generated.js, move-overrides.js, move-handler.js, move-resolver.js.
  * GROUNDWORK: not listed in dev.html and read by nothing in the game yet.
  * Slice 4c-1 (I2): the live G.MoveDefs is deep-frozen once at load; resolve() keeps returning fresh, unfrozen objects for tools. */
@@ -19,7 +19,7 @@
   //   INSTANCE_CAP  live placed objects per move slot with neither a time lifetime nor HP; the 9th removes the oldest (read by the executor, slice 4d)
   const TUNING = { ANCHOR_CD: 0.5, ANCHOR_PP: 35, BETA: 1, RANGE: 420, INSTANCE_CAP: 8 };
   // Grammar defaults that are only valid beside a parent field (turn, aim and return rules), so they stay absent unless the data sets them.
-  // shortcut: a hand list by name, revisit if the grammar gains another gated default (tools/validate_moves.js --resolved catches it).
+  // shortcut: a hand list by name, revisit if the grammar gains another gated default (tools/validate-moves.js --resolved catches it).
   const GATED = new Set(['turnRate', 'aimTrack', 'returnHits']);
   const skipDefault = (k) => GATED.has(k); // slice 5a: the maxStacks exception (H24) went with the field
   // shortcut: fills the move and its inline emit children one level deep, revisit if an inline move ever emits another inline move.

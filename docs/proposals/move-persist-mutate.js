@@ -2,7 +2,7 @@
 // Usage from the repo root:  node docs/proposals/move-persist-mutate.js
 // Each mutation breaks move-sim.js, move-effects.js or move-resolver.js in one deliberate way, writes the copy to a temp folder, and
 // runs docs/proposals/move-persist-harness.js against it. The harness must fail every time; a mutation it misses is a gap in the tests.
-// The validator rules are guarded by their own self-test fixtures in tools/validate_moves.js (run by tools/check.js).
+// The validator rules are guarded by their own self-test fixtures in tools/validate-moves.js (run by tools/check.js).
 const path = require('path');
 const root = path.resolve(__dirname, '../..');
 const SRC = { sim: 'js/systems/move-sim.js', fx: 'js/systems/move-effects.js', res: 'js/data/move-resolver.js' };

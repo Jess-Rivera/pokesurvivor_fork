@@ -1,5 +1,5 @@
-// tools/smokes/lib/status-fx.js: the scene and the draw recorder the on-sprite status tests share (#213, from #78;
-// docs/HUD-STYLE.md "On-sprite status icons (#71)" and "Status chips"). Expected places are hand-derived from the spec
+// tools/smokes/lib/status-fx.js: the scene and the draw recorder the on-sprite status tests share (#213, from #78).
+// Expected places are hand-derived from the spec
 // and each sheet's size (pivot: bottom centre at the feet and above the head, the frame centre on the body), never read
 // back from js/ui/status-fx.js. Each recorded draw carries where every scene entity stood at that moment, so a draw is
 // checked against the frame it was drawn in, never against a position read later (#213: a later read flaked).

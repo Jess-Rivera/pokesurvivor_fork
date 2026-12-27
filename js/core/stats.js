@@ -9,7 +9,7 @@
  * SPEED is a FIXED species identity (constant within a run): r = Speed/SPEED_MEDIAN
  * (level cancels), soft-saturated by g(r) toward asymmetric bounds. Movement is BASE_PX px/s x g(r) inside a narrow
  * band (#123); the same g(r) with wider bounds is the dodge recharge rate, where Speed's identity now shows.
- * See docs/stat-model-design-notes.md, BALANCE.md, DECISIONS.md.
+ * See docs/specs/moves/combat-rules.md, docs/specs/moves/balance.md, DECISIONS.md.
  *
  * IVs, EVs and the nature come from the copy of a Pokemon on the team (pokebox steps 4 and 5): G.Copies.profileOf builds a
  * profile(), G.Player carries it as statProf. Enemies pass none and play neutral (0 IV, 0 EV, no nature).
@@ -19,7 +19,7 @@
  * are read by G.Player. Neutral by default, so enemies and leaders without authored upgrades do not move.
  */
 G.Stats = (() => {
-  // ---- tunables (see BALANCE.md) ----
+  // ---- tunables (see docs/specs/moves/balance.md) ----
   const HP_SCALAR = 2.0; // mainline HP * this
   const SPEED_MEDIAN = 65; // roster median base Speed (verified)
   const BASE_PX = 107; // px/s at movement r = 1.0 (median mon)
@@ -155,7 +155,7 @@ G.Stats = (() => {
   // Single survivor-feel scalar (locked). STAB = same-type attack bonus. PROP_DEF is the
   // neutral denominator for things without a Def stat: destructible props AND status-cat
   // damaging moves (toxic/spikes/etc. have no phys/spec class, so they do not swing on an
-  // enemy's Def/SpD split). See DECISIONS.md / BALANCE.md.
+  // enemy's Def/SpD split). See DECISIONS.md / docs/specs/moves/balance.md.
   const DMG_SCALAR = 1.0; // re-centered 2026-10-17 for canonical move power (median fork dmg 14 -> canon 60); tune by feel
   const STAB = 1.5;
   const PROP_DEF = 50;

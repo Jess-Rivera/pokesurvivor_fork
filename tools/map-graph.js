@@ -1,7 +1,7 @@
 // tools/map-graph.js: the room graph generator of the #130 map lab, v1 (never ships).
-// A map is a graph of rooms joined by links; a room has no location (docs/AI Outputs/Issue-130/130 - Game Direction and
-// Maps.md, talk 2). v1 lays the optimal path as a chain of optimalPathLength nodes, Start and Gym included, so Start
-// and Gym have one link each (G1, G2). Then it grows branches: each one leaves a room, adds rooms one at a time, and at
+// A map is a graph of rooms joined by links; a room has no location
+// (docs/issue-files/issue-130/130-game-direction-and-maps.md, talk 2). v1 lays the optimal path as a chain of
+// optimalPathLength nodes, Start and Gym included, so Start and Gym have one link each (G1, G2). Then it grows branches: each one leaves a room, adds rooms one at a time, and at
 // each step mostly rejoins the graph (a loop) or else grows, until the length cap ends it as a dead end. A branch can
 // leave or rejoin any room but Start and Gym, so loops grow on loops. Locks, keys and the other G rules come later.
 // Seeded (mulberry32): one seed always rebuilds the same map. Loads in the browser (tools/map-graph.html reads it as

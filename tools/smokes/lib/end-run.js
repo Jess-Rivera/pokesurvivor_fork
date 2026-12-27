@@ -1,5 +1,5 @@
 // tools/smokes/lib/end-run.js: steps the End Run tests share (#213, from #88, #103, #92, #104, #236; spec
-// docs/PAUSE-MENU.md sections 1 and 7): End Run's ask (G.UI.ask since #233; the tools/smokes/ask/ tests cover the
+// docs/specs/ui/pause-menu.md sections 1 and 7): End Run's ask (G.UI.ask since #233; the tools/smokes/ask/ tests cover the
 // dialog), the End Run screen after a quit, a fall or a crash, its intro (#236), and Run Review with its Morale panel.
 'use strict';
 const { tapKey, waitUntil, isPauseMenuSettled } = require('./setup.js');

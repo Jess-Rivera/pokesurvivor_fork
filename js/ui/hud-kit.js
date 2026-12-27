@@ -4,8 +4,8 @@
  * js/ui/lib/primitives/ (#155 155b) and the input mode from js/ui/lib/behavior/input.js (#186)), then hud-kit-items.js,
  * hud-kit-hp-bars.js and hud-kit-chips.js, which read only from this one. js/ui/hud-overlay.js joins them into
  * G.HudOverlay.kit; panels and screens read the kit there, never from these files. Split out of hud-overlay.js on
- * 2026-11-14 (structural review F1, docs/AI Outputs/Refactor-F-series/F1 - HUD Kit Split Plan.md); the code is unchanged.
- * Style: docs/HUD-STYLE.md. If a library failed to load, ready is false here and in every kit file.
+ * 2026-11-14 (structural review F1); the code is unchanged.
+ * If a library failed to load, ready is false here and in every kit file.
  */
 G.HudKit = (() => {
   const preact = window.preact,
@@ -37,7 +37,7 @@ G.HudKit = (() => {
   const html = htmFactory.bind(preact.h),
     { signal } = preactSignals;
 
-  // ---------- palette (HUD-STYLE "Colour palette"): the design tokens color.hud.* (js/ui/lib/tokens/tokens.js), where
+  // ---------- palette: the design tokens color.hud.* (js/ui/lib/tokens/tokens.js), where
   // each colour has its job ----------
   const PALETTE = {};
   for (const key of [
@@ -61,7 +61,7 @@ G.HudKit = (() => {
     'paper',
   ])
     PALETTE[key] = G.Tokens.color('color.hud.' + key);
-  // A fainted roster row's rim: the greys of the panel, as a type ramp (HUD-STYLE "Roster rows").
+  // A fainted roster row's rim: the greys of the panel, as a type ramp.
   const FAINTED_RIM = G.Tokens.ramp('color.rim.fainted');
   const HP_COLOURS = {};
   for (const band of ['high', 'middle', 'low'])
@@ -69,7 +69,7 @@ G.HudKit = (() => {
       fill: G.Tokens.color('color.hp.' + band + '.fill'),
       shade: G.Tokens.color('color.hp.' + band + '.shade'),
     };
-  // Bulbapedia Scarlet/Violet type colours (HUD-STYLE "Type colours"), the game-wide table in G.U: Base for fills, Dark
+  // Bulbapedia Scarlet/Violet type colours, the game-wide table in G.U: Base for fills, Dark
   // for shades and outlines, Light for highlights.
   const TYPE_COLOURS = {};
   for (const type of Object.keys(G.U.TYPE_COLOR))
@@ -174,7 +174,7 @@ G.HudKit = (() => {
   // ---------- the input mode (#149a): G.Lib.Input (js/ui/lib/behavior/input.js, #186), passed on ----------
   const { inputMode } = input;
 
-  // ---------- portraits (HUD-STYLE "Assets": SpriteCollab Normal face, 40x40) ----------
+  // ---------- portraits (SpriteCollab Normal face, 40x40) ----------
   const PORTRAIT_PATH = 'assets/pokemon/';
   // the species whose shiny has no portrait of its own (no assets/pokemon/<dex>/s/Portrait.png): their shinies show the
   // normal face without asking for the missing file first (the Shop's Pokebox grid draws hundreds of copies, #149 149f)

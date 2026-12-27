@@ -3,7 +3,7 @@ title: "tests check relations, not values (Jess)"
 date: 2026-11-14
 issues: []
 area: engine
-canonical: "docs/TEST-FIRST.md, The cycle, step 3."
+canonical: "docs/process/test-first.md, The cycle, step 3."
 ---
 # 2026-11-14, tests check relations, not values (Jess)
 
@@ -14,4 +14,4 @@ the 16f picks re-worked by hand for each new weight). How a leader reads in play
 checks follow it now (16f, Misty's step B check); the rest are converted harness by harness under the sweep issue.
 The Move review rule (CLAUDE.md) follows it too: a move intent scenario checks relations read from its MOVE-INTENT entry.
 
-Canonical: docs/TEST-FIRST.md, The cycle, step 3.
+Canonical: docs/process/test-first.md, The cycle, step 3.

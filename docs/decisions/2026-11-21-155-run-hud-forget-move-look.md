@@ -21,4 +21,4 @@ canonical: "tools/library/run-shops-draft.js (run.hud.forgetMove)"
 - The name run.hud.forgetMove stays (the open naming question in STATE.md is settled).
 - Board: tools/library/run-shops-draft.js; panel.slanted takes a height (tools/library/clean-draft.js). Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Move Shop".
+Canonical: this file until #126 applies it; then tools/library.html.

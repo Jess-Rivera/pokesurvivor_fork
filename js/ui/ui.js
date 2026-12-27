@@ -19,14 +19,9 @@ G.UI = (() => {
     'scr-team',
     'scr-roster',
     'scr-over',
-    'scr-nick',
-    'scr-friends',
-    'scr-lobby',
-    'scr-rank',
     'scr-item',
     'scr-goals',
     'scr-bond',
-    'scr-mod',
     'scr-inventory',
     'scr-shop', // Move Shop step 4 (js/ui/shop-ui.js), so hideAll closes it too
     'scr-catch', // #136 (js/ui/catch-ui.js), so hideAll closes it too
@@ -59,24 +54,16 @@ G.UI = (() => {
   function refreshCoins() {
     const s = G.DB.save;
     $('coins').textContent = s ? s.coins.toLocaleString('en-US') : '0'; // 12,000, like the Shop and the box tabs
-    // Sync dot: green = saved in the cloud, yellow = saving,
-    // red = no connection (saved locally and uploaded on return).
-    const st = G.DB.guest ? 'guest' : G.DB.syncState;
-    const TIP = {
-      ok: 'Guardado en la nube',
-      syncing: 'Guardando…',
-      pending: 'Guardando…',
-      offline: 'Sin conexión: se subirá al volver',
-      local: 'Guardado sólo en este navegador',
-      guest: 'Invitado: no se guarda',
-    };
+    // The dot beside the name: where this player's progress goes.
+    const saveState = G.DB.guest ? 'guest' : 'local',
+      tip = G.DB.guest ? 'Guest: not saved' : 'Saved only in this browser';
     $('user-pill').innerHTML =
       G.Icons.html(G.DB.guest ? 'user' : 'crown', 18) +
       ' <span translate="no">' +
-      (G.DB.guest ? G.T('Invitado') : G.DB.user || '') +
+      (G.DB.guest ? 'Guest' : G.DB.user || '') +
       '</span>' +
-      `<i class="sync ${st}" title="${TIP[st] || ''}"></i>`;
-    $('user-pill').title = TIP[st] || '';
+      `<i class="sync ${saveState}" title="${tip}"></i>`;
+    $('user-pill').title = tip;
   }
 
   /**
@@ -174,7 +161,7 @@ G.UI = (() => {
     if (layer && layer.ready) layer.holdToasts(stopped);
   }
 
-  /** One type chip (#81, HUD-STYLE "Type chips"): the SV Base fill, the SV Dark rim, the type's name. */
+  /** One type chip (#81): the SV Base fill, the SV Dark rim, the type's name. */
   function typeChip(type) {
     return `<span class="type" style="background:${G.U.TYPE_COLOR[type]};--type-rim:${G.U.TYPE_COLOR_DARK[type]}">${G.U.TYPE_NAME[type]}</span>`;
   }
@@ -190,7 +177,7 @@ G.UI = (() => {
 
   // ---------------- interface sound ----------------
 
-  const CLICKABLE = '.btn, .menu-item, .bw-row, .tab, .chip, .card, .cell:not(.locked), .answer, .gen-tab';
+  const CLICKABLE = '.btn, .menu-item, .bw-row, .tab, .card, .cell:not(.locked), .answer';
   let lastHover = null;
 
   function wireSounds() {
@@ -210,7 +197,7 @@ G.UI = (() => {
         }
         // The buttons with their own sound (buy, pull, choose...) set it themselves.
         if (el.dataset.sfx === 'none') return;
-        G.Audio.sfx(el.matches('[data-back]') ? 'back' : el.dataset.sfx || 'click');
+        G.Audio.sfx(el.dataset.sfx || 'click');
       },
       true
     );
@@ -255,47 +242,12 @@ G.UI = (() => {
     $('scr-legal').classList.remove('hidden');
   }
 
-  /**
-   * "Are you sure you want to delete the account?". Name-and-password
-   * accounts type their password (Firebase asks to confirm who you are);
-   * the Google ones confirm it in the Google window on continuing.
-   * Returns { pass } or null if cancelled.
-   */
+  /** "Are you sure you want to delete the account?" Resolves true on the confirm. */
   function confirmDelete() {
-    if (!G.DB.nameAccount)
-      return ask(G.T('Se borrarán tu cuenta y toda tu partida, para siempre. ¿Seguro?'), {
-        title: 'Delete account',
-        ok: 'Delete',
-        intent: 'negative',
-      }).then((y) => (y ? { pass: '' } : null));
-    return new Promise((done) => {
-      const el = document.createElement('section');
-      el.className = 'scr dim';
-      el.style.zIndex = 70;
-      el.innerHTML = `<div class="box center" style="max-width:380px">
-        <h3>Borrar cuenta</h3>
-        <p class="sub">Se borrarán tu cuenta y toda tu partida, para siempre. Para confirmarlo, escribe tu contraseña.</p>
-        <input class="field" type="password" maxlength="64" autocomplete="current-password" style="width:100%">
-        <div style="display:flex;gap:8px;margin-top:12px;justify-content:center;flex-wrap:wrap">
-          <button class="btn ghost" data-a="no">Cancelar</button>
-          <button class="btn danger" data-a="yes">Borrar para siempre</button>
-        </div></div>`;
-      document.body.appendChild(el);
-      const inp = el.querySelector('input');
-      const end = (v) => {
-        el.remove();
-        done(v);
-      };
-      el.querySelector('[data-a=no]').onclick = () => end(null);
-      el.querySelector('[data-a=yes]').onclick = () => {
-        if (inp.value) end({ pass: inp.value });
-        else inp.focus();
-      };
-      inp.onkeydown = (e) => {
-        if (e.key === 'Enter' && inp.value) end({ pass: inp.value });
-        if (e.key === 'Escape') end(null);
-      };
-      setTimeout(() => inp.focus(), 50);
+    return ask('Your account and all your progress will be deleted forever. Are you sure?', {
+      title: 'Delete account',
+      ok: 'Delete',
+      intent: 'negative',
     });
   }
 
@@ -315,7 +267,7 @@ G.UI = (() => {
       const ok = await confirmDelete();
       if (!ok) return;
       $('legal-delete').disabled = true;
-      const r = await G.DB.deleteAccount(ok.pass);
+      const r = await G.DB.deleteAccount();
       if (!r.ok) {
         $('legal-del-msg').textContent = r.error;
         $('legal-delete').disabled = false;
@@ -331,9 +283,6 @@ G.UI = (() => {
   function initChrome() {
     G.Icons.installCss();
     wireLegal();
-    G.DB.onSync(() => {
-      if (!$('topbar').classList.contains('hidden')) refreshCoins();
-    });
     wireSounds();
     refreshSoundIcon();
     $('btn-sound').onclick = () => {

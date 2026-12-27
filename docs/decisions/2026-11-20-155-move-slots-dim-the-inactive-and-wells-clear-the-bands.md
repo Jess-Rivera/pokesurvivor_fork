@@ -3,7 +3,7 @@ title: "#155 run.hud.playerActive.area: the inactive move slots are dimmed; the 
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Character info panel\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 run.hud.playerActive.area: the inactive move slots are dimmed; the wells clear the slot's bands (Jess)
 
@@ -24,4 +24,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Character 
 - The run timer is unchanged in place (BoldPixels 16, dim, centred under the slots).
 - Applied at #126 (js/ui/hud-player-panel.js, css/hud-overlay.css). Board: tools/library/hud-area-draft.js.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Character info panel".
+Canonical: this file until #126 applies it; then tools/library.html.

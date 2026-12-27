@@ -156,7 +156,7 @@ function pokemonRunStatsHtml(sample = POKEMON_RUN_STATS_SAMPLE) {
 // ---------- pause.pokemonMorale (#236, includes #181): the shown Pokemon's friendship and fatigue, before and after
 // the run (G.Friendship.settleRun). Run Review only. Friendship is its number (0 to 255), fatigue a whole percent
 // (menu-team-detail.js wholePercent); a dash where the run has no saved copy (a run that the dev tools start).
-// Titled "Morale", not "Bond": a bond is a bonded move group (GLOSSARY). Jess 2026-12-07: font.michroma throughout,
+// Titled "Morale", not "Bond": a bond is a bonded move group (glossary). Jess 2026-12-07: font.michroma throughout,
 // the After friendship green when it rose and red when it fell, the After fatigue on the fatigue gradient. ----------
 const POKEMON_MORALE_SAMPLES = {
   gain: { name: 'Charizard', friendship: [112, 120], fatigue: [18, 34] },

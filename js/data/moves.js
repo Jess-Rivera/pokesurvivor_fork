@@ -1,7 +1,7 @@
 /* ============ moves.js: which moves a Pokemon can learn, and its starting move ============
  * Slice 7b-2a (Jess 2026-11-01): every move runs in G.MoveSim from its resolved def (G.MoveDefs), so the legacy move
  * table, its per-move upgrade cards (mechanics.js) and its `kind` families (kinds.js) are gone. A frozen copy of the
- * old table lives in docs/move_rework_holding/legacy-moves.js for the parity and report tools.
+ * old table lives in tools/move-data/legacy-moves.js for the parity and report tools.
  *
  *   G.Moves.ALL           every resolved def (built on first use: moves.js loads before the resolver)
  *   G.Moves.RETIRED       retired id -> replacement id (D-BUBBLE, D-HAIL): out of every pool; a save naming one loads the replacement

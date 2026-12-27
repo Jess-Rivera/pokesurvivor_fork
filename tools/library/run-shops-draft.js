@@ -469,7 +469,7 @@ const RUN_SHOP_COMMON = `
   ${runShopFact(
     'Layout',
     `What you choose from comes first, the answer after it, one over the other: the two shops
-    mirror each other top to bottom (Jess 2026-11-21). Plan: docs/AI Outputs/Issue-155/155 - Run Shops Layout.md`
+    mirror each other top to bottom (Jess 2026-11-21). Plan: docs/issue-files/issue-155/155-run-shops-layout.md`
   )}
   ${runShopFact(
     'Refusals',

@@ -14,7 +14,7 @@
 // the game's known start (tools/smokes/lib/boot.js) and throws with a reason to fail. serial: true runs it alone after
 // the parallel batch (timing-sensitive). origin: 'file' loads dev.html from file:// instead of the served origin.
 // devTools: false loads it without ?dev (the shipped game's behavior). viewport: { width, height } replaces the
-// default window (the HUD tests use 1920 x 1080, where HUD-STYLE measures its fixed pixel sizes). A test also
+// default window (the HUD tests use 1920 x 1080, where the HUD's fixed pixel sizes are measured). A test also
 // fails on a time limit, any page error, any console error and any failed request of the game's own files.
 // Failures print one line each; full errors go to the OS temp folder. The failed names go to tools/cache/ for --failed.
 // A look test also exports look: true. This machine's own settings live in tools/cache/smokes-machine.json (gitignored,

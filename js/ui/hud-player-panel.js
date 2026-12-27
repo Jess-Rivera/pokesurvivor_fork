@@ -2,7 +2,7 @@
  * A panel of js/ui/hud-overlay.js (the core and its kit). Look and places: the board's run.hud.playerActive.area,
  * Unified tab (tools/library/hud-area-draft.js) and decisions 2026-11-19-155-player-active-area-aligns-to-the-slots,
  * 2026-11-19-155-hud-bar-one-bar-for-hp-and-exp, 2026-11-20-155-move-slots-dim-the-inactive-and-wells-clear-the-bands
- * and 2026-12-05-218-bottom-panel-joins-the-slice. Numbers: docs/HUD-STYLE.md "Character info panel".
+ * and 2026-12-05-218-bottom-panel-joins-the-slice.
  *
  * The column lines up on the four move slots and stacks upward on one 8 px gap: the slots, the HP and EXP bar
  * (bar.hpExp) on the slots' outer edges with the HP numbers right of it, the bad chip band, the good chip band
@@ -28,7 +28,7 @@ G.HudPlayerPanel = (() => {
     { Well } = library.Well,
     { PATTERNS } = library.Pixels;
 
-  // ---------- sizes (the board's AREA; HUD-STYLE "Panel sizes at 1080p", character info panel) ----------
+  // ---------- sizes (the board's AREA) ----------
   const ART_PIXEL = 2, // every shape here is drawn at 2 px per B2 art pixel
     SLOT = { artWidth: 105, artRows: 22 }, // 210 x 44 px
     GRID = { x: -216, y: 36, columnGap: 6, rowGap: 4 },
@@ -536,7 +536,7 @@ G.HudPlayerPanel = (() => {
   }
 
   function readSilver(runTime) {
-    silverShown.value = !G.Coop.active; // hidden in co-op until co-op shops exist
+    silverShown.value = true;
     const now = performance.now() / 1000,
       elapsed = Math.min(0.1, Math.max(0, now - silverState.at)),
       target = G.Silver.whole;

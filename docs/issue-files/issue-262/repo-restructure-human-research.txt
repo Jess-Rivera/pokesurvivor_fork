@@ -1,0 +1,167 @@
+
+# Project Architecture & Migration Specification (Vite + TypeScript + bitECS 0.4 + PixiJS + Preact)
+
+## 1. Project Context & Tech Stack
+- **Workflow:** Solo AI-assisted game development. Keep edits scoped to single vertical slices, avoid unnecessary barrel (`index.ts`) re-export chains, and never combine pure file moves (`git mv`) with logic rewrites in the same commit.
+- **Bundler:** Vite (note: Vite only transpiles TypeScript and does not type-check during dev/build; always run `npm run typecheck` / `tsc --noEmit` to validate edits).
+- **Simulation:** `bitECS` v0.4.0 (installed via `npm install github:NateTheGreatt/bitECS`).
+- **Rendering & UI:** PixiJS (game canvas) + Preact with `@preact/signals` (DOM UI overlay).
+
+---
+
+## 2. Repository & Folder Structure
+Keep the root clean (only configs, `CLAUDE.md`, `package.json`, `README.md`)—never drop scratch scripts or notes in root.
+
+```text
+my-game/
+├── .claude/                  # Custom AI skills, hooks, and agent commands
+├── docs/                     # Design specs, Mermaid diagrams, and coding plans
+│   └── architecture.md       # System boundaries and data-flow rules
+├── public/                   # Static assets served directly (sprites, audio, fonts)
+├── src/
+│   ├── core/                 # Engine-level primitives (game loop, object pools, spatial hash, math, RNG)
+│   ├── data/                 # Pure JSON/TS configs (enemy stats, wave tables, constants)
+│   ├── state/                # Shared @preact/signals bridge between PixiJS/ECS and Preact
+│   ├── engine/               # PixiJS + bitECS simulation layer
+│   │   ├── components/       # Plain SoA TypedArray component stores & tag objects
+│   │   ├── systems/          # Pure ECS systems (movement, collision, AI/GOAP, spawning, render, uiSync)
+│   │   └── world.ts          # Typed GameWorld creation
+│   ├── ui/                   # Preact-only DOM overlay (HUD, menus, modals)
+│   │   ├── components/       # Reusable UI primitives (buttons, bars, cards)
+│   │   └── screens/          # MainMenu, InGameHUD, LevelUpModal, PauseMenu
+│   ├── utils/                # Pure helper utilities
+│   ├── App.tsx               # Root Preact shell mounting the Pixi canvas + UI overlay
+│   └── main.tsx              # Entry point
+├── CLAUDE.md                 # Project rules, YAGNI/KISS guardrails, and repo map
+├── eslint.config.js          # Automated linting rules for post-tool AI checks
+├── tsconfig.json             # Gradual TS config
+└── package.json
+Use code with caution.
+
+3. Folder Ownership & One-Way Import Matrix
+
+Enforce strict one-way dependencies so PixiJS, bitECS, and Preact never leak into each other:
+
+Folder	Owns	Allowed Imports	Forbidden Imports
+src/data/
+	Static entity stats, wave tables, constants	None (pure TS/JSON)	engine/, state/, ui/, pixi.js, bitecs
+src/core/
+	Spatial hash, object pools, math, RNG, game loop	data/	engine/, state/, ui/, pixi.js, preact
+src/state/
+	@preact/signals bridging game and UI	data/	engine/, ui/, pixi.js, bitecs
+src/engine/components/
+	TypedArray component stores & tag objects	None (pure schemas)	systems/, ui/, pixi.js, preact
+src/engine/systems/
+	Simulation logic, queries, PixiJS render sync, UI signal sync	components/, core/, data/, state/, pixi.js, bitecs	ui/, preact
+src/ui/
+	Preact HUD, menus, modals, reusable components	state/, data/, preact	engine/, pixi.js, bitecs
+
+
+Cross-Layer Communication Rules
+
+• Engine -> UI: At the end of a tick, src/engine/systems/uiSyncSystem.ts reads player HP, XP, wave timers, etc. from ECS TypedArray stores and writes them to @preact/signals in src/state/. Preact reacts automatically.
+• UI -> Engine: Preact click handlers (e.g., selecting an upgrade card) must never mutate ECS TypedArray components directly. Write selections/commands to a signal or command queue in src/state/ for an ECS system to consume on the next frame.
+• Co-located Tests: Place unit tests directly alongside critical engine math/systems (e.g., src/core/spatialHash.test.ts).
+
+4. Strangler-Fig Migration Strategy (JS -> TS + bitECS 0.4)
+
+1. Park Legacy Code: Work on a dedicated Git branch (refactor/architecture). Keep the existing playable .js codebase intact as a living reference for game formulas, wave pacing, and hitboxes—never break the build with a big-bang rewrite.
+2. Scaffold First: Stand up the clean src/ folders, tsconfig.json, bitECS 0.4, an empty PixiJS canvas, and the Preact shell alongside the legacy files.
+3. Port Leaf Nodes & Vertical Slices:
+	• Extract pure static definitions into src/data/ and shared signals into src/state/ first.
+	• Port one vertical slice at a time (e.g., core loop + player movement -> PixiJS render sync -> enemy spawning -> projectiles -> spatial-hash collision -> XP pickups + Preact HUD).
+	• Read legacy .js files strictly as behavioral specs; do not waste tokens adding TypeScript types to dying legacy .js files.
+4. Cleanup & Hardening: Once feature parity is reached and nothing imports from legacy directories, delete legacy folders in a dedicated cleanup commit and enable "strict": true in tsconfig.json.
+
+5. TypeScript Configuration (tsconfig.json)
+
+Use this gradual-adoption config so new .ts/.tsx files can coexist with untouched legacy .js files while catching out-of-bounds ECS array reads:
+json
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+
+    /* Preact JSX Setup */
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+
+    /* Gradual JS -> TS Migration */
+    "allowJs": true,
+    "checkJs": false,
+    "strict": false,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src"]
+}
+Use code with caution.
+• Required package.json script: "typecheck": "tsc --noEmit"
+• Why noUncheckedIndexedAccess: true: Forces TypeScript to treat Position.x[eid] lookups as number | undefined, preventing silent NaN propagation in ECS loops.
+
+6. Strict bitECS v0.4.0 Code Patterns (Forbidden: v0.3 APIs)
+
+Do not generate bitECS 0.3 APIs (defineComponent, defineQuery, enterQuery, exitQuery). Follow these exact v0.4 patterns:
+
+A. Plain SoA Components & Typed World (src/engine/world.ts & src/engine/components/)
+
+Components are plain objects containing TypedArray buffers (Structure of Arrays) or empty {} objects for tags. Shared frame state lives on the typed GameWorld object rather than module globals:
+ts
+import { createWorld } from 'bitecs'
+
+const MAX_ENTITIES = 10_000
+
+export const Position = {
+  x: new Float32Array(MAX_ENTITIES),
+  y: new Float32Array(MAX_ENTITIES),
+}
+
+export const Velocity = {
+  x: new Float32Array(MAX_ENTITIES),
+  y: new Float32Array(MAX_ENTITIES),
+}
+
+// Tag components are plain empty objects in bitECS 0.4
+export const Enemy = {}
+export const Player = {}
+
+export interface GameWorld {
+  time: {
+    delta: number
+    elapsed: number
+  }
+}
+
+export const createGameWorld = () =>
+  createWorld<GameWorld>({
+    time: { delta: 0, elapsed: 0 },
+  })
+Use code with caution.
+
+B. Inline Queries in Pure Systems (src/engine/systems/movementSystem.ts)
+
+Each system is a pure function accepting world: GameWorld and evaluating query(world, [...]) inline (using modifiers like Not(...) imported from bitecs):
+ts
+import { query } from 'bitecs'
+import { GameWorld, Position, Velocity } from '../world'
+
+export const movementSystem = (world: GameWorld): void => {
+  const { delta } = world.time
+
+  for (const eid of query(world, [Position, Velocity])) {
+    Position.x[eid] += Velocity.x[eid] * delta
+    Position.y[eid] += Velocity.y[eid] * delta
+  }
+}
+Use code with caution.
+
+C. Lifecycle Observers for PixiJS Sprite Sync (src/engine/systems/renderSystem.ts)
+
+• Maintain a Map<number, Sprite> inside the render system mapping eid to PixiJS display objects.
+• Register observe(world, onAdd(SpriteTag), callback) and observe(world, onRemove(SpriteTag), callback) once during world/renderer initialization to spawn and return sprites to object pools automatically when entities enter or leave the world—do not poll entered/exited entities every frame.

@@ -1,4 +1,4 @@
-// A heal on the enemy name bar (#64, HUD-STYLE): the fill grows and no piece is cut. The leader takes no hits and casts nothing here.
+// A heal on the enemy name bar (#64): the fill grows and no piece is cut. The leader takes no hits and casts nothing here.
 'use strict';
 const { HUD_VIEWPORT, enterGymFar, readBossBar } = require('../../lib/hud.js');
 const { pollUntil, waitFrames } = require('../../lib/setup.js');

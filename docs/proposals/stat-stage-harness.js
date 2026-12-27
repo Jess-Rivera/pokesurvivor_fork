@@ -1,6 +1,6 @@
 // Move schema slice 5a (stat stage trackers), offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/stat-stage-harness.js .
-// Rules under test: docs/COMBAT-RULES.md "Stat stages" SS1 to SS13 and combat-architecture:H26. Loads the REAL stats.js, enemies.js, types.js,
+// Rules under test: docs/specs/moves/combat-rules.md "Stat stages" SS1 to SS13 and combat-architecture:H26. Loads the REAL stats.js, enemies.js, types.js,
 // status.js, stages.js, enemy.js and player.js plus the move data chain, G.MoveGeom, G.MoveSim, G.MoveEffects and G.SimBus, with stubs for the
 // enemy manager, world, weather, audio, camera and FX (pattern: move-intent-harness.js). Expected numbers are hand-derived from the rules
 // (Gate 6.0 s, Duration 6.1 s, Self-drop Gate 12 s), never read from the code under test. The mutation runner (stat-stage-mutate.js)

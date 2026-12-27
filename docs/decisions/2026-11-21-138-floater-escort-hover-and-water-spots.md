@@ -3,7 +3,7 @@ title: "#138 floater escort and the slice opening rulings (Jess)"
 date: 2026-11-21
 issues: [138]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 5 (its [Open] build detail is"
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt section 5 (its [Open] build detail is"
 ---
 # 2026-11-21: #138 floater escort and the slice opening rulings (Jess)
 
@@ -22,5 +22,5 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 5 (its [
 - D8: the pool is 324 species on 2026-11-21 (43 floaters), not 309; the test checks the rule, not the count.
 - D9: the recruit roll happens at delivery, not at spawn.
 
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 5 (its [Open] build detail is
-answered here) and docs/AI Outputs/Issue-138/138 - Lost Pokemon Slice Opening.md.
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt section 5 (its [Open] build detail is
+answered here) and docs/issue-files/issue-138/138-lost-pokemon-slice-opening.md.

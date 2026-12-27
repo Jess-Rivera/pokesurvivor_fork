@@ -3,7 +3,7 @@ title: "#155 every tooltip is Michroma, the game talking, whatever it is about (
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "docs/HUD-STYLE.md \"Fonts\"."
+canonical: "tools/library.html."
 ---
 # 2026-11-20: #155 every tooltip is Michroma, the game talking, whatever it is about (Jess)
 
@@ -14,4 +14,4 @@ canonical: "docs/HUD-STYLE.md \"Fonts\"."
   Silver 20 does; readability at 12 on the scaled screens is the feel test (the board's Tooltip page).
 - Applied at #126. Board: tools/library/tooltip-draft.js, the Fonts page's rows.
 
-Canonical: docs/HUD-STYLE.md "Fonts".
+Canonical: tools/library.html.

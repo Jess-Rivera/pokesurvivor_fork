@@ -527,8 +527,7 @@ G.HUD = (() => {
   // An off-screen target gets an arrow that floats ARROW_R world px from the character's middle, pointing at it, with its
   // label beyond the tip. Used by the gym gate (Jess 2026-11-05, it used to sit at the screen edge) and the Move Shop
   // buildings. #67 (Jess, 2026-11-10): three chevrons that snap apart toward the target with a stop-bounce and a shine,
-  // hold open trembling as if straining, then slide back closed. Colours: HUD-STYLE "Wayfinding arrows" (the Attacks set
-  // of UI-PALETTES: Special for gyms, Physical for shops; Base fill, Dark outline, Light for the shine).
+  // hold open trembling as if straining, then slide back closed. Colours: the mainline Attacks set (Special for gyms, Physical for shops; Base fill, Dark outline, Light for the shine).
   // A target on screen gets no arrow, only its label over the roof (wayfindingLabel).
   const ARROW_R = 60;
   // The gym building's roof above the gate point, world px (gym-arena.js: 248 px art at GATE_ART_SCALE 0.5, drawn 4 px low).
@@ -717,8 +716,7 @@ G.HUD = (() => {
     }
 
     // Name / HP / level now live in the bottom strip (drawn below); top-left is free.
-    const px = 16,
-      py = 22;
+    const px = 16;
     const safeB = touch ? Math.min(28, G.Touch.safeArea().bottom) : 0;
     if (!overlayDrawsPlayer) drawHpStrip(ctx, w, h, pl, safeB);
 
@@ -732,8 +730,8 @@ G.HUD = (() => {
       drawBuffs(ctx, h, pl, teamRight ? teamRight + 12 : bagRight ? bagRight + 12 : 16);
     }
 
-    // ---------- Silver (top-left; hidden in co-op until co-op shops exist, the co-op panel uses this corner) ----------
-    if (!G.Coop.active && !overlayDrawsPlayer) {
+    // ---------- Silver (top-left) ----------
+    if (!overlayDrawsPlayer) {
       const sa = touch ? G.Touch.safeArea() : null;
       drawSilver(ctx, px + (sa ? Math.min(44, sa.left) : 0), 46 + (sa ? Math.min(20, sa.top) : 0), st);
     }
@@ -907,8 +905,6 @@ G.HUD = (() => {
         ctx.restore();
       }
     }
-
-    if (G.Coop.active) drawCoop(ctx, w, h, pl, px, py + 4);
 
     // Gym gate: off screen, chevrons floating off the character (floatArrow); on screen, a "Gym Leader <name>" label
     // over the roof (#67, Jess 2026-11-10; an Elite Four gate will read "Elite Four <name>" once those gates exist);
@@ -1315,100 +1311,6 @@ G.HUD = (() => {
     }
 
     ctx.restore();
-  }
-
-  // ---------------- cooperativo ----------------
-
-  /**
-   * - Each teammate's health below yours.
-   * - An arrow at the edge of the screen toward those off-screen, with their name
-   *   and how many meters away they are (red and blinking if down).
-   * - If you have gone down: a notice and a "you are being lifted" bar.
-   */
-  function drawCoop(ctx, w, h, pl, px, top) {
-    const cam = G.Camera;
-    const t = performance.now() / 1000;
-    let y = top;
-    ctx.textAlign = 'left';
-    for (const m of G.Coop.mates) {
-      if (!m.connected) continue;
-      const o = m.pl;
-      ctx.font = F(800, 10);
-      ctx.fillStyle = m.color;
-      ctx.fillText(m.name, px, y + 9);
-      const lx = px + 78;
-      bar(ctx, lx, y + 1, 110, 8, o.dead ? 0 : o.hp / o.maxHp, o.dead ? '#ff5f6d' : '#5fe08a');
-      if (o.dead) {
-        ctx.font = F(800, 9);
-        ctx.fillStyle = Math.sin(t * 8) > 0 ? '#ff8a96' : '#ffd0d5';
-        ctx.fillText('CAÍDO', lx + 116, y + 9);
-      }
-      y += 15;
-    }
-
-    // Arrows toward the teammates off-screen.
-    for (const m of G.Coop.mates) {
-      if (!m.connected) continue;
-      const o = m.pl;
-      const sx = (o.x - cam.left()) * cam.scale,
-        sy = (o.y - o.bodyH * 0.5 - cam.top()) * cam.scale;
-      if (sx > 0 && sx < w && sy > 0 && sy < h) continue;
-      const M = 42;
-      const ex = G.U.clamp(sx, M, w - M),
-        ey = G.U.clamp(sy, M + 70, h - M - 80);
-      const a = Math.atan2(sy - ey, sx - ex);
-      const metres = Math.round(G.U.dist(pl.x, pl.y, o.x, o.y) / 32);
-      const col = o.dead ? (Math.sin(t * 8) > 0 ? '#ff5f6d' : '#ffd0d5') : m.color;
-      ctx.save();
-      ctx.translate(ex, ey);
-      // Flecha
-      ctx.fillStyle = 'rgba(0,0,0,.55)';
-      ctx.beginPath();
-      ctx.arc(0, 0, 17, 0, 6.2832);
-      ctx.fill();
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * 28, Math.sin(a) * 28);
-      ctx.lineTo(Math.cos(a + 2.4) * 14, Math.sin(a + 2.4) * 14);
-      ctx.lineTo(Math.cos(a - 2.4) * 14, Math.sin(a - 2.4) * 14);
-      ctx.closePath();
-      ctx.fill();
-      // The teammate's initial inside the circle
-      ctx.font = F(800, 14);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#fff';
-      ctx.fillText(m.name.charAt(0).toUpperCase(), 0, 5);
-      // Name and distance: on the opposite side of the arrow, so it does not go off
-      const lx = -Math.cos(a) * 30,
-        ly = -Math.sin(a) * 26 + 4;
-      ctx.font = F(800, 12);
-      const label = (o.dead ? '¡' + m.name + ' necesita ayuda! ' : m.name + ' ') + '· ' + metres + ' m';
-      ctx.textAlign = Math.cos(a) > 0.3 ? 'right' : Math.cos(a) < -0.3 ? 'left' : 'center';
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(0,0,0,.8)';
-      ctx.strokeText(label, lx, ly);
-      ctx.fillStyle = col;
-      ctx.fillText(label, lx, ly);
-      ctx.restore();
-    }
-
-    // You, down.
-    if (pl.dead) {
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.font = F(800, 20);
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(0,0,0,.75)';
-      const msg = G.Coop.players().every((p) => p.dead)
-        ? 'Habéis caído todos…'
-        : 'Has caído: un compañero puede levantarte';
-      ctx.strokeText(msg, w / 2, h * 0.62);
-      ctx.fillStyle = '#ffb0b8';
-      ctx.fillText(msg, w / 2, h * 0.62);
-      const f = (pl.reviveT || 0) / G.Player.REVIVE_TIME;
-      if (f > 0) bar(ctx, w / 2 - 110, h * 0.62 + 12, 220, 10, f, '#5fe08a');
-      ctx.restore();
-    }
   }
 
   return { draw, roundRect, bar, BAR_LIFT, moveCooldownFraction, WAYFINDER_STYLE };

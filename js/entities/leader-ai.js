@@ -1,5 +1,5 @@
 /* ============ leader-ai.js: the AI player that drives a Player-entity leader (G.LeaderAI) ============
- * Spec: docs/LEADER-AI.md (Jess 2026-11-08). One AI player per leader team; it acts only through the controller your keyboard
+ * Spec: docs/specs/gyms/leader-ai.md (Jess 2026-11-08). One AI player per leader team; it acts only through the controller your keyboard
  * answers, the seven calls of G.PlayerEntity.IDLE, so your rules (slot hold, swap lock, trap, Fly, stuns, dodge charges) decide every
  * press. What it can see: G.LeaderBelief (#50), its only door; Belief derives from G.LeaderInfo, which it never reads itself.
  * Slice 1 (#22): the controls layer. It wraps G.Boss.GymBrain: the brain's heading becomes `axis` and its slot choice `slots`, so
@@ -161,7 +161,7 @@ G.LeaderAI = class LeaderAI {
     L.lastHeading = e.heading; // the next think reads how far the body's step moved her along it (e.lastStep)
   }
 
-  // ---------------- edge unstick (Jess 2026-11-07, map: docs/AI Outputs/Gym Leader AI/Gym Leader - Edge Unstick.txt) ----------------
+  // ---------------- edge unstick (Jess 2026-11-07, map: docs/issue-files/gym-leader-ai/gym-leader-edge-unstick.txt) ----------------
   // The wild body's side-step (enemy.js), plus a smart side. Walls already slide her (G.World.collide); this frees her on corners.
   // #41: the Decider's, so it comes out as heading; the state is per mon in legsOf (stuckT, sideStepT, sideStepWay).
 

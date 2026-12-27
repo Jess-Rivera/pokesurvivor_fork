@@ -1,7 +1,7 @@
 /* ============ shop-balls.js: the Main Menu Shop's Pokeballs tab (G.ShopBallsPane; #149 149e) ============
  * Look: decision 2026-11-20-155-main-shop-pokeball-look (the board's main.shop.pokeball, tools/library/shop-draft.js),
- * applied with #128 S6 (plan: docs/AI Outputs/Issue-128/128 - Shop Pokeballs Look Plan.md) from the UI library's pieces.
- * Earlier rulings (E1 to E5): docs/AI Outputs/Issue-149/149 - Shop Rework Opening.md. Drawn into #shop-balls by
+ * applied with #128 S6 (plan: docs/issue-files/issue-128/128-shop-pokeballs-look-plan.md) from the UI library's pieces.
+ * Earlier rulings (E1 to E5): docs/issue-files/issue-149/149-shop-rework-opening.md. Drawn into #shop-balls by
  * js/ui/gacha-ui.js, which owns the window, the rail, Exit and the cursor.
  *   cards   a scrolling 3-column grid of item cards (card.vertical on panel.shopCard, BALL_CARD's sizes), one per ball
  *           in G.BALL_CATALOG: the ball (frame 9 of its strip, flipped, 2x), divider, name, line, one button.glitch
@@ -78,7 +78,7 @@ G.ShopBallsPane = (() => {
   SELL.left = PANE_WIDTH - SELL.width; // 801
   SELL.top = EXIT_PLACE.top - SELL.gap - BUTTON.height; // 500, under the belts' bottom (390)
   const SHIFT_BUY_COUNT = 10; // balls one Shift press buys (B6)
-  // the Poke Balls pocket colours (docs/UI-PALETTES.md "Bag", kept canon): a holding well's ring
+  // the Poke Balls pocket colours (the mainline bag, kept canon): a holding well's ring
   const BELT_RIM = G.Tokens.ramp('color.rim.belt');
   // what a button that cannot buy says when pressed (#151); "Unable to Afford" is the Shop's other tabs' line
   const REFUSALS = {

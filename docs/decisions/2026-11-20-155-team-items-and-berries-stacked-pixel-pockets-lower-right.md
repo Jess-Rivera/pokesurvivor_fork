@@ -3,7 +3,7 @@ title: "#155 run.hud.teamItems: both bags stacked on the lower right as pixel po
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, berry bag and run items\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 run.hud.teamItems: both bags stacked on the lower right as pixel pockets; item details live in the pause screen (Jess)
 
@@ -23,4 +23,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, be
 - Board: tools/library/hud-team-items-draft.js; the bag is teamPocket in hud-team-slot-draft.js.
 - APPROVED as drawn (Jess 2026-11-21): the board page's two states, both bags lower right.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Roster, berry bag and run items".
+Canonical: this file until #126 applies it; then tools/library.html.

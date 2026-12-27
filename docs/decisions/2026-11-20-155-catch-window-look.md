@@ -3,7 +3,7 @@ title: "#155 catch.window: the catch screen's look on the board (Jess)"
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Catch screen\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 catch.window: the catch screen's look on the board (Jess)
 
@@ -21,4 +21,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Catch scre
   (2026-11-20-155-catch-let-it-go-ask-opens-on-keep-trying). The result is a toast.
 - Board: tools/library/catch-draft.js. Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Catch screen".
+Canonical: this file until #126 applies it; then tools/library.html.

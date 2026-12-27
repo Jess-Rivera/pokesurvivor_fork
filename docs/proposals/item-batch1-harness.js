@@ -1,6 +1,6 @@
 // Item batch 1 offline checks (Node only). Usage from the repo root:  node docs/proposals/item-batch1-harness.js .
 // Real items.js, stats.js, stages.js and the Player methods (moveFactor, setActive, equip, hasItem), with stubbed engine globals. Expected numbers are
-// hand-derived from docs/proposals/item-rework-v2-handoff.md and DECISIONS 2026-11-03, not read back from the items. The crit multiplier inside
+// hand-derived from the item rework rulings (DECISIONS 2026-11-03), not read back from the items. The crit multiplier inside
 // MoveEffects.damage and the live pickup flow are covered by a headless run.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';

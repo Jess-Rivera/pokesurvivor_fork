@@ -3,7 +3,7 @@ title: "#155 run.hud.teamSlot: bar.life's format without the background, 2 px cu
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, berry bag and run items\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-19: #155 run.hud.teamSlot: bar.life's format without the background, 2 px cursor gap, the berry pocket in circles (Jess)
 
@@ -18,4 +18,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, be
   open to Jess's feel test.
 - Applied at #126. Board: tools/library/hud-team-slot-draft.js.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Roster, berry bag and run items".
+Canonical: this file until #126 applies it; then tools/library.html.

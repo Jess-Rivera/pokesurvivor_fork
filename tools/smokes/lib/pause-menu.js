@@ -1,5 +1,5 @@
 // tools/smokes/lib/pause-menu.js: steps the pause menu tests share (#213, from #88, #89, #91, #83; the library rebuild
-// #233; spec docs/PAUSE-MENU.md). The run: Squirtle leads, Bulbasaur in slot 2, slot 3 empty, Charmander in slot 4
+// #233; spec docs/specs/ui/pause-menu.md). The run: Squirtle leads, Bulbasaur in slot 2, slot 3 empty, Charmander in slot 4
 // (the gap shows an empty face and makes Q and E skip it). The tests run at 1920 x 1080, the stage's authored size
 // (scale 1).
 'use strict';

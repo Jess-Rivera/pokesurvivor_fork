@@ -1,10 +1,10 @@
 /* ============ pixels.js: pixel-art shapes (G.Lib.Pixels; #155 155b) ============
- * The library's lowest primitive: a shape drawn as rows of art pixels, scaled up with crisp edges (HUD-STYLE "Shapes").
+ * The library's lowest primitive: a shape drawn as rows of art pixels, scaled up with crisp edges.
  * Every pixel-art piece draws with it: the buttons, HP bars, chips, item boxes, the map, the cursor. Props only, no
  * game state. PixelPatterns (155c-2) defines the fills the shapes paint with by url(#id), once per page (the HUD's
  * root, the board). Moved unchanged from js/ui/hud-kit.js, which passes it on under the same names. Style: pixels.css.
  * The two-type rim (#128 catch.window) and letterRows are pure, so they are there even without Preact.
- * Plan: docs/AI Outputs/Issue-155/155b - Buttons Plan.md.
+ * Plan: docs/issue-files/issue-155/155b-buttons-plan.md.
  */
 G.Lib = G.Lib || {};
 G.Lib.Pixels = (() => {
@@ -117,7 +117,7 @@ G.Lib.Pixels = (() => {
 
   /**
    * A shape drawn as rows of art pixels, scaled up by artPixel with crisp edges (how the B2 rips are redrawn at the HUD's
-   * size, HUD-STYLE "Shapes"). paintRow(row) returns [x, width, fill] runs for that row, in art pixels.
+   * size). paintRow(row) returns [x, width, fill] runs for that row, in art pixels.
    */
   function PixelShape({ artWidth, artRows, artPixel, paintRow, className }) {
     const rectangles = [];

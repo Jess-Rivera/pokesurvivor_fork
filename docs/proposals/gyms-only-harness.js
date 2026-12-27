@@ -1,18 +1,18 @@
 // Gyms-only offline checks (slice 7a-0, commit A; Node only). Usage from the repo root:  node docs/proposals/gyms-only-harness.js .
 // Real util, stats, pokedex, sprite meta, moves, enemies, gyms, enemy, elites, spawner, events, weather, gym-arena, gym, gym-present,
-// achievements, missions, progress and goals-ui files, with stubbed engine globals and a stub DOM. Checks: spawner, events and weather pause inside the gym
+// achievements, missions and progress files, with stubbed engine globals and a stub DOM. Checks: spawner, events and weather pause inside the gym
 // arena (with a control run outside it); no removed achievement or mission id; an old save holding those ids loads, keeps its fields,
-// and a public profile renders (the Missions and Achievements screen is Preact since #240: tools/smokes/goals/ covers it); legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
+// (the Missions and Achievements screen is Preact since #240: tools/smokes/goals/ covers it); legendaries never reach the wild cast, the boss slots, an elite or the lost-Pokemon
 // event; a gym win still pays the level, revive, badge and Bond. The mutation runner (gyms-only-mutate.js) points GYMSONLY_<FILE> at
 // altered copies. The live game, the HUD and the arena visuals are NOT covered (no browser).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const SRC = { 'js/systems/gym-arena.js': 'GYMSONLY_ARENA', 'js/systems/spawner.js': 'GYMSONLY_SPAWNER', 'js/data/enemies.js': 'GYMSONLY_ENEMIES',
-  'js/data/achievements.js': 'GYMSONLY_ACH', 'js/ui/goals-ui.js': 'GYMSONLY_GOALS' };
+  'js/data/achievements.js': 'GYMSONLY_ACH' };
 const load = p => { const f = (SRC[p] && process.env[SRC[p]]) || R + '/' + p; vm.runInThisContext(fs.readFileSync(f, 'utf8'), { filename: p }); };
 const noop = new Proxy(function () { }, { get: () => noop, apply: () => undefined, construct: () => ({}) });
 global.window = global; global.location = { search: '?dev' };
-// a stub DOM: enough for goals-ui.js and the progress toast
+// a stub DOM: enough for the progress toast
 const made = [], els = {};
 const mkEl = tag => { const e = { tag, children: [], className: '', dataset: {}, style: {}, innerHTML: '', textContent: '', title: '', onclick: null,
   classList: { add() { }, remove() { }, toggle() { }, contains: () => false },
@@ -23,19 +23,19 @@ const log = { levels: 0, revives: 0, boosts: [], bondOffers: 0, preloads: 0, bos
 const pl = { x: 50, y: 50, r: 10, level: 8, bonds: 0, dead: false, hp: 40, maxHp: 80, bodyH: 20, mon: { name: 'Butterfree', types: ['bug'] }, myTypes: ['bug'], revive() { this.dead = false; } };
 const base = { U: null, Sprites: { Animator: class { update() { } loop() { } play() { } busy() { return false; } }, bodyRadius: () => 10, bodyHeight: () => 20, hovers: () => false, preload() { log.preloads++; }, animMeta: () => ({ ay: 40 }), PX: 2, dirFromAngle: () => 0 },
   Camera: { sees: () => true, outerRadius: () => 400, kick() { } }, Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: { rock: {} } },
-  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, Coop: { active: false, isHost: false, scaleRate: () => 1, scaleHp: () => 1 }, LIFT: 0,
+  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, LIFT: 0,
   Game: { player: pl, st: { get time() { return clock; } }, everyone: () => [pl], grantLevels: n => { log.levels += n; }, reviveTeam: () => { log.revives++; }, badgeBoost: (st, pc) => log.boosts.push(st + ':' + pc), offerBond: () => { log.bondOffers++; }, flash() { } },
   Pickups: { drop() { }, dropXp() { }, pullAll() { } }, Items: { roll: () => 'x' }, Log: { on: false },
   UI: { $: id => document.getElementById(id), show() { }, spriteCanvas: () => mkEl('canvas'), toast() { }, isOpen: () => false },
-  Icons: { html: () => '' }, Ranking: { periodIds: () => ({ d: 'd-2026-10-31', w: 'w-2026-44' }) },
-  Social: { me: null, profileData: () => ({ name: 'Tester', best: {}, medals: [] }) }, DB: { save: null, online: false, commit() { } } };
+  Icons: { html: () => '' },
+  DB: { save: null, online: false, commit() { } } };
 global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
 try { load('js/ui/lib/tokens/tokens.js'); load('js/core/util.js'); } catch (e) { }
 if (!G.U || !G.U.TYPE_NAME) { console.log('util did not load'); process.exit(1); }
 ['js/core/stats.js', 'js/core/simbus.js', 'js/data/pokedex.js', 'js/data/sprites-meta.js', 'js/data/moves.js', 'js/data/enemy-classes.js',
  'js/data/enemies.js', 'js/data/move-attributes.js', 'js/data/moves-generated.js', 'js/data/move-overrides.js', 'js/data/move-handler.js', 'js/data/move-resolver.js',
  'js/data/gyms.js', 'js/systems/stages.js', 'js/systems/team-cards.js', 'js/entities/enemy.js', 'js/entities/boss-ai.js', 'js/systems/elites.js', 'js/systems/spawner.js', 'js/systems/events.js', 'js/systems/weather.js',
- 'js/systems/gym-arena.js', 'js/systems/gym.js', 'js/ui/gym-present.js', 'js/data/achievements.js', 'js/data/missions.js', 'js/systems/progress.js', 'js/ui/goals-ui.js'].forEach(p => {
+ 'js/systems/gym-arena.js', 'js/systems/gym.js', 'js/ui/gym-present.js', 'js/data/achievements.js', 'js/data/missions.js', 'js/systems/progress.js'].forEach(p => {
   try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } });
 // Entity model close-out (2026-11-07): Brock is on G.GymLeader now; this harness pins the OLD brain, so it runs his data with
 // the switch off (gym-leader.js is not loaded here). The switched Brock is pinned in gym-leader-harness.js. Retires at slice 12.
@@ -54,8 +54,19 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
   ok(!G.AchDefs.CATS.some(c => ['grietas', 'legendarios'].includes(c[0])), 'removed achievement categories back');
   ok(!M.some(m => m.id === 'wrift' || ['rift', 'judge', 'judgeEnd'].includes(m.ev)) && !G.MissionDefs.BY.wrift, 'removed mission back'); }
 
+// 3b. the mission ids keep the text saves already store (#262: taken from the old ranking.js code), across a Madrid midnight,
+// a week and a year
+for (const [moment, day, week] of [['2026-12-27T22:59:00Z','d20261227','w2026-52'],
+  ['2026-12-27T23:00:00Z','d20261228','w2026-53'],
+  ['2027-01-03T12:00:00Z','d20270103','w2026-53'],
+  ['2027-01-04T12:00:00Z','d20270104','w2027-01'],
+  ['2026-07-05T21:59:00Z','d20260705','w2026-27'],
+  ['2026-07-05T22:00:00Z','d20260706','w2026-28']]) {
+  const ids = G.Progress.periodIds(new Date(moment));
+  ok(ids.d === day && ids.w === week, 'mission ids at ' + moment + ': ' + JSON.stringify(ids)); }
+
 // 4. an old save holding the removed ids and fields
-{ const ids = G.Ranking.periodIds();
+{ const ids = G.Progress.periodIds();
   const save = { created: 1, coins: 0, tickets: { t1: 0, t10: 0 }, owned: { 1: 1 }, shiny: {}, legends: { 150: 1, 249: 2 }, arenas: { rock: 1 },
     stats: { runs: 3, bestTime: 400, bestLevel: 12, totalKills: 900, pulls: 0, coinsEarned: 0, shinies: 0, bossesTotal: 2, riftWins: 7, judged: 1, judgeTime: 40, judgeBosses: 2, evolutions: 0, missionsDone: 0, groupRuns: 0 },
     ach: { own1: 1, rift1: 1, rift10: 1, arenas: 1, leg10: 1, leg_150: 1, legAll: 1, judge: 1, judge60: 1 },
@@ -67,9 +78,8 @@ const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(b))
     G.Progress.ensure(save);
     G.Progress.event('kill', { types: ['rock'], boss: true });
     G.Progress.checkAch();
-    G.ProfileUI.showData({ name: 'Old', best: { legends: 3, bosses: 2 }, favs: [], medals: Object.keys(save.ach) });
   } catch (e) { err = e; }
-  ok(!err, 'old save: the progress loads and a public profile renders (' + (err ? err.message : '') + ')');
+  ok(!err, 'old save: the progress loads (' + (err ? err.message : '') + ')');
   ok(!save.missions.weekly.some(m => m.id === 'wrift') && save.missions.weekly.length === 2, 'the old weekly portal mission is dropped and topped up: ' + JSON.stringify(save.missions.weekly.map(m => m.id)));
   ok(save.legends[150] === 1 && Object.keys(save.legends).length === 2 && save.arenas.rock === 1 && save.stats.riftWins === 7 && save.stats.judged === 1 && save.ach.rift1 === 1,
     'old save fields are kept and never written: ' + JSON.stringify({ legends: save.legends, riftWins: save.stats.riftWins }));

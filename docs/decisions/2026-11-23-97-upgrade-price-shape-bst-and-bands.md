@@ -3,7 +3,7 @@ title: "#97 upgrade prices: exponential per level, scaled by BST stars, caps ope
 date: 2026-11-23
 issues: [97, 131, 166]
 area: engine
-canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md \"Numbers (draft)\" until the #97 build lands, then the js/data/upgrades.js header."
+canonical: "docs/issue-files/issue-97/97-upgrade-system-design.md \"Numbers (draft)\" until the #97 build lands, then the js/data/upgrades.js header."
 ---
 # 2026-11-23, #97 upgrade price shape (Jess, in #131)
 
@@ -14,4 +14,4 @@ canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md \"Numbers (dr
 - [Proposed] The draft numbers (x1.6 base stat, x2 crit/cooldown/regen, stars / 3 factor); checked against #166 data.
 - Pockets start at 1 slot; account-wide prices stay temporary until #166 has data.
 
-Canonical: docs/AI Outputs/Issue-97/97 - Upgrade System Design.md "Numbers (draft)" until the #97 build lands.
+Canonical: docs/issue-files/issue-97/97-upgrade-system-design.md "Numbers (draft)" until the #97 build lands.

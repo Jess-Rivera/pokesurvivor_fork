@@ -3,7 +3,7 @@ title: "#155 panel.shopCard: panel.clean with a grey.raised body and a teal.base
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md (panels)."
+canonical: "this file until #126 applies it; then tools/library.html (panels)."
 ---
 # 2026-11-20: #155 panel.shopCard: panel.clean with a grey.raised body and a teal.base edge, for every Shop card (Jess)
 
@@ -15,4 +15,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md (panels)."
   past an inset body) drops an edge to 0 px under Windows display scaling or browser zoom; seen on the board 2026-11-20.
 - Board: tools/library/clean-draft.js (SHOP_CARD_PANEL), shop-draft.js. Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md (panels).
+Canonical: this file until #126 applies it; then tools/library.html (panels).

@@ -1,5 +1,5 @@
 /* ============ gym-leader.js: a gym leader as a Player entity (G.GymLeader) ============
- * Entity model slice 5 (docs/proposals/host-model-plan.md, Jess 2026-11-06): a leader's mon follows the rules you follow (G.PlayerEntity:
+ * Entity model slice 5 (Jess 2026-11-06): a leader's mon follows the rules you follow (G.PlayerEntity:
  * HP formula, hit defense, statuses, stages, walls), driven by the AI player (G.LeaderAI) with its cast rules in its SimPass, G.GymLeader.SimPass
  * (below; leader AI slice 5a, #34: GymBrain is the old body's only). G.Boss.make builds one for a
  * gym with `playerEntity` in js/data/gyms.js; the other gyms stay on the wild body until slice 12. It lives in the enemy list, so your
@@ -8,11 +8,11 @@
  * it), your stat profile, cards (team cards included) and items. Its own: HP x hpMult, the authored restrictions (status cut, hard CC
  * gap, auto shake, hit i-frames; none authored means your rules), no touch damage (combat.js), the enrage trigger, drops and faint
  * effects, and the boss look. COMBAT-RULES "Host model".
- * Slice 7 (Jess 2026-11-07, map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 7 - Leader Team and Faint Swaps.txt): a switched gym
+ * Slice 7 (Jess 2026-11-07, map: docs/issue-files/gym-leader-ai/entity-model-slice-7-leader-team-and-faint-swaps.txt): a switched gym
  * fields its loop lineup as one G.Team (G.GymLeader.team, below; the arena sends them out). Only the last to fall is the boss kill.
- * Slice 8 (Jess 2026-11-07, map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 8 - Leader Slot Choice.txt): one slot per authored move
+ * Slice 8 (Jess 2026-11-07, map: docs/issue-files/gym-leader-ai/entity-model-slice-8-leader-slot-choice.txt): one slot per authored move
  * line and one active slot under your slot hold (the AI player picks it), your melee cushion and your flinch rule.
- * Leader AI slice 1 (#22, docs/LEADER-AI.md): the AI player (G.LeaderAI, js/entities/leader-ai.js) drives it through your controller;
+ * Leader AI slice 1 (#22, docs/specs/gyms/leader-ai.md): the AI player (G.LeaderAI, js/entities/leader-ai.js) drives it through your controller;
  * its heading and slot choice reach the body only as its answers.
  */
 G.GymLeader = class GymLeader extends G.PlayerEntity {

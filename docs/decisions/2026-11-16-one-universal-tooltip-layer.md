@@ -3,7 +3,7 @@ title: "one universal tooltip layer, the topmost thing on the page (Jess)"
 date: 2026-11-16
 issues: []
 area: ui
-canonical: "docs/HUD-STYLE.md \"Fonts\" (the tooltip rules) and js/ui/hud-kit-items.js."
+canonical: "tools/library.html (the tooltip rules) and js/ui/hud-kit-items.js."
 ---
 # 2026-11-16: one universal tooltip layer, the topmost thing on the page (Jess)
 
@@ -17,5 +17,5 @@ canonical: "docs/HUD-STYLE.md \"Fonts\" (the tooltip rules) and js/ui/hud-kit-it
   yet; when they are, the tooltip state becomes a stack.
 - #102 (tooltips outside the pause menu) now has the layer to move onto; it stays open for the old team sheet's tooltips.
 
-Plan: docs/AI Outputs/Issue-136/136b - Catch Screen Redesign Plan.md, "Bug 1".
-Canonical: docs/HUD-STYLE.md "Fonts" (the tooltip rules) and js/ui/hud-kit-items.js.
+Plan: docs/issue-files/issue-136/136b-catch-screen-redesign-plan.md, "Bug 1".
+Canonical: tools/library.html (the tooltip rules) and js/ui/hud-kit-items.js.

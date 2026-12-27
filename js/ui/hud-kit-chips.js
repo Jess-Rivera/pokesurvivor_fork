@@ -17,7 +17,7 @@ G.HudKitChips = (() => {
   const hollow = (label, colour) => ({ label, fill: G.Tokens.color('color.grey.ink'), shade: colour, text: colour });
   const minor = (key) => G.Tokens.color('color.statusMinor.' + key);
 
-  // ---------- status chips (HUD-STYLE "Status chips"): the majors solid, the minors hollow (#78) ----------
+  // ---------- status chips: the majors solid, the minors hollow (#78) ----------
   const CHIP_STYLES = {
     sleep: { label: 'SLP', ...tone('color.statusSleep') },
     poison: { label: 'PSN', ...tone('color.statusPoison') },
@@ -66,7 +66,7 @@ G.HudKitChips = (() => {
     };
   }
 
-  // ---------- effect chips (#76, HUD-STYLE "Effect chips: good and bad bands"): statuses and stat drops in the bad ----------
+  // ---------- effect chips (#76): statuses and stat drops in the bad ----------
   // band, stat raises, the team's timed effects and the altar power in the good band. All solid; tags are 3 letters.
   // Stat chips: the canon stat ramps' Base and Dark (the tokens' color.stat), the colours of the #78 stat effects.
   const statTone = (stat) => ({
@@ -80,7 +80,7 @@ G.HudKitChips = (() => {
     spd: { label: 'SPD', ...statTone('specialDefense') },
     spe: { label: 'SPE', ...statTone('speed') },
   };
-  /** A bright colour's shade at about 55% of it (HUD-STYLE "Ramps for new colours"): the altar power's chip. */
+  /** A bright colour's shade at about 55% of it: the altar power's chip. */
   function rampedShade(brightHex) {
     const value = parseInt(brightHex.slice(1), 16);
     const channel = (shift) =>

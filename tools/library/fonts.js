@@ -4,7 +4,7 @@
 // ---------- Fonts (Jess 2026-11-18): Unified (the scheme), Fold Map (today's text to it), Reference Not in Game ----
 // Decision 2026-11-18-155-font-scheme-three-tiers. A draft on the board only: the game loads today's faces (the font
 // tokens) until #126. The board declares the scheme's own faces itself (BOARD_FACES, below); tokens.js is untouched.
-// grid: font pixels per em, so a size is crisp when it is a whole multiple of it (HUD-STYLE "Crisp sizes only"). The
+// grid: font pixels per em, so a size is crisp when it is a whole multiple of it. The
 // game's world canvas is drawn at 2x, so a canvas size is crisp at half a crisp screen size.
 const CANVAS_ZOOM = 2;
 const FONT_TIERS = [

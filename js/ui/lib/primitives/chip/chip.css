@@ -70,7 +70,7 @@
     -1px -1px 0 var(--color-grey-ink);
 }
 /* the sliding glow: today's HUD chip glow at half its size (the board's CHIP.glow at 1 px per art pixel), moved by
-   transform only (HUD-STYLE "Performance") */
+   transform only */
 .chip-status-glow {
   inset: 0;
   overflow: hidden;

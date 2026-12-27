@@ -1,5 +1,5 @@
 /* ============ hud-overlay.js: the HTML HUD above the game canvas (core) ============
- * The screen-fixed HUD is an HTML overlay (docs/HUD-STYLE.md, decision 2026-11-10-hud-on-preact-and-pngs-as-design-basis),
+ * The screen-fixed HUD is an HTML overlay (decision 2026-11-10-hud-on-preact-and-pngs-as-design-basis),
  * built with Preact, htm and Preact Signals (js/vendor/) and styled by css/hud-overlay.css.
  *
  * This file is the core: it mounts the layer, joins the kit every panel shares (G.HudOverlay.kit, from hud-kit.js,

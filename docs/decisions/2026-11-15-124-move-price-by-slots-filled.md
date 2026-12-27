@@ -3,7 +3,7 @@ title: "#124: Silver is 1 per kill from 0; move prices fall by slots filled, Tra
 date: 2026-11-15
 issues: [124]
 area: items
-canonical: "BALANCE.md \"Move price\" and \"Silver income\"; docs/proposals/move-shop-plan.md \"Silver\"."
+canonical: "docs/specs/items/balance.md \"Move price\" and \"Silver income\"; docs/proposals/move-shop-plan.md \"Silver\"."
 ---
 # 2026-11-15, #124: Silver is 1 per kill from 0; move prices fall by slots filled, Trainer below the TM Mart (Jess)
 
@@ -16,4 +16,4 @@ Replaces the 5 x world level x character level price, the world level / 10 kill 
 - Difficulty pays directly: elites, bosses and special encounters pay 1 plus a fixed bonus, sized after a traced run reaches gym 1.
 Keeps 2026-11-15-124-economy-independent-of-xp.
 
-Canonical: BALANCE.md "Move price" and "Silver income"; docs/proposals/move-shop-plan.md "Silver".
+Canonical: docs/specs/items/balance.md "Move price" and "Silver income"; docs/proposals/move-shop-plan.md "Silver".

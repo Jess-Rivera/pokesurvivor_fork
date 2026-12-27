@@ -3,7 +3,7 @@ title: "#139 8a: the candy target, canon sizes, the base drops and the extra poo
 date: 2026-11-22
 issues: [139]
 area: engine
-canonical: "docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md, then spec section 6 once built."
+canonical: "docs/issue-files/issue-139/139-candy-and-evolution-slice-opening.md, then spec section 6 once built."
 ---
 # 2026-11-22: #139 8a: the candy target, canon sizes, the base drops and the extra pool (Jess)
 
@@ -60,4 +60,4 @@ canonical: "docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md
   and Give go on today's Team screen or wait for the #126 rebuild; the XP bar as a new library bar piece and which
   board look it follows (the run HUD's EXP bar draft?).
 
-Canonical: docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md, then spec section 6 once built.
+Canonical: docs/issue-files/issue-139/139-candy-and-evolution-slice-opening.md, then spec section 6 once built.

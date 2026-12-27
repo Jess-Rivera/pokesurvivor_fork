@@ -3,7 +3,7 @@ title: "#155 the menu buttons use Michroma (HudModule), the game's own UI face (
 date: 2026-11-18
 issues: [155]
 area: ui
-canonical: "docs/HUD-STYLE.md \"Fonts\", \"Which face for what\"."
+canonical: "js/ui/lib/tokens/tokens.js."
 ---
 # 2026-11-18: #155 the menu buttons use Michroma (HudModule), the game's own UI face (Jess)
 
@@ -13,4 +13,4 @@ canonical: "docs/HUD-STYLE.md \"Fonts\", \"Which face for what\"."
   (tools/library.html, Tokens, Fonts) shows the change on its Fold Map. The size is picked at that feel test, since
   Michroma is smooth and much wider than the pixel face.
 
-Canonical: docs/HUD-STYLE.md "Fonts", "Which face for what".
+Canonical: js/ui/lib/tokens/tokens.js.

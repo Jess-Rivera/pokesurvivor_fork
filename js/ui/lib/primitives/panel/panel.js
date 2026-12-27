@@ -20,7 +20,7 @@
  * Props only, never game state: the screen passes the picture and the button as content. Moved from
  * js/ui/hud-kit-hp-bars.js (Box, the roster box shape) and js/ui/menu-window-kit.js (ItemCard's layout, CARD), which
  * pass them on to the screens. Style: panel.css. Board: tools/library.html, Primitives, Panels (panel.story.js).
- * Plan: docs/AI Outputs/Issue-155/155c - Panels Plan.md. Look: docs/HUD-STYLE.md "Roster rows".
+ * Plan: docs/issue-files/issue-155/155c-panels-plan.md.
  */
 G.Lib = G.Lib || {};
 G.Lib.Panel = (() => {
@@ -37,7 +37,7 @@ G.Lib.Panel = (() => {
   const OUTLINE = G.Tokens.color('color.hud.outline'),
     BODY = G.Tokens.color('color.hud.body');
 
-  // ---------- panel.pixel: the B2 roster box (b2-lower Y15 to AA16, HUD-STYLE "Roster rows") ----------
+  // ---------- panel.pixel: the B2 roster box (b2-lower Y15 to AA16) ----------
   const PIXEL_PANEL = { artPixel: 2 };
   // The left end of the rip's top 8 rows and one straight row, one letter per art pixel from the box's left edge; the
   // rest of each row is its last letter's fill. The right end is the mirror, the bottom 8 rows the top's mirror.
@@ -225,8 +225,8 @@ G.Lib.Panel = (() => {
   }
 
   // ---------- card.horizontal: the B2 run item box (b2-lower AD4 to AG5), a team item slot ----------
-  // The run screen draws it at 2 px per art pixel and 140 wide; the Main Menu Inventory sizes it up. Look and numbers:
-  // docs/HUD-STYLE.md "Run items". Its shape keeps the run item box's names (RUN_BOX_*, runBox*).
+  // The run screen draws it at 2 px per art pixel and 140 wide; the Main Menu Inventory sizes it up.
+  // Its shape keeps the run item box's names (RUN_BOX_*, runBox*).
   const RUN_BOX_ROWS = 32,
     RUN_BOX_MIDDLE = (RUN_BOX_ROWS - 1) / 2,
     // the name inside the box's top band (#94, Jess 2026-11-11): from just inside the top rim down to the patch, left

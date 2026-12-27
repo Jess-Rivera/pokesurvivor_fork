@@ -18,13 +18,13 @@ G.MenuUI = (() => {
   // The rows, top to bottom: the cursor id (also data-go), the title, the line under it when nothing live replaces it
   // (liveLines), and what a press opens.
   const MAIN_MENU_ROWS = [
-    { id: 'play', label: 'Play', line: 'Enter the dungeon', action: playOrRoom },
+    { id: 'play', label: 'Play', line: 'Enter the dungeon', action: openRegionPicker },
     { id: 'team', label: 'Team', line: '', action: () => G.MenuTeam.open() },
     { id: 'inventory', label: 'Inventory', line: 'Team items for your run', action: () => G.InventoryUI.open() },
     { id: 'gacha', label: 'Shop', line: 'Poke Balls, upgrades, team items and TMs', action: () => G.GachaUI.open() },
     { id: 'goals', label: 'Missions', line: 'Missions and achievements', action: () => G.GoalsUI.open() },
-    { id: 'friends', label: 'Friends', line: 'Play in a group, up to 4', action: () => G.FriendsUI.open() },
-    { id: 'rank', label: 'Leaderboard', line: 'Who survives longest', action: () => G.RankingUI.open() },
+    { id: 'friends', label: 'Friends', line: 'Play in a group, up to 4', action: onlineRowNotice },
+    { id: 'rank', label: 'Leaderboard', line: 'Who survives longest', action: onlineRowNotice },
     {
       id: 'settings',
       label: 'Settings',
@@ -41,7 +41,7 @@ G.MenuUI = (() => {
 
   // ---------- state ----------
   const pickerOpen = signal(false);
-  const liveLines = signal({}); // row id -> { text, gold }: the lines open() and socialLine() write
+  const liveLines = signal({}); // row id -> { text, gold }: the lines open() writes
 
   /** The Main Menu is the top screen: nothing (Settings, a dialog, another screen) open over it. */
   const menuOnTop = () => G.UI.isOpen('scr-menu') && document.querySelectorAll('.scr:not(.hidden)').length === 1;
@@ -132,13 +132,7 @@ G.MenuUI = (() => {
     addEventListener('keydown', rowsCursor.onKey);
     // The screens' own listeners, in the order menu.js always registered them (a key one handles goes no further).
     G.MenuTeam.init();
-    document.querySelectorAll('[data-back]').forEach((backButton) => {
-      backButton.onclick = open;
-    });
     initRegionPicker();
-    G.Social.on(() => {
-      if (G.UI.isOpen('scr-menu')) socialLine();
-    });
     $('btn-logout').onclick = async () => {
       if (
         G.DB.guest &&
@@ -180,37 +174,16 @@ G.MenuUI = (() => {
         ? { text: `${rewardsToClaim} ${rewardsToClaim === 1 ? 'reward' : 'rewards'} to claim`, gold: true }
         : null,
     };
-    socialLine();
-    // With a cloud account: friends online, invitations and (once) the nickname.
-    if (G.DB.online && !G.Social.started) {
-      G.Social.start().then((result) => {
-        if (result === 'need-nick' && !G.NickUI.skipped && G.UI.isOpen('scr-menu')) G.NickUI.open();
-        socialLine();
-      });
-    }
-    G.InvitePop.refresh();
   }
 
-  /** The lines under "Play" and "Friends": the room you are in, who is online, friend requests. */
-  function socialLine() {
-    const room = G.Social.room;
-    const friends = G.Social.friends;
-    const onlineCount = friends.filter((friend) => friend.status === 'ok' && friend.online).length;
-    const requestCount = friends.filter((friend) => friend.status === 'in').length;
-    const parts = [];
-    if (onlineCount) parts.push(onlineCount + ' online');
-    if (requestCount) parts.push(requestCount + (requestCount === 1 ? ' request' : ' requests'));
-    liveLines.value = {
-      ...liveLines.value,
-      play: room ? { text: `Back to your room (${room.members.length}/${G.Social.MAX_PLAYERS})`, gold: false } : null,
-      friends: parts.length ? { text: parts.join(' · '), gold: requestCount > 0 } : null,
-    };
-  }
-
-  /** Play: back to your room when you are in one, else the region picker. */
-  function playOrRoom() {
-    if (G.Social.room) G.LobbyUI.open();
-    else openRegionPicker();
+  /** Friends and Leaderboard stay in the menu, and a press only says why they do not open (#262). */
+  function onlineRowNotice() {
+    G.UI.toast(
+      G.DB.guest
+        ? 'Create an account to play with friends and appear on the leaderboard.'
+        : 'This needs the online version of the game (with the cloud).',
+      3200
+    );
   }
 
   /** Region select before a solo run: the cards slide out from under the main panel over a dimmed overworld

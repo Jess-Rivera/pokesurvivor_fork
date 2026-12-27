@@ -3,7 +3,7 @@
  * class and the wild damage path (atkFactor). Species: region-accurate, one BST tier above the highest active wild tier, no
  * legendary species (the pokedex leg flag), no repeats. The player's FIRST hit engages it; 60 s after that it ENRAGES (damage ramps, no speed bonus).
  * While one is alive and for a minute after it spawns, the wild cap and spawn rate are halved (then ramp back over 30 s) and
- * the excess wild units walk off screen and are removed (no XP). See BOSS-REWORK.md section 2 and BALANCE.md.
+ * the excess wild units walk off screen and are removed (no XP). See docs/specs/progression/boss-rework.md section 2.
  * Cadence is TEMPORARY until gyms exist: first at 2:00, then every 6:00 (one alive at a time).
  */
 G.Elites = (() => {
@@ -93,7 +93,7 @@ G.Elites = (() => {
   /** Over the lowered cap: the farthest/off-screen wild units walk off and are deleted (no XP). */
   function trim() {
     const target = Math.floor(G.Spawner.CAP * K.capFrac);
-    const wild = G.EnemyMgr.all().filter((e) => !e.dead && !e.boss && !e.elite && !e.shiny && !e.leaving && !e.remote);
+    const wild = G.EnemyMgr.all().filter((e) => !e.dead && !e.boss && !e.elite && !e.shiny && !e.leaving);
     let excess = G.EnemyMgr.count - target;
     if (excess <= 0) return;
     const pl = G.Game.player;

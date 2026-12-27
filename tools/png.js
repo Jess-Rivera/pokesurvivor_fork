@@ -1,5 +1,5 @@
 // tools/png.js: a minimal PNG writer for the tools that bake art (8-bit RGBA, no filter). Reading is readPng in
-// tools/gym_contact.js. Used by tools/status_anims.js (stat sheets) and tools/gym_recolor.js (#69).
+// tools/gym-contact.js. Used by tools/status-anims.js (stat sheets) and tools/gym-recolor.js (#69).
 const zlib = require('zlib');
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, index) => {

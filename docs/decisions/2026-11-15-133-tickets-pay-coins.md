@@ -3,7 +3,7 @@ title: "#133: tickets are retired; every ticket payout becomes coins at 40 per x
 date: 2026-11-15
 issues: [133]
 area: engine
-canonical: "js/data/drops.js (K) and docs/AI Outputs/Issue-133-134/133-134 - Gacha Removal and Starter Pick Opening.md."
+canonical: "js/data/drops.js (K) and docs/issue-files/issue-133-134/133-134-gacha-removal-and-starter-pick-opening.md."
 ---
 # 2026-11-15, #133: tickets are retired; every ticket payout becomes coins at 40 per x1 and 400 per x10 (Jess)
 
@@ -16,4 +16,4 @@ canonical: "js/data/drops.js (K) and docs/AI Outputs/Issue-133-134/133-134 - Gac
 - The Pokebox sources test covered only gacha rules and went with the gacha; the drops test now checks the relations above.
 - The rarity names and colours moved from G.Gacha to G.Copies.
 
-Canonical: js/data/drops.js (K) and docs/AI Outputs/Issue-133-134/133-134 - Gacha Removal and Starter Pick Opening.md.
+Canonical: js/data/drops.js (K) and docs/issue-files/issue-133-134/133-134-gacha-removal-and-starter-pick-opening.md.

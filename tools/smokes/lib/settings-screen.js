@@ -1,5 +1,5 @@
 // Shared steps for the Settings and the Missions and Achievements smokes (#239, #240). The seams are the build plan's
-// (docs/AI Outputs/Issue-239-240/239-240 Build Plan.md, section 2): data-setting and data-row-kind on each Settings
+// (docs/issue-files/issue-239-240/239-240-build-plan.md, section 2): data-setting and data-row-kind on each Settings
 // row, data-rail-tab and data-open on each tab, data-cursor-shown on the piece under the keys' cursor.
 'use strict';
 const { waitUntil, tapKey } = require('./setup.js');

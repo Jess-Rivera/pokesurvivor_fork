@@ -1,6 +1,6 @@
 /* ============ hud-boss-panel.js: the enemy name bar and leader portrait circles (#64, on the HTML HUD) ============
- * A panel of js/ui/hud-overlay.js (the core and its kit). Look and numbers: docs/HUD-STYLE.md "Enemy name bar" and
- * "Leader portrait circles". Shows during a gym fight, or for an overworld elite when no boss is up (no circles, "Elite Onix";
+ * A panel of js/ui/hud-overlay.js (the core and its kit).
+ * Shows during a gym fight, or for an overworld elite when no boss is up (no circles, "Elite Onix";
  * Jess 2026-11-11). Reads the fight, never writes it. Species names show as stored: pokedex.js holds the English names (#73).
  */
 G.HudBossPanel = (() => {
@@ -8,7 +8,7 @@ G.HudBossPanel = (() => {
   if (!overlay.ready) return { ready: false };
   const { html, signal, createLifeBar, typeColours, portraitSource, portraitFallback, RoundPortrait } = overlay.kit;
 
-  // ---------- sizes (HUD-STYLE "Panel sizes at 1080p", fixed CSS pixels) ----------
+  // ---------- sizes (fixed CSS pixels at 1080p) ----------
   const ART_PIXEL = 3, // the bar is drawn at 3 px per B2 art pixel
     BAR_FULL_ART_WIDTH = 232, // 696 px
     WINDOW_MARGIN = 40, // a narrow window shrinks the bar to keep this much space each side

@@ -3,7 +3,7 @@ title: "#53: one intelligence score per leader drives its sharpness, with overri
 date: 2026-11-13
 issues: [53]
 area: gyms
-canonical: "docs/LEADER-AI.md \"The Decider (#49)\" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and \"Authoring a leader\"."
+canonical: "docs/specs/gyms/leader-ai.md \"The Decider (#49)\" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and \"Authoring a leader\"."
 ---
 ## 2026-11-13, #53: one intelligence score per leader drives its sharpness, with overrides; misjudge on by default (Jess)
 Replaces the per-setting shape of decision 2026-11-09-49-leader-sharpness-base-plus-loop-growth (that file stays as history).
@@ -26,7 +26,7 @@ Replaces the per-setting shape of decision 2026-11-09-49-leader-sharpness-base-p
   (approved same day, so the top's 4 px is sharper than the default and still not perfect).
 - Sharpness duel (D3): the harness gives Brock a test growth on his loop 1 team, so it measures intelligence alone.
 Chosen over intelligence with no overrides (cannot say "Misty reads you fast but plans no better", which #39 asks for) and over the
-per-setting shape (too many numbers to tune by feel, no single difficulty number). Maps: docs/AI Outputs/53 - Intelligence vs
-Per-Setting Sharpness.txt (the comparison), 53 - How Intelligence Drives the Four Settings.txt (the curves; it covers all five),
-53 - Intelligence and Misjudge Build Plan.txt (the plan).
-Canonical: docs/LEADER-AI.md "The Decider (#49)" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and "Authoring a leader".
+per-setting shape (too many numbers to tune by feel, no single difficulty number). Maps:
+docs/issue-files/issue-53/53-intelligence-vs-per-setting-sharpness.txt (the comparison), 53-how-intelligence-drives-the-four-settings.txt (the curves; it covers all five),
+53-intelligence-and-misjudge-build-plan.txt (the plan).
+Canonical: docs/specs/gyms/leader-ai.md "The Decider (#49)" (MISJUDGMENT, INTELLIGENCE AND STYLE, TESTS) and "Authoring a leader".

@@ -402,14 +402,6 @@ G.SettingsUI = (() => {
 
   let accountMessage = ''; // a Delete Account failure, under the Account rows
   let deleting = false;
-  const SYNC = {
-    ok: 'Saved to the cloud',
-    syncing: 'Saving…',
-    pending: 'Waiting to upload (uploads when you leave)',
-    offline: 'Offline: uploads when back',
-    local: 'Saved in this browser only',
-    guest: 'Guest: not saved',
-  };
   function accountRows() {
     const signOut = () => {
       close();
@@ -422,13 +414,10 @@ G.SettingsUI = (() => {
           { id: 'sign-in', label: 'Sign In or Create Account', onPress: signOut },
         ]),
       ];
-    const nickname = G.Social.me ? G.Social.me.name : G.DB.user || '',
-      accountType = G.DB.mode === 'local' ? 'This browser' : G.DB.nameAccount ? 'Name and password' : 'Google',
-      syncState = G.DB.syncState;
     return [
-      { ...infoRow('nickname', 'Nickname', nickname, 'It is unique and cannot be changed.'), playerText: true },
-      infoRow('accountType', 'Account Type', accountType),
-      infoRow('save', 'Save', SYNC[syncState] || syncState),
+      { ...infoRow('nickname', 'Nickname', G.DB.user || '', 'It is unique and cannot be changed.'), playerText: true },
+      infoRow('accountType', 'Account Type', 'This browser'),
+      infoRow('save', 'Save', 'Saved in this browser only'),
       actionRow('signOut', 'Sign Out', 'Back to the sign-in screen. Your progress stays saved.', [
         { id: 'sign-out', label: 'Sign Out', onPress: signOut },
       ]),
@@ -449,7 +438,7 @@ G.SettingsUI = (() => {
     if (!confirmed) return;
     deleting = true;
     draw();
-    const result = await G.DB.deleteAccount(confirmed.pass);
+    const result = await G.DB.deleteAccount();
     deleting = false;
     if (!result.ok) {
       accountMessage = result.error;

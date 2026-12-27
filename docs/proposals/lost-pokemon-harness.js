@@ -2,9 +2,9 @@
 // Usage from the repo root:  node docs/proposals/lost-pokemon-harness.js .
 // Real js/systems/events.js, catch.js, rescue.js, copies.js, js/core/db.js (a guest save, never stored) and the data
 // files, with stubbed engine globals (world, sprites, enemies). The expected outcomes are
-// relations from the slice opening (docs/AI Outputs/Issue-138/138 - Lost Pokemon Slice Opening.md, T1 to T6) and decision
+// relations from the slice opening (docs/issue-files/issue-138/138-lost-pokemon-slice-opening.md, T1 to T6) and decision
 // 2026-11-21-138-floater-escort-hover-and-water-spots; the pool is rebuilt here from pokeapi's pokemon_species.csv and
-// the sprite hover flags, never from what events.js returns (docs/TEST-FIRST.md).
+// the sprite hover flags, never from what events.js returns (docs/process/test-first.md).
 // Not covered here: which liquids are safe. The world is stubbed, so the safe-liquid answer is the stub's; the rule
 // itself is world.js liquidIsSafe (the liquid table's damage flag, shared with walkable). Drawing and the edge arrow
 // are feel-tested. Co-op (deferred).
@@ -34,7 +34,6 @@ global.G = {
     norm: (x, y) => { const d = Math.hypot(x, y) || 1; return [x / d, y / d]; },
     clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
   },
-  Coop: { active: false, isHost: false },
   GymArena: { inArena: true }, // events.js stops its own scheduling in an arena (no horde, gold or thief mid-check);
   // the Lost Pokemon still ticks, and debugLost starts one
   Spawner: { say: (text) => said.push(text) },

@@ -12,7 +12,7 @@ const log = { drops: [], dropXp: [], levels: 0, revives: 0, boosts: [], bondOffe
 const pl = { x: 50, y: 50, r: 10, level: 8, bonds: 0, dead: false, hp: 40, maxHp: 80, bodyH: 20, mon: { name: 'Butterfree' }, revive() { this.dead = false; } };
 const base = { U: null, Sprites: { Animator: class { update() { } loop() { } play() { } busy() { return false; } }, bodyRadius: () => 10, bodyHeight: () => 20, hovers: () => false, preload() { }, animMeta: () => ({ ay: 40 }), PX: 2, dirFromAngle: () => 0 },
   Camera: { sees: () => true, outerRadius: () => 400, kick() { } }, Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: { rock: {} } },
-  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, Coop: { active: false, isHost: false }, LIFT: 0,
+  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, LIFT: 0,
   Game: { player: pl, st: { get time() { return clock; } }, everyone: () => [pl], grantLevels: n => { log.levels += n; }, reviveTeam: () => { log.revives++; }, badgeBoost: (st, pc) => log.boosts.push(st + ':' + pc), offerBond: () => { log.bondOffers++; }, flash() { } },
   Spawner: { CAP: 64, say: t => log.says.push(t) }, Progress: { event: (k, d) => log.progress.push(k) },
   Pickups: { drop: (k, x, y, v) => log.drops.push(k), dropXp: (x, y, v, burst) => log.dropXp.push({ v: Math.round(v), burst }), pullAll() { log.pulled = true; } },

@@ -1,6 +1,6 @@
 /* ============ upgrades.js, the per-copy upgrades (#97, G.Upgrades) ============
  * Bought with PokeCoins for one copy in the Team menu's Upgrade popup; the levels live on the copy (G.Copies, key p).
- * Rules: docs/AI Outputs/Issue-97/97 - Upgrade System Design.md, decisions 2026-11-23-97-upgrade-price-shape-bst-and-bands
+ * Rules: docs/issue-files/issue-97/97-upgrade-system-design.md, decisions 2026-11-23-97-upgrade-price-shape-bst-and-bands
  * and 2026-11-26-97-upgrade-popup-open-questions. The numbers are the design's "Numbers (draft)", [Proposed] until #166
  * has run data.
  * - Price: a level's 3-star price times the species' BST stars / 3, rounded to 10. Stars are BST / 100 in half-star

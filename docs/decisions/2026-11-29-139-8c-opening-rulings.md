@@ -3,7 +3,7 @@ title: "#139 8c opening rulings: time and Sylveon lines wait, in-run flags and t
 date: 2026-11-29
 issues: [139, 161, 101]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6"
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt section 6"
 ---
 # 2026-11-29: #139 8c opening rulings (Jess)
 
@@ -20,5 +20,5 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6"
   in Poke Balls; rescues keep their own catch screen's ball. The Items Bag holds every item that can be used on or
   given to a Pokemon. The nine feat lines get a grilling round.
 
-Record: docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md.
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt section 6
+Record: docs/issue-files/issue-139/139-8c-friendship-slice-opening.md.
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt section 6

@@ -17,20 +17,17 @@
  * Treasure imps (1-2 per game, see Enemy behavior 'thief'): a
  * Meowth loaded with coins (or, 1 in 4, a Gholdengo with a jackpot coin)
  * that flees and escapes at 15 s if you do not catch it.
- *
- * Co-op: the host decides and announces with 'ev' (see coop.js). Everyone sees what
- * same and the prize is for everyone.
  */
 G.Events = (() => {
   const EVERY = [240, 300],
     DUR = 30,
     LOST_TIME = 120;
-  // #138: the chance a delivered Lost Pokemon joins you, by its star (pokedex rarity, 1 to 3). Tuned in BALANCE.md.
+  // #138: the chance a delivered Lost Pokemon joins you, by its star (pokedex rarity, 1 to 3). Tuned in
+  // docs/specs/items/balance.md.
   const RECRUIT_ODDS = { 1: 0.2, 2: 0.12, 3: 0.06 };
   const THIEF_FIRST = [120, 240],
     THIEF_NEXT = [240, 360],
     THIEF_LIFE = 15;
-  const authority = () => !G.Coop.active || G.Coop.isHost;
 
   let nextT = 0,
     cur = null,
@@ -53,10 +50,10 @@ G.Events = (() => {
   function update(dt, players, time) {
     if (cur) {
       cur.t += dt;
-      if (cur.id !== 'lost' && cur.t >= cur.dur && authority()) end();
+      if (cur.id !== 'lost' && cur.t >= cur.dur) end();
     }
     if (lost) lostTick(dt, players);
-    if (!authority() || G.GymArena.inArena) return;
+    if (G.GymArena.inArena) return;
 
     if (thieves < 2) {
       thiefT -= dt;
@@ -92,16 +89,15 @@ G.Events = (() => {
       G.Sprites.preload(defs.map((d) => d.dex));
       cur = { id, t: 0, dur: DUR, type, defs };
       G.SimBus.emit('horde:start', { pokemonType: type }); // #166: the run trace ('type' is the event's own field)
-      G.Spawner.burst(Math.round(6 * G.Coop.scaleRate(players.length)));
+      G.Spawner.burst(6);
     } else if (id === 'gold') {
       cur = { id, t: 0, dur: DUR };
-      for (const e of G.EnemyMgr.all()) if (!e.remote) e.makeGolden();
+      for (const e of G.EnemyMgr.all()) e.makeGolden();
     } else {
       if (!spawnLost(players, dex)) return;
       cur = { id, t: 0, dur: Infinity };
     }
     announce();
-    if (G.Coop.isHost) G.Coop.broadcast(['ev', 's', id, cur.type || '']);
   }
 
   function announce() {
@@ -124,7 +120,6 @@ G.Events = (() => {
   function end() {
     if (!cur) return;
     cur = null;
-    if (G.Coop.isHost) G.Coop.broadcast(['ev', 'e']);
   }
 
   /** What spawns during a horde (used by G.Enemies.bagAt). */
@@ -237,7 +232,6 @@ G.Events = (() => {
         maxHp: 100,
         t: 0,
         hitCd: 0,
-        netT: 0,
         follow: null,
         floats: G.Sprites.hovers(o.dex), // #138 H1: a floater escorts with hover movement
         anim: new G.Sprites.Animator(o.dex, 1),
@@ -251,10 +245,6 @@ G.Events = (() => {
     const L = lost;
     L.t += dt;
     L.anim.update(dt);
-    if (!authority()) {
-      L.anim.loop(L.moving ? 'Walk' : 'Idle');
-      return;
-    }
 
     if (L.state === 'wait') {
       const p = players.find((o) => !o.dead && G.U.dist2(o.x, o.y, L.x, L.y) < (o.r + L.r + 18) ** 2);
@@ -298,23 +288,6 @@ G.Events = (() => {
     }
     if (L.flash > 0) L.flash -= dt;
     if (L.t > LOST_TIME) return gone(L.name + ' got tired of waiting and left.');
-
-    if (G.Coop.isHost && (L.netT -= dt) <= 0) {
-      L.netT = 0.1;
-      G.Coop.broadcast([
-        'ev',
-        'lp',
-        L.dex,
-        Math.round(L.x),
-        Math.round(L.y),
-        Math.round(L.hp),
-        L.state === 'follow' ? 1 : 0,
-        Math.round(L.tx),
-        Math.round(L.ty),
-        L.anim.dir,
-        L.moving ? 1 : 0,
-      ]);
-    }
   }
 
   /** #138: does a delivered Lost Pokemon join you? One roll at its star's odds. */
@@ -325,13 +298,12 @@ G.Events = (() => {
     G.Drops.roll('rescue', L.tx, L.ty);
     const recruited = rollsRecruit(L.dex);
     if (recruited) G.Catch.hold(L); // held like a catch, with the toast's nature; it settles when the run ends
-    if (G.Coop.isHost) G.Coop.broadcast(['ev', 'rw', L.dex, recruited ? 1 : 0]);
     reward(L.dex, recruited);
     lost = null;
     end();
   }
 
-  /** On each computer: it heals, and the thanks line says whether it joins you when the run ends. */
+  /** It heals, and the thanks line says whether it joins you when the run ends. */
   function reward(dex, recruited) {
     const pl = G.Game.player;
     if (pl && !pl.dead) {
@@ -348,38 +320,9 @@ G.Events = (() => {
   }
 
   function gone(msg) {
-    if (G.Coop.isHost) G.Coop.broadcast(['ev', 'lx', msg]);
     say(msg, 3);
     lost = null;
     end();
-  }
-
-  // ---------------- red ----------------
-
-  function onNet(ev) {
-    switch (ev[1]) {
-      case 's':
-        cur = { id: ev[2], t: 0, dur: ev[2] === 'lost' ? Infinity : DUR, type: ev[3] || null };
-        break;
-      case 'e':
-        cur = null;
-        break;
-      case 'lp': {
-        const [, , dex, x, y, hp, follow, tx, ty, dir, moving] = ev;
-        if (!lost || lost.dex !== dex) makeLost({ dex, x, y, tx, ty, hp, state: follow ? 'follow' : 'wait' });
-        Object.assign(lost, { x, y, hp, tx, ty, moving: !!moving, state: follow ? 'follow' : 'wait' });
-        lost.anim.dir = dir;
-        break;
-      }
-      case 'rw':
-        reward(ev[2], !!ev[3]);
-        lost = null;
-        break;
-      case 'lx':
-        say(ev[2], 3);
-        lost = null;
-        break;
-    }
   }
 
   // ---------------- dibujo ----------------
@@ -524,7 +467,6 @@ G.Events = (() => {
     update,
     bag,
     pool,
-    onNet,
     drawables,
     drawHud,
     get golden() {

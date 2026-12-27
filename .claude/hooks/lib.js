@@ -1,4 +1,4 @@
-// Shared helpers for the project hooks in .claude/hooks (see docs/AI Outputs/Issue-HOOKS if present, and CLAUDE.md).
+// Shared helpers for the project hooks in .claude/hooks (see docs/issue-files/issue-hooks if present, and CLAUDE.md).
 // Every hook reads its input JSON from stdin, may print context for the assistant, and exits 2 with a stderr
 // message to block. A hook that cannot read its input or hits an unexpected error fails open (exit 0).
 const fs = require('fs'),

@@ -3,7 +3,7 @@
 Main session: START WITH CONTEXT.md (session start and end rituals). Subagents: skip the rituals and read only what
 your task names. These rules bind every AI tool on this English fork
 (Claude Code at home, the PokeSurvivor agent in Amazon Quick). Sections ending "Full text" have their long text in
-docs/AGENT-RULES-REFERENCE.md. Original owner's publish/servers rules: docs/ORIGINAL-OWNER-RULES.md (cloud phase only).
+docs/process/agent-rules-reference.md.
 
 ## Two tools, one repo
 Jess works in Amazon Quick (work machine; Quick cannot run node or gh, Jess runs them) and Claude Code (home). The
@@ -13,7 +13,7 @@ sees remote state only through the local checkout (catchup-latest.md from `node 
 ## Subagents
 Standing permission: the main session may spawn without asking any project agent in .claude/agents whose `tools:` list
 is read-only (no Edit, Write or Bash), harness-runner (runs checks only) and plan-checker (writes only its one
-"<plan> Check.md" report). Other agents need Jess to ask.
+"<plan>-check.md" report). Other agents need Jess to ask.
 
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.
@@ -21,12 +21,12 @@ DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/en
 ## Efficient repository exploration
 After startup, search for the task's feature or identifier and open only the matches, their direct callers and the
 relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data
-(js/data/sprites-meta.js, js/data/pokedex.js, docs/move_rework_holding/) unless the task needs them, then read by range.
+(js/data/sprites-meta.js, js/data/pokedex.js, tools/move-data/) unless the task needs them, then read by range.
 
 ## Local-first (hard scope boundary)
-Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and all of
-js/net/ (multiplayer, co-op, friends, rooms, online leaderboards). Never propose or write those; open a `deferred` issue
-for any hook into them.
+Local single-player only until Jess switches phase. Deferred: Firebase and cloud saves, the TURN worker, and
+multiplayer (co-op, friends, rooms, online leaderboards). Never propose or write those; open a `deferred` issue for any
+hook into them. #262 removed their code and docs; the git tag `cloud-phase-reference` holds them.
 
 ## English-native i18n (Spanish is retired; it goes as we touch it)
 Inherited Spanish strings are still translation keys (js/core/i18n.js with js/data/lang-en.js). A slice that touches one
@@ -37,7 +37,7 @@ Spanish or unclear identifier gets a descriptive English name once every use is 
 2026-12-01-spanish-goes-as-we-touch-it.
 
 ## Move review rule
-A move is reviewed when it matches its docs/MOVE-INTENT.md entry, or (no entry) when Jess signs off its batch in
+A move is reviewed when it matches its docs/specs/moves/move-intent.md entry, or (no entry) when Jess signs off its batch in
 `batchReviewed`. A scenario waiting on an open owner decision is marked blocked, never guessed. Full text.
 
 ## Slice shape
@@ -74,7 +74,7 @@ files, decision front matter, the git allowlist. A build plan or plan check also
 
 ## Project management and issue tracking
 The assistant is also Jess's PM: agreed work becomes an issue on the "PokeSwarm" board (the board wins for what's
-next), a ruling a docs/decisions/ file, and TODO.md is only the next-session handoff. Read docs/PM-WORKFLOW.md before
+next), a ruling a docs/decisions/ file, and TODO.md is only the next-session handoff. Read docs/process/pm-workflow.md before
 any tracker write.
 
 ## Performance stance
@@ -86,8 +86,8 @@ No em-dashes, anywhere (chat included). Use commas, parentheses, "since"/"becaus
 
 ## Output format
 Quick questions (about 20 lines or less): answer in chat. A real plan, concept map, review or report: Markdown with
-Mermaid diagrams in docs/AI Outputs/Issue-N/ (a letter suffix shares the parent's folder; two issues: Issue-133-134;
-no issue: a topic folder). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
+Mermaid diagrams in docs/issue-files/issue-N/ (a letter suffix shares the parent's folder; two issues: issue-133-134;
+no issue: a topic folder; kebab-case names). Tables fine, prose minimal, no code in plans. HTML only for script-generated pages.
 
 ## Requirement tags
 Spec rules carry `[Approved]`, `[Legacy behavior]`, `[Proposed]` or `[Open]`; the later dated owner decision wins. Full text.
@@ -97,13 +97,13 @@ Cite an ID outside its defining file as `<file name without .md>:<ID>` (e.g. `co
 by file name alone. Full text.
 
 ## Where current rules live
-Combat: docs/COMBAT-RULES.md. Per move: docs/MOVE-INTENT.md. Move data shape: docs/MOVE-AXIS-SCHEMA.md. Move runtime:
-docs/current feature planning/combat-architecture.md. Progression: BOSS-REWORK.md. Leader AI: docs/LEADER-AI.md.
-Tests: docs/TEST-FIRST.md. Modules and build: ONBOARDING.md. Terms: GLOSSARY.md. Tuning: BALANCE.md. The rest: full text.
+Combat: docs/specs/moves/combat-rules.md. Per move: docs/specs/moves/move-intent.md. Move data shape: docs/specs/moves/move-axis-schema.md. Move runtime:
+docs/specs/moves/combat-architecture.md. Progression: docs/specs/progression/boss-rework.md. Leader AI: docs/specs/gyms/leader-ai.md.
+Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: docs/specs/glossary.md. Tuning: docs/specs/balance.md. The rest: full text.
 
 ## Which document wins
 A decision's `Canonical:` spec beats the log; MOVE-INTENT beats COMBAT-RULES for its move; COMBAT-RULES beats the other
-combat docs; subsystem specs beat GDD; archives are history; CLAUDE.md is the only home for agent rules. Full text.
+combat docs; subsystem specs beat the summary specs; archives are history; CLAUDE.md is the only home for agent rules. Full text.
 
 ## Coding conventions
 - Descriptive names that say what a thing is for on their own; never one letter or an unclear abbreviation.

@@ -93,8 +93,8 @@ G.MoveSim = (() => {
     return a > Math.PI ? a - TAU : a < -Math.PI ? a + TAU : a;
   };
 
-  /** Calls f for every live foe of `o` within `far` of (x, y): an enemy owner's own foes (owner.foes(), the player; every player once co-op
-   *  fills that list), else the enemy grid. Every search a move makes goes through here, so a move never needs to know who cast it. */
+  /** Calls f for every live foe of `o` within `far` of (x, y): an enemy owner's own foes (owner.foes(), the
+   *  player), else the enemy grid. Every search a move makes goes through here, so a move never needs to know who cast it. */
   function eachFoe(o, x, y, far, f) {
     if (o && o.foes) {
       for (const p of o.foes()) if (!p.dead && !(p.flyT > 0) && Math.hypot(p.x - x, p.y - y) <= far + EPS) f(p); // a flying player is out of reach
@@ -987,7 +987,7 @@ G.MoveSim = (() => {
       again = null,
       ad = Infinity;
     eachFoe(o, prev.x, prev.y, R, (e) => {
-      if (e === prev || e.dead || e.remote) return;
+      if (e === prev || e.dead) return;
       const d = Math.hypot(e.x - prev.x, e.y - prev.y);
       if (d > R + EPS) return;
       const better = (bd, b) => d < bd - EPS || (Math.abs(d - bd) <= EPS && e.id < b.id);

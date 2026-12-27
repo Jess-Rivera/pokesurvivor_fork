@@ -1,5 +1,5 @@
 // tools/kind-guard.js: the legacy move guard (slice 7a, final form in 7b-2b). No game file reads the legacy move table (G.Moves.BY_ID,
-// G.Kinds, a move's `kind`); since 7b-2b no file is exempt but js/net/ (deferred, D-COOP) and the legacy-7b tag excuses nothing (tagged()
+// G.Kinds, a move's `kind`); since 7b-2b no file is exempt and the legacy-7b tag excuses nothing (tagged()
 // still lists any such line, so a stray tag shows up). Used by tools/check.js and docs/proposals/ui-readers-harness.js.
 //   scanText(text) -> [{ line, rule }]   the offending lines of one file (tagged lines left out)
 //   tagged(text)   -> [line]             the tagged lines
@@ -7,9 +7,8 @@
 const fs = require('fs'),
   path = require('path');
 
-// No exempt game file since slice 7b-2b; js/net/ stays exempt (deferred, D-COOP).
+// No exempt game file since slice 7b-2b.
 const EXEMPT = [];
-const EXEMPT_DIR = ['js/net/'];
 // A `kind` that is not a move, named per file and rule.
 const NOT_MOVE = {
   'js/core/audio.js': {
@@ -56,7 +55,7 @@ function run(root) {
     tags = [];
   const files = walk(path.join(root, 'js'))
     .map((p) => path.relative(root, p).replace(/\\/g, '/'))
-    .filter((f) => !EXEMPT.includes(f) && !EXEMPT_DIR.some((d) => f.startsWith(d)));
+    .filter((f) => !EXEMPT.includes(f));
   for (const f of files) {
     const text = fs.readFileSync(path.join(root, f), 'utf8');
     for (const h of scanText(text))
@@ -66,4 +65,4 @@ function run(root) {
   return { bad, tagged: tags, files: files.length };
 }
 
-module.exports = { EXEMPT, EXEMPT_DIR, NOT_MOVE, RULES, TAG, scanText, tagged, run };
+module.exports = { EXEMPT, NOT_MOVE, RULES, TAG, scanText, tagged, run };

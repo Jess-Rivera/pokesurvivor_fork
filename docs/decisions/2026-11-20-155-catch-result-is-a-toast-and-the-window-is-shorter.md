@@ -3,7 +3,7 @@ title: "#155 catch screen: the result is a toast, and the window is shorter (Jes
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Catch screen\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 catch screen: the result is a toast, and the window is shorter (Jess)
 
@@ -19,4 +19,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Catch scre
 - Board: tools/library/catch-draft.js. Applied at #126; the toast's Unified look (panel.clean, teal or red edge, an ink
   outline) is drawn here first and has no board page of its own yet.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Catch screen".
+Canonical: this file until #126 applies it; then tools/library.html.

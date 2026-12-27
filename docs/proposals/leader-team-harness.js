@@ -1,5 +1,5 @@
 // Entity model slice 7a: a leader's team and faint swaps (Node only). Usage from the repo root:  node docs/proposals/leader-team-harness.js
-// Plan: docs/AI Outputs/Gym Leader AI/Entity Model Slice 7 - Leader Team and Faint Swaps.txt (approved 2026-11-07, Q1 to Q5).
+// Plan: docs/issue-files/gym-leader-ai/entity-model-slice-7-leader-team-and-faint-swaps.txt (approved 2026-11-07, Q1 to Q5).
 // Loads the REAL util, stats, pokedex, types, enemies, status, stages, enemy, player, gym-leader, team, team cards, the move sim and
 // effects, gyms, boss-ai, combat, gym and gym-arena, with stubs for the world, tiles, camera, FX, sound and the game. Drives the real
 // arena: open the gate, enter, faint the mon on the field, watch the send-out and the win. Expected values come from the map (beat
@@ -47,7 +47,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() {}, sees: () => true, outerRadius: () => 400, x: 0, y: 0 },
-  Coop: { active: false, isHost: false, broadcast() {} },
   World: { collide: () => false, isLiquid: () => false, isFree: () => true, projectileBlock: () => null, propsInCircle: () => [], TS: 32, biome: 0, setArena() {}, setBiome() {}, liquidEffect: () => ({}) },
   Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: {} },
   Path: { dirFor: () => null },

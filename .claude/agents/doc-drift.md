@@ -11,10 +11,10 @@ Input from the lead: what changed (identifiers, function or field names, numbers
 issue and decision files involved. If the input lacks the old value or wording, ask for it in your report rather than
 guess.
 
-Where to search: the root Markdown files (STATE.md, TODO.md, GLOSSARY.md, BALANCE.md, BOSS-REWORK.md, ONBOARDING.md,
-DECISIONS.md, the rest) and docs/ (specs, docs/decisions/, docs/AI Outputs/). Skip assets/, pokeapi-master/,
+Where to search: the root Markdown files (STATE.md, TODO.md, docs/specs/glossary.md, docs/specs/balance.md, docs/specs/progression/boss-rework.md, docs/process/onboarding.md,
+DECISIONS.md, the rest) and docs/ (specs, docs/decisions/, docs/issue-files/). Skip assets/, pokeapi-master/,
 _delete_/, node_modules/, archives and history files (names with archive, history or a frozen date) and
-docs/move_rework_holding/. Grep for each identifier, the old value and key phrases of the old rule; Read only the
+tools/move-data/. Grep for each identifier, the old value and key phrases of the old rule; Read only the
 matching ranges.
 
 Report, grouped by file: `file:line`, a short quote of the stale text, and what it should now say per the change

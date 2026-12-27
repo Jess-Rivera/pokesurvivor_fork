@@ -7,7 +7,7 @@ canonical: "tools/library/glitch-draft.js header (the board) until #126 moves bu
 ---
 # 2026-11-18: #155 button.glitch replaces button.slanted and button.rounded on every screen, the catch screen included (Jess)
 
-- Every button press is the game talking (the code's voice, docs/META-NARRATIVE.md), so every screen's buttons become
+- Every button press is the game talking (the code's voice, docs/ideas/world/meta-narrative.md), so every screen's buttons become
   `button.glitch`: the pause menu, End Run, the EV screen, the Main Menu windows and the catch screen.
 - The catch screen splits by tier: its buttons (Throw, Let It Go) are `button.glitch` in Michroma; the Pokemon's own
   text there (name, Lv, HP, stats) stays Silver. "The catch screen" in decision 2026-11-18-155-font-scheme-three-tiers

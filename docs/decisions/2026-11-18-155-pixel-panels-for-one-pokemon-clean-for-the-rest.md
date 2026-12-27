@@ -13,7 +13,7 @@ canonical: "js/ui/lib/primitives/panel/panel.js header, once #126 applies it; un
   Both belts (catch.window.belt, main.shop.pokeball.belt), the run items (run.hud.runItem, main.inventory.slot), the
   shop's team item cards, the Berry Pocket, the Shop's Character Upgrades pocket boxes (main.shop.upgrades.pocket), the
   catch screen's Pokemon owned box (a list from your collection), and every window, prompt and button.
-- Why (docs/META-NARRATIVE.md): the Pokemon sit inside the code's clean interface, so a glitch reads as that outer layer
+- Why (docs/ideas/world/meta-narrative.md): the Pokemon sit inside the code's clean interface, so a glitch reads as that outer layer
   cracking around them.
 - Applied at #126. The clean panel's design is its own issue. panel.story.js's places list leaves out the catch
   screen's Pokemon owned box (it draws panel.pixel today).

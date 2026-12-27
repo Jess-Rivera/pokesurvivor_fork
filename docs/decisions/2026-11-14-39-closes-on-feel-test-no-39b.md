@@ -3,7 +3,7 @@ title: "#39 closes on the feel test; 39b is not filed; tuning moves to its own i
 date: 2026-11-14
 issues: [39]
 area: gyms
-canonical: "docs/LEADER-AI.md Build order 5b; #39."
+canonical: "docs/specs/gyms/leader-ai.md Build order 5b; #39."
 ---
 # 2026-11-14, #39 closes on the feel test; 39b is not filed; tuning moves to its own issue (Jess)
 
@@ -14,4 +14,4 @@ is Jess's feel test. 39b (signature actions, per-action overrides) is not filed:
 did not read apart. Signature actions stay in the spec, unbuilt, until a leader needs one. Retuning is a tuning pass, not
 part of an implementation slice.
 
-Canonical: docs/LEADER-AI.md Build order 5b; #39.
+Canonical: docs/specs/gyms/leader-ai.md Build order 5b; #39.

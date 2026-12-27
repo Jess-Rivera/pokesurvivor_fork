@@ -3,7 +3,7 @@ title: "#146 keep-or-sell list: it can free places, an unanswered list sells, fi
 date: 2026-11-26
 issues: [146]
 area: ui
-canonical: "docs/AI Outputs/Issue-146/146 - Keep or Sell Slice Opening.md"
+canonical: "docs/issue-files/issue-146/146-keep-or-sell-slice-opening.md"
 ---
 # 2026-11-26, #146 keep-or-sell list open decisions (Jess)
 
@@ -18,4 +18,4 @@ canonical: "docs/AI Outputs/Issue-146/146 - Keep or Sell Slice Opening.md"
 - [Approved] The look: board page main.keepOrSell, with the title in yellow #fff000, "Sells for" white and left aligned
   in its own column, and the Keep or Sell toggles in one fixed column so the mark never moves.
 
-Canonical: docs/AI Outputs/Issue-146/146 - Keep or Sell Slice Opening.md.
+Canonical: docs/issue-files/issue-146/146-keep-or-sell-slice-opening.md.

@@ -1,6 +1,6 @@
 // #209 toasts, the store (G.Lib.ToastStore): offline tests (Node only, no Preact, a fake clock).
 // Usage from the repo root:  node docs/proposals/toast-store-harness.js .
-// Under test: js/ui/lib/behavior/toast-store.js. Plan: docs/AI Outputs/Issue-209/209 - Toasts Build Plan.md, Part A.
+// Under test: js/ui/lib/behavior/toast-store.js. Plan: docs/issue-files/issue-209/209-toasts-build-plan.md, Part A.
 // Rulings: 2026-12-03-209-toasts-replicate-base-ui, 2026-12-04-209-no-swipe-pause-holds-toasts,
 // 2026-12-04-209-anchored-refusals-keep-caller-time. One small named test per rule (decision
 // 2026-12-01-213-smoke-tests-four-rules). Relations only (decision 2026-12-02-213-the-retune-test): every time and the

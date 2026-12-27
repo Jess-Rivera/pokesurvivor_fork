@@ -41,7 +41,7 @@ G.HudKitItems = (() => {
 
   /**
    * The held item square (the library's square.item): the item's icon at 1x in its centre; the Lv yellow rim when it
-   * holds something, slate when empty (HUD-STYLE "Character info panel"). artSize is in 2 px art pixels.
+   * holds something, slate when empty. artSize is in 2 px art pixels.
    */
   function ItemSquare({ icon, artSize }) {
     return html`<${square.ItemSquare}
@@ -52,7 +52,7 @@ G.HudKitItems = (() => {
   }
 
   /**
-   * The tight 2x2 item grid (#90, HUD-STYLE "Berry bag"; the library's grid.item): item squares in two columns, half a
+   * The tight 2x2 item grid (#90; the library's grid.item): item squares in two columns, half a
    * square between them, filling row by row. Used by the run screen's berry bag and the pause menu's Run Inventory.
    * slots: [{ key, icon, locked, tip: { name, desc }, className, attrs, overlay }]: icon null = empty; locked = dimmed
    * (not bought); tip = the hover tooltip (none on the run screen), drawn in the page's tooltip layer; attrs = extra

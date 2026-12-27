@@ -21,5 +21,5 @@ canonical: "js/systems/catch.js header and its ODDS table."
 - #137 ships Poke, Great and Ultra (Heavy and Timer if wanted); balls that need missing systems (fishing, night, gender,
   sleep, level gaps) get their own issue.
 
-Plan: docs/AI Outputs/Issue-148/148 - Catch Odds Slice Opening.md.
+Plan: docs/issue-files/issue-148/148-catch-odds-slice-opening.md.
 Canonical: js/systems/catch.js header and its ODDS table.

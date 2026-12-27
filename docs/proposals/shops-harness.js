@@ -2,8 +2,7 @@
 //   node docs/proposals/shops-harness.js .
 // Under test: js/systems/shops.js (G.Shops) over the real js/data/shop-contact.js, with stubs for the camera, the ground, the
 // arena, co-op and the notice line. How it is wired in (dev.html, NEED, game.js, gym.js, hud.js) is not grepped here (#213).
-// Plan: docs/AI Outputs/Move Shop step 3 - Buildings and arrows.txt sections 1 to 4 and 7; spec docs/proposals/move-shop-plan.md
-// "Shops on the map". Expected values are hand-derived from the plan and spec (2:00, gym return + 90 s, 60 s each, beyond the
+// Expected values are hand-derived from the Move Shop rulings (2:00, gym return + 90 s, 60 s each, beyond the
 // view radius, more than 90 degrees apart, retry in 2 s, step off to enter again) and from the mask PNGs read by hand, never
 // read from the code under test.
 // The mutation runner (shops-mutate.js) points the SH_* variables (SRC below) at altered copies; every mutation must make this fail.
@@ -25,7 +24,6 @@ global.G = {
   Camera: { outerRadius: () => VIEW_R },
   World: { isFree: () => true },
   GymArena: { inArena: false },
-  Coop: { active: false },
   Spawner: { say: (t) => said.push(t) },
   Game: { player: null, st: { time: 0 }, openShop: (sh) => { opened.push(sh.kind); return openOK; } },
 };
@@ -38,7 +36,7 @@ let seed = 7;
 Math.random = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const pl = { x: 1000, y: 1000, dead: false, bodyH: 32 };
 const tick = (t, dt = 0.5) => S.update(dt, pl, t);
-const fresh = () => { S.reset(); G.World.isFree = () => true; G.GymArena.inArena = false; G.Coop.active = false; pl.x = 1000; pl.y = 1000; said.length = 0; opened.length = 0; openOK = true; };
+const fresh = () => { S.reset(); G.World.isFree = () => true; G.GymArena.inArena = false; pl.x = 1000; pl.y = 1000; said.length = 0; opened.length = 0; openOK = true; };
 const kinds = () => S.list.map(s => s.kind).sort().join(',');
 // art pixel (ix, iy) of a building whose door is at (gx, gy), as a world point: art drawn at 1.5x, door at the art's bottom centre
 const ART = { trainer: [78, 72], mart: [64, 71] };

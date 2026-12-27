@@ -3,7 +3,7 @@ title: "#155 chips are one B2 capsule; chip.status is Silver 10 at 1 px, chip.ty
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "docs/HUD-STYLE.md \"Status chips\" and \"Type chips\", once #126 applies it; until then this file."
+canonical: "tools/library.html, once #126 applies it; until then this file."
 ---
 # 2026-11-19: #155 chips are one B2 capsule; chip.status is Silver 10 at 1 px, chip.type is Silver 10 at 1 px or Silver 20 at 2 px, in capitals (Jess)
 
@@ -22,4 +22,4 @@ canonical: "docs/HUD-STYLE.md \"Status chips\" and \"Type chips\", once #126 app
 - Open: the 1 px chips beside the HUD's 2 px art, judged in run.hud.playerActive. Applied at #126.
   Board: Chips, Unified tab (tools/library/chips-draft.js, chips-draft.css).
 
-Canonical: docs/HUD-STYLE.md "Status chips" and "Type chips", once #126 applies it; until then this file.
+Canonical: tools/library.html, once #126 applies it; until then this file.

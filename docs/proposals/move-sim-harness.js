@@ -5,7 +5,7 @@
 // throwing rng otherwise, so any other stray roll still fails loudly. The rider rules themselves are checked in
 // docs/proposals/move-riders-harness.js against the real enemy, status and stages modules. Every canary runs at dt 1/60 and 1/30 and the hit counts
 // must agree. Damage is checked two ways, neither sharing arithmetic with the code under test: pinned numbers from
-// docs/proposals/move-sim-golden.py (written from the architecture text), and a random property test that re-derives D6 to D11 here.
+// a separate script written from the architecture text (now only in git history), and a random property test that re-derives D6 to D11 here.
 // The mutation runner (docs/proposals/move-sim-mutate.js) points MOVE_SIM_SRC / MOVE_FX_SRC at altered copies.
 // MOVE_SIM_TABLE=1 prints the damage numbers table.
 const fs = require('fs'), vm = require('vm');

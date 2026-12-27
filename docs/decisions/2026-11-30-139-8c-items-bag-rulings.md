@@ -3,7 +3,7 @@ title: "#139 8c part 2 rulings: the Items Bag is an inventory, Shift takes 10, t
 date: 2026-11-30
 issues: [139]
 area: engine
-canonical: "docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 2.md"
+canonical: "docs/issue-files/issue-139/139-8c-build-plan-part-2.md"
 ---
 # 2026-11-30: #139 8c part 2 rulings (Jess)
 
@@ -16,4 +16,4 @@ canonical: "docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 2.md"
 - [Approved] Q5: an evolution item dropped on a Pokemon starts its Evolve when the item is one its evolution needs and
   the rest is met; otherwise it is refused with the reason. Taken one at a time; spent only by the evolution.
 
-Canonical: docs/AI Outputs/Issue-139/139 - 8c Build Plan Part 2.md
+Canonical: docs/issue-files/issue-139/139-8c-build-plan-part-2.md

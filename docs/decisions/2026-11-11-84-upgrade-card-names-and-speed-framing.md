@@ -3,7 +3,7 @@ title: "#84: upgrade card renames, speed framing for the dividing cards, All Dam
 date: 2026-11-11
 issues: [84]
 area: moves
-canonical: "docs/UPGRADE-CARDS.md (names, hints and per-pick tables); steps in js/systems/team-cards.js."
+canonical: "docs/specs/moves/upgrade-cards.md (names, hints and per-pick tables); steps in js/systems/team-cards.js."
 ---
 ## 2026-11-11, #84: upgrade card renames, speed framing for the dividing cards, All Damage Up (Jess)
 Gate Reduction, Cooldown Down and Delay Down keep their dividing maths and are named as speeds, so "+X%" is exactly true:
@@ -13,4 +13,4 @@ Capped cards say so: "Can be taken 3 times per run" (Count), 4 (Pierce).
 Damage Up retires; All Damage Up at +5% replaces it, sharing the pool with the type Damage cards (they add, as now). Normal Damage already exists as a type card.
 Heal Up covers every move heal (drain and heal over time), never Bench Regeneration or berries.
 Area Up becomes Size Up (maths unchanged, +15% covered area), Presence Up becomes Width Up; the tooltips tell them apart: Size Up "The whole attack grows (+15% area)", Width Up "Attacks get wider, never longer: cones open, beams thicken".
-Canonical: docs/UPGRADE-CARDS.md (names, hints and per-pick tables); steps in js/systems/team-cards.js.
+Canonical: docs/specs/moves/upgrade-cards.md (names, hints and per-pick tables); steps in js/systems/team-cards.js.

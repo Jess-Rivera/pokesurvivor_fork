@@ -2,7 +2,7 @@
 //   node docs/proposals/upgrades-harness.js .
 // Real js/data/pokedex.js, species-traits.js, growth-curves.js, upgrades.js, js/systems/copies.js, candy.js and the real
 // db.js newSave / migrate (pulled out with a test hook; the file on disk is not changed). Expected outcomes are relations
-// read from the design ("97 - Upgrade System Design.md", "Numbers (draft)") and decisions
+// read from the design ("97-upgrade-system-design.md", "Numbers (draft)") and decisions
 // 2026-11-23-97-upgrade-price-shape-bst-and-bands and 2026-11-26-97-upgrade-popup-open-questions, never values copied
 // from the code. The 3-star price lists below are the design's own table.
 // C2 adds section 7 (G.Stats); the Player reads (crit, cooldown, regen on the field and bench) are in

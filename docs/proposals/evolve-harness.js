@@ -3,9 +3,9 @@
 // Written first, before the build (red until js/systems/evolution.js and js/data/evolutions.js exist). It loads the real
 // species-traits, pokedex, growth curves, copies, candy, evo-items, the evolution table and G.Evolution, and the real
 // db.js newSave / migrate (pulled out with a test hook; the file on disk is not changed). Expected outcomes are relations
-// read from decision 2026-11-29-139-8b-evolve-rulings, spec section 6 (docs/AI Outputs/Issue-128/Acquisition v2 -
-// Spec.txt) and decision 2026-11-21-139-candy-opening-rulings (D8), never values copied from the code. pokeapi is read on
-// its own here, so the evolution table is checked against the source.
+// read from decision 2026-11-29-139-8b-evolve-rulings, spec section 6
+// (docs/issue-files/issue-128/acquisition-v2-spec.txt) and decision 2026-11-21-139-candy-opening-rulings (D8),
+// never values copied from the code. pokeapi is read on its own here, so the evolution table is checked against the source.
 // The contract it tests (named in the 8b build plan):
 //   G.Evolution.branches(save, uid) -> [{ to: dex, ready: bool, missing: [text], spends: [item ids] }], one per next
 //     species with a route (a regional-form line has none; Wurmple lists only its own branch), and one per item where
@@ -422,7 +422,7 @@ if (T) {
 }
 
 // ---------- F12 (#139 8c part 4): in-run evolution flags ----------
-// Rules: the slice opening's R2 to R4 (docs/AI Outputs/Issue-139/139 - 8c Friendship Slice Opening.md), decision
+// Rules: the slice opening's R2 to R4 (docs/issue-files/issue-139/139-8c-friendship-slice-opening.md), decision
 // 2026-11-29-139-8c-feat-lines and decision 2026-11-30-139-8c-part-4-rulings (a quit keeps flags, Alcremie stubbed,
 // the bench counts). Contract (named in 139 - 8c Build Plan Part 4.md):
 //   a route's `needs`: { move } | { moveType } | { partner: dex } | { partnerType } | { feat: 'rain' | 'moving' |

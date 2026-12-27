@@ -11,7 +11,7 @@
  *            again and the marks kept. Confirm (and Esc) places every Keep and sells the rest, then one notice.
  *   input    the menu windows' selection cursor (createMenuCursor) over every control. Enter or Space, or a click,
  *            flips a row's mark.
- *   compare  #173 (decisions 2026-11-27-173-*; mockup docs/AI Outputs/Issue-173/keep-or-sell-panel.excalidraw): the
+ *   compare  #173 (decisions 2026-11-27-173-*; mockup docs/issue-files/issue-173/keep-or-sell-panel.excalidraw): the
  *            owned box right of the list holds every copy of the selected row's species (team copies too, best IV + EV
  *            total first) and follows the row. Two short detail panels (G.MenuTeamDetail.ShortPanel) sit outside the
  *            window: left, with Detail on, the selected row's held copy; right, the owned face under the cursor, else

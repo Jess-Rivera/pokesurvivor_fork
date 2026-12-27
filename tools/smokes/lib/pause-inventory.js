@@ -1,5 +1,5 @@
 // tools/smokes/lib/pause-inventory.js: steps the pause menu Run Inventory tests share (#213, from #90; spec
-// docs/PAUSE-MENU.md sections 3 and 4). The run: Squirtle leads holding a Choice Band, Bulbasaur (slot 2) holds a Quick
+// docs/specs/ui/pause-menu.md sections 3 and 4). The run: Squirtle leads holding a Choice Band, Bulbasaur (slot 2) holds a Quick
 // Claw, one Cheri Berry in the bag, an Amulet Coin carried and on for every member, two berry and two run slots bought.
 'use strict';
 const { startTestRun, openPauseMenu } = require('./setup.js');

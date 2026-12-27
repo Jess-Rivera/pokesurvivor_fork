@@ -3,7 +3,7 @@
  * (G.GrowthCurves); its out-of-run (OOR) level is the mainline level for that XP, up to 100. The OOR level sets only the
  * copy's evolution stage and the moves it may start a run with; it changes no stat in a run (runs start at level 1).
  * Drops: G.Drops rolls the candy tables and banks each candy here the moment it drops (kept if the run is lost).
- * Rules: decision 2026-11-22-139-candy-target-and-drop-model; plan docs/AI Outputs/Issue-139/139a - Candy Build Plan.md.
+ * Rules: decision 2026-11-22-139-candy-target-and-drop-model; plan docs/issue-files/issue-139/139a-candy-build-plan.md.
  * Save: save.candy = { size: count } (an absent size is 0); the copy's candy XP is G.Copies' compact key c.
  */
 G.Candy = (() => {

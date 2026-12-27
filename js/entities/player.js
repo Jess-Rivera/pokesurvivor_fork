@@ -4,16 +4,16 @@
  * Mystery Dungeon attack that applies (Attack, Shoot or Charge).
  */
 /* Base-stats model (Speed -> movement px/s, HP -> maxHp) lives in js/core/stats.js
- * as G.Stats, shared with enemies. See docs/stat-model-design-notes.md, BALANCE.md. */
-/* Entity model slice 3 (docs/proposals/host-model-plan.md, Jess 2026-11-06): G.PlayerEntity holds the rules every Player entity
+ * as G.Stats, shared with enemies. See docs/specs/moves/combat-rules.md, docs/specs/moves/balance.md. */
+/* Entity model slice 3 (Jess 2026-11-06): G.PlayerEntity holds the rules every Player entity
  * follows (stats, HP, moves, slots, links, dodge, Fly, statuses, hurt); it moves by this.controller and aims at this.aimTargets().
  * G.HumanPlayer (below) is you: the keyboard controller, XP, coins, kills, pickup magnets, the hurt sound and camera
  * kick, aiming at the enemy list. G.Player names the human class, as G.Enemy names the wild one. */
 G.PlayerEntity = class PlayerEntity {
   /**
    * @param mon   entrada de G.DEX
-   * @param legacyPerks unread (#97: a copy's upgrades come in statProf); kept in place since every caller, the deferred
-   *   co-op code included, passes {} here
+   * @param legacyPerks unread (#97: a copy's upgrades come in statProf); kept in place since every caller
+   *   passes {} here
    * @param statProf the team copy's IVs, EVs and nature (G.Stats.profile, pokebox steps 4 and 5); none plays neutral
    */
   constructor(mon, legacyPerks = {}, shiny = false, statProf = null) {
@@ -134,15 +134,10 @@ G.PlayerEntity = class PlayerEntity {
     this.bellHeal = 0; // pending healing from the Shell Bell
   }
 
-  /** Seconds you must stay next to a downed teammate to lift them. */
-  static get REVIVE_TIME() {
-    return 3;
-  }
-
   /** Dodge (Space, Jess 2026-11-02): 150 px in 0.5 s along your heading, 2 charges with their own cooldown (paused while a dodge
    *  runs), 0.2 s between dodges. For the first 0.3 s the body circle is 20% of normal, so shots miss more and small gaps fit. */
   static get DODGE() {
-    return { dist: 150, dur: 0.5, cd: 7, gap: 0.2, shrinkT: 0.3, shrink: 0.2, charges: 2 }; // TUNE (BALANCE.md "Dodge")
+    return { dist: 150, dur: 0.5, cd: 7, gap: 0.2, shrinkT: 0.3, shrink: 0.2, charges: 2 }; // TUNE (docs/specs/moves/balance.md "Dodge")
   }
 
   // Mainline Medium Fast cost curve (total n^3), see G.Stats.xpToNext. The old hand-made
@@ -413,7 +408,7 @@ G.PlayerEntity = class PlayerEntity {
   }
   /** The Body's acceptance of a heading (LEADER-AI FRAME): frozen, asleep, flinched or pushed, it refuses (null: nothing passes on to
    *  the SimPass). Otherwise the controller's heading under your statuses: confused, it drifts (half weight); dazed, it is jittered
-   *  (slice E1). (In co-op pausing does not stop the game: `frozen`, you just stay still.) */
+   *  (slice E1). */
   acceptHeading() {
     if (this.frozen || this.stFl || this.stPush || G.Status.stunned(this)) return null;
     let [ax, ay] = this.controller.axis(); // slice 3: the controller
@@ -526,7 +521,7 @@ G.PlayerEntity = class PlayerEntity {
   // single slot and fired at once. Only one group grows (up to BOND_MAX); if
   // none is in progress, the link joins two loose moves.
   /** Unspent links. On a run team (entity model slice 2, Jess 2026-11-06) every member reads and spends the ONE Team count, so a
-   *  swap never copies it; a Player with no Team (a co-op puppet) keeps its own. The bond groups themselves stay in this.slots. */
+   *  swap never copies it; a Player with no Team keeps its own. The bond groups themselves stay in this.slots. */
   get bonds() {
     return this.team ? this.team.bonds : this._bonds || 0;
   }
@@ -583,7 +578,7 @@ G.PlayerEntity = class PlayerEntity {
     const def = G.MoveDefs[m.id],
       fam = G.MoveInfo.badge(m.id); // slice 7a: the resolved def and the display family, never the legacy table
     // Life Orb: each attack costs a little health (it never leaves you KO). An always-on move (a persistent def) is not an attack.
-    if (this.hasItem('lifeorb') && !(def && def.persistent) && !this.remote) {
+    if (this.hasItem('lifeorb') && !(def && def.persistent)) {
       this.hp = Math.max(1, this.hp - Math.max(1, this.maxHp * 0.01));
     }
     const anim =
@@ -853,7 +848,6 @@ G.PlayerEntity = class PlayerEntity {
       this.flyT = 0; // a faint in the air ends the flight where it is
       if (LOG) G.Log.faint(false, 0);
       this.anim.play('Faint', { hold: true });
-      this.reviveT = 0;
       this.shield = null; // slice 4b: a faint ends the shield
       this.clearEffects(); // slice E2b: fainting wipes every status and own stage drop
       G.SimBus.emit('member:faint', {
@@ -1120,7 +1114,7 @@ G.PlayerEntity = class PlayerEntity {
     }
   }
 
-  /** Gets back up (revived by a teammate in co-op). */
+  /** Gets back up. */
   revive(frac = 0.5) {
     // #91: a run team member's down clock stops (badge revive, Re-Do)
     const stats = this.dead && this.team && this.team.runStats;
@@ -1130,7 +1124,6 @@ G.PlayerEntity = class PlayerEntity {
     this.dead = false;
     this.hp = Math.max(1, this.maxHp * frac);
     this.invuln = 2;
-    this.reviveT = 0;
     this.anim._start('Idle', false);
     G.FX.ring(this.x, this.y, 6, 70, '#5fe08a', 0.5, 4);
     G.FX.burst(this.x, this.y - this.bodyH * 0.5, '#9dffb8', 18, 150);
@@ -1201,42 +1194,6 @@ G.PlayerEntity = class PlayerEntity {
 
     // Statuses and stat changes (#78): looping animations on the sprite, majors on top of minors (G.StatusFx).
     G.StatusFx.drawFront(ctx, this, lift);
-
-    // Co-op: a "reviving" ring and the name above.
-    if (this.dead && this.reviveT > 0) {
-      ctx.save();
-      ctx.strokeStyle = '#5fe08a';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.ellipse(
-        this.x,
-        this.y,
-        this.r * 2.4,
-        this.r * 1.0,
-        0,
-        -Math.PI / 2,
-        -Math.PI / 2 + 6.2832 * Math.min(1, this.reviveT / PlayerEntity.REVIVE_TIME)
-      );
-      ctx.stroke();
-      ctx.restore();
-    }
-    if (this.tag) {
-      ctx.save();
-      ctx.font = '700 7px GameFont,"Segoe UI",sans-serif';
-      ctx.textAlign = 'center';
-      const y = this.y - this.bodyH - 8;
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = 'rgba(0,0,0,.75)';
-      ctx.strokeText(this.tag, this.x, y);
-      ctx.fillStyle = this.dead ? '#ff8a96' : this.tagColor || '#fff';
-      ctx.fillText(this.tag, this.x, y);
-      if (this.dead) {
-        ctx.font = '700 6px GameFont,"Segoe UI",sans-serif';
-        ctx.strokeText(this.revLabel || '', this.x, y - 8);
-        ctx.fillText(this.revLabel || '', this.x, y - 8);
-      }
-      ctx.restore();
-    }
   }
 };
 
@@ -1255,7 +1212,7 @@ G.PlayerEntity.prototype.controller = G.PlayerEntity.IDLE;
 /* ============ HumanPlayer: you (entity model slice 3) ============
  * Everything only the one at the keyboard has: the keyboard controller, XP and levels from orbs, coins, kills, bosses, the pickup
  * magnets, rerolls bought in Upgrades, the hurt sound and camera kick, aiming at the enemy list (and at rocks
- * and chests when none is near), and the co-op follow. Set after the base constructor, which never reads them.
+ * and chests when none is near). Set after the base constructor, which never reads them.
  */
 G.HumanPlayer = class HumanPlayer extends G.PlayerEntity {
   constructor(mon, legacyPerks = {}, shiny = false, statProf = null) {
@@ -1320,50 +1277,6 @@ G.HumanPlayer = class HumanPlayer extends G.PlayerEntity {
   syncLevel(level) {
     super.syncLevel(level);
     this.xpNext = HumanPlayer.xpFor(level);
-  }
-
-  // ---------------- companion (co-op) ----------------
-
-  /**
-   * A teammate on another computer: their owner sends their state (position, health,
-   * active move...) and it is followed smoothly here.
-   * n = { x, y, ang, walk, hp, maxHp, dead, mv, ml, mag, aim, rev }
-   */
-  netUpdate(dt) {
-    this.anim.update(dt);
-    const n = this.net;
-    if (!n) return;
-    if (this.flash > 0) this.flash -= dt;
-    if (this.attackFace > 0) this.attackFace -= dt;
-    if (G.U.dist2(this.x, this.y, n.x, n.y) > 300 * 300) {
-      this.x = n.x;
-      this.y = n.y;
-    } else {
-      this.x = G.U.damp(this.x, n.x, 14, dt);
-      this.y = G.U.damp(this.y, n.y, 14, dt);
-    }
-    if (n.hp < this.hp - 0.5 && !n.dead) this.flash = 0.14;
-    this.hp = n.hp;
-    this.maxHp = n.maxHp;
-    this.magnet = n.mag || this.magnet;
-    this.reviveT = n.rev || 0;
-    if (n.dead && !this.dead) {
-      this.dead = true;
-      this.anim.play('Faint', { hold: true });
-    } else if (!n.dead && this.dead) this.revive(n.hp / (n.maxHp || 1));
-    // Active move (for the halo and the HUD).
-    if (n.mv && (!this.moves[0] || this.moves[0].id !== n.mv) && G.MoveDefs[n.mv]) {
-      this.moves = [G.Moves.instance(n.mv)];
-      this.slots = [this.moves.slice()];
-      this.active = 0;
-    }
-    if (this.dead) return;
-    this.walking = !!n.walk;
-    this.moveAngle = n.ang;
-    this.aim = n.aim;
-    const face = this.attackFace > 0 || !this.walking ? this.aim : this.moveAngle;
-    this.anim.dir = G.Sprites.dirFromAngle(face);
-    this.anim.loop(this.walking ? 'Walk' : 'Idle', this.walking ? this.baseSpd / 110 : 1);
   }
 };
 

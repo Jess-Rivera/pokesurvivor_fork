@@ -8,7 +8,7 @@
  * cr = capture_rate (PokeAPI pokemon_species.csv, 1 to 255). Feeds the catch odds (js/systems/catch.js, #148).
  * rarity 1-5 for the gacha · gen = generation (banner) · starter = test
  * leg = legendary or singular (they only appear in the rifts)
- * name = the official English name (#73, Jess 2026-11-11), checked by tools/species_names.js; never a translation key.
+ * name = the official English name (#73, Jess 2026-11-11), checked by tools/species-names.js; never a translation key.
  */
 G.DEX = [
   {"dex":1,"name":"Bulbasaur","types":["grass","poison"],"hp":90,"spd":97,"atk":1.06,"rarity":1,"bst":318,"stats":[45,49,49,65,65,45],"bx":64,"cr":45,"starter":true,"gen":1},

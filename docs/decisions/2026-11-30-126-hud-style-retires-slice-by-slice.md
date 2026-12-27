@@ -15,4 +15,6 @@ canonical: "this file."
   The file is archived once nothing live points at it.
 - #126 is a standing tracker for UI work, open until the game ships, with no done-condition of its own.
 
+Superseded in part 2026-12-26 by 2026-12-26-262-repo-restructure-rules: the slice-by-slice retirement. #262 deletes HUD-STYLE.md in one pass. The library-as-reference ruling and the #126 standing-tracker ruling stay.
+
 Canonical: this file.

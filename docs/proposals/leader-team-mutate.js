@@ -16,7 +16,7 @@ const M = [
   ['the team path is skipped', AR, 'if (arena.team) return teamTick(dt);', ''],
   // the send-out
   ['no send-out beat', AR, 'if (arena.sendT == null) arena.sendT = SEND_BEAT;', 'if (arena.sendT == null) arena.sendT = 0;'],
-  ['the first faint wins', AR, 'if (!t.living().length && !redo) {', 'if (true) {'], // slice 7b retarget
+  ['the first faint wins', AR, 'if (!t.living().length && !redo) return won();', 'return won();'], // slice 7b retarget
   ['the beat does not tick team raises', AR, 'G.Stages.teamTick(t.stages, dt);', ''],
   ['the bench does not tick', AR, 't.benchTick(dt, benchFaint);', ''],
   ['the arena does not follow the next mon', AR, 'arena.bossId = next.id;', ''],

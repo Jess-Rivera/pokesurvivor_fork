@@ -3,7 +3,7 @@ title: "#155 the run screen's top: run.hud.gymLeader, run.hud.worldInfo and run.
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md's sections for each panel."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 the run screen's top: run.hud.gymLeader, run.hud.worldInfo and run.hud.runInfo looks (Jess)
 
@@ -21,4 +21,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md's sections f
   4 px stepped); the edge a real border, since the body is see-through.
 - Board: tools/library/hud-top-draft.js. Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md's sections for each panel.
+Canonical: this file until #126 applies it; then tools/library.html.

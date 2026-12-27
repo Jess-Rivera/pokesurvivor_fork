@@ -1,7 +1,7 @@
 // #123 speed band and dodge recharge, offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/speed-band-harness.js .
-// Plan: docs/AI Outputs/Issue-123/123 - Speed Band And Dodge Recharge Plan.md. Ruling: decision
-// 2026-11-15-123-speed-band-and-dodge-recharge. Rules: docs/COMBAT-RULES.md "SPEED".
+// Plan: docs/issue-files/issue-123/123-speed-band-and-dodge-recharge-plan.md. Ruling: decision
+// 2026-11-15-123-speed-band-and-dodge-recharge. Rules: docs/specs/moves/combat-rules.md "SPEED".
 // Relations only (decision 2026-11-14-tests-check-relations-not-values): every bound is read from G.Stats, no px/s or
 // second count is written here. Loads the REAL js/data/pokedex.js, js/core/stats.js and js/entities/player.js with stubs
 // (pattern: pokebox-stats-harness.js). The leader's read of its own recharge is checked in leader-ai-harness.js (16j).

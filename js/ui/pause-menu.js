@@ -1,7 +1,7 @@
 /* ============ pause-menu.js: the in-run pause menu (#82, slice 1 #88; rebuilt in the UI library, #233) ============
- * Spec: docs/PAUSE-MENU.md. Layout: the board page mockups/pause (decisions 2026-12-06-233-pause-menu-mockup-rulings
- * and 2026-12-06-233-build-plan-rulings). Solo pause only; co-op keeps the old Team summary screen (scr-pause) while
- * multiplayer is deferred.
+ * Spec: docs/specs/ui/pause-menu.md. Layout: the board page mockups/pause (decisions 2026-12-06-233-pause-menu-mockup-rulings
+ * and 2026-12-06-233-build-plan-rulings). The old Team summary screen (scr-pause) is the
+ * fallback while a library fails to load.
  *
  * Four columns, centred on a 1920 x 1080 stage (scaled down to fit smaller windows, never up), over the dimmed run:
  *   1. the roster (js/ui/pause-pokemon.js RosterColumn)
@@ -21,7 +21,7 @@
  * (Resume, Esc, P). While an ask is open the pause key does nothing (answerPauseKey); Esc is the dialog's back-out.
  * Q and E show the previous and next Pokemon.
  *
- * Run Review (#92, docs/PAUSE-MENU.md section 7): the end of run reopens this menu read-only (openReview): no berry,
+ * Run Review (#92, docs/specs/ui/pause-menu.md section 7): the end of run reopens this menu read-only (openReview): no berry,
  * team items or Trash pocket, the held item square with its tooltip only, nothing accepts an item, the Morale panel
  * (pause.pokemonMorale, #236) under the run stats, and one button, Back (Enter or Esc too), which closes the menu and
  * returns to the end of run screen.

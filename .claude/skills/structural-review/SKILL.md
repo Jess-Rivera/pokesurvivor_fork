@@ -27,23 +27,23 @@ This is review only. It never edits game code. CLAUDE.md wins wherever this file
   Do not tour the repo. Skip what CLAUDE.md "Efficient repository exploration" says to skip.
 - Inherited code the branch did not touch is out of scope. A problem spotted there becomes a one-line follow-up
   (an issue draft), never a blocker for this branch, so an approved plan's scope stays intact.
-- Deferred cloud and multiplayer code (js/net/) is out of scope.
+- Deferred cloud and multiplayer work is out of scope.
 
 ## What to look for, in priority order
 1. Structural regressions: the branch made a module harder to follow, more coupled, or more stateful.
 2. A missed big simplification: a reframing that makes whole branches, flags, helpers, or modes disappear. Typical
-   here: a move special case in an executor that should be a data axis (docs/MOVE-AXIS-SCHEMA.md); a per-entity stat
+   here: a move special case in an executor that should be a data axis (docs/specs/moves/move-axis-schema.md); a per-entity stat
    formula that belongs in G.Stats; a chain of checks on species or move id that wants a table in js/data.
 3. Spaghetti growth: new one-off conditionals, booleans, or nullable modes inserted into a busy existing flow (the
    main loop in game.js, combat, the enemy update, the HUD draw, the leader AI tick).
 4. Boundary and contract problems (this repo's stand-in for type checks):
    - Loose ad-hoc object shapes where a documented shape exists (move data per MOVE-AXIS-SCHEMA, leaders per
-     docs/LEADER-AI.md).
+     docs/specs/gyms/leader-ai.md).
    - Silent fallbacks (a default of zero, an empty catch) that hide a broken invariant instead of making the
      boundary explicit. Save-data defaults are the opposite case: they are required.
    - A save load that reads a new field without null-checking and defaulting it (CLAUDE.md "Save-data migration
      safety"). Always a blocker.
-   - Simulation logic leaking into presentation or the reverse (docs/SIM-PRESENT-BOUNDARY.md).
+   - Simulation logic leaking into presentation or the reverse (docs/specs/engine/sim-present-boundary.md).
    - Feature logic leaking into a shared module (G.UI, util, input, the UI kit).
 5. File size: see the rule below.
 6. Duplication: copy-pasted logic, or a bespoke helper where the canonical one exists (G.UI.ask, G.Stats, the kit's
@@ -86,7 +86,7 @@ Written in prose with NO CODE (no snippet, no diff, not a single line):
   string matches in docs/proposals/*-mutate.js, so name the ones that would need repointing.
 
 ## Report
-- Save it as "docs/AI Outputs/<branch> - Structural Review.md" (Mermaid, CLAUDE.md "Output format"): the
+- Save it as "docs/issue-files/<branch>-structural-review.md" (Mermaid, CLAUDE.md "Output format"): the
   findings (number, where, problem in a few words, size, behavior), then the decisions, then the verdict. In chat,
   give the verdict and the top three findings only.
 - Verdict, one of: Ready to merge (no blocker), Fix first (names the blockers), Discuss (a blocker whose remedy

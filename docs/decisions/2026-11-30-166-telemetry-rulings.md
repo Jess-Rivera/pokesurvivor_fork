@@ -3,7 +3,7 @@ title: "#166 run telemetry: committed traces in out/telemetry/, 10 s and 60 s ro
 date: 2026-11-30
 issues: [166]
 area: engine
-canonical: "#166 issue body; docs/AI Outputs/Issue-166/166 - Run Telemetry Plan.md"
+canonical: "#166 issue body; docs/issue-files/issue-166/166-run-telemetry-plan.md"
 ---
 # 2026-11-30: #166 run telemetry rulings (Jess)
 
@@ -15,4 +15,4 @@ canonical: "#166 issue body; docs/AI Outputs/Issue-166/166 - Run Telemetry Plan.
 - [Approved] tools/run-pace-summary.js retired. Leader decision traces stay in tools/cache/, this machine only.
 - [Approved] Done: the pipeline plus two real runs by Jess, with the dashboard read together.
 
-Canonical: #166 issue body; docs/AI Outputs/Issue-166/166 - Run Telemetry Plan.md
+Canonical: #166 issue body; docs/issue-files/issue-166/166-run-telemetry-plan.md

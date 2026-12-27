@@ -7,7 +7,7 @@ canonical: "this file."
 ---
 # 2026-12-07: #126 Library audit rulings (Jess)
 
-- The 2026-12-07 library audit (docs/AI Outputs/Issue-126/126 - Library Audit.md) found legacy screens that had no issue. Each gap became an issue under #126 (#238 to #244).
+- The 2026-12-07 library audit (docs/issue-files/issue-126/126-library-audit.md) found legacy screens that had no issue. Each gap became an issue under #126 (#238 to #244).
 - The old Pokedex screen (#scr-dex) goes. The Team menu's Pokedex tab replaces it (#241). It MUST NOT get a library rebuild.
 - The News (#scr-news) and Support (#scr-support) screens go (#242). They MUST NOT get a library rebuild.
 - The canvas HUD arrows, labels and Silver in `js/ui/hud.js` are in #126 scope (#244).

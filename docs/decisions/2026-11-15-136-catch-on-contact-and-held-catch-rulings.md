@@ -3,7 +3,7 @@ title: "#136: the catch opens on contact; held catch, belt and screen rulings (J
 date: 2026-11-15
 issues: [136]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt sections 3 and 4, and js/systems/catch.js (K)."
+canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt sections 3 and 4, and js/systems/catch.js (K)."
 ---
 # 2026-11-15, #136: the catch opens on contact; held catch, belt and screen rulings (Jess)
 
@@ -19,5 +19,5 @@ canonical: "docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt sections 3 and 4
 - A full box at the run end sells the overflow with a notice; the keep-or-sell list is its own issue (#146).
 - Odds as a whole percent; 90% ceiling and flee 5 / 3 / 1 stay playtest values.
 
-Plan: docs/AI Outputs/Issue-136/136 - Catch Phase Slice Opening.md.
-Canonical: docs/AI Outputs/Issue-128/Acquisition v2 - Spec.txt sections 3 and 4, and js/systems/catch.js (K).
+Plan: docs/issue-files/issue-136/136-catch-phase-slice-opening.md.
+Canonical: docs/issue-files/issue-128/acquisition-v2-spec.txt sections 3 and 4, and js/systems/catch.js (K).

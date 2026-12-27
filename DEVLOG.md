@@ -2,7 +2,7 @@
 
 Log of each working session. Append new entries at the END (the file is no longer reverse-chronological).
 Keep each entry to about 6 lines: what changed, what was decided, what broke, where we stopped. Details go in DECISIONS or the harness.
-Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19). Rotate again when this file passes about 40 KB.
+Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19). Rotate again when this file passes about 40 KB.
 
 ---
 
@@ -289,3 +289,54 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Decided: room cards need a full ECS rewrite, a Vite dev server for development, and bitECS as the lean. The rulings stay in the talk file until a method wins.
 - No js/ or tools/ change. check.js not run (docs only). explore/130-test-maps merged to main.
 - Stopped at: the choice between the two map methods.
+
+## 2026-12-26 (Quick, work), repo restructure talk (#262)
+- Changed: a research report and two working lists (`naming-rules.md`, `folder-structure.md`) in `docs/AI Outputs/Repo-Structure/`. Filed #262 and opened `chore/262-repo-restructure`. Tag `cloud-phase-reference` marks the last commit that has the cloud code.
+- Decided (Jess): lowercase kebab names except the 11 ALL CAPS root files, and `docs/` by kind and area. Also a generated DECISIONS index, a self-contained UI library and a hosted build only (#216 closes). Decisions 2026-12-26-262-repo-restructure-rules and 2026-12-26-216-hosted-build-only.
+- Decided: the current tests and the loose tools/ scripts stay put until the ECS branch.
+- No js/ or tools/ change. check.js not run (docs only).
+- Stopped at: the decision that replaces the HUD-STYLE retirement rule, then the two code plans.
+
+## 2026-12-26 (Quick, work), HUD-STYLE and UI-PALETTES prep (#262)
+- Changed: `tools/library/doc-colours.js` is hand-kept now, with the 200 UI-PALETTES entries only. The board code did not change. `folder-structure.md` records Jess's answers. Decision 2026-11-30-126-hud-style-retires-slice-by-slice has a "Superseded in part" line.
+- Decided (Jess): no new decision file, because decision 2026-12-26-262-repo-restructure-rules already rules the delete. A rule that the library does not hold goes with the file. The Psychic rim item becomes a `tokens.js` note. The other `[Open]` items go. Comment references get deleted. The board stays as it is.
+- Dropped: the "colours" to "colors" rename in the library (75 files, game code too). Jess said never mind.
+- tools/ changed (one data file). check.js: Jess runs it.
+- Stopped at: the 3 HUD-STYLE items in STATE.md, then the two code plans.
+
+## 2026-12-27 (Claude Code, home), style docs deleted, cloud removal steps 1 and 2 (#262)
+- Changed: deleted HUD-STYLE.md, UI-PALETTES.md, `library_doc_colours.js` and `type_colors.js`. The mission date ids moved from `ranking.js` to `progress.js`. The co-op branches left 19 game files. Two new smoke tests cover local accounts and the online menu rows.
+- Decided (Jess): the Friends and Leaderboard rows keep their toast. The cloud half of `db.js` goes. The privacy text says that all saves are stored locally. The guard allows `git mv` without the force flag.
+- Broke: two harnesses after step 2 (a stray comma, a check of the removed revive time). Both are fixed. js/, css/, dev.html and tools/ changed. check.js passed. The smokes passed 349 of 351, and the other two passed alone.
+- Stopped at: the data folder move and cloud step 3, not started.
+
+## 2026-12-27 later (Claude Code, home), data folder move and cloud removal steps 3 to 6 (#262)
+- Changed: the move data went to `tools/move-data/`, and 12 unused files are gone. The online screens, the cloud half of `db.js`, `js/net/`, the Firebase config and 4 cloud docs are gone. The unused translations went with them.
+- Decided: no new ruling. Prettier and ESLint skip `tools/move-data/`, as they skipped `docs/`.
+- Checked: a save from the old code loads the same way in the old code and in the new code. js/, css/, dev.html and tools/ changed. check.js passed after each step. `index.html` is built again and boots.
+- Broke: nothing stayed broken. The full smoke suite after step 5 passed 349 of 351. `level-up/library-screen` and `move-shop/tr-shop-look` passed alone.
+- Stopped at: the other file moves of `folder-structure.md`, not started.
+
+## 2026-12-27 later (Claude Code, home): #262 doc deletes and doc moves
+- Changed: the retired docs, old plans, proposals, log archives and the dashboard tool are gone. 33 docs moved to
+  their kind and area folders. `js/` changed in comments and in two validator messages only.
+- Decided: Jess chose to delete the parked plans too (host model slice 12, item batch 1 steps 4 to 6, region type
+  maps, the tactics files). The issues hold what stays, and the next version of the game will likely drop the rest.
+- Deleted with no copy in git: `api_learnset_dataset.json`, 15 ignored files in `docs/proposals/` and 3 snapshots.
+- Broke: nothing. `node tools/check.js` passed after the path fixes. No smoke ran.
+- Stopped at: the rename of `docs/AI Outputs/`. STATE.md lists the five steps that are left.
+
+## 2026-12-27 later (Claude Code, home): #262 steps 1 to 3
+- Changed: 183 files moved to `docs/issue-files/` with kebab names. GDD, GLOSSARY and BALANCE became area files in
+  `docs/specs/`. `tools/decisions-index.js` now writes `DECISIONS.md`. The upgrade, coin and shiny specs match the game.
+- Decided (Jess): the gacha sections go. The restructure notes do not quote the old folder name.
+- Broke: a script moved the end quote of 50 `canonical:` fields to the next line. The repair came before the commit.
+- `js/` changed in comments only. `node tools/check.js` passed. No smoke ran.
+- Stopped at: the kebab names in `tools/`. Two questions for Jess are in STATE.md.
+
+## 2026-12-27 close (Claude Code, home): #262 complete
+- Changed: 22 scripts and the Move Review launcher in `tools/` have kebab names. The Shop lines in `item-rules.md` match the code.
+- Changed: the old paths are gone from the live docs, the UI library board, and issues #111, #29 and #38.
+- Decided (Jess): the old-name search skips `docs/issue-files/`. The new areas for old decisions can wait.
+- Broke: nothing. `node tools/check.js` passed. Jess ran `dev.html` and `tools/library.html`, and both are good.
+- Stopped at: the merge into `main`. Next is the map method of #130.

@@ -16,11 +16,8 @@ const SKIP = new Set([
   'out',
   '.git',
   '_delete_',
-  'old-bottom-up',
   'review-build',
   'shots2b',
-  'functions',
-  'cloudflare',
   '__pycache__',
 ]);
 
@@ -117,8 +114,12 @@ for (const name of decisionFiles) {
   }
 }
 info('decision front matter: ' + decisionFiles.length + ' file(s) checked');
-// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as
-// library_doc_colours.js matches, no G.Tokens read) and no markup (no html tagged template); and the moved code's
+// The generated index: a warning only, since Amazon Quick cannot run the script (#262). A file with bad front matter
+// already failed above, and the index cannot be built from it.
+if (!kbad && !require('./decisions-index.js').isCurrent())
+  console.log('WARNING DECISIONS.md is out of date: run node tools/decisions-index.js');
+// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour,
+// no G.Tokens read) and no markup (no html tagged template); and the moved code's
 // old homes only pass it on (no direction reader or nearest-item step in the window kit, no jitter rule in the HUD
 // kit, no keydown listener in ui.js's ask).
 const behaviorDir = path.join(root, 'js', 'ui', 'lib', 'behavior');
@@ -152,23 +153,22 @@ if (/addEventListener\('keydown'/.test(askBody)) {
 }
 info('behavior guard: ok unless listed above');
 // 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar;
-// the gym contact mask must match its PNG, and docs/ITEMS.md must match the item and drop data.
+// the gym contact mask must match its PNG, and docs/specs/items/items.md must match the item and drop data.
 let mbad = 0;
 for (const [name, args, show] of [
-  ['export_moves.js', ['--check'], /current/],
-  ['move_import.js', ['--check'], /current/],
-  ['validate_moves.js', [], /^moves:/],
-  ['validate_moves.js', ['--resolved'], /^resolved moves:/],
-  ['export_learnsets.js', ['--check'], /current/],
-  ['gym_contact.js', ['--check'], /current/],
-  ['type_colors.js', [], /current/],
-  ['species_names.js', [], /current/],
-  ['items_report.js', ['--check'], /current/],
-  ['evolvable_data.js', ['--check'], /current/],
-  ['growth_data.js', ['--check'], /current/],
-  ['stage_one_data.js', ['--check'], /current/],
-  ['species_traits.js', ['--check'], /current/],
-  ['status_anims.js', ['--check'], /current/],
+  ['export-moves.js', ['--check'], /current/],
+  ['move-import.js', ['--check'], /current/],
+  ['validate-moves.js', [], /^moves:/],
+  ['validate-moves.js', ['--resolved'], /^resolved moves:/],
+  ['export-learnsets.js', ['--check'], /current/],
+  ['gym-contact.js', ['--check'], /current/],
+  ['species-names.js', [], /current/],
+  ['items-report.js', ['--check'], /current/],
+  ['evolvable-data.js', ['--check'], /current/],
+  ['growth-data.js', ['--check'], /current/],
+  ['stage-one-data.js', ['--check'], /current/],
+  ['species-traits.js', ['--check'], /current/],
+  ['status-anims.js', ['--check'], /current/],
 ]) {
   const r = cp.spawnSync(process.execPath, [path.join(__dirname, name), ...args], { encoding: 'utf8' });
   const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');

@@ -3,7 +3,7 @@
 // G.MoveEffects and G.SimBus, with stubs for the enemy manager, world, weather and FX (pattern: move-riders-harness.js). No new
 // runtime logic is under test, so there is no mutation runner. Damage is re-derived here from the D6 to D11 text (pattern:
 // move-sim-harness.js property test), never read from the code under test. Expected hit lists are hand-derived from the move data
-// (docs/MOVE-INTENT.md where there is an entry) and the geometry rules D17 to D21, with margins so no case sits on a float edge.
+// (docs/specs/moves/move-intent.md where there is an entry) and the geometry rules D17 to D21, with margins so no case sits on a float edge.
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
 const load = p => vm.runInThisContext(fs.readFileSync(R + '/' + p, 'utf8'), { filename: p });

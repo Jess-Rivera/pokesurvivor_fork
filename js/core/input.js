@@ -9,8 +9,8 @@
  * they are tied to on-screen labels, not remappable. 'reroll' is the one menu
  * key the player can bind (#228): the level-up cards and the run shops read it.
  *
- * Bindings are saved per device via G.Settings ('keybinds'), like the other
- * controls; they are not stored in the cloud account.
+ * Bindings are saved per device via G.Settings ('keybinds') like the other
+ * controls.
  */
 G.Input = (() => {
   const down = new Set();

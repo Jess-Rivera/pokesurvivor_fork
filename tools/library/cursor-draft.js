@@ -5,7 +5,7 @@
 // ---------- Cursor (Jess 2026-11-19): the selection cursor as button.glitch's bar, board only ----------
 // The keyboard selection cursor is the code's interface, so it is clean (decision
 // 2026-11-18-155-pixel-panels-for-one-pokemon-clean-for-the-rest), and it should speak button.glitch's language
-// (docs/META-NARRATIVE.md: clean, consistent, deliberate). Today's cursor is the B2 art's four yellow corner brackets
+// (docs/ideas/world/meta-narrative.md: clean, consistent, deliberate). Today's cursor is the B2 art's four yellow corner brackets
 // with an outline (js/ui/hud-kit.js CursorCorner). The draft: button.glitch's 6 px bar on its own, to the right of the
 // selected item and its full height. At rest it is steady (it blinked until Jess 2026-11-20); the CRT plays only on
 // a move: CRT off (the button's press), the bar moves, CRT on (the button's release). A

@@ -1,9 +1,8 @@
 // Rescue event (#135, S4) and catch phase (#136, S5) offline checks (Node only). Usage from the repo root:  node docs/proposals/rescue-harness.js .
 // Real js/systems/rescue.js, js/systems/catch.js, js/systems/copies.js, js/core/db.js (a guest save, never stored),
 // js/data/stage-one.js, js/data/pokedex.js, js/data/sprites-meta.js and js/data/species-traits.js, with stubbed engine globals.
-// The expected values come from the acquisition spec sections 2 to 4 (docs/AI Outputs/Old txt files/Acquisition v2 -
-// Spec.txt: the cadence figures, the pool table, the 8:4:2:1 weights, the nature buckets, a 6-ball start) and from pokeapi's
-// pokemon_species.csv read here on its own, never from what the modules print. Part 6 checks relations (docs/TEST-FIRST.md).
+// The expected values come from the acquisition spec (#128: the cadence figures, the pool table, the 8:4:2:1 weights, the nature buckets, a 6-ball start) and from pokeapi's
+// pokemon_species.csv read here on its own, never from what the modules print. Part 6 checks relations (docs/process/test-first.md).
 // #213: a clean run prints only the final line; the co-op check is cut (co-op is deferred).
 const fs = require('fs'), vm = require('vm');
 const R = process.argv[2] || '.';
@@ -13,7 +12,6 @@ let s = 987654; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) 
 const said = [];
 const guards = [];
 global.G = {
-  Coop: { active: false },
   GymArena: { inArena: false },
   Enemies: { region: 1, eliteDef: () => ({ dex: 6, baseHp: 78 }), scale: () => ({}) },
   Elites: { K: { powMul: 1.5, xpMul: 1.2 }, hpFor: () => ({ hp: 500, mul: 4 }) },
@@ -87,7 +85,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
 
 // 5. the event: toast, a guard on the map, three outcomes, and the cases that lose it
 const player = G.Game.player;
-const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena.inArena = false; G.Coop.active = false; player.dead = false; };
+const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena.inArena = false; player.dead = false; };
 { fresh();
   if (!Rz.debugFire()) bad('a rescue starts');
   const a = Rz.active, toast = said[0] || '';

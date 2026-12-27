@@ -1,8 +1,8 @@
 /* ============ move-attributes.js, the move grammar (groundwork for the move-schema rewrite, #2) ============
  *
  * What a move definition may contain: legal fields, value types, documented defaults and the cross-field rules.
- * Design source: docs/MOVE-AXIS-SCHEMA.md. This file is data plus one constant, no behavior.
- * tools/validate_moves.js checks js/data/moves-generated.js against it; the resolver will do the same later.
+ * Design source: docs/specs/moves/move-axis-schema.md. This file is data plus one constant, no behavior.
+ * tools/validate-moves.js checks js/data/moves-generated.js against it; the resolver will do the same later.
  * GROUNDWORK: not listed in dev.html and read by nothing in the game yet. Any field not listed here is rejected,
  * which is how retired fields (kind, hitCap) stay out.
  *
@@ -235,7 +235,7 @@
               id: 'foe-not-team',
               when: { eq: ['side', 'foe'] },
               then: { not: { eq: ['scope', 'team'] } },
-              msg: 'a team scope is a player-side concept; a foe stat effect uses individual (combat-validation-and-handoff:2.4 rule 9)',
+              msg: 'a team scope is a player-side concept; a foe stat effect uses individual',
             },
             {
               id: 'type-stages-crit-only',
@@ -283,7 +283,7 @@
               id: 'one-shot-emit-count',
               when: { in: ['trigger', ['termination', 'enemyHit']] },
               then: { not: { gt: ['count', 1] } },
-              msg: 'termination and enemyHit fire once per event; use the child space.count for several shapes per emission (combat-validation-and-handoff:2.4 rule 7)',
+              msg: 'termination and enemyHit fire once per event; use the child space.count for several shapes per emission',
             },
           ],
         }
@@ -415,7 +415,7 @@
       then: { not: { has: 'space' } },
       msg: 'anchor self is a shapeless cast and rejects space',
     },
-    // slice 4c-1: the persistent lifecycle (combat-architecture:H25) and the combination rules of combat-validation-and-handoff:2.4
+    // slice 4c-1: the persistent lifecycle (combat-architecture:H25) and the combination rules (docs/specs/moves/move-axis-schema.md)
     {
       id: 'self-has-no-end',
       when: { eq: ['delivery.anchor', 'self'] },

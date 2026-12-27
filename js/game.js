@@ -8,10 +8,6 @@
  * Loop states: 'ui' (menus, with the world in the background), 'playing',
  * 'levelup', 'paused', 'over'.
  *
- * Co-op (G.Coop.active): the host runs enemies, items and
- * experience; each one their own Pokemon. Pausing does not stop the game, the
- * level-up cards wait for everyone to pick and a downed teammate is lifted if another
- * stays next to them. See net/coop.js.
  */
 G.Game = (() => {
   let cv,
@@ -96,10 +92,10 @@ G.Game = (() => {
     if (portrait) autoPause();
   }
 
-  /** Auto-pause (solo only: in a group the others continue). */
+  /** Auto-pause. */
   function autoPause() {
     G.Touch.reset();
-    if (state === 'playing' && !G.Coop.active) {
+    if (state === 'playing') {
       state = 'paused';
       showSoloPause();
     }
@@ -119,19 +115,7 @@ G.Game = (() => {
   }
 
   /** Pause/continue (Esc or P key, or the mobile pause button). */
-  let holdBy = []; // group: who is choosing a fusion (everything paused)
-
   function togglePause() {
-    // In a group, pausing does not stop the game (the others keep playing).
-    if (G.Coop.active) {
-      if (state !== 'playing') return;
-      if (G.UI.isOpen('scr-pause')) G.UI.hide('scr-pause');
-      else {
-        G.RunUI.showPause(true);
-        G.Audio.sfx('pause');
-      }
-      return;
-    }
     if (state === 'over') {
       // #92: Esc or the pause key in the Run Review goes back to the end of run screen
       if (G.PauseMenu.ready && G.PauseMenu.isReviewing()) G.PauseMenu.leaveReview();
@@ -157,15 +141,12 @@ G.Game = (() => {
 
   // ---------------- run ----------------
 
-  /** @param coop  { seed, host, members } for a group game */
-  function startRun(coop = null) {
+  function startRun() {
     if (G.PauseMenu.ready) G.PauseMenu.hideNow();
     if (G.EndRun.ready) G.EndRun.hide();
     if (G.EvScreen.ready) G.EvScreen.hide();
     G.Log.clear();
     G.Log.t = 0;
-    holdBy = [];
-    awayBy = null;
     openItem = null; // an item choice or queued items left by the last run never carry over
     laterItems.length = 0;
     bondOfferDue = false;
@@ -192,7 +173,7 @@ G.Game = (() => {
     G.Path.clear();
     G.Hazards.clear();
     G.Silver.reset(); // Move Shop step 2: every run starts from the same balance (0 since #124), nothing carries over
-    G.World.reset(coop ? coop.seed : Math.floor(Math.random() * 1e6));
+    G.World.reset(Math.floor(Math.random() * 1e6));
     G.World.setBiome(0, true);
     biome = 0;
     time = 0;
@@ -226,18 +207,12 @@ G.Game = (() => {
     for (const id of G.Items.cleanLoadout(save)) if (id) equipRun(id);
     caught = [];
 
-    if (coop) {
-      G.Coop.begin(coop, pl, coopApi);
-      G.Social.setPlaying(true);
-    }
     G.Camera.x = pl.x;
     G.Camera.y = pl.y;
     G.Camera.shake = 0;
     // Local sprite sheets: the companion and the first enemies.
     G.Sprites.preload([pl.dex], 8000, pl.shiny);
     G.Audio.music(G.BIOME_MUSIC[0]);
-    // For the ranking: the server records when the game starts (anti-cheat).
-    if (!coop || G.Coop.isHost) G.Ranking.runStarted(coop ? 'g' : 's');
     deathT = 0;
 
     state = 'playing';
@@ -248,7 +223,6 @@ G.Game = (() => {
   /** Ends the run without a fall. keepsEvs: a quit by choice (End Run, signing out) gives no EVs (#103, Jess
    *  2026-11-12); the crash save keeps them, since the player did not choose it. */
   function quitRun(keepsEvs = false) {
-    if (G.Coop.active) G.Coop.leave();
     endRun(false, keepsEvs);
   }
 
@@ -259,7 +233,7 @@ G.Game = (() => {
   function buildFighter(mon, shiny, uid) {
     const save = G.DB.save;
     const f = new G.Player(mon, {}, shiny, G.Copies.profileOf(save, uid, mon.dex));
-    f.copyUid = uid || null; // pokebox step 5: whose copy this is, for the end-of-run EV allocation (pl.uid is co-op's)
+    f.copyUid = uid || null; // pokebox step 5: whose copy this is, for the end-of-run EV allocation
     ((save.pbind && save.pbind[mon.dex]) || []).forEach((id, i) => {
       if (id) f.bind[id] = i;
     });
@@ -378,16 +352,15 @@ G.Game = (() => {
     if (j >= 0) swapTo(j);
   }
 
-  /** All players in the game (you first). */
+  /** The players in the game: only you, as a list. */
   function everyone() {
-    return G.Coop.active ? G.Coop.players() : [pl];
+    return [pl];
   }
 
   /** Experience needed for the next level (locked chests). */
   function levelXp() {
     if (!pl) return 20;
-    const k = (G.Coop.active ? G.Coop.xpFactor() : 1) * (pl.xpMul || 1);
-    return Math.ceil((pl.xpNext - pl.xp + 1) / k);
+    return Math.ceil((pl.xpNext - pl.xp + 1) / (pl.xpMul || 1));
   }
 
   // Full-screen flash (travel to the gym arena).
@@ -400,128 +373,9 @@ G.Game = (() => {
     flashT = dur;
   }
 
-  function teamState() {
-    return {
-      time,
-      level: pl.level,
-      xp: pl.xp,
-      xpNext: pl.xpNext,
-      kills: pl.kills,
-      bosses: pl.bosses,
-      coins: pl.coins,
-    };
-  }
-  function summary() {
-    return { t: time, ki: pl.kills, bo: pl.bosses, co: pl.coins, lv: pl.level };
-  }
-
-  /** What co-op needs from the game. */
-  const coopApi = {
-    team: teamState,
-    summary,
-    // Guest: the host sends the clock and the team's data.
-    syncTeam(t) {
-      if (Math.abs(t.time - time) > 0.4) time = t.time;
-      if (t.level > pl.level) G.Audio.sfx('xp');
-      pl.level = t.level;
-      pl.xp = t.xp;
-      pl.xpNext = t.xpNext;
-      pl.kills = t.kills;
-      pl.bosses = t.bosses;
-      pl.coins = t.coins;
-    },
-    levelStart(level) {
-      // (If you had the item choice open, it returns on finishing: afterLevelUp.)
-      if (state === 'choice' && openItem && G.Coop.active) G.Coop.holdEnd();
-      state = 'levelup';
-      G.UI.hide('scr-pause');
-      G.Audio.sfx('levelup');
-      // the co-op wait line under the cards is deferred to #250
-      G.LevelUpScreen.open(level, G.LevelUp.offer(pl, 3, roster), (card) => {
-        G.Audio.sfx('confirm');
-        card.apply(pl);
-        G.Coop.localPicked();
-      });
-    },
-    waiting() {
-      // who still has to choose: the wait line is deferred to #250
-    },
-    resume() {
-      G.LevelUpScreen.close();
-      if (state === 'levelup') {
-        state = holdBy.length ? 'held' : 'playing';
-        afterLevelUp();
-      }
-    },
-    /** Are you choosing something that stops the game (item or link)? */
-    choosing() {
-      return state === 'choice';
-    },
-    inLevelUp() {
-      return state === 'levelup';
-    },
-    shiny(dex) {
-      G.onShinyCaught({ dex, name: (G.DEX_BY[dex] || {}).name || '' });
-    },
-    over(d) {
-      if (d)
-        Object.assign(pl, {
-          kills: d.ki,
-          bosses: d.bo,
-          coins: d.co,
-          level: Math.max(pl.level, d.lv || 1),
-        });
-      if (d && d.t) time = d.t;
-      if (d && d.why === 'host') G.UI.toast('El anfitrión ha terminado la partida', 3200);
-      endRun(!(d && d.why === 'host'));
-    },
-    lost(msg) {
-      G.UI.toast(msg, 3600);
-      endRun(false);
-    },
-    item(id) {
-      offerItem(id);
-    },
-    mateLeft() {},
-    /** Group: who is choosing a fusion. While anyone is, everything is paused. */
-    hold(names) {
-      holdBy = names || [];
-      const mine = G.UI.isOpen('scr-bond');
-      if (holdBy.length) {
-        if (state === 'playing') state = 'held';
-        if (pl && pl.bonds > 0) offerBond(); // if you also have a link, you choose at the same time
-        const others = holdBy.filter((n) => n !== (G.Social.me && G.Social.me.name) && n !== 'Tú');
-        if (!mine && others.length)
-          G.Spawner.say(
-            'Pausa: ' + others.join(', ') + ' ' + (others.length > 1 ? 'están eligiendo…' : 'está eligiendo…'),
-            999,
-            true
-          );
-        else if (!others.length) G.Spawner.say(awayBy ? awayText() : '', awayBy ? 999 : 0, true); // only you: no old notice
-      } else {
-        if (state === 'held' && !awayBy) state = 'playing';
-        G.Spawner.say(awayBy ? awayText() : '', awayBy ? 999 : 0, true);
-      }
-    },
-    /** Group (guest): the host left the tab or is not responding: everything paused. */
-    away(name) {
-      awayBy = name || null;
-      if (awayBy) {
-        if (state === 'playing') state = 'held';
-        G.Spawner.say(awayText(), 999, true);
-      } else if (!holdBy.length) {
-        if (state === 'held') state = 'playing';
-        G.Spawner.say('', 0, true);
-      }
-    },
-  };
-  let awayBy = null;
-  const awayText = () => 'Pausa: esperando a ' + awayBy + ' (anfitrión)…';
-
   /** A wild shiny goes down: you keep it, as one shiny copy (a repeat too; it no longer pays +300 coins). */
   G.onShinyCaught = (e) => {
     if (!G.DB.save || !pl) return;
-    if (G.Coop.isHost) G.Coop.shinyCaught(e);
     const got = G.DB.obtain(e.dex, true, 'wild');
     G.DB.save.stats.shinies++;
     G.DB.commit(true);
@@ -576,25 +430,20 @@ G.Game = (() => {
   /** dead: the team fell. keepsEvs: the run's EVs go to the end of run (every fall and a crash; never a quit, #103). */
   function endRun(dead = true, keepsEvs = dead) {
     if (state === 'over' || !pl) return;
-    const coop = !!pl.uid; // only group games give it a uid
-    const wasHost = !!pl.coopHost;
-    const team = coop ? G.Coop.members.slice() : [];
     const readyBefore = G.Evolution.readyUids(G.DB.save); // #139 8c part 4: before this run's catches, flags and friendship
-    if (G.Coop.active) G.Coop.end();
-    if (coop) G.Social.setPlaying(false);
     state = 'over';
     // #166: the run trace hears a gym fight the run ended inside, then how the run ended (crash: the crash save keeps EVs)
     if (G.Gym.fightStartedAt != null) G.Gym.fightLost();
     G.SimBus.emit('run:end', { t: time, reason: dead ? 'fall' : keepsEvs ? 'crash' : 'quit' });
     G.LeaderMemory.end(); // Leader AI slice 4: what the leaders remembered of you dies with the run, never saved
     // #136: the run's catches become copies when the run keeps its EVs (a fall, a crash), all lost on a quit; saved by the commit below
-    const settled = G.Catch.settle(keepsEvs && !coop, G.DB.save);
+    const settled = G.Catch.settle(keepsEvs, G.DB.save);
     G.Audio.music(null);
     G.Audio.sfx(dead ? 'gameover' : 'back');
     const save = G.DB.save;
-    // #139 8c: friendship and fatigue change on every solo run end (a fall, a win or a quit); saved by the commit below
-    if (!coop) G.EvoFlags.settle(save, runTeam.evoFlags); // #139 8c part 4: every solo end keeps the run's flags
-    const friendship = coop ? [] : G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
+    // #139 8c: friendship and fatigue change on every run end (a fall, a win or a quit); saved by the commit below
+    G.EvoFlags.settle(save, runTeam.evoFlags); // #139 8c part 4: every end keeps the run's flags
+    const friendship = G.Friendship.settleRun(save, { runSeconds: time, team: friendshipTeam() });
     const mul = pl.coinMul;
     const parts = {
       tiempo: Math.floor(time / 5),
@@ -615,36 +464,15 @@ G.Game = (() => {
     save.stats.runs++;
     save.stats.totalKills += pl.kills;
     save.stats.bestTime = Math.max(save.stats.bestTime, Math.floor(time));
-    if (coop) save.stats.bestGroupTime = Math.max(save.stats.bestGroupTime || 0, Math.floor(time));
     save.stats.bestLevel = Math.max(save.stats.bestLevel, pl.level);
     save.stats.coinsEarned += coins;
-    G.Progress.event('runEnd', { time, level: pl.level, coins: pl.coins, types: pl.mon.types, group: coop });
+    G.Progress.event('runEnd', { time, level: pl.level, coins: pl.coins, types: pl.mon.types });
     G.Progress.checkAch();
-    // If the game was tampered with (see clean()), it does not go to the ranking (silently) or set a Region Best.
-    const ok = clean();
-    regionRecord({ write: ok && !coop }); // #91-2: solo and clean only (DR2, D5), saved with the commit below
-    // To the cloud on finishing the game (at most every 30 min); if the record enters
-    // a top (today, week or month), right away (below, after submitting it to the ranking).
+    // If the game was tampered with (see clean()), it does not set a Region Best.
+    regionRecord({ write: clean() }); // #91-2: clean only (DR2, D5), saved with the commit below
     G.DB.commit('run');
-    if (G.Social.me) G.Social.publishProfile();
-
-    // Ranking: solo everyone their own; in a group the host submits it.
-    const mark = { t: Math.floor(time), lv: pl.level, kills: pl.kills };
-    const sent =
-      ok && !coop
-        ? G.Ranking.submitSolo(Object.assign(mark, { dex: pl.dex, shiny: pl.shiny }))
-        : ok && wasHost
-          ? G.Ranking.submitGroup(Object.assign(mark, { members: team }))
-          : null;
-    if (sent)
-      sent
-        .then((b) => {
-          if (b && b.some((p) => p !== 'a')) G.DB.commit(true);
-        })
-        .catch(() => {});
-
-    // Pokebox step 5: the run's EV banks and the team's copies, for the allocation screen. Co-op allocates nothing (deferred).
-    const evs = coop || !keepsEvs ? null : { bank: evBank.slice(), team: evTeam() };
+    // Pokebox step 5: the run's EV banks and the team's copies, for the allocation screen.
+    const evs = !keepsEvs ? null : { bank: evBank.slice(), team: evTeam() };
     G.RunUI.showOver(
       {
         dead,
@@ -656,7 +484,6 @@ G.Game = (() => {
         record,
         moves: pl.moves,
         roster,
-        coop, // #103: co-op keeps the old results card
         caught,
         evs,
         morale: friendship, // #236: Run Review's Morale panel, each copy's friendship and fatigue before and after
@@ -668,7 +495,7 @@ G.Game = (() => {
       },
       () => {
         pl = null;
-        G.Flow.afterRun();
+        G.Flow.goMenu();
         // #146: catches that did not all fit wait for the keep-or-sell list; otherwise the short notice. The ready
         // toasts go first either way (#139 8c part 4), so the catch notice is the newest and shows (#209).
         if (settled.pending.length) G.KeepSellUI.open(() => readyToasts(readyBefore));
@@ -705,7 +532,7 @@ G.Game = (() => {
    *   - your Pokemon's functions replaced (that is how you make yourself invincible)
    *   - health, attack, speed or cooldown far above what is possible
    *   - the test functions were used (skip the clock...)
-   * If anything trips, that game does not go to the ranking (silently) and nothing more.
+   * If anything trips, that game sets no Region Best and nothing more.
    */
   let runReal = 0,
     tampered = false,
@@ -728,13 +555,6 @@ G.Game = (() => {
 
   function maybeLevelUp() {
     if (pendingLevels <= 0 || state !== 'playing') return;
-    if (G.Coop.active) {
-      // In a group, the cards appear at once for everyone and it waits for them to pick.
-      if (G.Coop.players().every((p) => p.dead)) return;
-      pendingLevels--;
-      G.Coop.levelStart(pl.level);
-      return;
-    }
     // Never open cards with the Pokemon down (dying and picking up XP in the same frame).
     if (pl.dead) return;
     if (cardsDueAt === null) cardsDueAt = time + LEVEL_CARDS_DELAY;
@@ -778,7 +598,7 @@ G.Game = (() => {
    *  bond waits for the bond key or the pause menu's bond well. */
   function offerBond() {
     bondOfferDue = !!pl && pl.bonds > 0;
-    if (!bondOfferDue || pl.dead || (state !== 'playing' && state !== 'held') || G.GymArena.inArena) return;
+    if (!bondOfferDue || pl.dead || state !== 'playing' || G.GymArena.inArena) return;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return; // a shop or a catch holds it back until you leave
     bondOfferDue = false;
     if (!someoneCanBond()) return G.Spawner.say('Bond saved: learn another move to use it', 3, true);
@@ -794,19 +614,17 @@ G.Game = (() => {
     else showBondScreen();
   }
 
-  /** The bond screen over the run, which stops (in a group, for everyone until each one picks: G.Coop.holdStart), or
+  /** The bond screen over the run, which stops, or
    *  over the pause menu, which it returns to. */
   function showBondScreen() {
     if (!G.BondUI.ready) return;
     const overRun = state !== 'paused';
     if (overRun) state = 'choice';
-    if (overRun && G.Coop.active) G.Coop.holdStart();
     G.BondUI.open(roster, {
       onBond: spendBond,
       onClose() {
         screenJustClosed = true;
         if (!overRun) G.PauseMenu.refresh();
-        else if (G.Coop.active) G.Coop.holdEnd();
       },
     });
   }
@@ -829,7 +647,7 @@ G.Game = (() => {
    * goes on; a purchase that makes a held bond usable only shows a toast (#222, js/ui/shop-ui.js).
    */
   function openShop(shop) {
-    if (!pl || pl.dead || state !== 'playing' || G.Coop.active || !G.ShopUI.ready) return false;
+    if (!pl || pl.dead || state !== 'playing' || !G.ShopUI.ready) return false;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return false;
     state = 'choice';
     G.Audio.sfx('confirm');
@@ -841,9 +659,9 @@ G.Game = (() => {
   }
 
   /** #136: touching a won rescue's Stage 1 opens the catch screen (js/ui/catch-ui.js) with the run paused, as a shop does.
-   *  False when it cannot now (another screen is open, co-op): G.Rescue tries again next frame. */
+   *  False when it cannot now (another screen is open): G.Rescue tries again next frame. */
   function openCatch(result) {
-    if (!pl || pl.dead || state !== 'playing' || G.Coop.active || !G.CatchUI.ready) return false;
+    if (!pl || pl.dead || state !== 'playing' || !G.CatchUI.ready) return false;
     if (['scr-bond', 'scr-pause', 'scr-item', 'scr-levelup', 'scr-shop', 'scr-catch'].some(G.UI.isOpen)) return false;
     const session = G.Catch.begin(result);
     if (!session) return false;
@@ -869,22 +687,19 @@ G.Game = (() => {
   };
 
   /*
-   * Co-op: the item choice and the level cards cannot cover each other.
+   * The item choice and the level cards cannot cover each other.
    * If an item arrives with the cards open, it waits for you to pick a card; and if
    * the cards arrive with the item choice open, it shows again on
-   * finishing. (Before, one closed the other, no one could finish choosing and the
-   * game stayed stuck for everyone.)
+   * finishing. (Before, one closed the other, the choice could not be finished and the
+   * game stayed stuck.)
    */
   let openItem = null; // { held, next, take, run, lock } unfinished item choice
   const laterItems = []; // items picked up while the level cards or another item choice were open, offered one at a time
   function afterLevelUp() {
-    if (state !== 'playing' && state !== 'held') return;
+    if (state !== 'playing') return;
     if (openItem && !G.UI.isOpen('scr-item')) {
       const o = openItem;
-      if (o.mine) {
-        state = 'choice';
-        if (G.Coop.active) G.Coop.holdStart();
-      }
+      if (o.mine) state = 'choice';
       G.RunUI.showItemChoice(o.next, o.held, o.take, o.run, o.lock);
       return;
     }
@@ -972,20 +787,17 @@ G.Game = (() => {
         afterLevelUp();
         return;
       }
-      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
-      if (G.Coop.active) G.Coop.holdEnd();
+      if (state === 'choice') state = 'playing';
       afterLevelUp();
     };
     if (!held.length) {
       take(undefined);
       return;
     }
-    // The game stops while you choose; in a group, for everyone (as with the
-    // fusions). Before, in a group it continued and you got hit while choosing.
-    if (state === 'playing' || state === 'held') {
+    // The game stops while you choose.
+    if (state === 'playing') {
       mine = true;
       state = 'choice';
-      if (G.Coop.active) G.Coop.holdStart();
     }
     openItem = {
       held,
@@ -1000,22 +812,13 @@ G.Game = (() => {
     G.RunUI.showItemChoice(id, held, take, run, lock);
   }
 
-  /** @param who  who picked it up (in co-op it can be a teammate) */
-  function onCollect(p, who = pl) {
-    const mine = who === pl;
-    if (G.Coop.active && !G.Coop.isHost) {
-      // Copy of a host's item: the host decides the effect.
-      if (mine) G.Audio.sfx(PICK_SFX[p.kind]);
-      return;
-    }
-    if (G.Coop.active) G.Coop.collected(p, who);
-    if (mine || p.kind === 'bomb') G.Audio.sfx(PICK_SFX[p.kind]);
-    if (mine && (p.kind === 'item' || p.kind === 'ground')) G.RunStats.item(runTeam.runStats); // #91 D4: items picked up
+  function onCollect(p) {
+    G.Audio.sfx(PICK_SFX[p.kind]);
+    if (p.kind === 'item' || p.kind === 'ground') G.RunStats.item(runTeam.runStats); // #91 D4: items picked up
     if (p.kind === 'xp' || p.kind === 'xpBig') {
       const before = pl.level;
-      const coopK = G.Coop.active ? G.Coop.xpFactor() : 1;
-      pendingLevels += pl.gainXp(p.value * coopK);
-      if (G.Log.on) G.Log.xp(p.value, coopK, pl.xpMul, before, pl.level, pl.xp, pl.xpNext);
+      pendingLevels += pl.gainXp(p.value);
+      if (G.Log.on) G.Log.xp(p.value, pl.xpMul, before, pl.level, pl.xp, pl.xpNext);
       // Keep benched teammates' level/maxHp in sync with the shared run level, so a
       // swap-in isn't carrying a stale level-1 maxHp (the active fighter already
       // recomputed inside gainXp). Preserves each teammate's current-hp fraction.
@@ -1025,40 +828,40 @@ G.Game = (() => {
       }
       return;
     }
-    if (mine) G.SimBus.emit('pickup', { pickup: p.kind, value: p.value }); // #166: coins, items, berries... (never XP orbs)
+    G.SimBus.emit('pickup', { pickup: p.kind, value: p.value }); // #166: coins, items, berries... (never XP orbs)
     if (p.kind === 'coin') {
       pl.coins += p.value;
-      G.FX.dmgText(who.x, who.y - who.bodyH - 6, '+' + p.value, '#ffd23f');
+      G.FX.dmgText(pl.x, pl.y - pl.bodyH - 6, '+' + p.value, '#ffd23f');
       return;
     }
     if (p.kind === 'item') {
-      if (mine) offerItem(p.value);
+      offerItem(p.value);
       return;
     }
     if (p.kind === 'ground') {
-      // Ground item: applied to the team at once (the active Pokemon touched it); nothing is stored. Co-op copies are the host's call, as with heal.
-      if (mine) G.Grounds.apply(pl, p.value);
+      // Ground item: applied to the team at once (the active Pokemon touched it); nothing is stored.
+      G.Grounds.apply(pl, p.value);
       return;
     }
     if (p.kind === 'heal') {
-      if (mine) pl.heal(pl.maxHp * 0.3);
-      G.FX.ring(who.x, who.y, 6, 60, '#5fe08a', 0.4, 3);
+      pl.heal(pl.maxHp * 0.3);
+      G.FX.ring(pl.x, pl.y, 6, 60, '#5fe08a', 0.4, 3);
       return;
     }
     if (p.kind === 'magnet') {
       G.Pickups.pullAll();
-      G.FX.ring(who.x, who.y, 10, 420, '#ff9ed8', 0.6, 4);
+      G.FX.ring(pl.x, pl.y, 10, 420, '#ff9ed8', 0.6, 4);
       return;
     }
     if (p.kind === 'bomb') {
-      if (G.U.dist2(who.x, who.y, pl.x, pl.y) < 500 * 500) G.Camera.kick(0.8);
+      G.Camera.kick(0.8);
       const R = G.Camera.outerRadius();
-      G.FX.ring(who.x, who.y, 20, R, '#ff7b3d', 0.5, 6);
+      G.FX.ring(pl.x, pl.y, 20, R, '#ff7b3d', 0.5, 6);
       // A screen clear: every wild enemy in view falls (shield and all); bosses, gym leaders and elites only take the old blast.
       for (const e of G.EnemyMgr.all()) {
-        if (mine ? !G.Camera.sees(e.x, e.y, 0) : G.U.dist2(e.x, e.y, who.x, who.y) > R * R) continue;
+        if (!G.Camera.sees(e.x, e.y, 0)) continue;
         const tough = e.boss || e.gym || e.elite;
-        e.takeFlat(tough ? 60 + pl.level * 14 : e.hp + (e.shield || 0) + 1, '#ff7b3d', e.x - who.x, e.y - who.y, 160);
+        e.takeFlat(tough ? 60 + pl.level * 14 : e.hp + (e.shield || 0) + 1, '#ff7b3d', e.x - pl.x, e.y - pl.y, 160);
       }
       G.Spawner.quiet(BOMB_QUIET);
     }
@@ -1106,12 +909,7 @@ G.Game = (() => {
       // Esc on a menu subscreen returns to the menu. (Upgrades handles its own Esc: it goes back to the Team screen. The
       // Inventory handles its own too: Esc first cancels a swap in progress, #149d. So does the Shop: Esc first closes an
       // open filter list, #149 149f.)
-      if (
-        G.Input.tap('escape') &&
-        !G.UI.isOpen('scr-profile') &&
-        ['scr-friends', 'scr-rank', 'scr-goals'].some(G.UI.isOpen)
-      )
-        G.MenuUI.open();
+      if (G.Input.tap('escape') && G.UI.isOpen('scr-goals')) G.MenuUI.open();
       return;
     }
     if (G.Input.action('pause')) {
@@ -1149,7 +947,7 @@ G.Game = (() => {
   const heldByPauseMenu = () => state === 'paused' && !!pl && G.PauseMenu.ready && G.PauseMenu.isFullyOpen();
   // #209: any stop of the run (the pause menu, the level-up draft, the choice screens) holds the toasts showing, and
   // resuming lets them run on (decision 2026-12-04-209-no-swipe-pause-holds-toasts). Read once a frame, so none of
-  // the state changes is touched; the co-op hold state ('held') is left out (local-first, reached only in a group).
+  // the state changes is touched.
   const RUN_STOPPED_STATES = new Set(['paused', 'levelup', 'choice']);
   let toastsHeld = false;
   function syncToastHold() {
@@ -1163,7 +961,7 @@ G.Game = (() => {
   // that is how a huge game was lost once).
   // If it fails frame after frame (the game no longer advances or renders), the
   // game is considered over at ~3 s and is saved: time, defeated,
-  // records and ranking. Better that than a black screen and losing everything.
+  // records. Better that than a black screen and losing everything.
   let loopErrs = 0,
     errRun = 0;
   function loop(ts) {
@@ -1208,8 +1006,6 @@ G.Game = (() => {
       G.FX.update(dt * 0.25);
       pl.anim.update(dt * 0.25);
     }
-    // The network is always serviced (even with the level cards open).
-    if (G.Coop.active && pl && state !== 'ui' && state !== 'over') G.Coop.tick(dt);
 
     if (held) {
       if (frozenRedraw) render();
@@ -1223,15 +1019,14 @@ G.Game = (() => {
     G.Input.endFrame();
     if (screenJustClosed) {
       screenJustClosed = false;
-      if (state === 'choice') state = holdBy.length ? 'held' : 'playing';
+      if (state === 'choice') state = 'playing';
     }
   }
 
   function update(dt) {
-    const coop = G.Coop.active;
     if (flashT > 0) flashT -= dt;
     // After going down, let the Faint animation play before the summary.
-    if (pl.dead && !coop) {
+    if (pl.dead) {
       // Team: if another member is still up, bench the fainted one and swap in the
       // living member with the LOWEST slot number (slot 1 first, then 2, and so on).
       const alive = roster.filter((f) => !f.dead && f !== pl);
@@ -1289,25 +1084,18 @@ G.Game = (() => {
       G.FX.ring(pl.x, pl.y, 10, G.Camera.outerRadius(), '#ffffff', 0.7, 6);
     }
 
-    pl.frozen = coop && (G.UI.isOpen('scr-pause') || G.UI.isOpen('scr-item'));
     pl.update(dt);
     // Benched teammates (slice E2b): statuses, DoT and stage drops keep ticking, so a poisoned or burning one can faint on the bench.
     runTeam.benchTick(dt, (f) => {
       G.UI.toast(f.mon.name + ' fainted on the bench!', 3200, 'bad');
       G.Audio.sfx('faint');
     });
-    if (coop) {
-      for (const p of G.Coop.puppets()) p.netUpdate(dt);
-      if (pl.dead) reviveTick(dt);
-    }
     G.Camera.follow(pl.x, pl.y, dt);
     G.World.update(dt, G.Camera);
 
     const all = everyone();
-    if (!coop || G.Coop.isHost) {
-      G.Path.update(dt, all);
-      G.Spawner.update(dt, all, time);
-    } else G.Spawner.tickBanner(dt);
+    G.Path.update(dt, all);
+    G.Spawner.update(dt, all, time);
     G.EnemyMgr.update(dt, all);
     G.EnemyMgr.rebuildGrid();
     pl.tickSlotLock(dt); // the slot hold, after the body and before your sim pass (a leader's runs at the same point of its frame, #43)
@@ -1319,43 +1107,19 @@ G.Game = (() => {
     G.Interact.update(dt, pl);
     G.GymArena.update(dt, pl, time);
     G.Shops.update(dt, pl, time); // Move Shop step 3: the buildings on the map
-    if (!coop || G.Coop.isHost) G.Gym.update(dt, pl, time);
+    G.Gym.update(dt, pl, time);
     G.Events.update(dt, all, time);
     G.Rescue.update(dt, pl, time); // #135: the per-minute rescue roll, and the rescue's clocks
     G.Weather.update(dt, time, pl);
-    if (!coop) {
-      G.EvoFlags.step(runTeam.evoFlags, evoFlagFrame(), dt); // #139 8c part 4
-      announceNewEvoFlags(runTeam.evoFlags);
-    }
+    G.EvoFlags.step(runTeam.evoFlags, evoFlagFrame(), dt); // #139 8c part 4
+    announceNewEvoFlags(runTeam.evoFlags);
     G.FX.update(dt);
 
     G.Audio.music(
       G.GymArena.inArena ? 'gym' : G.EnemyMgr.bossAlive() ? 'boss' : G.BIOME_MUSIC[biome % G.BIOME_MUSIC.length]
     );
-    if (!coop || G.Coop.isHost) maybeLevelUp();
+    maybeLevelUp();
     if (bondOfferDue) offerBond();
-    if (G.Coop.isHost) checkAllDown(dt);
-  }
-
-  /** Down in a group: a teammate next to you lifts you back up. */
-  function reviveTick(dt) {
-    const helper = G.Coop.puppets().some((p) => !p.dead && G.U.dist2(p.x, p.y, pl.x, pl.y) < 56 * 56);
-    pl.reviveT = helper ? (pl.reviveT || 0) + dt : Math.max(0, (pl.reviveT || 0) - dt * 0.5);
-    if (pl.reviveT >= G.Player.REVIVE_TIME) pl.revive(0.5);
-  }
-
-  /** Host: if you all go down, it ends (after seeing the last one fall). */
-  function checkAllDown(dt) {
-    if (G.GymArena.inArena || !G.Coop.players().every((p) => p.dead)) {
-      deathT = 0;
-      return;
-    }
-    deathT += dt;
-    if (deathT > 1.6) {
-      deathT = 0;
-      G.Coop.over(summary());
-      endRun(true);
-    }
   }
 
   // ---------------- drawing ----------------
@@ -1394,7 +1158,7 @@ G.Game = (() => {
     ctx.save();
     ctx.scale(G.Camera.scale, G.Camera.scale);
     G.Camera.apply(ctx);
-    drawScene(G.Camera, G.Coop.active ? [pl, ...G.Coop.puppets()] : [pl]);
+    drawScene(G.Camera, [pl]);
     G.Projectiles.draw(ctx);
     G.MoveRender.drawAir(ctx);
     G.FX.draw(ctx);
@@ -1692,16 +1456,12 @@ G.Flow = {
     G.GachaUI.init();
     G.InventoryUI.init();
     G.KeepSellUI.init();
-    G.SocialUI.init();
-    G.RankingUI.init();
-    G.ModUI.init();
     G.GoalsUI.init();
-    G.ProfileUI.init();
     G.SettingsUI.init();
     G.Updater.init();
     G.Audio.music('village'); // plays after the first click (the browser requires it)
     G.Game.init();
-    // The database (cloud or local) restores the previous session.
+    // The database restores the previous session.
     G.DB.ready().then((restored) => {
       document.getElementById('boot').classList.add('hidden');
       // In another task: creating the sound to check it costs ~60 ms and must not block loading.
@@ -1767,24 +1527,8 @@ G.Flow = {
     if (G.Game.state !== 'ui') G.Game.toUI();
     G.Audio.music('village');
     G.MenuUI.open();
-    G.LoginUI.offerRecovery();
-  },
-  /** On closing the summary: to the room if you are still in one, otherwise to the menu. */
-  afterRun() {
-    if (G.Social.room) {
-      if (G.Game.state !== 'ui') G.Game.toUI();
-      G.Audio.music('village');
-      if (G.Social.room.isHost) G.Social.setOpen(true);
-      G.LobbyUI.open();
-    } else this.goMenu();
   },
   play() {
     G.Game.startRun();
-  },
-  /** Starts the group game (the host sends it to everyone). */
-  startCoop(cfg) {
-    if (G.Game.state !== 'ui' || !G.Social.room) return;
-    G.LobbyUI.close();
-    G.Game.startRun(cfg);
   },
 };

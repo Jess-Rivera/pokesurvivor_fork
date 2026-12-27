@@ -1,10 +1,10 @@
 // Move schema slice 5b (team-wide cards from fields), offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/team-cards-harness.js .
 // Under test: js/systems/team-cards.js (the team store, the card field map, the lazy from-scratch fold) and the reader that must use the
-// folded def (js/systems/move-sim.js). Plan: docs/AI Outputs/Old txt files/Slice 5-7a/Slice 5b - Build Plan.txt sections 3 and 6;
-// rules combat-architecture D4, I2, section C step 3 (Jess 2026-10-31: lazy, one copy per move id). Expected numbers are hand-derived
+// folded def (js/systems/move-sim.js). Rules:
+// combat-architecture D4, I2, section C step 3 (Jess 2026-10-31: lazy, one copy per move id). Expected numbers are hand-derived
 // from the plan's step table and the move data, never read from the code under test. Parts A and B: sections 1 to 4 (store, fold,
-// readers). Parts C to F (Slice 5b - Parts C to G Plan.txt section 3): sections 5 to 8 (Gate and Duration cards, HP Regen and Vitamins,
+// readers). Parts C to F (slice 5b): sections 5 to 8 (Gate and Duration cards, HP Regen and Vitamins,
 // the level-up offer, the team sheet summary).
 // #213: the source greps (move-sim, move-render, player.js, sheet.js, pause-pokemon.js), the debug set (section 9), the retired-path
 // checks and the UI text pins are cut; a clean run prints only the final line.
@@ -177,8 +177,8 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
   // The Kanto imports, frozen when G.Moves.HELD went away (2026-11-04): this check covers the pre-Kanto moves; batch 1 is checked at its batch review.
   const KANTO1 = new Set('slash screech lovely-kiss recover supersonic glare swift double-slap mega-kick spike-cannon take-down growl leer mega-punch wrap bind double-edge fury-attack mean-look scary-face sing stomp strength tail-whip superpower brick-break cross-chop focus-blast close-combat submission double-kick bulk-up drain-punch dynamic-punch sky-uppercut hypnosis calm-mind barrier amnesia meditate thunder-punch thunder thunder-wave wild-charge charge-beam shock-wave thunder-fang volt-tackle zap-cannon mega-drain sleep-powder stun-spore power-whip energy-ball spore leaf-blade synthesis earthquake earth-power bone-club drill-run sand-tomb sludge-bomb poison-jab acid poison-fang sludge-wave acid-armor cross-poison gunk-shot poison-powder surf waterfall water-pulse scald aqua-tail clamp fire-blast flare-blitz fire-punch overheat blaze-kick fire-fang crunch nasty-plot dragon-pulse draco-meteor dragon-breath dragon-claw twister blizzard ice-punch aurora-beam frost-breath ice-fang stone-edge ancient-power rock-tomb leech-life megahorn signal-beam air-slash air-cutter confuse-ray shadow-punch shadow-claw moonblast play-rough moonlight iron-tail fly defense-curl roar fissure future-sight'.split(' '));
   // the moves of an import batch (#141 on) are checked at their batch review too (tools/move-review.html)
-  const BATCHED = new Set(fs.readdirSync('docs/move_rework_holding/import-batches').filter(f => f.endsWith('.json'))
-    .flatMap(f => Object.keys(JSON.parse(fs.readFileSync('docs/move_rework_holding/import-batches/' + f, 'utf8')).moves)));
+  const BATCHED = new Set(fs.readdirSync('tools/move-data/import-batches').filter(f => f.endsWith('.json'))
+    .flatMap(f => Object.keys(JSON.parse(fs.readFileSync('tools/move-data/import-batches/' + f, 'utf8')).moves)));
   const list = c => Object.keys(REAL).filter(id => !KANTO1.has(id) && !BATCHED.has(id) && can(c, id)).sort().join(' ');
   // #213: each list is a floor, not the whole set: every move named here still takes the card, and a move added later never turns it red
   const want = { count: 'aura-sphere bonemerang bubble-beam discharge ember fairy-wind fire-spin gust leaf-storm mud-shot poison-sting razor-leaf rock-throw shadow-ball string-shot water-gun',
@@ -308,8 +308,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
 
 // ===== 7. the level-up offer (part E) =====
 ['js/data/moves.js', 'js/systems/levelup.js', 'js/ui/move-info.js'].forEach(p => { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } });
-{ const L = G.LevelUp, ROUTE = G.MoveRoute, COOP = G.Coop;
-  G.Coop = { active: false };
+{ const L = G.LevelUp, ROUTE = G.MoveRoute;
   G.MoveRoute = { routed: id => !!REAL[id] };
   const mkT = (ids, o = {}) => { const p = mkP([ids], Object.assign({ maxMoves: 4 }, o)); p.moves = ids.map(id => G.Moves.instance(id)); return p; };
   const flat = (p, roster) => Object.values(L.teamFamilies(p, roster || [p])).flat();
@@ -351,7 +350,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     ok(!TC.selfOnly({ payload: [{ t: 'stat', stat: 'spd', stages: -1, side: 'foe', scope: 'individual' }] }) && !TC.selfOnly({ payload: [] }), 'a lone foe stat drop is not a buff; a move with no effect is not one either'); }
   { const o1 = L.offer(mkT(['ember', 'swords-dance'], { teamCards: TC.store() }), 3);
     ok(o1.length === 3 && o1.every(c => c.type === 'team' || c.type === 'vitamins'), 'offer(): three team or Vitamins cards'); }
-  G.MoveRoute = ROUTE; G.Coop = COOP; }
+  G.MoveRoute = ROUTE; }
 
 // ===== 8. the team sheet summary (part F) =====
 // #213: the labels, totals and hint strings are UI text and are not pinned; the rows, their stacks, the cap and the order are.
@@ -365,7 +364,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
 // ===== 9. cut (#213): the debug set was a G.Debug check =====
 
 // ===== 10. #83 (Jess 2026-11-12): what the cards changed on a move, and the pause menu's Cards Taken rows =====
-// Expected values are hand-derived from the step table (docs/UPGRADE-CARDS.md) and the synthetic moves below.
+// Expected values are hand-derived from the step table (docs/specs/moves/upgrade-cards.md) and the synthetic moves below.
 { const own = picks => ({ teamCards: storeWith(picks) });
   const texts = (picks, id) => TC.changes(own(picks), id).map(c => c.text);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);

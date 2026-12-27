@@ -1,8 +1,8 @@
 /* ============ team.js: a team of fighters (G.Team, entity model slice 2) ============
  *
  * Who is on the field, the 5 s team swap lock, the swap and faint rules, bench ticking, and the stores every member shares
- * (team stages, team cards, run items, dodge charges, the berry bag, the unspent links, the Temporary Pocket). Plan: docs/proposals/host-model-plan.md
- * slice 2. Pure rules: no sound, camera, text or input here. game.js shows the effects and passes in the run-progress carry, so a
+ * (team stages, team cards, run items, dodge charges, the berry bag, the unspent links, the Temporary Pocket).
+ * Pure rules: no sound, camera, text or input here. game.js shows the effects and passes in the run-progress carry, so a
  * GymLeader can own a Team later (slice 7) with its own carry.
  *
  * Not here: the "slot hold" (Player.swapT, the hold before switching MOVE slots) belongs to each fighter (slice 3).

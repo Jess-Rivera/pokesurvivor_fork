@@ -2,13 +2,13 @@
 // Usage: node tools/move-review-server.js [--port 8790]     then open the printed address
 //        node tools/move-review-server.js --state <batch>   (internal) print one batch's review state as JSON
 // It serves the repo folder (like the python server the smokes use) on 127.0.0.1 only, plus a small API:
-//   GET  /api/batches                   the import batches (docs/move_rework_holding/import-batches/)
+//   GET  /api/batches                   the import batches (tools/move-data/import-batches/)
 //   GET  /api/state?batch=<name>        per move: facts, MOVE-INTENT entry, batch plan, built entry, resolved def, scenarios
 //   POST /api/save    {batch, id, edit} the page's edits into the batch file, then the import, the export and the validator
 //   POST /api/status  {batch, id, status}  proposed, needs-ruling or signed-off (signed-off also writes batchReviewed)
 //   POST /api/build   {batch, id, pattern, options}  the move built with that pattern, in memory only (writes nothing)
-// Writes reach only the batch file and what tools/move_import.js and tools/export_moves.js write (and the learnsets, through
-// tools/export_learnsets.js, when a whole batch is signed off or one of its moves goes back). A save that leaves the
+// Writes reach only the batch file and what tools/move-import.js and tools/export-moves.js write (and the learnsets, through
+// tools/export-learnsets.js, when a whole batch is signed off or one of its moves goes back). A save that leaves the
 // move invalid is undone (every written file goes back to what it was) and the problems are returned.
 // Its own port keeps its own localStorage, so the arena's guest save never touches the save you play on.
 const http = require('http'),
@@ -16,12 +16,12 @@ const http = require('http'),
   path = require('path'),
   cp = require('child_process');
 const root = path.resolve(__dirname, '..');
-const importer = require('./move_import.js');
+const importer = require('./move-import.js');
 const { PATTERNS, PATTERN_OPTIONS, COMMON_OPTIONS } = require('./move-import-patterns.js');
 const DEFAULT_PORT = 8790;
-const SCENARIOS = path.join(root, 'docs/move_rework_holding/move-intent-scenarios.json');
-const INTENT = path.join(root, 'docs/MOVE-INTENT.md');
-const SOURCE = path.join(root, 'docs/move_rework_holding/move-conversions-described.json');
+const SCENARIOS = path.join(root, 'tools/move-data/move-intent-scenarios.json');
+const INTENT = path.join(root, 'docs/specs/moves/move-intent.md');
+const SOURCE = path.join(root, 'tools/move-data/move-conversions-described.json');
 const GENERATED = path.join(root, 'js/data/moves-generated.js');
 const OVERRIDES = path.join(root, 'js/data/move-overrides.js');
 // The top-level entry fields a `json` edit may replace (the shape, delivery and payload axes, and the two numbers).
@@ -55,7 +55,7 @@ const runNode = (args) => cp.spawnSync(process.execPath, args, { cwd: root, enco
 const batchFile = (name) => importer.listBatches().find((file) => file === name || file === name + '.json');
 
 // ---------- the review state (run in a fresh child process, so every require reads the files as they are now) ----------
-/** MOVE-INTENT.md entries by move id (the text under each `### id` heading, up to the next heading). */
+/** docs/specs/moves/move-intent.md entries by move id (the text under each `### id` heading, up to the next heading). */
 function intentEntries() {
   const entries = {};
   for (const part of fs.readFileSync(INTENT, 'utf8').split(/^### /m).slice(1)) {
@@ -157,7 +157,7 @@ const NO_EFFECTS =
 
 /** Problems the resolved-move validator reports for one move ([] when it is valid), an empty payload in plain words. */
 function validatorProblems(id) {
-  const out = runNode([path.join(__dirname, 'validate_moves.js'), '--resolved']).stdout || '';
+  const out = runNode([path.join(__dirname, 'validate-moves.js'), '--resolved']).stdout || '';
   return out
     .split('\n')
     .filter((line) => line.startsWith('INVALID ' + id + ' '))
@@ -182,7 +182,7 @@ function save({ batch: name, id, edit }) {
   const shapeChanged = Object.keys(edit).some((key) => !['note', 'status'].includes(key));
   if (shapeChanged && plan.status === 'signed-off') plan.status = 'proposed'; // a changed move needs a fresh sign-off
   importer.writeBatch(file, batch);
-  const steps = [[path.join(__dirname, 'move_import.js'), file, '--apply'], [path.join(__dirname, 'export_moves.js')]];
+  const steps = [[path.join(__dirname, 'move-import.js'), file, '--apply'], [path.join(__dirname, 'export-moves.js')]];
   for (const args of steps) {
     const run = runNode(args);
     if (run.status !== 0) {
@@ -235,7 +235,7 @@ function setStatus({ batch: name, id, status }) {
   importer.writeBatch(file, batch);
   setReviewed(id, status === 'signed-off');
   if (poolsChanged) {
-    const bake = runNode([path.join(__dirname, 'export_learnsets.js')]);
+    const bake = runNode([path.join(__dirname, 'export-learnsets.js')]);
     if (bake.status !== 0) return { status: 500, body: { problems: [(bake.stderr || 'learnset bake failed').trim()] } };
   }
   return { status: 200, body: { status, inPools } };

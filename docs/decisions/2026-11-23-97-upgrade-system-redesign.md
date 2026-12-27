@@ -3,7 +3,7 @@ title: "#97 upgrade redesign: per-copy upgrades in the Upgrade tab, account-wide
 date: 2026-11-23
 issues: [97, 95, 150]
 area: engine
-canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97 build lands, then the js/data/upgrades.js header and docs/COMBAT-RULES.md."
+canonical: "docs/issue-files/issue-97/97-upgrade-system-design.md until the #97 build lands, then the js/data/upgrades.js header and docs/specs/moves/combat-rules.md."
 ---
 # 2026-11-23, #97 upgrade redesign (Jess, grilling rounds 1 to 4)
 
@@ -15,4 +15,4 @@ canonical: "docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97
 - Cut: Vitality, Strength, Carapace, Stride, Wisdom. Mints, Ability Capsules and Bottle Caps are shop items.
 - #95: the stat hex's starting band is everything the copy owns before the run. Sidegrades: child issue (97b).
 
-Canonical: docs/AI Outputs/Issue-97/97 - Upgrade System Design.md until the #97 build lands, then the js/data/upgrades.js header and docs/COMBAT-RULES.md.
+Canonical: docs/issue-files/issue-97/97-upgrade-system-design.md until the #97 build lands, then the js/data/upgrades.js header and docs/specs/moves/combat-rules.md.

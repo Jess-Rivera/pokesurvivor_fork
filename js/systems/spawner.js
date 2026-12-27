@@ -6,9 +6,7 @@
  * Each enemy has a 1/4096 chance of being shiny (like in the classic games).
  * A run kills 1,500-4,000, so one shows up every 1-3 games.
  *
- * Co-op (host only): they appear around a random live player,
- * out of sight of EVERYONE, and there are more and stronger ones depending on how many
- * are playing (see G.Coop.scaleRate / scaleHp).
+ * They appear around you, out of sight.
  */
 G.Spawner = (() => {
   // Cap of enemies at once (was 420: with that many it slowed down). When
@@ -89,7 +87,7 @@ G.Spawner = (() => {
 
   // HP is no longer scaled here: wild-enemy HP comes from the mainline formula
   // (G.Enemies.enemyHp) inside the Enemy constructor. This passes sc through unchanged
-  // (the co-op/density k no longer multiplies HP; it stays dormant with deferred MP).
+  // (the density k no longer multiplies HP).
   function scaled(sc, k) {
     return sc;
   }
@@ -173,7 +171,7 @@ G.Spawner = (() => {
     return e;
   }
 
-  /** @param who  the player or the list of players (co-op) */
+  /** @param who  the player or the list of players */
   function update(dt, who, t) {
     players = Array.isArray(who) ? who : [who];
     runT = t;
@@ -200,7 +198,7 @@ G.Spawner = (() => {
 
     // --- goteo normal ---
     if (G.EnemyMgr.count < capNow) {
-      acc += rate(t) * G.Coop.scaleRate(players.length) * G.Elites.rateMul() * debugMul * dt;
+      acc += rate(t) * G.Elites.rateMul() * debugMul * dt;
       let n = Math.floor(acc);
       acc -= n;
       while (n-- > 0 && G.EnemyMgr.count < capNow) spawnOne(anchor(), t);
@@ -212,10 +210,7 @@ G.Spawner = (() => {
       surgeT = G.U.rand(38, 56);
       const base = Math.random() * 6.2832;
       const target = anchor();
-      const n = Math.min(
-        capNow - G.EnemyMgr.count,
-        Math.round((14 + Math.floor(t / 22)) * G.Coop.scaleRate(players.length) * 0.4)
-      );
+      const n = Math.min(capNow - G.EnemyMgr.count, Math.round((14 + Math.floor(t / 22)) * 0.4));
       for (let i = 0; i < n; i++) spawnOne(target, t, base + G.U.rand(-0.55, 0.55));
       say('Pokémon swarm!', 2.2); // English in code, no lang-en entry (Jess, 2026-11-11)
       G.Audio.sfx('surge');
@@ -257,20 +252,13 @@ G.Spawner = (() => {
   }
 
   /** Big on-screen notice (also used by the biome and the shinies). */
-  /** @param local  only on this computer (not sent to teammates) */
-  function say(text, secs = 2.6, local = false) {
+  function say(text, secs = 2.6) {
     announce = text;
     announceT = secs;
-    if (G.Coop.isHost && !local) G.Coop.say(text, secs);
   }
 
   function banner() {
     return announceT > 0 ? { text: announce, t: announceT } : null;
-  }
-
-  /** Guest in co-op: only runs the notice clock. */
-  function tickBanner(dt) {
-    if (announceT > 0) announceT -= dt;
   }
 
   /** XP multiplier for wild kills: 1, or XP_BOOST until the first boss slot when ?dev switched the boost on. */
@@ -284,7 +272,6 @@ G.Spawner = (() => {
     placeElite,
     burst,
     quiet,
-    tickBanner,
     banner,
     say,
     rate,

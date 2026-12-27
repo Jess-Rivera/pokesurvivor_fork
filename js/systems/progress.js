@@ -1,7 +1,7 @@
 /* ============ progress.js — missions, achievements and account stats ============
  * The game reports what happens with G.Progress.event(type, data):
  *
- *   kill      { types, boss }  (also in the co-op copies)
+ *   kill      { types, boss }
  *   chest     a locked chest opened
  *   item      { id }        a held item found
  *   runEnd    { time, level, coins, types, group }
@@ -54,10 +54,43 @@ G.Progress = (() => {
     return out;
   }
 
+  // The missions turn over at midnight in Madrid for everyone. Never change the zone or the id text: a save keeps its
+  // missions only while the stored ids match, so a change would reset every player's missions.
+  const MISSION_TIME_ZONE = 'Europe/Madrid';
+
+  function madridDate(date) {
+    const p = {};
+    for (const x of new Intl.DateTimeFormat('en-CA', {
+      timeZone: MISSION_TIME_ZONE,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(date))
+      p[x.type] = x.value;
+    return { y: +p.year, m: +p.month, d: +p.day };
+  }
+
+  /** ISO week (Monday to Sunday) of a y-m-d date. */
+  function isoWeek(y, m, d) {
+    const t = new Date(Date.UTC(y, m - 1, d));
+    const day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return { year: t.getUTCFullYear(), week: Math.ceil(((t - y0) / 86400000 + 1) / 7) };
+  }
+
+  /** The mission day (d) and ISO week (w) a moment falls in, as the ids saves store. */
+  function periodIds(date = new Date()) {
+    const { y, m, d } = madridDate(date),
+      week = isoWeek(y, m, d),
+      twoDigits = (number) => String(number).padStart(2, '0');
+    return { d: 'd' + y + twoDigits(m) + twoDigits(d), w: 'w' + week.year + '-' + twoDigits(week.week) };
+  }
+
   /** Creates the daily / weekly missions if they have changed. */
   function ensure(s) {
     if (!s) return;
-    const ids = G.Ranking.periodIds();
+    const ids = periodIds();
     const key = String(s.created || 0);
     s.missions = s.missions || {};
     const M = s.missions;
@@ -250,5 +283,5 @@ G.Progress = (() => {
     }, 2800);
   }
 
-  return { ensure, event, kill, claim, reroll, checkAch, titles, pending, text, done, rewardText, grant };
+  return { ensure, periodIds, event, kill, claim, reroll, checkAch, titles, pending, text, done, rewardText, grant };
 })();

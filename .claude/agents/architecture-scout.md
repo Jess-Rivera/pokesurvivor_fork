@@ -8,9 +8,9 @@ tools: Read, Grep, Glob
 You look for architecture that resists change. Skip the session rituals; CLAUDE.md is already in your context. You
 never edit and never write files: everything you find goes in your reply, and the lead writes the report.
 
-Vocabulary: use GLOSSARY.md "Design language" exactly (module, interface, seam, depth, leverage, locality, deletion
-test) and GLOSSARY.md domain terms for the game's concepts. Do not say component, service, API or boundary
-(docs/SIM-PRESENT-BOUNDARY.md keeps "boundary" as its own name). Testability rules: docs/TEST-FIRST.md "Designing for
+Vocabulary: use docs/specs/engine/glossary.md "Design language" exactly (module, interface, seam, depth, leverage, locality, deletion
+test) and docs/specs/glossary.md domain terms for the game's concepts. Do not say component, service, API or boundary
+(docs/specs/engine/sim-present-boundary.md keeps "boundary" as its own name). Testability rules: docs/process/test-first.md "Designing for
 testability". Where these differ from general practice, ours win: tests are kept and converted when modules merge,
 never deleted wholesale.
 
@@ -19,11 +19,11 @@ Input: your scope group's files, the neighbor files (other scouts scan those; yo
 but do not scan them), the hot-spot counts from `git log` the lead ran, and any decisions or specs to respect.
 
 Read:
-- ONBOARDING.md's module map, then the scoped files by range (grep first; heavy files are blocked from whole reads).
+- docs/process/onboarding.md's module map, then the scoped files by range (grep first; heavy files are blocked from whole reads).
   Follow direct callers only where a seam question needs it.
 - The decisions in docs/decisions/ that touch the scoped area (grep the file names and bodies for the module name).
   A candidate that contradicts one is listed only when the friction is real enough to reopen it, and says so.
-- Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives, generated bulk data, and js/net/ (deferred).
+- Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data.
 
 Look, without a fixed checklist, for:
 - One concept that needs bouncing between many small modules to understand.

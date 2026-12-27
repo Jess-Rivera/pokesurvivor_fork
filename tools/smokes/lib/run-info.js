@@ -1,5 +1,5 @@
 // tools/smokes/lib/run-info.js: steps the pause menu's Run Info tests share (#213, from #91-2, map 91c; spec
-// docs/PAUSE-MENU.md). The panel reads the run when the menu opens, so each seed is followed by a reopen.
+// docs/specs/ui/pause-menu.md). The panel reads the run when the menu opens, so each seed is followed by a reopen.
 'use strict';
 const { MENU, openMenuRun, reopenPauseMenu } = require('./pause-menu.js');
 const { waitFrames } = require('./setup.js');

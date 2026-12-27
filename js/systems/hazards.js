@@ -5,35 +5,15 @@
  *   zone  circle (Ground/Fire/Poison zones, explosions, jump landings)
  *   beam  straight beam from the enemy (Electric, Psychic, Dragon, Ice)
  *
- * Each computer draws the hazards and checks only ITS Pokemon. In
- * co-op the host creates them and sends them with 'hz'.
+ * They check only the Pokemon on the field.
  */
 G.Hazards = (() => {
   let list = [];
 
   /** h: { kind, x, y, r | angle, len, w, delay, dmg, type, color } */
-  function add(h, fromNet = false) {
+  function add(h) {
     const o = Object.assign({ t: 0, hit: false, end: 0.3 }, h);
     list.push(o);
-    if (!fromNet && G.Coop.isHost && !o.warn) {
-      // a warn-only hazard (charger line) stays local
-      G.Coop.broadcast([
-        'hz',
-        {
-          kind: o.kind,
-          x: Math.round(o.x),
-          y: Math.round(o.y),
-          r: o.r,
-          angle: o.angle,
-          len: o.len,
-          w: o.w,
-          delay: o.delay,
-          dmg: Math.round(o.dmg),
-          type: o.type,
-          color: o.color,
-        },
-      ]);
-    }
     return o;
   }
 

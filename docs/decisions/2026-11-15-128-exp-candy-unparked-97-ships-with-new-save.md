@@ -3,7 +3,7 @@ title: "#128: Exp Candy drops unparked; the #97 upgrade redesign ships with the 
 date: 2026-11-15
 issues: [97, 128]
 area: engine
-canonical: "docs/AI Outputs/Issue-128/128 - Acquisition Slices Draft.md (until the slices land), then the acquisition spec."
+canonical: "docs/issue-files/issue-128/128-acquisition-slices-draft.md (until the slices land), then the acquisition spec."
 ---
 # 2026-11-15, #128: Exp Candy drops unparked; the #97 upgrade redesign ships with the new save (Jess)
 
@@ -12,4 +12,4 @@ canonical: "docs/AI Outputs/Issue-128/128 - Acquisition Slices Draft.md (until t
 - The #97 upgrade redesign and the acquisition rework's new save (2026-11-12-acquisition-no-gacha-catch-candy-legendaries,
   "New save") ship together, so the redesigned upgrade levels need no save migration.
 
-Canonical: docs/AI Outputs/Issue-128/128 - Acquisition Slices Draft.md (until the slices land), then the acquisition spec.
+Canonical: docs/issue-files/issue-128/128-acquisition-slices-draft.md (until the slices land), then the acquisition spec.

@@ -3,7 +3,7 @@ title: "#139 grilling: the out-of-run level, candy sources, starting moves, the 
 date: 2026-11-21
 issues: [139]
 area: engine
-canonical: "docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md, then spec section 6 once built."
+canonical: "docs/issue-files/issue-139/139-candy-and-evolution-slice-opening.md, then spec section 6 once built."
 ---
 # 2026-11-21: #139 grilling: the out-of-run level, candy sources, starting moves, the friendship model (Jess)
 
@@ -27,4 +27,4 @@ canonical: "docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md
 - [Approved] Fatigue 0 to 100%: builds on runs, recovers only in runs sat out, Shop items cut it with diminishing
   returns, never to 0. Numbers: 2026-11-29-139-8c-friendship-fatigue-model.
 
-Canonical: docs/AI Outputs/Issue-139/139 - Candy and Evolution Slice Opening.md, then spec section 6 once built.
+Canonical: docs/issue-files/issue-139/139-candy-and-evolution-slice-opening.md, then spec section 6 once built.

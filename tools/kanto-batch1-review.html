@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kanto Batch 1 Review</title>
-    <!-- Dev tool, never shipped. Data: tools/kanto-batch1-data.js (node tools/kanto_batch1.js). Your overrides are kept in this
-         browser and leave it only through Export, which saves kanto-batch1-overrides.json for docs/move_rework_holding/. -->
+    <!-- Dev tool, never shipped. Data: tools/kanto-batch1-data.js (node tools/kanto-batch1.js). Your overrides are kept in this
+         browser and leave it only through Export, which saves kanto-batch1-overrides.json for tools/move-data/. -->
     <style>
       :root {
         --bg: #14161a;
@@ -239,7 +239,7 @@
         Left: the mainline facts. Middle: my proposal. Right: your override. Pick a different pattern, or write what you
         want in plain words in Shape, Delivery or Payload (for example "ring, 300 px" or "burn 30% instead"). Cooldown
         is in seconds. Overrides save in this browser as you type. When done, Export saves
-        <b>kanto-batch1-overrides.json</b>: put it in <b>docs/move_rework_holding/</b> and tell me.
+        <b>kanto-batch1-overrides.json</b>: put it in <b>tools/move-data/</b> and tell me.
       </p>
       <div id="list"></div>
     </main>
@@ -367,7 +367,7 @@
         });
         ['q', 'fType', 'fPat', 'fShow'].forEach((id) => document.getElementById(id).addEventListener('input', render));
 
-        // export shape read by tools/kanto_batch1.js: { moves: { id: { pattern, shape, delivery, payload, cd, note } } }
+        // export shape read by tools/kanto-batch1.js: { moves: { id: { pattern, shape, delivery, payload, cd, note } } }
         const out = () => {
           const moves = {};
           for (const r of DATA.rows) if (edited(r.id)) moves[r.id] = ovr[r.id];

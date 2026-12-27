@@ -1,4 +1,4 @@
-// The enemy name bar in a gym (#64, #218, HUD-STYLE): Brock at loop 2 fields 2 Pokemon. The bar reads "Brock's <name>"
+// The enemy name bar in a gym (#64, #218): Brock at loop 2 fields 2 Pokemon. The bar reads "Brock's <name>"
 // and "Lv. <level>", starts at y 43, is 696 px wide and centred, as tall as bar.life's rows at 3 px, with its HP drawn
 // as pixels (no italic label); one 48 px circle per member, 54 px apart, the first on the bar's left edge; the active
 // circle is solid Rock colour with its portrait, the benched one has a black stroke.

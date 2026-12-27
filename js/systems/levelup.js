@@ -3,7 +3,7 @@
  * inside it. A card is only offered if at least one team move can take it. Move Shop step 5 (Jess 2026-11-05): the New Move card is
  * gone; moves come from the Move Trainer and TM Mart (js/systems/shops.js), where the 2-buff limit now lives.
  * Slice 7b-2a (Jess 2026-11-01): the legacy per-move mechanic cards and the per-Pokemon stat cards are gone; these are the only
- * cards. Plan: docs/AI Outputs/Old txt files/Slice 5-7a/Slice 5b - Parts C to G Plan.txt.
+ * cards.
  */
 G.LevelUp = (() => {
   // ---- slice 5b: team-wide cards on the new move path (build plan section 3; Parts C to G plan section 2E) ----
@@ -19,7 +19,8 @@ G.LevelUp = (() => {
   });
   const VIT_PICK = 3;
   // a reroll's draw: a card on screen before the reroll weighs this many times less than a new card (Jess 2026-12-08,
-  // #238; BALANCE.md "Level-up reroll"), so a reroll mostly deals new cards and still fills its hand from a small pool
+  // #238; docs/specs/progression/balance.md "Level-up reroll"), so a reroll mostly deals new cards and still fills its
+  // hand from a small pool
   const REROLL_SHOWN_WEIGHT_DIVISOR = 6;
   const r1 = (v) => String(Math.round(v * 10) / 10);
   /** Every routed move the team knows, once per id, with its folded def (one team store, so any holder gives the same copy). */

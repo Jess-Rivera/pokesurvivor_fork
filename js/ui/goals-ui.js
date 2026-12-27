@@ -1,4 +1,4 @@
-/* ============ goals-ui.js: Missions and Achievements (G.GoalsUI; #240), and the public profile (G.ProfileUI) ============
+/* ============ goals-ui.js: Missions and Achievements (G.GoalsUI; #240) ============
  * G.GoalsUI: a window from the UI library (G.MenuWindowKit.TabbedWindow, the Settings window) with two tabs. Rulings:
  * decision 2026-12-08-240-goals-design; board: mockups/goals (tools/library/goals-mockups.js).
  *   Missions      3 daily and 2 weekly missions as rows, under Daily and Weekly with their "Refreshes in". Each row:
@@ -8,14 +8,8 @@
  *                 the text, the bar or "Unlocked!", and the prize. No title prizes (the Profile tab is gone; #255).
  * Keys: Q and E change the tab; Up and Down move between the missions or the achievements; Left and Right change the
  * category; Enter presses the mission's button; Esc and Back return to the Main Menu.
- * G.ProfileUI: the public profile window of any player (G.ProfileUI.show; online, out of the local scope).
  */
 (() => {
-  const $ = G.UI.$;
-  const esc = (s) =>
-    String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const fmt = (t) => (t >= 3600 ? Math.floor(t / 3600) + ':' + G.U.mmss(t % 3600).padStart(5, '0') : G.U.mmss(t));
-
   // ======================= SCREEN =======================
 
   G.GoalsUI = (() => {
@@ -337,81 +331,5 @@
     }
 
     return { init, open };
-  })();
-
-  // ======================= PUBLIC PROFILE =======================
-
-  G.ProfileUI = (() => {
-    function init() {
-      $('prof-close').onclick = close;
-      $('scr-profile').onclick = (e) => {
-        if (e.target.id === 'scr-profile') close();
-      };
-    }
-    function close() {
-      $('scr-profile').classList.add('hidden');
-    }
-
-    /** Opens another player's profile by their uid. */
-    async function show(uid) {
-      if (!uid) return;
-      if (uid === G.Social.uid) {
-        showData(G.Social.profileData());
-        return;
-      }
-      $('prof-body').innerHTML = '<p class="sub">Cargando…</p>';
-      $('scr-profile').classList.remove('hidden');
-      const d = await G.Social.getProfile(uid);
-      if (!d) {
-        $('prof-body').innerHTML = '<p class="sub">Este jugador aún no tiene perfil.</p>';
-        return;
-      }
-      showData(d);
-    }
-
-    function showData(d) {
-      const b = d.best || {};
-      const body = $('prof-body');
-      body.innerHTML = `
-        <div class="prof-head"><h2 translate="no">${esc(d.name || '???')}</h2>${d.title ? `<span class="prof-title">${esc(d.title)}</span>` : ''}</div>
-        <div class="fav-slots view" id="prof-favs"></div>
-        <div class="prof-marks">
-          <div><span>Mejor tiempo</span><b>${fmt(b.solo || 0)}</b></div>
-          <div><span>En grupo</span><b>${fmt(b.group || 0)}</b></div>
-          <div><span>Nivel máximo</span><b>${b.level || 0}</b></div>
-          <div><span>Jefes</span><b>${(b.bosses || 0).toLocaleString('es')}</b></div>
-          <div><span>Derrotados</span><b>${(b.kills || 0).toLocaleString('es')}</b></div>
-        </div>
-        <h3>Medallas <span class="sub">${b.medals || 0}</span></h3>
-        <div class="prof-medals" id="prof-medals"></div>`;
-      const favs = $('prof-favs');
-      for (const f of (d.favs || []).slice(0, 3)) {
-        if (!G.DEX_BY[f.dex]) continue;
-        const slot = document.createElement('div');
-        slot.className = 'fav-slot';
-        slot.appendChild(G.UI.spriteCanvas(f.dex, 120, 100, { scale: 2, lively: true, shiny: !!f.shiny }));
-        slot.insertAdjacentHTML(
-          'beforeend',
-          `<b>${f.shiny ? G.Icons.html('shiny', 12) + ' ' : ''}${esc(G.DEX_BY[f.dex].name)}</b>`
-        );
-        favs.appendChild(slot);
-      }
-      if (!favs.children.length) favs.innerHTML = '<p class="sub">Sin favoritos todavía.</p>';
-      const med = $('prof-medals');
-      for (const id of d.medals || []) {
-        const a = G.AchDefs.BY[id];
-        if (!a) continue;
-        const m = document.createElement('div');
-        m.className = 'pm';
-        m.title = a.name;
-        m.innerHTML = G.Icons.html('medal' + a.tier, 36);
-        m.insertAdjacentHTML('beforeend', `<small>${esc(a.name)}</small>`);
-        med.appendChild(m);
-      }
-      if (!med.children.length) med.innerHTML = '<p class="sub">Aún sin medallas.</p>';
-      $('scr-profile').classList.remove('hidden');
-    }
-
-    return { init, show, showData };
   })();
 })();

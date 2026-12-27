@@ -1,6 +1,6 @@
 /* ============ gacha-ui.js: the Main Menu Shop (G.GachaUI; #149 rework) ============
  * The gacha is gone (#133, acquisition rework); the file keeps its old name. Mockups: assets/excalidraw/Shop-*.svg;
- * plan: docs/AI Outputs/Issue-149/149 - Shop Rework Opening.md. A window on the menu screens' 1920 x 1080 stage over the
+ * plan: docs/issue-files/issue-149/149-shop-rework-opening.md. A window on the menu screens' 1920 x 1080 stage over the
  * dimmed Main Menu (css/bw-shop.css). Every buying rule lives in G.Items and G.Grounds; this file draws and routes input.
  *   rail     four icon tabs down the window's left edge (assets/ui/shop_icons/), top to bottom: Pokeballs (149e, its
  *            own file js/ui/shop-balls.js; #137 wires its buys), Character Upgrades (team item slots, berry slots), Team
@@ -94,7 +94,7 @@ G.GachaUI = (() => {
   };
   POCKET.gridWidth = POCKET.gridArtSize * 2 * 2 + POCKET.gridArtSize;
   POCKET.buyWidth = POCKET.buyArtWidth * BUTTON.artPixel; // 228
-  // the pockets' colours (docs/UI-PALETTES.md "Berries pocket" and "Items pocket" ramps; the mockup's #303030 body)
+  // the pockets' colours (the mainline Berries and Items pocket ramps; the mockup's #303030 body)
   const BERRY_POCKET_RIM = { light: '#6ec188', base: '#20a048', dark: '#15682f' },
     TEAM_ITEM_POCKET_RIM = G.Tokens.ramp('color.rim.pocketItems'),
     POCKET_BODY = '#303030';

@@ -3,7 +3,7 @@
  * bag that holds them. #139 8b's Evolve (G.Evolution) spends them, and every one is used up there.
  * An item's id is its pokeapi name without the hyphens, so Metal Coat and Razor Claw keep their run item ids (#176).
  * Rules: decision 2026-11-29-140-evolution-items-shop-rulings and decision 2026-11-29-140-pokemon-box-link-replaces-link-cable;
- * plan docs/AI Outputs/Issue-140/140 - Evolution Items Build Plan.md. Save: save.evoItems = { id: count } (absent is 0).
+ * plan docs/issue-files/issue-140/140-evolution-items-build-plan.md. Save: save.evoItems = { id: count } (absent is 0).
  */
 G.EvoItems = (() => {
   // PLACEHOLDER until the economy pass (decision 2026-11-29-140-evolution-items-shop-rulings).

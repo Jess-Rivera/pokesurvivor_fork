@@ -19,4 +19,4 @@ canonical: "tools/library/run-shops-draft.js (run.hud.trMart)"
 - Settles the TR price placement (STATE.md open decision): on the card, as the Move Trainer.
 - Board: tools/library/run-shops-draft.js. Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Move Shop".
+Canonical: this file until #126 applies it; then tools/library.html.

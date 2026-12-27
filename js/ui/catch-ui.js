@@ -3,7 +3,7 @@
  * in G.Catch (js/systems/catch.js); this file only draws and routes input. Look: catch.window (decisions
  * 2026-11-20-155-catch-window-look, -catch-result-is-a-toast-and-the-window-is-shorter,
  * -catch-let-it-go-ask-opens-on-keep-trying; board tools/library/catch-draft.js), from the UI library's pieces.
- * Plan: docs/AI Outputs/Issue-136/catch.window Plan.md. On the pause menu's 1920 x 1080 stage, scaled to fit, inside
+ * Plan: docs/issue-files/issue-136/catch-window-plan.md. On the pause menu's 1920 x 1080 stage, scaled to fit, inside
  * #scr-catch.
  *   window   panel.clean, 948 x 424, centred (#173: narrowed from 980 so the side panels fit).
  *   left     the Pokemon: panel.pixel in its types (a two-type rim dithered across the middle) on a plain grey.raised
@@ -16,7 +16,7 @@
  *            numbered belt shows its keys 1 to 6.
  *   right    Pokemon owned: panel.clean, every copy of this species in the Pokebox (best IV + EV total first) as 48 px
  *            faces; then Throw (positive) and Let It Go (negative), button.glitch.
- *   panels   #173 (decisions 2026-11-27-173-*; mockup docs/AI Outputs/Issue-173/upgraded-catch-popup.excalidraw): the
+ *   panels   #173 (decisions 2026-11-27-173-*; mockup docs/issue-files/issue-173/upgraded-catch-popup.excalidraw): the
  *            short detail panel (G.MenuTeamDetail.ShortPanel) at SIDE.scale either side of the window. Left, with Detail
  *            on: the wild Pokemon's own copy (G.Catch's session.copy, rolled when the window opened). Right: the owned
  *            face under the cursor (keys or mouse), else the pinned one; a click, Enter or Space pins a face (the same

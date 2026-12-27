@@ -3,7 +3,6 @@
  *   arrives immediately; if there is no connection, the last saved copy.
  * - Sprites, icons and font: they never change, served from the cache
  *   (saved as they are used: not everything is downloaded at once).
- * - Firebase and other outside services are not touched.
  */
 const CODE = 'ps-code-v1',
   ART = 'ps-art-v1';

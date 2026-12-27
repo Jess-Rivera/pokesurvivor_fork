@@ -1,7 +1,7 @@
 // #47a: a leader's attacks go through your cast gate (Node only). Usage from the repo root:
 //   node docs/proposals/leader-cast-gate-harness.js
 // Issue #47 (47a) and decisions 2026-11-09-42-leader-attacks-wait-on-your-cast-gate and 2026-11-09-47-split-and-utility-ai-overhaul.
-// Written at the slice's start as its end-goal test (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"), before any game edit:
+// Written at the slice's start as its end-goal test (CLAUDE.md "Slice shape"), before any game edit:
 // on the code before #47a the leader's own reach check makes it fail.
 // Each scenario runs twice, from the same start, with the same one move ready on frame 0:
 //   you     a real G.HumanPlayer (Bulbasaur) holding only that move, stepped in game.js order; its foe is a still dummy on the enemy list
@@ -78,7 +78,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() {}, sees: () => true, outerRadius: () => 400, x: 0, y: 0, w: 800, h: 600, left: () => -400, top: () => -300 },
-  Coop: { active: false, isHost: false, broadcast() {} },
   World,
   Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: {} },
   Path: { dirFor: () => null },

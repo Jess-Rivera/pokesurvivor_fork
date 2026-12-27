@@ -10,7 +10,7 @@ const isGameCode = (rel) =>
 
 // Development text that the asd-ste100 skill covers (its Modes table). Game text is never STE.
 const isSteDoc = (rel) =>
-  /^docs\/AI Outputs\/.*\.md$/.test(rel) ||
+  /^docs\/issue-files\/.*\.md$/.test(rel) ||
   /^docs\/decisions\/[^/]+\.md$/.test(rel) ||
   /^\.ste\/drafts\/.*\.md$/.test(rel) ||
   ['DEVLOG.md', 'STATE.md', 'TODO.md'].includes(rel);
@@ -30,7 +30,7 @@ const RULES = [
     id: 'data',
     matches: (rel) => /^js\/data\/[^/]+\.js$/.test(rel) && rel !== 'js/data/changelog.js',
     text:
-      '[rule:data] js/data/*.js is game data: a change needs the approved plan. Tuned values live in BALANCE.md. ' +
+      '[rule:data] js/data/*.js is game data: a change needs the approved plan. Tuned values live in docs/specs/balance.md. ' +
       'Only js/data/changelog.js is free-edit (verify it still parses).',
   },
   {
@@ -52,9 +52,9 @@ const RULES = [
     id: 'moves',
     matches: (rel) => /^js\/data\/move[^/]*\.js$/.test(rel) || /^js\/systems\/move-[^/]+\.js$/.test(rel),
     text:
-      '[rule:moves] Move work: per-move rulings are docs/MOVE-INTENT.md (beats COMBAT-RULES for that move); data shape is ' +
-      'docs/MOVE-AXIS-SCHEMA.md; runtime is docs/current feature planning/combat-architecture.md. A move is reviewed when its ' +
-      'data and code match its MOVE-INTENT entry; checks assert relations, not values copied from code output (docs/TEST-FIRST.md).',
+      '[rule:moves] Move work: per-move rulings are docs/specs/moves/move-intent.md (beats COMBAT-RULES for that move); data shape is ' +
+      'docs/specs/moves/move-axis-schema.md; runtime is docs/specs/moves/combat-architecture.md. A move is reviewed when its ' +
+      'data and code match its MOVE-INTENT entry; checks assert relations, not values copied from code output (docs/process/test-first.md).',
   },
   {
     id: 'tools',
@@ -70,7 +70,7 @@ const RULES = [
     text:
       '[rule:decisions] One file per decision, about 10 lines, cited by file name alone and never renamed. It opens with ' +
       'front matter (title, date, issues, area, canonical; see tools/decision-frontmatter.js, areas are the board labels) and ' +
-      'keeps a `Canonical:` line naming the spec that holds the rule. DECISIONS.md gets an index line. The task it implies goes in an issue.',
+      'keeps a `Canonical:` line naming the spec that holds the rule. Then run node tools/decisions-index.js, which writes DECISIONS.md (never edit it by hand). The task it implies goes in an issue.',
   },
   {
     id: 'ste',
