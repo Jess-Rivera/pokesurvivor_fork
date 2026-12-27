@@ -7,7 +7,7 @@ you navigate and read the code WITHOUT renaming anything. Do not rename folders 
 identifiers: the routing (the `/guia/`, `/pokedex/` URLs), the i18n dictionary keys
 and internal references all depend on the Spanish names staying as they are.
 
-The game language (what terms mean in the design) lives in GLOSSARY.md. This file only maps Spanish names to English.
+The game language (what terms mean in the design) lives in docs/specs/glossary.md. This file only maps Spanish names to English.
 
 ## Folder names (do NOT rename, they are public URLs)
 

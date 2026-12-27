@@ -30,7 +30,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CORE_PATH = Path(__file__).resolve().with_name("ste-lint.py")
 DICTIONARY_PATH = REPO_ROOT / ".ste" / "ste-dictionary.json"
-GLOSSARY_PATH = REPO_ROOT / "GLOSSARY.md"
+SPECS_FOLDER = REPO_ROOT / "docs" / "specs"  # one glossary.md for each area, and the index
 FAST_MODEL = "en_core_web_md"
 ACCURATE_MODEL = "en_core_web_trf"
 
@@ -115,10 +115,9 @@ def load_dictionary():
 
 
 def load_glossary_words():
-    """Every word in a GLOSSARY.md term. These are the fork's technical names, so the dictionary checks skip them."""
-    if not GLOSSARY_PATH.exists():
-        return set()
-    terms = GLOSSARY_TERM.findall(GLOSSARY_PATH.read_text(encoding="utf-8"))
+    """Every word in a glossary.md term. These are the fork's technical names, so the dictionary checks skip them."""
+    terms = [term for path in SPECS_FOLDER.rglob("glossary.md")
+             for term in GLOSSARY_TERM.findall(path.read_text(encoding="utf-8"))]
     return {word.lower() for term in terms for word in WORD.findall(term)}
 
 
@@ -273,7 +272,7 @@ def condition_last_findings(paragraph):
 
 def dictionary_findings(paragraph, dictionary, glossary_words):
     """Words that the dictionary lists as not approved, and approved words in a part of speech it does not approve.
-    Proper nouns, code placeholders and GLOSSARY.md words are technical names, so they are skipped."""
+    Proper nouns, code placeholders and glossary.md words are technical names, so they are skipped."""
     findings = []
     for token in paragraph.doc:
         if not token.is_alpha or token.pos_ in ("PROPN", "NUM", "PUNCT", "X") or is_placeholder(token):

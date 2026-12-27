@@ -5,10 +5,10 @@ disable-model-invocation: true
 ---
 
 <!-- Adapted from mattpocock/skills (upstream improve-codebase-architecture, the untouched original) on
-2026-12-01 for #28. Changes: the codebase-design vocabulary points at GLOSSARY.md "Design language" and
+2026-12-01 for #28. Changes: the codebase-design vocabulary points at docs/specs/engine/glossary.md "Design language" and
 docs/process/test-first.md instead of a second skill; the temp-dir HTML report (Tailwind and Mermaid by CDN) becomes Markdown
 with Mermaid in docs/issue-files/issue-129/ (CLAUDE.md "Output format"); ADRs are docs/decisions/ files; the
-domain-modeling skill is replaced by direct GLOSSARY edits; exploration fans out to the read-only architecture-scout
+domain-modeling skill is replaced by direct glossary edits; exploration fans out to the read-only architecture-scout
 agent (Sonnet) by scope group; Design It Twice runs as one scout call with two designs, in prose; a grilled candidate
 ends as an issue, never as code. CLAUDE.md wins wherever this file differs. -->
 
@@ -18,8 +18,8 @@ Find architecture that resists change and propose **deepening**: turning shallow
 changes are local and the harnesses can test through one interface. Every refactor that comes out of this is
 behavior-neutral and goes through the normal slice shape, prose plan and plan-checker.
 
-Vocabulary: GLOSSARY.md "Design language" (module, interface, seam, depth, leverage, locality, deletion test) for the
-architecture, GLOSSARY.md domain terms for the game. Testability rules: docs/process/test-first.md "Designing for testability".
+Vocabulary: docs/specs/engine/glossary.md "Design language" (module, interface, seam, depth, leverage, locality, deletion test) for the
+architecture, docs/specs/glossary.md domain terms for the game. Testability rules: docs/process/test-first.md "Designing for testability".
 Not this skill's job: a branch's own diff before merge (structural-review) or bugs in a diff (the built-in
 /code-review).
 
@@ -62,7 +62,7 @@ Load the grilling skill and walk the tree: constraints, what sits behind the sea
 harnesses test through, load-order and save risk. The answers rewrite the issue's done-condition and end-goal test.
 - If Jess wants interface alternatives, call the architecture-scout once in design mode (two contrasting designs,
   prose only) and compare them with Jess.
-- A new or sharpened term goes into GLOSSARY.md right away (free-edit doc).
+- A new or sharpened term goes into docs/specs/glossary.md right away (free-edit doc).
 - A rejection with a load-bearing reason: offer a docs/decisions/ file so later reviews do not re-suggest it. Skip
   "not now" and self-evident reasons.
 

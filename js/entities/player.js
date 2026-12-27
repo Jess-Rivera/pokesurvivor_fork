@@ -4,7 +4,7 @@
  * Mystery Dungeon attack that applies (Attack, Shoot or Charge).
  */
 /* Base-stats model (Speed -> movement px/s, HP -> maxHp) lives in js/core/stats.js
- * as G.Stats, shared with enemies. See docs/specs/moves/combat-rules.md, BALANCE.md. */
+ * as G.Stats, shared with enemies. See docs/specs/moves/combat-rules.md, docs/specs/moves/balance.md. */
 /* Entity model slice 3 (Jess 2026-11-06): G.PlayerEntity holds the rules every Player entity
  * follows (stats, HP, moves, slots, links, dodge, Fly, statuses, hurt); it moves by this.controller and aims at this.aimTargets().
  * G.HumanPlayer (below) is you: the keyboard controller, XP, coins, kills, pickup magnets, the hurt sound and camera
@@ -137,7 +137,7 @@ G.PlayerEntity = class PlayerEntity {
   /** Dodge (Space, Jess 2026-11-02): 150 px in 0.5 s along your heading, 2 charges with their own cooldown (paused while a dodge
    *  runs), 0.2 s between dodges. For the first 0.3 s the body circle is 20% of normal, so shots miss more and small gaps fit. */
   static get DODGE() {
-    return { dist: 150, dur: 0.5, cd: 7, gap: 0.2, shrinkT: 0.3, shrink: 0.2, charges: 2 }; // TUNE (BALANCE.md "Dodge")
+    return { dist: 150, dur: 0.5, cd: 7, gap: 0.2, shrinkT: 0.3, shrink: 0.2, charges: 2 }; // TUNE (docs/specs/moves/balance.md "Dodge")
   }
 
   // Mainline Medium Fast cost curve (total n^3), see G.Stats.xpToNext. The old hand-made

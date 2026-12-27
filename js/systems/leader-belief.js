@@ -20,7 +20,8 @@
  */
 G.LeaderBelief = (() => {
   let cur = null;
-  /** All TUNE (BALANCE.md "Leader AI"): the window's starting and minimum width (s), and the power assumed for your own-type guess.
+  /** All TUNE (docs/specs/gyms/balance.md "Leader AI"): the window's starting and minimum width (s), and the power
+   * assumed for your own-type guess.
    *  #51: how far ahead your position is guessed (s, a straight line from your last frame's motion), and your own-type guess's
    *  believed cycle (s) and reach (px, used as your best reach until a move of yours with a reach is revealed). */
   const TUNE = Object.freeze({

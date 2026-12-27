@@ -89,7 +89,7 @@ This skill does not hold the ASD dictionary of about 900 approved words, so thes
 - Plain words: use the plainest common word that keeps the meaning.
 - One word for one meaning: use one word for one action in a document. Do not use two synonyms for the same action.
 - One part of speech for each word: write "Apply oil to the valve", not "Oil the valve". A technical noun stays a noun, and a technical verb stays a verb (1.7, 1.13).
-- Technical terms: keep a necessary technical term. Take it from `GLOSSARY.md` (rule L2).
+- Technical terms: keep a necessary technical term. Take it from `docs/specs/glossary.md` (rule L2).
 - Spelling (1.14): use American English, for example "color" and "behavior". This rule applies in both modes. Change a British spelling when you edit a text from the Modes table. Do not change the spelling of game text or of code identifiers.
 
 ## Project rules
@@ -97,7 +97,7 @@ This skill does not hold the ASD dictionary of about 900 approved words, so thes
 | ID | Rule |
 |---|---|
 | L1 | Use RFC 2119 keywords (`MUST`, `MUST NOT`, `SHOULD`, `MAY`) for each requirement, constraint and edge case. |
-| L2 | Use one term for each concept. Take the term from `GLOSSARY.md`. Do not use an `_Avoid_` word as the name of the term it sits under. The word is correct in its other meanings (decision `2026-12-05-avoid-words-name-only-their-term`). |
+| L2 | Use one term for each concept. Take the term from `docs/specs/glossary.md`. Do not use an `_Avoid_` word as the name of the term it sits under. The word is correct in its other meanings (decision `2026-12-05-avoid-words-name-only-their-term`). |
 | L3 | Give the exact identifier, string literal or `file:function` location. Do not use a group label, such as "the X refusals". |
 | L4 | Put each group of 3 or more items in a table or a list. |
 | L5 | When you refer to a file or an earlier message, give the facts that the reader needs from it. |
@@ -168,7 +168,7 @@ There are two linters. Both read files or stdin. A hard finding makes the run fa
 | Any phrasal verb, "-ing" form as a verb, noun cluster of more than 3 words, condition after the instruction | `ste-lint-grammar.py` | Hard |
 | Word that the dictionary does not approve, approved word in a different part of speech | `ste-lint-grammar.py` | Advisory |
 
-A synonym rotation finding can come from a `GLOSSARY.md` term pair. Judge each one. The dictionary findings do not include `GLOSSARY.md` words, proper nouns or code identifiers. The long-sentence check counts words with the word count rules above.
+A synonym rotation finding can come from a `docs/specs/glossary.md` term pair. Judge each one. The dictionary findings do not include `docs/specs/glossary.md` words, proper nouns or code identifiers. The long-sentence check counts words with the word count rules above.
 
 The linters do not check the word "with", pronouns, one instruction for each sentence, or the meaning rules. They do not report hedges.
 

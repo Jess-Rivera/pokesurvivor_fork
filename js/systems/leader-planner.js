@@ -22,7 +22,7 @@
  *            #60) is never ranked. #53: `misjudge` reads each plan's cost
  *            as cost x (1 + misjudge x a seeded draw in -1 to 1) before the ranking, one draw per plan per think tick
  *            (MISJUDGMENT).
- * All numbers are TUNE (BALANCE.md "Leader AI").
+ * All numbers are TUNE (docs/specs/gyms/balance.md "Leader AI").
  */
 G.LeaderPlanner = (() => {
   const GOALS = Object.freeze([

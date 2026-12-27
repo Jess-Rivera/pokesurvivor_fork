@@ -5,7 +5,7 @@ Project board (project 2); the board wins for "what's next".
 
 ## Where things go
 - Agreed work becomes an issue (clear title, one type + one area + one status label, a concrete done-condition).
-- A ruling becomes a docs/decisions/ file; a tuned number goes in BALANCE.md. Issues link to docs, never copy them.
+- A ruling becomes a docs/decisions/ file; a tuned number goes in docs/specs/balance.md. Issues link to docs, never copy them.
 - TODO.md is only the next-session handoff: a few lines pointing at issue numbers, rewritten at session end.
 
 ## Board and labels

@@ -3,7 +3,7 @@ title: "#125: the opening XP boost is off by default, debug only (Jess)"
 date: 2026-11-15
 issues: [125]
 area: engine
-canonical: "BALANCE.md (the 2026-11-15 XP boost line) and js/systems/spawner.js."
+canonical: "js/systems/spawner.js."
 ---
 # 2026-11-15, #125: the opening XP boost is off by default, debug only (Jess)
 
@@ -13,4 +13,4 @@ world at 3:00 against 0.7 without it (docs/issue-files/issue-125/125-xp-boost-co
 2026-11-15-125-xp-tracks-skill-against-the-world-level ruling.
 Unchanged: the opening wild HP discount (x0.55 to x1.0 over 0 to 3:00) and the Density Bonus start at 3:00 keep the same window.
 
-Canonical: BALANCE.md (the 2026-11-15 XP boost line) and js/systems/spawner.js.
+Canonical: js/systems/spawner.js.

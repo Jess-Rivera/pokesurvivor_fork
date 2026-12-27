@@ -87,7 +87,7 @@ The frontier was not empty when the session stopped. These branches need answers
 | O7 | In-run visibility | Constraint goals can fail inside a run. Do the HUD or the pause menu show the active `Single-Run` missions? | `[Open]` |
 | O8 | Record goals | Is "beat your best" a `Single-Run` template, a `Multi-Run` template or an `Achievements` entry? | `[Open]` |
 | O9 | `Achievements` shape | A fixed list or tiered chains (catch 10, 50, 100)? Medals and titles or not? All visible, or unlocked in steps? | `[Open]` |
-| O10 | Tier names | Jess approves or changes the names of M4. Then they go in GLOSSARY.md. | `[Open]` |
+| O10 | Tier names | Jess approves or changes the names of M4. Then they go in docs/specs/glossary.md. | `[Open]` |
 | O11 | Values | The goal values and the prize values wait for R4 and for the economy work of #131 and #97. | `[Open]` |
 | O12 | Item prizes | Which `Achievements` entries pay PokeCoins now, and which wait for the bag of #163 or #165? | `[Open]` |
 | O13 | New telemetry | Which families beyond the seven of M7 come in the first version? | `[Open]` |
@@ -98,5 +98,5 @@ The frontier was not empty when the session stopped. These branches need answers
 |---|---|
 | The move of #254 out of the slice, and M1 to M15 | Decision 2026-12-08-254-missions-rework-own-branch |
 | The open branches O1 to O13 | The body of #254, and a later grilling session |
-| The tier names (O10) | GLOSSARY.md, after Jess approves them |
-| The goal, prize and reroll values (O6, O11) | BALANCE.md, after R4 |
+| The tier names (O10) | docs/specs/glossary.md, after Jess approves them |
+| The goal, prize and reroll values (O6, O11) | docs/specs/balance.md, after R4 |

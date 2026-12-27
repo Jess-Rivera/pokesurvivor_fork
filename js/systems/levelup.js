@@ -19,7 +19,8 @@ G.LevelUp = (() => {
   });
   const VIT_PICK = 3;
   // a reroll's draw: a card on screen before the reroll weighs this many times less than a new card (Jess 2026-12-08,
-  // #238; BALANCE.md "Level-up reroll"), so a reroll mostly deals new cards and still fills its hand from a small pool
+  // #238; docs/specs/progression/balance.md "Level-up reroll"), so a reroll mostly deals new cards and still fills its
+  // hand from a small pool
   const REROLL_SHOWN_WEIGHT_DIVISOR = 6;
   const r1 = (v) => String(Math.round(v * 10) / 10);
   /** Every routed move the team knows, once per id, with its folded def (one team store, so any holder gives the same copy). */

@@ -8,9 +8,9 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 |---|---|
 | Cloud code, cloud docs and move data | Done |
 | Deletes of docs, folders, archives, proposals and the dashboard tool | Done |
-| Doc moves to `specs/`, `process/`, `ideas/` and `reference/` | Done, except the three splits |
-| `docs/AI Outputs/` to `docs/issue-files/` | Done |
-| Splits of GDD, GLOSSARY and BALANCE, and their horde-era deletes | Open |
+| Doc moves to `specs/`, `process/`, `ideas/` and `reference/` | Done |
+| The old issue folder to `docs/issue-files/` | Done |
+| Splits of GDD, GLOSSARY and BALANCE, and their horde-era deletes | Done |
 | Generated `DECISIONS.md`, its drift warning and the two new area words | Open |
 | Kebab names in `tools/` | Open |
 
@@ -33,14 +33,14 @@ The "Facts" and "Open" sections below describe the repo before these steps.
 - On the branch `chore/repo-restructure`, a commit MAY fail `node tools/check.js`. This exception to CLAUDE.md "Git and GitHub" applies only to that branch. `node tools/check.js` MUST pass before the merge to `main`.
 
 - The kinds in `docs/` MUST be `specs/`, `process/`, `decisions/`, `ideas/` and `reference/`.
-- `docs/AI Outputs/` MUST change to `docs/issue-files/`.
+- The old issue folder MUST change its name to `docs/issue-files/`.
 - The restructure MUST delete `docs/branch-rules/`, `docs/current feature planning/`, `docs/move_rework_holding/`, `docs/pokemon things to add/` and `docs/rust-ideas/`. Item 4 of "Open" holds the blocker for `docs/move_rework_holding/`.
 - The restructure MUST delete the cloud-phase docs, notes and config files. A git tag on the last commit before the delete MUST keep a named reference point.
 
 - `combat-architecture.md` MUST move to `docs/specs/` before the delete of `docs/current feature planning/`. CLAUDE.md "Where current rules live" and the 4 tools that name the old folder MUST get the new path.
 - The cloud-phase game code MUST go on this branch: `js/net/` (5 files) and `js/core/firebase-config.js`. The removal changes the game. Thus it MUST follow the CLAUDE.md plan rule: a prose plan, then Jess's OK, then the build.
 
-- The restructure MUST delete `docs/HUD-STYLE.md`, `docs/TODO-notes-2026-11.md`, `docs/MP-PARKED-NOTES.md` and `docs/AI Outputs/Old txt files/` (46 files). Item 2 of "Open" holds the blockers for `docs/HUD-STYLE.md`.
+- The restructure MUST delete `docs/HUD-STYLE.md`, `docs/TODO-notes-2026-11.md`, `docs/MP-PARKED-NOTES.md` and the folder `Old txt files/` in the old issue folder (46 files). Item 2 of "Open" holds the blockers for `docs/HUD-STYLE.md`.
 
 - The UI library (`tools/library.html`, `tools/library/` and `js/ui/lib/`) MUST be the self-contained UI source. A library page MUST NOT read a doc. A doc that repeats library data is a copy, and the library wins.
 - The restructure MUST delete `tools/type_colors.js` and its line in `tools/check.js` (line 164). `js/ui/lib/tokens/tokens.js` holds the 18 type colors. The comments in `js/core/util.js` (line 83) and `tokens.js` (line 260) that name the tool MUST change in the path-fix commit.
@@ -71,13 +71,13 @@ The "Facts" and "Open" sections below describe the repo before these steps.
   - BALANCE: Run opening, Enemies, Overworld Elites, Gym gate escalation, Enemy HP, Gyms, XP curve / run pacing, and the 4 dated fix/attack-calc sections.
   - The other GDD and BALANCE sections MUST move to their area folders in `docs/specs/`.
 - The 89 loose scripts in `tools/` MUST stay loose on this branch. Only the kebab renames apply (24 snake_case JS files and `Move Review.cmd`). The ECS branch groups the scripts that remain after the move to Vite.
-- `docs/AI Outputs/Agent Workflow/` MUST move to `docs/process/`.
-- `docs/AI Outputs/Repo-Structure/` MUST move to `docs/issue-files/issue-N/`, where N is the number of the restructure issue.
-- The restructure MUST delete `docs/AI Outputs/Refactor-F-series/`.
-- The restructure MUST delete `docs/AI Outputs/Dashboard.md`, `tools/dashboard.js` and `tools/dashboard-page/`. `tools/check.js` calls `build()` in `tools/dashboard.js`, so that step MUST go from `tools/check.js`. The `tools/dashboard-page/*.js` block in `eslint.config.js` MUST go too.
+- `Agent Workflow/` in the old issue folder MUST move to `docs/process/`.
+- `Repo-Structure/` in the old issue folder MUST move to `docs/issue-files/issue-N/`, where N is the number of the restructure issue.
+- The restructure MUST delete `Refactor-F-series/` in the old issue folder.
+- The restructure MUST delete `Dashboard.md` in the old issue folder, `tools/dashboard.js` and `tools/dashboard-page/`. `tools/check.js` calls `build()` in `tools/dashboard.js`, so that step MUST go from `tools/check.js`. The `tools/dashboard-page/*.js` block in `eslint.config.js` MUST go too.
 
-- `docs/AI Outputs/Gym Leader AI/` (19 `.txt` files) MUST stay in `docs/issue-files/` under the topic folder name `gym-leader-ai/`.
-- `docs/AI Outputs/Shape Maps/` (3 HTML maps) MUST move to `docs/reference/`.
+- `Gym Leader AI/` in the old issue folder (19 `.txt` files) MUST stay in `docs/issue-files/` under the topic folder name `gym-leader-ai/`.
+- `Shape Maps/` in the old issue folder (3 HTML maps) MUST move to `docs/reference/`.
 
 ## Facts
 

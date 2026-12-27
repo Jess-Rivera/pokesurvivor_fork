@@ -44,7 +44,7 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 | Hand | The cards that one side holds. The full size is 3. Jess chose 3 from the rule of 3 that roguelikes use. |
 | Discard pile | The face-up pile of one side. The two discard piles are face up. |
 | Board | The room cards that are on doors. A card on the board is not in its draw pile or its discard pile. |
-| Buried pile | The pile for action cards after their effect. The pile is face up. Jess chose the name. It replaces "exhausted", because GLOSSARY.md "Fatigue" uses "exhausted" for a copy at 80% fatigue or more. |
+| Buried pile | The pile for action cards after their effect. The pile is face up. Jess chose the name. It replaces "exhausted", because docs/specs/glossary.md "Fatigue" uses "exhausted" for a copy at 80% fatigue or more. |
 | Stack | A term from Magic: The Gathering. A card that a side picked is on the stack until the side puts it on a door. |
 | Response window | A step in which the other side can play a card. Jess models the windows on the priority system of Magic: The Gathering. |
 | Collection | The cards that the player keeps for all runs. |
@@ -59,9 +59,9 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 | Spawn Level points | A cost on each card. When a side plays the card, the points raise the monster level of the map. |
 | Chaser | An enemy of a respawned room or an unvisited room that follows the player out of that room. |
 
-Jess: the card terms need a full terminology pass. GLOSSARY.md already uses three of the words for other things:
+Jess: the card terms need a full terminology pass. docs/specs/glossary.md already uses three of the words for other things:
 
-| Word | Other meaning in GLOSSARY.md |
+| Word | Other meaning in docs/specs/glossary.md |
 |---|---|
 | Card | Level-up cards (Cards Taken, Card Reroll) and the cards of a leader mon |
 | Pocket | The pockets of the Character Upgrades |
@@ -169,7 +169,7 @@ Jess calls these rules the initial call for this version.
 - A strong card SHOULD have more points than a weak card. Placeholder examples from Jess: a weak card +5, a strong card +20, an uber card +180.
 - The Spawn Level points replace an earlier answer of this talk: a ramp from the count of room cards that the leader did not place.
 
-Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon spawn at the run level. A gym fight is at the run level + 4 (GLOSSARY.md "Gym"). A change to the rule needs a new decision.
+Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon spawn at the run level. A gym fight is at the run level + 4 (docs/specs/glossary.md "Gym"). A change to the rule needs a new decision.
 
 ## Between maps (Jess)
 
@@ -490,7 +490,7 @@ Games that use a similar pattern:
 - [Open] A stuck map: Jess checks it in his sketch.
 - [Open] The rule of the onetime scope.
 - [Open] Rarity tiers for rolled cards.
-- [Open] Where does the leader's deck come from: cards for each leader, a roll from pools for each leader, or a roll from shared pools? GLOSSARY.md "Leader principle" says that a person authors each difference of a leader by hand, for each gym.
+- [Open] Where does the leader's deck come from: cards for each leader, a roll from pools for each leader, or a roll from shared pools? docs/specs/glossary.md "Leader principle" says that a person authors each difference of a leader by hand, for each gym.
 - [Open] Can an effect that reduces a negative modifier take a total above 0? Which tags does the effect hit?
 - [Open] "+10% Common monster spawn" needs a spawn tier. `js/systems/spawner.js` has no Common, Uncommon or Rare tier now.
 - [Open] Does a lava puddle still burn a Pokemon that is not a Fire type? In `js/world/world.js`, lava burns in the volcano biome.

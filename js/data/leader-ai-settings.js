@@ -1,13 +1,14 @@
 /* ============ leader-ai-settings.js: the leader AI's settings (G.LeaderSettings) ============
  * The baseline settings every Player-entity leader starts from, the AI's tuning tables, and how a gym's authored `ai`
  * (js/data/gyms.js) resolves into one leader's settings for a loop. Spec: docs/specs/gyms/leader-ai.md "Authoring a leader". The
- * numbers are TUNE (BALANCE.md "Leader AI"). Moved out of js/entities/leader-ai.js on 2026-11-14 (structural review
- * F2, decision 2026-11-14-structural-review-new-files-count): G.LeaderAI keeps every name here as an alias, so its
- * readers are unchanged. G.U and G.Gyms are read only when a function is called, so this loads with the data files.
+ * numbers are TUNE (docs/specs/gyms/balance.md "Leader AI"). Moved out of js/entities/leader-ai.js on 2026-11-14
+ * (structural review F2, decision 2026-11-14-structural-review-new-files-count): G.LeaderAI keeps every name here as an
+ * alias, so its readers are unchanged. G.U and G.Gyms are read only when a function is called, so this loads with the
+ * data files.
  */
 G.LeaderSettings = (() => {
-  /** The baseline settings (LEADER-AI "Authoring a leader"; all TUNE, BALANCE.md "Leader AI"). Seconds: think,
-   *  reflex, threatWindow, minField. dodgeRead: reads per block of BAG threats. swapLimit null: no cap. randomness:
+  /** The baseline settings (LEADER-AI "Authoring a leader"; all TUNE, docs/specs/gyms/balance.md "Leader AI"). Seconds:
+   *  think, reflex, threatWindow, minField. dodgeRead: reads per block of BAG threats. swapLimit null: no cap. randomness:
    *  off until slice 5. #52: the swap choice's stay, margin, cc, low HP and matchup settings and gapClose are gone;
    *  swapWill multiplies the planner's swap cost. */
   const BASE = Object.freeze({
@@ -49,8 +50,8 @@ G.LeaderSettings = (() => {
     misjudge: 0.1,
   });
   const BAG = 10; // threats per block of the dodge read bag (G.LeaderAI.Bag)
-  /** #53 (TUNE, BALANCE.md "Leader AI"): each setting intelligence drives, as two straight lines that meet at the
-   *  default intelligence (BASE.intelligence), where it reads its BASE value. The top stops short of perfect: every
+  /** #53 (TUNE, docs/specs/gyms/balance.md "Leader AI"): each setting intelligence drives, as two straight lines that
+   *  meet at the default intelligence (BASE.intelligence), where it reads its BASE value. The top stops short of perfect: every
    *  setting keeps some error at 1. REFLEX_FLOOR_SECONDS: no authored reflex goes under it (gyms.js validate; the
    *  curve's top is 0.12 s). INTELLIGENCE_GROWTH_MAX: the most intelligence gained per loop (D2).
    *  OVERRIDE_WARN_AT: this many of the five authored directly gets a dev warning. */
@@ -64,8 +65,8 @@ G.LeaderSettings = (() => {
   const REFLEX_FLOOR_SECONDS = 0.1;
   const INTELLIGENCE_GROWTH_MAX = 0.2;
   const OVERRIDE_WARN_AT = 3;
-  /** Slice 3 (all TUNE, BALANCE.md "Leader AI"). CONF: each hit landed or taken, each faint (yours up, its own
-   *  down), the drift per second while the long window's trade is `trade` or more, `pull` (aggr per unit of
+  /** Slice 3 (all TUNE, docs/specs/gyms/balance.md "Leader AI"). CONF: each hit landed or taken, each faint (yours up,
+   *  its own down), the drift per second while the long window's trade is `trade` or more, `pull` (aggr per unit of
    *  confidence off 0.5), the swing that says a line and the cooldown between those lines. (#51: PACE and HOLD went
    *  with pacing; #52: marginK with the swap margin.) */
   const CONF = Object.freeze({

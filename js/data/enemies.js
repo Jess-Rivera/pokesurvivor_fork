@@ -46,7 +46,7 @@ G.Enemies = (() => {
 
   // Enemy HP/level/speed use the shared base-stats model in js/core/stats.js (G.Stats),
   // the SAME formulas as the player. enemyHp(baseHP, t) = HP at the level-for-run-time.
-  // See DECISIONS.md and BALANCE.md.
+  // See DECISIONS.md.
   // Opening discount: wild-enemy HP starts at OPENING_HP_START x the formula and rises linearly to 1.0 at
   // XP_BOOST_END (the same window as the XP boost in spawner.js). HP is fixed at spawn, so t is the spawn time.
   const OPENING_HP_START = 0.55;
@@ -270,7 +270,7 @@ G.Enemies = (() => {
 
   // Share of the spawns each family gets inside a tier, whatever the species count (a 5-shooter cast no longer
   // means 5/9 shooters on screen). A family a tier lacks gives its share to the others pro rata. Status counts as support.
-  const FAMILY_SHARE = { melee: 0.6, range: 0.3, support: 0.1 }; // was 0.45 / 0.40 / 0.15 until 2026-10-19 (ranged units were piling up, see BALANCE)
+  const FAMILY_SHARE = { melee: 0.6, range: 0.3, support: 0.1 }; // was 0.45 / 0.40 / 0.15 until 2026-10-19 (ranged units were piling up)
   // Ceiling on units that hold a spacing band (shooter, beamer, fan, zoner, summoner; Spawner.spawnOne): a spawn draw that
   // would be a band-holder is re-drawn (up to `rerolls` times, then accepted) when band-holders are already at least `floor`
   // and would pass `share` of the units alive. Relative to what is alive, not to the cap, so it also bites early in a run.

@@ -12,8 +12,8 @@
  *                             'none' | 'cannot' | 'known' | 'learned' | 'poor' }. The caller saves (G.DB.commit).
  */
 G.TMs = (() => {
-  // F1 (Jess 2026-11-17): temporary price bands by move power, PokeCoins (TUNE; BALANCE.md "TMs"). A status move has no
-  // power; buffs are strong here, so it sits between the middle bands.
+  // F1 (Jess 2026-11-17): temporary price bands by move power, PokeCoins (TUNE; docs/specs/items/balance.md "TMs"). A
+  // status move has no power; buffs are strong here, so it sits between the middle bands.
   const POWER_BANDS = [
     { below: 60, price: 2000 },
     { below: 90, price: 4000 },

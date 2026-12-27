@@ -1,11 +1,11 @@
 /* ============ silver.js: Silver, the run's Move Shop currency (G.Silver) ============
- * Move Shop step 2 (BALANCE.md "Silver income"); #124 (decision 2026-11-15-124-move-price-by-slots-filled,
- * Jess): a run starts with 0 and each defeated Pokemon pays 1, whatever its HP, species, level or the run time. Fixed bonuses
- * for elites, bosses and special encounters come later (#124, after a traced run reaches gym 1).
- * The balance can hold a fraction (set()); the HUD shows whole coins (js/ui/hud.js drawSilver).
- * Silver belongs to the run, not to a Pokemon, so a swap keeps it. It is run-only: it never touches pl.coins, the
- * end-of-run PokeCoins or the save, and unspent Silver is lost when the run ends (G.Game.startRun resets it).
- * #91-2: the run also keeps earned (what kills paid; set() is not earned, DS1) and spent
+ * Move Shop step 2 (docs/specs/items/balance.md "Silver income"); #124 (decision
+ * 2026-11-15-124-move-price-by-slots-filled, Jess): a run starts with 0 and each defeated Pokemon pays 1, whatever its
+ * HP, species, level or the run time. Fixed bonuses for elites, bosses and special encounters come later (#124, after a
+ * traced run reaches gym 1). The balance can hold a fraction (set()); the HUD shows whole coins (js/ui/hud.js
+ * drawSilver). Silver belongs to the run, not to a Pokemon, so a swap keeps it. It is run-only: it never touches
+ * pl.coins, the end-of-run PokeCoins or the save, and unspent Silver is lost when the run ends (G.Game.startRun resets
+ * it). #91-2: the run also keeps earned (what kills paid; set() is not earned, DS1) and spent
  *   (successful spends only), for the pause menu's Run Info panel. Run-only like the balance; reset() zeroes both.
  * Checks: docs/proposals/silver-harness.js (mutations: silver-mutate.js).
  */

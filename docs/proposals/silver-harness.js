@@ -1,7 +1,7 @@
 // Move Shop step 2 (Silver, the run's shop currency) offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/silver-harness.js .
 // Under test: js/systems/silver.js (G.Silver) over the real js/core/stats.js: the start balance, the pay per kill, whole coins,
-// spending and the run totals. Rules: BALANCE.md
+// spending and the run totals. Rules: docs/specs/items/balance.md
 // "Silver income", changed by #124 (start 0, a kill pays 1). Expected numbers are hand-derived from the
 // spec, never read from the code under test. The game wiring (run start, kill loop, end of run, HUD, load order, coin sheet) is not
 // checked here: source greps of it were cut (#213).

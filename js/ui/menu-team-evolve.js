@@ -25,8 +25,8 @@ G.MenuTeamEvolve = (() => {
     },
     SPRITE = { size: 320, scale: 4 },
     MARK = { size: 20 };
-  // The evolve sequence (BALANCE.md "Evolve sequence"): the two sprites swap as white silhouettes, faster each time,
-  // until the new species shows with the starburst. Input is held for all of it.
+  // The evolve sequence (docs/specs/items/balance.md "Evolve sequence"): the two sprites swap as white silhouettes,
+  // faster each time, until the new species shows with the starburst. Input is held for all of it.
   const SEQUENCE = Object.freeze({ allMs: 2500, flashMs: 1700, firstSwapMs: 320, speedUp: 0.78, leastSwapMs: 40 });
   const BRANCH_ID = 'evo-branch-',
     CLOSE_ID = 'evo-close';

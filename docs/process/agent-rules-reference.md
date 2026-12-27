@@ -23,8 +23,8 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - DECISIONS.md and docs/decisions/ are a log, not a settled register. The spec named in an entry's `Canonical:` line wins.
 - MOVE-AXIS-SCHEMA owns move grammar, combat-architecture owns move runtime, MOVE-INTENT owns per-move rulings. An ID that starts with `move-consistency-review:` names a review that is only in git history.
 - A MOVE-INTENT ruling beats COMBAT-RULES and the grammar defaults for the named move.
-- COMBAT-RULES beats BOSS-REWORK 3c, BALANCE and architecture D6 to D11 for combat rules.
-- GDD is an umbrella; the subsystem specs win.
+- COMBAT-RULES beats BOSS-REWORK 3c, the balance.md files and architecture D6 to D11 for combat rules.
+- The summary specs (combat-overview, economy, endgame, item-rules, shinies, interface, music-and-sound) lose to the subsystem specs.
 - BOSS-REWORK is the progression spec, not a tracker; STATE owns tracking.
 - GYM-ROSTERS rules defer to BOSS-REWORK.
 - CLAUDE.md is the only home for agent rules (with this file as the long text of its short sections). CONTEXT, STATE, slice-overview and DECISIONS do not restate rule text.
@@ -39,7 +39,7 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - Leader AI (how a Player-entity leader sees, remembers and is authored): docs/specs/gyms/leader-ai.md.
 - Per-move intended behavior: docs/specs/moves/move-intent.md. Validation scenarios: tools/move-data/move-intent-scenarios.json.
 - Run progression (level curve, gyms, elites, Elite Four, escalation, badges, region completion and loops): docs/specs/progression/boss-rework.md. Gym rosters: docs/specs/gyms/gym-rosters.md. Boss authoring template: docs/specs/gyms/boss-authoring.md.
-- Game concept and summaries (umbrella): GDD.md. Module map, load order, build: docs/process/onboarding.md. Game language: GLOSSARY.md (fuzzy or conflicting terms get flagged and the entry updated, see its last section). Spanish code names: docs/reference/spanish-code-reference.md. Sim and present boundary: docs/specs/engine/sim-present-boundary.md. Tuned values: BALANCE.md.
+- Game summaries: the summary specs in docs/specs/ (combat-overview, economy, endgame, item-rules, shinies, interface, music-and-sound). Module map, load order, build: docs/process/onboarding.md. Game language: docs/specs/glossary.md (fuzzy or conflicting terms get flagged and the entry updated, see its last section). Spanish code names: docs/reference/spanish-code-reference.md. Sim and present boundary: docs/specs/engine/sim-present-boundary.md. Tuned values: BALANCE.md.
 - Dated decision history: DECISIONS.md (the index) and one file per decision in docs/decisions/ (a log; each entry's `Canonical:` line names the spec that holds the rule).
 - Genre design reference (ground design advice in it): docs/reference/survivor-like-design-reference.md. Mainline Pokemon data, the source of truth when translating mechanics: pokeapi-master/.
 
@@ -87,8 +87,7 @@ Third-party skills (for example the mattpocock/skills originals our .claude/skil
   of Torment) with concrete numbers. Ground design advice in it. (Also attached to the Quick agent.)
 - pokeapi-master/: full mainline Pokemon data, the source of truth when translating mainline mechanics
   into survivor-style.
-- docs/process/onboarding.md, GLOSSARY.md: authoritative architecture/terminology references. GDD.md: the design
-  umbrella (summaries and pointers); where it differs from a subsystem spec, the subsystem spec wins.
+- docs/process/onboarding.md, docs/specs/glossary.md: authoritative architecture/terminology references.
 
 ## Git and GitHub allowlist
 Enforced in Claude Code by the PreToolUse hook .claude/hooks/guard-git.js (registered in .claude/settings.json).

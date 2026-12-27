@@ -27,7 +27,7 @@ Unsure: pick fewer moving parts and say why in the plan.
 - Nesting at most three levels (early returns, guard clauses). One function, one job ("and" in its description means
   split). No bit hacks, chained ternaries or regex parsing where plain code reads better.
 - No magic numbers in logic: a tuning number lives named in the module's frozen table (BASE, TUNE, CONF...) and in
-  BALANCE.md when it is a tuned value. Descriptive names, never one letter, in new or touched code.
+  docs/specs/balance.md when it is a tuned value. Descriptive names, never one letter, in new or touched code.
 
 ## DRY
 - Search for an existing helper first and name it in the plan. Usual homes: G.U (util), G.Stats (every combat-stat

@@ -2,13 +2,13 @@
 
 - **Role:** Developer architecture guide.
 - **Owns:** Module map, load order, G namespace, build and run instructions.
-- **Does not own:** Game design (GDD.md); combat rules (docs/specs/moves/combat-rules.md); sim and present direction (docs/specs/engine/sim-present-boundary.md); agent rules (CLAUDE.md).
+- **Does not own:** Game design (docs/specs/); combat rules (docs/specs/moves/combat-rules.md); sim and present direction (docs/specs/engine/sim-present-boundary.md); agent rules (CLAUDE.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 
 A practical map of the PokeSurvivor codebase for an English-speaking developer who
-wants to fork it and add features. Pair this with GLOSSARY.md (the game language),
-docs/reference/spanish-code-reference.md (Spanish to English code names) and GDD.md (game design). Written from reading the source.
+wants to fork it and add features. Pair this with docs/specs/glossary.md (the game language),
+docs/reference/spanish-code-reference.md (Spanish to English code names) and docs/specs/ (game design). Written from reading the source.
 
 Open this reference only when a task needs architecture, module routing, load-order,
 or build-pipeline information. Do not include it in routine chat startup context.

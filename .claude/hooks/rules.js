@@ -30,7 +30,7 @@ const RULES = [
     id: 'data',
     matches: (rel) => /^js\/data\/[^/]+\.js$/.test(rel) && rel !== 'js/data/changelog.js',
     text:
-      '[rule:data] js/data/*.js is game data: a change needs the approved plan. Tuned values live in BALANCE.md. ' +
+      '[rule:data] js/data/*.js is game data: a change needs the approved plan. Tuned values live in docs/specs/balance.md. ' +
       'Only js/data/changelog.js is free-edit (verify it still parses).',
   },
   {

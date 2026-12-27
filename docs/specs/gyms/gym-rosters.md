@@ -67,7 +67,7 @@ mons, in what order) is a design decision per leader.
 - LEGENDARY RULE REAFFIRMED (2026-10-22, Jess): Mewtwo was considered as a gym mon
   (Blaine for the Cinnabar lab, Giovanni for the anime Team Rocket link) and REJECTED.
   Reason: regional legendaries are bespoke scripted fights and a post-loop-6 unlock
-  (GDD.md); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
+  (docs/specs/progression/endgame.md); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
   achievement. No exceptions are open.
 
 - ELITE FOUR OUTSIDE GEN-1 (LOCKED 2026-10-22, Jess): the E4 is the final round before
@@ -94,7 +94,7 @@ Until the multi-mon flow is built, assume each line advances at roughly:
   - 2-stage line: final stage at gym level >= 35.
   - 3-stage line: mid stage at gym level >= 20, final at >= 35.
 Single-stage lines (Onix, Aerodactyl, etc.) never change. These numbers are a
-starting point only; real bands get set and recorded in BALANCE.md at build time.
+starting point only; real bands get set and recorded in docs/specs/gyms/balance.md at build time.
 
 ---
 
@@ -615,4 +615,4 @@ follow the same six-line / loop-N-fields-first-N rule.
 
 Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea. Each gets the same
 six-slot roster-line structure when authored. Per-region legendary counts and the
-loop scope are in docs/specs/progression/boss-rework.md section 4a, and the legendary scope is in GDD.md.
+loop scope are in docs/specs/progression/boss-rework.md section 4a, and the legendary scope is in docs/specs/progression/endgame.md.

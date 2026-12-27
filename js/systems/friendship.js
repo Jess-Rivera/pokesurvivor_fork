@@ -1,7 +1,8 @@
 /* ============ friendship.js, friendship and fatigue at the end of a run (G.Friendship; #139 8c) ============
  * Rules: decision 2026-11-29-139-8c-friendship-fatigue-model (canonical: spec section 6,
  * docs/issue-files/issue-128/acquisition-v2-spec.txt). Plan: docs/issue-files/issue-139/139-8c-build-plan-part-1.md.
- * Tuning: BALANCE.md "Friendship and fatigue" (TUNE; the model's charts come from tools/friendship-sim.js).
+ * Tuning: docs/specs/progression/balance.md "Friendship and fatigue" (TUNE; the model's charts come from
+ * tools/friendship-sim.js).
  *
  * Once per run end (a fall, a win or a quit; game.js endRun, solo runs only):
  *   each team copy   friendship + round(gain - loss), clamped 0 to 255, read against its run-start fatigue;

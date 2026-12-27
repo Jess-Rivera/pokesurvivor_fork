@@ -2,8 +2,8 @@
  * Moomoo Milk, Lava Cookie and Old Gateau, sold in the Shop's Team Items tab and used from the Team menu's Items Bag,
  * outside runs only. Each takes its share off a copy's current fatigue, so they shrink with it and never reach 0.
  * Rules: decision 2026-11-29-139-8c-friendship-fatigue-model; plan
- * docs/issue-files/issue-139/139-8c-build-plan-part-2.md. Tuning: BALANCE.md "Friendship and fatigue". Save:
- * save.fatigueItems = { id: count } (absent is 0).
+ * docs/issue-files/issue-139/139-8c-build-plan-part-2.md. Tuning: docs/specs/progression/balance.md "Friendship and
+ * fatigue". Save: save.fatigueItems = { id: count } (absent is 0).
  * The bag keeps G.EvoItems' shape (count, buy, spend, owned, clean); a third counted kind (#165) is the time to share it.
  */
 G.FatigueItems = (() => {

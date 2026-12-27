@@ -11,7 +11,7 @@ Rules: CLAUDE.md. Current handoff: STATE.md. This file is only the start and end
    build the briefing by hand per docs/process/agent-rules-reference.md "Manual catch-up briefing".
 3. If the tree may be behind (a tool switch), give Jess the update commands from docs/process/agent-rules-reference.md
    "Bringing a machine up to date".
-Search DEVLOG.md and BALANCE.md by keyword, never read them whole. DECISIONS.md is an index; open the one file in
+Search DEVLOG.md by keyword, never read it whole. DECISIONS.md is an index; open the one file in
 docs/decisions/ for a ruling. docs/devlog-archive.md is search only.
 
 ## Session end (before stopping or switching machines)

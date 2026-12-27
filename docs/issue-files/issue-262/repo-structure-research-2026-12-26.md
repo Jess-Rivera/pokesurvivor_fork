@@ -113,7 +113,7 @@ Google adds that after the build, design docs are archives of decisions. They ar
 
 For large logs, Node.js keeps a root CHANGELOG.md as an index that links per-version files in `doc/changelogs/` and an Archive [[55](https://github.com/nodejs/node/blob/main/CHANGELOG.md)]. It splits by release line. No source covers a split by date or at a size limit. The nearest general argument is Nygard's: large documents are never kept up to date [[46](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)].
 
-**For the fork:** the genre shift away from hordes is the case Google's "archives of decisions" line describes. GDD, the horde-era parts of BALANCE, and the spawner docs become marked archives, or Jess deletes them. The current direction moves from the `docs/AI Outputs/Issue-130/` talk files into specs.
+**For the fork:** the genre shift away from hordes is the case Google's "archives of decisions" line describes. GDD, the horde-era parts of BALANCE, and the spawner docs become marked archives, or Jess deletes them. The current direction moves from the `docs/issue-files/issue-130/` talk files into specs.
 
 ## Layout for AI agents
 

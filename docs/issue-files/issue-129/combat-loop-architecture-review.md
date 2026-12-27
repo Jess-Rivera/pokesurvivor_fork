@@ -1,7 +1,7 @@
 # Combat Loop Architecture Review (#129, run 1)
 
 2026-12-01. Skill: improve-codebase-architecture. Three architecture-scout passes (Sonnet), merged and checked by the
-lead session. Terms: GLOSSARY.md "Design language". No code; every refactor below is behavior-neutral and goes through
+lead session. Terms: docs/specs/engine/glossary.md "Design language". No code; every refactor below is behavior-neutral and goes through
 the normal slice shape, prose plan and plan-checker.
 
 ## Scope

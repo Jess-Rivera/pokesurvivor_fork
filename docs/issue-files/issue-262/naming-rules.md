@@ -29,4 +29,4 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 ## Notes for the sweep
 
 - On Windows, a rename that changes only the case needs `git mv -f` or two renames. Example: `ONBOARDING.md` to `onboarding.md`.
-- `CLAUDE.md`, `.claude/hooks/rules.js` and some skills name the path `docs/AI Outputs/`. A rename of the folder MUST update each of those files.
+- `CLAUDE.md`, `.claude/hooks/rules.js` and some skills name the path of the old issue folder. A rename of the folder MUST update each of those files.

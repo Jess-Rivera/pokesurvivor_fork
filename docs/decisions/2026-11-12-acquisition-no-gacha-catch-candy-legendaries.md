@@ -10,7 +10,7 @@ canonical: "docs/issue-files/issue-128/acquisition-v2-spec.txt (history: acquisi
 Direction: the gacha goes. Luck should not hand out an end-game mon and make starters useless; the game is moving toward a horde ARPG with Pokemon investment and meta progression.
 - Tier 1, in run: a rare "[Stage 1] needs help!" event with an arrow; beat its UberElite under X seconds to earn a catch phase; throw Poke Balls from a Pokeball Belt (1 per run at the start, more via meta progression); each failure raises a Flee meter until it runs.
 - Tier 2, meta: only evolution gets past Stage 1. Gym Leaders drop Exp Candy; candy levels a copy permanently toward evolution. Runs still start at level 1.
-- Tier 3: legendaries via Loop 6 and the Legendary Boss (GDD 12, unchanged).
+- Tier 3: legendaries via Loop 6 and the Legendary Boss (docs/specs/progression/endgame.md, unchanged).
 - Belt (replaces the earlier A11 ruling, same day): new accounts start with a 6-ball belt; balls are consumed per throw and restocked between runs. A miss does not end the event; the Flee meter does.
 - B4: meta progression upgrades belt size and ball quality.
 - A12 (reopened same day): our own catch equation replaces the mainline formula: the BST ladder combined with the star tier (E3 in the map); time left on the UberElite clock still raises the odds.
@@ -98,7 +98,7 @@ Direction: the gacha goes. Luck should not hand out an end-game mon and make sta
 - MB5 (2026-11-13): Great and Ultra each unlock by a one-time Shop purchase, then restock like Poke Balls.
 - MB2 (2026-11-13): a ball is picked by clicking the belt strip or by a number key per tier.
 - MB3 (2026-11-13): the catch opens with the best stocked ball selected.
-- A14 shinies PARKED (2026-11-13), to be decided with the GDD 12 endgame shiny tiers.
+- A14 shinies PARKED (2026-11-13), to be decided with the endgame.md shiny tiers.
 - Full Pokebox (2026-11-13): a catch or recruit with no free place waits in a temporary slot for the rest of the run; at the main menu a prompt asks to make space, and anything not placed is sold.
 - Held catches (2026-11-13, replaces the full-box-only temp slot): every catch and recruit of a run is held until the run ends. A fall or a crash keeps them; a quit (End Run, sign out) loses them all. At the main menu they join the Pokebox; if there is not room, one list asks keep or sell, and the rest are sold. Open: other run endings (FB4), End Run counting as a quit (FB5), showing held catches mid-run (FB6).
 Design is complete. Still open are numbers only: flee values, the odds ceiling, the UberElite time limit, Alcremie's time (playtest); ball, belt, unlock, Link Cable and item prices, starting coins (economy pass); plus build-plan details (Shop tab, Metal Coat and Razor Claw sources, floater escort, pause side effects, settings reset). Not built. Parked: shinies, Exp Candy drops, region type maps, day/night (#101).

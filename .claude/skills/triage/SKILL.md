@@ -59,7 +59,7 @@ Let Jess pick. The manual catch-up briefing (docs/process/agent-rules-reference.
 
 ## Triage a specific issue
 
-1. **Gather context.** Read the whole issue (body, comments, labels, author, dates). Parse any prior triage notes so resolved questions are not re-asked. Explore following CLAUDE.md "Efficient repository exploration", using GLOSSARY.md and the relevant spec (MOVE-INTENT, COMBAT-RULES, BOSS-REWORK, GYM-ROSTERS). Run two checks and report where you looked: (a) **redundancy**: search code and specs for an existing implementation or ruling by domain concept, not just the request's wording; if found, it is an already-implemented `wontfix`; (b) **prior rejection**: read docs/out-of-scope/*.md (if the folder exists) and surface any that resembles this request.
+1. **Gather context.** Read the whole issue (body, comments, labels, author, dates). Parse any prior triage notes so resolved questions are not re-asked. Explore following CLAUDE.md "Efficient repository exploration", using docs/specs/glossary.md and the relevant spec (MOVE-INTENT, COMBAT-RULES, BOSS-REWORK, GYM-ROSTERS). Run two checks and report where you looked: (a) **redundancy**: search code and specs for an existing implementation or ruling by domain concept, not just the request's wording; if found, it is an already-implemented `wontfix`; (b) **prior rejection**: read docs/out-of-scope/*.md (if the folder exists) and surface any that resembles this request.
 
 2. **Recommend.** Give the type, area and status recommendation with reasoning, plus a short summary of the relevant code and specs (including whether it already exists). Check scope: a cloud or multiplayer request is `deferred`, never `wontfix` (CLAUDE.md "Local-first"). Wait for Jess's direction.
 

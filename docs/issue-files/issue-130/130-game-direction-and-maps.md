@@ -22,7 +22,7 @@ Jess proposed Run, Map and Room. The agent added Exit and Encounter and made the
 
 | Term | Meaning |
 |---|---|
-| Run | From Play until the player dies or selects Return Home (this agrees with `GLOSSARY.md`) |
+| Run | From Play until the player dies or selects Return Home (this agrees with `docs/specs/glossary.md`) |
 | Map | From Room 1 to the Gym Leader of that map. The gym is not a room. |
 | Room | A generated space with a boundary and one or more exits. It holds 0 or more encounters. |
 | Exit | The point where one room meets another. It is open, or a key opens it. |

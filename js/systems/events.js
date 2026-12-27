@@ -22,7 +22,8 @@ G.Events = (() => {
   const EVERY = [240, 300],
     DUR = 30,
     LOST_TIME = 120;
-  // #138: the chance a delivered Lost Pokemon joins you, by its star (pokedex rarity, 1 to 3). Tuned in BALANCE.md.
+  // #138: the chance a delivered Lost Pokemon joins you, by its star (pokedex rarity, 1 to 3). Tuned in
+  // docs/specs/items/balance.md.
   const RECRUIT_ODDS = { 1: 0.2, 2: 0.12, 3: 0.06 };
   const THIEF_FIRST = [120, 240],
     THIEF_NEXT = [240, 360],

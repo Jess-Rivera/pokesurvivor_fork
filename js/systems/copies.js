@@ -42,7 +42,8 @@ G.Copies = (() => {
     { k: 'top', label: '600+', lo: 601, hi: 9999, stars: 7 },
   ];
   // EVs (pokebox step 5): a defeated enemy adds its species' typed EV yield x its class rate to
-  // the run's six banks, counted in whole thousandths of an EV so the banks stay exact. TUNE (BALANCE.md "EVs").
+  // the run's six banks, counted in whole thousandths of an EV so the banks stay exact. TUNE
+  // (docs/specs/progression/balance.md "EVs").
   const EV_RATE = { wild: 1, elite: 2, gym: 1000 }; // thousandths per yield point: wild 1/1000, elite 1/500, gym the full yield
   const SHINY_EV = 2; // a shiny counts double its class
   const EV_UNIT = 1000; // thousandths in one whole EV

@@ -99,11 +99,11 @@ by file name alone. Full text.
 ## Where current rules live
 Combat: docs/specs/moves/combat-rules.md. Per move: docs/specs/moves/move-intent.md. Move data shape: docs/specs/moves/move-axis-schema.md. Move runtime:
 docs/specs/moves/combat-architecture.md. Progression: docs/specs/progression/boss-rework.md. Leader AI: docs/specs/gyms/leader-ai.md.
-Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: GLOSSARY.md. Tuning: BALANCE.md. The rest: full text.
+Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: docs/specs/glossary.md. Tuning: docs/specs/balance.md. The rest: full text.
 
 ## Which document wins
 A decision's `Canonical:` spec beats the log; MOVE-INTENT beats COMBAT-RULES for its move; COMBAT-RULES beats the other
-combat docs; subsystem specs beat GDD; archives are history; CLAUDE.md is the only home for agent rules. Full text.
+combat docs; subsystem specs beat the summary specs; archives are history; CLAUDE.md is the only home for agent rules. Full text.
 
 ## Coding conventions
 - Descriptive names that say what a thing is for on their own; never one letter or an unclear abbreviation.

@@ -3,9 +3,9 @@ title: "QA-02: GDD.md becomes a living umbrella that summarises and points to th
 date: 2026-10-28
 issues: []
 area: docs
-canonical: "GDD.md, \"Where the details live\""
+canonical: "this file (superseded by 2026-12-26-262-repo-restructure-rules)"
 ---
 ## 2026-10-28, QA-02: GDD.md becomes a living umbrella that summarises and points to the subsystem specs
 GDD.md becomes a living umbrella that summarises and points to the subsystem specs. (owner answer QA-02)
-Canonical: GDD.md, "Where the details live"
+Canonical: this file (superseded by 2026-12-26-262-repo-restructure-rules)
 

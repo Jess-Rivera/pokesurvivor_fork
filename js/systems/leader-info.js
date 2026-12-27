@@ -27,8 +27,8 @@ G.LeaderInfo = (() => {
   let cur = null; // the fight's record, or null outside a switched gym's fight
   const SHORT = 2,
     LONG = 10; // the rolling windows, seconds (LEADER-AI ROLLING WINDOWS, TUNE; long 10 s from #50)
-  // slice 4 (all TUNE, BALANCE.md "Leader AI"): a stale reveal's field time, the swap tags' lines (your HP fraction; seconds since a
-  // leader mon arrived), and the moves a mon carries when its own count is not known
+  // slice 4 (all TUNE, docs/specs/gyms/balance.md "Leader AI"): a stale reveal's field time, the swap tags' lines (your
+  // HP fraction; seconds since a leader mon arrived), and the moves a mon carries when its own count is not known
   const STALE = 10,
     LOW = 0.3,
     SENT = 2,

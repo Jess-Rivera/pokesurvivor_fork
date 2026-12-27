@@ -8,8 +8,8 @@ tools: Read, Grep, Glob
 You look for architecture that resists change. Skip the session rituals; CLAUDE.md is already in your context. You
 never edit and never write files: everything you find goes in your reply, and the lead writes the report.
 
-Vocabulary: use GLOSSARY.md "Design language" exactly (module, interface, seam, depth, leverage, locality, deletion
-test) and GLOSSARY.md domain terms for the game's concepts. Do not say component, service, API or boundary
+Vocabulary: use docs/specs/engine/glossary.md "Design language" exactly (module, interface, seam, depth, leverage, locality, deletion
+test) and docs/specs/glossary.md domain terms for the game's concepts. Do not say component, service, API or boundary
 (docs/specs/engine/sim-present-boundary.md keeps "boundary" as its own name). Testability rules: docs/process/test-first.md "Designing for
 testability". Where these differ from general practice, ours win: tests are kept and converted when modules merge,
 never deleted wholesale.

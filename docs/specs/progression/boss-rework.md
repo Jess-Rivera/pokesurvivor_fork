@@ -2,7 +2,7 @@
 
 - **Role:** Progression and encounters spec (QA-06). Body partly reconciled to this role (B5a1: escalation, badges and the pilot gym rulings added; the in-region rules from the 2026-10-28 answers tagged). The loop design (QA-08) is recorded in section 4a (B5a2, 2026-10-28, approved, not built); the change log and touch points (section 6) moved to history in B5b.
 - **Owns:** Run progression, level curve, gyms, elites, Elite Four, escalation, badges, region completion and loops.
-- **Does not own:** Combat rules including status effects (docs/specs/moves/combat-rules.md); gym roster data (docs/specs/gyms/gym-rosters.md); authoring format (docs/specs/gyms/boss-authoring.md); tuned numbers (BALANCE.md); work tracking (STATE.md).
+- **Does not own:** Combat rules including status effects (docs/specs/moves/combat-rules.md); gym roster data (docs/specs/gyms/gym-rosters.md); authoring format (docs/specs/gyms/boss-authoring.md); tuned numbers (docs/specs/balance.md); work tracking (STATE.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** 2026-10-28 (B5a1, sections 1 to 4; B5a2, section 4a), against js/systems/gym.js, js/systems/elites.js, js/data/gyms.js and js/core/stats.js (levelForTime).
 
@@ -125,9 +125,9 @@ Every rule below is [Approved] and approved, not built (code differs, see TODO: 
   - Unlock Safeties: same map, the timer continues, Loop becomes N+1, and the gyms and Elite Four run again. The name means only "continue to Loop N+1" (Q8). The performance-scaled (DDA) version from 2026-10-17 is dropped.
 - [Approved] After each later loop the choice is Return Home or Keep Going. Return Home pays the completion bonus, escalating per loop completed. Keep Going is Unlock Safeties.
 - [Approved] The level clock is uncapped across loops and Next Region (Q5). The L50 clamp applies only until all 8 gyms of the current run are beaten, as in section 1.
-- [Approved] The completion bonus (escalating per loop) replaces the 60 and 90 minute time bonus (Q12, A.3-1). Bonus numbers: current value TBD, see BALANCE.md when set.
+- [Approved] The completion bonus (escalating per loop) replaces the 60 and 90 minute time bonus (Q12, A.3-1). Bonus numbers: current value TBD, see docs/specs/balance.md when set.
 - [Approved] Later runs in a region may start at any loop already cleared, with the clock at 0:00.
-- Pointer: the Legendary Boss after Loop 6, The Climb, Arceus and Descendant Mutation are recorded in GDD.md (B6a).
+- Pointer: the Legendary Boss after Loop 6, The Climb, Arceus and Descendant Mutation are recorded in docs/specs/progression/endgame.md (B6a).
 - [Open] O1. When does Gym 1 of Loop N+1 spawn (4:00 after returning from the fourth Elite Four)?
 - [Open] O2. In Loop 2 and later, does the post-gym slow ramp simply continue, and what curve applies to a run started at Loop N from 0:00?
 - [Open] O3. Elite Four levels are hard-set; with an uncapped clock in later loops, do they stay at the authored values?
@@ -141,7 +141,7 @@ Every rule below is [Approved] and approved, not built (code differs, see TODO: 
 - Remove Arceus's Judgment (judgment.js 706 lines, its hooks in spawner.js and rift.js, `G.Judgment.AT`, related achievements, missions and lang-en.js keys).
 - Remove the old boss AI (bossInit, bossMove, bossStart, bossCast, bossEnd, enrage in enemy.js) once nothing uses it.
 - Remove BOSS_SLOTS, bossScale (enemies.js), spawnBoss and bossIdx (spawner.js).
-- Mark the jefe / grieta rows in docs/reference/spanish-code-reference.md and update ONBOARDING / GDD.
+- Mark the jefe / grieta rows in docs/reference/spanish-code-reference.md and update onboarding.
 
 ## 6. Change log and code touch points (history)
 Removed on 2026-10-28 (B5b). Git keeps the text. Current progression rules are in sections 1 to 4a; code state is in STATE.md and the code itself.

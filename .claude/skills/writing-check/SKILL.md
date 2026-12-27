@@ -38,7 +38,7 @@ as they were. CLAUDE.md wins wherever this file differs.
   the number.
 - Plain words: "use" not "utilize", "start" not "initiate", "because" not "due to the fact that", "to" not "in
   order to".
-- One name per thing. Use the GLOSSARY.md term and do not rotate synonyms.
+- One name per thing. Use the docs/specs/glossary.md term and do not rotate synonyms.
 - Keep hedges exactly as strong as the source. Dropping "probably" changes the claim.
 - Cut empty intensifiers. Keep adverbs that carry degree or mechanism.
 

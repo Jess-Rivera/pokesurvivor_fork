@@ -12,7 +12,7 @@ Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic
 ## The cycle
 1. **Seams, in the prose plan.** The plan (no code) has a "Seams" section: each seam under test (the G.* surface you observe from outside), with one line on what it catches and what it misses. Jess's OK on the plan confirms them. No test at an unconfirmed seam.
 2. **Vertical slices.** One scenario, then the minimal code to pass it, then repeat. Never write all the scenarios first. Show the red run, then the green run. Write only enough code to pass the test, nothing speculative.
-3. **Relations, not values** (Jess, 2026-11-14, decision 2026-11-14-tests-check-relations-not-values). A check compares outputs the code produces with each other. No expected number is written into the test, and no check takes tuning data (js/data numbers, TUNE and BASE constants, BALANCE values) as its expectation, so a retune never breaks a test when nothing is wrong. Four kinds:
+3. **Relations, not values** (Jess, 2026-11-14, decision 2026-11-14-tests-check-relations-not-values). A check compares outputs the code produces with each other. No expected number is written into the test, and no check takes tuning data (js/data numbers, TUNE and BASE constants, balance.md values) as its expectation, so a retune never breaks a test when nothing is wrong. Four kinds:
    - **Parity**: a leader gives the same result as you with the same build (COMBAT-RULES "Host model", LEADER PRINCIPLE).
    - **Does what it says**: a setting moves its output the way its name says, on made-up inputs (x2 doubles, a higher weight never lowers its goal, inside a band counts and a pixel past it does not).
    - **Wiring**: authored data or a game constant arrives where it is used, unchanged (the swap lock in the swap's first frame equals G.Team.SWAP_LOCK). A grep of how files are connected is not wiring.
@@ -28,7 +28,7 @@ Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic
 Load the real modules. Stub only what the browser provides (world, camera, FX, the gym clock; the harnesses use a Proxy no-op). Time and randomness are the boundary: pin them. Never mock your own modules or internal collaborators, and assert through the G.* surface, not by reaching into private state. Mutation copies use the existing `<PREFIX>_<FILE>` environment overrides.
 
 ## Designing for testability
-Adapted from mattpocock/skills (codebase-design). Terms are in GLOSSARY.md "Design language".
+Adapted from mattpocock/skills (codebase-design). Terms are in docs/specs/engine/glossary.md "Design language".
 - **The interface is the test surface.** Callers and tests cross the same seam. If a scenario has to reach past the interface into private state, the module is probably the wrong shape.
 - **Take inputs, do not reach for them.** Pass time, randomness and world state in, so a harness can pin them, instead of reading globals deep inside.
 - **Return results where it is cheap**, instead of only changing state, so a scenario can assert on the return.

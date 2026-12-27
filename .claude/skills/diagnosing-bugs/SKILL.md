@@ -12,7 +12,7 @@ user-invoked only. -->
 
 A discipline for hard bugs. Skip phases only when explicitly justified. Run it when Jess says "diagnose" or "debug this"; an obvious failure (a check pointing at the line) goes straight to a fix plan instead.
 
-Read GLOSSARY.md and the spec that owns the area (MOVE-INTENT, COMBAT-RULES, BOSS-REWORK, GYM-ROSTERS, combat-architecture) before theorising. Never show secrets (none are expected in this local game; if one appears, write `<REDACTED>`).
+Read docs/specs/glossary.md and the spec that owns the area (MOVE-INTENT, COMBAT-RULES, BOSS-REWORK, GYM-ROSTERS, combat-architecture) before theorising. Never show secrets (none are expected in this local game; if one appears, write `<REDACTED>`).
 
 **Edit boundary (CLAUDE.md "Edit boundary and workflow").** Phases 1 to 4 must not edit shipped game files. Loops and probes live in tools/ (free-edit) or are injected into the page by the headless script. A temporary debug line in game code needs a heads-up in chat first. The fix (Phase 5) is a game-code change: give Jess a prose plan with NO code and wait for the OK.
 
