@@ -44,12 +44,9 @@ docs/proposals/review-build/
 .claude/settings.local.json
 
 #docs/proposals
-docs/proposals/old-bottom-up/
 docs/proposals/enemy-behavior-report.*
 docs/proposals/enemy-class-review.md
 docs/proposals/enemy-classes.draft.js
-docs/proposals/classify_species.py
-docs/proposals/hand-overrides.json
 
 # Pending-delete folder (website/SEO pages moved out of the game)
 _delete_/
@@ -62,9 +59,7 @@ _delete_/
 
 # itch.io restricted-page password: never commit to the public repo
 not-itch-pw.txt
-docs/move_rework_holding/api_learnset_dataset.json
 .aider*
-docs/*-snapshot.*
 assets/tileset/_not-shipped/*
 # gridded reference copies of the B/W rips, rebuilt by python tools/grid_rips.py
 /assets/ui/BW Pokedex rip/_grid/

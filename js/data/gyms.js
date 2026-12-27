@@ -23,7 +23,7 @@ G.Gyms = (() => {
   const LEVEL_OFFSET = 4;
   const TTK = 60; // target seconds of focused fire (Jess, 2026-10-19: about 60 s for the pilot)
   const ENRAGE_AFTER = 120; // seconds after engagement
-  const LOOPS = 6; // loops per region (docs/FULL-GAME-STRUCT.md); loop N fields N roster slots
+  const LOOPS = 6; // loops per region (BOSS-REWORK.md section 4a); loop N fields N roster slots
   const MAX_MOVES = 4;
   // Placeholder stage bands (TUNE, docs/GYM-ROSTERS.md): a 2-stage line shows its final form at 35; a 3-stage line shows its mid form at 20.
   const STAGE_BANDS = { mid: 20, final: 35 };

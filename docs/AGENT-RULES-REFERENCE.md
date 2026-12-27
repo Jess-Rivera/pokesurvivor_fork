@@ -22,10 +22,10 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - DECISIONS.md and docs/decisions/ are a log, not a settled register. The spec named in an entry's `Canonical:` line wins.
 - MOVE-AXIS-SCHEMA owns move grammar, combat-architecture owns move runtime, MOVE-INTENT owns per-move rulings. An ID that starts with `move-consistency-review:` names a review that is only in git history.
 - A MOVE-INTENT ruling beats COMBAT-RULES and the grammar defaults for the named move.
-- COMBAT-RULES beats BOSS-REWORK 3c, the archive, the stat-model notes, BUFF-TABLE, BALANCE and architecture D6 to D11 for combat rules.
+- COMBAT-RULES beats BOSS-REWORK 3c, BALANCE and architecture D6 to D11 for combat rules.
 - GDD is an umbrella; the subsystem specs win.
 - BOSS-REWORK is the progression spec, not a tracker; STATE owns tracking.
-- FULL-GAME-STRUCT is history. GYM-ROSTERS rules defer to BOSS-REWORK.
+- GYM-ROSTERS rules defer to BOSS-REWORK.
 - CLAUDE.md is the only home for agent rules (with this file as the long text of its short sections). CONTEXT, STATE, slice-overview and DECISIONS do not restate rule text.
 - Stage and trap precedence (trackers and Cap, ladder, QA-10 trap rule over E1): docs/COMBAT-RULES.md.
 

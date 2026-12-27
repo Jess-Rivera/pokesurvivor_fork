@@ -134,7 +134,7 @@ Every rule below is [Approved] and approved, not built (code differs, see TODO: 
 - [Open] O4. Do badge boosts stack again when the same gym is beaten in a later loop?
 - [Open] O5. Which loop does Next Region start at (Loop 1?)
 - [Open] O6. The old Keep Going idea "XP, damage and HP multipliers all go up each loop": drop it, or keep it as [Proposed]?
-- History (superseded, never tagged): QA-08 answer items 3a, 4a and 5 (elite trigger, gym trigger, Elite Four one at a time), overridden by Q3, Q2 and Q6; the DECISIONS.md 2026-10-17 Enemy HP model "PHASE 2" Unlock Safeties text (DECISIONS:226-248, moves to the archive in B8, Q20); docs/FULL-GAME-STRUCT.md:11 inheritor graft (replaced by Descendant Mutation, moves and typing go to another mon, Q9) and Arceus gated on owning every legendary (replaced by The Climb's 9th completion point, Q10).
+- History (superseded, never tagged): QA-08 answer items 3a, 4a and 5 (elite trigger, gym trigger, Elite Four one at a time), overridden by Q3, Q2 and Q6; the DECISIONS.md 2026-10-17 Enemy HP model "PHASE 2" Unlock Safeties text (DECISIONS:226-248, moves to the archive in B8, Q20); the inheritor graft (replaced by Descendant Mutation, moves and typing go to another mon, Q9) and Arceus gated on owning every legendary (replaced by The Climb's 9th completion point, Q10).
 
 ## 5. Cleanup list (DEFERRED to the last slice of this branch)
 - Unhook rift spawning (rift.js) but keep legendary flags, data and code for the later legendary feature.

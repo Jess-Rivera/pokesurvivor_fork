@@ -7,8 +7,8 @@
 - **Last reconciled:** not yet
 
 Per-leader rosters for the boss rework. Companion to BOSS-REWORK.md (gym framework,
-locked design) and docs/FULL-GAME-STRUCT.md (loop/region scope). This file is the
-roster DATA; the rules that consume it live in those two docs. Species, types and
+locked design) and its section 4a (loop/region scope). This file is the
+roster DATA; the rules that consume it live there. Species, types and
 base stats are sourced from pokeapi-master (data/v2/csv); the roster CHOICE (which
 mons, in what order) is a design decision per leader.
 
@@ -67,7 +67,7 @@ mons, in what order) is a design decision per leader.
 - LEGENDARY RULE REAFFIRMED (2026-10-22, Jess): Mewtwo was considered as a gym mon
   (Blaine for the Cinnabar lab, Giovanni for the anime Team Rocket link) and REJECTED.
   Reason: regional legendaries are bespoke scripted fights and a post-loop-6 unlock
-  (FULL-GAME-STRUCT); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
+  (BOSS-REWORK.md section 4a); a gym Mewtwo would pre-empt that fight and muddy the per-legendary
   achievement. No exceptions are open.
 
 - ELITE FOUR OUTSIDE GEN-1 (LOCKED 2026-10-22, Jess): the E4 is the final round before
@@ -615,4 +615,4 @@ follow the same six-line / loop-N-fields-first-N rule.
 
 Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, Paldea. Each gets the same
 six-slot roster-line structure when authored. Per-region legendary counts and the
-loop/legendary scope are in docs/FULL-GAME-STRUCT.md.
+loop/legendary scope are in BOSS-REWORK.md section 4a.

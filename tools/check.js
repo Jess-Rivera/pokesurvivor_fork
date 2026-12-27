@@ -16,7 +16,6 @@ const SKIP = new Set([
   'out',
   '.git',
   '_delete_',
-  'old-bottom-up',
   'review-build',
   'shots2b',
   '__pycache__',

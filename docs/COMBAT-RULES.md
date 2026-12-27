@@ -6,7 +6,7 @@
 - **Status home:** STATE.md.
 - **Last reconciled:** 2026-10-28 (B3a), against js/core/stats.js, js/data/types.js, js/systems/status.js and js/systems/stages.js.
 
-Precedence: this file beats BOSS-REWORK section 3c, docs/stat-model-design-notes.md, docs/BUFF-TABLE.md, BALANCE.md and the combat-architecture D6 to D11 entries for general combat rules. A ruling in docs/MOVE-INTENT.md beats this file for the named move.
+Precedence: this file beats BOSS-REWORK section 3c, BALANCE.md and the combat-architecture D6 to D11 entries for general combat rules. A ruling in docs/MOVE-INTENT.md beats this file for the named move.
 
 Tags are defined in CLAUDE.md: [Approved], [Legacy behavior], [Proposed], [Open].
 

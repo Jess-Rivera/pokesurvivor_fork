@@ -283,7 +283,7 @@ have identical HP at the same level (consistency goal met).
 - Effect: 252 EVs in one stat, base 80, 0 IV: +29% / +33% / +36% at L10 / L25 / L50 (HP +17% / +20% / +22%). Movement with 252 Speed EVs: base 30 76.0 -> 100.9 px/s, base 65 107.0 -> 135.0, base 100 136.0 -> 138.6.
 
 ## Movement / Speed stat (base-stats feature, slice 1) — LOCKED 2026-10-17
-Tunables for the Speed -> movement identity model (see docs/stat-model-design-notes.md). Chosen by
+Tunables for the Speed -> movement identity model. Chosen by
 feel with the interactive tuner over the real 966-species roster:
 - SPEED_MEDIAN = 65 (VERIFIED from the 966-species roster and default-forms API; the design doc's
   original 70 was the all-forms median and is wrong for this game). Denominator of r = Speed / SPEED_MEDIAN.
