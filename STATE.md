@@ -1,30 +1,30 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, cloud code removal steps 1 and 2 for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
+Last updated: 2026-12-27, the data folder move and the cloud code removal for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
 
 ## START HERE
-#262 (repo restructure) comes before the #130 map method. Jess approved both plans in `docs/AI Outputs/Issue-262/`. No plan question is open.
-1. `262 - Move Data Folder Plan.md`: not started. The guard allows `git mv` now. Make the rename commit first, then the path-fix commit.
-2. `262 - Cloud Code Removal Plan.md`: steps 1 and 2 are committed. Next is step 3 (online screens), then 4 (`js/core/db.js` and sign-in), 5 (`js/net/`) and 6 (config, docs, privacy text, `index.html`).
-   - `menu.js`, `goals-ui.js` and `settings-ui.js` still read `G.Social`. `needOnline` in `social-ui.js` holds the toast text of the Friends and Leaderboard rows. Keep the toast when that file goes.
-   - `gyms-only-harness.js` renders the public profile (`G.ProfileUI`), which step 3 removes.
-   - Smoke tests: `login/local-account-keeps-save` and `main-menu/online-rows-toast` MUST pass after each step.
-3. Then the other moves of `docs/AI Outputs/Repo-Structure/folder-structure.md`. After #262 merges: the #130 map method.
+#262 (repo restructure) comes before the #130 map method. The build of both plans in `docs/AI Outputs/Issue-262/` is complete.
+1. Next: the other moves of `docs/AI Outputs/Repo-Structure/folder-structure.md`. Each move has two commits: the `git mv` commit, then the path-fix commit.
+2. After #262 merges: the #130 map method.
 
 ## Done this session
-- `docs/HUD-STYLE.md`, `docs/UI-PALETTES.md` and the 2 tools that read them are deleted. No check compares the 18 type colors now. `tokens.js` is their only source.
-- The mission date ids are in `progress.js`. The co-op branches are out of the game code.
+- The move data is in `tools/move-data/`. `js/data/moves-generated.js` changed only in its header path.
+- The online screens, the cloud half of `js/core/db.js`, `js/net/`, the Firebase config and the cloud docs are gone. The git tag `cloud-phase-reference` holds them.
+- The Friends and Leaderboard rows keep their toast. It is in `menu.js` now (`onlineRowNotice`).
 
 ## Owed by Jess
 - `git push`.
-- A solo run from `dev.html` on an existing save (feel test of step 2).
-- `api_learnset_dataset.json` (41 MB, on the home computer only): delete it or keep it. Git cannot restore it.
-- The room card terminology issue.
+- A solo run from `dev.html` on an existing save (feel test of cloud steps 3 to 6).
+- The new text under "Forgot your password?" on the login screen: "A forgotten password cannot be recovered. Create a new account instead." The old text named Google.
+- `docs/move_rework_holding/api_learnset_dataset.json` (41 MB, on the home computer only): delete it or keep it. Git cannot restore it.
+- An issue for the terminology of room cards.
 
 ## Watch
+- `G.DB.commit` takes no argument now. About 40 calls still pass `true` or `'run'`, and the argument does nothing.
+- Three files in `docs/decisions/` still name `docs/move_rework_holding/`. The end-goal test of #262 permits this.
 - `colours-pages.js` line 5 and lines 276 to 279 still name the generator. Jess said to leave them.
-- `run-review/run-review-look` and `move-shop/tr-shop-look` can fail in a group run and pass alone.
+- `run-review/run-review-look`, `move-shop/tr-shop-look` and `level-up/library-screen` can fail in a group run and pass alone.
 - DECISIONS.md (69 KB) and BALANCE.md (65 KB): #262 generates the index and splits BALANCE.
 
 ## Open owner decisions

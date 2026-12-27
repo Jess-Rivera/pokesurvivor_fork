@@ -309,3 +309,10 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Decided (Jess): the Friends and Leaderboard rows keep their toast. The cloud half of `db.js` goes. The privacy text says that all saves are stored locally. The guard allows `git mv` without the force flag.
 - Broke: two harnesses after step 2 (a stray comma, a check of the removed revive time). Both are fixed. js/, css/, dev.html and tools/ changed. check.js passed. The smokes passed 349 of 351, and the other two passed alone.
 - Stopped at: the data folder move and cloud step 3, not started.
+
+## 2026-12-27 later (Claude Code, home), data folder move and cloud removal steps 3 to 6 (#262)
+- Changed: the move data went to `tools/move-data/`, and 12 unused files are gone. The online screens, the cloud half of `db.js`, `js/net/`, the Firebase config and 4 cloud docs are gone. The unused translations went with them.
+- Decided: no new ruling. Prettier and ESLint skip `tools/move-data/`, as they skipped `docs/`.
+- Checked: a save from the old code loads the same way in the old code and in the new code. js/, css/, dev.html and tools/ changed. check.js passed after each step. `index.html` is built again and boots.
+- Broke: nothing stayed broken. The full smoke suite after step 5 passed 349 of 351. `level-up/library-screen` and `move-shop/tr-shop-look` passed alone.
+- Stopped at: the other file moves of `folder-structure.md`, not started.
