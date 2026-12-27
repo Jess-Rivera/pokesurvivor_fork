@@ -80,7 +80,7 @@ G.U = {
 
   /**
    * Pokemon type colours, from the design tokens (js/ui/lib/tokens/tokens.js, color.type.<type>.<tone>; the Bulbapedia
-   * Scarlet/Violet palette, docs/HUD-STYLE.md "Type colours", checked by tools/type_colors.js). TYPE_COLOR is the Base
+   * Scarlet/Violet palette). TYPE_COLOR is the Base
    * tone, for fills, projectiles and effects. TYPE_COLOR_LIGHT is for highlights and for type-coloured text drawn over
    * the map (Base is too dark there for Ghost, Dark, Ground). TYPE_COLOR_DARK is for shades and outlines.
    */

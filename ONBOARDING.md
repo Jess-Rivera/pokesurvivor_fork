@@ -162,7 +162,7 @@ directly in English, with no `lang-en.js` entry.
   `hud-kit-items.js` (scroll box, item pieces; passes the tooltip layer on), `hud-kit-hp-bars.js` (roster card, dark HP bar) and
   `hud-kit-chips.js` (status and effect chips), each reading only `G.HudKit`; then `hud-overlay.js` (`G.HudOverlay`:
   mounts the layer, joins the four into `G.HudOverlay.kit`, the per-frame read), then the `hud-*-panel.js` panels and
-  the pause, End Run and EV screens, which read only `G.HudOverlay.kit` (docs/HUD-STYLE.md).
+  the pause, End Run and EV screens, which read only `G.HudOverlay.kit`. The look reference is the UI library (tools/library.html).
 - The UI library's primitives, `js/ui/lib/primitives/<piece>/` (a `.js` and a `.css` each, loaded before the behavior
   layer). #239 added `slider/` (`G.Lib.Slider`, slider.track), `tabs/` (`G.Lib.Tabs`, tab.rail),
   `toggle/toggle-button.js` (`G.Lib.ToggleButton`, toggle.button) and the `Cycler` in `field/field.js` (field.cycler).

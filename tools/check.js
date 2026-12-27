@@ -117,8 +117,8 @@ for (const name of decisionFiles) {
   }
 }
 info('decision front matter: ' + decisionFiles.length + ' file(s) checked');
-// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as
-// library_doc_colours.js matches, no G.Tokens read) and no markup (no html tagged template); and the moved code's
+// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour,
+// no G.Tokens read) and no markup (no html tagged template); and the moved code's
 // old homes only pass it on (no direction reader or nearest-item step in the window kit, no jitter rule in the HUD
 // kit, no keydown listener in ui.js's ask).
 const behaviorDir = path.join(root, 'js', 'ui', 'lib', 'behavior');
@@ -161,7 +161,6 @@ for (const [name, args, show] of [
   ['validate_moves.js', ['--resolved'], /^resolved moves:/],
   ['export_learnsets.js', ['--check'], /current/],
   ['gym_contact.js', ['--check'], /current/],
-  ['type_colors.js', [], /current/],
   ['species_names.js', [], /current/],
   ['items_report.js', ['--check'], /current/],
   ['evolvable_data.js', ['--check'], /current/],

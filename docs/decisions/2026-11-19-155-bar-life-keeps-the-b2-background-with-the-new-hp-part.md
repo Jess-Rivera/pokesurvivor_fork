@@ -3,7 +3,7 @@ title: "#155 bar.life keeps the B2 background and takes run.hud.playerActive.bar
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then js/ui/lib/primitives/bar/ and docs/HUD-STYLE.md."
+canonical: "this file until #126 applies it; then js/ui/lib/primitives/bar/ and tools/library.html."
 ---
 # 2026-11-19: #155 bar.life keeps the B2 background and takes run.hud.playerActive.bar's HP part (Jess)
 
@@ -13,4 +13,4 @@ canonical: "this file until #126 applies it; then js/ui/lib/primitives/bar/ and 
   two rows (14 in all) for the thicker track; 231 art pixels wide, so the track is 207.
 - Applied at #126. Board: tools/library/bars-draft.js (lifeRows, lifeBarHtml), reading the letters from hud-exp-draft.js.
 
-Canonical: this file until #126 applies it; then js/ui/lib/primitives/bar/ and docs/HUD-STYLE.md.
+Canonical: this file until #126 applies it; then js/ui/lib/primitives/bar/ and tools/library.html.

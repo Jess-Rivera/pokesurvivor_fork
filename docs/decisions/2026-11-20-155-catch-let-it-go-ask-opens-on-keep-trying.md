@@ -3,7 +3,7 @@ title: "#155 the catch screen's Let It Go keeps its ask and opens on Keep trying
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then the dialog rule's home in docs/HUD-STYLE.md or the modal spec."
+canonical: "this file until #126 applies it; then the dialog rule's home in tools/library.html or the modal spec."
 ---
 # 2026-11-20: #155 the catch screen's Let It Go keeps its ask and opens on Keep trying (Jess)
 
@@ -18,4 +18,4 @@ canonical: "this file until #126 applies it; then the dialog rule's home in docs
 - Still pending under the same rule: a Move Shop buy that replaces a move (no refund for the old one).
 - Board: tools/library/catch-draft.js (CATCH_ASK). Applied at #126.
 
-Canonical: this file until #126 applies it; then the dialog rule's home in docs/HUD-STYLE.md or the modal spec.
+Canonical: this file until #126 applies it; then the dialog rule's home in tools/library.html or the modal spec.

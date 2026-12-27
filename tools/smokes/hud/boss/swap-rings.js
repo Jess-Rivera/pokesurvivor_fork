@@ -1,4 +1,4 @@
-// A leader swap on the enemy name bar (#64, HUD-STYLE): the outgoing ring turns black, the incoming one is active and
+// A leader swap on the enemy name bar (#64): the outgoing ring turns black, the incoming one is active and
 // pulses through its 0.5 s send-in i-frames, the bar names the new Pokemon with no piece cut; once the i-frames end the
 // ring holds solid. Then a fainted (benched) member's circle is dimmed.
 'use strict';

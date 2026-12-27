@@ -3,7 +3,7 @@ title: "#155 the bars fold to the Unified colours; a hit's cut piece flashes whi
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "js/ui/lib/primitives/bar/bar.js header and docs/HUD-STYLE.md \"Motion\", once #126 applies it; until then this file."
+canonical: "js/ui/lib/primitives/bar/bar.js header and tools/library.html, once #126 applies it; until then this file."
 ---
 # 2026-11-19: #155 the bars fold to the Unified colours; a hit's cut piece flashes white, goes grey and falls (Jess)
 
@@ -17,4 +17,4 @@ canonical: "js/ui/lib/primitives/bar/bar.js header and docs/HUD-STYLE.md \"Motio
 - Not taken: a flat paper piece; a drift to the left, alternating, or away from the attacker.
 - Applied at #126. Board: Bars, Unified tab (tools/library/bars-draft.js, bars-draft.css).
 
-Canonical: js/ui/lib/primitives/bar/bar.js header and docs/HUD-STYLE.md "Motion", once #126 applies it; until then this file.
+Canonical: js/ui/lib/primitives/bar/bar.js header and tools/library.html, once #126 applies it; until then this file.

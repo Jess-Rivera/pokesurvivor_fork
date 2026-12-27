@@ -527,8 +527,7 @@ G.HUD = (() => {
   // An off-screen target gets an arrow that floats ARROW_R world px from the character's middle, pointing at it, with its
   // label beyond the tip. Used by the gym gate (Jess 2026-11-05, it used to sit at the screen edge) and the Move Shop
   // buildings. #67 (Jess, 2026-11-10): three chevrons that snap apart toward the target with a stop-bounce and a shine,
-  // hold open trembling as if straining, then slide back closed. Colours: HUD-STYLE "Wayfinding arrows" (the Attacks set
-  // of UI-PALETTES: Special for gyms, Physical for shops; Base fill, Dark outline, Light for the shine).
+  // hold open trembling as if straining, then slide back closed. Colours: the mainline Attacks set (Special for gyms, Physical for shops; Base fill, Dark outline, Light for the shine).
   // A target on screen gets no arrow, only its label over the roof (wayfindingLabel).
   const ARROW_R = 60;
   // The gym building's roof above the gate point, world px (gym-arena.js: 248 px art at GATE_ART_SCALE 0.5, drawn 4 px low).

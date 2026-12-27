@@ -3,7 +3,7 @@ title: "#155 the UI's design tokens live in one JS data file, type colours inclu
 date: 2026-11-17
 issues: [155]
 area: ui
-canonical: "js/ui/lib/tokens/tokens.js header; docs/HUD-STYLE.md \"Type colours\". Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md."
+canonical: "js/ui/lib/tokens/tokens.js. Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md."
 ---
 # 2026-11-17: #155 the UI's design tokens live in one JS data file, type colours included (Jess)
 
@@ -17,4 +17,4 @@ canonical: "js/ui/lib/tokens/tokens.js header; docs/HUD-STYLE.md \"Type colours\
 - The board is tools/library.html (Jess's mockup assets/excalidraw/pokeswarm-library-html.excalidraw): it loads only the
   library's files and draws pieces with placeholder data. It replaces tools/ui-library.html once it covers it.
 
-Canonical: js/ui/lib/tokens/tokens.js header; docs/HUD-STYLE.md "Type colours". Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md.
+Canonical: js/ui/lib/tokens/tokens.js. Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md.

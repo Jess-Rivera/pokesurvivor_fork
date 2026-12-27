@@ -1,4 +1,4 @@
-// The weather card (#65, HUD-STYLE): rain slides in with its white icon and a timer; once it lands (the 0.6 s slide)
+// The weather card (#65): rain slides in with its white icon and a timer; once it lands (the 0.6 s slide)
 // the card runs to the screen edge, its name in Water's Light colour, the timer Light over Base, and the icon under the
 // stripe layer.
 'use strict';

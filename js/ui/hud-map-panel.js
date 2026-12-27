@@ -1,6 +1,6 @@
 /* ============ hud-map-panel.js: the map panel (top right) and the kills line (top centre) (#65, on the HTML HUD) ============
  * A panel of js/ui/hud-overlay.js (the core and its kit). Layout: the wireframe's top right and top centre
- * (assets/excalidraw/run_screen_mockup.png). Look and numbers: docs/HUD-STYLE.md "Map panel and kills line".
+ * (assets/excalidraw/run_screen_mockup.png).
  *
  * Top right, right-aligned: World Level (the level enemies spawn at, G.Enemies.levelForTime, a large BoldPixels number
  * over its label), then Region and Map in dim text, then the weather card while a weather is on.
@@ -49,7 +49,7 @@ G.HudMapPanel = (() => {
     card = signal(null), // { key, kind, phase: 'enter' | 'exit' | 'fade' } or null
     cardTimeLeft = signal(1); // 1 to 0, the weather's time left; the timer inside the card's lower rim
 
-  // ---------- the weather card's shape: b2-lower Y1 to AA3 (HUD-STYLE "Map panel and kills line") ----------
+  // ---------- the weather card's shape: b2-lower Y1 to AA3 ----------
   // The B2 tab: a raised tab top left (the rip's katakana, here the icon), a dark stripe with a pointed left end between
   // two Light lines (the rip's "POKEMON", here the weather's name), and a body under it. The rip's right side is cut
   // flat, so the card runs into the screen's right edge. Drawn at 3 px per art pixel. The rip's greens are the weather's

@@ -1,4 +1,4 @@
-// tools/smokes/lib/hud.js: steps the HTML HUD tests share (#213, from smoke-hud-overlay.js; docs/HUD-STYLE.md). The HUD
+// tools/smokes/lib/hud.js: steps the HTML HUD tests share (#213, from smoke-hud-overlay.js). The HUD
 // has fixed pixel sizes measured at 1080p, so every HUD test runs in a 1920 x 1080 window (HUD_VIEWPORT). The roster,
 // the bags, the DPS panel and the character info panel read their panel's own layout tables (G.HudPlayerPanel.LAYOUT
 // and the rest), never hand-copied numbers (#218, decision 2026-12-02-213-the-retune-test).

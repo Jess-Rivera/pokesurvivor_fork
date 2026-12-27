@@ -17,4 +17,4 @@ canonical: "tools/library/run-shops-draft.js (run.hud.moveMart)"
 - Reroll Positive, Leave Neutral (button.glitch). The window is as wide as the team grid.
 - Board: tools/library/run-shops-draft.js. Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Move Shop".
+Canonical: this file until #126 applies it; then tools/library.html.

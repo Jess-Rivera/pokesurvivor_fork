@@ -174,7 +174,7 @@ G.UI = (() => {
     if (layer && layer.ready) layer.holdToasts(stopped);
   }
 
-  /** One type chip (#81, HUD-STYLE "Type chips"): the SV Base fill, the SV Dark rim, the type's name. */
+  /** One type chip (#81): the SV Base fill, the SV Dark rim, the type's name. */
   function typeChip(type) {
     return `<span class="type" style="background:${G.U.TYPE_COLOR[type]};--type-rim:${G.U.TYPE_COLOR_DARK[type]}">${G.U.TYPE_NAME[type]}</span>`;
   }

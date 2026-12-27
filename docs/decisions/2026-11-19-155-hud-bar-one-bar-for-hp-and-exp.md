@@ -3,7 +3,7 @@ title: "#155 run.hud.playerActive.bar is one B2 bar for HP and EXP; EXP leaves t
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 applies it; until then this file."
+canonical: "js/ui/hud-player-panel.js header and tools/library.html, once #126 applies it; until then this file."
 ---
 # 2026-11-19: #155 run.hud.playerActive.bar is one B2 bar for HP and EXP; EXP leaves the portrait ring; HP numbers outside, centred, current HP held still (Jess)
 
@@ -19,4 +19,4 @@ canonical: "js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 ap
 - Not taken: numbers inside the holder (no room at 20 px); a 7-row track (grew the bar outward).
 - Applied at #126. Board: tools/library/hud-exp-draft.js, hud-health-draft.js.
 
-Canonical: js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 applies it; until then this file.
+Canonical: js/ui/hud-player-panel.js header and tools/library.html, once #126 applies it; until then this file.

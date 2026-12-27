@@ -194,7 +194,7 @@ function buildCodeMap() {
   };
 }
 
-// A Canonical: line is prose ("then docs/HUD-STYLE.md, ..."), so each ".md" mention is resolved by trying the words
+// A Canonical: line is prose ("then docs/EXAMPLE.md, ..."), so each ".md" mention is resolved by trying the words
 // before it from longest to shortest, against the repo root, the doc folders, and finally any file with that name.
 let markdownByName = null;
 function resolveCanonicalTargets(canonicalText) {

@@ -93,10 +93,11 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 
 ## Open
 1. The subfolders of `test/`. The ECS branch decides them.
-2. The delete of `docs/HUD-STYLE.md` (66 KB). Decision `2026-12-26-262-repo-restructure-rules` supersedes the slice-by-slice retirement in decision `2026-11-30-126-hud-style-retires-slice-by-slice`. Thus the delete needs no new decision file. The old decision has a "Superseded in part" line.
-   - `tools/library_doc_colours.js` (line 48) reads the file. Item 6 holds the change. `tools/type_colors.js` (line 11) also reads the file, and the restructure deletes that tool.
+2. Closed 2026-12-27. The delete of `docs/HUD-STYLE.md` (66 KB) is done. Decision `2026-12-26-262-repo-restructure-rules` supersedes the slice-by-slice retirement in decision `2026-11-30-126-hud-style-retires-slice-by-slice`. Thus the delete needs no new decision file. The old decision has a "Superseded in part" line.
+   - `tools/type_colors.js` and its line in `tools/check.js` went in the same commit.
    - 38 files in `docs/decisions/` name `HUD-STYLE.md` in their `canonical:` field. 36 of them date from 2026-11-10 to 2026-11-21, before the retirement. Jess chose the library as the new target.
-   - Jess answered D1 to D4 (see "Jess"). The delete waits for the D2 note in `tokens.js`, the 38 `canonical:` fields and the D4 comment edits.
+   - Done 2026-12-27: the D2 note in `tokens.js`, the 38 `canonical:` fields and the D4 comment edits. `docs/UI-PALETTES.md` and `tools/library_doc_colours.js` are deleted.
+   - Not changed: the 4 `source` strings in `tokens.js` and the 2 notes in `tools/library/colours-pages.js` that name HUD-STYLE. They are board data, and the board does not change.
 3. Other text that names the deleted files. `CONTEXT.md` names `MP-PARKED-NOTES` and the TODO archive as search-only archives. `TODO.md` points to `docs/TODO-notes-2026-11.md`. `ONBOARDING.md` and `docs/UI-PALETTES.md` point to `docs/HUD-STYLE.md`. 30 files name `Old txt files`.
 4. `docs/move_rework_holding/` is data, not docs. `js/data/moves.js`, `js/data/moves-generated.js`, `tools/export_moves.js`, `tools/export_learnsets.js` and `tools/kanto_batch1.js` name the folder. The folder also holds `move-intent-scenarios.json`, which the harnesses use. A delete of game data MUST follow the CLAUDE.md plan rule. Options: move the files that code reads (to `js/data/` or `tools/`), then delete the rest.
 5. The plan for the cloud code removal. `dev.html` loads all 6 files. `js/core/db.js`, `js/ui/social-ui.js`, `js/ui/mod-ui.js`, `js/ui/ui.js`, `js/systems/gym-arena.js` and `sw.js` also name cloud code. The plan MUST name each call site and the change at each one.

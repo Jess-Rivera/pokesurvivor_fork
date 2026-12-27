@@ -14,7 +14,7 @@ G.HudKitHpBars = (() => {
   const { portraitSource, portraitFallback, letterRows, RoundPortrait } = coreKit;
 
   // ---------- the roster card (b2-lower Y15 to AA16): the run screen's roster rows and the pause menu's team panel ----------
-  // HUD-STYLE "Roster rows". The box is drawn at 2 px per art pixel, 32 rows tall; its width varies (the run screen's
+  // The box is drawn at 2 px per art pixel, 32 rows tall; its width varies (the run screen's
   // rows are 139 art pixels, the pause menu's team cards narrower). The same box with no HP bar and a flat body frames
   // the pause menu's detail boxes (any height).
   const ROSTER_ART_PIXEL = 2,
@@ -160,7 +160,7 @@ G.HudKitHpBars = (() => {
 
   // ---------- the HP bars: the library's bar.life and bar.hpExp (155c-3, #218); what changes frame to frame ----------
   /**
-   * One HP bar: the shape, the fill and the cut-and-fall pieces (HUD-STYLE "Motion"). kind: 'life' (bar.life, the enemy
+   * One HP bar: the shape, the fill and the cut-and-fall pieces. kind: 'life' (bar.life, the enemy
    * name bar and the pause detail) or 'hpExp' (bar.hpExp, the character info panel; its width is fixed, and the panel
    * draws its EXP strip). artWidth is a signal (a panel may narrow a life bar for a small window). update() runs once
    * per frame from the panel's sync.

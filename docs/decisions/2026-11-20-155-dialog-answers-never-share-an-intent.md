@@ -3,7 +3,7 @@ title: "#155 a dialog's two answers never share an intent; the back-out is Neutr
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then the dialog rule's home in docs/HUD-STYLE.md or the modal spec."
+canonical: "this file until #126 applies it; then the dialog rule's home in tools/library.html or the modal spec."
 ---
 # 2026-11-20: #155 a dialog's two answers never share an intent; the back-out is Neutral (Jess)
 
@@ -20,4 +20,4 @@ canonical: "this file until #126 applies it; then the dialog rule's home in docs
 - Changes the game at #126: G.UI.ask takes the confirm's intent only (the back-out is always Neutral). Board:
   tools/library/modal-draft.js, glitch-draft.js.
 
-Canonical: this file until #126 applies it; then the dialog rule's home in docs/HUD-STYLE.md or the modal spec.
+Canonical: this file until #126 applies it; then the dialog rule's home in tools/library.html or the modal spec.

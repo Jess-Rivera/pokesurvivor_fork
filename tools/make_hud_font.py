@@ -1,4 +1,4 @@
-"""tools/make_hud_font.py: build the HUD's text font (#61, docs/HUD-STYLE.md "Fonts").
+"""tools/make_hud_font.py: build the HUD's text font (#61).
 
 Reads assets/fonts/Truth-And-Ideals.ttf (left untouched) and writes assets/fonts/Truth-And-Ideals-10px.ttf with three changes:
   1. The em becomes 1000 units. The art's pixel is 100 units, so one font pixel is exactly 1/10 of the font size and the

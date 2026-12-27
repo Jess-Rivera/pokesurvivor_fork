@@ -3,7 +3,7 @@ title: "#155 the game's text uses four faces in three tiers: meta, Pokemon, worl
 date: 2026-11-18
 issues: [155]
 area: ui
-canonical: "docs/HUD-STYLE.md \"Fonts\"."
+canonical: "js/ui/lib/tokens/tokens.js."
 ---
 # 2026-11-18: #155 the game's text uses four faces in three tiers: meta, Pokemon, world (Jess)
 
@@ -19,4 +19,4 @@ canonical: "docs/HUD-STYLE.md \"Fonts\"."
 - Supersedes "Which face for what" (2026-11-13), "Lean on 2x" for HudText (2026-11-10) and, for item tooltips, the
   tooltip font (2026-11-11). The game changes at #126; the board shows it first (155e).
 
-Canonical: docs/HUD-STYLE.md "Fonts".
+Canonical: js/ui/lib/tokens/tokens.js.

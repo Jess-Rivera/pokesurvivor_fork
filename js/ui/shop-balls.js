@@ -78,7 +78,7 @@ G.ShopBallsPane = (() => {
   SELL.left = PANE_WIDTH - SELL.width; // 801
   SELL.top = EXIT_PLACE.top - SELL.gap - BUTTON.height; // 500, under the belts' bottom (390)
   const SHIFT_BUY_COUNT = 10; // balls one Shift press buys (B6)
-  // the Poke Balls pocket colours (docs/UI-PALETTES.md "Bag", kept canon): a holding well's ring
+  // the Poke Balls pocket colours (the mainline bag, kept canon): a holding well's ring
   const BELT_RIM = G.Tokens.ramp('color.rim.belt');
   // what a button that cannot buy says when pressed (#151); "Unable to Afford" is the Shop's other tabs' line
   const REFUSALS = {

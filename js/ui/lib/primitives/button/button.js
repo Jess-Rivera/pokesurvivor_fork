@@ -8,7 +8,7 @@
  * Moved from js/ui/hud-kit.js (155b; it passes them on to the screens), plus button.rounded's refused. #236 removed
  * button.slanted (SlantedButton), the move slot shape at 1.5x, once End Run and the EV screen moved to button.glitch.
  * Colours: js/ui/lib/tokens/tokens.js. Style: button.css. Board: tools/library.html, Primitives, Buttons (stories in
- * button.story.js). Plan: docs/AI Outputs/Issue-155/155b - Buttons Plan.md. Look: docs/HUD-STYLE.md.
+ * button.story.js). Plan: docs/AI Outputs/Issue-155/155b - Buttons Plan.md.
  */
 G.Lib = G.Lib || {};
 G.Lib.Button = (() => {
@@ -49,7 +49,7 @@ G.Lib.Button = (() => {
     return [[left + 4, right - 3 - (left + 4), inner || bodyFill], ...ends];
   }
 
-  // Rim ramps (HUD-STYLE "Pause menu"): white at rest, green on focus.
+  // Rim ramps: white at rest, green on focus.
   const REST_RIM = G.Tokens.ramp('color.rim.rest'),
     FOCUS_RIM = G.Tokens.ramp('color.rim.focus');
   // Menu buttons never take the page's keyboard focus (#89, the Enter bug from #88): a focused page button turns Enter

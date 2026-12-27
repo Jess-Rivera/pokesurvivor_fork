@@ -3,7 +3,7 @@ title: "#155 button.glitch: the rest body is transparent, so the swipe draws the
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md (buttons)."
+canonical: "this file until #126 applies it; then tools/library.html (buttons)."
 ---
 # 2026-11-20: #155 button.glitch: the rest body is transparent, so the swipe draws the button (Jess)
 
@@ -16,4 +16,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md (buttons)."
 - Every button.glitch, every screen. Feel test: with the mouse, a button's full size only shows on hover.
 - Board: tools/library/glitch-draft.js (GLITCH_REST, GLITCH_DISABLED). Applied at #126.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md (buttons).
+Canonical: this file until #126 applies it; then tools/library.html (buttons).

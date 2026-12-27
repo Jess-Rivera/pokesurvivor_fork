@@ -1,5 +1,5 @@
 // tools/copy_portraits.js: copy SpriteCollab's Normal portraits into the game, next to each species' sprites.
-// Ruling: docs/decisions/2026-11-10-hud-portraits-spritecollab-normal-face.md (docs/HUD-STYLE.md "Assets").
+// Ruling: docs/decisions/2026-11-10-hud-portraits-spritecollab-normal-face.md.
 //   portrait/<dex4>/Normal.png            ->  assets/pokemon/<dex>/Portrait.png     (normal)
 //   portrait/<dex4>/0000/0001/Normal.png  ->  assets/pokemon/<dex>/s/Portrait.png   (shiny)
 // Only species the game already has sprites for (a folder in assets/pokemon). Every other SpriteCollab folder is an

@@ -2,7 +2,7 @@
  * One home for the named values the UI is built from: colour palettes, fonts and the page's z-index layers. Each token
  * has a name (color.rim.focus.base, font.hudText, layer.tooltip), a value and a job. The game's code reads its values
  * from here (G.Tokens.color, ramp, typeTable); the library board (tools/library.html) shows every token by name.
- * Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md. Look and rules: docs/HUD-STYLE.md.
+ * Plan: docs/AI Outputs/Issue-155/155 - UI Library v2 Build Plan.md.
  * Loaded first (before js/core/util.js, which reads the type colours from here). Plain data and lookups, no game state,
  * so the harnesses load it in Node too; it writes the CSS variables only when there is a page.
  * A colour value may be another colour token's name (an alias): the token then always shows that token's colour.
@@ -256,8 +256,7 @@ G.Tokens = (() => {
     },
   ];
 
-  // The 18 type colours: the Bulbapedia Scarlet/Violet palette (HUD-STYLE "Type colours", checked against that table by
-  // tools/type_colors.js) as [base, light, dark]. Base for fills, projectiles and effects; Light for highlights and for
+  // The 18 type colours: the Bulbapedia Scarlet/Violet palette as [base, light, dark]. Base for fills, projectiles and effects; Light for highlights and for
   // type-coloured text over the map (Base is too dark there for Ghost, Dark, Ground); Dark for shades and outlines.
   const TYPE_TONES = ['base', 'light', 'dark'];
   const TYPE_COLOURS = {
@@ -271,6 +270,7 @@ G.Tokens = (() => {
     poison: ['#9141CB', '#B884DD', '#5E2A84'],
     ground: ['#915121', '#B88E6F', '#5E3515'],
     flying: ['#81B9EF', '#ADD2F5', '#54789B'],
+    // Psychic's rim #EF4179 and the bond pink #ff8ad8 read close at 2x; Jess judges the pair in the feel test
     psychic: ['#EF4179', '#F584A8', '#9B2A4F'],
     bug: ['#91A119', '#B8C26A', '#5E6910'],
     rock: ['#AFA981', '#CBC7AD', '#726E54'],
@@ -327,7 +327,7 @@ G.Tokens = (() => {
     ),
   });
 
-  // ---------- fonts (HUD-STYLE "Fonts"): the face, its file, the sizes it is crisp at, and its job ----------
+  // ---------- fonts: the face, its file, the sizes it is crisp at, and its job ----------
   // faceRules: the @font-face settings beyond the file, as the game's CSS declares them (the board declares each face
   // from here).
   const FONTS = [

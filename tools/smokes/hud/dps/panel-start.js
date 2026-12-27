@@ -1,4 +1,4 @@
-// The DPS-Upgrades panel at a run's start (#66, #218, HUD-STYLE "DPS-Upgrades panel"): a fresh settings store puts it
+// The DPS-Upgrades panel at a run's start (#66, #218): a fresh settings store puts it
 // Next to Roster (the panel's gap right of the circles, level with key 1) at its own width and scale
 // (G.HudDpsPanel.LAYOUT); the header names the active Pokemon (Squirtle) at 0 DPS; no divider and no card list before
 // a card is picked; the name, number and unit use HudModule, the Michroma file (a "module", Jess 2026-11-10).

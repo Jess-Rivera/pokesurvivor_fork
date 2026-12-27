@@ -3,7 +3,7 @@ title: "#155 run.hud.playerActive.area lines up on the move slots: one stack gap
 date: 2026-11-19
 issues: [155]
 area: ui
-canonical: "js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 applies it; until then this file."
+canonical: "js/ui/hud-player-panel.js header and tools/library.html, once #126 applies it; until then this file."
 ---
 # 2026-11-19: #155 run.hud.playerActive.area lines up on the move slots: one stack gap upward, the item's gap sideways (Jess)
 
@@ -19,4 +19,4 @@ canonical: "js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 ap
   screen). Today the board uses the type by hand.
 - Applied at #126. Board: tools/library/hud-area-draft.js.
 
-Canonical: js/ui/hud-player-panel.js header and docs/HUD-STYLE.md, once #126 applies it; until then this file.
+Canonical: js/ui/hud-player-panel.js header and tools/library.html, once #126 applies it; until then this file.

@@ -1,7 +1,7 @@
 /* ============ hud-overlay.css: the HTML HUD above the game canvas ============
- * Look and numbers: docs/HUD-STYLE.md. Built by js/ui/hud-overlay.js and its panels (hud-boss-panel.js, #64;
- * hud-player-panel.js, #62). Fixed CSS pixels at their 1080p sizes, never scaled. Every colour comes from the HUD-STYLE
- * palette.
+ * Built by js/ui/hud-overlay.js and its panels (hud-boss-panel.js, #64;
+ * hud-player-panel.js, #62). Fixed CSS pixels at their 1080p sizes, never scaled. Every colour comes from the design
+ * tokens.
  */
 @font-face {
   font-family: 'HudText';
@@ -38,7 +38,7 @@
 /* .hud-defs (the shared fills' patterns): js/ui/lib/primitives/pixels/pixels.css (#155 155c-2) */
 /* .hud-pixels (every pixel-art shape): js/ui/lib/primitives/pixels/pixels.css (#155 155b) */
 
-/* HUD text: 20 px body, white with eight hard shadows one font pixel out (HUD-STYLE "Fonts") */
+/* HUD text: 20 px body, white with eight hard shadows one font pixel out */
 .hud-text {
   font-size: 20px;
   line-height: 20px;
@@ -549,7 +549,7 @@
 
 /* ---------- DPS-Upgrades panel, at the DPS Panel Position (#66, #218) ----------
    Panel body at about 50% (the wireframe's "~50% transparent"), a Slate rim with 4 px stepped corners; it grows down with
-   its list. HUD-STYLE "DPS-Upgrades panel". */
+   its list. */
 .hud-dps {
   position: fixed; /* its place and its 75% scale come inline from hud-dps-panel.js (the DPS Panel Position setting) */
   transform-origin: 0 0;

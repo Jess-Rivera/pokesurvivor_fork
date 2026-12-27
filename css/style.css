@@ -702,7 +702,7 @@ label {
   height: 100%;
   background: var(--gold);
 }
-/* Type chip (#81, HUD-STYLE "Type chips"): white text with a hard Text outline pixel shadow (right, down, diagonal), inside
+/* Type chip (#81): white text with a hard Text outline pixel shadow (right, down, diagonal), inside
    a 2 px rim in the type's SV Dark tone, after the Spriters Resource Pokedex type sheet. Built by G.UI.typeChip. */
 .type {
   display: inline-block;

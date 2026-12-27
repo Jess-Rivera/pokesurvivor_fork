@@ -3,7 +3,7 @@ title: "#155 run.hud.teamSlot: a two-type Pokemon's rim is first type left, seco
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, berry bag and run items\"."
+canonical: "this file until #126 applies it; then tools/library.html."
 ---
 # 2026-11-20: #155 run.hud.teamSlot: a two-type Pokemon's rim is first type left, second type right, the middle 25% dithered (Jess)
 
@@ -18,4 +18,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Roster, be
   dither (on the 1 px top and bottom rim it read as dashes).
 - Applied at #126. Board: tools/library/hud-team-slot-draft.js (TEAM_SLOT.rimDither).
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Roster, berry bag and run items".
+Canonical: this file until #126 applies it; then tools/library.html.

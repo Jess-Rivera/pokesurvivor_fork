@@ -94,7 +94,7 @@ G.GachaUI = (() => {
   };
   POCKET.gridWidth = POCKET.gridArtSize * 2 * 2 + POCKET.gridArtSize;
   POCKET.buyWidth = POCKET.buyArtWidth * BUTTON.artPixel; // 228
-  // the pockets' colours (docs/UI-PALETTES.md "Berries pocket" and "Items pocket" ramps; the mockup's #303030 body)
+  // the pockets' colours (the mainline Berries and Items pocket ramps; the mockup's #303030 body)
   const BERRY_POCKET_RIM = { light: '#6ec188', base: '#20a048', dark: '#15682f' },
     TEAM_ITEM_POCKET_RIM = G.Tokens.ramp('color.rim.pocketItems'),
     POCKET_BODY = '#303030';

@@ -1,5 +1,5 @@
-// tools/gym_recolor.js: recolour each gym building to its type's Bulbapedia Scarlet/Violet colour (#69, docs/HUD-STYLE.md
-// "Type colours", read from G.U.TYPE_COLOR in js/core/util.js).
+// tools/gym_recolor.js: recolour each gym building to its type's Bulbapedia Scarlet/Violet colour (#69, read
+// from G.U.TYPE_COLOR in js/core/util.js).
 // The type-coloured parts (roof, flaps, door, ball, trims) are the pixels that differ widely between gyms, since the shared
 // walls are the same in every gym up to export noise, minus the white emblem. Each such pixel keeps its shading: its lightness and saturation,
 // measured against the gym's old roof colour (assets/tileset/gyms/gym-colors.json), carry over onto the SV base colour,

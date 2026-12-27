@@ -96,8 +96,8 @@ stats box, Cards Taken, Moves, and the Q and E arrows in the bottom deep end. No
 - [Legacy behavior] The fixed 558 px detail tooltip (Jess, 2026-11-12) is gone: every tooltip is placed by the one
   tooltip layer (#102).
 - [Approved] Every pause menu tooltip is the topmost layer (Jess, 2026-11-12): all of them (items, held item, stat hex
-  corners, moves, Run Stats, Cards Taken) are drawn in one shared tooltip layer, the stage's last child (HUD-STYLE
-  "Fonts"). Leaving the anchor, scrolling its box, picking up an item, another Pokemon, or closing the menu hides it.
+  corners, moves, Run Stats, Cards Taken) are drawn in one shared tooltip layer, the stage's last child
+  (tools/library.html). Leaving the anchor, scrolling its box, picking up an item, another Pokemon, or closing the menu hides it.
 - [Approved] Move list rows: today's per-move numbers plus the hit damage against a typical enemy. The move tooltip
   rework is a separate issue.
 - [Approved] `pause.pokemonRunStats` (#233: the last panel of the middle column) holds the shown Pokemon's name, a

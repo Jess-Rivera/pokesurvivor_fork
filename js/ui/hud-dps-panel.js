@@ -1,6 +1,5 @@
 /* ============ hud-dps-panel.js: the DPS-Upgrades panel (#66, #218, on the HTML HUD) ============
- * A panel of js/ui/hud-overlay.js (the core and its kit). Place: below (#218). Look and numbers: docs/HUD-STYLE.md
- * "DPS-Upgrades panel".
+ * A panel of js/ui/hud-overlay.js (the core and its kit). Place: below (#218).
  *
  * Header: the active Pokemon's name, and the team's damage per second over the last 5 s (G.DpsHistory.averageDps).
  * Sparkline: one continuous team line, one point per second, the last 30 s, newest at the right edge. Each point is

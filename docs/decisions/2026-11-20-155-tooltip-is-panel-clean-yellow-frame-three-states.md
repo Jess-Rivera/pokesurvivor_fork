@@ -3,7 +3,7 @@ title: "#155 the tooltip primitive: panel.clean with a yellow frame, three state
 date: 2026-11-20
 issues: [155]
 area: ui
-canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Fonts\" (tooltips)."
+canonical: "this file until #126 applies it; then tools/library.html (tooltips)."
 ---
 # 2026-11-20: #155 the tooltip primitive: panel.clean with a yellow frame, three states (Jess)
 
@@ -18,4 +18,4 @@ canonical: "this file until #126 applies it; then docs/HUD-STYLE.md \"Fonts\" (t
 - Open: the pin and close icons (Jess is still working on them; the board's are placeholders).
 - Applied at #126 (the look) and the pinnable tooltip issue (the states). Board: tools/library/tooltip-draft.js.
 
-Canonical: this file until #126 applies it; then docs/HUD-STYLE.md "Fonts" (tooltips).
+Canonical: this file until #126 applies it; then tools/library.html (tooltips).

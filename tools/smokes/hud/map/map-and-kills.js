@@ -1,4 +1,4 @@
-// The map panel and kills line outside an arena (#65, HUD-STYLE): the panel is 24 px in from the top right corner; the
+// The map panel and kills line outside an arena (#65): the panel is 24 px in from the top right corner; the
 // World Level number sits over its label; the Map line names the biome in English; "123 Kills" is centred at the top;
 // with no weather there is no weather card.
 'use strict';
