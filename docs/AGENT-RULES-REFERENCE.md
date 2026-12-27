@@ -99,7 +99,7 @@ without hooks (Amazon Quick) follow the same list on trust.
 The assistant MAY:
 - Read-only git: status, diff, log, show, blame, branch (list only), ls-files, ls-tree, rev-parse, config --get,
   remote -v, `git fetch`.
-- Stage and commit on the branch Jess has checked out (add, commit). Commit at slice boundaries once
+- Stage, rename and commit on the branch Jess has checked out (add, mv without -f, commit). Commit at slice boundaries once
   `node tools/check.js` and `npm run format` are clean (a commit with no code skips both), and at session end, so a tool switch never starts from a
   dirty tree. Never --amend, never --no-verify.
 - GitHub through `gh`: create, edit, comment on, label, close and reopen issues; create labels; add and edit board
@@ -109,7 +109,7 @@ The assistant MAY:
 The assistant MUST NOT (Jess runs these; the assistant gives the exact commands, explains them, and advises
 strategy on branching, staging and messages):
 - Anything that moves or publishes history or changes branches: push, pull, merge, rebase, reset, checkout,
-  switch, branch create/delete/rename, stash, cherry-pick, revert, tag, clean, restore, rm, mv, apply, am,
+  switch, branch create/delete/rename, stash, cherry-pick, revert, tag, clean, restore, rm, apply, am,
   config (set), remote (add/remove), submodule, worktree, amend, force of any kind.
 - On GitHub: merge or close a PR, delete anything (issue, label, repo, release), `gh api` writes, settings,
   auth, workflow runs, releases.

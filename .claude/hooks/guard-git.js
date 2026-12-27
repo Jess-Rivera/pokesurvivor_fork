@@ -9,7 +9,7 @@ const { stripHeredocs, stripQuotes } = require('./lib');
 const GIT_ALLOWED = new Set([
   'status', 'diff', 'log', 'show', 'blame', 'ls-files', 'ls-tree', 'rev-parse', 'rev-list', 'cat-file',
   'show-ref', 'for-each-ref', 'merge-base', 'name-rev', 'describe', 'shortlog', 'grep', 'check-ignore',
-  'diff-tree', 'ls-remote', 'fetch', 'add', 'commit',
+  'diff-tree', 'ls-remote', 'fetch', 'add', 'commit', 'mv',
 ]);
 // Subcommands allowed only in a read-only form: [subcommand, regex the remaining args must match].
 const GIT_READONLY = {
