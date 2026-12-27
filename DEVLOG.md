@@ -2,7 +2,7 @@
 
 Log of each working session. Append new entries at the END (the file is no longer reverse-chronological).
 Keep each entry to about 6 lines: what changed, what was decided, what broke, where we stopped. Details go in DECISIONS or the harness.
-Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19). Rotate again when this file passes about 40 KB.
+Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19). Rotate again when this file passes about 40 KB.
 
 ---
 
@@ -316,3 +316,12 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Checked: a save from the old code loads the same way in the old code and in the new code. js/, css/, dev.html and tools/ changed. check.js passed after each step. `index.html` is built again and boots.
 - Broke: nothing stayed broken. The full smoke suite after step 5 passed 349 of 351. `level-up/library-screen` and `move-shop/tr-shop-look` passed alone.
 - Stopped at: the other file moves of `folder-structure.md`, not started.
+
+## 2026-12-27 later (Claude Code, home): #262 doc deletes and doc moves
+- Changed: the retired docs, old plans, proposals, log archives and the dashboard tool are gone. 33 docs moved to
+  their kind and area folders. `js/` changed in comments and in two validator messages only.
+- Decided: Jess chose to delete the parked plans too (host model slice 12, item batch 1 steps 4 to 6, region type
+  maps, the tactics files). The issues hold what stays, and the next version of the game will likely drop the rest.
+- Deleted with no copy in git: `api_learnset_dataset.json`, 15 ignored files in `docs/proposals/` and 3 snapshots.
+- Broke: nothing. `node tools/check.js` passed after the path fixes. No smoke ran.
+- Stopped at: the rename of `docs/AI Outputs/`. STATE.md lists the five steps that are left.

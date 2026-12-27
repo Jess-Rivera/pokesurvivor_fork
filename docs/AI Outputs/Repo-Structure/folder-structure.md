@@ -2,6 +2,20 @@
 
 Working list for the repo restructure on the branch `chore/repo-restructure`, 2026-12-26. The list is not a spec. The naming rules are in `naming-rules.md` in this folder.
 
+## Progress (2026-12-27)
+
+| Part | Status |
+|---|---|
+| Cloud code, cloud docs and move data | Done |
+| Deletes of docs, folders, archives, proposals and the dashboard tool | Done |
+| Doc moves to `specs/`, `process/`, `ideas/` and `reference/` | Done, except the three splits |
+| `docs/AI Outputs/` to `docs/issue-files/` | Open |
+| Splits of GDD, GLOSSARY and BALANCE, and their horde-era deletes | Open |
+| Generated `DECISIONS.md`, its drift warning and the two new area words | Open |
+| Kebab names in `tools/` | Open |
+
+The "Facts" and "Open" sections below describe the repo before these steps.
+
 ## Jess
 
 - `docs/` MUST group files by kind at the top level. Inside each kind, `docs/` MUST group files by game area. Example: `docs/specs/combat/`.
