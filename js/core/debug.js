@@ -529,7 +529,6 @@ G.Debug = (() => {
     G.Game.debugMaxed();
     const list = G.EnemyMgr.queryCircle(pl.x, pl.y, radius);
     for (const e of list) {
-      if (e.remote) continue;
       if (kind === 'burn') e.applyBurn(1);
       else if (kind === 'toxic') e.applyPoison(2);
       else if (kind === 'poison') e.applyPoison(1);
@@ -578,7 +577,7 @@ G.Debug = (() => {
     }
     G.Game.debugMaxed();
     const list = G.EnemyMgr.queryCircle(pl.x, pl.y, radius);
-    for (const e of list) if (!e.remote) G.Stages.add(e, stat, n, G.Stages.DUR);
+    for (const e of list) G.Stages.add(e, stat, n, G.Stages.DUR);
     return list.length;
   }
 

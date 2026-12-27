@@ -25,7 +25,6 @@ global.G = {
   Camera: { outerRadius: () => VIEW_R },
   World: { isFree: () => true },
   GymArena: { inArena: false },
-  Coop: { active: false },
   Spawner: { say: (t) => said.push(t) },
   Game: { player: null, st: { time: 0 }, openShop: (sh) => { opened.push(sh.kind); return openOK; } },
 };
@@ -38,7 +37,7 @@ let seed = 7;
 Math.random = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const pl = { x: 1000, y: 1000, dead: false, bodyH: 32 };
 const tick = (t, dt = 0.5) => S.update(dt, pl, t);
-const fresh = () => { S.reset(); G.World.isFree = () => true; G.GymArena.inArena = false; G.Coop.active = false; pl.x = 1000; pl.y = 1000; said.length = 0; opened.length = 0; openOK = true; };
+const fresh = () => { S.reset(); G.World.isFree = () => true; G.GymArena.inArena = false; pl.x = 1000; pl.y = 1000; said.length = 0; opened.length = 0; openOK = true; };
 const kinds = () => S.list.map(s => s.kind).sort().join(',');
 // art pixel (ix, iy) of a building whose door is at (gx, gy), as a world point: art drawn at 1.5x, door at the art's bottom centre
 const ART = { trainer: [78, 72], mart: [64, 71] };

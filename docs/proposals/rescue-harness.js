@@ -13,7 +13,6 @@ let s = 987654; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) 
 const said = [];
 const guards = [];
 global.G = {
-  Coop: { active: false },
   GymArena: { inArena: false },
   Enemies: { region: 1, eliteDef: () => ({ dex: 6, baseHp: 78 }), scale: () => ({}) },
   Elites: { K: { powMul: 1.5, xpMul: 1.2 }, hpFor: () => ({ hp: 500, mul: 4 }) },
@@ -87,7 +86,7 @@ Math.random = () => 0.999; // the clock-driven rolls in update() never fire on t
 
 // 5. the event: toast, a guard on the map, three outcomes, and the cases that lose it
 const player = G.Game.player;
-const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena.inArena = false; G.Coop.active = false; player.dead = false; };
+const fresh = () => { Rz.reset(); said.length = 0; guards.length = 0; G.GymArena.inArena = false; player.dead = false; };
 { fresh();
   if (!Rz.debugFire()) bad('a rescue starts');
   const a = Rz.active, toast = said[0] || '';

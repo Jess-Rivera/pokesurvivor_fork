@@ -53,7 +53,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() { kicks++; }, sees: () => true, outerRadius: () => 400 },
-  Coop: { active: false, isHost: false },
   World: { collide: () => false, isLiquid: () => false, isFree: () => true, projectileBlock: () => null, propsInCircle: () => [], TS: 32 },
   Path: { dirFor: () => null },
   Gym: { now: () => clock, enrageMul: () => 1, noteCast: (id) => (casts[id] = (casts[id] || 0) + 1), escBump: () => 0 },

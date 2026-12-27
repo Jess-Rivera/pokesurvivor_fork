@@ -34,7 +34,6 @@ global.G = {
     norm: (x, y) => { const d = Math.hypot(x, y) || 1; return [x / d, y / d]; },
     clamp: (v, a, b) => Math.max(a, Math.min(b, v)),
   },
-  Coop: { active: false, isHost: false },
   GymArena: { inArena: true }, // events.js stops its own scheduling in an arena (no horde, gold or thief mid-check);
   // the Lost Pokemon still ticks, and debugLost starts one
   Spawner: { say: (text) => said.push(text) },

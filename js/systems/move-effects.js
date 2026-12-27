@@ -31,7 +31,7 @@
  * Riders (slice 4a): every eligible hit rolls its own riders (Q14, no roll gap). A chance is percent / 100 in pct() only (I9),
  * halved per chain hop (D15; hop is 0 until 4b); no chance means guaranteed, with no roll. Crit and knockback are read by the
  * damage applier, so there is one Enemy.hurt call: the crit percent adds to the D10 chance, the knockback distance is hurt's
- * impulse from the instance centre to the enemy (D33). Foe riders skip a dead or remote enemy; self riders (heal, self stat)
+ * impulse from the instance centre to the enemy (D33). Foe riders skip a dead enemy; self riders (heal, self stat)
  * still apply after a kill. A Fire hit thaws ice once per landed hit (G.Status.onHit, legacy behavior).
  */
 G.MoveEffects = (() => {
@@ -58,7 +58,7 @@ G.MoveEffects = (() => {
   const pct = (v) => v / 100; // I9: the one percent conversion
   const fxOf = (def, t) => (def.payload || []).find((fx) => fx.t === t);
   const specialOf = (def, h) => (def.payload || []).find((fx) => fx.t === 'special' && fx.handler === h);
-  const foe = (e) => !e.dead && !e.remote;
+  const foe = (e) => !e.dead;
   /** The movement skill a move is (Jess 2026-11-02): 'surf' (surfer, passive) or 'fly' (flight, pressed), else null. Its fx carries the numbers. */
   const skillOf = (def) => (!def ? null : specialOf(def, 'surfer') ? 'surf' : specialOf(def, 'flight') ? 'fly' : null);
   const skillFx = (def) => def && (specialOf(def, 'surfer') || specialOf(def, 'flight'));

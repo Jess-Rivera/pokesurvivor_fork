@@ -13,8 +13,7 @@
  * the member's slots filled (PRICES below), paid on confirm. Full slots (or a third buff) go through a forget step: only LOOSE moves can be forgotten, since bonds are fixed (Jess
  * 2026-11-05); with 2 buffs already, a buff may only replace a buff. No refund for a forgotten move. A purchase never changes the
  * active slot. Fainted members cannot shop.
- * In a gym arena the shops are hidden and their clock stops (cannot happen in the normal schedule, a guard). Co-op: no
- * shops until co-op shops exist (TODO.md, deferred section).
+ * In a gym arena the shops are hidden and their clock stops (cannot happen in the normal schedule, a guard).
  * Contact areas: G.ShopContact (js/data/shop-contact.js, baked by tools/gym_contact.js), so no canvas pixels are read on file://.
  * Drawn like the gym gate (js/systems/gym-arena.js): door at the building's feet, a north-east shadow, Y-sorted with the scene.
  * Checks: docs/proposals/shops-harness.js (mutations: shops-mutate.js).
@@ -117,9 +116,8 @@ G.Shops = (() => {
     return opened;
   }
 
-  /** Every map frame (solo). t = run time. */
+  /** Every map frame. t = run time. */
   function update(dt, pl, t) {
-    if (G.Coop.active) return; // no shops in co-op until co-op shops exist
     if (G.GymArena.inArena) return; // hidden in an arena, and their minute stops
     for (const s of shops) s.t += dt;
     shops = shops.filter((s) => s.t < LIFE);
@@ -301,7 +299,7 @@ G.Shops = (() => {
     return a;
   }
   const alphaOf = (s) => Math.max(0, Math.min(1, s.t * 2, (LIFE - s.t) / FADE));
-  const hidden = () => G.Coop.active || G.GymArena.inArena;
+  const hidden = () => G.GymArena.inArena;
 
   /** The buildings, to sort them by Y with the rest of the scene. */
   function drawables() {

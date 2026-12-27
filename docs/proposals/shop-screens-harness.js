@@ -28,7 +28,7 @@ const game = { player: null, roster: [], st: { time: 390 }, opened: null, openSh
 const base = {
   U: { clamp: (v, a, b) => Math.max(a, Math.min(b, v)), TYPE_COLOR: new Proxy({}, { get: () => '#888' }),
     pickN: (arr, k) => { const c = arr.slice(), out = []; while (out.length < k && c.length) out.push(c.splice(Math.floor(rnd() * c.length), 1)[0]); return out; } },
-  Game: game, Coop: { active: false }, GymArena: { inArena: false }, Audio: { sfx() {} }, FX: { ring() {}, dmgText() {} },
+  Game: game, GymArena: { inArena: false }, Audio: { sfx() {} }, FX: { ring() {}, dmgText() {} },
 };
 global.window = global;
 global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });

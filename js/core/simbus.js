@@ -1,7 +1,7 @@
 /* ============ simbus.js: the sim -> presentation event channel (docs/SIM-PRESENT-BOUNDARY.md) ============
  * The simulation (state and rules) EMITS events here; the presentation layer (toasts, sounds, FX, HUD) SUBSCRIBES and renders them.
  * The sim never calls Spawner.say, Audio, FX or the Animator for a fact it owns. This is what lets a harness assert on what the sim did
- * without stubbing the screen, and what a future host can serialize to guests (co-op) or a headless worker.
+ * without stubbing the screen, and what a headless worker could read.
  *
  * Rules for events (keep these when adding more):
  *   - type is 'area:name' (for example 'gym:escalate'). One meaning per type; never overload a type.

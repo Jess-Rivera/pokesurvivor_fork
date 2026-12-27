@@ -14,8 +14,6 @@
  * weather check inArena); on returning everything is as it was.
  *
  * Gyms only since 2026-10-31 (DECISIONS): this replaces the old random boss portals, whose gym half it keeps.
- * Co-op is deferred scope: the host still broadcasts 'arena' and 'aw' (onEvent below), but js/net/coop.js does not route
- * them here yet (TODO, deferred section).
  */
 G.GymArena = (() => {
   const ARENA_R = 11;
@@ -35,7 +33,6 @@ G.GymArena = (() => {
   const GATE_SHADOW_A = 0.35;
   const GATE_FALLBACK = '#c9b37a'; // ring color for an arena type with no entry in TYPE_COLOR
   const gateArt = {}; // arena type -> Image of assets/tileset/gyms/gym-<type>.png (loaded when a gate of that type opens)
-  const authority = () => !G.Coop.active || G.Coop.isHost;
   const TS = () => G.Tiles.T * G.Sprites.PX;
 
   /** A black copy of an image (same shape), for the building's shadow. */
@@ -146,13 +143,12 @@ G.GymArena = (() => {
   function enter() {
     if (asked) return;
     asked = true;
-    if (authority()) start();
-    else G.Coop.toHost(['re']);
+    start();
   }
 
   // ---------------- arena ----------------
 
-  /** Whoever is in charge: the arena of the gym's type and the authored leader, and notifies everyone. */
+  /** The arena of the gym's type and the authored leader. */
   function start() {
     if (arena || !gate) return;
     const g = gate.gym;
@@ -165,7 +161,6 @@ G.GymArena = (() => {
       type: g.arena,
       gym: g,
     };
-    if (G.Coop.isHost) G.Coop.broadcast(['arena', cfg]);
     begin(cfg);
     spawnLeader(g);
   }
@@ -200,7 +195,7 @@ G.GymArena = (() => {
     G.Audio.sfx('boss');
   }
 
-  /** On each computer: trip to the arena. */
+  /** The trip to the arena. */
   function begin(cfg) {
     const pl = G.Game.player;
     G.SimBus.emit('gym:start', { leader: cfg.gym ? cfg.gym.leader : null }); // #166: the run trace's gym row opens
@@ -221,8 +216,7 @@ G.GymArena = (() => {
     });
     gate = null;
     asked = false;
-    if (authority()) G.EnemyMgr.stash();
-    else G.EnemyMgr.clearRemote();
+    G.EnemyMgr.stash();
     G.Projectiles.clear();
     G.Hazards.clear();
     G.World.setArena({ tx: cfg.tx, ty: cfg.ty, r: cfg.r, type: cfg.type });
@@ -248,7 +242,6 @@ G.GymArena = (() => {
     const ts = TS(),
       max = (arena.r - 1.4) * ts;
     for (const e of G.EnemyMgr.all()) {
-      if (e.remote) continue;
       const dx = e.x - arena.x,
         dy = e.y - arena.y,
         d = Math.hypot(dx, dy);
@@ -262,14 +255,10 @@ G.GymArena = (() => {
   function arenaTick(dt, pl) {
     arena.t += dt;
     if (arena.phase === 'fight') {
-      if (!authority()) return;
       keepInside();
       if (arena.team) return teamTick(dt);
       const boss = G.EnemyMgr.get(arena.bossId);
-      if (!boss || boss.dead) {
-        G.Coop.isHost && G.Coop.broadcast(['aw']);
-        won();
-      }
+      if (!boss || boss.dead) won();
       return; // no timer; a team wipe ends the run (game.js), the enrage clock is the pressure
     }
     arena.endT -= dt;
@@ -284,10 +273,7 @@ G.GymArena = (() => {
     if (!t.active.dead) return; // the lock and the voluntary swap run in the leader's own frame (swapStep, #43)
     t.tickLock(dt);
     const redo = !t.living().length && G.GymLeader.redoReady(t); // slice 7b (Q3): the wipe waits for Re-Do
-    if (!t.living().length && !redo) {
-      G.Coop.isHost && G.Coop.broadcast(['aw']);
-      return won();
-    }
+    if (!t.living().length && !redo) return won();
     if (arena.sendT == null) arena.sendT = SEND_BEAT;
     G.Stages.teamTick(t.stages, dt); // nobody on the field runs update() in the beat, so the team raises tick here (Q5)
     if ((arena.sendT -= dt) > 0) return;
@@ -368,11 +354,7 @@ G.GymArena = (() => {
     G.Gym.onReturn(a.gym);
     G.World.setBiome(a.biome, true);
     G.Weather.clear();
-    // Guest: nothing is deleted. The host reports the arena ones that
-    // leave and the map ones that return; if the guest finished its countdown
-    // a bit later (happens almost always), it deleted the ones that had just
-    // returned and they were not visible until they fell (only their attacks).
-    if (authority()) G.EnemyMgr.restore();
+    G.EnemyMgr.restore();
     G.Projectiles.clear();
     G.Hazards.clear();
     for (const p of G.Game.everyone()) {
@@ -415,25 +397,11 @@ G.GymArena = (() => {
     };
   }
 
-  // ---------------- network (deferred scope) ----------------
-
-  function onEvent(ev) {
-    switch (ev[0]) {
-      case 'arena':
-        begin(ev[1]);
-        break;
-      case 'aw':
-        won();
-        break;
-    }
-  }
-
   return {
     reset,
     update,
     swapStep,
     drawable,
-    onEvent,
     openGate,
     enterRequest() {
       if (!arena) start();

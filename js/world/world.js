@@ -488,19 +488,8 @@ G.World = (() => {
     return false;
   }
 
-  /** Breaks the object in that cell (arrives over the network in co-op). */
-  function breakAt(tx, ty) {
-    const k = tx + ',' + ty;
-    if (broken.has(k)) return;
-    const c = data.get(Math.floor(tx / N) + ',' + Math.floor(ty / N));
-    const p = c && c.props.find((o) => o.tx === tx && o.ty === ty);
-    if (p) destroyProp(p, true);
-    else broken.add(k);
-  }
-
-  function destroyProp(p, fromNet = false) {
+  function destroyProp(p) {
     broken.add(p.tx + ',' + p.ty);
-    if (G.Coop.active && !fromNet) G.Coop.propBroken(p);
     const cx = Math.floor(p.tx / N),
       cy = Math.floor(p.ty / N);
     const c = data.get(cx + ',' + cy);
@@ -800,7 +789,6 @@ G.World = (() => {
     propsInCircle,
     nearestBreakable,
     damageProp,
-    breakAt,
     specialsNear,
     update,
     breakProp(p) {

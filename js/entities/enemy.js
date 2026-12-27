@@ -242,21 +242,13 @@
     hurt(amount, color = '#fff', dirX = 0, dirY = 0, knock = 0, eff = null, throughShield = false) {
       if (this.dead || !(amount > 0)) return;
       if (this.invuln > 0) return; // i-frames (a gym leader's Quick Attack, Jess 2026-11-02): hits miss, damage over time still lands
-      if (this.gym && !this.remote) {
+      if (this.gym) {
         // gym leader: the first hit engages (enrage clock); its Def / SpD stages act in the damage ratio (combat.js)
         if (this.gym.engagedAt == null) this.gym.engagedAt = G.Gym.now();
       }
       // HP is fractional now (the per-hit 1 HP floor lives at the combat call sites);
-      // `d` is only what is SHOWN and what goes over the network (whole numbers).
+      // `d` is only what is SHOWN (whole numbers).
       const d = Math.max(1, Math.round(amount));
-      // Copy of a host's enemy: the hit is sent to the host, who
-      // decides if it falls. Here it is only shown (number, flash and animation).
-      if (this.remote) {
-        G.Coop.hit(this, d, color, dirX, dirY, knock);
-        this.hp = Math.max(1, this.hp - d);
-        this.showHurt(d, color, dirX, dirY, eff);
-        return;
-      }
       // Escudo: absorbe primero.
       if (this.shield > 0 && !throughShield) {
         const a = Math.min(this.shield, amount);
@@ -278,7 +270,6 @@
         this.kx += nx * knock;
         this.ky += ny * knock;
       }
-      if (G.Coop.isHost) G.Coop.hurtShown(this, d, color);
       if (this.hp <= 0) this.die();
     }
 
@@ -319,10 +310,6 @@
     }
 
     applySlow(factor, dur = 1.2) {
-      if (this.remote) {
-        G.Coop.status(this, 's', factor);
-        return;
-      }
       this.slow = Math.max(this.slow, factor);
       this.slowT = Math.max(this.slowT, dur);
     }
@@ -344,10 +331,6 @@
         return;
       }
       if (G.Status.blocked(this, 'burn')) return; // one major status at a time (slice C)
-      if (this.remote) {
-        G.Coop.status(this, 'b', 1);
-        return;
-      }
       const S = G.Enemies.STATUS.burn;
       if (this.burn <= 0) {
         this.burn = 1;
@@ -367,10 +350,6 @@
         return;
       }
       if (G.Status.blocked(this, bad ? 'toxic' : 'poison')) return; // one major status at a time (slice C)
-      if (this.remote) {
-        G.Coop.status(this, 'p', bad ? 2 : 1);
-        return;
-      }
       const was = this.poison;
       if (was <= 0) {
         this.poisonTick = S.turn;
@@ -393,7 +372,7 @@
      * Frozen or asleep units cannot flinch. Zones already on the ground are not cancelled. Returns true when it applied.
      */
     applyFlinch() {
-      if (this.remote || this.dead || G.Status.stunned(this)) return false;
+      if (this.dead || G.Status.stunned(this)) return false;
       if (this.brain) this.brain.flinch();
       if (this.behavior === 'charger' && (this.phase === 'aim' || this.phase === 'dash')) {
         this.phase = 'walk';
@@ -423,9 +402,8 @@
       return [0, 0];
     }
 
-    /** Control statuses: 'paralysis' | 'freeze' | 'sleep' | 'confusion' | 'trap' (see G.Status). Co-op copies are not synced yet (deferred hook). */
+    /** Control statuses: 'paralysis' | 'freeze' | 'sleep' | 'confusion' | 'trap' (see G.Status). */
     applyStatus(kind, mul = 1) {
-      if (this.remote) return 'none';
       return G.Status.apply(this, kind, mul);
     }
 
@@ -434,7 +412,7 @@
       this.dead = true;
       this.fade = 0.9;
       // Snowball Badge (F3c run item): feed this enemy's max HP into the run-long damage snowball.
-      if (!this.remote && G.Game) {
+      if (G.Game) {
         const q = typeof G.Game.player === 'function' ? G.Game.player() : G.Game.player;
         if (q && q.runItems && q.runItems.includes('snowballbadge') && G.Items.snowballAdd)
           G.Items.snowballAdd(this.maxHp);
@@ -446,16 +424,6 @@
       const cy = this.y - this.bodyH * 0.5;
       G.FX.burst(this.x, cy, col, big ? 34 : 9, big ? 260 : 120);
       G.FX.ring(this.x, this.y, this.r, this.r * (big ? 6 : 2.6), col, big ? 0.6 : 0.3, big ? 6 : 3);
-      // In a copy, the loot and the shinies are distributed by the host.
-      if (this.remote) {
-        if (this.boss) G.Camera.kick(0.9);
-        G.Audio.sfx(this.boss ? 'bossDown' : 'faint');
-        if (this.shiny) {
-          G.FX.burst(this.x, cy, '#ffe9a0', 30, 220);
-          G.FX.ring(this.x, this.y, this.r, this.r * 7, '#9ae6ff', 0.7, 5);
-        }
-        return;
-      }
       if (this.boss) {
         G.Camera.kick(0.9);
         if (!this.gym) G.Drops.roll('boss', this.x, this.y); // coins and the guaranteed item (data/drops.js); a gym leader rolls its own table below
@@ -479,56 +447,6 @@
         G.FX.ring(this.x, this.y, this.r, this.r * 7, '#9ae6ff', 0.7, 5);
         if (G.onShinyCaught) G.onShinyCaught(this);
       }
-    }
-
-    /**
-     * Copy of a host's enemy: it moves toward the last position received
-     * (plus the estimated speed, so it does not advance in jumps) and animates based on
-     * how it moves or the animation it has on the host.
-     */
-    netUpdate(dt) {
-      this.anim.update(dt);
-      if (this.flash > 0) this.flash -= dt;
-      if (this.dead) {
-        this.fade -= dt;
-        return;
-      }
-      if (this.touchCd > 0 && !this.stFl) this.touchCd -= dt; // the contact timer waits out a flinch (slice D2)
-      this.bob += dt * 6;
-      if (this.shiny) {
-        this.sparkT -= dt;
-        if (this.sparkT <= 0) {
-          this.sparkT = 0.22;
-          G.FX.twinkle(this.x + G.U.rand(-this.r, this.r) * 1.2, this.y - G.U.rand(4, this.bodyH * 1.1));
-        }
-      }
-      const n = this.net;
-      if (!n) return;
-      // It extrapolates up to 0.3 s (over TURN 4 positions arrive per second).
-      const lead = Math.min(0.3, n.age);
-      n.age += dt;
-      const tx = n.x + n.vx * lead,
-        ty = n.y + n.vy * lead;
-      const ox = this.x,
-        oy = this.y;
-      if (G.U.dist2(this.x, this.y, tx, ty) > 160 * 160) {
-        this.x = tx;
-        this.y = ty;
-      } else {
-        this.x = G.U.damp(this.x, tx, 12, dt);
-        this.y = G.U.damp(this.y, ty, 12, dt);
-      }
-      const vx = (this.x - ox) / (dt || 1),
-        vy = (this.y - oy) / (dt || 1);
-      const moving = Math.abs(vx) + Math.abs(vy) > 8;
-      this.anim.dir = n.dir;
-      // One-shot animations (dash, shot...) started by the host.
-      if (n.anim !== this.lastNetAnim) {
-        this.lastNetAnim = n.anim;
-        const a = G.Coop.ANIMS[n.anim];
-        if (a && a !== 'Idle' && a !== 'Walk' && a !== 'Faint') this.anim.play(a, { speed: 1.4 });
-      }
-      this.anim.loop(moving ? 'Walk' : 'Idle');
     }
 
     update(dt, pl) {
@@ -954,7 +872,7 @@
     hasteNova() {
       const N = G.Enemies.CARRIER.nova;
       for (const e of G.EnemyMgr.queryCircle(this.x, this.y, N.r)) {
-        if (e === this || e.dead || e.boss || e.gym || e.remote) continue;
+        if (e === this || e.dead || e.boss || e.gym) continue;
         G.Stages.add(e, 'spe', 1, N.dur, N.stack);
       }
       this.anim.play('Charge');
@@ -1268,7 +1186,7 @@
       const base = Math.atan2(ay, ax);
       for (let i = 0; i < n; i++) {
         const a = base + (n === 1 ? 0 : (i / (n - 1) - 0.5) * spread);
-        const shot = G.Projectiles.spawn({
+        G.Projectiles.spawn({
           x: this.x,
           y: this.y,
           vx: Math.cos(a) * sp,
@@ -1287,7 +1205,6 @@
           src: this,
           vis: G.VFX.forType(type),
         });
-        if (G.Coop.isHost) G.Coop.enemyShot(shot, type);
       }
       this.anim.play('Shoot');
       G.FX.ring(this.x, this.y - G.LIFT, 4, 14, '#ff7a9e', 0.2, 2);
@@ -1366,7 +1283,6 @@
         this.anim.play('Charge');
         G.FX.burst(this.x, this.y - this.bodyH * 0.6, '#ffe066', 8, 90); // yellow = self-heal
         G.FX.ring(this.x, this.y, 6, 90, '#ffe066', 0.5, 3);
-        if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(this.x), Math.round(this.y), 90, '#ffe066']);
         if (G.Camera.sees(this.x, this.y, 0)) G.Audio.sfx('heal');
         return;
       }
@@ -1383,7 +1299,6 @@
       }
       this.anim.play('Charge');
       G.FX.ring(this.x, this.y, 8, 150, '#5fe08a', 0.5, 3);
-      if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(this.x), Math.round(this.y), 150, '#5fe08a']);
       if (hurt.length && G.Camera.sees(this.x, this.y, 0)) G.Audio.sfx('heal');
     }
 
@@ -1398,7 +1313,6 @@
       }
       this.anim.play('Charge');
       G.FX.ring(this.x, this.y, 8, 160, '#7fc8ff', 0.5, 3);
-      if (G.Coop.isHost) G.Coop.broadcast(['fxr', Math.round(this.x), Math.round(this.y), 160, '#7fc8ff']);
     }
 
     summon() {
@@ -1514,7 +1428,7 @@
       const alpha = this.dead ? G.U.clamp(this.fade / 0.5, 0, 1) : 1;
       if (alpha <= 0) return;
 
-      const gold = this.golden || this.behavior === 'thief' || (this.remote && !this.boss && G.Events.golden);
+      const gold = this.golden || this.behavior === 'thief';
       if ((this.boss || this.shiny || gold) && !this.dead) {
         ctx.save();
         ctx.globalAlpha = (gold && !this.boss ? 0.32 : 0.22) + Math.sin(this.bob * 0.5) * 0.06;
@@ -1543,7 +1457,7 @@
       if (this.dead) return;
 
       // Escudo: burbuja azul.
-      if (this.shield > 0 || (this.net && this.net.st & 4)) {
+      if (this.shield > 0) {
         ctx.save();
         ctx.globalAlpha = 0.35 + Math.sin(this.bob) * 0.08;
         ctx.strokeStyle = '#9fd8ff';
@@ -1620,7 +1534,6 @@
     function add(e) {
       list.push(e);
       byId.set(e.id, e);
-      if (G.Coop.isHost) G.Coop.enemyAdded(e);
       return e;
     }
     function get(id) {
@@ -1634,10 +1547,6 @@
       list[i] = next;
       byId.delete(out.id);
       byId.set(next.id, next);
-      if (G.Coop.isHost) {
-        G.Coop.enemyGone(out, false);
-        G.Coop.enemyAdded(next);
-      }
       return next;
     }
     /** Takes a living unit out of the list, no corpse (a leader mon going to the bench, LEADER-AI slice 1). */
@@ -1645,23 +1554,6 @@
       byId.delete(e.id);
       const i = list.indexOf(e);
       if (i >= 0) list.splice(i, 1);
-      if (G.Coop.isHost) G.Coop.enemyGone(e, false);
-    }
-
-    /** Local copy of a host's enemy (co-op). */
-    function addRemote(o) {
-      if (byId.has(o.id)) return byId.get(o.id);
-      const def = { dex: o.dex, hp: o.hp, spd: 0, dmg: o.dmg, xp: 0, behavior: o.beh || 'remote' };
-      const e = new WildEntity(def, o.x, o.y, { hp: 1, spd: 1, dmg: 1 }, o.boss);
-      e.id = o.id;
-      e.remote = true;
-      if (o.shiny) e.makeShiny();
-      e.maxHp = o.hp;
-      e.hp = o.hp;
-      e.net = { x: o.x, y: o.y, vx: 0, vy: 0, age: 0, dir: 0, anim: 0, st: 0 };
-      list.push(e);
-      byId.set(e.id, e);
-      return e;
     }
 
     // --- gym arena ---
@@ -1675,37 +1567,15 @@
       corpses = [];
     }
 
-    /** On returning: removes the arena ones and brings back the map ones (notifying the others). */
+    /** On returning: removes the arena ones and brings back the map ones. */
     function restore() {
       for (const e of list) {
         byId.delete(e.id);
-        if (G.Coop.isHost) G.Coop.enemyGone(e, false);
       }
       list = [];
       corpses = [];
       for (const e of stashed || []) add(e);
       stashed = null;
-    }
-
-    /** Guest: deletes the copies (they will arrive again from the host). */
-    function clearRemote() {
-      for (const e of list) if (e.remote) byId.delete(e.id);
-      list = list.filter((e) => !e.remote);
-      corpses = corpses.filter((e) => !e.remote);
-    }
-
-    /** Removes a copy (the host says it fell or moved away). */
-    function removeRemote(id, died) {
-      const e = byId.get(id);
-      if (!e) return;
-      byId.delete(id);
-      if (died) {
-        e.die();
-        G.Progress.kill(e);
-      }
-      const i = list.indexOf(e);
-      if (i >= 0) list.splice(i, 1);
-      if (died) corpses.push(e);
     }
 
     function key(cx, cy) {
@@ -1844,19 +1714,16 @@
       }
       rebuildGrid();
       for (const e of list) {
-        if (e.remote) e.netUpdate(dt);
-        else e.update(dt, nearestPlayer(players, e.x, e.y) || pl);
+        e.update(dt, nearestPlayer(players, e.x, e.y) || pl);
       }
-      if (!G.Coop.active || G.Coop.isHost) separate(dt);
+      separate(dt);
       for (let i = list.length - 1; i >= 0; i--) {
         const e = list[i];
-        if (e.remote) continue;
         if (e.dead) {
           payKill(e, pl);
           corpses.push(e);
           list.splice(i, 1);
           byId.delete(e.id);
-          if (G.Coop.isHost) G.Coop.enemyGone(e, true);
           continue;
         }
         const near = nearestPlayer(players, e.x, e.y) || pl;
@@ -1866,7 +1733,6 @@
           G.Spawner.say('¡' + e.name + ' se ha escapado!', 2.4);
           list.splice(i, 1);
           byId.delete(e.id);
-          if (G.Coop.isHost) G.Coop.enemyGone(e, false);
           continue;
         }
         if (e.leaving) {
@@ -1875,7 +1741,6 @@
           if (G.U.dist2(e.x, e.y, near.x, near.y) > R2 * R2 && !G.Camera.sees(e.x, e.y, 60)) {
             list.splice(i, 1);
             byId.delete(e.id);
-            if (G.Coop.isHost) G.Coop.enemyGone(e, false);
           }
           continue;
         }
@@ -1895,13 +1760,11 @@
           if (!G.Spawner.ahead(e, near)) {
             list.splice(i, 1);
             byId.delete(e.id);
-            if (G.Coop.isHost) G.Coop.enemyGone(e, false);
           }
         }
       }
       for (let i = corpses.length - 1; i >= 0; i--) {
-        if (corpses[i].remote) corpses[i].netUpdate(dt);
-        else corpses[i].update(dt, pl);
+        corpses[i].update(dt, pl);
         if (corpses[i].fade <= 0) corpses.splice(i, 1);
       }
       if (corpses.length > 120) corpses.splice(0, corpses.length - 120);
@@ -1929,11 +1792,8 @@
       replace,
       get,
       remove,
-      addRemote,
-      removeRemote,
       stash,
       restore,
-      clearRemote,
       update,
       payKill,
       drawables,

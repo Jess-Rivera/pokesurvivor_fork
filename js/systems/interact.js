@@ -9,9 +9,7 @@
  *   trap      triggers when stepped on (you or an enemy) and affects everything nearby:
  *             veneno, pegajosa (ralentiza) o explosiva
  *
- * Co-op: altars and springs are each one's own (on each computer); the
- * chest and the traps break like any object and the host distributes
- * the loot and the damage to enemies (see world.destroyProp and coop.propBroken).
+ * The chest and the traps break like any object (world.destroyProp).
  */
 G.Interact = (() => {
   const CHEST_TIME = 3.5;
@@ -69,7 +67,6 @@ G.Interact = (() => {
     },
   ];
   const TRAP_R = 74;
-  const authority = () => !G.Coop.active || G.Coop.isHost;
   let healShown = 0,
     healAcc = 0;
 
@@ -98,8 +95,7 @@ G.Interact = (() => {
           break;
         case 'trap':
           if (!pl.dead && d2 < 13 * 13) G.World.breakProp(p);
-          else if (authority() && G.EnemyMgr.queryCircle(p.x, p.y - 8, 3).some((e) => !e.flying && !e.remote))
-            G.World.breakProp(p);
+          else if (G.EnemyMgr.queryCircle(p.x, p.y - 8, 3).some((e) => !e.flying)) G.World.breakProp(p);
           break;
       }
     }
@@ -159,17 +155,14 @@ G.Interact = (() => {
 
     const pl = G.Game.player;
     const lvl = pl ? pl.level : 1;
-    if (authority()) {
-      for (const e of G.EnemyMgr.queryCircle(x, y, TRAP_R)) {
-        if (e.remote) continue;
-        if (k === 0) {
-          e.applyPoison(2);
-          e.takeFlat(14 + lvl * 3, '#d47cf0');
-        } else if (k === 1) {
-          e.applySlow(0.65, 4.5);
-          e.takeFlat(4, '#8bd94a');
-        } else e.takeFlat(90 + lvl * 18, '#ff7b3d', e.x - x, e.y - y, 220);
-      }
+    for (const e of G.EnemyMgr.queryCircle(x, y, TRAP_R)) {
+      if (k === 0) {
+        e.applyPoison(2);
+        e.takeFlat(14 + lvl * 3, '#d47cf0');
+      } else if (k === 1) {
+        e.applySlow(0.65, 4.5);
+        e.takeFlat(4, '#8bd94a');
+      } else e.takeFlat(90 + lvl * 18, '#ff7b3d', e.x - x, e.y - y, 220);
     }
     if (pl && !pl.dead && !(pl.flyT > 0) && G.U.dist2(x, y, pl.x, pl.y) < (TRAP_R * 0.7) ** 2) {
       pl.invuln = 0;

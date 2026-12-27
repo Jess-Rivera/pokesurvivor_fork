@@ -74,7 +74,6 @@ G.Weather = (() => {
   let checkT = CHECK,
     chipT = 0;
   let parts = [];
-  const authority = () => !G.Coop.active || G.Coop.isHost;
 
   function reset() {
     cur = null;
@@ -118,12 +117,6 @@ G.Weather = (() => {
     G.Audio.sfx('biome');
   }
 
-  function stop() {
-    if (!cur) return;
-    // Let it fade away.
-    cur.dur = Math.min(cur.dur, cur.t + 3);
-  }
-
   function pick(biome) {
     const w = BIOME_W[biome % BIOME_W.length];
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b, 0);
@@ -138,7 +131,7 @@ G.Weather = (() => {
     if (cur) {
       cur.t += dt;
       if (cur.t >= cur.dur) cur = null;
-    } else if (authority() && time > FROM && !G.GymArena.inArena) {
+    } else if (time > FROM && !G.GymArena.inArena) {
       checkT -= dt;
       if (checkT <= 0) {
         checkT = CHECK;
@@ -146,7 +139,6 @@ G.Weather = (() => {
           const kind = pick(G.World.biome),
             dur = Math.round(G.U.rand(55, 75));
           start(kind, dur);
-          if (G.Coop.isHost) G.Coop.broadcast(['wx', kind, dur]);
         }
       }
     }
@@ -161,9 +153,9 @@ G.Weather = (() => {
           G.FX.dmgText(pl.x, pl.y - pl.bodyH - 4, '-' + Math.round(d), def().color);
         }
       }
-      if (authority() && cur && def().safe && level() > 0.5) {
+      if (cur && def().safe && level() > 0.5) {
         for (const e of G.EnemyMgr.all()) {
-          if (e.dead || e.remote || e.boss) continue;
+          if (e.dead || e.boss) continue;
           if (!hurts(e.types || [])) continue;
           e.hp -= e.maxHp * 0.02 + 1;
           e.flash = 0.05;
@@ -171,12 +163,6 @@ G.Weather = (() => {
         }
       }
     }
-  }
-
-  /** Co-op: the host sends the weather. */
-  function onEvent(ev) {
-    if (ev[1]) start(ev[1], ev[2]);
-    else stop();
   }
 
   // ---------------- dibujo (en pantalla) ----------------
@@ -265,14 +251,13 @@ G.Weather = (() => {
     mult,
     speedFor,
     hurts,
-    onEvent,
     get current() {
       return cur && level() > 0 ? Object.assign({ left: Math.max(0, cur.dur - cur.t) }, cur, KINDS[cur.kind]) : null;
     },
     get vignette() {
       return cur && cur.kind === 'fog' ? level() : 0;
     },
-    /** Sets weather now (the gym arena; not sent: each one sets it). */
+    /** Sets weather now (the gym arena). */
     force(kind, dur) {
       start(kind, dur);
     },
@@ -283,7 +268,6 @@ G.Weather = (() => {
     },
     debugStart(kind = 'rain', dur = 60) {
       start(kind, dur);
-      if (G.Coop.isHost) G.Coop.broadcast(['wx', kind, dur]);
     },
   };
 })();

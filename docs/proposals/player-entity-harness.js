@@ -113,9 +113,9 @@ const PE = G.PlayerEntity,
 // each is set and the human sees the same one; xpFor is the XP formula on made-up levels, worked out by hand.
 ok(PE.DODGE && PE.DODGE.dist > 0 && PE.DODGE.dur > 0 && JSON.stringify(HP.DODGE) === JSON.stringify(PE.DODGE), 'DODGE is set and the human has the same one (' + JSON.stringify(PE.DODGE) + ', human ' + JSON.stringify(HP.DODGE) + ')');
 {
-  const K = ['SWAP_LOCK', 'BOND_MAX', 'REVIVE_TIME'],
+  const K = ['SWAP_LOCK', 'BOND_MAX'],
     bad = K.filter((k) => !(PE[k] > 0) || HP[k] !== PE[k]);
-  ok(!bad.length, 'slot hold, moves per bond and revive time are set and the same on both' + (bad.length ? ' (' + bad.map((k) => k + ' ' + PE[k] + ' / ' + HP[k]).join(', ') + ')' : ''));
+  ok(!bad.length, 'slot hold and moves per bond are set and the same on both' + (bad.length ? ' (' + bad.map((k) => k + ' ' + PE[k] + ' / ' + HP[k]).join(', ') + ')' : ''));
 }
 ok(PE.xpFor(1) === 7 && HP.xpFor(1) === 7 && PE.xpFor(5) === 91, 'xpFor: 7 to level 2, 91 from 5 to 6, on both (' + [PE.xpFor(1), HP.xpFor(1), PE.xpFor(5)] + ')');
 

@@ -308,8 +308,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
 
 // ===== 7. the level-up offer (part E) =====
 ['js/data/moves.js', 'js/systems/levelup.js', 'js/ui/move-info.js'].forEach(p => { try { load(p); } catch (e) { console.log('load failed', p, e.message); process.exit(1); } });
-{ const L = G.LevelUp, ROUTE = G.MoveRoute, COOP = G.Coop;
-  G.Coop = { active: false };
+{ const L = G.LevelUp, ROUTE = G.MoveRoute;
   G.MoveRoute = { routed: id => !!REAL[id] };
   const mkT = (ids, o = {}) => { const p = mkP([ids], Object.assign({ maxMoves: 4 }, o)); p.moves = ids.map(id => G.Moves.instance(id)); return p; };
   const flat = (p, roster) => Object.values(L.teamFamilies(p, roster || [p])).flat();
@@ -351,7 +350,7 @@ const timeOf = list => (list.find(e => e.time != null) || {}).time;
     ok(!TC.selfOnly({ payload: [{ t: 'stat', stat: 'spd', stages: -1, side: 'foe', scope: 'individual' }] }) && !TC.selfOnly({ payload: [] }), 'a lone foe stat drop is not a buff; a move with no effect is not one either'); }
   { const o1 = L.offer(mkT(['ember', 'swords-dance'], { teamCards: TC.store() }), 3);
     ok(o1.length === 3 && o1.every(c => c.type === 'team' || c.type === 'vitamins'), 'offer(): three team or Vitamins cards'); }
-  G.MoveRoute = ROUTE; G.Coop = COOP; }
+  G.MoveRoute = ROUTE; }
 
 // ===== 8. the team sheet summary (part F) =====
 // #213: the labels, totals and hint strings are UI text and are not pinned; the rows, their stacks, the cap and the order are.

@@ -148,10 +148,9 @@ G.Log = (() => {
     F[o + 4] = e.golden ? 1 : 0;
     F[o + 5] = e.shiny ? 1 : 0;
   };
-  api.xp = (value, coopK, xpMul, lvl0, lvl1, xp1, xpNext) => {
+  api.xp = (value, xpMul, lvl0, lvl1, xp1, xpNext) => {
     const o = rec(XP);
     F[o] = value;
-    F[o + 1] = coopK;
     F[o + 2] = xpMul;
     F[o + 3] = lvl0;
     F[o + 4] = lvl1;
@@ -387,11 +386,9 @@ G.Log = (() => {
     else if (k === XP)
       s =
         'XP   +' +
-        n1(v[0] * v[1] * v[2]) +
+        n1(v[0] * v[2]) +
         ' (orb ' +
         v[0].toFixed(2) +
-        ' x coop ' +
-        v[1] +
         ' x bonus ' +
         n1(v[2]) +
         ')  ' +

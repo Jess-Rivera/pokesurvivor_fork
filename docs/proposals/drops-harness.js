@@ -138,7 +138,7 @@ if (G.Drops.ticketCoins(0, 1) !== 10 * G.Drops.ticketCoins(1)) bad('an x10 ticke
 { const seen = []; const out = G.Drops.roll('rescue', 5, 5, { rnd, place: (k, x, y, v) => seen.push(k) }); if (seen.length !== out.length) bad('place called once per drop'); }
 
 // pickup radii (real pickup.js, Jess 2026-11-03): only XP orbs use pl.magnet, every other kind uses pl.itemMagnet; pullAll takes everything.
-{ Object.assign(G.U, { rand: () => 0, dist2: (a, b, c, d) => (a - c) ** 2 + (b - d) ** 2, damp: (a, b) => b }); G.Coop = { active: false, isHost: false }; G.Grounds.canTake = () => true;
+{ Object.assign(G.U, { rand: () => 0, dist2: (a, b, c, d) => (a - c) ** 2 + (b - d) ** 2, damp: (a, b) => b }); G.Grounds.canTake = () => true;
   load('js/entities/pickup.js'); const P = G.Pickups;
   const KINDS = ['xp', 'xpBig', 'coin', 'ground', 'item', 'magnet', 'bomb'], isXp = k => k === 'xp' || k === 'xpBig';
   const pulledAt = (k, d, pl, all) => { P.clear(); P.drop(k, d, 0, 1); if (all) P.pullAll(); P.update(0.001, pl, () => {}); return P.all()[0].pulled; };

@@ -23,7 +23,7 @@ const M = [
   ['shield not counted in heal', 'fx', [[' + Math.max(0, sh0 - (e.shield || 0));', ';']]],
   ['no Big Root', 'fx', [['(o.bigRoot ? BIG_ROOT : 1)', '1']]],
   ['thaw missing', 'fx', [['if (foe(e)) G.Status.onHit(e, inst.spec.type);', '']]],
-  ['riders on a dead target', 'fx', [['const foe = (e) => !e.dead && !e.remote;', 'const foe = (e) => !e.remote;']]],
+  ['riders on a dead target', 'fx', [['const foe = (e) => !e.dead;', 'const foe = () => true;']]],
   ['crit effect ignored', 'fx', [["(cfx ? pct(cfx.critChance || 0) : 0)", '0']]],
   ['knockback dropped', 'fx', [['kfx ? kfx.distance || 0 : 0', '0']]],
   ['hop ignored', 'fx', [['Math.pow(0.5, hop || 0)', '1']]],

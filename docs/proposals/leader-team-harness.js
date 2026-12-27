@@ -47,7 +47,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() {}, sees: () => true, outerRadius: () => 400, x: 0, y: 0 },
-  Coop: { active: false, isHost: false, broadcast() {} },
   World: { collide: () => false, isLiquid: () => false, isFree: () => true, projectileBlock: () => null, propsInCircle: () => [], TS: 32, biome: 0, setArena() {}, setBiome() {}, liquidEffect: () => ({}) },
   Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: {} },
   Path: { dirFor: () => null },

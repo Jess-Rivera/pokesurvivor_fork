@@ -1,7 +1,7 @@
 /* ============ pause-menu.js: the in-run pause menu (#82, slice 1 #88; rebuilt in the UI library, #233) ============
  * Spec: docs/PAUSE-MENU.md. Layout: the board page mockups/pause (decisions 2026-12-06-233-pause-menu-mockup-rulings
- * and 2026-12-06-233-build-plan-rulings). Solo pause only; co-op keeps the old Team summary screen (scr-pause) while
- * multiplayer is deferred.
+ * and 2026-12-06-233-build-plan-rulings). The old Team summary screen (scr-pause) is the
+ * fallback while a library fails to load.
  *
  * Four columns, centred on a 1920 x 1080 stage (scaled down to fit smaller windows, never up), over the dimmed run:
  *   1. the roster (js/ui/pause-pokemon.js RosterColumn)

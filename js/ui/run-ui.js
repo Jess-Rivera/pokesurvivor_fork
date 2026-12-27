@@ -20,8 +20,8 @@ G.RunUI = (() => {
     // Pokebox step 5: with whole EVs and a team copy, the button opens the allocation screen; otherwise one line (map F10).
     const evWhole = ending.evs ? G.Copies.wholeEvs(ending.evs.bank) : null,
       evGive = !!evWhole && evWhole.some((v) => v > 0) && ending.evs.team.length > 0;
-    // #103: a solo run ends on the End Run screen (js/ui/end-run.js); co-op keeps this results card (deferred)
-    if (!ending.coop && G.EndRun.ready && G.PauseMenu.ready) {
+    // #103: a solo run ends on the End Run screen (js/ui/end-run.js); this results card is the fallback
+    if (G.EndRun.ready && G.PauseMenu.ready) {
       const options = {
         hasEvs: evGive,
         review: () => {
@@ -173,9 +173,8 @@ G.RunUI = (() => {
     if (b && !b.disabled) b.click();
   }
 
-  function showPause(coop = false) {
-    $('pause-coop').classList.toggle('hidden', !coop);
-    $('btn-quit').textContent = coop ? 'Leave the game' : 'Quit run';
+  function showPause() {
+    $('btn-quit').textContent = 'Quit run';
     const roster = G.Game.roster || [];
     G.Sheet.render($('pause-sheet'), roster, { sel: Math.max(0, roster.indexOf(G.Game.player)), canMoveItems: true });
     G.UI.show('scr-pause');

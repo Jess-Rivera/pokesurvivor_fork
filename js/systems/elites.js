@@ -93,7 +93,7 @@ G.Elites = (() => {
   /** Over the lowered cap: the farthest/off-screen wild units walk off and are deleted (no XP). */
   function trim() {
     const target = Math.floor(G.Spawner.CAP * K.capFrac);
-    const wild = G.EnemyMgr.all().filter((e) => !e.dead && !e.boss && !e.elite && !e.shiny && !e.leaving && !e.remote);
+    const wild = G.EnemyMgr.all().filter((e) => !e.dead && !e.boss && !e.elite && !e.shiny && !e.leaving);
     let excess = G.EnemyMgr.count - target;
     if (excess <= 0) return;
     const pl = G.Game.player;

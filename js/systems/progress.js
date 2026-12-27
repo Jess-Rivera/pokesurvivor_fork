@@ -1,7 +1,7 @@
 /* ============ progress.js — missions, achievements and account stats ============
  * The game reports what happens with G.Progress.event(type, data):
  *
- *   kill      { types, boss }  (also in the co-op copies)
+ *   kill      { types, boss }
  *   chest     a locked chest opened
  *   item      { id }        a held item found
  *   runEnd    { time, level, coins, types, group }

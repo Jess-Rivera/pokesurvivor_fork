@@ -23,7 +23,7 @@ const log = { levels: 0, revives: 0, boosts: [], bondOffers: 0, preloads: 0, bos
 const pl = { x: 50, y: 50, r: 10, level: 8, bonds: 0, dead: false, hp: 40, maxHp: 80, bodyH: 20, mon: { name: 'Butterfree', types: ['bug'] }, myTypes: ['bug'], revive() { this.dead = false; } };
 const base = { U: null, Sprites: { Animator: class { update() { } loop() { } play() { } busy() { return false; } }, bodyRadius: () => 10, bodyHeight: () => 20, hovers: () => false, preload() { log.preloads++; }, animMeta: () => ({ ay: 40 }), PX: 2, dirFromAngle: () => 0 },
   Camera: { sees: () => true, outerRadius: () => 400, kick() { } }, Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: { rock: {} } },
-  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, Coop: { active: false, isHost: false, scaleRate: () => 1, scaleHp: () => 1 }, LIFT: 0,
+  World: { isFree: () => true, biome: 1, setArena() { }, setBiome() { } }, LIFT: 0,
   Game: { player: pl, st: { get time() { return clock; } }, everyone: () => [pl], grantLevels: n => { log.levels += n; }, reviveTeam: () => { log.revives++; }, badgeBoost: (st, pc) => log.boosts.push(st + ':' + pc), offerBond: () => { log.bondOffers++; }, flash() { } },
   Pickups: { drop() { }, dropXp() { }, pullAll() { } }, Items: { roll: () => 'x' }, Log: { on: false },
   UI: { $: id => document.getElementById(id), show() { }, spriteCanvas: () => mkEl('canvas'), toast() { }, isOpen: () => false },

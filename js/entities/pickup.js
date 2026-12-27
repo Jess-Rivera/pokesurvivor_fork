@@ -87,11 +87,8 @@ G.Pickups = (() => {
   }
 
   function push(o) {
-    // In co-op only the host creates objects (the copies arrive over the network).
-    if (G.Coop.active && !G.Coop.isHost) return;
     o.id = nextId++;
     list.push(o);
-    if (G.Coop.isHost) G.Coop.pickupAdded(o);
     if (list.length > MAX) {
       // Merges the two oldest XP ones to avoid growing without limit.
       const i = list.findIndex((p) => p.kind === 'xp' || p.kind === 'xpBig');
@@ -102,26 +99,8 @@ G.Pickups = (() => {
           list[j].value += a.value;
           list[j].kind = 'xpBig';
         }
-        if (G.Coop.isHost) G.Coop.pickupGone(a.id);
-      } else {
-        const a = list.shift();
-        if (G.Coop.isHost) G.Coop.pickupGone(a.id);
-      }
+      } else list.shift();
     }
-  }
-
-  /** Copy of a host's object. */
-  function addRemote(id, kind, x, y, value) {
-    if (list.some((p) => p.id === id)) return;
-    const o = orb(kind, x, y, value);
-    o.id = id;
-    list.push(o);
-  }
-
-  function removeId(id) {
-    const i = list.findIndex((p) => p.id === id);
-    if (i < 0) return null;
-    return list.splice(i, 1)[0];
   }
 
   /** Magnet: everything flies toward the nearest player. */
@@ -309,8 +288,6 @@ G.Pickups = (() => {
     drop,
     update,
     draw,
-    addRemote,
-    removeId,
     pullAll,
     KIND,
     get count() {

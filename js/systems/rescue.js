@@ -13,7 +13,7 @@
  *   catch    (#136) won with balls on the belt: the Stage 1 waits CATCH_WAIT s where it stood; touching it opens the catch screen
  *            (G.Game.openCatch, js/systems/catch.js), refused over another screen and retried next frame, as a shop. Not
  *            reached in time, it wanders off. Won with an empty belt: it runs off at once, the UberElite's drops only.
- * A roll that fires while you are in a gym arena, while a rescue is already up, or in co-op (deferred) is lost: it still resets the
+ * A roll that fires while you are in a gym arena, while a rescue is already up is lost: it still resets the
  * chance. Entering a gym arena with a rescue up loses it. The result is kept in G.Rescue.lastResult; the catch reads it.
  */
 G.Rescue = (() => {
@@ -146,7 +146,7 @@ G.Rescue = (() => {
 
   /** A roll fired: pick, roll the nature, announce, and build the guard. The spot is found now or retried a few seconds. */
   function fire(pl, t) {
-    if (active || G.GymArena.inArena || G.Coop.active || !pl || pl.dead) return false;
+    if (active || G.GymArena.inArena || !pl || pl.dead) return false;
     const mon = pickSpecies(G.Enemies.region);
     if (!mon) return false;
     const n = rollNature();
@@ -242,7 +242,6 @@ G.Rescue = (() => {
   const fightLeft = () => (active && active.phase === 'fight' ? Math.max(0, active.fightLeft) : null);
 
   function update(dt, pl, t) {
-    if (G.Coop.active) return;
     if (active) {
       const e = active;
       if (G.GymArena.inArena) end('lost', null);

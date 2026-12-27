@@ -197,7 +197,7 @@ function world(ids, es, secs, dt, s) {
 { const d = mk(); d.dead = true; let b = 0; d.applyBurn = () => { b++; }; hitWith('ember', d, mkO(), () => 0); hitWith('mud-shot', d); ok(b === 0 && !d.stg && !d.trk, 'no foe riders on a dead enemy');
   const k = mk(); k.hp = 1; hitWith('mud-shot', k); ok(k.dead && !k.stg && !k.trk, 'no foe riders on an enemy the hit killed');
   const o = mkO(), k2 = mk(); k2.hp = 1; hitWith('leaf-storm', k2, o); ok(S.stage(o, 'spa') === -2, 'self riders still apply after a kill');
-  const r = mk(); r.remote = true; hitWith(syn([{ t: 'stat', stat: 'def', stages: -1, side: 'foe', scope: 'individual' }], { category: 'status', basePower: 0 }), r); ok(!r.stg && !r.trk, 'no foe riders on a remote copy'); }
+}
 
 // 10. hop hook
 { ok(FX.rolls({ chance: 100 }, 2, () => 0.249) && !FX.rolls({ chance: 100 }, 2, () => 0.251), 'hop 2 quarters the chance'); }

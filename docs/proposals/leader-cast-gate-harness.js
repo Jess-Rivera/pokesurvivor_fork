@@ -78,7 +78,6 @@ const base = {
   Audio: { sfx() {} },
   Log: { on: false, who: () => null },
   Camera: { kick() {}, sees: () => true, outerRadius: () => 400, x: 0, y: 0, w: 800, h: 600, left: () => -400, top: () => -300 },
-  Coop: { active: false, isHost: false, broadcast() {} },
   World,
   Tiles: { T: 16, arenaBiome: () => 0, ARENA_THEMES: {} },
   Path: { dirFor: () => null },

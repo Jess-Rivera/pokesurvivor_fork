@@ -536,7 +536,7 @@ G.HudPlayerPanel = (() => {
   }
 
   function readSilver(runTime) {
-    silverShown.value = !G.Coop.active; // hidden in co-op until co-op shops exist
+    silverShown.value = true;
     const now = performance.now() / 1000,
       elapsed = Math.min(0.1, Math.max(0, now - silverState.at)),
       target = G.Silver.whole;

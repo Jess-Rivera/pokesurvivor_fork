@@ -32,7 +32,7 @@ const base = { U: { TYPE_COLOR: tc, TYPE_NAME: tc, clamp: (v, a, b) => Math.max(
   Sprites: { Animator: class { update() { } loop() { } play() { } busy() { return false; } }, bodyRadius: () => 10, bodyHeight: () => 20, hovers: () => false, dirFromAngle: () => 0,
     animMeta: () => ({ ay: 20 }), PX: 1 },
   Weather: { mult: () => 1, speedFor: () => 1, force() {} }, Game: { player: pl, everyone: () => [pl] }, Audio: { sfx() {} }, Log: { on: false },
-  Camera: { kick() {}, sees: () => true, left: () => -2000, top: () => -2000, w: 4000, h: 4000 }, Coop: { active: false },
+  Camera: { kick() {}, sees: () => true, left: () => -2000, top: () => -2000, w: 4000, h: 4000 },
   World: { collide: () => false, isLiquid: () => false, isFree: () => true, projectileBlock: () => null, propsInCircle: () => [] }, Path: { dirFor: () => null },
   Gym: { now: () => clock, enrageMul: () => enrage, noteCast: id => { casts[id] = (casts[id] || 0) + 1; } }, Hazards: { add: h => { hazards.push(h); return h; } } };
 global.G = new Proxy(base, { get: (t, k) => (k in t ? t[k] : noop), set: (t, k, v) => { t[k] = v; return true; } });
