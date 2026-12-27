@@ -70,12 +70,16 @@ The number of Response cards sets how frequently the game stops the player (Idea
 
 ## Room cards on the board (Jess)
 
-- A side MAY put a room card on any empty cell of the board. The cell does not have to be next to a room.
+- A side MAY put a room card on any empty cell that is next to a room on the board. The room does not have to be the room that the player just cleared. Thus the map grows from Start. (Jess corrected this rule in talk 9.)
+- A room card that has the `island` tag MAY go on any empty cell. Only some rooms have the tag.
+- An island is a room that does not connect to Start. A side MUST NOT put a card next to an island, unless the cell is also next to a room that connects to Start.
+- When the map grows to an island, the island becomes a normal room.
 - A claim means only that the card of the side is on the cell.
 - The player MUST NOT cross an empty cell.
 - A room card changes the empty cell to its room type. Then the card goes to the discard pile of its owner.
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
+- The position of Start on the board MUST be random for each map.
 - The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8.
 
 ## Points: the rope (Jess)
@@ -96,7 +100,8 @@ Why the steady rise is necessary (Idea): the two sides mostly cancel each other 
 
 - The Gym is not a card. The player and the leader can each call it in each card stage, in place of a card.
 - The side that calls the Gym selects its cell.
-- The Gym MUST be next to a room that connects to Start. The leader MUST NOT put it on an island.
+- The Gym MUST be next to a room that connects to Start.
+- If no side called the Gym and the board has only one empty cell, the game MUST put the Gym on that cell.
 - The Gym shows on the board at once. The levels lock after one more card stage.
 - The lock applies to the level of the leader and to the level of the player.
 - After the lock, escalation raises only the wild level.
@@ -130,6 +135,7 @@ The board has two separate layers: height and cell bonuses. Height does not chan
 | -1 | x0.8 | The footprint without 1 random adjacency cell |
 | -2 (lowest) | x0.6 | Sealed: only the cell of the card |
 
+- The height map MUST be random. It comes from a noise field, and each leader has weights that change the field. For example, Brock likes hills. Misty has a flat, continuous slope from one side to the other side, as a beach has.
 - The multiplier applies to the main effect and to each adjacency effect of the card. The height of the cell where an effect lands does not matter.
 - A -2 cell is sealed. No adjacency effect and no spill goes in or out.
 - The player MUST see each random result before the placement. Idea: the map sets each random result when the game makes the map. Thus the player cannot get a new result with the mouse.
@@ -159,15 +165,32 @@ Effects of the rules (Idea):
 - A -2 is a bunker for a PokeCenter, and it is also a moat for the cells behind it.
 - A drain room in a -2 does not hurt its neighbors. Thus a -2 is the safe way through the ground of the leader.
 
-## Cell bonuses (Idea)
+## Cell bonuses (Jess, talk 9)
 
-Jess ruled only that a cell bonus is an independent thing on a cell. The agent proposed three kinds, and Jess did not rule on them:
+- A cell bonus is an independent thing on a cell. It MUST fire one time only.
+- The player MUST see each cell bonus from the start of the map, as the player sees the heights.
+- A bonus cell MUST show two halves: one for the player and one for the leader. The side that puts a card on the cell gets its half.
+- The two halves MUST roll independently. Thus one half can be `onPlace` while the other half is `onClear`.
+- A bonus fires at one of two times: `onPlace` or `onClear`. No bonus is for the Gym.
+- If a bonus cannot work in the room, it is lost. For example, an `onClear` bonus is lost in a room that has no fight.
+- About 5% to 15% of the cells SHOULD have a bonus.
+- There MUST be 2 or more empty cells between Start and a bonus cell. Thus the shortest route from Start to the bonus is 3 steps or more.
 
-| Kind | Example | Why the leader wants the cell |
+Example bonuses from Jess. A row does not make a pair, because the two halves roll independently. The full list gets its own talk, as the card contents do.
+
+| Time | Player half | Leader half |
 |---|---|---|
-| For a placement there | Draw a card, or the card costs no points | The leader gets the same bonus |
-| For the clear of the room | A chest, a held item, an evolution stone | The leader cannot collect it, but it can put a bad room there |
-| For the Gym there | The terrain helps one type | The leader wants the terrain of its own type |
+| `onPlace` | Extra small chests | {type} bonus for the wild Pokemon |
+| `onPlace` | 1 more large chest | 1 more respawn |
+| `onPlace` | {type} bonus for the Pokemon of the player | An environmental hazard |
+| `onPlace` | Heal a small percent on the first entry (very rare) | |
+| `onPlace` | Silver costs are 10% lower | |
+| `onClear` | 20% more PokeCoins | [Open] |
+| `onClear` | Heal a small percent on the first clear | [Open] |
+
+- A {type} bonus MUST apply only until the first clear of that room.
+- The PokeCoin bonus MUST pay 20% of the PokeCoins that the room paid. It pays after the clear.
+- Each room has a respawn count. The default is 0. The bonus adds 1. The respawn keyword of a leader card sets the count to infinity.
 
 ## Old rules that this talk replaces
 
@@ -178,7 +201,7 @@ Jess ruled only that a cell bonus is an independent thing on a cell. The agent p
 | "Removal cards" | A removal cannot show the Gym. The effects of the removal cards on other cards stay. |
 | "The gym card" | The Gym call replaces it. Escalation does not raise the leader. |
 | "Levels" | The leader starts at the level of the player. Points and the steady rise move it until the lock. |
-| "The board", "Pockets" | The board has an edge. Doors do not limit a placement, and pockets have no rule. |
+| "The board", "Pockets" | The board has an edge. A card goes next to any room that connects to Start, not only next to the cleared room. An `island` card goes on any empty cell. Pockets have no rule. |
 | "Map length and the leader's deck" | Closed doors, and the rules for door 3 and for the gym card, go away |
 | "Card stage test (#263)", Rulings | The two rulings have no use now, because no gym card exists and cards do not run out |
 
@@ -186,13 +209,13 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 
 ## Open
 
-- [Open] The amount of the steady rise.
-- [Open] The negative point cost of the leader cards, and what the points do after the lock.
+- [Open] The amount of the steady rise. The agent proposes the number of levels that an average player gets in one card stage cycle.
+- [Open] The negative point cost of the leader cards. The agent proposes yes, because each strong leader card then has a price.
+- [Open] The effect of the points after the lock. The agent proposes that they move only the wild level.
+- [Open] Does the board continue to grow in each loop, or does it start again at 5 x 5? Jess said that 5 x 5 is only for gym 1 of loop 1.
 - [Open] The gym at which the board first has a +2 cell. Idea: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
-- [Open] The kinds of cell bonuses, and who gets them.
-- [Open] Does the player see each cell bonus from the start of the map? The agent proposes yes.
-- [Open] Where the height map and the bonuses come from: a layout for each gym, or a random one.
-- [Open] A board that is full before a side calls the Gym.
+- [Open] The full list of cell bonuses (its own talk). The `onClear` bonuses of the leader half have no example from Jess. The agent proposes a reward for the player who clears the room. The clear can remove the bad adjacency effects of that card, lower the level by some points, or copy that card for the map.
+- [Open] How the weights of each leader change the noise field (its own talk).
 - [Open] The minimum size of a deck.
 - [Open] The real cards of the three types, most of all leader cards that are a threat.
 - [Open] How the leader selects the time of its call.

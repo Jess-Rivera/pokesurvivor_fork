@@ -361,3 +361,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Broke: nothing. No check ran, because no code changed.
 - Decided (Jess): the height levels and the spill rules, in the same file.
 - Stopped at: cell bonuses, then the real cards.
+
+## 2026-12-27 night (Claude Code, home): #130 talk 9, cell bonuses
+- Changed: `130-board-and-gym-call.md` has the rules of the cell bonuses. Decision 2026-12-27-130-board-and-gym-call has a corrected placement line.
+- Decided (Jess): a card goes next to any room that connects to Start, and only an `island` card goes on any empty cell. A bonus has two independent halves and fires one time.
+- Decided (Jess): Start and the height map are random, and each leader has height weights. The last empty cell becomes the Gym.
+- Broke: nothing. No code changed.
+- Stopped: at the points talk, with 4 open questions.

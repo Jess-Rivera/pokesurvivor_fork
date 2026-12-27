@@ -1,15 +1,16 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, #130 talk 8 (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-27, #130 talk 9 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 8 of #130 changed the room card method. The board has an edge, the cards come back, and a Gym call locks the levels. Read `docs/issue-files/issue-130/130-board-and-gym-call.md`. It wins over `130-room-cards.md`.
-The next step is the "Open" list of that file: cell bonuses first (a new chat), then the real cards. Height is done. The test page of #263 did its job, and it gets no more work.
+Talk 9 of #130 settled the rules of the cell bonuses and corrected the placement rule. Read `docs/issue-files/issue-130/130-board-and-gym-call.md`. It wins over `130-room-cards.md`.
+The next step is the points talk. The agent asked 4 questions, and Jess did not answer yet. They are the first items about points and board growth in the "Open" list of that file. Then three brainstorms follow: the cell bonus list, the height weights of each leader, and the real cards.
 
 ## Done this session
-- #263 is closed. The test page is built: `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`.
-- Talk 8 rulings: decision 2026-12-27-130-board-and-gym-call. It replaces the two rulings of the #263 test.
+- A room card goes next to any room that connects to Start. A card that has the `island` tag goes on any empty cell.
+- Cell bonuses: two halves that roll independently, `onPlace` or `onClear`, one time only, 3 steps or more from Start.
+- Start is random. The height map is random noise that has weights for each leader. The last empty cell becomes the Gym.
 - Two proposals of the agent have no ruling yet: a slice with one fight room, and a pause of new work on the current game.
 
 ## Owed by Jess
