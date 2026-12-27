@@ -21,7 +21,7 @@ Last updated: 2026-12-27, the data folder move and the cloud code removal for #2
 - An issue for the terminology of room cards.
 
 ## Watch
-- `G.DB.commit` takes no argument now. About 40 calls still pass `true` or `'run'`, and the argument does nothing.
+- `G.DB.commit` takes no argument now. 30 calls in `js/` still pass `true` or `'run'`, and the argument does nothing.
 - Three files in `docs/decisions/` still name `docs/move_rework_holding/`. The end-goal test of #262 permits this.
 - `colours-pages.js` line 5 and lines 276 to 279 still name the generator. Jess said to leave them.
 - `run-review/run-review-look`, `move-shop/tr-shop-look` and `level-up/library-screen` can fail in a group run and pass alone.
