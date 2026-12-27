@@ -98,7 +98,7 @@ by file name alone. Full text.
 
 ## Where current rules live
 Combat: docs/COMBAT-RULES.md. Per move: docs/MOVE-INTENT.md. Move data shape: docs/MOVE-AXIS-SCHEMA.md. Move runtime:
-docs/current feature planning/combat-architecture.md. Progression: BOSS-REWORK.md. Leader AI: docs/LEADER-AI.md.
+docs/specs/moves/combat-architecture.md. Progression: BOSS-REWORK.md. Leader AI: docs/LEADER-AI.md.
 Tests: docs/TEST-FIRST.md. Modules and build: ONBOARDING.md. Terms: GLOSSARY.md. Tuning: BALANCE.md. The rest: full text.
 
 ## Which document wins

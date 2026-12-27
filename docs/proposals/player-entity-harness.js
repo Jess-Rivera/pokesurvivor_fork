@@ -3,7 +3,7 @@
 // Under test: js/entities/player.js (the base class, the human subclass, the IDLE and KEYBOARD controllers) and
 // js/entities/player-sim-pass.js (the movement steps). #213: the source-text checks (class layout, game.js controller reads, the NEED
 // entry, the isPlayer site counts) and the co-op follow check are cut; what is left runs the entities.
-// Plan: docs/proposals/host-model-plan.md slice 3; map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 3 - PlayerEntity and HumanPlayer.txt.
+// Host model slice 3. Map: docs/AI Outputs/Gym Leader AI/Entity Model Slice 3 - PlayerEntity and HumanPlayer.txt.
 // Real util.js and stats.js; the engine around the entity is stubbed, and the input, camera and sound stubs record every call.
 // Expected values are worked out by hand (DODGE 150 px in 0.5 s, Medium Fast XP 3L^2 + 3L + 1, the pre-slice field values),
 // never copied from output. The mutation runner (player-entity-mutate.js) points the PE3_* variables at altered copies.

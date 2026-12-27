@@ -1,6 +1,6 @@
 // Pokebox offline checks, steps 1 to 3b-3 (Node only). Usage from the repo root:  node docs/proposals/pokebox-copies-harness.js .
 // Real js/systems/copies.js, js/data/species-traits.js and js/core/db.js with a fake localStorage. Expected values are hand-derived from
-// docs/proposals/pokebox-plan.md and pokeapi (Snorlax 2.1 m, 460 kg, Immunity / Thick Fat / Gluttony, 12.5% female), not read back from code output.
+// the pokebox rulings and pokeapi (Snorlax 2.1 m, 460 kg, Immunity / Thick Fat / Gluttony, 12.5% female), not read back from code output.
 // PB_COPIES=<file> / PB_DB=<file> run it against another copies.js or db.js (docs/proposals/pokebox-copies-mutate.js uses these).
 // #213: a clean run prints only the final line; the save byte sizes and the retired G.Copies.fill are no longer checked.
 const fs = require('fs'), vm = require('vm');
@@ -202,7 +202,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     t.partner = 7; t.team = [slot(2), slot(0), null, null, null, null]; D2.normalizeTeam(t);
     if (t.team[0].uid !== ids[2] || t.team[1].uid !== ids[0]) bad('the chosen copy stays the lead ' + JSON.stringify(t.team)); }
 
-  // 11. buying boxes (step 3a-1). Prices from pokebox-plan "Rulings for step 3": Box 3 10,000, Box 4 25,000, Box 5 60,000, in order.
+  // 11. buying boxes (step 3a-1). Prices from the step 3 rulings: Box 3 10,000, Box 4 25,000, Box 5 60,000, in order.
   { if (C.boxPrice(3) !== 10000 || C.boxPrice(4) !== 25000 || C.boxPrice(5) !== 60000) bad('box prices ' + [3, 4, 5].map(C.boxPrice));
     if (C.boxPrice(1) !== null || C.boxPrice(2) !== null || C.boxPrice(6) !== null) bad('boxes 1, 2 and 6 are never sold');
     const s = { coins: 95000, boxCount: 2, box: [] };
@@ -279,7 +279,7 @@ const rate = (dex, read) => { const c = {}; for (let i = 0; i < N; i++) { const 
     delete global.document;
     D4.playAsGuest(); log.length = 0; D4.commit(); if (log.join('') !== 'abxc') bad('a guest save write tells the screens too, got ' + log.join('')); }
 
-  // 15. selling (3a-3). Prices from pokebox-plan "Rulings for step 3": 15 / 30 / 60 / 120 / 300 by the species' rarity, x3 shiny.
+  // 15. selling (3a-3). Prices from the step 3 rulings: 15 / 30 / 60 / 120 / 300 by the species' rarity, x3 shiny.
   { const RAR = { 10: 1, 25: 2, 4: 3, 143: 4, 150: 5, 7: 1 }, WANT = { 10: 15, 25: 30, 4: 60, 143: 120, 150: 300 };
     for (const d in RAR) G.DEX_BY[d].rarity = RAR[d];
     const s = { coins: 0, boxCount: 2, box: [], owned: {}, shiny: {}, team: [null, null, null, null, null, null] };

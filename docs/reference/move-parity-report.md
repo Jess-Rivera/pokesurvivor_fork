@@ -2,24 +2,29 @@
 
 Resolved cd and power (new, from js/data/move-resolver.js) against legacy js/data/moves.js (cd and dmg). Power of a status move is null or 0 in the new data and dmg 0 in legacy, both count as 0.
 
-- parity: 63 moves, cd differs on 12, power differs on 0 (cd source: 43 formula, 14 override, 6 none)
-- timing: resolve of 1000 synthetic moves took 23.8 ms; moves-generated.js is 38 KB for 63 moves, projected 596 KB at 1000
+- parity: 63 moves, cd differs on 17, power differs on 0 (cd source: 42 formula, 10 override, 11 none)
+- timing: resolve of 1000 synthetic moves took 17.4 ms; moves-generated.js is 107 KB for 186 moves, projected 576 KB at 1000
 
-## Differences (12)
+## Differences (17)
 
 | move | cd source | cd new | cd legacy | power new | power legacy | differs | note | Jess: intended / regression |
 |---|---|---|---|---|---|---|---|---|
+| swords-dance | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
+| agility | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
+| harden | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
+| aqua-ring | none (no cd set) | - | 8 | 0 | 0 | cd  | intended: persistent heal aura, 1/16 max HP every 2 s (slice 5a) | |
 | bug-bite | override | 0.42 | 0.875 | 60 | 60 | cd  |  | |
 | shadow-ball | override | 1.2 | 1.167 | 80 | 80 | cd  |  | |
 | dragon-rage | override | 3.5 | 1 | 0 | 0 | cd  |  | |
+| dragon-dance | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
 | fire-spin | none (lasts while active) | - | 0.3 | 35 | 35 | cd  | intended: lasts while active, pacing is rehit 0.4 | |
 | leaf-storm | none (lasts while active) | - | 0.26 | 130 | 130 | cd  | intended: lasts while active, pacing is rehit 0.25 | |
-| gust | formula | 0.5 | 0.26 | 40 | 40 | cd  | intended: now a cast that emits 3 projectiles, normal cooldown (was an orbit with a 0.26 re-hit) | |
+| gust | override | 0.7 | 0.26 | 40 | 40 | cd  | intended: now a cast that emits 3 projectiles, normal cooldown (was an orbit with a 0.26 re-hit) | |
 | toxic | none (no cd set) | - | 0.3 | 0 | 0 | cd  |  | |
-| string-shot | override | 0.5 | 1.1 | 0 | 0 | cd  |  | |
 | bug-buzz | none (lasts while active) | - | 1.75 | 90 | 90 | cd  | intended: lasts while active, pacing is rehit 0.5 | |
 | night-shade | none (no cd set) | - | 0.5 | 0 | 0 | cd  |  | |
 | spikes | override | 1.1 | 1.2 | 0 | 0 | cd  |  | |
+| substitute | override | 12 | 4 | 0 | 0 | cd  |  | |
 | flame-wheel | none (lasts while active) | - | 0.28 | 60 | 60 | cd  | intended: lasts while active, fields laid every 0.12 (rehit 0.3) | |
 
 ## All moves
@@ -27,14 +32,14 @@ Resolved cd and power (new, from js/data/move-resolver.js) against legacy js/dat
 | move | cd source | cd new | cd legacy | power new | power legacy | differs | note | Jess: intended / regression |
 |---|---|---|---|---|---|---|---|---|
 | tackle | formula | 0.5 | 0.5 | 40 | 40 |  |  | |
-| swords-dance | override | 8 | 8 | 0 | 0 |  |  | |
-| agility | override | 8 | 8 | 0 | 0 |  |  | |
-| harden | override | 8 | 8 | 0 | 0 |  |  | |
+| swords-dance | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
+| agility | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
+| harden | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
 | water-gun | formula | 0.7 | 0.7 | 40 | 40 |  |  | |
 | ember | formula | 0.7 | 0.7 | 40 | 40 |  |  | |
 | hydro-pump | formula | 3.5 | 3.5 | 110 | 110 |  |  | |
 | vine-whip | formula | 0.7 | 0.7 | 45 | 45 |  |  | |
-| aqua-ring | override | 8 | 8 | 0 | 0 |  |  | |
+| aqua-ring | none (no cd set) | - | 8 | 0 | 0 | cd  | intended: persistent heal aura, 1/16 max HP every 2 s (slice 5a) | |
 | razor-leaf | formula | 0.7 | 0.7 | 55 | 55 |  |  | |
 | giga-drain | formula | 1.75 | 1.75 | 75 | 75 |  |  | |
 | body-slam | formula | 1.167 | 1.167 | 85 | 85 |  |  | |
@@ -47,7 +52,7 @@ Resolved cd and power (new, from js/data/move-resolver.js) against legacy js/dat
 | lick | formula | 0.583 | 0.583 | 30 | 30 |  |  | |
 | shadow-ball | override | 1.2 | 1.167 | 80 | 80 | cd  |  | |
 | dragon-rage | override | 3.5 | 1 | 0 | 0 | cd  |  | |
-| dragon-dance | override | 8 | 8 | 0 | 0 |  |  | |
+| dragon-dance | none (no cd set) | - | 8 | 0 | 0 | cd  |  | |
 | metal-claw | formula | 0.5 | 0.5 | 50 | 50 |  |  | |
 | flash-cannon | formula | 1.75 | 1.75 | 80 | 80 |  |  | |
 | bite | formula | 0.7 | 0.7 | 60 | 60 |  |  | |
@@ -62,11 +67,11 @@ Resolved cd and power (new, from js/data/move-resolver.js) against legacy js/dat
 | thunderbolt | formula | 1.167 | 1.167 | 90 | 90 |  |  | |
 | psychic | formula | 1.75 | 1.75 | 90 | 90 |  |  | |
 | mud-shot | formula | 1.167 | 1.167 | 55 | 55 |  |  | |
-| gust | formula | 0.5 | 0.26 | 40 | 40 | cd  | intended: now a cast that emits 3 projectiles, normal cooldown (was an orbit with a 0.26 re-hit) | |
+| gust | override | 0.7 | 0.26 | 40 | 40 | cd  | intended: now a cast that emits 3 projectiles, normal cooldown (was an orbit with a 0.26 re-hit) | |
 | hyper-voice | formula | 1.75 | 1.75 | 90 | 90 |  |  | |
 | toxic | none (no cd set) | - | 0.3 | 0 | 0 | cd  |  | |
 | bulldoze | formula | 0.875 | 0.875 | 60 | 60 |  |  | |
-| string-shot | override | 0.5 | 1.1 | 0 | 0 | cd  |  | |
+| string-shot | override | 1.1 | 1.1 | 0 | 0 |  |  | |
 | bug-buzz | none (lasts while active) | - | 1.75 | 90 | 90 | cd  | intended: lasts while active, pacing is rehit 0.5 | |
 | rock-slide | formula | 1.75 | 1.75 | 75 | 75 |  |  | |
 | powder-snow | formula | 0.7 | 0.7 | 40 | 40 |  |  | |
@@ -79,7 +84,7 @@ Resolved cd and power (new, from js/data/move-resolver.js) against legacy js/dat
 | hail | override | 1.2 | 1.2 | 0 | 0 |  |  | |
 | meteor-mash | formula | 1.75 | 1.75 | 90 | 90 |  |  | |
 | will-o-wisp | override | 3.5 | 3.5 | 0 | 0 |  |  | |
-| substitute | override | 4 | 4 | 0 | 0 |  |  | |
+| substitute | override | 12 | 4 | 0 | 0 | cd  |  | |
 | aerial-ace | formula | 0.875 | 0.875 | 60 | 60 |  |  | |
 | flame-wheel | none (lasts while active) | - | 0.28 | 60 | 60 | cd  | intended: lasts while active, fields laid every 0.12 (rehit 0.3) | |
 | bubble-beam | formula | 0.875 | 0.875 | 65 | 65 |  |  | |

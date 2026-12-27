@@ -2,19 +2,18 @@
 
 - **Role:** The single home for rulings about specific moves (QA-04). Filled in Phase 4 batch B4a from the sources named in the filling note below.
 - **Owns:** Per-move intended behavior, keyed by move id, for moves that need specific disambiguation. Moves with no entry here are defined solely by the move data file.
-- **Does not own:** General combat rules (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); runtime pipeline rules (docs/current feature planning/combat-architecture.md); validation scenarios (docs/current feature planning/combat-validation-and-handoff.md).
-- **Status home:** docs/current feature planning/move-schema-post-auth/slice-overview.md.
+- **Does not own:** General combat rules (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); runtime pipeline rules (docs/specs/moves/combat-architecture.md); validation scenarios (tools/move-data/move-intent-scenarios.json).
 - **Last reconciled:** 2026-10-28 (B4a), against js/data/move-attributes.js and the resolved G.MoveDefs.
 
 Precedence: a ruling here beats docs/COMBAT-RULES.md and grammar defaults for the named move, but cannot require anything the grammar cannot express. If a ruling needs something the grammar cannot express, it is recorded as an [Open] grammar gap.
 
-Name collision: the planned file move-intent-scenarios.json (combat-validation-and-handoff.md section 1.4) is a different file. It holds validation scenarios, not rulings.
+Name collision: tools/move-data/move-intent-scenarios.json is a different file. It holds validation scenarios, not rulings.
 
 Tags are defined in CLAUDE.md: [Approved], [Legacy behavior], [Proposed], [Open].
 
 ## Per-move rulings
 
-Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-consistency-review.md section 9, combat-validation-and-handoff.md sections 2.3 and 2.5, and the slice-3d, slice-4b and slice-4c decision sections. Keyed by move id, alphabetical. Numbers are current data unless a ruling fixes them; current values: see js/data/moves-generated.js and js/data/move-overrides.js.
+Filled 2026-10-28 (Phase 4 batch B4a) from the move consistency review, the validation document and the slice decisions (all now only in git history). Keyed by move id, alphabetical. Numbers are current data unless a ruling fixes them; current values: see js/data/moves-generated.js and js/data/move-overrides.js.
 
 ### aqua-jet
 - [Approved] Priority is ignored as a mechanic: the mainline priority field has no runtime meaning. It imports by its shape and power alone. (Jess, 2026-11-01, Kanto import rulings set 4)
@@ -219,7 +218,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 
 ### leaf-storm
 - [Approved] Persistent. (review 9.2 C13)
-- [Approved] Its self Sp. Atk -2 follows COMBAT-RULES "Stat stages" on the Self-drop Gate (SS12, 12.0 s at base): -2 at 0 s, -4 at 12 s, -6 at 24 s while it keeps hitting, and it ends one Duration (6.1 s) after the last hit, including after the move stops being active. The team Gate and Duration cards act on it too (SS10). Swapping off is a reward, not a requirement: at -6 it still hits at about Ember level (docs/proposals/stat-stage-model.md, design intent). Supersedes D-LEAF and the review 9.8 D-2 hold at -2. (Jess, 2026-10-30)
+- [Approved] Its self Sp. Atk -2 follows COMBAT-RULES "Stat stages" on the Self-drop Gate (SS12, 12.0 s at base): -2 at 0 s, -4 at 12 s, -6 at 24 s while it keeps hitting, and it ends one Duration (6.1 s) after the last hit, including after the move stops being active. The team Gate and Duration cards act on it too (SS10). Swapping off is a reward, not a requirement: at -6 it still hits at about Ember level. Supersedes D-LEAF and the review 9.8 D-2 hold at -2. (Jess, 2026-10-30)
 - Ledger: B4-I12
 
 ### light-screen
@@ -301,7 +300,7 @@ Filled 2026-10-28 (Phase 4 batch B4a) from docs/current feature planning/move-co
 - [Approved] A new Quick Attack (or any reposition) waits while the owner's dash is still live, so two dashes never fight over the position; a swept dash at speed 0 waits too. The cooldown counts from when the dash can start. (Jess approved the 4c-2 build, 2026-10-29)
 - [Approved] A rooted movement commitment from a move in the same active group holds Quick Attack at the cast gate: it waits and casts as the root ends, so rooted means you cannot move. The cooldown counts from when it can start. No current move roots its caster (Flamethrower's commitment is slowed, which does not hold a dash; its Speed -2 just makes the dash slower), so this guards future moves. (Jess, 2026-10-29) Built (4c-2 review).
 - [Approved] The dash carries a 3 s time cap as a safety net (endOn time 3 beside returned); a normal dash takes about 0.5 s. If the cap fires mid-dash, the owner stays where it is and the root lifts; no snap back. Every swept dash needs a time cap (validator rule swept-needs-time). (Jess, 2026-10-29) Built (4c-2 review).
-- [Approved] `priority: 1` ("always first" in a bonded group) is not built, by ruling: priority is ignored as a mechanic (Jess, 2026-11-01; docs/TODO-notes-2026-11.md, "Move priority in a bonded group").
+- [Approved] `priority: 1` ("always first" in a bonded group) is not built, by ruling: priority is ignored as a mechanic (Jess, 2026-11-01).
 - [Approved] Priority is ignored as a mechanic (no cast ordering, no instant cast); a bonded group casts in slot order. Closes the Quick Attack priority question and the bonded-group priority item. (Jess, 2026-11-01, Kanto import rulings set 4)
 - [Approved] A gym leader casts it too (the dash form): 0.6 s tell (TUNE) with a warning line to the spot locked at its start, the dash, one hit there, back to its start; the leader keeps the i-frames (the whole dash plus 0.3 s) and deals no body-contact damage while dashing. (Jess, 2026-11-02) Checks: boss-owner-harness.js 16.
 - Ledger: B4-I17

@@ -1,5 +1,5 @@
 // Pokebox step 5 (EVs), offline checks (Node only). Usage from the repo root:  node docs/proposals/pokebox-evs-harness.js .
-// Design: docs/proposals/ev-progression.md (Jess, 2026-11-04). Plan: docs/AI Outputs/Old txt files/Pokebox/Pokebox 5 - EVs.txt (F1 to F10).
+// Rules: docs/COMBAT-RULES.md "Stats and HP" (Jess, 2026-11-04).
 // Loads the REAL js/core/stats.js, types.js, status.js, stages.js, js/entities/player.js, js/data/species-traits.js and
 // js/systems/copies.js with stubs (pattern: pokebox-stats-harness.js). Expected numbers are hand-derived, never read from the code under test:
 //   stat = floor((2B + IV + floor(EV / 4)) x L / 100) + 5, then the nature;  HP = (floor((2B + IV + floor(EV / 4)) x L / 100) + L + 10) x 2;
@@ -83,7 +83,7 @@ const evOf = (s, id) => C.get(s, id).ev;
 }
 
 // ===== 4. withdrawing: whole EVs only, the draft's example =====
-{ ok(same(C.wholeEvs([0, 3742, 2315, 0, 0, 1891]), [0, 3, 2, 0, 0, 1]), '3.742 / 2.315 / 1.891 give 3 / 2 / 1 (ev-progression.md)');
+{ ok(same(C.wholeEvs([0, 3742, 2315, 0, 0, 1891]), [0, 3, 2, 0, 0, 1]), '3.742 / 2.315 / 1.891 give 3 / 2 / 1');
   ok(same(C.wholeEvs([999, 1000, 0, -5, 1, 252000]), [0, 1, 0, 0, 0, 252]), 'fractions are dropped, never rounded up; a negative bank gives 0');
 }
 

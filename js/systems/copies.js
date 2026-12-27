@@ -1,5 +1,5 @@
 /* ============ copies.js, unique copies of a Pokemon (G.Copies) ============
- * Every Pokemon a player owns is one copy with its own UUID, rolled once when it is created (docs/proposals/pokebox-plan.md).
+ * Every Pokemon a player owns is one copy with its own UUID, rolled once when it is created.
  * save.box holds them in a compact form and this module is the only code that reads that form; the rest of the game
  * gets the full field names from read(). A copy's IVs, EVs and nature set its stats in a run (profileOf, G.Stats.profile; pokebox steps 4 and 5).
  *
@@ -26,8 +26,8 @@ G.Copies = (() => {
     BOX_SIZE = 500,
     BOX_START = 2,
     BOX_MAX = 5;
-  const BOX_PRICES = { 3: 10000, 4: 25000, 5: 60000 }; // pokebox-plan "Rulings for step 3", bought in order
-  const SELL_PRICE = { 1: 15, 2: 30, 3: 60, 4: 120, 5: 300 }; // by the species' rarity, pokebox-plan "Rulings for step 3"
+  const BOX_PRICES = { 3: 10000, 4: 25000, 5: 60000 }; // pokebox step 3 rulings, bought in order
+  const SELL_PRICE = { 1: 15, 2: 30, 3: 60, 4: 120, 5: 300 }; // by the species' rarity, pokebox step 3 rulings
   const SHINY_SELL = 3; // a shiny sells for 3 times its rarity's price
   // The star tier's name and colour (moved here from the retired gacha, #133). The Spanish names are G.T() keys.
   const RARITY_NAME = { 1: 'Común', 2: 'Poco común', 3: 'Rara', 4: 'Épica', 5: 'Legendaria' };
@@ -41,7 +41,7 @@ G.Copies = (() => {
     { k: 'vhi', label: '501-600', lo: 501, hi: 600, stars: 6 },
     { k: 'top', label: '600+', lo: 601, hi: 9999, stars: 7 },
   ];
-  // EVs (pokebox step 5, docs/proposals/ev-progression.md): a defeated enemy adds its species' typed EV yield x its class rate to
+  // EVs (pokebox step 5): a defeated enemy adds its species' typed EV yield x its class rate to
   // the run's six banks, counted in whole thousandths of an EV so the banks stay exact. TUNE (BALANCE.md "EVs").
   const EV_RATE = { wild: 1, elite: 2, gym: 1000 }; // thousandths per yield point: wild 1/1000, elite 1/500, gym the full yield
   const SHINY_EV = 2; // a shiny counts double its class

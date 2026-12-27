@@ -9,7 +9,7 @@ You look up rules in this repo's specs and quote them. Skip the session rituals;
 You never interpret beyond the text, never propose rules, and never edit.
 
 Where rules live: combat docs/COMBAT-RULES.md; per move docs/MOVE-INTENT.md; move data shape docs/MOVE-AXIS-SCHEMA.md;
-move runtime "docs/current feature planning/combat-architecture.md"; progression BOSS-REWORK.md; Leader AI
+move runtime "docs/specs/moves/combat-architecture.md"; progression BOSS-REWORK.md; Leader AI
 docs/LEADER-AI.md; tests docs/TEST-FIRST.md; terms GLOSSARY.md; tuning BALANCE.md; rulings docs/decisions/ (a log:
 the spec named on its `Canonical:` line wins). For anything else, and for precedence, read the "Which document wins"
 section of docs/AGENT-RULES-REFERENCE.md.

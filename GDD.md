@@ -2,7 +2,7 @@
 
 - **Role:** Living umbrella for the game: short summaries and pointers. Where a subsystem spec covers a topic, the subsystem spec wins (QA-02).
 - **Owns:** Game concept, screen flow, world, enemies summary, items, economy and meta summaries.
-- **Does not own:** Combat math, status effects and stat stages (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); move runtime (docs/current feature planning/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); run progression, gyms, elites and loops (BOSS-REWORK.md); tuned numbers (BALANCE.md); decision history (DECISIONS.md).
+- **Does not own:** Combat math, status effects and stat stages (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); move runtime (docs/specs/moves/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); run progression, gyms, elites and loops (BOSS-REWORK.md); tuned numbers (BALANCE.md); decision history (DECISIONS.md).
 - **Status home:** STATE.md.
 - **Last reconciled:** 2026-10-28 (Phase 4 B6a, bounded read of S-13, S-14, S-15 and D-07 against code; rulings at CP5)
 
@@ -18,7 +18,7 @@
 |---|---|
 | Stats, HP, damage, type chart, statuses, DoT, stat stages, swap rule | docs/COMBAT-RULES.md |
 | Move data grammar and fields | docs/MOVE-AXIS-SCHEMA.md |
-| Move runtime (how moves execute) | docs/current feature planning/combat-architecture.md |
+| Move runtime (how moves execute) | docs/specs/moves/combat-architecture.md |
 | Per-move rulings | docs/MOVE-INTENT.md |
 | Run progression: level curve, elites, Density Bonus, gyms, badges, Elite Four, end of region, loops | BOSS-REWORK.md |
 | Gym rosters | docs/GYM-ROSTERS.md |
@@ -249,7 +249,7 @@ History (removed in slice 7b-2a, 2026-11-01): the per-move mechanic cards, the p
 - On leveling up: **1 of 3 cards**, drawn by family first (the team families General, Space, Delivery, Payload), then a card inside the family, so catalogue size does not skew the odds. Weights: current value, see js/systems/levelup.js (TEAM_W). A card is offered only when a team move can take it.
 - **Moves have no level**; they hold any number of upgrades. Unlimited upgrades are the point: a framerate collapse at END GAME from a stacked build is intended, a collapse in a normal-length game is not.
 - **Team cards**: every pick is team-wide for the run (one store per run; every member and every later move reads it, so a move learned later gets every card picked so far). Which moves a card touches comes from the move's own fields. General holds Gate Reduction, Duration Increase, HP Regen (benched only) and Vitamins (a pick of HP Up, Protein, Iron, Calcium, Zinc, Carbos for the whole team). Steps, caps and weights: current value, see js/systems/team-cards.js (slice 6 placeholders).
-- **New moves** come from the shops, not from level-ups (Move Shop step 5, Jess 2026-11-05): the Move Trainer and TR Shop (js/systems/shops.js, js/ui/shop-ui.js, js/ui/run-shop-kit.js; spec docs/proposals/move-shop-plan.md). Name, type, text and icon badge come from the move's resolved definition through G.MoveInfo. The New Move level-up card is gone.
+- **New moves** come from the shops, not from level-ups (Move Shop step 5, Jess 2026-11-05): the Move Trainer and TR Shop (js/systems/shops.js, js/ui/shop-ui.js, js/ui/run-shop-kit.js). Name, type, text and icon badge come from the move's resolved definition through G.MoveInfo. The New Move level-up card is gone.
 - **Removed:** move evolutions, the nine old stat cards, the utility cards (cooldown, regen, pickup radius, XP, heal), and in slice 7b-2a the mechanic, stat and scoped cards.
 - **Bond** `[Open]`: Bond = Slot Compression + Synergy; synergy rules, bond count per run and BOND_MAX are open. See TODO (Bond rework) and the board.
 

@@ -11,7 +11,7 @@
  * separation between enemies and the projectile collisions.
  *
  * G.WildEntity (entity model slice 1, Jess 2026-11-05) is the wild base class; G.Enemy names the same class, and gym leaders' bodies
- * still use it until plan slice 12 (docs/proposals/host-model-plan.md). G.Elite (elite.js) extends it, so a change here reaches elites.
+ * still use it until host-model slice 12 (#111). G.Elite (elite.js) extends it, so a change here reaches elites.
  */
 (() => {
   let nextId = 1;

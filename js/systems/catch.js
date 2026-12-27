@@ -4,7 +4,7 @@
  *
  * A won rescue (js/systems/rescue.js) leaves its Stage 1 waiting; touching it opens the catch screen (js/ui/catch-ui.js) with the
  * run paused. This file holds every rule; the screen only draws and routes input.
- *   odds     #148, Jess's mainline-style shake formula (docs/AI Outputs/Old txt files/pokeball-math-human-made.txt, decision
+ *   odds     #148, Jess's mainline-style shake formula (decision
  *            2026-11-16-148-catch-odds-mainline-shake-formula). A rate from 0 to 255: the species' capture rate (pokedex
  *            cr) x the time term (a faster win is bigger) x ball x star x the badge cap penalty x the early World Level
  *            bonus. A throw first rolls a critical catch (a sure catch, from 31 species in the Pokedex), then three shakes

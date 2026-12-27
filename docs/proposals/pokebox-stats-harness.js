@@ -1,6 +1,6 @@
 // Pokebox step 4 (IVs and natures apply to stats), offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/pokebox-stats-harness.js .
-// Plan: docs/AI Outputs/Old txt files/Pokebox/Pokebox 4 - IVs and Natures Apply.txt (D1 to D7). Rules: docs/COMBAT-RULES.md "Stats and HP".
+// Rules: docs/COMBAT-RULES.md "Stats and HP".
 // Loads the REAL js/core/stats.js, types.js, status.js, stages.js, js/entities/player.js, js/data/species-traits.js and
 // js/systems/copies.js with stubs (pattern: stat-stage-harness.js).
 // Expected numbers are hand-derived from the mainline formula, never read from the code under test:
@@ -35,7 +35,7 @@ let fail = 0, n = 0; const ok = (c, m) => { n++; if (!c) { fail++; if (fail < 80
 const near = (a, b, e = 1e-9) => typeof a === 'number' && Math.abs(a - b) <= e * Math.max(1, Math.abs(b));
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const NAT = ['', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
-// Snorlax from docs/proposals/pokebox-plan.md "Worked example": Adamant (+Atk -SpA), IVs 28 31 12 5 22 9.
+// Snorlax, a worked example: Adamant (+Atk -SpA), IVs 28 31 12 5 22 9.
 const SNOR_ID = '7f3c2a9e-4b1d-4e8a-9c21-5d0e8f6a1b34', PLAIN_ID = '0b9d6f1e-2c3a-4d5b-8e7f-a1b2c3d4e5f6', LOW_ID = '11111111-2222-4333-8444-555555555555';
 const rec = (id, d, n, i) => ({ u: C.shortId(id), d, t: 1793736000, m: 'w', n, i, g: 0, x: 142, y: 97, a: 1 });
 const mkSave = () => ({ trainerId: 't', box: [rec(SNOR_ID, 143, 11, '47MFWJ'), rec(PLAIN_ID, 143, 1, 'AAAAAA'), rec(LOW_ID, 40, 1, '777777')], team: [] });

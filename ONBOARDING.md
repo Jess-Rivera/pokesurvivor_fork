@@ -135,7 +135,7 @@ directly in English, with no `lang-en.js` entry.
   `interact.js`, `pathing.js` (BFS distance-field pathfinding), `progress.js`
   (coins/tickets/profile), `status.js` and `stages.js` (ailments and stat stages), `leader-memory.js` (`G.LeaderMemory`, what each leader remembers of you for the run, started and dropped by startRun and endRun, written only by leader-info.js; loads just before it), `leader-info.js` (`G.LeaderInfo`, what a leader's AI player can see: both rosters and your reveals, fed by the SimBus; loads after team.js), `leader-belief.js` (`G.LeaderBelief`, #50: what it believes, derived from leader-info.js and the run memory: cooldown windows, matchup, danger, opportunity; the Decider's only door; loads right after leader-info.js), `leader-planner.js` (`G.LeaderPlanner`, #51: the Decider's goal choice and plans, pure, read only from Belief's snapshot; loads right after leader-belief.js),
   `elites.js`, `gym.js` (run progression, BOSS-REWORK.md), `log.js` (dev logger).
-- The move system (every move, player and gym leader, since slice 7b): `move-route.js` (`G.MoveRoute`, the per-frame entry and `routed(id)`: a resolved def that is not retired), `move-sim.js` (`G.MoveSim`, headless casts, instances, motion, collision, persistent upkeep; `castAt` for an enemy owner), `move-geom.js` (shapes and containment), `move-effects.js` (payload appliers, hits on the player too), `move-render.js` (drawing only), `team-cards.js` (`G.TeamCards`, the team card store, the fold onto a def and `STATS`, the Vitamins card's six stats). Rules: docs/current feature planning/combat-architecture.md.
+- The move system (every move, player and gym leader, since slice 7b): `move-route.js` (`G.MoveRoute`, the per-frame entry and `routed(id)`: a resolved def that is not retired), `move-sim.js` (`G.MoveSim`, headless casts, instances, motion, collision, persistent upkeep; `castAt` for an enemy owner), `move-geom.js` (shapes and containment), `move-effects.js` (payload appliers, hits on the player too), `move-render.js` (drawing only), `team-cards.js` (`G.TeamCards`, the team card store, the fold onto a def and `STATS`, the Vitamins card's six stats). Rules: docs/specs/moves/combat-architecture.md.
 
 ### `js/world/`
 - `tiles.js` pixel-art terrain painted in code, `world.js` terrain generation,
@@ -175,7 +175,7 @@ directly in English, with no `lang-en.js` entry.
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
   `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
   `validate_moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move_parity.js` (new vs legacy cd and power),
-  `move_report.js` (the per-move report; `--report` writes docs/current feature planning/move-report.md),
+  `move_report.js` (the per-move report; `--report` writes docs/reference/move-report.md),
   `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
 - `docs/proposals/` the offline harnesses (`*-harness.js`, run by check.js) and mutation checks (`*-mutate.js`, run by hand through `tools/mutate-runner.js`).
 

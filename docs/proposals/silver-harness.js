@@ -1,8 +1,8 @@
 // Move Shop step 2 (Silver, the run's shop currency) offline checks (Node only). Usage from the repo root:
 //   node docs/proposals/silver-harness.js .
 // Under test: js/systems/silver.js (G.Silver) over the real js/core/stats.js: the start balance, the pay per kill, whole coins,
-// spending and the run totals. Plan: docs/AI Outputs/Move Shop step 2 - Silver.txt sections 2 and 5; spec
-// docs/proposals/move-shop-plan.md "Silver", changed by #124 (start 0, a kill pays 1). Expected numbers are hand-derived from the
+// spending and the run totals. Rules: BALANCE.md
+// "Silver income", changed by #124 (start 0, a kill pays 1). Expected numbers are hand-derived from the
 // spec, never read from the code under test. The game wiring (run start, kill loop, end of run, HUD, load order, coin sheet) is not
 // checked here: source greps of it were cut (#213).
 // The mutation runner (silver-mutate.js) points SV_SILVER (SRC below) at an altered copy; every mutation must make this fail.

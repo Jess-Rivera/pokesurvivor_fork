@@ -2,7 +2,7 @@
 
 Rewritten at the end of every session from what actually happened. Lines point at GitHub issue numbers;
 the issue holds the detail, this file never copies it. Live backlog: `gh issue list` and the PokeSwarm board
-(the board wins for "what's next"). Old long-form notes (frozen 2026-11-08): docs/TODO-notes-2026-11.md, search only.
+(the board wins for "what's next").
 
 ## Getting up to date (either machine)
 Jess normally runs `node tools/catchup.js` before the session and tells the assistant "catchup is fresh". The assistant

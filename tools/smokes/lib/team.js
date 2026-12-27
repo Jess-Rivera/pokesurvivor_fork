@@ -1,5 +1,5 @@
-// tools/smokes/lib/team.js: steps the in-run team tests share (#213, from entity model slice 2,
-// docs/proposals/host-model-plan.md): a team of three (Squirtle, Charmander, Pikachu in slots 1 to 3), nothing that
+// tools/smokes/lib/team.js: steps the in-run team tests share (#213, from entity
+// model slice 2): a team of three (Squirtle, Charmander, Pikachu in slots 1 to 3), nothing that
 // keeps the player alive, a read of the team on the field (now, or in the first frame something happens), and the
 // relations that judge the swap lock and i-frames against the game's own constants.
 'use strict';

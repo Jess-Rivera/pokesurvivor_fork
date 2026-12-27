@@ -1,6 +1,6 @@
 // Learnset pools (Move Shop step 1) offline checks (Node only). Usage from the repo root:  node docs/proposals/learnset-harness.js
 // Real data/learnsets.js and data/moves.js over the real resolved moves. Expected species facts are from the main games
-// and the rules in docs/proposals/move-shop-plan.md "Pools", never copied from the code's output.
+// and the Move Shop pool rules, never copied from the code's output.
 const fs = require('fs'), vm = require('vm');
 const load = p => vm.runInThisContext(fs.readFileSync(p, 'utf8'), { filename: p });
 global.window = global; global.G = {};

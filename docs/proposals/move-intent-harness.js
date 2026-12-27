@@ -1,4 +1,4 @@
-// Stage 0 intent scenarios (docs/current feature planning/move-schema-post-auth/stage-0.md), offline checks (Node only).
+// Stage 0 intent scenarios, offline checks (Node only).
 // Usage from the repo root:  node docs/proposals/move-intent-harness.js .
 // Runs every scenario in tools/move-data/move-intent-scenarios.json whose move is routed (G.MoveRoute.routed: a resolved def, not retired; until 7b-2b read from
 // js/systems/move-route.js as text) against the REAL sim, effects, stages, status, enemy and player code, at dt 1/60 and 1/30; the

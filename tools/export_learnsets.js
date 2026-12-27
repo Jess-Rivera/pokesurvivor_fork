@@ -1,7 +1,7 @@
 // tools/export_learnsets.js: pokeapi-master/data/v2/csv/pokemon_moves.csv -> js/data/learnsets.js
 // Bakes, for every species in the Pokedex, the live moves it can learn from ANY game: its level-up and egg moves (the Move Trainer's
 // pool) and its machine moves (its TMs). Learn levels are ignored. Baked because file:// cannot fetch, and all games rather than the
-// latest one because the latest-game dataset leaves 68 species with no TMs (docs/proposals/move-shop-plan.md).
+// latest one because the latest-game dataset leaves 68 species with no TMs.
 // Usage: node tools/export_learnsets.js            write js/data/learnsets.js
 //        node tools/export_learnsets.js --check    exit 1 if the data file does not match the sources (used by tools/check.js)
 const fs = require('fs'),

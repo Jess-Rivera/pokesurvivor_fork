@@ -4,9 +4,8 @@
 // replaceMove) over the REAL move data, pokedex, learnsets, G.Moves, G.TeamCards (the buff test), G.MoveInfo, G.Stats and G.Silver,
 // with stubs for the game, audio and effects. The screen itself (js/ui/shop-ui.js, the step 4b confirm) is DOM, checked by
 // tools/smokes/shop/ and feel-tested; how it is wired in (dev.html, NEED, SCREENS, game.js) is not grepped here (#213).
-// Plan: docs/AI Outputs/Old txt files/Move Shop/Move Shop step 4 - Shop screens.txt sections 1 to 3 and 6 (v3: bonds are FIXED, Jess 2026-11-05),
-// step 4b - Purchase confirm and Ban.txt (the confirm) and step 4c - Shop Reroll.txt (rerolls, old bans no longer read);
-// spec docs/proposals/move-shop-plan.md. Expected values are hand-derived from the plan and the spec (#124 price: the shop's base,
+// Covers the stock, the purchase confirm and the rerolls (bonds are FIXED, Jess 2026-11-05; old bans are no longer read).
+// Expected values are hand-derived from the Move Shop rulings (#124 price: the shop's base,
 // Trainer 300 / Mart 450, less a discount set by the member's slots filled, Trainer 80 / 60 / 20 percent, Mart two thirds / one third /
 // one ninth, full base for a replacement; 4 offers; loose moves only in the forget step; 2 buffs at most), never read from the code
 // under test.

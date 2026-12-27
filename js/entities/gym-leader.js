@@ -1,5 +1,5 @@
 /* ============ gym-leader.js: a gym leader as a Player entity (G.GymLeader) ============
- * Entity model slice 5 (docs/proposals/host-model-plan.md, Jess 2026-11-06): a leader's mon follows the rules you follow (G.PlayerEntity:
+ * Entity model slice 5 (Jess 2026-11-06): a leader's mon follows the rules you follow (G.PlayerEntity:
  * HP formula, hit defense, statuses, stages, walls), driven by the AI player (G.LeaderAI) with its cast rules in its SimPass, G.GymLeader.SimPass
  * (below; leader AI slice 5a, #34: GymBrain is the old body's only). G.Boss.make builds one for a
  * gym with `playerEntity` in js/data/gyms.js; the other gyms stay on the wild body until slice 12. It lives in the enemy list, so your

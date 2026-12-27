@@ -1,5 +1,5 @@
 /* ============ silver.js: Silver, the run's Move Shop currency (G.Silver) ============
- * Move Shop step 2 (docs/proposals/move-shop-plan.md "Silver"); #124 (decision 2026-11-15-124-move-price-by-slots-filled,
+ * Move Shop step 2 (BALANCE.md "Silver income"); #124 (decision 2026-11-15-124-move-price-by-slots-filled,
  * Jess): a run starts with 0 and each defeated Pokemon pays 1, whatever its HP, species, level or the run time. Fixed bonuses
  * for elites, bosses and special encounters come later (#124, after a traced run reaches gym 1).
  * The balance can hold a fraction (set()); the HUD shows whole coins (js/ui/hud.js drawSilver).

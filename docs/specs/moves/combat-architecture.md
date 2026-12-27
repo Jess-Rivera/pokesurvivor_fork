@@ -3,12 +3,12 @@
 - **Role:** Move runtime pipeline spec for the new combat path.
 - **Owns:** Runtime invariants, data flow, executors and move-path specifics.
 - **Does not own:** General combat math, status effects and stat stages (docs/COMBAT-RULES.md); move data grammar (docs/MOVE-AXIS-SCHEMA.md); per-move rulings (docs/MOVE-INTENT.md).
-- **Status home:** docs/current feature planning/move-schema-post-auth/slice-overview.md.
 - **Last reconciled:** not yet
 
 Date: 2026-10-26. Branch: feature-test/new-move-schema. Status: APPROVED by Jess 2026-10-26 (items first written as proposals were accepted as written and are labeled ACCEPTED). Current runtime rulings: section H. Build status: STATE.md (slices 3a to 4b are built).
-Inputs: docs/current feature planning/move-consistency-review.md (Checkpoint 1, with Jess's resolutions in its section 9), docs/MOVE-AXIS-SCHEMA.md, js/data/move-attributes.js, js/data/move-resolver.js, legacy js/systems/combat.js, js/entities/projectile.js, js/systems/stages.js, js/systems/status.js, js/core/stats.js, js/core/simbus.js, docs/SIM-PRESENT-BOUNDARY.md.
-The slice plans now live in docs/current feature planning/move-schema-post-auth/slice-overview.md. Section G below is history (see its banner).
+IDs that start with `move-consistency-review:` name the Checkpoint 1 review, now only in git history.
+Inputs: that review, docs/MOVE-AXIS-SCHEMA.md, js/data/move-attributes.js, js/data/move-resolver.js, legacy js/systems/combat.js, js/entities/projectile.js, js/systems/stages.js, js/systems/status.js, js/core/stats.js, js/core/simbus.js, docs/SIM-PRESENT-BOUNDARY.md.
+Section G below is history (see its banner).
 
 Labels used below: EXISTING = in the code today (file named). ACCEPTED = proposed in this document, accepted by Jess 2026-10-26 (relabeled from PROPOSED on 2026-10-29). DECIDED = Jess's Checkpoint 1 answer. OPEN = needs a decision, with a recommendation.
 
@@ -289,7 +289,7 @@ Other interactions found in the audit:
 
 ## G. Implementation slices (proposed replacement for slices 3 to 6)
 
-> **HISTORY from 2026-10-28.** Section G is the slice plan as approved on 2026-10-26. It is superseded by docs/current feature planning/move-schema-post-auth/slice-overview.md (slice order, the 4c split, slices 5 to 7). Values below that later decisions changed (for example stat default maxStacks 6, now 1 per 2026-10-28-every-move-defaults-to-maxstacks-1-including-metal-claw-and) are not live.
+> **HISTORY from 2026-10-28.** Section G is the slice plan as approved on 2026-10-26. A later slice plan superseded it, and that branch is merged. Values below that later decisions changed (for example stat default maxStacks 6, now 1 per 2026-10-28-every-move-defaults-to-maxstacks-1-including-metal-claw-and) are not live.
 
 Each slice is handed to the coding model alone, with this document and the slice file. Game-affecting slices follow the CLAUDE.md workflow (prose plan, Jess OKs, build, harness, write).
 
@@ -357,7 +357,7 @@ Dependencies: 3a -> 3b -> 3c -> 3d -> 4a -> (4b, 4c in either order) -> 4d -> 5 
 
 ## H. Runtime decisions absorbed from review section 9 (2026-10-28)
 
-Source: docs/current feature planning/move-consistency-review.md section 9 (Checkpoints 1 to 3, slices 3b to 4b), plus the slice-3d.md decision that closed a 9.2 open item. Each row is copied from the source. Where a row and an older D or R row above disagree, the row here wins. Grammar decisions live in docs/MOVE-AXIS-SCHEMA.md ("Grammar decisions absorbed from review section 9"); rulings about one move live in docs/MOVE-INTENT.md; general combat rules (trap, stages, damage) live in docs/COMBAT-RULES.md.
+Source: the move consistency review, section 9 (Checkpoints 1 to 3, slices 3b to 4b), plus the slice-3d.md decision that closed a 9.2 open item. Each row is copied from the source. Where a row and an older D or R row above disagree, the row here wins. Grammar decisions live in docs/MOVE-AXIS-SCHEMA.md ("Grammar decisions absorbed from review section 9"); rulings about one move live in docs/MOVE-INTENT.md; general combat rules (trap, stages, damage) live in docs/COMBAT-RULES.md.
 
 | id | rule | tag | source |
 | --- | --- | --- | --- |
@@ -392,7 +392,7 @@ Source: docs/current feature planning/move-consistency-review.md section 9 (Chec
 
 ## Summary for approval
 
-> **HISTORY (2026-10-26 approval record).** The open decisions listed here are settled or moved: runtime rulings in section H, grammar in docs/MOVE-AXIS-SCHEMA.md, per-move rulings in docs/MOVE-INTENT.md, open owner decisions per slice in move-schema-post-auth/slice-overview.md. Nothing below is blocking.
+> **HISTORY (2026-10-26 approval record).** The open decisions listed here are settled or moved: runtime rulings in section H, grammar in docs/MOVE-AXIS-SCHEMA.md, per-move rulings in docs/MOVE-INTENT.md. Nothing below is blocking.
 
 Recommended architecture: four small modules (pure geometry, sim, effects, render) driven by one table per axis, with a short, closed list of cross-axis rules (R1 to R9), reusing the existing damage, stage, status, hurt and SimBus systems, running behind a dev flag until the flip.
 

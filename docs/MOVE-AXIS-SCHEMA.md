@@ -2,8 +2,7 @@
 
 - **Role:** Move data grammar spec.
 - **Owns:** Per-move data shape, axes, fields and enums, file roles, validator rules.
-- **Does not own:** Runtime pipeline rules (docs/current feature planning/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); general combat rules (docs/COMBAT-RULES.md).
-- **Status home:** docs/current feature planning/move-schema-post-auth/slice-overview.md.
+- **Does not own:** Runtime pipeline rules (docs/specs/moves/combat-architecture.md); per-move rulings (docs/MOVE-INTENT.md); general combat rules (docs/COMBAT-RULES.md).
 - **Last reconciled:** not yet
 
 **Updated:** Oct 24, 2026 (canonical; merged from the Oct 23 revision + the original from-scratch draft)  
@@ -277,11 +276,9 @@ Validation rules should be data-driven where practical. Examples: `grow` require
 Avoid booleans that duplicate derivable numeric state. Keep a field's constraints with its definition, and avoid encoding the same event in two independent fields.
 
 - [Approved] Persistent rule: `persistent` forbids `cd` (`persistent-no-cd`) and forbids `endOn notActive` (`persistent-no-notactive`); its `endOn`, when present, lists only instance ends, each followed by a respawn. A move that is not persistent needs an `endOn` unless it is a self-cast, and a self-cast rejects one because its effects carry their own duration (`needs-end`, `self-has-no-end`). Supersedes the review 9.2 C13 wording "requires an endOn notActive". (Jess, 2026-10-29; combat-architecture:H25)
-- [Approved] The ten combination rules in docs/current feature planning/combat-validation-and-handoff.md section 2.4 are added in slice 4c-1 (Jess, 2026-10-27, slice-4c.md). Built 2026-10-29; the rule ids are listed in combat-validation-and-handoff:2.4.
+- [Approved] Combinations that pass the grammar but make no sense together are validator rules (Jess, 2026-10-27, slice 4c-1, built 2026-10-29). The rules and their ids live in js/data/move-attributes.js and, where the condition language cannot express one, tools/validate_moves.js.
 
 ## File roles
-
-Copied from docs/current feature planning/move-schema/slice-overview.md, "File roles" (2026-10-27).
 
 1. tools/move-data/move-conversions-described.json: source of truth database (63 moves, Bubble excluded).
 2. js/data/move-attributes.js: the grammar (fields, defaults, cross-field rules).
@@ -291,7 +288,7 @@ Copied from docs/current feature planning/move-schema/slice-overview.md, "File r
 6. js/data/move-resolver.js: defaults, derived values (cd, basePower, range, locationPick), overrides, handler attachment, G.MoveDefs. TUNING holds the cd constants, RANGE 420 and INSTANCE_CAP 8.
 7. New from slice 3b (loaded by the game since 3d, the only move path since slice 7b, 2026-11-01): js/systems/move-geom.js (G.MoveGeom, pure math), move-sim.js (G.MoveSim), move-effects.js (G.MoveEffects), move-route.js (G.MoveRoute, the per-frame entry and routed(id): a resolved def that is not retired), move-render.js (G.MoveRender, drawing and cast glue).
 
-Runtime behavior of the files in item 7 is owned by docs/current feature planning/combat-architecture.md.
+Runtime behavior of the files in item 7 is owned by docs/specs/moves/combat-architecture.md.
 
 ## The resolver is a pure fold
 
@@ -328,7 +325,7 @@ Add stress tests with realistic late-game entity counts. The schema itself does 
 
 ## Grammar decisions absorbed from review section 9 (2026-10-28)
 
-Source: docs/current feature planning/move-consistency-review.md section 9 (Checkpoints 1 to 3). Rulings about one move live in docs/MOVE-INTENT.md; runtime rules live in combat-architecture.md section H.
+Source: the move consistency review, section 9 (Checkpoints 1 to 3), now only in git history. Rulings about one move live in docs/MOVE-INTENT.md; runtime rules live in combat-architecture.md section H.
 
 - [Approved] Grow start (CP1-Q1): the authored dimension is the START value and `grow.max` is the end. Nova start value 1 px (Jess, 2026-10-26); it passes the existing `radRadius` greater-than-0 rule, so no grammar change is needed. See the `grow` row.
 - Stat riders (CP1-Q4): `duration` and `maxStacks` are gone (retired 2026-10-30, removed 2026-10-31), see "Retired stat fields".

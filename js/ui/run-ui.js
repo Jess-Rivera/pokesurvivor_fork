@@ -1,7 +1,7 @@
 /* ============ run-ui.js: pause and end of run (the level-up cards: js/ui/level-up-screen.js, #238) ============ */
 G.RunUI = (() => {
   const $ = G.UI.$;
-  // ---- EVs (pokebox step 5, docs/proposals/ev-progression.md) ----
+  // ---- EVs (pokebox step 5) ----
   const EV_STATS = ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
   /** "Atk 3 · Spe 1" for the nonzero entries of six numbers. */
   function evText(six) {

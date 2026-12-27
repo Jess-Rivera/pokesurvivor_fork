@@ -191,7 +191,7 @@ const run = (secs) => {
 const faint = (e) => e.hurt(e.hp + 1, null, true);
 
 // ---------------- 1. parity: RETIRED (#51, decision 2026-11-09-51-opening-stance-traces-and-set-trigger) ----------------
-// The slice 1 and 5a parity traces (leader-ai-trace.json, leader-ai-5a-trace.json, kept as history) proved behavior-neutral steps
+// The slice 1 and 5a parity traces (now only in git history) proved behavior-neutral steps
 // against GymBrain. #51 changes behavior by design (the planner drives movement and slots), so they cannot hold; the determinism
 // duel in section 15 replaces them.
 

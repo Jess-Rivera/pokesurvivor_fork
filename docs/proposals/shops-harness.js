@@ -2,8 +2,7 @@
 //   node docs/proposals/shops-harness.js .
 // Under test: js/systems/shops.js (G.Shops) over the real js/data/shop-contact.js, with stubs for the camera, the ground, the
 // arena, co-op and the notice line. How it is wired in (dev.html, NEED, game.js, gym.js, hud.js) is not grepped here (#213).
-// Plan: docs/AI Outputs/Move Shop step 3 - Buildings and arrows.txt sections 1 to 4 and 7; spec docs/proposals/move-shop-plan.md
-// "Shops on the map". Expected values are hand-derived from the plan and spec (2:00, gym return + 90 s, 60 s each, beyond the
+// Expected values are hand-derived from the Move Shop rulings (2:00, gym return + 90 s, 60 s each, beyond the
 // view radius, more than 90 degrees apart, retry in 2 s, step off to enter again) and from the mask PNGs read by hand, never
 // read from the code under test.
 // The mutation runner (shops-mutate.js) points the SH_* variables (SRC below) at altered copies; every mutation must make this fail.

@@ -156,7 +156,7 @@ The player who owns a co-op room. Not a combat rule class; say "Player entity" o
 
 _Avoid_: using "host" for the combat classes
 
-Rule: docs/proposals/host-model-audit.md
+Rule: docs/COMBAT-RULES.md "Host model"
 
 **In-run evolution flag**:
 A requirement an evolution needs to happen during a run: a move in the copy's run moveset, a teammate on the team (the bench counts), or a feat (Goodra's rain, Pawmot's moving, Maushold's run level, Palafin's swap out and back in). Once met it is saved on the copy for life and a toast says the copy is ready to evolve. A quit keeps it.
@@ -328,7 +328,7 @@ Rule: docs/COMBAT-RULES.md "Stat stages"
 
 ### Moves (the move schema)
 
-English-native terms of the move schema rewrite. Owners: docs/MOVE-AXIS-SCHEMA.md (grammar) and docs/current feature planning/combat-architecture.md (runtime); this section only names the terms.
+English-native terms of the move schema rewrite. Owners: docs/MOVE-AXIS-SCHEMA.md (grammar) and docs/specs/moves/combat-architecture.md (runtime); this section only names the terms.
 
 **axis**:
 One of the three parts of a move: `space` (shape), `delivery` (where, how it moves, when it ends), `payload` (effects).
