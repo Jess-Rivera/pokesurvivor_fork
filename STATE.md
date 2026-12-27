@@ -1,20 +1,25 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, HUD-STYLE and UI-PALETTES deleted for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
+Last updated: 2026-12-27, cloud code removal steps 1 and 2 for #262 (Claude Code, home). Branch: chore/262-repo-restructure.
 
 ## START HERE
-#262 (repo restructure) comes before the #130 map method. The rules are in `docs/AI Outputs/Repo-Structure/`: `naming-rules.md` and `folder-structure.md`.
-- Done: `docs/HUD-STYLE.md`, `docs/UI-PALETTES.md` and the 2 tools that read them are deleted (`folder-structure.md` "Open" item 2).
-- Next, the two code plans: the cloud code removal ("Open" item 5) and the data move out of `docs/move_rework_holding/` (item 4). Then the moves, each as a `git mv` commit and a path-fix commit.
-- After #262 merges: the #130 map method.
+#262 (repo restructure) comes before the #130 map method. Jess approved both plans in `docs/AI Outputs/Issue-262/`. No plan question is open.
+1. `262 - Move Data Folder Plan.md`: not started. The guard allows `git mv` now. Make the rename commit first, then the path-fix commit.
+2. `262 - Cloud Code Removal Plan.md`: steps 1 and 2 are committed. Next is step 3 (online screens), then 4 (`js/core/db.js` and sign-in), 5 (`js/net/`) and 6 (config, docs, privacy text, `index.html`).
+   - `menu.js`, `goals-ui.js` and `settings-ui.js` still read `G.Social`. `needOnline` in `social-ui.js` holds the toast text of the Friends and Leaderboard rows. Keep the toast when that file goes.
+   - `gyms-only-harness.js` renders the public profile (`G.ProfileUI`), which step 3 removes.
+   - Smoke tests: `login/local-account-keeps-save` and `main-menu/online-rows-toast` MUST pass after each step.
+3. Then the other moves of `docs/AI Outputs/Repo-Structure/folder-structure.md`. After #262 merges: the #130 map method.
 
 ## Done this session
-- No new decision file for the HUD-STYLE delete. Decision 2026-11-30-126-hud-style-retires-slice-by-slice has a "Superseded in part" line, and its DECISIONS.md index line says the same.
-- Jess answered D1 to D4 (`folder-structure.md` "Jess"). A rule that the library does not hold goes with the file.
-- `tools/library/doc-colours.js` is hand-kept now. It holds only the 200 UI-PALETTES entries, and the board shows the same 45 Reference Not in Game rows. The board code did not change.
+- `docs/HUD-STYLE.md`, `docs/UI-PALETTES.md` and the 2 tools that read them are deleted. No check compares the 18 type colors now. `tokens.js` is their only source.
+- The mission date ids are in `progress.js`. The co-op branches are out of the game code.
 
 ## Owed by Jess
+- `git push`.
+- A solo run from `dev.html` on an existing save (feel test of step 2).
+- `api_learnset_dataset.json` (41 MB, on the home computer only): delete it or keep it. Git cannot restore it.
 - The room card terminology issue.
 
 ## Watch

@@ -303,3 +303,9 @@ Older entries were rotated to docs/DEVLOG-archive.md (latest rotation 2026-12-19
 - Dropped: the "colours" to "colors" rename in the library (75 files, game code too). Jess said never mind.
 - tools/ changed (one data file). check.js: Jess runs it.
 - Stopped at: the 3 HUD-STYLE items in STATE.md, then the two code plans.
+
+## 2026-12-27 (Claude Code, home), style docs deleted, cloud removal steps 1 and 2 (#262)
+- Changed: deleted HUD-STYLE.md, UI-PALETTES.md, `library_doc_colours.js` and `type_colors.js`. The mission date ids moved from `ranking.js` to `progress.js`. The co-op branches left 19 game files. Two new smoke tests cover local accounts and the online menu rows.
+- Decided (Jess): the Friends and Leaderboard rows keep their toast. The cloud half of `db.js` goes. The privacy text says that all saves are stored locally. The guard allows `git mv` without the force flag.
+- Broke: two harnesses after step 2 (a stray comma, a check of the removed revive time). Both are fixed. js/, css/, dev.html and tools/ changed. check.js passed. The smokes passed 349 of 351, and the other two passed alone.
+- Stopped at: the data folder move and cloud step 3, not started.

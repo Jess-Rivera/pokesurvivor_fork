@@ -9,9 +9,9 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-26)
+## Next (Jess 2026-12-01, updated 2026-12-27)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #262 repo restructure first, on chore/262-repo-restructure (STATE.md START HERE). Then #130 maps: Jess picks the map method, then a new
+0. #262 repo restructure first, on chore/262-repo-restructure (STATE.md START HERE). The data folder move and cloud steps 3 to 6 are left, then the file moves. Then #130 maps: Jess picks the map method, then a new
    branch opens from main. Room cards need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
