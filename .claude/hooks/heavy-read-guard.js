@@ -7,7 +7,7 @@ const { readInput, relativePath, logEvent, blockWith } = require('./lib');
 const HEAVY = [
   /^DEVLOG\.md$/,
   /^BALANCE\.md$/,
-  /^docs\/(DEVLOG-archive|DECISIONS-archive|TODO-archive)\.md$/,
+  /^docs\/DEVLOG-archive\.md$/,
   /^tools\/move-data\//,
   /^js\/data\/(sprites-meta|pokedex|pokesprite-index|moves-generated|learnsets)\.js$/,
   /^js\/app\.min\.js$/,

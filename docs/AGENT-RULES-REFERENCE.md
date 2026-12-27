@@ -27,7 +27,6 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - BOSS-REWORK is the progression spec, not a tracker; STATE owns tracking.
 - FULL-GAME-STRUCT is history. GYM-ROSTERS rules defer to BOSS-REWORK.
 - CLAUDE.md is the only home for agent rules (with this file as the long text of its short sections). CONTEXT, STATE, slice-overview and DECISIONS do not restate rule text.
-- DECISIONS-archive is history, not a live citation.
 - docs/proposals/stat-stage-model.md is history and rationale since its approval (2026-10-30); COMBAT-RULES "Stat stages" holds the rules.
 - Stage and trap precedence (trackers and Cap, ladder, QA-10 trap rule over E1): docs/COMBAT-RULES.md.
 
@@ -41,7 +40,7 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - Per-move intended behavior: docs/MOVE-INTENT.md. Validation scenarios: docs/current feature planning/combat-validation-and-handoff.md.
 - Run progression (level curve, gyms, elites, Elite Four, escalation, badges, region completion and loops): BOSS-REWORK.md. Gym rosters: docs/GYM-ROSTERS.md. Boss authoring template: docs/BOSS-AUTHORING.md.
 - Game concept and summaries (umbrella): GDD.md. Module map, load order, build: ONBOARDING.md. Game language: GLOSSARY.md (fuzzy or conflicting terms get flagged and the entry updated, see its last section). Spanish code names: docs/SPANISH-CODE-REFERENCE.md. Sim and present boundary: docs/SIM-PRESENT-BOUNDARY.md. Tuned values: BALANCE.md.
-- Dated decision history: DECISIONS.md (the index) and one file per decision in docs/decisions/ (a log; each entry's `Canonical:` line names the spec that holds the rule), then docs/DECISIONS-archive.md.
+- Dated decision history: DECISIONS.md (the index) and one file per decision in docs/decisions/ (a log; each entry's `Canonical:` line names the spec that holds the rule).
 - Genre design reference (ground design advice in it): docs/survivor-like-design-reference.md. Mainline Pokemon data, the source of truth when translating mechanics: pokeapi-master/.
 
 ## Project hooks (.claude/hooks, registered in .claude/settings.json; all fail open)

@@ -16,7 +16,7 @@ Tags are defined in CLAUDE.md: [Approved], [Legacy behavior], [Proposed], [Open]
 
 ---
 
-## 1. Overview (LOCKED, see docs/DECISIONS-archive.md, 2026-10-19 boss rework)
+## 1. Overview (LOCKED 2026-10-19, boss rework)
 Replaces the three old boss systems:
 - Rifts with legendaries -> GYM fights (gate on the map -> type-matched arena -> the leader's signature Pokemon with hand-authored real moves, level = run-time level + 4, sized up).
 - BOSS_SLOTS bosses (3, 6, 9, 12, 15 min) -> overworld ELITES (sized up). The +1 or +2 level offset in the original design was dropped the same day: elites have NO level offset (section 2).
@@ -25,7 +25,7 @@ Replaces the three old boss systems:
 - [Approved] Badge per gym win: run-long boost, guaranteed item, guaranteed level, a Bond, full team revive to 100%. Details in section 3g.
 - [Approved] ENEMY LEVEL CURVE (LOCKED 2026-10-19; confirmed by Q5, 2026-10-28): time under 30:00 -> linear L1 to L50. From 30:00, if the gym list is NOT complete -> clamped at L50. Once all gyms are beaten (Gym 8 in Kanto) -> the slow ramp (starts linear, transitions to exponential, math TBD) and the Elite Four phase starts. levelForTime therefore takes the gym-list completion time as an input. Code differs, see TODO: levelForTime accepts a gymsDone argument but ignores it and always clamps at L50 past 30:00, so the post-gym slow ramp is not built (js/core/stats.js).
   - (Superseded 2026-10-28, history: "the tempo incentive is the Return Home time bonus (section 4)". The 60 and 90 minute time bonus is replaced by the escalating completion bonus, see section 4a.)
-- [Approved] The linear phase restates the 2026-10-17 Enemy HP model (DECISIONS): level(t) = 1 + 49 * clamp(t/1800, 0, 1), HP via the mainline formula. That entry's 'PHASE 2' (Standard Run / Unlock Safeties choice after a 30-minute boss) is superseded (docs/DECISIONS-archive.md, 2026-10-19 boss rework design).
+- [Approved] The linear phase restates the 2026-10-17 Enemy HP model (DECISIONS): level(t) = 1 + 49 * clamp(t/1800, 0, 1), HP via the mainline formula. That entry's 'PHASE 2' (Standard Run / Unlock Safeties choice after a 30-minute boss) is superseded (2026-10-19 boss rework design).
 - [Approved] Gate escalation adds a temporary, uncapped bump to wild spawn levels and to the gym leader's level while a gate is open past its grace period (section 3f). levelForTime itself stays pure.
 
 ## 2. Overworld Elites (LOCKED 2026-10-19 by Jess, numbers marked TUNE are set at build time)
@@ -37,21 +37,21 @@ Replaces the three old boss systems:
 - ENGAGEMENT = the player's first hit on the elite. 60 s after engagement the elite becomes ENRAGED: its damage multiplier ramps up and possibly its move speed (TUNE: ramp length, cap, speed on or off). Show the enrage countdown on the elite HP bar. With a 20 to 30 s TTK enrage should be rare, it is the soft fail for an under-powered player.
 - Spawn pressure on spawn: wild cap drops to 50% of normal (32 of 64) and the wild spawn rate halves, for 60 s from the elite's spawn, then ramps back to normal (TUNE: ramp length, default 30 s). Time-based from the spawn, so an ignored or unkilled elite cannot hold the swarm down. Wild units above the new cap walk off screen and are deleted (units already off screen first, then the farthest), no XP for deleted units.
 - [Approved] Cadence (confirmed by Q3, 2026-10-28): the first elite at 2:00; each later elite 2:00 after the player returns to the overworld from a gym. One elite per gym cycle, none while one is alive. Elites stop at the end of the encounter list. Code differs, see TODO: js/systems/elites.js still runs the TEMP cadence (first: 120, every: 360) beside afterGate, so a further elite can spawn 6:00 after the last one within the same gym cycle.
-- [Approved] Elites run through the Elite Four phase: one elite 2:00 after each return from ANY gate (gym or Elite Four), none while one is alive, timers never stack. (RESOLVED 2026-10-19, section 7; docs/DECISIONS-archive.md 2026-10-19 late morning addendum) Code differs, see TODO: the Elite Four is not built.
+- [Approved] Elites run through the Elite Four phase: one elite 2:00 after each return from ANY gate (gym or Elite Four), none while one is alive, timers never stack. (RESOLVED 2026-10-19, section 7; 2026-10-19 late morning addendum) Code differs, see TODO: the Elite Four is not built.
 - Reward: kill pays XP = wild yield x the elite's HP multiplier x 1.2 (LOCKED, a kill-equivalent plus a 20% premium), a chance at an item (G.Items.roll), and a guaranteed Berry (the `heal` pickup).
-- [Approved] DENSITY BONUS (LOCKED 2026-10-19; built, docs/DECISIONS-archive.md 2026-10-19 Overworld Elites BUILT; the same-day archive entries that removed the bump or named it SWARM BONUS are superseded by this): the old crowd bump (called 'elite' in the code) is KEPT, renamed, and is XP ONLY: x1.6 XP on spawns while 54 or more units are alive (absolute count, so it cannot fire inside an elite's halved-cap window), switched on at XP_BOOST_END (180 s) so it never stacks with the x2 boost. The x1.25 damage part is DROPPED (a damage bump on a crowded screen punishes the player who is already behind).
+- [Approved] DENSITY BONUS (LOCKED 2026-10-19; built, 2026-10-19 Overworld Elites BUILT; the same-day archive entries that removed the bump or named it SWARM BONUS are superseded by this): the old crowd bump (called 'elite' in the code) is KEPT, renamed, and is XP ONLY: x1.6 XP on spawns while 54 or more units are alive (absolute count, so it cannot fire inside an elite's halved-cap window), switched on at XP_BOOST_END (180 s) so it never stacks with the x2 boost. The x1.25 damage part is DROPPED (a damage bump on a crowded screen punishes the player who is already behind).
 - [Open] How the enrage ramps (numbers). (Whether elites run through the Elite Four phase is resolved, see Cadence above.)
-- Built value, for reference (docs/DECISIONS-archive.md 2026-10-19 Overworld Elites BUILT): damage x1.0 to x2.0 over 30 s, starting 60 s after the first hit, no speed bonus. Current value: see js/systems/elites.js.
+- Built value, for reference (2026-10-19 Overworld Elites BUILT): damage x1.0 to x2.0 over 30 s, starting 60 s after the first hit, no speed bonus. Current value: see js/systems/elites.js.
 
 ## 3. Gyms (status per line: see the tags; untagged text keeps its own LOCKED, DRAFT or OPEN marker)
 Agreed so far: gate on the map reusing the rift flow (portal, closed arena, stash of map enemies, return), mainline order per region, hand-authored real moves, +4 level offset, sized up, badge package (section 1). Pilot gym is Brock (Kanto).
 - [Approved] Gym level (Q7, 2026-10-28): wild level + 4 (LEVEL_OFFSET), locked when the gate spawns and shown on the gate, plus the escalation bump read ONCE at entry (section 3f). (RESOLVED 2026-10-19, section 7; DECISIONS 2026-10-22 gym gate escalation)
-- [Approved] A roster slot's evolution stage follows the effective gym level (the locked level plus the escalation bump), read at entry. (docs/DECISIONS-archive.md 2026-10-22 Gym roster data model; settled by Q7, since docs/GYM-ROSTERS.md rules say "the GYM's LOCKED LEVEL") Stage bands are TUNE, current value: see js/data/gyms.js.
+- [Approved] A roster slot's evolution stage follows the effective gym level (the locked level plus the escalation bump), read at entry. (2026-10-22 Gym roster data model; settled by Q7, since docs/GYM-ROSTERS.md rules say "the GYM's LOCKED LEVEL") Stage bands are TUNE, current value: see js/data/gyms.js.
 - [Approved] Gym cadence (confirmed by Q2, 2026-10-28). Jess's gate spec (2026-10-19): Gym 1 spawns at 4:00; each later gym spawns 4:00 after the previous gym is beaten AND the player has returned to the overworld; gates stay open and are done in order. LOCKED as 'Option A' (2026-10-19): the 30:00 target for Gym 8 is DROPPED. Gym 8 spawns at 4:00 + 7 x (4:00 + fight time), so about 39 to 46 min. Consequence: enemy level sits on the L50 clamp from 30:00 until Gym 8 is beaten (see the enemy level curve in section 1), so Gyms 6 to 8 (about) are all clamp + 4. The slow ramp only starts after the gym list is complete.
 - [Open] Arena visuals per type, authored-move data format, move Kind -> telegraphed attack translation, badge boost definitions, Bond reward, Elite Four rewards and level offset, Champion. (Later progress on some of these: the authored-move format is drafted in section 3b and docs/BOSS-AUTHORING.md; the Elite Four level is hard-set, section 4; the Elite Four reward is the badge package without the full revive, section 3g.)
 
 ### 3d. Pilot gym: Brock (2026-10-19)
-Build rulings, copied from docs/DECISIONS-archive.md 2026-10-19 Brock pilot gym BUILT (LOCKED as built unless marked):
+Build rulings, dated 2026-10-19, Brock pilot gym BUILT (LOCKED as built unless marked):
 - [Approved] A team wipe in a gym ends the run (the arena no longer throws you back for gyms). No arena timer; the enrage starts 120 s after the first hit (damage x1.0 to x2.0 over 30 s, current value: see js/data/gyms.js). A Player-entity gym enrages only when it authors `enrage` (entity model slice 6, Jess 2026-11-07; Misty does not). Fury stays off for gyms.
 - [Approved] Random legendary rifts are OFF (RANDOM_RIFTS = false in rift.js).
 - [Approved] Gym leader mons PLAY LIKE THE PLAYER (D-ENEMY and its amendment, Jess 2026-10-31; slice-7a.md). Each mon is a G.MoveSim owner drawn at player size: its authored moves (new move data) sit in one group and cast through the sim with the player's shapes, numbers and visuals, each attack on its own cooldown and a pure buff the moment its Gate opens (COMBAT-RULES:SS8). Only the damage differs: the enemy ratio path with the move's folded Power and category, STAB on its own types. Built 2026-10-31 (js/entities/boss-ai.js). A Player-entity leader uses the player's attack formula since entity model slice 6 (COMBAT-RULES "Host model").
@@ -81,7 +81,7 @@ Loop 1 fields the first signature only: Geodude alone. Moves: Tackle, Harden (st
 The format Jess fills in lives in docs/BOSS-AUTHORING.md (fields, move-line hints, validation rules, a template and an illustrative Brock example). It becomes js/data/gyms.js at build time (propose-first).
 
 ### 3c. Status, stages and bosses (2026-10-19)
-General status, damage-over-time and stat stage rules now live in docs/COMBAT-RULES.md (sections "Status effects", "Damage over time" and "Stat stages") and apply to bosses, elites and gym leaders as to every other host. Superseded here and no longer stated: the 2026-10-19 stage multiplier table, the "about 12 s" application length and the Speed-stage-before-shaping line (replaced by the Status Slice D1 and E2a entries in docs/DECISIONS-archive.md, summarized in COMBAT-RULES "Stat stages"). Gym-only rules that stay here (LOCKED by Jess unless marked):
+General status, damage-over-time and stat stage rules now live in docs/COMBAT-RULES.md (sections "Status effects", "Damage over time" and "Stat stages") and apply to bosses, elites and gym leaders as to every other host. Superseded here and no longer stated: the 2026-10-19 stage multiplier table, the "about 12 s" application length and the Speed-stage-before-shaping line (replaced by the Status Slice D1 and E2a rulings, summarized in COMBAT-RULES "Stat stages"). Gym-only rules that stay here (LOCKED by Jess unless marked):
 - Phasing: the pilot gym (Brock) uses DAMAGE moves plus Harden only. No player-side status needed for it. Then a minimal player status core before Gym 3 (burn and poison on the DoT table, paralysis as a slow, stat drops), then control statuses in Slice C. Slice C is needed very soon (promote it right after the pilot).
 - DoT on base HP and no blanket boss immunity: see COMBAT-RULES "Damage over time" and "Other status effects".
 - Stages adopted 2026-10-19 (Jess: 'Adopt the Stages yes'): see COMBAT-RULES "Stat stages".
@@ -100,13 +100,13 @@ A gym gate is a pressure mechanic, not come-when-ready.
 - Current values (GRACE, ESC_STEP): see js/systems/gym.js.
 
 ### 3g. Badges and the gym reward (LOCKED 2026-10-19)
-- [Approved] Badge package on a gym win: a run-long boost, a guaranteed item, a guaranteed level, a Bond, and a full team revive to 100% HP (fainted members included). (docs/DECISIONS-archive.md 2026-10-19 Boss rework design)
+- [Approved] Badge package on a gym win: a run-long boost, a guaranteed item, a guaranteed level, a Bond, and a full team revive to 100% HP (fainted members included). (2026-10-19 Boss rework design)
 - [Approved] Each gym badge carries a run-long team stat boost; Boulder Badge = +10% Attack for the whole team (all roster members). Stored in Player.badge, separate from stat cards, read through incOf(). (DECISIONS 2026-10-19 Badge boosts and the gym reward)
 - [Approved] The gym leader drops no XP. The win is a toast plus an automatic level bump (guaranteed level, normal level-up cards still open). Item, coins, Bond and full revive unchanged. (same entry)
 - [Approved] Gym leaders move at their species speed with no modifiers (Jess, 2026-10-19): no 1.1x chase bonus, no 0.55x circling (boss code kept for non-gym bosses); standing still while casting stays. (same entry)
-- [Approved] Elite Four give the badge package WITHOUT the guaranteed full revive (gym leaders keep the revive). (RESOLVED 2026-10-19, section 7; docs/DECISIONS-archive.md 2026-10-19 late morning addendum) Code differs, see TODO: the Elite Four is not built.
+- [Approved] Elite Four give the badge package WITHOUT the guaranteed full revive (gym leaders keep the revive). (RESOLVED 2026-10-19, section 7; 2026-10-19 late morning addendum) Code differs, see TODO: the Elite Four is not built.
 - [Approved] Kanto badge boosts (Jess 2026-11-01), each +10% to one stat for the run, repeats stack: Boulder Atk, Cascade SpD, Thunder Spe, Rainbow HP, Soul Def, Marsh SpA, Volcano SpA, Earth Atk (Red/Blue's mapping where it had one). Data: js/data/gyms.js `boost`.
-- [Open] Badge boosts for other regions, and what a 'Bond' badge reward means until the Bond rework decides. (docs/DECISIONS-archive.md 2026-10-19 Boss rework design, OPEN list)
+- [Open] Badge boosts for other regions, and what a 'Bond' badge reward means until the Bond rework decides. (2026-10-19 Boss rework design, OPEN list)
 
 ## 4. Elite Four phase, Region Complete, Return Home (flow LOCKED 2026-10-19, numbers TBD)
 - [Approved] Trigger: Gym 8 beaten and the player back on the map. Then (1) the slow level ramp starts and (2) ALL FOUR Elite Four gates open at once, spread across the map so every gate is off screen from the others. The gate shows its level, and so does the direction arrow that points to it. (confirmed by Q6, 2026-10-28) Code differs, see TODO: the Elite Four and the slow ramp are not built.
@@ -144,7 +144,7 @@ Every rule below is [Approved] and approved, not built (code differs, see TODO: 
 - Mark the jefe / grieta rows in docs/SPANISH-CODE-REFERENCE.md and update ONBOARDING / GDD.
 
 ## 6. Change log and code touch points (history)
-Moved verbatim to docs/DECISIONS-archive.md on 2026-10-28 (B5b), under "BOSS-REWORK section 6 (change log and code touch points), moved 2026-10-28". Current progression rules are in sections 1 to 4a; code state is in STATE.md and the code itself.
+Removed on 2026-10-28 (B5b). Git keeps the text. Current progression rules are in sections 1 to 4a; code state is in STATE.md and the code itself.
 
 ## 7. Open questions index
 - RESOLVED 2026-10-19: gym timing = Option A (keep 4:00 gaps, drop the 30:00 target); elite XP = wild yield x HP multiplier x 1.2; XP boost and opening HP discount read one run-time constant.

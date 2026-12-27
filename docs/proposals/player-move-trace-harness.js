@@ -1,7 +1,7 @@
 // #43 step A: the movement scenarios (Node only). Usage from the repo root:
 //   node docs/proposals/player-move-trace-harness.js
 // Issue #43 (movement split: the Body accepts, the SimPass moves) and decision 2026-11-09-43-movement-split-opening. Written at the
-// slice's start as its end-goal test (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"). #213: the golden recorded-trace
+// slice's start as its end-goal test (CLAUDE.md "Slice shape"). #213: the golden recorded-trace
 // replay and its record mode are cut (a recorded trace turns red on every retune); each scenario is checked against the hand facts
 // it claims (the sanity block below), and the step B block checks a leader's frame live.
 // Two Player entities run every scenario on a scripted controller:

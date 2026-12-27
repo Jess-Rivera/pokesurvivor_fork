@@ -12,7 +12,7 @@ Rules: CLAUDE.md. Current handoff: STATE.md. This file is only the start and end
 3. If the tree may be behind (a tool switch), give Jess the update commands from docs/AGENT-RULES-REFERENCE.md
    "Bringing a machine up to date".
 Search DEVLOG.md and BALANCE.md by keyword, never read them whole. DECISIONS.md is an index; open the one file in
-docs/decisions/ for a ruling. Archives (DECISIONS-, DEVLOG-, TODO-archive) are search only.
+docs/decisions/ for a ruling. docs/DEVLOG-archive.md is search only.
 
 ## Session end (before stopping or switching machines)
 1. Rewrite STATE.md (under 3 KB, replace, do not append) and TODO.md (what is next, as issue numbers; file an issue

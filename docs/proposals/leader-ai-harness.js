@@ -1,7 +1,7 @@
 // Leader AI slice 1 (#22): the controls layer and the information model (Node only). Usage from the repo root:
 //   node docs/proposals/leader-ai-harness.js             run every check
 // Spec: docs/LEADER-AI.md ("The AI player", "What it can see", "Build order" 1). Written at the slice's start as its end-goal test
-// (docs/branch-rules/feature-gym-leader-ai.md "Slice shape"). Loads the real engine as leader-team-harness.js does, then:
+// (CLAUDE.md "Slice shape"). Loads the real engine as leader-team-harness.js does, then:
 //   1 parity: retired in #51 (history); section 15's determinism duel replaces it
 //   2 controls: a slot change arrives only through slots()
 //   3 a forced swap request runs your rules end to end (lock, trap, Fly, i-frames, the bench, the enemy list, the line, no kick or sound)

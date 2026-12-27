@@ -2,7 +2,6 @@
 
 A dated log of decisions. It is NOT a register of settled rules: each entry gives the date, a short summary and a `Canonical:` line naming the spec section that holds the rule. When this log and the named spec disagree, the spec wins (CLAUDE.md, "Which document wins").
 
-The full original text of every entry is in docs/DECISIONS-archive.md, which is history. Search it by keyword before assuming a topic was never decided.
 Convention: new entries stay at most about 10 lines (date, what was decided, `Canonical:`); long detail belongs in the spec.
 New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as before: heading, short ruling, `Canonical:` line) and one index line below, newest first. A decision is cited by its file name (without .md); the name is permanent, never renamed. The Q and QA numbers inside the 2026-10-28 entries are history, not identifiers.
 
@@ -366,36 +365,3 @@ New decisions: add one file docs/decisions/YYYY-MM-DD-slug.md (the entry as befo
 - [2026-10-27, Slice 4c planning (Jess)](docs/decisions/2026-10-27-slice-4c-planning.md)
 - [2026-10-27, Slice 4c-2 planning (Jess)](docs/decisions/2026-10-27-slice-4c-2-planning.md)
 - [2026-10-27, Slice 4c-3 planning (Jess)](docs/decisions/2026-10-27-slice-4c-3-planning.md)
-
-## Older archived entries (heading only)
-These were moved verbatim to docs/DECISIONS-archive.md on 2026-10-20. They are history.
-
-Archived entries (heading only):
-- 2026-10-18, Opening pacing: XP boost and elite gate
-- 2026-10-18, Slice 1c design answered: shots, support crowd-seeking, contact gap, flanker
-- 2026-10-18, Logger additions and slice 1b approved and applied
-- 2026-10-18, Slice 1 playtest results and two rulings
-- 2026-10-18, Slice 1 approved and applied; charger gets a warning line
-- 2026-10-18, ranged and support spacing bands
-- 2026-10-18, Status support class, secondary Status, and Jess's hand tuning
-- 2026-10-17, Cast composition rule (9 per tier) and the profile fallback
-- 2026-10-17, Enemy taxonomy: top-down families, then class, then body modifiers
-- 2026-10-17, Enemy behavior becomes stat-derived (replaces the dex-hash classes)
-- 2026-10-17, Balance pass: order and intent (Jess's rulings)
-- 2026-10-17, Dev logger: dev-facing, full-granularity, numeric ring buffer (built 2026-10-17)
-- 2026-10-17, Likely MP shape: ONE deliberate high-density room (not multi-room matchmaking)
-- 2026-10-17, Region-select scope + sparse-band fallback (DESIGNED, not built)
-- 2026-10-17, Enemy attacks are behavior-driven, NOT move-catalog (finding, affects sub-slice C)
-- 2026-10-18, XP curve (feature/xp-curve), Jess's rulings
-- 2026-10-18, fix/attack-calc: design talk (NO code yet), Jess's rulings and the agreed scope
-- 2026-10-18, fix/attack-calc slice 1 APPLIED
-- 2026-10-18, fix/attack-calc decisions (BETA, aura/trail, slicing)
-- 2026-10-18, fix/attack-calc slice 2 APPLIED
-- 2026-10-18, fix/attack-calc slices 3a+3b APPLIED
-- 2026-10-18, fix/attack-calc slice 3c APPLIED (swap rule)
-- 2026-10-18, Upgrade rework slice 1 APPLIED (deletion)
-- 2026-10-18, Upgrade rework slice 2a APPLIED (data layer)
-- 2026-10-18, Upgrade rework slice 2b APPLIED (mechanic cards live)
-- 2026-10-18, Upgrade rework slice 2c APPLIED (stat cards + scoped cards)
-- 2026-10-18, Slice 2d-1 APPLIED (team summary sheet: pause screen + end-of-run team view)
-- 2026-10-18, Slice 2d-2 APPLIED (level-up choose mode through the team summary)

@@ -10,7 +10,7 @@
 > specs, which win on details. Tags (`[Approved]`, `[Legacy behavior]`, `[Proposed]`, `[Open]`)
 > are defined in CLAUDE.md. Lines labelled "current behavior" describe what the code does
 > today and carry no tag; "placeholder behavior" is live but due to be redesigned. Numbers
-> read "current value: see <file>"; the file wins. The old decision log is history (docs/DECISIONS-archive.md).
+> read "current value: see <file>"; the file wins. The old decision log is only in git history.
 
 ## Where the details live
 
@@ -82,7 +82,7 @@ Current behavior.
   from the 9 generations + Psyduck + Slowpoke. You can refuse and choose another.
 
 ### 2.3 Co-op multiplayer (deferred, cloud phase)
-Upstream co-op for up to 4 friends (host-run game, shared experience, revive a downed teammate) is at the git tag `cloud-phase-reference` (#262 removed it from the game) and is out of scope until the cloud phase. Not exercised against the fork's newer systems. History: docs/DECISIONS-archive.md, "GDD decision log".
+Upstream co-op for up to 4 friends (host-run game, shared experience, revive a downed teammate) is at the git tag `cloud-phase-reference` (#262 removed it from the game) and is out of scope until the cloud phase. Not exercised against the fork's newer systems.
 
 ### 2.4 Ranking (deferred, cloud phase)
 Upstream time-survived ranking (Solo / Group, daily to all-time, friends, by Pokemon). Out of scope until the cloud phase.
@@ -223,7 +223,7 @@ multiplied by the Fortune upgrade. "Per boss" now counts overworld elites and gy
 Coins buy the permanent upgrades and the Shop's Team Items and Team Upgrades tabs; the gacha runs on tickets.
 
 ### 7.2 Permanent upgrades, per Pokemon
-Placeholder behavior (CP5-8). The upstream Upgrades screen (opened from the Upgrade button on a Pokemon in the Team screen since 2026-11-01; no main menu entry) is live with 13 per-Pokemon upgrades: Vitality, Strength, Stride, Reflexes, Carapace, Synthesis, Magnet, Wisdom, Fortune, Repertoire (start with 2 moves), Critical Hit, Card Reroll and Veto (block a move from the cards). Each Pokemon has its own and they only count when you play with it. Current value: see js/data/upgrades.js. The meta-progression redesign is deferred to its own branch (DECISIONS-archive 2026-10-18 Upgrade rework).
+Placeholder behavior (CP5-8). The upstream Upgrades screen (opened from the Upgrade button on a Pokemon in the Team screen since 2026-11-01; no main menu entry) is live with 13 per-Pokemon upgrades: Vitality, Strength, Stride, Reflexes, Carapace, Synthesis, Magnet, Wisdom, Fortune, Repertoire (start with 2 moves), Critical Hit, Card Reroll and Veto (block a move from the cards). Each Pokemon has its own and they only count when you play with it. Current value: see js/data/upgrades.js. The meta-progression redesign is deferred to its own branch (2026-10-18, Upgrade rework).
 
 ### 7.3 Items
 `[Approved]` Three tiers, split by where the item lives and how it reaches the player (2026-10-20, Jess decided). Catalog and numbers: current value, see js/data/items.js and js/data/ground-items.js.
@@ -358,4 +358,4 @@ Recorded from QA-08 (2026-10-28) and Q9 to Q11. Every `[Approved]` line is appro
 
 ## Decision log
 
-The upstream decision log (2026-10-07 to 2026-10-10) is history and lives in docs/DECISIONS-archive.md under "GDD decision log". Current decisions: DECISIONS.md.
+The upstream decision log (2026-10-07 to 2026-10-10) is only in git history. Current decisions: DECISIONS.md.

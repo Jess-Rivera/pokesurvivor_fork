@@ -1,7 +1,7 @@
 # BUFF-TABLE, authoring sheet for the player's buff moves
 
 Edit the numbers here, then tell Claude to convert them into `js/data/moves.js` (fields `cd`, `dur`, `stageN`, `stage2`, `amount`).
-Rules (stat stages, stage ladders, trackers): docs/COMBAT-RULES.md, section "Stat stages". Where this sheet and COMBAT-RULES disagree, COMBAT-RULES wins. Reasoning history: docs/DECISIONS-archive.md, 2026-10-20 Status Slice E2a.
+Rules (stat stages, stage ladders, trackers): docs/COMBAT-RULES.md, section "Stat stages". Where this sheet and COMBAT-RULES disagree, COMBAT-RULES wins.
 
 ## How it works in one paragraph
 History: this paragraph and the sheet describe the legacy path (removed in slice 7b, 2026-11-01) and the new path until slice 5. The tracker model in COMBAT-RULES "Stat stages" replaced the duration / cooldown overlap: a pure buff move has no cooldown of its own (SS8) and stage timing is set by the team Gate and Duration cards (SS10).
