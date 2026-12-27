@@ -342,6 +342,10 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-10-17, SEO/publishing pipeline is inherited and dormant](docs/decisions/2026-10-17-seo-publishing-pipeline-is-inherited-and-dormant.md)
 - [2026-10-17, Source-only repo: gitignore the build output (Option A)](docs/decisions/2026-10-17-source-only-repo-gitignore-the-build-output-option-a.md)
 
+## world
+
+- [2026-12-27, #130 room cards are the map method, and a new room locks its doors until the last wave (Jess)](docs/decisions/2026-12-27-130-room-cards-are-the-map-method.md)
+
 ## docs
 
 - [2026-12-26, #262 repo restructure: kebab names, docs by kind and area, a generated DECISIONS index, a self-contained UI library (Jess)](docs/decisions/2026-12-26-262-repo-restructure-rules.md)

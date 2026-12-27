@@ -340,3 +340,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): the old-name search skips `docs/issue-files/`. The new areas for old decisions can wait.
 - Broke: nothing. `node tools/check.js` passed. Jess ran `dev.html` and `tools/library.html`, and both are good.
 - Stopped at: the merge into `main`. Next is the map method of #130.
+
+## 2026-12-27 evening (Claude Code, home): #130 talk 7, room cards selected
+- Decided (Jess): room cards make the map (decision 2026-12-27-130-room-cards-are-the-map-method). New rooms lock until the last wave.
+- Decided (Jess): a run lasts many sessions. The modes are `Adventure!`, `Catch Em All` (default) and `Be the Very Best`.
+- Changed: docs only. #263 is filed, and its plan is written.
+- Broke: nothing. No check ran, because no code changed.
+- Stopped at: the approval of the #263 plan.

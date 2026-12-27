@@ -5,7 +5,7 @@ Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
 
-Jess: the rulings stay in this file until one map method wins. Then a docs/decisions file records them.
+Jess selected room cards on 2026-12-27 (decision `2026-12-27-130-room-cards-are-the-map-method`). The rulings of talk 7 are in "Fights and doors (talk 7)".
 
 ## Background
 
@@ -17,7 +17,7 @@ Before talk 6, Jess tested a map method outside this repo. Jess liked this versi
 
 The result is a semi-open map of rooms. The talk 6 idea is different. The map does not come from a generator before the run. The player and the Gym Leader make the map during play, one room at a time.
 
-Jess: the two methods (room cards, and the Poisson disc and height) are both on the table.
+On 2026-12-27, Jess selected room cards. The Poisson disc and height method is not in use.
 
 Current game (`js/world/world.js`): the world is one open arena that has no edge. The game makes terrain from noise in chunks of 16 by 16 tiles. `G.World.setArena` makes a round arena that has walls for a gym fight. The game has no rooms now.
 
@@ -57,7 +57,7 @@ Current game (`js/world/world.js`): the world is one open arena that has no edge
 | Content | Enemies or objects that an effect puts in a room. The player beats them or uses them. |
 | Respawn | A keyword on a card. A cleared room in the footprint gets its content again. |
 | Spawn Level points | A cost on each card. When a side plays the card, the points raise the monster level of the map. |
-| Chaser | An enemy of a respawned room or an unvisited room that follows the player out of that room. |
+| Chaser | An enemy of a respawned room that follows the player out of that room. |
 
 Jess: the card terms need a full terminology pass. docs/specs/glossary.md already uses three of the words for other things:
 
@@ -197,8 +197,8 @@ Current rule: `G.Stats.levelForTime` sets the run level from time. Wild Pokemon 
 - In a pocket stage, each placement MAY go on any empty cell next to any room on the map. The rule applies to the player and the leader.
 - In a pocket stage, the card that wins the blind draw of step 4 MUST go on a random empty cell next to any room.
 - The pocket reach MUST apply only to a cleared room that has 0 open doors. In a room that has 1 door, the side that loses the coin flip places no card.
-- The player MAY walk across an unvisited room and not clear it. The enemies of that room MUST chase the player, as the chasers of a respawned room do.
-- A kill of the last enemy of a room MUST start the card stage of that room, inside or outside the room. A respawned room is the exception (see "Respawn").
+- The doors of a room MUST stay locked until the first clear of that room (see "Fights and doors (talk 7)").
+- A kill of the last enemy of a room MUST start the card stage of that room. A respawned room is the exception (see "Respawn").
 - Room cards MUST stay face up after their owner places them.
 - Room card modifiers MAY depend on the board. Thus a pocket becomes a choice of risk and reward, not a placement rule.
 - A stuck map does not need a rule now. Jess checks it in his sketch first.
@@ -325,9 +325,118 @@ Example modifier list of one room, from Jess:
 - XP, PokeCoin and Silver modifiers MUST be room modifiers. Thus a kill pays the rate of the room where the kill happens.
 - Idea: the scope of a typed object fits as an area tag, and a type tag (for example Grass) fits in the target group.
 
+## Fights and doors (talk 7)
+
+Design talk between Jess and the AI agent on 2026-12-27 (Claude Code).
+
+### Rulings (Jess)
+
+- When the player goes into a room that the player did not clear before, all doors of the room MUST lock.
+- The doors MUST open after the clear of the last wave.
+- A respawned room MUST NOT lock its doors. The player MAY walk across it, and its enemies chase the player.
+- 75 enemies at the same time are too many for this style of game. A large count needs waves.
+- The length of a fight is the main control for the downtime risk of the card stage. If fights are too short, the game does not feel like Hades or The Binding of Isaac.
+- Combat SHOULD go back to the pure mainline equations. The survivor multipliers on attacks, HP and status times go away. The slower fights and the manual aim make the change possible.
+
+- Moves have longer cooldowns with manual aim. The player juggles the attacks of the kit.
+- Cooldowns MUST continue on the bench. Thus the player can also juggle the team.
+- The delay between two swaps MUST be much shorter than the current 5 s (`js/systems/team.js` SWAP_LOCK).
+- A swap that the player selects MUST protect the Pokemon only for the visual transition, a couple of frames. The current protection is 0.5 s.
+- The first target for a room is 1 to 2 minutes on average. The first target for a card stage is 15 to 20 seconds.
+- Level-up cards SHOULD change how a move works, for example its area or its number of projectiles. Damage bonuses SHOULD stay small, near the size of a mainline item.
+- The new game is a full change of genre. Thus each rule of the current game is open to change.
+
+Two notes on these rulings (Idea):
+
+- The protection of 0.5 s stays when a Pokemon faints and the next Pokemon replaces it. Jess did not rule on this case.
+- docs/specs/moves/combat-rules.md has two lines about bench cooldowns, and the lines disagree. The ruling above applies to the new game.
+
+### PP (Idea)
+
+The resolver already makes the cooldown of an attack from its PP. The agent advised against a PP counter. One attack each second uses about 900 attacks in a map of 15 rooms, and a full team has about 360 PP. Jess did not rule on a PP counter.
+
+### Map length and the leader's deck (Jess)
+
+The first values are a start point for tuning:
+
+| Gym | Card stages in the map | Room cards in the leader's deck, without the gym card |
+|---|---|---|
+| 1 | About 5 | 8 |
+| 8 | About 12 | 18 |
+
+The estimate (Idea): a full card stage puts about 1.5 leader room cards on the board. Door 2 takes one card, and door 3 takes one card half of the time. Action cards are not in the estimate. Removal cards make the map shorter.
+
+Rules for action cards in the two decks:
+
+- The first mix is 1 action card for each 3 room cards, for the player and the leader.
+- If a side has no room card for a door, the door MUST stay closed. A later card stage or a pocket stage can fill the cell.
+- If only one side has a room card for door 3, that card MUST go on the door without a draw.
+- The leader MUST play the gym card when it must fill a door and the gym card is the only room card in its hand.
+
+### Safe rooms (Jess)
+
+- A room that has a building MUST be a safe room. The buildings are the Move Trainer, the TR Shop, the PokeCenter and the Pokebox Terminal.
+- A safe room has no fight, and its doors do not lock because of a fight.
+- The Spawn Level points of the card MUST pay for the safety of the room.
+- In a safe room, the HUD MUST show a "Card Stage" prompt. The player starts the card stage from the prompt.
+- The player MAY start the card stage and not use the building. The player MAY come back to the building later.
+- Each PokeCenter MUST heal one time only.
+- Each Pokebox Terminal MUST work one time only. A deck MUST NOT have more than one "Pokebox Terminal" card. Thus the player can swap one Pokemon for each map.
+
+### Facts about the multipliers (Idea)
+
+| Survivor value now | Location | Mainline |
+|---|---|---|
+| HP x 2.0 | `js/core/stats.js` HP_SCALAR | x 1 |
+| Wild damage x 0.5 | `js/core/stats.js` ENEMY_DMG_SCALAR | x 1 |
+| Wild Power 27 | `js/core/stats.js` ENEMY_POWER | The Power of the real move |
+| Status turn 2 s | docs/specs/moves/balance.md | Mainline has turns, not seconds |
+
+The player's damage has no multiplier now (DMG_SCALAR is 1.0).
+
+### Open (talk 7)
+
+- [Open] The length of one turn in seconds, and if attacks and status use the same turn.
+- [Open] The exact swap delay. The first test value from the agent is 1 s.
+- [Open] The number of waves, and the number of enemies in each wave.
+- [Open] The list of level-up card effects, and the size of the damage bonuses.
+
+## Runs, saves and modes (talk 7)
+
+### Rulings (Jess)
+
+- The game is a slow roguelike, as Caves of Qud is. A run is a long journey over many play sessions.
+- The game MUST save a run between gyms. A run has a save slot.
+- The game MUST pay PokeCoins after each gym, not at the end of the run.
+- While a Pokemon is in a run, the Pokemon MUST be locked. The label is "Out on a Journey" or a similar text.
+- Growth is slower than in the current game. The player must grow to beat a Gym Leader.
+- The game SHOULD have a large variety of content.
+- The game MUST have three modes. `Catch Em All` is the default mode.
+
+| Rule | `Adventure!` | `Catch Em All` | `Be the Very Best` |
+|---|---|---|---|
+| Model | Roleplay mode of Caves of Qud | Classic mode of Caves of Qud | A Nuzlocke |
+| When the player loses | The map starts again from the Start room, as if the player just beat the last Gym Leader | The run ends. The Pokemon go back to the Pokebox. | The run ends. The Pokemon are gone. |
+| Save | After each gym. This mode permits a free retry. | The game writes each decision at once. The player cannot undo a decision. | The game writes each decision at once. The player cannot undo a decision. |
+| Difficulty | The player selects it. It MAY set multipliers that are easier than mainline. | Fixed | Fixed |
+
+- In `Be the Very Best`, a Pokemon that faints is gone.
+- The team has one level. A Pokemon that joins during a run uses the team level.
+- After a catch, a rescue or a Lost Pokemon event, the game asks the player: "Let NNNN join your team?".
+- The "Pokebox Terminal" card lets the player bring a Pokemon from the Pokebox into the run. The player can have it in the deck only in `Be the Very Best`.
+
+### Open (runs, saves and modes)
+
+- [Open] How the player gets the "Pokebox Terminal" card.
+- [Open] Can the player use a Pokebox Terminal when the team is full, to exchange a Pokemon that did not faint?
+- [Open] What happens to a new Pokemon when the team is full? The agent proposes that it goes to the Pokebox, as it does now.
+- [Open] After a loss in `Adventure!`, does the player keep the Pokemon that the player caught on that map?
+- [Open] What does the game restore when the player quits during a fight? The agent proposes the current wave, with the HP and the faints at that moment.
+- [Open] The number of save slots.
+
 ## ECS direction (Jess)
 
-- If Jess selects room cards, the game MUST get a full rewrite to an ECS (entity component system). The Poisson disc and height method does not need the rewrite.
+- The game MUST get a full rewrite to an ECS (entity component system), because Jess selected room cards.
 - The game moves to rooms of the size of Hades or The Binding of Isaac. Thus hundreds of enemies and tens of thousands of projectiles are not a concern.
 - Terrain stays with the map work (the tileset and WFC side). The Leader AI stays its own modules.
 - Code structure calls belong to Jess.
@@ -442,7 +551,6 @@ Facts from the talk. None of these items ranks an option.
 | Each card has a cost | Each played card adds Spawn Level points. Thus a strong player card and a leader card that stalls both raise the monster level of the map. |
 | Level sources | Spawn Level points, gym escalation (+1 for each card stage after the gym card) and the respawn counter (+1 for each respawn) all raise monster levels. |
 | Facings | Rotation gives 1 facing to the plus and the X, and 4 facings to the corner and the C. |
-| Clear from a distance | A kill anywhere clears a room and starts its card stage. Thus the player can start the card stage of a room from a different room. A kill of the last chasers of two rooms gives two card stages. |
 | Gym position | The player places a gym card that a removal reveals. Thus the player selects where the gym fight sits. |
 | Where pockets form | A pocket forms on the inside of a bend in the path of the player. A room that a card puts into the inside corner of an L starts with 2 sides full. |
 | Few open doors | A normal card stage fills each empty side of the cleared room when the two sides have cards. Thus a cleared room seldom keeps an open door. |
@@ -452,7 +560,7 @@ Facts from the talk. None of these items ranks an option.
 | Leader rooms | An adjacency effect of the player can land on a leader room. Thus a leader room can pay the player. |
 | Farms | Only the leader can make a respawned room. A farm exists only where a leader respawn room is in range of the player's +XP footprints. |
 | Toll on the path | A respawned room on the path to the gym costs one more enemy level each time the player clears it. |
-| Two fights at once | Chasers follow the player into the next room. If that room is live, the player fights the two groups together. |
+| Two fights at once | Chasers from a respawned room can follow the player into a new room. Then the player fights the two groups together. |
 | Spawn floor | A spawn modifier below 0 cannot make fewer than 0 enemies. Thus spawn stats stop at 0, and XP and currency go negative. |
 | De-level cost | Team level sets max HP (`js/entities/player.js:maxHpAt`) and damage (`G.Stats.attackFactor`). The XP curve is Medium Fast, total n^3 (`G.Stats.xpToNext`). Thus a fixed percentage drain takes more XP late in a run. |
 | De-level reroll | The player can go into a -XP room on purpose, lose the last level-up card, and get a new pick. |
@@ -494,7 +602,7 @@ Games that use a similar pattern:
 - [Open] Can an effect that reduces a negative modifier take a total above 0? Which tags does the effect hit?
 - [Open] "+10% Common monster spawn" needs a spawn tier. `js/systems/spawner.js` has no Common, Uncommon or Rare tier now.
 - [Open] Does a lava puddle still burn a Pokemon that is not a Fire type? In `js/world/world.js`, lava burns in the volcano biome.
-- [Open] Is a room that has a shop or a PokeCenter also a fight room?
+- [Open] Does the "Card Stage" prompt of a safe room work one time only? The agent proposes yes.
 - [Open] ECS: which library, or an own ECS? Jess leans to bitECS (see "ECS libraries").
 - [Open] Vite: which build gives a single file that boots on `file://`: `vite-plugin-singlefile` or an IIFE output?
 - [Open] Vite: do Preact, the hooks, htm and signals move to npm or stay in `js/vendor/`?
