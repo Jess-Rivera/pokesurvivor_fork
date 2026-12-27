@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Kanto Batch 1 Review</title>
-    <!-- Dev tool, never shipped. Data: tools/kanto-batch1-data.js (node tools/kanto_batch1.js). Your overrides are kept in this
+    <!-- Dev tool, never shipped. Data: tools/kanto-batch1-data.js (node tools/kanto-batch1.js). Your overrides are kept in this
          browser and leave it only through Export, which saves kanto-batch1-overrides.json for tools/move-data/. -->
     <style>
       :root {
@@ -367,7 +367,7 @@
         });
         ['q', 'fType', 'fPat', 'fShow'].forEach((id) => document.getElementById(id).addEventListener('input', render));
 
-        // export shape read by tools/kanto_batch1.js: { moves: { id: { pattern, shape, delivery, payload, cd, note } } }
+        // export shape read by tools/kanto-batch1.js: { moves: { id: { pattern, shape, delivery, payload, cd, note } } }
         const out = () => {
           const moves = {};
           for (const r of DATA.rows) if (edited(r.id)) moves[r.id] = ovr[r.id];

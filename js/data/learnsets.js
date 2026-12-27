@@ -1,5 +1,5 @@
 /* ============ learnsets.js: what each species can learn (GENERATED, do not edit) ============
- * Baked from pokeapi-master/data/v2/csv/pokemon_moves.csv by tools/export_learnsets.js; rerun it after adding moves.
+ * Baked from pokeapi-master/data/v2/csv/pokemon_moves.csv by tools/export-learnsets.js; rerun it after adding moves.
  * moves: every live move id. by: dex -> [level-up and egg moves, machine moves], each a comma list of indexes into moves.
  * Read by G.Moves (js/data/moves.js).
  */

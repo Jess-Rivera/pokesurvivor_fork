@@ -1,20 +1,20 @@
-// tools/gym_recolor.js: recolour each gym building to its type's Bulbapedia Scarlet/Violet colour (#69, read
+// tools/gym-recolor.js: recolour each gym building to its type's Bulbapedia Scarlet/Violet colour (#69, read
 // from G.U.TYPE_COLOR in js/core/util.js).
 // The type-coloured parts (roof, flaps, door, ball, trims) are the pixels that differ widely between gyms, since the shared
 // walls are the same in every gym up to export noise, minus the white emblem. Each such pixel keeps its shading: its lightness and saturation,
 // measured against the gym's old roof colour (assets/tileset/gyms/gym-colors.json), carry over onto the SV base colour,
 // and its hue moves by the same offset the roof's hue moves. gym-contact.png is a mask, not a gym, and is never touched.
-// Usage: node tools/gym_recolor.js --sheet <file.png>   write a before/after contact sheet only (assets untouched)
-//        node tools/gym_recolor.js --write              overwrite the 18 gym PNGs, then run node tools/gym_colors.js
+// Usage: node tools/gym-recolor.js --sheet <file.png>   write a before/after contact sheet only (assets untouched)
+//        node tools/gym-recolor.js --write              overwrite the 18 gym PNGs, then run node tools/gym-colors.js
 // Run it once per palette change: a second run measures against the new roof colours, so rebake gym-colors.json first.
 const fs = require('fs'),
   path = require('path'),
   vm = require('vm'),
-  { readPng } = require('./gym_contact.js'),
+  { readPng } = require('./gym-contact.js'),
   { encodePng } = require('./png.js');
 const root = path.resolve(__dirname, '..'),
   GYM_DIR = path.join(root, 'assets/tileset/gyms'),
-  EMBLEM_MIN_CHANNEL = 226, // as tools/gym_colors.js: every channel at least this is the white emblem or white trim
+  EMBLEM_MIN_CHANNEL = 226, // as tools/gym-colors.js: every channel at least this is the white emblem or white trim
   GREY_SATURATION = 0.08, // a roof below this saturation is grey (Normal): its hue means nothing, so pixels take the target hue
   // The shared walls, windows and door glass are not byte-identical between gyms (export noise and slightly tinted glass),
   // while the type parts differ by 130 or more. A pixel is a type part when one channel spreads at least this far across
@@ -174,7 +174,7 @@ const sheetAt = process.argv.indexOf('--sheet'),
   sheetFile = sheetAt > 0 ? process.argv[sheetAt + 1] : null,
   write = process.argv.includes('--write');
 if (!sheetFile && !write) {
-  console.log('usage: node tools/gym_recolor.js --sheet <file.png> | --write');
+  console.log('usage: node tools/gym-recolor.js --sheet <file.png> | --write');
   process.exit(1);
 }
 const gyms = loadGyms(),
@@ -194,5 +194,5 @@ if (sheetFile) {
 if (write) {
   for (const [type, gym] of Object.entries(gyms))
     fs.writeFileSync(gym.file, encodePng({ width: gym.width, height: gym.height, pixels: after[type].pixels }));
-  console.log('wrote ' + Object.keys(gyms).length + ' gym PNGs; now run node tools/gym_colors.js');
+  console.log('wrote ' + Object.keys(gyms).length + ' gym PNGs; now run node tools/gym-colors.js');
 }

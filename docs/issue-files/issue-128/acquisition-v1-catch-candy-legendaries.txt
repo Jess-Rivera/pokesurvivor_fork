@@ -669,7 +669,7 @@ RESOLVED, ROUND 14 (Jess, 2026-11-12)
   T3b IS A MOVE IMPORT (a game-data change, its own build plan, propose and approve)
     pipeline today:
       docs/move_rework_holding/move-conversions-described.json  (the live move list, 178)
-          └─ node tools/export_learnsets.js ──> js/data/learnsets.js (generated, do not hand-edit)
+          └─ node tools/export-learnsets.js ──> js/data/learnsets.js (generated, do not hand-edit)
     each new move needs a described.json entry in the move schema, then a learnsets rebake.
     The plan must name its tests (harness / mutation / intent scenarios / debug set) before approval.
     Several are odd fits for an auto-attacker: Mimic (copies the last move), Taunt (blocks status

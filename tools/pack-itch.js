@@ -1,5 +1,5 @@
 /* Packs an itch.io-ready HTML5 bundle: dist/pokesurvivor-alpha.zip
- *   node tools/pack_itch.js
+ *   node tools/pack-itch.js
  *
  * The zip has index.html at its ROOT (itch requires a root-level index.html)
  * and contains the built files plus css/ and the WHOLE assets/ folder (Jess 2026-11-04:

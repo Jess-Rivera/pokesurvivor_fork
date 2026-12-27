@@ -1,11 +1,11 @@
-// tools/copy_portraits.js: copy SpriteCollab's Normal portraits into the game, next to each species' sprites.
+// tools/copy-portraits.js: copy SpriteCollab's Normal portraits into the game, next to each species' sprites.
 // Ruling: docs/decisions/2026-11-10-hud-portraits-spritecollab-normal-face.md.
 //   portrait/<dex4>/Normal.png            ->  assets/pokemon/<dex>/Portrait.png     (normal)
 //   portrait/<dex4>/0000/0001/Normal.png  ->  assets/pokemon/<dex>/s/Portrait.png   (shiny)
 // Only species the game already has sprites for (a folder in assets/pokemon). Every other SpriteCollab folder is an
 // alternate form (Mega, Gigantamax, Altcolor, costumes, female) and is skipped. A shiny portrait is copied only where
 // the game has shiny sprites (an s/ folder), so no new shiny folder is created.
-// Usage: node tools/copy_portraits.js [SpriteCollab folder] [--dry-run]
+// Usage: node tools/copy-portraits.js [SpriteCollab folder] [--dry-run]
 //        The SpriteCollab folder defaults to C:\dev\SpriteCollab (the one holding portrait/).
 const fs = require('fs'),
   path = require('path');
@@ -19,7 +19,7 @@ const root = path.resolve(__dirname, '..'),
   PORTRAIT_NAME = 'Portrait.png';
 
 if (!fs.existsSync(portraitDir)) {
-  console.error(`copy_portraits: no portrait folder at ${portraitDir}`);
+  console.error(`copy-portraits: no portrait folder at ${portraitDir}`);
   process.exit(1);
 }
 
@@ -62,7 +62,7 @@ for (const dex of speciesDexes) {
 
 const verb = dryRun ? 'would copy' : 'copied';
 console.log(
-  `copy_portraits: ${speciesDexes.length} species; ${verb} ${totals.normal} normal and ${totals.shiny} shiny portraits;` +
+  `copy-portraits: ${speciesDexes.length} species; ${verb} ${totals.normal} normal and ${totals.shiny} shiny portraits;` +
     ` ${totals.unchanged} already up to date`
 );
 if (missingNormal.length) console.log(`  no normal portrait: ${missingNormal.join(' ')}`);

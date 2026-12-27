@@ -1,15 +1,15 @@
-// tools/move_import.js: a move import batch (#141) -> catalog proposals. A batch is one JSON file in
+// tools/move-import.js: a move import batch (#141) -> catalog proposals. A batch is one JSON file in
 // tools/move-data/import-batches/: per move its shape pattern and options (the patterns of tools/move-import-patterns.js),
 // the facts pokeapi leaves out (Gen 9 rows have no effect data), and the edits saved from the Move Review page
 // (tools/move-review.html): `json` replaces those top-level fields of the built entry, `cd` and `cdWhy` become a row in
 // js/data/move-overrides.js, `status` and `note` are the review's own. A move whose pattern is null waits for its ruling: the
 // page shows its facts, and it stays out of the catalog (an apply takes it back out) until a pattern is set.
-// Usage: node tools/move_import.js                    list the batches and their moves
-//        node tools/move_import.js <batch> --apply    write the batch into move-conversions-described.json and its cd rows into
-//                                                     move-overrides.js (then run node tools/export_moves.js)
-//        node tools/move_import.js --check            exit 1 if any batch differs from the source json or the overrides (check.js)
+// Usage: node tools/move-import.js                    list the batches and their moves
+//        node tools/move-import.js <batch> --apply    write the batch into move-conversions-described.json and its cd rows into
+//                                                     move-overrides.js (then run node tools/export-moves.js)
+//        node tools/move-import.js --check            exit 1 if any batch differs from the source json or the overrides (check.js)
 // The cd rows of a batch live between its two marker comments in move-overrides.js; the whole region is rewritten on each apply.
-// A batch with "inPools": false keeps its moves out of every learnset (tools/export_learnsets.js reads heldIds), so no Pokemon
+// A batch with "inPools": false keeps its moves out of every learnset (tools/export-learnsets.js reads heldIds), so no Pokemon
 // learns them until the batch is signed off.
 const fs = require('fs'),
   path = require('path'),
@@ -87,7 +87,7 @@ function buildBatch(batch) {
 
 /** The marker comments around a batch's cd rows in move-overrides.js. */
 const markers = (name) => [
-  `    // @@IMPORT ${name} BEGIN (written by tools/move_import.js from its batch file; edit the batch, not these rows)`,
+  `    // @@IMPORT ${name} BEGIN (written by tools/move-import.js from its batch file; edit the batch, not these rows)`,
   `    // @@IMPORT ${name} END`,
 ];
 
@@ -201,7 +201,7 @@ if (require.main === module) {
   }
   if (args.includes('--apply')) {
     const count = applyBatch(name);
-    console.log('applied ' + name + ' (' + count + ' moves in the source); now run node tools/export_moves.js');
+    console.log('applied ' + name + ' (' + count + ' moves in the source); now run node tools/export-moves.js');
   } else {
     for (const row of buildBatch(readBatch(name)).rows)
       console.log(row.id + ': ' + (row.words ? row.words.shape : 'waits for its ruling (no pattern)'));

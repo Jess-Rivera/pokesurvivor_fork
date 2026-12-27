@@ -55,7 +55,7 @@ flowchart LR
 | E. Adapter | js/ui/menu-window-kit.js `CursorButton` | Passes its refusal to button.team as `refused` instead of a wrapper class. Keys, sound and toast unchanged. |
 | F. Loading | dev.html, js/main.js NEED, tools/ui-library.html | Two script tags after the Preact files and before hud-kit.js; two stylesheet links first in the list, so every screen rule still overrides them. NEED gains `Lib`. The old page mirrors the scripts. |
 | G. Board | tools/library.html | Loads the Preact files, the two primitives and the story; links the two library stylesheets and css/hud-overlay.css. The Buttons entry stops saying "later" and shows the page. |
-| H. Packing | tools/pack_itch.js | Also packs the library's CSS files (carried over from 155a). |
+| H. Packing | tools/pack-itch.js | Also packs the library's CSS files (carried over from 155a). |
 
 ## Decisions for Jess
 

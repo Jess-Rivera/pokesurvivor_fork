@@ -469,7 +469,7 @@ graph LR
   H --> ME2[move-effects]
 ```
 
-**Cost:** repoint validate_moves, move_parity and export_data. Pairs with C.
+**Cost:** repoint validate-moves, move-parity and export-data. Pairs with C.
 
 ### M. Run payout and record out of endRun (Worth exploring)
 

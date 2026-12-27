@@ -196,8 +196,8 @@ flowchart LR
   clamps to it).
 - Not built: no save version bump (the fields are backward compatible).
 
-## Part D: the growth data (tools/growth_data.js and js/data/growth-curves.js, NEW)
-- What changes: nothing existing. A generator in tools/ (the pattern of tools/evolvable_data.js) writes the data
+## Part D: the growth data (tools/growth-data.js and js/data/growth-curves.js, NEW)
+- What changes: nothing existing. A generator in tools/ (the pattern of tools/evolvable-data.js) writes the data
   from pokeapi: the six XP curves, each species' curve, and the lowest level among a species' level-up evolutions.
 - Reuses: the generator pattern and the "GENERATED, do not edit" header. The harness reads pokeapi on its own as the
   check on the file, and spot checks (Abra's line 2,535, Venusaur's line 27,021) come from pokeapi, not from the file.

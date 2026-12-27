@@ -1,7 +1,7 @@
 # #139 8c build plan, part 4: in-run evolution flags and the ready toast (built 2026-11-30)
 
 Opening: 139-8c-friendship-slice-opening.md (F12, F13, R1 to R5). Feats: decision 2026-11-29-139-8c-feat-lines.
-Rules it extends: G.Evolution (js/systems/evolution.js), the generated G.EvolutionData (tools/evolutions_data.js).
+Rules it extends: G.Evolution (js/systems/evolution.js), the generated G.EvolutionData (tools/evolutions-data.js).
 Status: Q1 to Q5 answered 2026-11-30 (decision 2026-11-30-139-8c-part-4-rulings); Q6, Q7 answered and plan approved 2026-11-30: build.
 Part 4 is the last 8c part: F14 moved to #181 (decision 2026-11-30-139-8c-part-5-split).
 
@@ -16,7 +16,7 @@ Part 4 is the last 8c part: F14 moved to #181 (decision 2026-11-30-139-8c-part-5
 - Ready toasts are read after the keep-or-sell list closes, so a kept catch that is ready is named too. Each shows
   3 s; the catch toast shows 5 s first.
 - The flag field is compact key `z` on the copy (G.Copies.addEvoFlag; read() gives evoFlags).
-- Known, not fixed: `node tools/evolutions_data.js --check` reports the table out of date because it compares the
+- Known, not fixed: `node tools/evolutions-data.js --check` reports the table out of date because it compares the
   unformatted output with the prettier-formatted file (check.js does not run it). Already so before part 4.
 
 ## What exists today
@@ -73,7 +73,7 @@ flowchart LR
 
 | File | Change |
 |---|---|
-| tools/evolutions_data.js | Emits the condition instead of only the kind: `needs` on a route names the move, the move type, the partner species, the partner type or the feat id (a small feat table keyed by species, since pokeapi's feat columns do not fit the adapted rules). Inkay's route loses its `later`. Rage Fist, Psyshield Bash, Milcery, Meltan and Feebas keep `later: 'feat'`. |
+| tools/evolutions-data.js | Emits the condition instead of only the kind: `needs` on a route names the move, the move type, the partner species, the partner type or the feat id (a small feat table keyed by species, since pokeapi's feat columns do not fit the adapted rules). Inkay's route loses its `later`. Rage Fist, Psyshield Bash, Milcery, Meltan and Feebas keep `later: 'feat'`. |
 | js/data/evolutions.js | Regenerated (header comment names `needs`). |
 | js/systems/evo-flags.js (new) | G.EvoFlags: TUNE (Pawmot 180 s moving, Maushold run level 25); a per-run tracker started from the team's copies; hooks for move learned, swap off and on, and a per-frame step (field body, weather, movement, run level, team); `settle(save)` writes the run's flags to the copies; `flagText(route)` gives the greyed tooltip line per condition. Pure rules, no UI. About 150 lines. |
 | js/core (G.Copies) | Copies gain `flags` (a list of species ids), missing means empty (F11, D5); a setter adds one, no duplicates. |
@@ -95,7 +95,7 @@ Greyed Evolve tooltip lines (approved by Jess 2026-11-30, Q5):
 
 | Part | Reuses | New, and why | Where it lives |
 |---|---|---|---|
-| Conditions data | the generator, pokeapi columns | `needs` on a route: the kind alone cannot say which move | tools/evolutions_data.js |
+| Conditions data | the generator, pokeapi columns | `needs` on a route: the kind alone cannot say which move | tools/evolutions-data.js |
 | Flag tracking | Player.moves, G.Weather, swapTo, pl.level, roster | one tracker: game.js is already 1674 lines, and every condition is the same "seen in a run" shape | G.EvoFlags |
 | Flag storage | G.Copies field pattern (friendship, fatigue) | `flags` | G.Copies |
 | Ready check | G.Evolution.readyUids, G.UI.toast | the toast text only | game.js after-run step |

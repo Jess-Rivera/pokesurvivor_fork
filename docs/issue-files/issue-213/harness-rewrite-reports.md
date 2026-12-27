@@ -285,7 +285,7 @@ I've applied the rewrites to all 16 harnesses and the two mutate files that exis
 - `status-sliceA-harness.js`: cut section 9 (the logger). Fixed the stale header, which named chance-roll and Fire Spin sections that aren't there. Removed the pass lines and the leading blank line from the summary. No mutate file.
 - `items-f3d3-harness.js`: removed the 4 pass lines. The hand-written prices are untouched (verdict keep). No mutate file.
 - `status-sliceE2b-harness.js`: fixed the stale header, which still described the removed E2b self-cast and E2d sections. Removed the 3 pass lines. No mutate file.
-- `learnset-harness.js`: cut "the pool is cached" and "the Kanto hold is gone". Per ruling 12, the reads of tools/move_import.js and dev.html stay. No mutate file.
+- `learnset-harness.js`: cut "the pool is cached" and "the Kanto hold is gone". Per ruling 12, the reads of tools/move-import.js and dev.html stay. No mutate file.
 - `gym-reward-harness.js`: cut "no progress event now", the plain-data payload check (co-op) and the "win chain" info print. Coins: `< 10` is now an exact count, the coin `n` from `G.Drops.TABLES.gym`. No mutate file.
 - `status-sliceD1-harness.js`: cut the `APPLY_GAP`/`ROLL_GAP` absence checks and both enemy.js greps. The rewritten constants line keeps `S.MAX` at 6 (the mainline stage limit) but now only checks that `S.DUR` is positive, since 6 s was a pinned rule value. Removed the print-only `rows` table and the pass lines, and fixed the summary blank line. No mutate file.
 

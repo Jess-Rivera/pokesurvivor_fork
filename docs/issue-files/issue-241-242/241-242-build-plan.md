@@ -58,7 +58,7 @@ No live caller uses a helper from the two files. `js/systems/team-list.js` refer
 | `js/ui/run-ui.js` | Remove `askSupport` and the `#over-ask` Ko-fi block in the End Run fallback. Remove the close handler of `#over-ask`. |
 | `css/bw-menu.css` | Remove `#topbar #btn-support` from its selector list. |
 | `css/style.css` | Remove the `#scr-support`, `#btn-support span` and `.support-ask` rules. |
-| `tools/export_data.js` | Remove `js/data/funding.js` from the load list and the `funding` key from the output. No file in the repo reads that key. |
+| `tools/export-data.js` | Remove `js/data/funding.js` from the load list and the `funding` key from the output. No file in the repo reads that key. |
 
 ## 5. Comments and text keys
 

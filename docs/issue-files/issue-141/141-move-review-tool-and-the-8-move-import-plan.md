@@ -10,7 +10,7 @@ changes: this plan is their approval request, and Part D comes back as its own s
 flowchart LR
   api[pokeapi facts<br/>api_move_dataset.json] --> gen[import generator<br/>pattern per move]
   gen --> src[move-conversions-described.json<br/>the import's source]
-  src --> exp[export_moves.js] --> data[moves-generated.js]
+  src --> exp[export-moves.js] --> data[moves-generated.js]
   data --> res[resolver<br/>+ move-overrides.js] --> defs[G.MoveDefs]
   defs --> page[Move Review page]
   intent[MOVE-INTENT.md<br/>scenarios json] --> page
@@ -63,22 +63,22 @@ page and checks, as relations not numbers:
   127.0.0.1 only and accepts only the move ids of the open batch and only the known edit fields, so it can never write
   anywhere else. Start it with one command; the page URL prints in the console.
 - tools/move-review.html: the page above. It loads the game's own move scripts (as move-lab does), so the numbers are the
-  resolver's, never a copy. The card reads MOVE-INTENT entries and scenario rows the same way move_report.js does.
+  resolver's, never a copy. The card reads MOVE-INTENT entries and scenario rows the same way move-report.js does.
 - The arena is dev.html in a frame with ?dev and a new query flag that boots a guest run straight into
   G.Debug.movechecker with the picked move (reusing loadSlots, the pinned dummy and the rings). Buttons: distance, awake
   or asleep dummy, one dummy or a ring of them (newcombat's layout), replay.
 - Saves stay away from your real save: the server runs on its own fixed port, and the browser keeps a separate
   localStorage per port, so the arena's guest save never touches the save you play on.
-- Edits: Save writes the move's fields into its entry in move-conversions-described.json, re-runs export_moves.js,
+- Edits: Save writes the move's fields into its entry in move-conversions-described.json, re-runs export-moves.js,
   and writes a cd change as a row in move-overrides.js (the only field that lives there). The arena reloads on success
   and the card shows what changed.
 - Sign off adds the move to batchReviewed in move-intent-scenarios.json. "Needs ruling" marks it for round R instead.
 
 ### B. General import generator
-- tools/kanto_batch1.js already holds the pattern table (melee, shot, beam, multi, self and the rest) and the payload
-  mapping from pokeapi. Its builders move into one shared tools file. kanto_batch1.js keeps working through it (its
+- tools/kanto-batch1.js already holds the pattern table (melee, shot, beam, multi, self and the rest) and the payload
+  mapping from pokeapi. Its builders move into one shared tools file. kanto-batch1.js keeps working through it (its
   output must not change; the smoke checks that by comparing a fresh run with the file on disk).
-- tools/move_import.js: takes a batch list (id plus pattern and options, the same shape as Kanto's PLAN) and writes
+- tools/move-import.js: takes a batch list (id plus pattern and options, the same shape as Kanto's PLAN) and writes
   the proposals the page reads. Batch #141 is its first list.
 
 ### C. Import the 8 as proposals
@@ -108,15 +108,15 @@ Growing power (Rollout), copying a move (Mimic), a crit stage on others (Dragon 
 need resolver or handler work. That comes back as its own short plan for approval; nothing in D is approved by this one.
 
 ### E. Close
-Every move signed off or reviewed through its entry; move_report.js lists all 8 reviewed; check.js and the new smoke
+Every move signed off or reviewed through its entry; move-report.js lists all 8 reviewed; check.js and the new smoke
 pass; TODO, STATE, DEVLOG, KANTO-BOSS-MOVE-IMPORTS (or a new imports doc section) and the issue updated.
 
 ## Plan check (coding principles)
 
 | | |
 |---|---|
-| Reuses | G.Debug.movechecker and loadSlots (arena), newcombat's dummy layout, move-lab's script loading, move_report.js's MOVE-INTENT and scenario reading, kanto_batch1's patterns and payload mapping, export_moves.js, the smoke harness shape |
-| New | move-review-server.js (writes need a process, the page cannot), move-review.html, move_import.js, the shared pattern file, smoke-move-review.js, one dev query flag in debug.js |
+| Reuses | G.Debug.movechecker and loadSlots (arena), newcombat's dummy layout, move-lab's script loading, move-report.js's MOVE-INTENT and scenario reading, kanto-batch1's patterns and payload mapping, export-moves.js, the smoke harness shape |
+| New | move-review-server.js (writes need a process, the page cannot), move-review.html, move-import.js, the shared pattern file, smoke-move-review.js, one dev query flag in debug.js |
 | Not built | manual aim (#175); editing MOVE-INTENT from the page (rulings are written by me after round R); any mechanic before its ruling; a general JSON editor for every field |
 | Where | everything new lives in tools/ except the dev flag, which joins the existing movechecker in js/core/debug.js (dev only, ?dev gated) |
 | Size | debug.js is 1518 lines already and grows by a few lines; flagged for #129 (architecture review), not split here |
@@ -137,11 +137,11 @@ None beyond this plan's OK. Round R collects the move rulings.
 | Plan said | Built | Why |
 |---|---|---|
 | A dev query flag in js/core/debug.js boots the arena | No game file touched: the page drives the frame's G.Debug.movechecker and newcombat itself, as the smokes do | Fewer moving parts; Parts A and B are now tools only |
-| G.Moves.HELD keeps the 8 out of pools | tools/export_learnsets.js skips the moves of a batch with "inPools": false | HELD no longer exists (pools come from learnsets since 2026-11-04); the bake tool holds them with no game code, so learnsets.js is unchanged |
+| G.Moves.HELD keeps the 8 out of pools | tools/export-learnsets.js skips the moves of a batch with "inPools": false | HELD no longer exists (pools come from learnsets since 2026-11-04); the bake tool holds them with no game code, so learnsets.js is unchanged |
 | Import all 8 as proposals | 5 in the catalog (Double Hit, Twin Beam, Hyper Drill, Barb Barrage, Rollout as a placeholder); Mimic, Taunt and Dragon Cheer have no pattern and stay out until their ruling | A move with no effect fails the validators; inventing a placeholder effect would be guessing |
-| Save writes cd rows into move-overrides.js | The importer owns a marked region per batch (@@IMPORT ... BEGIN / END) and rewrites only that region | One home for the rows; move_import.js --check (in check.js) catches hand edits |
+| Save writes cd rows into move-overrides.js | The importer owns a marked region per batch (@@IMPORT ... BEGIN / END) and rewrites only that region | One home for the rows; move-import.js --check (in check.js) catches hand edits |
 | Distance box, default 150 | Blank means auto: the dummy stands inside a static swing or beam (70% of the radius, half the band), else 150 | Melee moves never reached a dummy at 150 (found by the smoke) |
 | Readout: damage on the dummy | Hits and their damage, apart from status ticks | Poison takes a share of max HP, and the dummy's HP is huge, so one total hid the hits |
 
-Found on the way: tools/kanto_batch1.js --apply is stale (ring sizes were retuned in the source json after the batch); running
+Found on the way: tools/kanto-batch1.js --apply is stale (ring sizes were retuned in the source json after the batch); running
 it put the old sizes back. Reverted by hand the same minute; the script now says not to --apply again.

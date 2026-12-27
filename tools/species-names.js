@@ -1,7 +1,7 @@
-// tools/species_names.js: species names in js/data/pokedex.js are the official English names (#73, Jess 2026-11-11), so the HUD
+// tools/species-names.js: species names in js/data/pokedex.js are the official English names (#73, Jess 2026-11-11), so the HUD
 // shows them as stored and never needs js/data/lang-en.js for a species. Source of truth: pokeapi-master species names, language 9.
-// Usage: node tools/species_names.js           prints "species names: current (N species)" or every mismatch, exit 1 (tools/check.js)
-//        node tools/species_names.js --write   rewrites each mismatched name in pokedex.js to its English name
+// Usage: node tools/species-names.js           prints "species names: current (N species)" or every mismatch, exit 1 (tools/check.js)
+//        node tools/species-names.js --write   rewrites each mismatched name in pokedex.js to its English name
 const fs = require('fs'),
   path = require('path'),
   vm = require('vm');
@@ -53,6 +53,6 @@ if (process.argv.includes('--write')) {
     console.log(
       'dex ' + entry.dex + ': "' + entry.name + '"' + (wanted ? ' should be "' + wanted + '"' : ' has no English name')
     );
-  console.log('species names: ' + mismatches.length + ' mismatch(es); run node tools/species_names.js --write');
+  console.log('species names: ' + mismatches.length + ' mismatch(es); run node tools/species-names.js --write');
   process.exit(1);
 } else console.log('species names: current (' + entries.length + ' species)');

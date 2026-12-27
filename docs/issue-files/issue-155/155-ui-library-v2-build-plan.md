@@ -43,7 +43,7 @@ flowchart TB
 | library.html (new, tools/) | The board from your mockup: title, collapsible sidebar (Tokens, Primitives, Composites with HUD and Menus, Basic Editor marked "coming next"), main area. Loads only the Preact files, tokens.js, the library pieces and their stories; no game scripts. Tokens pages: Colours with two tabs (game palettes from tokens; every HUD-STYLE and UI-PALETTES colour), Fonts, z-index layers. Clicking a name copies it. |
 | doc-colours.js (new, tools/) | The doc colours for the second Colours tab, made by a small tools script from the two docs (a page opened from disk cannot read the .md files). A check fails when it is out of date. |
 | smoke-ui-library.js (rewritten in place) | Checks the new board as in the opening's test. The old page's checks stay in the same file until the old page retires. |
-| pack_itch.js (tools) | Packs the library's CSS files with the game (it packs only css/ and assets/ today). |
+| pack-itch.js (tools) | Packs the library's CSS files with the game (it packs only css/ and assets/ today). |
 
 ### 155b: Buttons
 
@@ -122,7 +122,7 @@ flowchart LR
 | library.html | Built to the mockup. Colours (Game palettes, Style docs tabs; a doc colour that is already a token shows the token name), Fonts (samples at each crisp size), z-index layers. Later pages say which step builds them. Click a name to copy it. |
 | doc-colours.js | tools/library_doc_colours.js writes tools/library/doc-colours.js; check.js runs it with --check |
 | smoke-ui-library | Board checks added beside the old page's (10 checks). Two deliberate breaks (a game script on the board, no Style docs tab) both failed it. |
-| pack_itch.js | Not changed yet: there is no library CSS until 155b, so it moves to 155b. |
+| pack-itch.js | Not changed yet: there is no library CSS until 155b, so it moves to 155b. |
 
 Differences from the plan:
 - The board does not remember the sidebar open or closed: file:// pages share localStorage with the game's save, so it
@@ -143,7 +143,7 @@ Step plan: docs/issue-files/issue-155/155b-buttons-plan.md (approved with part H
 | Loading | dev.html, main.js NEED (Lib), tools/ui-library.html mirrored |
 | Board | Primitives, Buttons draws each state with the real piece |
 | Tests | smoke-ui-library: 5 new Buttons page checks; raw-colour check now covers 2 library CSS files |
-| pack_itch.js | Skipped (part H). Until it is done, an itch zip would miss js/ui/lib/**/*.css |
+| pack-itch.js | Skipped (part H). Until it is done, an itch zip would miss js/ui/lib/**/*.css |
 
 Differences from the step plan:
 - button.slot's story shows rest, focused and focused with its own rim (No). It has no disabled or refused in the game, so

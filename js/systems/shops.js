@@ -13,7 +13,7 @@
  * 2026-11-05); with 2 buffs already, a buff may only replace a buff. No refund for a forgotten move. A purchase never changes the
  * active slot. Fainted members cannot shop.
  * In a gym arena the shops are hidden and their clock stops (cannot happen in the normal schedule, a guard).
- * Contact areas: G.ShopContact (js/data/shop-contact.js, baked by tools/gym_contact.js), so no canvas pixels are read on file://.
+ * Contact areas: G.ShopContact (js/data/shop-contact.js, baked by tools/gym-contact.js), so no canvas pixels are read on file://.
  * Drawn like the gym gate (js/systems/gym-arena.js): door at the building's feet, a north-east shadow, Y-sorted with the scene.
  * Checks: docs/proposals/shops-harness.js (mutations: shops-mutate.js).
  */

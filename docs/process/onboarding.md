@@ -49,13 +49,13 @@ separately (readable, debuggable). `index.html` is generated for publishing.
 
 ```
 node tools/build.js            # dev.html -> index.html + js/app.min.js + version.json
-node tools/export_data.js      # exports game data for the SEO pages
+node tools/export-data.js      # exports game data for the SEO pages
 python tools/make_seo_pages.py # builds the Spanish + English SEO pages, en/index.html, sitemap
 ```
 
 Move Lab (dev tool, never shipped): open `tools/move-lab.html` (double-click or the local server). It loads the real move scripts, lists every routed move, loads a gym leader's lineup for any loop and level (each mon with its own moves and cards), and folds upgrade cards into each mon's moves, with base vs effective fields, the leader form and reach, and a paste-ready `moves` / `cards` block for js/data/gyms.js.
 
-Move Review (dev tool, never shipped, #141): double-click `tools/Move Review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (tools/move-data/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move_import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
+Move Review (dev tool, never shipped, #141): double-click `tools/move-review.cmd` (starts the server and opens the page; close its window to stop it), or run `node tools/move-review-server.js` and open the address it prints. It shows one move of an import batch (tools/move-data/import-batches/) at a time: mainline facts, its MOVE-INTENT ruling, the proposal, the resolved numbers and its scenarios, beside the real game in a sandbox arena. Save writes the edits into the batch file and re-runs tools/move-import.js and the export; Sign off writes batchReviewed. A batch with "inPools": false stays out of every learnset.
 
 UI Library (dev tool, never shipped, #155): open `tools/library/index.html` (double-click; `tools/library.html` redirects there). The board: the tokens, every G.Lib primitive drawn by the real piece with placeholder data, and the approved composites, each by its board name. The UI reference since #126 (decision 2026-11-30-126-hud-style-retires-slice-by-slice). Design language only; no test checks it (decision 2026-11-19-155-no-tests-for-the-library-board). The older one-page tools/ui-library.html (#147) was deleted 2026-11-30.
 
@@ -100,7 +100,7 @@ directly in English, with no `lang-en.js` entry.
 ### `js/core/` (engine services)
 - `util.js` creates `G` (so does `js/ui/lib/tokens/tokens.js`, which loads first: the UI library's design tokens, `G.Tokens`, #155; util.js reads the type colours from it), shared helpers. `stats.js` (`G.Stats`) the shared combat-stat formulas (HP, attack factor, damage).
 - `simbus.js` (`G.SimBus`) the sim-to-presentation event bus (docs/specs/engine/sim-present-boundary.md). `debug.js` (`G.Debug`) dev tools behind `?dev` (plus `debug-run-screens.js`, `debug-leader.js`, `debug-leader-trace.js` and `debug-run-trace.js` (#124, #166, the run telemetry trace: `G.Debug.runTrace()`; it listens on G.SimBus under ?dev, saves go in out/telemetry/ and `node tools/telemetry-dashboard.js` builds out/telemetry/dashboard.html), which add their commands onto `G.Debug`; F6, 2026-11-14), including `G.Debug.newcombat(set)` (move test scenes; the name outlived the removed flag).
-- `db.js` the save layer (localStorage, salted SHA-256 passwords). A save's Pokemon copies (`save.box`) are read only through `js/systems/copies.js` (G.Copies), rolled from the generated `js/data/species-traits.js` (`tools/species_traits.js`). The game font is the face GameFont in `css/style.css`, a trimmed Silver (`tools/subset_silver.py`).
+- `db.js` the save layer (localStorage, salted SHA-256 passwords). A save's Pokemon copies (`save.box`) are read only through `js/systems/copies.js` (G.Copies), rolled from the generated `js/data/species-traits.js` (`tools/species-traits.js`). The game font is the face GameFont in `css/style.css`, a trimmed Silver (`tools/subset_silver.py`).
 - `audio.js` Web Audio synthesizer + sound effects (scores live in `js/data/music.js`).
 - `input.js` keyboard/mouse, `touch.js` mobile joystick + touch controls.
 - `sprites.js` the PMD sprite animator (8 directions, per-animation frame sizes,
@@ -115,10 +115,10 @@ directly in English, with no `lang-en.js` entry.
 - `pokedex.js` the 966 Pokemon (stats, names, types; `leg` = legendary flag). Generated.
 - `sprites-meta.js` sprite sheet metadata (`hv` hover flag, `sa` shiny-alt geometry). Generated, large, skip when reading.
 - `moves.js` (`G.Moves`) since slice 7b: the learn pools per type, `RETIRED` (retired id to replacement, Bubble and Hail), the starting move per type and a slim slot instance (id, name, type, cd, timer) read from `G.MoveDefs`. It holds no move data; display reads `G.MoveInfo`. The old legacy table is archived at tools/move-data/legacy-moves.js for the tools.
-- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/specs/moves/move-axis-schema.md), `moves-generated.js` (`G.MoveData`, generated from tools/move-data/move-conversions-described.json by `tools/export_moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
+- The new move system's data chain (load order): `move-attributes.js` (`G.MoveAttrs`, the grammar and validator rules, docs/specs/moves/move-axis-schema.md), `moves-generated.js` (`G.MoveData`, generated from tools/move-data/move-conversions-described.json by `tools/export-moves.js`, never hand-edited), `move-overrides.js` (hand-set fields with a `why`), `move-handler.js` (special handlers), `move-resolver.js` (`G.MoveDefs`, the resolved and deep-frozen definitions).
 - `enemies.js` enemy roster and tiers. `starters.js` the 29 starters + personality test.
 - `leader-ai-settings.js` (`G.LeaderSettings`) the leader AI's baseline settings, tuning tables and per-gym `ai` resolution (LEADER-AI "Authoring a leader"); each name is also on `G.LeaderAI`. Loads after gyms.js.
-- `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/specs/items/items.md is generated from these by tools/items_report.js.
+- `upgrades.js` permanent upgrades. `items.js` equippable run items. `ground-items.js` (`G.Grounds`) items used on touch. `drops.js` (`G.Drops`) every drop chance, one table per source; docs/specs/items/items.md is generated from these by tools/items-report.js.
 - `ball-sprites.js` (`G.BALL_SPRITES`, generated) the Poke Ball animation strips. `balls.js` (`G.BALL_CATALOG`) every ball the Main Menu Shop shows, with its name and line; which balls a throw can use is `G.Catch`'s.
 - `achievements.js`, `missions.js` quests/achievements. `changelog.js` the player-facing change record (no screen shows it since #242; js/core/debug-run-trace.js reads its newest date as the build stamp).
 - `types.js` the type chart. `music.js` the song scores. `lang-en.js` the i18n dictionary.
@@ -171,12 +171,12 @@ directly in English, with no `lang-en.js` entry.
 ### Top level
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).
 - `sw.js` the PWA service worker.
-- `tools/` the generators and build scripts (build.js, export_data.js,
+- `tools/` the generators and build scripts (build.js, export-data.js,
   make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of every file, every
-  `*harness*.js` under docs/, the move-data steps). Move tools: `export_moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
-  `validate_moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move_parity.js` (new vs legacy cd and power),
-  `move_report.js` (the per-move report; `--report` writes docs/reference/move-report.md),
-  `export_learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
+  `*harness*.js` under docs/, the move-data steps). Move tools: `export-moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
+  `validate-moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move-parity.js` (new vs legacy cd and power),
+  `move-report.js` (the per-move report; `--report` writes docs/reference/move-report.md),
+  `export-learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by check.js). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
 - `docs/proposals/` the offline harnesses (`*-harness.js`, run by check.js) and mutation checks (`*-mutate.js`, run by hand through `tools/mutate-runner.js`).
 
 ## 6. Deferred server/ops facts
@@ -195,7 +195,7 @@ propose or implement cloud or multiplayer work during the local-first phase.
 ## 7. Where do I add a new feature?
 
 - **New move:** while the move schema branch is live, author it in tools/move-data/move-conversions-described.json (grammar: docs/specs/moves/move-axis-schema.md),
-  run `node tools/export_moves.js`, add hand-set fields to `js/data/move-overrides.js`, and give it a MOVE-INTENT entry if it needs a ruling.
+  run `node tools/export-moves.js`, add hand-set fields to `js/data/move-overrides.js`, and give it a MOVE-INTENT entry if it needs a ruling.
   It runs as soon as it has a resolved def (G.MoveRoute.routed), and gets an intent scenario; add it to a type pool in `js/data/moves.js` so Pokemon can learn it.
   Its card text, icon badge and sheet rows
   come from its definition automatically (`G.MoveInfo`, sheet.js); never read `kind` (the 7a guard fails). New user-facing text is authored in English
@@ -209,7 +209,7 @@ propose or implement cloud or multiplayer work during the local-first phase.
 - **New UI screen:** add a `*-ui.js` under `js/ui/`, register it on `G`, add its
   `<script>` to `dev.html`, and wire it into the flow in `js/game.js`. Draw any
   icons in `js/ui/icons.js`. Remember to add it to the `NEED` list in `js/main.js`.
-- **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/specs/gyms/boss-authoring.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym_contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
+- **New gym / arena / weather:** `js/systems/gym-arena.js` (arena), `js/data/gyms.js` (rosters, moves, cards; docs/specs/gyms/boss-authoring.md), `js/data/gym-contact.js` (building contact mask, generated: rerun `node tools/gym-contact.js` after repainting gym-contact.png), `js/systems/weather.js`,
   terrain in `js/world/`.
 - **Anything with new on-screen text:** author it directly in English. Inherited Spanish
   literals you touch become their English (see section 4).

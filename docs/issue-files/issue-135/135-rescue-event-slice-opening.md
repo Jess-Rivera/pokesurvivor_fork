@@ -41,7 +41,7 @@ Until #136 lands, a win pays the UberElite's drops and a toast, and nothing else
 
 | File | Where | Change |
 |---|---|---|
-| tools/stage_one_data.js (new), js/data/stage-one.js (generated), tools/check.js, dev.html, js/main.js | next to the evolvable data | The Stage 1 set from pokeapi, with a --check line; babies count; Gholdengo is added as the one exception |
+| tools/stage-one-data.js (new), js/data/stage-one.js (generated), tools/check.js, dev.html, js/main.js | next to the evolvable data | The Stage 1 set from pokeapi, with a --check line; babies count; Gholdengo is added as the one exception |
 | js/systems/rescue.js (new), dev.html, js/main.js | a new system next to events | The roll, the species pick, the nature, the event states and their timers, the result hand-off. Runs on the run clock |
 | js/entities/ (the elite class) and js/systems/elites.js | beside the elite | The UberElite: an elite with the bigger HP budget and a fight clock that starts on the first hit |
 | js/ui/hud.js | the arrow code | The rescue arrow and its label, plus the fight clock over the UberElite |

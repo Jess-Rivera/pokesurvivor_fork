@@ -46,7 +46,7 @@ The risk is that cross-axis rules accumulate as scattered `if`s. Section F lists
 ### Stages (load time, then per frame)
 
 Load time (EXISTING, slice 1 and 2, plus ACCEPTED additions marked):
-1. described.json -> tools/export_moves.js -> js/data/moves-generated.js (G.MoveData).
+1. described.json -> tools/export-moves.js -> js/data/moves-generated.js (G.MoveData).
 2. js/data/move-resolver.js folds: grammar defaults -> derived values (cd; ACCEPTED: basePower from accuracy; ACCEPTED: `persistent` read, not inferred) -> overrides -> handler attachment -> G.MoveDefs. ACCEPTED: deep-freeze the result (I2).
 
 Run time, once per equipped move (ACCEPTED):
@@ -296,7 +296,7 @@ Each slice is handed to the coding model alone, with this document and the slice
 ### Slice 3a: data and grammar corrections (no combat)
 - Objective: make the data say what Checkpoint 1 decided.
 - Prerequisites: approval of this document and the OPEN items marked BLOCKING below.
-- Files: described.json, move-attributes.js, move-resolver.js, move-overrides.js, tools/validate_moves.js, tools/move_parity.js, regenerated moves-generated.js.
+- Files: described.json, move-attributes.js, move-resolver.js, move-overrides.js, tools/validate-moves.js, tools/move-parity.js, regenerated moves-generated.js.
 - Changes: grammar adds top-level `persistent` (bool), `delivery.range` (px), `delivery.delay` (s, replaces casterState.delay for instance telegraphs), stat defaults duration 6 and maxStacks 6, emit `count` documented as total emissions; resolver derives basePower (D1), reads `persistent` (no endOn heuristic), deep-freezes output; validator rules: persistent forbids cd (persistent-no-cd) and forbids an endOn notActive (persistent-no-notactive), since the slot ends the group; any endOn it lists holds only instance ends (time, pierce), each respawned next tick, so a pulse is persistent plus endOn time (H25; supersedes the review 9.2 C13 wording); cooldown moves require cd after resolve. Data: set persistent on fire-spin, leaf-storm, bug-buzz, night-shade, toxic, flame-wheel; novas re-authored to a start size plus grow.max (values per OPEN D-1); Quick Attack returnHits out; Meteor Mash emit count 1 (child count 3 stays); Toxic Spikes emitter per DECIDED move-consistency-review:CP1-Q7 (interval every 0.25, child start 100 px); Karate Chop type fighting; Rock Slide delay moved to delivery; ranges added where needed (OPEN move-consistency-review:CP1-Q8); Bug Bite and Shadow Ball cds; stat chances confirmed (review C11). Parity self-test fixed (no real move hard-coded).
 - Tests: check.js fully green; validator self-tests for each new rule; parity report regenerated and marked by Jess.
 - Exclusions: no combat code, nothing loaded by the game.

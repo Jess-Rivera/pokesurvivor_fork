@@ -156,19 +156,19 @@ info('behavior guard: ok unless listed above');
 // the gym contact mask must match its PNG, and docs/specs/items/items.md must match the item and drop data.
 let mbad = 0;
 for (const [name, args, show] of [
-  ['export_moves.js', ['--check'], /current/],
-  ['move_import.js', ['--check'], /current/],
-  ['validate_moves.js', [], /^moves:/],
-  ['validate_moves.js', ['--resolved'], /^resolved moves:/],
-  ['export_learnsets.js', ['--check'], /current/],
-  ['gym_contact.js', ['--check'], /current/],
-  ['species_names.js', [], /current/],
-  ['items_report.js', ['--check'], /current/],
-  ['evolvable_data.js', ['--check'], /current/],
-  ['growth_data.js', ['--check'], /current/],
-  ['stage_one_data.js', ['--check'], /current/],
-  ['species_traits.js', ['--check'], /current/],
-  ['status_anims.js', ['--check'], /current/],
+  ['export-moves.js', ['--check'], /current/],
+  ['move-import.js', ['--check'], /current/],
+  ['validate-moves.js', [], /^moves:/],
+  ['validate-moves.js', ['--resolved'], /^resolved moves:/],
+  ['export-learnsets.js', ['--check'], /current/],
+  ['gym-contact.js', ['--check'], /current/],
+  ['species-names.js', [], /current/],
+  ['items-report.js', ['--check'], /current/],
+  ['evolvable-data.js', ['--check'], /current/],
+  ['growth-data.js', ['--check'], /current/],
+  ['stage-one-data.js', ['--check'], /current/],
+  ['species-traits.js', ['--check'], /current/],
+  ['status-anims.js', ['--check'], /current/],
 ]) {
   const r = cp.spawnSync(process.execPath, [path.join(__dirname, name), ...args], { encoding: 'utf8' });
   const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');

@@ -1,5 +1,5 @@
 /* Exports the game data to JSON to generate the web pages (make_seo_pages.py).
- *   node tools/export_data.js  ->  tools/cache/gamedata.json
+ *   node tools/export-data.js  ->  tools/cache/gamedata.json
  * Loads the same files as the game in an isolated context (no browser). */
 const fs = require('fs'),
   path = require('path'),

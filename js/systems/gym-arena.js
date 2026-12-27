@@ -65,7 +65,7 @@ G.GymArena = (() => {
   }
 
   // The contact area, shared by every gym: the painted pixels of assets/tileset/gyms/gym-contact.png (1 = solid), baked into
-  // G.GymContact (js/data/gym-contact.js, by tools/gym_contact.js) so no canvas pixels are read at runtime (Firefox blocks that on file://).
+  // G.GymContact (js/data/gym-contact.js, by tools/gym-contact.js) so no canvas pixels are read at runtime (Firefox blocks that on file://).
   const mask = { ok: false, solid: null };
   const gc = G.GymContact;
   if (gc && gc.w === GATE_ART_W && gc.h === GATE_ART_H) {

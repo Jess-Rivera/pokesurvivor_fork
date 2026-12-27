@@ -2,7 +2,7 @@
  *
  * What a move definition may contain: legal fields, value types, documented defaults and the cross-field rules.
  * Design source: docs/specs/moves/move-axis-schema.md. This file is data plus one constant, no behavior.
- * tools/validate_moves.js checks js/data/moves-generated.js against it; the resolver will do the same later.
+ * tools/validate-moves.js checks js/data/moves-generated.js against it; the resolver will do the same later.
  * GROUNDWORK: not listed in dev.html and read by nothing in the game yet. Any field not listed here is rejected,
  * which is how retired fields (kind, hitCap) stay out.
  *

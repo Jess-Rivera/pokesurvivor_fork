@@ -8,7 +8,7 @@ two documents). When this file and CLAUDE.md differ, CLAUDE.md wins and this fil
 ## Move review rule (Jess, 2026-10-29)
 How a move counts as reviewed, for any batch of moves on any branch:
 - A move with a docs/specs/moves/move-intent.md entry is reviewed when its data and code match that entry (its intent scenarios pass in docs/proposals/move-intent-harness.js).
-- A move without an entry is reviewed with the batch that routes it: Jess reviews the batch's scenario table (tools/move_report.js) when the batch lands, and signs it off in the `batchReviewed` list of tools/move-data/move-intent-scenarios.json. No separate per-move pass beforehand.
+- A move without an entry is reviewed with the batch that routes it: Jess reviews the batch's scenario table (tools/move-report.js) when the batch lands, and signs it off in the `batchReviewed` list of tools/move-data/move-intent-scenarios.json. No separate per-move pass beforehand.
 - Anything that needs specific disambiguation during a batch review becomes a new MOVE-INTENT entry, so it is owned from then on. That includes cd rulings (intended or regression).
 - A scenario whose outcome depends on an open owner decision is marked blocked on that decision, never guessed. Expected outcomes are relations the move's outputs must satisfy, read from its MOVE-INTENT entry (docs/process/test-first.md step 3, decision 2026-11-14-tests-check-relations-not-values): never a number copied from code output or taken from tuning data.
 

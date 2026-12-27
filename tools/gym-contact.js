@@ -1,9 +1,9 @@
-// tools/gym_contact.js: bake the building contact masks into data files: the gym (assets/tileset/gyms/gym-contact.png into
+// tools/gym-contact.js: bake the building contact masks into data files: the gym (assets/tileset/gyms/gym-contact.png into
 // js/data/gym-contact.js) and the two Move Shop buildings (assets/tileset/move-trainer-contact.png and tm-mart-contact.png into
 // js/data/shop-contact.js, Move Shop step 3). The game reads the baked data instead of reading canvas pixels at runtime, since
 // Firefox blocks pixel reads of images opened from file:// (a tainted canvas). Run this after repainting a mask PNG.
-// Usage: node tools/gym_contact.js            write both data files
-//        node tools/gym_contact.js --check    exit 1 if a data file does not match its PNG (used by tools/check.js)
+// Usage: node tools/gym-contact.js            write both data files
+//        node tools/gym-contact.js --check    exit 1 if a data file does not match its PNG (used by tools/check.js)
 const fs = require('fs'),
   path = require('path'),
   zlib = require('zlib');
@@ -93,7 +93,7 @@ function build() {
   const { w, h, rows } = maskRows(PNG);
   return (
     '/* ============ gym-contact.js: the gym building contact mask (GENERATED, do not edit) ============\n' +
-    ' * Baked from assets/tileset/gyms/gym-contact.png by tools/gym_contact.js; rerun it after repainting the PNG.\n' +
+    ' * Baked from assets/tileset/gyms/gym-contact.png by tools/gym-contact.js; rerun it after repainting the PNG.\n' +
     ' * rows: one entry per art row, top to bottom, separated by "/"; each row lists its solid runs "x0-x1" (x1 exclusive).\n' +
     ' * Read by js/systems/gym-arena.js (onBuilding).\n' +
     ' */\n' +
@@ -114,7 +114,7 @@ function build() {
 function buildShops() {
   let s =
     '/* ============ shop-contact.js: the Move Shop building contact masks (GENERATED, do not edit) ============\n' +
-    ' * Baked from assets/tileset/move-trainer-contact.png and tm-mart-contact.png by tools/gym_contact.js; rerun it after\n' +
+    ' * Baked from assets/tileset/move-trainer-contact.png and tm-mart-contact.png by tools/gym-contact.js; rerun it after\n' +
     ' * repainting either PNG. Per building: w and h in art pixels; rows: one entry per art row, top to bottom, separated by "/";\n' +
     ' * each row lists its solid runs "x0-x1" (x1 exclusive). Read by js/systems/shops.js (onBuilding).\n' +
     ' */\n' +
@@ -126,7 +126,7 @@ function buildShops() {
   return s + '};\n';
 }
 
-module.exports = { readPng }; // tools/gym_colors.js reads the gym art with it
+module.exports = { readPng }; // tools/gym-colors.js reads the gym art with it
 
 const outs = require.main === module && [
   [OUT, build(), 'gym-contact.js'],
@@ -139,7 +139,7 @@ if (!outs) {
   for (const [file, text, name] of outs) {
     const cur = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n') : '';
     if (cur !== text) {
-      console.log('STALE js/data/' + name + ' does not match its PNG (run node tools/gym_contact.js)');
+      console.log('STALE js/data/' + name + ' does not match its PNG (run node tools/gym-contact.js)');
       bad++;
     }
   }

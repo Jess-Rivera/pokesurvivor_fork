@@ -1,6 +1,6 @@
 /* ============ evolution.js, evolving a copy (G.Evolution; #139 8b) ============
  * What a copy can evolve into, whether it is ready, and evolving it. The routes are G.EvolutionData (generated from
- * pokeapi by tools/evolutions_data.js); this module checks them against the copy and the save. Evolving changes only the
+ * pokeapi by tools/evolutions-data.js); this module checks them against the copy and the save. Evolving changes only the
  * copy's species and spends the route's items; the evolved species counts as caught. The Team menu draws it
  * (js/ui/menu-team-evolve.js); this module never reads the UI.
  * Friendship routes (#139 8c part 1) need the copy's friendship at the route's threshold; no candy (decision

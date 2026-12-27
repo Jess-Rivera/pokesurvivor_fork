@@ -12,7 +12,7 @@ Working list for the repo restructure on the branch `chore/repo-restructure`, 20
 | The old issue folder to `docs/issue-files/` | Done |
 | Splits of GDD, GLOSSARY and BALANCE, and their horde-era deletes | Done |
 | Generated `DECISIONS.md`, its drift warning and the two new area words | Done |
-| Kebab names in `tools/` | Open |
+| Kebab names in `tools/` | Done |
 
 The "Facts" and "Open" sections below describe the repo before these steps.
 

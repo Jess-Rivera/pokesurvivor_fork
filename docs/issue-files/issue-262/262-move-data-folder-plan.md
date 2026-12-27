@@ -22,9 +22,9 @@ The new home is `tools/`, not `js/data/`, because no game file reads this data w
 | Now | In `tools/move-data/` | Read by |
 |---|---|---|
 | `move-conversions-described.json` | Same name | Move export, move import, learnset export, Move Review |
-| `move-intent-scenarios.json` | Same name | Move intent harness, Move Review, `move_report.js` |
+| `move-intent-scenarios.json` | Same name | Move intent harness, Move Review, `move-report.js` |
 | `api_move_dataset.json` | `api-move-dataset.json` | Move import (`check.js` runs it) |
-| `legacy-moves.js` | Same name | `move_parity.js`, `move_report.js` |
+| `legacy-moves.js` | Same name | `move-parity.js`, `move-report.js` |
 | `import-batches/` | Same name | Move import, Move Review, team-cards harness |
 
 ## Files that go (12 files, about 1.3 MB)
@@ -42,11 +42,11 @@ No tool, harness or game file reads these files. Git keeps them.
 | Step | What changes | Who can build it |
 |---|---|---|
 | 1. Move commit | `git mv` of the 5 items, and nothing else. | Sonnet agent |
-| 2. Path-fix commit | The paths below, then a new run of `tools/export_moves.js`. Delete the 12 files. | Sonnet agent |
+| 2. Path-fix commit | The paths below, then a new run of `tools/export-moves.js`. Delete the 12 files. | Sonnet agent |
 
 Path fixes:
 
-- Tools: `export_moves.js`, `export_learnsets.js`, `move-import-patterns.js`, `move_import.js`, `kanto_batch1.js`, `kanto-batch1-review.html`, `move_parity.js`, `move_report.js`, `move-review-server.js`, `move-review.html` and `dashboard.js`
+- Tools: `export-moves.js`, `export-learnsets.js`, `move-import-patterns.js`, `move-import.js`, `kanto-batch1.js`, `kanto-batch1-review.html`, `move-parity.js`, `move-report.js`, `move-review-server.js`, `move-review.html` and `dashboard.js`
 - Harnesses: `move-intent-harness.js` and `team-cards-harness.js`
 - Game files, comments only: `js/data/moves.js` and the generated header of `js/data/moves-generated.js`
 - Agent setup: `.claude/hooks/heavy-read-guard.js`, `.claude/agents/doc-drift.md`, `.gitignore` and the skip list in `CLAUDE.md`

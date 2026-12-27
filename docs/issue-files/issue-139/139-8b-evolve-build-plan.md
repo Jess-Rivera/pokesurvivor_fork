@@ -9,7 +9,7 @@ tools/smoke-evolve.js (the Team menu, headless). No code in this file.
 
 ```mermaid
 flowchart LR
-  P["pokeapi<br/>pokemon_evolution.csv"] --> GEN["A. tools/evolutions_data.js<br/>(generator, dev tool)"]
+  P["pokeapi<br/>pokemon_evolution.csv"] --> GEN["A. tools/evolutions-data.js<br/>(generator, dev tool)"]
   GEN --> DATA["js/data/evolutions.js<br/>G.EvolutionData"]
   DATA --> RULES["B. js/systems/evolution.js<br/>G.Evolution: branches, isReady, evolve"]
   COP["G.Copies<br/>(new: change species)"] --> RULES
@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 ## Part A: the evolution table (generated)
-- New dev tool tools/evolutions_data.js reads pokeapi and writes js/data/evolutions.js (GENERATED header, like
+- New dev tool tools/evolutions-data.js reads pokeapi and writes js/data/evolutions.js (GENERATED header, like
   evolvable.js and growth-curves.js). One entry per species that can evolve: each next species with its requirement.
 - Rows kept: plain form only (a regional or White-Striped form row is dropped, D8); for each pair, the newest game's
   plain rows (several rows in that game become alternatives, such as either Pot).
@@ -76,7 +76,7 @@ flowchart LR
 | | |
 |---|---|
 | Reuses | G.Candy.levelFor and xpForLevel, G.EvoItems count and names, G.Stats.attack and defense, G.Copies get and its compact writers' pattern, showTooltip, G.UI.ask, G.UI.toast, the starburst, the silhouette sprite canvas, the library button, the Unified green token |
-| New | tools/evolutions_data.js, js/data/evolutions.js, js/systems/evolution.js (three functions), js/ui/menu-team-evolve.js, one G.Copies writer, G.EvoItems.spend, the mark |
+| New | tools/evolutions-data.js, js/data/evolutions.js, js/systems/evolution.js (three functions), js/ui/menu-team-evolve.js, one G.Copies writer, G.EvoItems.spend, the mark |
 | Not built | stones (#162), friendship and in-run flags and the main menu popup (8c), Shedinja (#142), Kingambit (#143), regional forms (D8, no issue: no forms slice is planned), cancelling during the sequence (ruled out by D4 b) |
 | Where | data in js/data, rules in js/systems, drawing in js/ui; the rules never read the UI |
 | Size | menu-team-detail.js grows by the button (460 to about 520); menu-team.js by the toast hook only; menu-team-slots.js and menu-team-grid.js by the mark |

@@ -1,7 +1,7 @@
 # 155 - Move Description Length (2026-11-21, Option 1 APPROVED and applied, sheet folds too)
 
 Do the run shops' cards and run.hud.forgetMove's wide card hold every generated move description (G.MoveInfo.desc)?
-Measured with tools/move_desc_lengths.js (178 moves, Jess's run 2026-11-21).
+Measured with tools/move-desc-lengths.js (178 moves, Jess's run 2026-11-21).
 
 ## What fits
 
@@ -56,5 +56,5 @@ grows to serve one move.
 
 ## Either way
 
-- tools/move_desc_lengths.js stays as a dev tool (never ships). The board's forgetMove sample can carry the longest
+- tools/move-desc-lengths.js stays as a dev tool (never ships). The board's forgetMove sample can carry the longest
   real description so a future overflow shows on the board.

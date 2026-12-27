@@ -1,6 +1,6 @@
-// tools/move_desc_lengths.js: the longest generated move descriptions (G.MoveInfo.desc), to size the cards that show
+// tools/move-desc-lengths.js: the longest generated move descriptions (G.MoveInfo.desc), to size the cards that show
 // them (the run shops' cards and run.hud.forgetMove's wide card, #155). Dev tool only; it never ships.
-// Usage from the repo root:  node tools/move_desc_lengths.js [count]   (count defaults to 10)
+// Usage from the repo root:  node tools/move-desc-lengths.js [count]   (count defaults to 10)
 // Loads the same files as docs/proposals/ui-readers-harness.js, in the same order, with the same stubs.
 'use strict';
 const fs = require('fs'),

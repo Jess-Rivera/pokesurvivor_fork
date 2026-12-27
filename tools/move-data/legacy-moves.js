@@ -1,4 +1,4 @@
-// ARCHIVED 2026-11-01 (slice 7b-2a): a frozen copy of the legacy js/data/moves.js, read only by tools/move_parity.js and tools/move_report.js
+// ARCHIVED 2026-11-01 (slice 7b-2a): a frozen copy of the legacy js/data/moves.js, read only by tools/move-parity.js and tools/move-report.js
 // for the "legacy cd" column. The game no longer loads it. Do not edit.
 /* ============ moves.js — move catalog ============
  *

@@ -8,7 +8,7 @@ Status: approved 2026-11-30 and built the same day; Jess to feel-test.
   never the ones that mattered.
 - G.Copies.setCaughtIn (on a compact copy) also exported: catch.js sets the ball on a held catch's copy, which is rolled
   before the throw (#173). Starters get the Poke Ball through a per-method table in copies.js.
-- tools/evolutions_data.js stops with an error on an affection row that needs no known move (only Sylveon's older row
+- tools/evolutions-data.js stops with an error on an affection row that needs no known move (only Sylveon's older row
   has affection, and it needs a Fairy move), so LATER.friendship could go.
 - Tests: docs/proposals/friendship-harness.js (F1 to F6, F10, F11), evolve-harness.js F8 block,
   docs/proposals/friendship-mutate.js (32 mutants, all caught).
@@ -49,7 +49,7 @@ flowchart TD
 | js/game.js endRun | After G.Catch.settle and before the commit: solo runs only, build the team list (copy uid, field seconds, fainted seconds, faints) from the records it already keeps, and call G.Friendship.settleRun with the run's seconds. Runs on every end (win, loss, quit, F4). About 15 lines; game.js is already 1661 lines. |
 | js/systems/catch.js | A successful throw records its ball on the held copy. A recruited Lost Pokemon is held with the Poke Ball (R6). |
 | js/core/db.js obtain | A starter copy is made with the Poke Ball (R6). |
-| tools/evolutions_data.js, then js/data/evolutions.js regenerated | A friendship row gives the route a `friendship` threshold (160, or 220 for Pikachu from Pichu, Swadloon, Chimecho) instead of `later: 'friendship'`. A friendship row that also needs a time of day keeps `later: 'time'` (D1), Sylveon keeps `later: 'move'` (D2); both still carry the threshold for later. |
+| tools/evolutions-data.js, then js/data/evolutions.js regenerated | A friendship row gives the route a `friendship` threshold (160, or 220 for Pikachu from Pichu, Swadloon, Chimecho) instead of `later: 'friendship'`. A friendship row that also needs a time of day keeps `later: 'time'` (D1), Sylveon keeps `later: 'move'` (D2); both still carry the threshold for later. |
 | js/systems/evolution.js | missingFor adds "Needs friendship 160 (now 120)" when below the threshold (the Evolve tooltip names friendship, F8). The `friendship` entry in LATER becomes dead and goes. |
 | js/core/debug-run-screens.js | New dev command G.Debug.friendship(slot, friendship, fatigue %), shaped like the existing evset: the copy in that team slot gets the values through the new Copies setters, clamped, saved, marked as debug like evset, and printed. With no values it only prints the copy's current friendship and fatigue. Needs ?dev like every debug command. |
 | dev.html, js/main.js NEED, build list | Register friendship.js after copies.js. |

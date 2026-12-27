@@ -1,9 +1,9 @@
-// tools/export_learnsets.js: pokeapi-master/data/v2/csv/pokemon_moves.csv -> js/data/learnsets.js
+// tools/export-learnsets.js: pokeapi-master/data/v2/csv/pokemon_moves.csv -> js/data/learnsets.js
 // Bakes, for every species in the Pokedex, the live moves it can learn from ANY game: its level-up and egg moves (the Move Trainer's
 // pool) and its machine moves (its TMs). Learn levels are ignored. Baked because file:// cannot fetch, and all games rather than the
 // latest one because the latest-game dataset leaves 68 species with no TMs.
-// Usage: node tools/export_learnsets.js            write js/data/learnsets.js
-//        node tools/export_learnsets.js --check    exit 1 if the data file does not match the sources (used by tools/check.js)
+// Usage: node tools/export-learnsets.js            write js/data/learnsets.js
+//        node tools/export-learnsets.js --check    exit 1 if the data file does not match the sources (used by tools/check.js)
 const fs = require('fs'),
   path = require('path'),
   vm = require('vm');
@@ -33,7 +33,7 @@ function build() {
   const dexes = box.G.DEX.map((p) => p.dex).sort((a, b) => a - b),
     known = new Set(dexes);
   const src = JSON.parse(fs.readFileSync(path.join(root, 'tools/move-data/move-conversions-described.json')));
-  const held = require('./move_import.js').heldIds(); // an import batch under review stays out of every learnset (#141)
+  const held = require('./move-import.js').heldIds(); // an import batch under review stays out of every learnset (#141)
   const moves = Object.values(src.moves)
       .map((m) => m.id)
       .filter((id) => !held.has(id))
@@ -55,7 +55,7 @@ function build() {
   const line = (o, dex) => (o[dex] ? [...o[dex]].sort((a, b) => a - b).join(',') : '');
   const body = dexes.map((d) => `    ${d}: ['${line(trainer, d)}', '${line(tm, d)}'],`).join('\n');
   const text = `/* ============ learnsets.js: what each species can learn (GENERATED, do not edit) ============
- * Baked from pokeapi-master/data/v2/csv/pokemon_moves.csv by tools/export_learnsets.js; rerun it after adding moves.
+ * Baked from pokeapi-master/data/v2/csv/pokemon_moves.csv by tools/export-learnsets.js; rerun it after adding moves.
  * moves: every live move id. by: dex -> [level-up and egg moves, machine moves], each a comma list of indexes into moves.
  * Read by G.Moves (js/data/moves.js).
  */
@@ -77,7 +77,7 @@ const { text, moves, species } = build();
 if (process.argv.includes('--check')) {
   const disk = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
   if (disk !== text) {
-    console.log('STALE js/data/learnsets.js: run node tools/export_learnsets.js');
+    console.log('STALE js/data/learnsets.js: run node tools/export-learnsets.js');
     process.exit(1);
   }
   console.log('learnsets.js is current (' + species + ' species, ' + moves + ' moves)');

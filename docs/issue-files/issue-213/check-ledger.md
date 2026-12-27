@@ -70,7 +70,7 @@ need node to verify. The most common rewrite is cutting pass lines and section h
 | `docs/proposals/leader-slots-harness.js` | 328 | rewrite | Guards leader slot groups, bonds, tells, switch sound, bond validation. line 323: "sense reads no gym rule" (cut: rule 3, a source-text grep of G.Boss.sense.toString(), code layout). The retired pick section (line 222 comment) is already gone. Clean output. mutate: yes |
 | `docs/proposals/leader-stats-harness.js` | 524 | rewrite | Guards leader HP, attack factor, defense, profile, cards, items, restrictions, enrage, validator. line 405: Misty authors exact restrictions JSON (cut: pins her data, contradicts the relations section below it). line 26: LS_HUD maps js/ui/hud.js, which is never loaded (cut the dead entry). Prints pass lines: no. mutate: yes |
 | `docs/proposals/leader-team-harness.js` | 244 | rewrite | line 159: "the gym's cards are on the shared store once (Zinc 3 = +15%)" (reshape: the shared store is the point; drop the exact Zinc 3 stack Misty authors, or use a fixture card). lines 139, 160 and 239: hpMult 25 / 19 "authored" (see open questions). line 240: "Misty validates" (see the validator question). mutate: yes |
-| `docs/proposals/learnset-harness.js` | 66 | rewrite | line ~33: "the pool is cached" (cut: rule 3, an implementation detail). line ~47: "the Kanto hold is gone" (cut: rule 3, absence of removed code). line ~42 loads tools/move_import.js heldIds (see questions). The rest guards real learnsets, top-up to 4, every live move has a learner, TMs. |
+| `docs/proposals/learnset-harness.js` | 66 | rewrite | line ~33: "the pool is cached" (cut: rule 3, an implementation detail). line ~47: "the Kanto hold is gone" (cut: rule 3, absence of removed code). line ~42 loads tools/move-import.js heldIds (see questions). The rest guards real learnsets, top-up to 4, every live move has a learner, TMs. |
 | `docs/proposals/lost-pokemon-harness.js` | 208 | keep | Lost Pokemon pool rebuilt from pokeapi, recruit odds by star, nature held to settle, hover vs walker, liquid spawn spots, English lines. Prints only failures, one line when clean. mutate: yes |
 | `docs/proposals/mosaic-harness.js` | 97 | keep | Guards the mosaic background: start and stop free the context, one instance, no-WebGL fallback, bursts, static and reduced motion, frame cap. Prints pass lines. |
 | `docs/proposals/move-emit-harness.js` | 288 | rewrite | Checks sound (Meteor Mash, Toxic Spikes, Discharge, trails, Spikes cap, Gust, Will-O-Wisp, schedule, termination bursts). Cut section pass lines 99, 117, 135, 149, 161, 178, 192, 206, 214, 229, 238, 284. prints pass lines. mutate: yes |
@@ -128,7 +128,7 @@ which every rewrite applies to each check it touches. Untouched files are conver
 9. Source greps standing for real rules: "a quit gives no EVs, a fall or crash keeps them" becomes a behavior test where the harness can drive it; the bench faint toast is already covered by the smoke team/bench-poison-faints, so its grep is cut; the rest are cut where other checks cover them.
 10. "Every routed move has a scenario" stays (CLAUDE.md move review rule); parity against the frozen legacy table is cut (the legacy code is gone).
 11. ball-sprites and "every colour token resolves": game functionality, they stay.
-12. learnset and team-cards reading tools/move_import.js and the import batches: left as is; an issue is drafted to move the held move list into game data.
+12. learnset and team-cards reading tools/move-import.js and the import batches: left as is; an issue is drafted to move the held move list into game data.
 13. G.Gym.debugLoop and debugEsc: used as test setup, never tested themselves; their clamp checks are cut.
 14. status-sliceC stun bound: derived from the status constants plus a frame of slack.
 15. boss-owner section 2: a made-up card pool, as leader-stats section h does.
@@ -157,23 +157,23 @@ Reviewed 2026-12-02 (Quick). "open" rows wait on the questions under the table, 
 | 99 | 2c. Legacy move guard (slice 7a, final in 7b-2b): no legacy move-table read (G.Moves.BY_ID, G.Kinds, a move's kind) in any game file (tools/kind-guard.js). | keep | guard rail, as 2b; ruled 2026-12-02 |
 | 114 | 2d. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js). | keep | cheap docs lint, and the only check on decision files written from Quick; ruled 2026-12-02 |
 | 126 | 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour, as | keep | was delete; a guard rail like 2b and 2c, so deleting it was inconsistent (2026-12-02) |
-| 160 | 3. export_moves.js --check | keep | js/data/moves-generated.js matches its source JSON (no hand edits) |
-| 160 | 3. move_import.js --check | keep | the built move catalog matches the import batches |
-| 160 | 3. validate_moves.js | keep | every move passes the grammar in js/data/move-attributes.js |
-| 160 | 3. validate_moves.js --resolved | keep | every resolved move (G.MoveDefs) passes the grammar |
-| 160 | 3. move_parity.js | delete (done 2026-12-02) | rule 1: a report, exit 1 only on a crash or its own self-test; cd and power are compared against the archived legacy table and never gate |
-| 160 | 3. export_learnsets.js --check | keep | js/data/learnsets.js matches pokeapi |
-| 160 | 3. gym_contact.js --check | keep | the gym and Move Shop contact masks match their PNGs |
-| 160 | 3. gym_colors.js --check | delete (done 2026-12-02) | rule 3: assets/tileset/gyms/gym-colors.json is read only by tools/gym_recolor.js, never by the game |
+| 160 | 3. export-moves.js --check | keep | js/data/moves-generated.js matches its source JSON (no hand edits) |
+| 160 | 3. move-import.js --check | keep | the built move catalog matches the import batches |
+| 160 | 3. validate-moves.js | keep | every move passes the grammar in js/data/move-attributes.js |
+| 160 | 3. validate-moves.js --resolved | keep | every resolved move (G.MoveDefs) passes the grammar |
+| 160 | 3. move-parity.js | delete (done 2026-12-02) | rule 1: a report, exit 1 only on a crash or its own self-test; cd and power are compared against the archived legacy table and never gate |
+| 160 | 3. export-learnsets.js --check | keep | js/data/learnsets.js matches pokeapi |
+| 160 | 3. gym-contact.js --check | keep | the gym and Move Shop contact masks match their PNGs |
+| 160 | 3. gym-colors.js --check | delete (done 2026-12-02) | rule 3: assets/tileset/gyms/gym-colors.json is read only by tools/gym-recolor.js, never by the game |
 | 160 | 3. type_colors.js | keep | G.U.TYPE_COLOR and its light and dark sets match the HUD-STYLE.md table, 18 types |
 | 160 | 3. library_doc_colours.js --check | delete (done 2026-12-02) | rule 3: the copy feeds the library board in tools/library (a dev page), not the game |
-| 160 | 3. species_names.js | keep | every pokedex.js name is the official English one (pokeapi, language 9) |
-| 160 | 3. items_report.js --check | keep | a freshness check on a generated file, like the others; ruled 2026-12-02 |
-| 160 | 3. evolvable_data.js --check | keep | js/data/evolvable.js (Eviolite) matches pokeapi |
-| 160 | 3. growth_data.js --check | keep | js/data/growth-curves.js matches pokeapi |
-| 160 | 3. stage_one_data.js --check | keep | js/data/stage-one.js (rescue pool) matches pokeapi and its exceptions |
-| 160 | 3. species_traits.js --check | keep | js/data/species-traits.js (copy rolls) matches pokeapi and pokedex.js |
-| 160 | 3. status_anims.js --check | keep | js/data/status-anims.js and the stat streaks match assets/status |
+| 160 | 3. species-names.js | keep | every pokedex.js name is the official English one (pokeapi, language 9) |
+| 160 | 3. items-report.js --check | keep | a freshness check on a generated file, like the others; ruled 2026-12-02 |
+| 160 | 3. evolvable-data.js --check | keep | js/data/evolvable.js (Eviolite) matches pokeapi |
+| 160 | 3. growth-data.js --check | keep | js/data/growth-curves.js matches pokeapi |
+| 160 | 3. stage-one-data.js --check | keep | js/data/stage-one.js (rescue pool) matches pokeapi and its exceptions |
+| 160 | 3. species-traits.js --check | keep | js/data/species-traits.js (copy rolls) matches pokeapi and pokedex.js |
+| 160 | 3. status-anims.js --check | keep | js/data/status-anims.js and the stat streaks match assets/status |
 | 203 | 4. Lint (ESLint): errors fail the run, warnings are counted. | rewrite (done 2026-12-02) | was warn-only (rule 1); errors were 0, so failing on them costs nothing; ruled 2026-12-02 |
 | 223 | 5. Format drift (Prettier): a file needing npm run format fails the run. | rewrite (done 2026-12-02) | was report only (rule 1); CLAUDE.md already makes a clean format a commit condition; ruled 2026-12-02 |
 | 239 | 6. Dashboard (tools/dashboard.js): code map vs dev.html, design map tag counts, board totals, the page embeds its data. | delete (done 2026-12-02) | rule 3: the project dashboard is a dev tool (same ruling as the telemetry dashboard) |
@@ -460,7 +460,7 @@ Deleted: the whole Brock (gym 1) run. Rule 4: Brock is a G.GymLeader like Misty,
 | 145 | 1347 | elite: the name line reads "Elite <species>" ([x]) | keep | hud/elite/elite-name-bar |
 | 146 | 1348 | elite: the level is its level for run time, rounded down like the World Level ([x]) | keep | hud/elite/elite-name-bar |
 | 147 | 1352 | elite: no portrait circles ([x]) | keep | hud/elite/elite-name-bar |
-| 148 | 1358 | species: stored in English ([x]) | fold | tools/species_names.js in check.js checks every species name is the English one |
+| 148 | 1358 | species: stored in English ([x]) | fold | tools/species-names.js in check.js checks every species name is the English one |
 | 149 | 1364 | elite: the bar hides once the elite is down | keep | hud/elite/elite-name-bar |
 | 150 | 1414 | kit: the four kit files are ready and all [x] names the readers take are on G.HudOverlay.kit[x]: missing [x], [x] | fold | every HUD test renders its panel: a name missing from the kit throws a page error, which fails it |
 | 151 | 1421 | kit: no two kit files hold the same name[x]: [x], [x] | delete | code layout (no name in two kit files), not game functionality |

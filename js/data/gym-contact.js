@@ -1,5 +1,5 @@
 /* ============ gym-contact.js: the gym building contact mask (GENERATED, do not edit) ============
- * Baked from assets/tileset/gyms/gym-contact.png by tools/gym_contact.js; rerun it after repainting the PNG.
+ * Baked from assets/tileset/gyms/gym-contact.png by tools/gym-contact.js; rerun it after repainting the PNG.
  * rows: one entry per art row, top to bottom, separated by "/"; each row lists its solid runs "x0-x1" (x1 exclusive).
  * Read by js/systems/gym-arena.js (onBuilding).
  */

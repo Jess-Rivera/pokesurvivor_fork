@@ -1,12 +1,12 @@
-// tools/gym_colors.js: bake each gym's colour (the dominant colour of its roof) from assets/tileset/gyms/gym-<type>.png into
+// tools/gym-colors.js: bake each gym's colour (the dominant colour of its roof) from assets/tileset/gyms/gym-<type>.png into
 // assets/tileset/gyms/gym-colors.json, keyed by the gym's type. gym-contact.png is a contact mask, not a gym, so it is skipped.
 // The roof colour is the most common exact colour in the roof area, ignoring see-through pixels and the white emblem.
 // Run this after repainting or adding a gym PNG.
-// Usage: node tools/gym_colors.js            write the JSON
-//        node tools/gym_colors.js --check    exit 1 if the JSON does not match the PNGs (used by tools/check.js)
+// Usage: node tools/gym-colors.js            write the JSON
+//        node tools/gym-colors.js --check    exit 1 if the JSON does not match the PNGs (used by tools/check.js)
 const fs = require('fs'),
   path = require('path'),
-  { readPng } = require('./gym_contact.js');
+  { readPng } = require('./gym-contact.js');
 const root = path.resolve(__dirname, '..'),
   GYM_DIR = path.join(root, 'assets/tileset/gyms'),
   OUT = path.join(GYM_DIR, 'gym-colors.json');
@@ -51,7 +51,7 @@ const text = build();
 if (process.argv.includes('--check')) {
   const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') : '';
   if (current !== text) {
-    console.log('STALE assets/tileset/gyms/gym-colors.json does not match the gym PNGs (run node tools/gym_colors.js)');
+    console.log('STALE assets/tileset/gyms/gym-colors.json does not match the gym PNGs (run node tools/gym-colors.js)');
     process.exit(1);
   }
   console.log('gym colors: current (' + Object.keys(JSON.parse(text)).length + ' gyms)');

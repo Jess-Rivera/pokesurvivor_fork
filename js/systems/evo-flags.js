@@ -1,6 +1,6 @@
 /* ============ evo-flags.js, in-run evolution flags (G.EvoFlags; #139 8c part 4) ============
  * Some evolutions need something to happen in a run: a move in the copy's run moveset, a teammate, or a feat. The
- * generated table names it as a route's `needs` (tools/evolutions_data.js); this module watches a run for it and, at
+ * generated table names it as a route's `needs` (tools/evolutions-data.js); this module watches a run for it and, at
  * the run end, saves each met flag on its copy as the species it unlocks (G.Copies `z`, kept for life). G.Evolution
  * reads the flags and names a missing one with needText.
  * Rules: the slice opening's R2 (a move held at any moment), R3 (both on the team at any moment; the bench counts,

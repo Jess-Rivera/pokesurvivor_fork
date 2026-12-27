@@ -449,7 +449,7 @@ Plain damage; damage with riders (burn, poison, paralysis, freeze, confusion, fl
 
 Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in the catalog, held out of player pools (`G.Moves.HELD`, js/data/moves.js) until pools follow mainline learnsets. Held back to later slices: Mud-Slap, Mirror Shot, Hone Claws (accuracy trackers), Throat Chop (silence).
 
-- Source: `tools/kanto_batch1.js` builds each move from pokeapi plus a pattern copied off a catalog move (melee swing, shot, beam, strike, falls, ring, burst, status shot, self-cast, multi-hit). `--apply` splices them into move-conversions-described.json; then `node tools/export_moves.js`.
+- Source: `tools/kanto-batch1.js` builds each move from pokeapi plus a pattern copied off a catalog move (melee swing, shot, beam, strike, falls, ring, burst, status shot, self-cast, multi-hit). `--apply` splices them into move-conversions-described.json; then `node tools/export-moves.js`.
 - Review: `tools/kanto-batch1-review.html` shows each move's facts, the proposal in words, and override slots (pattern, shape, delivery, payload, cooldown, note). Export saves `kanto-batch1-overrides.json`; put it in tools/move-data/ and rerun the generator. Plain-text overrides are applied by hand.
 - Runtime added: `sleep` is a legal ailment in the grammar; recoil `trigger: hit` pays a fraction of the damage dealt (gym leaders pay nothing yet, they have no payHp). Self heals (Recover, Synthesis, Moonlight) are one 0.1 s heal-over-time tick of 50% max HP.
 - Status cooldowns (move-overrides.js, signed off 2026-11-02): sleep shots 4 s; paralysis, poison, confusion and trap shots 3.5 s; foe drops 3 s; heals 12 s. Pure raises have none (they cast when their Gate opens).
@@ -457,7 +457,7 @@ Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in 
 
 ### Batch 1 shape rules (Jess, 2026-11-02)
 
-[Approved] tools/kanto_batch1.js derives every shape from these rules; each move's review row names the rule that fired. Later batches use them too.
+[Approved] tools/kanto-batch1.js derives every shape from these rules; each move's review row names the rule that fired. Later batches use them too.
 
 1. Melee. Tackle (arc 1.7 rad, reach 54 px) is the default swing; heavy moves (power 100+) start from arc 2, reach 60. Damage and knockback are free. Each extra (ailment, flinch, crit, drain, foe stat drop, trap) costs area: one small-chance extra keeps 80%, a strong one (50%+ chance, a drain, a trap) or two extras keep 65%. Drawbacks (recoil, own stat drops) cost nothing. The name picks the trade: punch, chop, jab, uppercut narrow the arc; fang, bite, crunch, clamp, leech, bind, wrap (and any move with no family word) shorten the reach; claw, slash, blade, cross widen the arc (x1.3) and shorten the reach more; tail, whip, kick, horn, drill, stomp lengthen the reach (x1.2) and narrow the arc a lot. The scale matches the originals: Lick 66%, Bite 64%, Bug Bite 62%, Metal Claw 81%.
 2. Shots. Each type has a look read off the originals: water pierces one and is quick (Water Gun 6 px, 350 px/s); fire wobbles (Ember 7 px, 310); ghost is slow, big and pierces one (Shadow Ball 9 px, 280); electric is very fast (Thunder Shock 7 px, 480); rock is slow and big with knockback 90 (Rock Throw 9 px, 260); psychic steers to the nearest foe (Confusion); grass 8 px 290; poison 7 px 310; steel 9 px 330. New: fighting 9 px 260 with knockback, flying 5 px 420, fairy 8 px 300 pierces one, normal 7 px 320. Power under 60: 25% smaller, 15% faster; 100 and up: 25% bigger, 15% slower. No-damage status shots use their type's look at base size.
@@ -469,6 +469,6 @@ Built on fix/playtest-kanto-moves: 110 of the "Maps to the schema" moves are in 
 
 ## Notes for the import work
 
-- Each import goes through the move data pipeline (`docs/specs/moves/move-axis-schema.md`, the source JSON under `tools/move-data/`, then `tools/export_moves.js`) and the move review rule in CLAUDE.md.
+- Each import goes through the move data pipeline (`docs/specs/moves/move-axis-schema.md`, the source JSON under `tools/move-data/`, then `tools/export-moves.js`) and the move review rule in CLAUDE.md.
 - A move also needs a gym form (`G.Gyms.formOf`: melee, nova, strike, shot or buff) before a leader can cast it. Status moves that are not self raises (Thunder Wave, Hypnosis, Confuse Ray, Reflect, Screech) have no leader form today.
 - The rulings in "Decisions needed" become MOVE-INTENT entries, so each move is owned from then on (CLAUDE.md "Move review rule").

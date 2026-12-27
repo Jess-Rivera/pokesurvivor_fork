@@ -405,5 +405,5 @@ proposed, I3 = A (mainline everywhere), I5 = A (mainline). Build order: 4a, then
     can hurt everything. The risk returns only for a team built later around Normal moves.
   - 4b x0 with I3 = A: an Elite or world boss immune to your team's types cannot be hurt.
     Escape valves: swap, Move Shop, Power Stone, or run. Watch the first feel tests.
-  - 4b: tools/export_data.js publishes the chart for the web pages; it picks up the new
+  - 4b: tools/export-data.js publishes the chart for the web pages; it picks up the new
     values on the next publish, no edit.
