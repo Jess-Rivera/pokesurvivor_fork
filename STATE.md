@@ -1,10 +1,10 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, #262 complete (Claude Code, home). Branch: chore/262-repo-restructure.
+Last updated: 2026-12-27, #262 complete (Claude Code, home). Branch: main.
 
 ## START HERE
-#262 (repo restructure) is complete, and its end-goal test passed. Jess merges the branch into `main`. Then #130 is next: Jess picks the map method, and a new branch opens from `main`.
+#262 (repo restructure) is complete, merged into `main` and closed. #130 is next: Jess picks the map method, and a new branch opens from `main`.
 
 ## Done this session
 - `docs/issue-files/` replaces the old issue folder. A plan check report is now `<plan>-check.md`.
@@ -13,8 +13,6 @@ Last updated: 2026-12-27, #262 complete (Claude Code, home). Branch: chore/262-r
 - The JS files in `tools/` have kebab names. The Move Review launcher is `tools/move-review.cmd`.
 
 ## Owed by Jess
-- A solo run from `dev.html` on an existing save (feel test of cloud steps 3 to 6).
-- The new text under "Forgot your password?" on the login screen: "A forgotten password cannot be recovered. Create a new account instead." The old text named Google.
 - An issue for the terminology of room cards.
 
 ## Watch
