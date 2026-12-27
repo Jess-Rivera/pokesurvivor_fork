@@ -5,11 +5,11 @@ Last updated: 2026-12-27, #130 talk 8 (Claude Code, home). Branch: feature/130-m
 
 ## START HERE
 Talk 8 of #130 changed the room card method. The board has an edge, the cards come back, and a Gym call locks the levels. Read `docs/issue-files/issue-130/130-board-and-gym-call.md`. It wins over `130-room-cards.md`.
-The next step is the "Open" list of that file: height and cell bonuses first, then the real cards. The test page of #263 did its job, and it gets no more work.
+The next step is the "Open" list of that file: cell bonuses first (a new chat), then the real cards. Height is done. The test page of #263 did its job, and it gets no more work.
 
 ## Done this session
 - #263 is closed. The test page is built: `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`.
-- Two rulings: decision 2026-12-27-263-card-stage-test-rulings.
+- Talk 8 rulings: decision 2026-12-27-130-board-and-gym-call. It replaces the two rulings of the #263 test.
 - Two proposals of the agent have no ruling yet: a slice with one fight room, and a pause of new work on the current game.
 
 ## Owed by Jess

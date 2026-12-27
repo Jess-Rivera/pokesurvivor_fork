@@ -359,4 +359,5 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): decision 2026-12-27-130-board-and-gym-call. Cards go anywhere and come back, and each side can call the Gym.
 - Changed: docs only. The new rules are in `130-board-and-gym-call.md`. #263 is closed.
 - Broke: nothing. No check ran, because no code changed.
-- Stopped at: height, cell bonuses and the real cards.
+- Decided (Jess): the height levels and the spill rules, in the same file.
+- Stopped at: cell bonuses, then the real cards.

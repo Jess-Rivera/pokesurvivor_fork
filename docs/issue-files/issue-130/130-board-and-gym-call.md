@@ -118,24 +118,56 @@ The player crosses a cleared room for free. Thus the call of the leader is only 
 - The rooms that the player claims and does not clear are part of the chain too.
 - A room that has the respawn keyword stays in the chain after a clear.
 
-## Height and cell bonuses (Jess)
+## Height (Jess)
 
-The board has two separate layers. A cell bonus is an independent thing on a cell, and height does not change it. Height changes the modifiers.
+The board has two separate layers: height and cell bonuses. Height does not change a cell bonus. The height of the card's own cell sets the strength and the reach of the card.
 
-| Height level | Modifiers | Adjacency cells |
+| Height | Modifiers | Reach |
 |---|---|---|
-| +2 (highest) | x1.2 | Each adjacency cell extends into a lower cell next to it |
-| +1 | x1.1 | 1 random adjacency cell extends into a lower cell next to it |
-| 0 (flat) | x1 | No change |
-| -1 | x0.8 | The footprint loses 1 random adjacency cell |
-| -2 (lowest) | x0.6 | The footprint loses all of its adjacency cells |
+| +2 (highest) | x1.2 | The footprint, and 2 spill cells |
+| +1 | x1.1 | The footprint, and 1 spill cell |
+| 0 | x1 | The footprint |
+| -1 | x0.8 | The footprint without 1 random adjacency cell |
+| -2 (lowest) | x0.6 | Sealed: only the cell of the card |
 
-Effects of the table (Idea):
+- The multiplier applies to the main effect and to each adjacency effect of the card. The height of the cell where an effect lands does not matter.
+- A -2 cell is sealed. No adjacency effect and no spill goes in or out.
+- The player MUST see each random result before the placement. Idea: the map sets each random result when the game makes the map. Thus the player cannot get a new result with the mouse.
 
-- The reach is stronger than the multiplier. A Plus on a +2 cell can go from 4 adjacency cells to 8.
-- A drain room at -2 hurts nobody outside its own cell. Thus a valley is the safe way through the ground of the leader.
-- A building has no percent to multiply. Thus a valley costs it only its adjacency effect.
-- A peak that has no lower cell next to its footprint does not extend.
+### Spill (Jess)
+
+Spill moves the adjacency effect of a card to more cells, as water does.
+
+1. Spill starts from the adjacency cells of the footprint. The spill cells are one pool for the full card.
+2. Spill goes in the direction of the nearest low point. A low point is the nearest 0 that spill can get to downhill. If spill cannot get to a 0, it goes to the lowest cell that it can get to.
+3. Each step MUST be a real drop. Spill does not go uphill or along level ground. Spill that has no lower cell is lost.
+4. If two low points are equal, the result is random.
+5. Spill MUST NOT go below 0. It MUST NOT go into a -2 cell, and it MUST NOT jump over a cell.
+
+Example: a Plus on a +2 cell. The row shows the heights, then the result (C is the card, A is an adjacency cell, s is a spill cell).
+
+```
+Heights   +1  +1  +2  C  +2  +1   0
+Result     .   .   A  C   A   s   s
+```
+
+On a perfect hill (+2, then a ring of +1, then a ring of 0), a Plus changes 6 cells: 4 adjacency cells and 2 random spill cells.
+
+Effects of the rules (Idea):
+
+- A 0 at the foot of a +2 is a good cell for the two sides.
+- A -2 is a bunker for a PokeCenter, and it is also a moat for the cells behind it.
+- A drain room in a -2 does not hurt its neighbors. Thus a -2 is the safe way through the ground of the leader.
+
+## Cell bonuses (Idea)
+
+Jess ruled only that a cell bonus is an independent thing on a cell. The agent proposed three kinds, and Jess did not rule on them:
+
+| Kind | Example | Why the leader wants the cell |
+|---|---|---|
+| For a placement there | Draw a card, or the card costs no points | The leader gets the same bonus |
+| For the clear of the room | A chest, a held item, an evolution stone | The leader cannot collect it, but it can put a bad room there |
+| For the Gym there | The terrain helps one type | The leader wants the terrain of its own type |
 
 ## Old rules that this talk replaces
 
@@ -156,9 +188,9 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 
 - [Open] The amount of the steady rise.
 - [Open] The negative point cost of the leader cards, and what the points do after the lock.
-- [Open] Height: does the multiplier use the height of the card's own cell, or of the cell where the modifier lands?
-- [Open] Height: does the player see the random adjacency cell before the placement?
+- [Open] The gym at which the board first has a +2 cell. Idea: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
 - [Open] The kinds of cell bonuses, and who gets them.
+- [Open] Does the player see each cell bonus from the start of the map? The agent proposes yes.
 - [Open] Where the height map and the bonuses come from: a layout for each gym, or a random one.
 - [Open] A board that is full before a side calls the Gym.
 - [Open] The minimum size of a deck.
