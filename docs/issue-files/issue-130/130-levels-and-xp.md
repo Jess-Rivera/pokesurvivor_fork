@@ -10,7 +10,7 @@ Each number in this file is a placeholder, except the level targets.
 ## Loops (Jess)
 
 - A run has one loop. It ends after the last boss of the region. The design covers one loop at a time.
-- The reason: levels without an end make the points and the card stage lose their meaning.
+- The reason: levels without an end make the levels of the map and the card stage lose their meaning.
 
 Idea: a loop is a difficulty that the player selects before the run. If the player wins on loop N, the next loop opens. The levels are the same on each loop, but each leader brings N Pokemon and a stronger deck.
 
@@ -35,8 +35,8 @@ Idea: a loop is a difficulty that the player selects before the run. If the play
 
 - The agent gave these levels from memory. A check against a source MUST come before the numbers go into the game.
 - The team of a leader shares one level, as the team of the player does. Jess: the target is the highest level of the leader.
-- Idea: the target applies to an average map. Points still move the leader above or below it.
-- Idea: the steady rise is different on each map, because the climb is different.
+- The timer raises the map from its base level to the target (talk 15). Patience can move the leader above or below it (`130-board-and-gym-call.md`, "Patience").
+- Thus the speed of the rise is different on each map, because the climb is different.
 
 ## The XP rate
 

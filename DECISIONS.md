@@ -356,6 +356,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #130 the Gym is more than half of the larger board side away from Start, and a card can make a room an island (Jess)](docs/decisions/2026-12-28-130-gym-distance-and-islands-from-move.md)
 - [2026-12-28, #130 Koga has a poison Class card with 1 damage attacks, Hidden rooms, and an 8 x 7 board with broken heights (Jess)](docs/decisions/2026-12-28-130-koga-card-deck-and-map.md)
 - [2026-12-28, #130 Lt. Surge has a paralysis Class card, a double lock on the Gym, Response cards and a flat 6 x 6 board (Jess)](docs/decisions/2026-12-28-130-lt-surge-card-deck-and-map.md)
+- [2026-12-28, #130 a map has a start fight, 3 card stages and 3 fight stages, the timer sets the map level, and Patience moves the leader (Jess)](docs/decisions/2026-12-28-130-map-flow-timer-level-and-patience.md)
 - [2026-12-28, #130 the map of Misty is 5 x 7 from +1 to -2, and height multiplies every number on a card (Jess)](docs/decisions/2026-12-28-130-misty-map-and-height-multiplies-numbers.md)
 - [2026-12-28, #130 card text uses increased and reduced (they add) and more and less (each multiplies) (Jess)](docs/decisions/2026-12-28-130-reduced-and-less-on-cards.md)
 - [2026-12-28, #130 the Class card Sabrina shows decks and hands and saves a Psychic Pokemon at 1 HP, and her map uses warps (Jess)](docs/decisions/2026-12-28-130-sabrina-card-and-warp-map.md)

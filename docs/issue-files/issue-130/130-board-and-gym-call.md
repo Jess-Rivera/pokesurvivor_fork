@@ -17,7 +17,7 @@ Each number in this file is a placeholder.
 
 ## The map in short
 
-The player and the leader start the map at the same level. They claim cells of a board and grow. Then one side calls the Gym, and the other side gets one more card. The levels lock when that card stage ends. The player goes to the Gym through the rooms that are not cleared, while the wild level rises.
+The map starts at its base level, and the timer raises it. The player and the leader claim cells of a board and grow. Then one side calls the Gym, and the other side gets one more card. The levels lock when that card stage ends. The player goes to the Gym through the rooms that are not cleared, while the wild level rises.
 
 ## The card stage
 
@@ -62,21 +62,35 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - The position of Start on the board MUST be random for each map.
 - The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, and the board of Erika is 7 x 6. The board of Koga is 8 x 7, the board of Sabrina is 10 x 10, and the board of Blaine is 9 x 9. The board of Giovanni is 6 x 6, small on purpose (talk 14).
 
-## Points: the rope (Jess)
+## The level of the map (Jess, talk 15)
 
-Talk 15 changed this section. Only the cards of the player move the level, and each side pays energy for its cards (`130-card-design.md`, "Energy (Jess, talk 15)").
+This section replaces "Points: the rope".
 
-- Each card MUST have a point cost. Action cards and Response cards have one too.
-- The points move the level of the monsters and of the leader. The current placeholder is 100 points for 1 level.
-- The level also rises by a constant amount at each card stage (the steady rise). The amount MUST match the number of levels that an average player gets in one card stage cycle.
-- After the lock, the points move only the wild level. The lock applies only to the player and the leader.
+| Who | Level |
+|---|---|
+| Map | It starts at the base level. The timer raises it while it burns. |
+| Wild Pokemon | The level of the map |
+| Leader | The level of the map, changed by Patience |
+| Player | Only the XP that the player earns |
 
-| Side | A strong card | The price |
-|---|---|---|
-| Player | Helps the player | The monsters and the leader get stronger |
-| Leader | Hurts the player | Energy only (talk 15) |
+- The base level of the map of Brock is 1. The base level of the map of Misty is 13.
+- The map gets to the target level of the leader (`130-levels-and-xp.md`) at the end of fight stage 3. For example, Brock is then at level 14.
+- The player balances three things: the own level, the timer, and the energy that the player spends.
 
-Why the steady rise is necessary (Idea): the player gets XP during the full map. Without the rise, a player who waits always wins.
+### Patience (Jess, talk 15)
+
+The name is tentative. Each map has a Patience score. The game compares it with all the energy that the player spent on the map.
+
+| Energy that the player spent | Level of the leader |
+|---|---|
+| Below the band near Patience | Lower than the level of the map |
+| In the band | The level of the map |
+| Above the band | Higher than the level of the map |
+
+- Patience grows with each card stage. If it did not, an early Gym call would always give a weak leader.
+- Wild Pokemon ignore Patience.
+
+First numbers for Brock (Idea): Patience is about 5, 14 and 24 in the card stages 1, 2 and 3. The band is 4 energy to each side. Outside the band, each 4 energy change the leader by 1 level.
 
 ## The Gym call (Jess)
 
@@ -86,19 +100,27 @@ Why the steady rise is necessary (Idea): the player gets XP during the full map.
 - The distance from Start to the Gym MUST be more than half of the larger side of the board (talk 15). The distance is in grid steps, with no diagonals. The table "Minimum distance of the Gym" gives the numbers.
 - On the map of Sabrina, the distance is in portal jumps (talk 15).
 - No card can move the Gym (talk 15).
-- The game puts the Gym on a legal open cell after card stage 3, or when only one legal cell remains (`130-card-design.md`, "The Gym"). A cell that is too near to Start is not legal for the Gym.
+- The game puts the Gym on a legal open cell when the timer of fight stage 3 ends. It also does so when only one legal cell remains (`130-card-design.md`, "The Gym"). A cell that is too near to Start is not legal for the Gym.
 - The Gym shows on the board at once. The other side gets one more card. Then the card stage ends and the levels lock.
 - The lock applies to the level of the leader and to the level of the player.
 - After the lock, escalation raises only the wild level.
 - After the lock, the timer continues. Each time it is empty, the wild level rises by 1 and the timer starts again (talk 12).
 - The game banks the XP that the player gets after the lock. It pays the XP when the player beats the Gym.
-- The leader starts each map at the level of the player.
 - A bad lock has no special help. It is part of the game.
 
 | Side | What it wants to lock |
 |---|---|
 | Player | The leader at a level that the player can beat |
 | Leader | A level that is high enough to beat the player, at a time when the player has few resources |
+
+The level of Brock at each time, before Patience (an estimate from equal fight stages):
+
+| The Gym comes | Level of Brock |
+|---|---|
+| In card stage 1 | About 1 |
+| In card stage 2 | About 5 |
+| In card stage 3 | About 10 |
+| After fight stage 3 | 14 |
 
 ### Minimum distance of the Gym
 
@@ -206,7 +228,7 @@ The lists are in `130-cell-bonuses.md`.
 | "Hands and piles" | A room card goes to the discard pile, not out of play for the map |
 | "Removal cards" | A removal cannot show the Gym. The effects of the removal cards on other cards stay. |
 | "The gym card" | The Gym call replaces it. Escalation does not raise the leader. |
-| "Levels" | The leader starts at the level of the player. Points and the steady rise move it until the lock. |
+| "Levels" | The timer raises the level of the map from its base level. Patience changes the level of the leader until the lock. |
 | "The board", "Pockets" | The board has an edge. A card goes next to any room that connects to Start, not only next to the cleared room. An `island` card goes on any empty cell. Pockets have no rule. |
 | "Map length and the leader's deck" | Closed doors, and the rules for door 3 and for the gym card, go away |
 | "Card stage test (#263)", Rulings | The two rulings have no use now, because no gym card exists and cards do not run out |
@@ -215,6 +237,8 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 
 ## Open
 
+- [Open] The base level of the other six maps.
+- [Open] The Patience of each leader, the size of the band, and the levels for energy outside it.
 - [Open, later] The size of the board in loop 2 and after it. Jess wants to complete the design of loop 1 first.
 - The board first has a +2 cell at gym 4, on the map of Erika (Jess, talk 12). The older idea was: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
 - [Open] More cell bonuses, and how a curseboon rolls (`130-cell-bonuses.md`).

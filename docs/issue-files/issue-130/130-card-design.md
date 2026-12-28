@@ -11,25 +11,30 @@ Each number in this file is a placeholder.
 
 ```mermaid
 flowchart LR
-  A[Card stage: the two sides take turns] --> G{Gym on the board?}
-  G -- no --> B[The timer starts to burn]
-  B --> C[Clear rooms]
-  C --> D{Timer empty?}
-  D -- no --> C
-  D -- yes --> A
+  S[Fight in the start room] --> A[Card stage 1, 2 or 3]
+  A --> G{Gym on the board?}
+  G -- no --> B[Fight stage: the timer burns and raises the map level]
+  B --> D{Was it fight stage 3?}
+  D -- no --> A
+  D -- yes --> F[The game places the Gym]
   G -- yes --> L[Levels lock]
+  F --> L
   L --> H[Go to the Gym while the wild level rises]
 ```
 
+The flow is from Jess (talk 15).
+
 ## The timer (Jess)
 
-- A map has 3 card stages at most.
+- A map has 3 card stages at most. A fight stage follows each one (talk 15).
+- The timer raises the level of the map while it burns (`130-board-and-gym-call.md`, "The level of the map").
+- Idea: the timer does not burn during the fight in the start room.
 - The timer burns the full time that the player is in the map. It also burns while the player walks between rooms.
 - When the timer is empty, the next card stage starts. After the levels lock, it raises the wild level (`130-board-and-gym-call.md`, "The Gym call"). The timer itself gives no energy and no cards. Cleared rooms change the energy (see "Energy (Jess, talk 15)").
 
 This timer replaces the older ruling "A timer MUST NOT be a pressure" in `130-room-cards.md`.
 
-Why the timer is a pressure (Idea): a slow player gets less XP and less loot before the leader plays again. Strong cards raise the level, so the rooms take longer. Distance costs time, so the layout of the rooms matters.
+Why the timer is a pressure (Idea): a slow player gets less XP and less loot before the leader plays again. The map level also rises while the timer burns. Distance costs time, so the layout of the rooms matters.
 
 Ideas for the edge cases of the timer:
 
@@ -73,11 +78,11 @@ Each side pays energy to play a card. The energy of each side at the start of a 
 - A room that has Respawn gives no extra energy when the player clears it again.
 - A room is hard when its difficulty is above a threshold. Each modifier or card that makes a room harder needs a difficulty rating.
 
-An example that has 4 normal rooms cleared before each of the stages 2 and 3, and no banked energy:
+An example that has no banked energy. The player clears the start room, and then 4 normal rooms in each fight stage:
 
 | Card stage | Player | Leader |
 |---|---|---|
-| 1 | 4 | 11 |
+| 1 | 5 | 10 |
 | 2 | 9 | 8 |
 | 3 | 10 | 9 |
 
@@ -98,25 +103,23 @@ First energy costs (Idea):
 
 The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so on (Idea):
 
-| Cards on one turn | Cards of 10 points | Cards of 30 points |
+| Cards on one turn | Cards of 10 points (old cost) | Cards of 30 points (old cost) |
 |---|---|---|
 | 1 | 10 | 30 |
 | 2 | 30 | 90 |
 | 3 | 60 | 180 |
 
-### Points (Jess)
+### Cost of a card (Jess, talk 15)
 
-- A card has two costs: energy and points. The energy limits what a side can play now. The points of the player cards raise the level.
-- The cards of the leader do not move the level (talk 15). The reason: a stronger deck made its own leader weaker.
-- Each leader card still has points, for the player who gets a copy of it (Idea).
-- A canceled card of the player still pays its points.
-- A common card has the lowest points. The low points are the reason to play it.
+- Energy is the only cost of a card. Points went away.
+- The energy that the player spends also moves the level of the leader (`130-board-and-gym-call.md`, "Patience").
+- The energy that the leader spends does not move a level.
 
 ### The Gym (Jess)
 
 - Each side can call the Gym in each card stage.
 - The game puts the Gym on a legal open cell if one of these conditions is true:
-  1. Card stage 3 ends, and no side called the Gym.
+  1. The timer of fight stage 3 ends, and no side called the Gym (talk 15).
   2. Only one legal cell remains. A cell that is too near to Start is not legal for the Gym (`130-board-and-gym-call.md`, "The Gym call").
 - The player can call the Gym in card stage 1. The price is a weak team on the next map, so the call needs no extra rule.
 - The Gym ends as soon as a side has no Pokemon that can fight (talk 12). For example, an attack makes the last Pokemon of the leader faint. The player wins, because the thorns of that Pokemon come after the attack.
@@ -216,15 +219,15 @@ Ideas for the modifiers:
 - Bonuses to the same stat add together. They do not multiply.
 - "Neutral" means that the effect does not help one side more than the other side.
 
-First points for each rarity (Idea). The total is the center plus 4 adjacency cells, at the middle of each range:
+The total of the modifiers for each rarity (Idea). The total is the center plus 4 adjacency cells, at the middle of each range:
 
-| Rarity | Total of the modifiers | Points |
-|---|---|---|
-| Common | 0.5% | 5 |
-| Uncommon | 1.5% | 10 |
-| Rare | 8.5% | 30 |
-| Legendary | 13.5% | 50 |
-| Unique | 18.5% | 75 |
+| Rarity | Total of the modifiers |
+|---|---|
+| Common | 0.5% |
+| Uncommon | 1.5% |
+| Rare | 8.5% |
+| Legendary | 13.5% |
+| Unique | 18.5% |
 
 ### Pools of the room cards (Jess)
 
@@ -311,7 +314,6 @@ First cards (Idea):
 
 - After a side plays a Class card, each other Class card in its deck is dead. A dead card stays in the deck and a side can draw it, but it has no effect and no value.
 - A Class card MUST NOT be canceled.
-- A Class card costs the points of 1 level or more.
 - Each leader has a signature Class card. It is in the deck of the leader as each other card is, so the leader draws it at a random time.
 - The signature card MAY be an ultra rare drop when the player beats the leader. Thus it must work for the two sides.
 
@@ -349,16 +351,13 @@ First cards (Idea):
 - [Open] Three card stages, or all cards at the start of the map (Jess asked in talk 13). The agent proposed to keep three and to test the pace in a prototype that has fights. Jess did not rule on it.
 - [Open] The burn time of the timer.
 - [Open] The energy cost of each card, the difficulty ratings and the threshold of a hard room.
-- [Open] How the points of the player cards change the level of the map.
-- [Open] The cost of an extra play and of a second response in a chain: energy, points or the two. The old rules used points only.
+- [Open] The energy cost of an extra play and of a second response in a chain. The old rules used points.
 - [Open] The energy of a canceled card: the side loses it or keeps it.
 - [Open] The shape of the footprint on each card. Turn a room has no effect on a shape that is the same on each side, for example a Plus.
 - [Open] The change in level for one card stage. In a paper test against Brock, two full hands changed the level by less than 0.2.
 - [Open] The steps of the cost multiplier for extra plays.
-- [Open] The points of a Class card that the player plays. A Class card of the leader does not move the level (talk 15).
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
-- [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
-- [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
+- [Open] The energy cost of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - Each of the 8 leaders has a first deck, in its `130-<leader>-deck.md` file. The starting collection of the player is in `130-player-deck.md`.
 - [Open] The leader cards that get the signature tag. Only a tagged card can drop as a permanent card (talk 15).
 - [Open] The rarity of the Lost and Rescue room cards.

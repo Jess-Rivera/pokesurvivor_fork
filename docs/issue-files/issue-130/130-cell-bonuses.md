@@ -56,4 +56,5 @@ A row does not make a pair.
 ## Open
 
 - [Open] More entries. Jess wants many more in each list.
+- [Open] A replacement for the four entries that use points: the card at half cost, the two heals and the large chest. Points went away in talk 15.
 - [Open] Do the boon and the curse roll separately, or in tiers of equal strength? Separate rolls give 49 pairs from these lists, but some pairs are not balanced. An example is a small heal with a free extra card for the leader.
