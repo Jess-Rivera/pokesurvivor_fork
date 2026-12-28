@@ -9,9 +9,9 @@ Jess normally runs `node tools/catchup.js` before the session and tells the assi
 then reads catchup-latest.md and does not read this file for the briefing. The briefing prints the "Next" list below
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
-## Next (Jess 2026-12-01, updated 2026-12-27)
+## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 the Class card of Brock is next (`130-brock-deck.md`), then the other leader decks, on feature/130-maps (`130-card-design.md`). The points of each rarity, more cell bonuses and the height weights follow. Room cards are the map method of
+0. #130 Sabrina is next (who she is, Class card, map, deck), then Blaine and Giovanni, on feature/130-maps (`130-card-design.md`). Then the base deck of Brock (`130-brock-deck.md`) and a pool for the centers of leader rooms. The points of each rarity, and more cell bonuses follow. Room cards are the map method of
    #130, and they need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second

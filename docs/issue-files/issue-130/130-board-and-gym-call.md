@@ -57,7 +57,7 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
 - The position of Start on the board MUST be random for each map.
-- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, and the board of Erika is 7 x 6.
+- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, the board of Erika is 7 x 6, and the board of Koga is 8 x 7.
 
 ## Points: the rope (Jess)
 
@@ -83,6 +83,7 @@ Why the steady rise is necessary (Idea): the two sides mostly cancel each other 
 - The Gym shows on the board at once. The other side gets one more card. Then the card stage ends and the levels lock.
 - The lock applies to the level of the leader and to the level of the player.
 - After the lock, escalation raises only the wild level.
+- After the lock, the timer continues. Each time it is empty, the wild level rises by 1 and the timer starts again (talk 12).
 - The game banks the XP that the player gets after the lock. It pays the XP when the player beats the Gym.
 - The leader starts each map at the level of the player.
 - A bad lock has no special help. It is part of the game.
@@ -118,6 +119,22 @@ The board has two separate layers: height and cell bonuses. Height does not chan
 - The multiplier applies to every number on the card (Jess, talk 12). For example, the 10% of Undertow is 11% at +1 and 8% at -1. If an effect has no number, the height changes only its reach.
 - A -2 cell is sealed. No adjacency effect and no spill goes in or out.
 - The player MUST see each random result before the placement. Idea: the map sets each random result when the game makes the map. Thus the player cannot get a new result with the mouse.
+
+### Movement between heights (Jess, talk 12)
+
+A cell is not a square room. Each room has its own shape, and a corridor goes across the border between two cells. The player walks through the corridor.
+
+| Height difference | Corridor | Timer uphill | Timer downhill |
+|---|---|---|---|
+| 0 | Flat | 1x | 1x |
+| 1 | A slope that has no ledges | 1x | 1x |
+| 2 | A slope that has a few lines of ledges | 1.5x | 1x |
+| 3 or 4 | A slope that has many lines of ledges | 3x | 1x |
+
+- The player can cross a ledge in the downhill direction only, with a jump.
+- Each line of ledges has a gap. The gaps alternate between the two sides of the corridor. Thus the walk down is straight, and the walk up is a zigzag.
+- No height difference stops the player. Thus the player cannot get stuck because of the height.
+- The zigzag already makes the walk up about two times as long (an estimate from the drawing of Jess). The multiplier applies on top of that. The length of a corridor needs a playtest.
 
 ### Spill (Jess)
 

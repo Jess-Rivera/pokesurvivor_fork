@@ -383,3 +383,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): decision 2026-12-27-130-card-pools-by-rarity.
 - Decided (Jess): decisions 2026-12-27-130-a-run-has-one-loop and 2026-12-27-130-brock-deck-and-map.
 - Stopped: at the new Class card of Brock (Rocky Road or Sturdy).
+
+## 2026-12-28 (Claude Code, home): #130 talk 12, five leaders
+- Changed: new files for the decks and maps of Misty, Lt. Surge, Erika and Koga. `130-brock-deck.md` has the Class card of Brock. `130-card-design.md` has the base deck and the rules for card text. `130-board-and-gym-call.md` has the movement between heights.
+- Decided (Jess): the nine decision files that start with 2026-12-28-130.
+- Broke: nothing. No code changed.
+- Stopped: before Sabrina. Blaine and Giovanni follow.

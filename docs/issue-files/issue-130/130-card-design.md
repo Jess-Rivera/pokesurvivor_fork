@@ -25,7 +25,7 @@ flowchart LR
 
 - A map has 3 card stages at most.
 - The timer burns the full time that the player is in the map. It also burns while the player walks between rooms.
-- When the timer is empty, the next card stage starts. The timer has no other function. It gives no energy and no cards.
+- When the timer is empty, the next card stage starts. After the levels lock, it raises the wild level (`130-board-and-gym-call.md`, "The Gym call"). It gives no energy and no cards.
 
 This timer replaces the older ruling "A timer MUST NOT be a pressure" in `130-room-cards.md`.
 
@@ -130,6 +130,7 @@ The first half of a leader deck is the same base for each leader. The second hal
 
 - The text of a card MUST be as literal and as specific as possible. A card does only the things that its text says.
 - The text MUST NOT imply a rule, and a reader MUST NOT have to infer one. The text of the card or the definition of a keyword gives each rule.
+- Card text is short: one rule for each line, and no sentence that has many clauses.
 - Card text uses four words for percents, as Path of Exile does. "Increased" and "reduced" percents add into one sum. Each "more" and each "less" percent multiplies the result on its own. The order is in `130-room-cards.md`, "ECS direction".
 - "Your Pokemon" means only the Pokemon that you own. No side owns the wild Pokemon.
 
@@ -295,7 +296,7 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock`, `Misty`, `Lt. Surge` and `Erika` are rulings from Jess. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika` and `Koga` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
@@ -303,7 +304,7 @@ First cards (Idea):
 | Misty | Faster moves for your Pokemon and for the wild Pokemon, more damage to your Pokemon, and a slow for each Pokemon that is not Water. (The full text is in `130-misty-deck.md`.) |
 | Lt. Surge | A 25% chance to paralyze for each Electric attack, more damage for your Electric Pokemon, and slower Pokemon. (The full text is in `130-lt-surge-deck.md`.) |
 | Erika | A chance of sleep for each Grass attack, less damage for each side, and a heal for each attack that the card makes weaker. (The full text is in `130-erika-deck.md`.) |
-| Koga | Your rooms are face down for the other side until someone goes in. You cannot play cancels. |
+| Koga | Poison attacks always poison, all attacks deal 1 damage, Self-Destruct, and Teleport in place of the dodge. (The full text is in `130-koga-deck.md`.) |
 | Sabrina | At the start of each card stage, the two sides swap hands |
 | Blaine | Your destroy cards cost half. After each stage, one of your own rooms burns down at random. |
 | Giovanni | You may bury a card from your hand to cancel a play that is not a Class card. All your Response cards are dead. |
@@ -316,5 +317,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, and the deck of Erika is in `130-erika-deck.md`.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

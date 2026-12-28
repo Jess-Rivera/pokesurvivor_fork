@@ -12,7 +12,8 @@ Each number in this file is a placeholder.
 - Lt. Surge is a careful soldier. His map punishes a player who acts before the player thinks.
 - The board is 6 x 6. It has almost the same number of cells as the board of Misty, but the two locks can be in opposite corners.
 - The ground is flat. Most cells are 0. The map has short lines of -2 cells (trenches) and a few +1 cells (posts).
-- The height drops at once at the edge of a trench. The map has no slopes.
+- The height drops at once along the side of a trench. Each end of a trench has a -1 cell.
+- The player can jump into a trench along its side. A climb over the side burns the timer at 1.5x, and a walk out at an end burns it at 1x (`130-board-and-gym-call.md`, "Movement between heights").
 - A trench is sealed. Thus the adjacency effects of Minefield and Electric Terrain do not go into it.
 
 | Owner of the room | Electric | Locals |
