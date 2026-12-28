@@ -12,7 +12,7 @@ canonical: "docs/issue-files/issue-130/130-sabrina-deck.md"
 - The save has no effect if no Pokemon on the bench can replace it. Thus it has no effect for Sabrina on loop 1. Jess intends this result.
 - A heal above 10 HP makes the save ready again.
 - Her map uses warps. A side cannot place a room next to another room.
-- Not ruled: the final text of the bury line and of the locked Pokemon. They are drafts in the canonical file.
+- The bury line, the locked Pokemon and the board have their rulings in 2026-12-28-130-sabrina-deck-and-portal-board.
 - Supersedes the idea for the signature of Sabrina in `130-card-design.md` (the two sides swap hands).
 
 Canonical: docs/issue-files/issue-130/130-sabrina-deck.md.

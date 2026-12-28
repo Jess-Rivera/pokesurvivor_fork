@@ -42,7 +42,7 @@ Ideas for the edge cases of the timer:
 
 ## The card stage (Jess)
 
-- Each side has a hand of 5 cards. A side draws one time for each card stage. It gets no more cards, unless a card says so.
+- Each side has a hand of 5 cards. A side draws one time for each card stage, up to 5 cards. A card that stays in the hand counts (talk 13). It gets no more cards, unless a card says so.
 - The player has the first turn. Then the turns alternate.
 
 A side does one of these things on its turn:
@@ -114,7 +114,7 @@ Ideas for the Gym:
 
 ### The base of a leader deck (Jess, talk 12)
 
-The first half of a leader deck is the same base for each leader. The second half is custom for the leader.
+The first half of a leader deck is the same base for each leader, except Sabrina (talk 13). The second half is custom for the leader.
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
@@ -139,7 +139,7 @@ The first half of a leader deck is the same base for each leader. The second hal
 - The model is the priority system of Magic: The Gathering. A side MAY respond to a response.
 - From the second response in a chain, each response costs more than the one before it.
 - A Response card needs the `self-respond` tag to respond to a play of its own side.
-- Response cards have three kinds only: cancel, redirect and protect.
+- Response cards that roll their effect from a pool have three kinds: cancel, redirect and protect. A designed card can have a different effect (talk 13).
 
 Idea: the plays of a chain resolve from the last one to the first one, after the two sides pass.
 
@@ -296,7 +296,7 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika` and `Koga` are rulings from Jess. Two lines of `Sabrina` are drafts. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika`, `Koga` and `Sabrina` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
@@ -317,5 +317,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The card and the map rules of Sabrina are in `130-sabrina-deck.md`, and her deck is not designed.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

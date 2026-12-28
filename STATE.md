@@ -4,14 +4,13 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-28, #130 talk 13 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 13 of #130 started Sabrina and stopped for a break. Read `130-sabrina-deck.md` first, then `130-card-design.md` (both in `docs/issue-files/issue-130/`).
-Continue with the "Open" list of `130-sabrina-deck.md`: the locked Pokemon, the diagonal cells and the target of a warp. Then design the size and the heights of the board, the deck and the Unique TM card. Blaine and Giovanni follow.
-Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
-Her map has almost no level gain (43 to 43), and her Class card does not change the fight on loop 1. Thus the map and the deck MUST make her a threat.
+Talk 13 of #130 completed the first pass of Sabrina. Six leaders have a file in `docs/issue-files/issue-130/`: `130-<leader>-deck.md`. Read `130-card-design.md` and `130-sabrina-deck.md` first.
+The next step is Blaine, and Giovanni follows. The order for each leader: who the leader is in the source games, the Class card, the map, the deck, the Unique TM card. Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
+The current idea for the card of Blaine: destroy cards cost half, and one of his own rooms burns after each stage.
 
 ## Done this session
-- The Class card of Sabrina has face-up decks and hands, and a save at 1 HP. The bury line and the locked Pokemon are drafts.
-- Her map uses warps, and a side cannot place a room next to another room.
+- Sabrina has a 10 x 10 board of linked portals, Puzzle rooms, and a deck that attacks the hand. Two cards offer the player a skip of her map.
+- A side draws up to 5 cards. A designed Response card can have an effect that is not in the pool.
 
 ## Owed by Jess
 - An issue for the terminology of room cards.

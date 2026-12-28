@@ -52,13 +52,13 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - An island is a room that does not connect to Start. A side MUST NOT put a card next to an island, unless the cell is also next to a room that connects to Start.
 - When the map grows to an island, the island becomes a normal room.
 - A claim means only that the card of the side is on the cell.
-- Exception (Jess, talk 13): on the map of Sabrina, a side cannot place a room next to another room. Warps connect the rooms (`130-sabrina-deck.md`).
+- Exception (Jess, talk 13): on the map of Sabrina, rooms cannot touch, and portals link the cells. A room goes on a cell that is linked to a room (`130-sabrina-deck.md`).
 - The player MUST NOT cross an empty cell.
 - A room card changes the empty cell to its room type. Then the card goes to the discard pile of its owner.
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
 - The position of Start on the board MUST be random for each map.
-- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, the board of Erika is 7 x 6, and the board of Koga is 8 x 7.
+- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, and the board of Erika is 7 x 6. The board of Koga is 8 x 7, and the board of Sabrina is 10 x 10.
 
 ## Points: the rope (Jess)
 
