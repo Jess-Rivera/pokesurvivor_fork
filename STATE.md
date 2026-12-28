@@ -1,17 +1,16 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, #130 talk 10 (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-27, #130 talk 11 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 10 of #130 started the card design again from zero. Read `docs/issue-files/issue-130/130-card-design.md` first. It wins over `130-board-and-gym-call.md` and `130-room-cards.md` about cards and the card stage.
-The next step is its "Open" list. The first items are the time when the timer burns, the threshold of the gauge, and the size of the hand. Then the uncommon and rare cards follow. The height weights of each leader come later.
+Talk 11 of #130 completed the rules of the card stage. Read `docs/issue-files/issue-130/130-card-design.md` first. It wins over `130-board-and-gym-call.md` and `130-room-cards.md` about cards and the card stage.
+The next step is the meaning of each rarity, then the uncommon and rare cards. Room cards are the proposed first type. More cell bonuses and the height weights of each leader come later.
 
 ## Done this session
-- Points: leader cards cost negative points. The steady rise matches the levels that a player gets in one card stage cycle. The design covers loop 1 first.
-- Cell bonuses: first lists in `130-cell-bonuses.md`. Jess wants more entries.
-- Cards: four types, Class cards, and a timer that feeds the gauge of the card stage.
-- CLAUDE.md: Jess decides when the agent writes. In a talk, the agent records everything in one pass at the end.
+- The gauge is gone. The two sides take turns with a hand of 5, and a pass or a Gym call gives the other side one more card.
+- A map has 3 card stages at most. The timer only starts the next card stage.
+- Points are the only cost. Each extra play on a turn costs more than the one before it. The increase resets each turn.
 - Two proposals of the agent have no ruling yet: a slice with one fight room, and a pause of new work on the current game.
 
 ## Owed by Jess

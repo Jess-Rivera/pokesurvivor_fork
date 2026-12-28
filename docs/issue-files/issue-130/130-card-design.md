@@ -1,6 +1,6 @@
-# 130: Card design, first pass (talk 10)
+# 130: Card design (talks 10 and 11)
 
-Design talk between Jess and the AI agent on 2026-12-27 (Claude Code). Jess started the card design again from zero. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
+Design talk between Jess and the AI agent on 2026-12-27 (Claude Code). Talk 10 started the card design again from zero. Talk 11 replaced the gauge with turns and passes. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -11,35 +11,93 @@ Each number in this file is a placeholder.
 
 ```mermaid
 flowchart LR
-  A[Card stage: the two sides build a section of the map] --> B[The timer starts to burn]
+  A[Card stage: the two sides take turns] --> G{Gym on the board?}
+  G -- no --> B[The timer starts to burn]
   B --> C[Clear rooms]
   C --> D{Timer empty?}
   D -- no --> C
-  D -- yes --> E[The cleared rooms and their difficulty set the gauge]
-  E --> A
+  D -- yes --> A
+  G -- yes --> L[Levels lock]
+  L --> H[Go to the Gym while the wild level rises]
 ```
 
-## The timer and the gauge
+## The timer (Jess)
 
-Jess:
-
-- The game shows a timer that burns during the action part. Thus the action part has pressure too.
-- The number of rooms that the player cleared, modified by their difficulty, sets the gauge of the player for the next card stage.
-- A card stage does not come after each room. One card stage for each map is not correct either.
-- The card stage works as a rope, as the memory gauge of the Digimon card game does. The two sides continue to place rooms and play counters until one side gets to the threshold.
-- A hand of 3 cards and a baseline of one room do not give the skill expression that Jess wants.
+- A map has 3 card stages at most.
+- The timer burns the full time that the player is in the map. It also burns while the player walks between rooms.
+- When the timer is empty, the next card stage starts. The timer has no other function. It gives no energy and no cards.
 
 This timer replaces the older ruling "A timer MUST NOT be a pressure" in `130-room-cards.md`.
 
-Ideas from the pressure test of the timer:
+Why the timer is a pressure (Idea): a slow player gets less XP and less loot before the leader plays again. Strong cards raise the level, so the rooms take longer. Distance costs time, so the layout of the rooms matters.
+
+Ideas for the edge cases of the timer:
 
 | Problem | Proposed rule |
 |---|---|
 | The timer ends during a fight | The fight ends first, then the card stage starts |
 | The player cleared each room before the timer ends | The player can start the card stage early |
-| Shops, level-up picks and the map view | The timer stops |
+| Shops, level-up picks and menus | The timer stops |
 | Slow teams, for example poison or tank teams | The burn time is long enough for a slow team |
-| A weak player clears less, then has less gauge | A limit on the disadvantage. This problem needs a playtest. |
+
+## The card stage (Jess)
+
+- Each side has a hand of 5 cards. A side draws one time for each card stage. It gets no more cards, unless a card says so.
+- The player has the first turn. Then the turns alternate.
+
+A side does one of these things on its turn:
+
+| Choice | Result |
+|---|---|
+| Play a card | The turn goes to the other side. An `extra-play` card can add to the turn. |
+| Pass | The other side gets one more card. Then the card stage ends. |
+| Call the Gym | The caller puts the Gym on a cell. The other side gets one more card. Then the card stage ends and the levels lock. |
+
+- If a side has no cards, the result is the same as for a pass.
+- A pass takes the place of the turn. On one turn, a side cannot play a card and then pass.
+- A side that passed MAY respond to the last card of the other side.
+
+### Extra plays (Jess)
+
+- A turn has one card. A card that has the `extra-play` tag lets the side play more than one card on the turn.
+- Each extra card on the turn has a higher cost multiplier than the one before it. The multiplier resets at the start of each turn.
+- Each room card has the tag. Some other cards MAY have it.
+
+The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so on (Idea):
+
+| Rooms on one turn | Rooms of 5 points | Rooms of 20 points |
+|---|---|---|
+| 1 | 5 | 20 |
+| 2 | 15 | 60 |
+| 3 | 30 | 120 |
+| 5 | 75 | 300 (3 levels) |
+
+### Points (Jess)
+
+- Points are the only cost of a card. Player cards raise the level, and leader cards lower it (`130-board-and-gym-call.md`, "Points: the rope").
+- A canceled card still pays its points. The rule applies to the two sides.
+- A common card has the lowest points. The low points are the reason to play it.
+
+### The Gym (Jess)
+
+- Each side can call the Gym in each card stage.
+- The game puts the Gym on a legal open cell if one of these conditions is true:
+  1. Card stage 3 ends, and no side called the Gym.
+  2. Only one legal cell remains.
+- The player can call the Gym in card stage 1. The price is a weak team on the next map, so the call needs no extra rule.
+
+Ideas for the Gym:
+
+- When the game puts the Gym on the board, the levels lock at once, and no side gets a last card.
+- The leader does not pay the price of an early call, because it has no next map. No rule stops the call, because an early call gives a weak path to the Gym. A playtest MUST show how frequently a leader makes the Gym call in card stage 1, and if that call feels cheap.
+
+### Formats that Jess dropped (talk 11)
+
+| Format | Why it is not in use |
+|---|---|
+| A shared gauge, as in the Digimon card game | The last play of the leader is almost free, because no side can use the overspend |
+| Energy for each side, with more energy for each cleared room | A side can pass early and waste the energy of the other side. Points already give each card a cost. |
+| The timer sets the number of cards in the hand | Jess said no |
 
 ## Card types (Jess)
 
@@ -51,8 +109,7 @@ Ideas from the pressure test of the timer:
 | Class | It gives a strong curseboon that changes the game until the player beats the leader |
 
 - Each card goes to the discard pile, unless something says a different thing.
-- At the end of the card stage, each side discards its hand and draws a new hand, unless a card says a different thing.
-- A side MAY play its full hand in one turn.
+- At the end of the card stage, each side discards its hand, unless a card says a different thing.
 - A deck has about 60 cards.
 
 ### Responses and priority (Jess)
@@ -134,13 +191,10 @@ More examples (Idea):
 
 ## Open
 
-- [Open] When does the timer burn: always (but not in menus and shops), or only during a fight?
-- [Open] How does the game measure the difficulty of a room?
-- [Open] What does the threshold do: end the card stage, or only pass the turn?
-- [Open] Do the points that move the level and the gauge become one number?
-- [Open] The size of the hand. Jess compared 3 and 5, then said that 3 does not give enough skill expression.
-- [Open] Does a second card on a turn still need the `extra-play` tag? The gauge may replace the tag and the baseline of one room.
+- [Open] The burn time of the timer.
+- [Open] The steps of the cost multiplier for extra plays.
 - [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
 - [Open] Is the blank room the only common card, or do common Action and Response cards exist?
-- [Open] The uncommon and rare cards of each type, with their costs.
+- [Open] The uncommon and rare cards of each type, with their costs. Rooms are the proposed first type.
+- [Open] The meaning of each rarity. Idea: a common is blank, and an uncommon has one clear effect. A rare has a strong center and a footprint to build around. An ultra rare changes how the player plays the map.
 - [Open] The number of cards in a deck: a set size or a minimum.
