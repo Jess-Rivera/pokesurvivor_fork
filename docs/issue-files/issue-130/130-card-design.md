@@ -130,6 +130,7 @@ The first half of a leader deck is the same base for each leader. The second hal
 
 - The text of a card MUST be as literal and as specific as possible. A card does only the things that its text says.
 - The text MUST NOT imply a rule, and a reader MUST NOT have to infer one. The text of the card or the definition of a keyword gives each rule.
+- Card text uses four words for percents, as Path of Exile does. "Increased" and "reduced" percents add into one sum. Each "more" and each "less" percent multiplies the result on its own. The order is in `130-room-cards.md`, "ECS direction".
 - "Your Pokemon" means only the Pokemon that you own. No side owns the wild Pokemon.
 
 ### Responses and priority (Jess)
@@ -216,6 +217,8 @@ Field effects from the mainline games (Idea):
 | Sabrina | Trick Room |
 | Blaine | Sun |
 
+A pattern for each field effect (Idea): keep the mainline effect, then add one effect that the player can see. Electric Terrain in `130-lt-surge-deck.md` is the first example.
+
 More legendary rooms (Idea):
 
 - The wild Pokemon are the same species as the team of the player.
@@ -292,13 +295,13 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock` and `Misty` are rulings from Jess. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty` and `Lt. Surge` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
 | Brock | Your Pokemon have *thorns: 1.0x*. Attacks by your Pokemon cannot reduce a Pokemon's HP below 1. (The full text is in `130-brock-deck.md`.) |
 | Misty | Faster moves for your Pokemon and for the wild Pokemon, more damage to your Pokemon, and a slow for each Pokemon that is not Water. (The full text is in `130-misty-deck.md`.) |
-| Lt. Surge | The other side cannot respond to your first Response each stage. If you play no Response, you discard a random card before your next turn. |
+| Lt. Surge | A 25% chance to paralyze for each Electric attack, more damage for your Electric Pokemon, and slower Pokemon. (The full text is in `130-lt-surge-deck.md`.) |
 | Erika | Your rooms start at 0.5x. They grow by 0.25x for each stage in which nobody clears them. |
 | Koga | Your rooms are face down for the other side until someone goes in. You cannot play cancels. |
 | Sabrina | At the start of each card stage, the two sides swap hands |
@@ -313,5 +316,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty starts in `130-misty-deck.md`.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, and the deck of Lt. Surge is in `130-lt-surge-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

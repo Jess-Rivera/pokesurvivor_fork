@@ -13,7 +13,18 @@ Each number in this file is a placeholder.
 - The heights go from +1 to -2. The map has no +2 cell.
 - The theme is a beach: +1 is dry sand, 0 is wet sand, -1 is the shoreline, and -2 is the water.
 - The map has a wide band of 0 cells, because spill stops at 0. It has only a few -2 cells.
-- The rooms of Misty have 70% Water Pokemon and 30% locals.
+
+| Owner of the room | Water | Locals |
+|---|---|---|
+| Misty | 70% | 30% |
+| Player (Idea) | 50% | 50% |
+
+Pokemon for the two groups (Idea):
+
+| Group | Common | Less common |
+|---|---|---|
+| Water | Staryu, Psyduck, Goldeen, Poliwag, Krabby, Horsea | Starmie, Tentacool, Shellder, Slowpoke, Seel, Magikarp, Lapras |
+| Locals | Pidgey, Rattata, Caterpie, Weedle, Oddish, Bellsprout | Abra, Venonat, Spearow, Meowth |
 
 An example from Jess that shows 5 of the 7 rows:
 
@@ -29,15 +40,14 @@ Ideas for the map:
 
 - The noise is one strong tilt and a small wobble. Cells that touch along the slope differ by 1 at most.
 - The low side can be on each of the two long sides.
-- The rooms of the player have 50% Water Pokemon and 50% locals, as on the map of Brock.
 
 ## The Class card: `Misty` (Jess)
 
 The text of the card:
 
 > **Misty** (Class, Unique)
-> The move cooldowns of your Pokemon are reduced by 25%.
-> The move cooldowns of wild Pokemon on this map are reduced by 10%.
+> The moves of your Pokemon have 25% less cooldown.
+> The moves of wild Pokemon on this map have 10% less cooldown.
 > Your Pokemon take 20% more damage from attacks.
 > The movement speed of all Pokemon that do not have the Water type is reduced by 15%.
 
@@ -91,7 +101,6 @@ The effects are from Jess, except the effect of Water Pulse. The agent proposed 
 
 ## Open
 
-- [Open] The species of the Water Pokemon and of the locals.
 - [Open] The center pool for a leader. The rare pool has chests and buildings, but the center of a leader has only bad effects.
 - [Open] The value of N for the Silver and the PokeCoin.
 - [Open] The small good effect of Confuse Ray and of Rain. For Confuse Ray, the confused wild Pokemon may be sufficient (Idea).

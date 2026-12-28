@@ -57,7 +57,7 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
 - The position of Start on the board MUST be random for each map.
-- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7.
+- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, and the board of Lt. Surge is 6 x 6.
 
 ## Points: the rope (Jess)
 

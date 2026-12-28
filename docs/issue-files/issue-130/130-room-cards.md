@@ -479,8 +479,8 @@ ECS rules from Jess:
 - A projectile MUST keep the attacker stats from the cast. The current `G.Stats.attackFactor` already works this way. Thus a shot that crosses a door keeps the modifiers of the room where the cast happened.
 - Modifiers MUST combine in the order of Path of Exile:
   1. Flat values add.
-  2. All "increased" percents add into one sum.
-  3. Each "more" percent multiplies the result on its own.
+  2. All "increased" and "reduced" percents add into one sum.
+  3. Each "more" and each "less" percent multiplies the result on its own.
 - Stage multipliers MUST become timed modifiers. The move to a manual attack and aim system comes before the ECS rewrite or with it (#175).
 - A system MUST compute derived stats (for example Atk) at each read. A system MUST NOT keep them in a component. The current getters (for example `get atk()`) work this way.
 - Development MUST use a Vite dev server. Jess uses Vite in other projects.
