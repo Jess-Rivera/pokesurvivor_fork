@@ -145,6 +145,7 @@ Idea: the bad effects of a leader center make the room harder, not poorer. Thus 
 | Legendary | Always | Yes | 3 to 4% | 2 to 3% | A roll from a pool that also has special modifiers |
 | Unique | Always | Yes | 4 to 5% | 3 to 4% | A custom design, no roll |
 
+- The table is for room cards.
 - A deck MUST NOT have more than one copy of a Unique card.
 - A footprint is a shape that fits in the 3x3 grid of the card. Its size does not grow with the rarity.
 - A modifier applies only in its room. Jess dropped the idea that a clear copies the modifiers of the room to the run.
@@ -165,6 +166,39 @@ First points for each rarity (Idea). The total is the center plus 4 adjacency ce
 | Legendary | 13.5% | 50 |
 | Unique | 18.5% | 75 |
 
+### Pools of the room cards (Jess)
+
+| Rarity | Function | Pool |
+|---|---|---|
+| Common | Helps on this map | Blank, Silver, berries |
+| Uncommon | Adds variety | XP, PokeCoin, item drops, a small chest, buildings (Move Trainer, PokeCenter, PokeBox) |
+| Rare | The room does something | A large chest, an Elite, small patches that boost a type (for example a lava puddle), buildings that have a modifier. The payouts of the center and the adjacency stay. |
+| Legendary | The rules of the room change | Field effects, evolution changes, card drops |
+| Unique | One custom rule | No pool |
+
+- The percentages apply to payouts, for example XP, Silver, PokeCoin and item drops. They MUST NOT apply to move speed or dodge.
+- A room MAY change the combat, but the change MUST be large and easy to see. A field effect is the main example.
+- Evolution changes: each wild Pokemon in the room evolves one stage if it can, or the inverse. The effect does not apply to the team of the player.
+
+Field effects from the mainline games (Idea):
+
+| Leader | Field effect |
+|---|---|
+| Brock | Sandstorm |
+| Misty | Rain |
+| Lt. Surge | Electric Terrain |
+| Erika | Grassy Terrain |
+| Koga | Toxic Spikes |
+| Sabrina | Trick Room |
+| Blaine | Sun |
+
+More legendary rooms (Idea):
+
+- The wild Pokemon are the same species as the team of the player.
+- All waves come at the same time, and the payout doubles.
+- The room has one species only, and the chance of a shiny is much higher.
+- No Pokemon can faint in the room. The player can only catch the wild Pokemon.
+
 ## Action cards (Jess)
 
 | Kind | Examples |
@@ -184,7 +218,34 @@ More examples (Idea):
 - Team: revive a fainted Pokemon at low HP.
 - Rules: the leader cannot respond to your next card. The cost of responses does not rise in this stage.
 
+### Rarities of the Action cards
+
+First pass from the agent. Jess moved one card to rare and did not change the other cards.
+
+| Rarity | Cards |
+|---|---|
+| Common | Scry 1, a small heal |
+| Uncommon | Move a room one cell, turn a room, discard 1 to draw 2 |
+| Rare | Return a room to the hand. Your next room is 1.5x. Revive a fainted Pokemon. Look at the hand of the leader and discard one card (Jess). |
+| Legendary | Destroy a room, play two copies of your next room |
+| Unique | A custom design |
+
+### Rarities of the Response cards
+
+Jess: a Response card is rare, legendary or unique. No common or uncommon Response card exists.
+
+First cards (Idea):
+
+| Rarity | Cancel | Redirect | Protect |
+|---|---|---|---|
+| Rare | Cancel an Action card, or cancel a room card (two different cards) | Turn the room that the other side played, or move it one cell | In this stage, no card can move, destroy or return one of your rooms |
+| Legendary | Cancel any card except a Class card | Select a new target for the Action card of the other side | In this stage, no card can affect your hand or your rooms |
+| Unique | A custom design | A custom design | A custom design |
+
 ## Class cards (Jess)
+
+- All Class cards are Unique.
+- A Class card does not have the `extra-play` tag. It is the one exception to the rule that each Unique card has the tag.
 
 - After a side plays a Class card, each other Class card in its deck is dead. A dead card stays in the deck and a side can draw it, but it has no effect and no value.
 - A Class card MUST NOT be canceled.
@@ -223,8 +284,8 @@ More examples (Idea):
 - [Open] The burn time of the timer.
 - [Open] The steps of the cost multiplier for extra plays.
 - [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
-- [Open] Is the blank room the only common card, or do common Action and Response cards exist?
-- [Open] The pools of modifiers for uncommon, rare and legendary rooms.
+- [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
+- [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] Do Action, Response and Class cards use the same rarities?
+- [Open] Where the deck of the leader comes from, and the cards in it. The deck of Brock is the proposed first deck.
 - [Open] The number of cards in a deck: a set size or a minimum.

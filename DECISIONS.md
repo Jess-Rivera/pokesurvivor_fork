@@ -346,6 +346,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 - [2026-12-27, #130 cards go next to any room on a board and come back, and each side can call the Gym, which locks the levels (Jess)](docs/decisions/2026-12-27-130-board-and-gym-call.md)
 - [2026-12-27, #130 the card design starts again: four card types, a timer that sets the gauge, and Class cards (Jess)](docs/decisions/2026-12-27-130-card-design-restart.md)
+- [2026-12-27, #130 the pools of the room cards by rarity, Response cards are rare or higher, and all Class cards are Unique (Jess)](docs/decisions/2026-12-27-130-card-pools-by-rarity.md)
 - [2026-12-27, #130 the card stage uses turns and passes, a map has 3 card stages at most, and points are the only cost (Jess)](docs/decisions/2026-12-27-130-card-stage-turns-and-passes.md)
 - [2026-12-27, #130 five card rarities, modifiers that stay in their room, and leader levels from the source game (Jess)](docs/decisions/2026-12-27-130-rarities-and-canon-leader-levels.md)
 - [2026-12-27, #130 room cards are the map method, and a new room locks its doors until the last wave (Jess)](docs/decisions/2026-12-27-130-room-cards-are-the-map-method.md)

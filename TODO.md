@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-27)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 the pools of modifiers for uncommon, rare and legendary rooms are next on feature/130-maps (`130-card-design.md`). The points of each rarity, more cell bonuses and the height weights follow. Room cards are the map method of
+0. #130 the deck of the leader is next (Brock first) on feature/130-maps (`130-card-design.md`). The points of each rarity, more cell bonuses and the height weights follow. Room cards are the map method of
    #130, and they need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second

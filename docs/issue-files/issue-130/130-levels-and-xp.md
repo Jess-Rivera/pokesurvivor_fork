@@ -27,7 +27,7 @@ Each number in this file is a placeholder, except the level targets.
 | 8 | Giovanni | 45, 42, 44, 45, 50 | 50 | +3 |
 
 - The agent gave these levels from memory. A check against a source MUST come before the numbers go into the game.
-- The team of a leader shares one level, as the team of the player does. Idea: the target is the highest level of the leader.
+- The team of a leader shares one level, as the team of the player does. Jess: the target is the highest level of the leader.
 - Idea: the target applies to an average map. Points still move the leader above or below it.
 - Idea: the steady rise is different on each map, because the climb is different.
 
@@ -70,7 +70,6 @@ Idea: each room has a budget for its enemies. The budget buys many weak enemies 
 
 ## Open
 
-- [Open] Is the target the highest level of the leader, or the average level of the team?
 - [Open] The level targets of the other regions.
 - [Open] How the counts of 8 to 18 enemies and the level targets fit together on each map. The XP estimate asks for fewer enemies on most maps.
 - [Open] The XP rate of each map. Jess: later, after the fights are fun.
