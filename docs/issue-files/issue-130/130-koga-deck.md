@@ -104,20 +104,22 @@ The attacks of a copy from Double Team have the same damage as the attacks of th
 ### Toxic (Jess)
 
 > **Toxic** (Action, Unique)
-> Poison can stack.
-> Poison's duration is now infinite.
-> Poison can no longer reduce HP below 1.
-> Toxic ends on map completion.
+> Poison reduces max HP instead of HP.
+> Each tick is based on the Pokemon's original max HP.
+> Poison cannot reduce max HP below 1.
+> This card ends when the map is completed. Lost max HP then returns.
 
 - The card applies to each poisoned Pokemon: the two teams and the wild Pokemon.
-- The infinite duration changes only the length of the status. A berry or a PokeCenter still cures the poison.
-- The poison stops at 1 HP, and the attacks of the Class card deal 1 damage. Thus one hit is sufficient after the poison.
-- In the current game, poison takes 1/8 of the max HP every 2 seconds. At that rate, 1 stack takes a full HP bar to 1 HP in 16 seconds. 2 stacks take 8 seconds, and 4 stacks take 4 seconds. The length of a turn in the new game is open (`130-room-cards.md`, "Open (talk 7)").
+- A berry or a PokeCenter cures the poison, but the lost max HP does not return before the end of the map.
+- The current HP of a Pokemon decreases only when its max HP is lower than its current HP. Thus the card hurts a healthy Pokemon most.
+- In the current game, one poison has 4 ticks of 1/8. At that rate, one full poison takes half of the original max HP, and two take all of it to the minimum of 1. The length of a turn in the new game is open (`130-room-cards.md`, "Open (talk 7)").
+- At 1 max HP, one hit from the 1 damage attacks of the Class card is sufficient.
+- In a room that has Festering Air, the poison does not end. Thus the max HP decreases until the player cures the poison.
+- This version replaces a version that had stacks and an infinite duration (Jess).
 
 ## Open
 
 - [Open] The good effect of the adjacency of Smokescreen, Festering Air and Toxic Spikes.
-- [Open] Festering Air has no use after a side plays Toxic, because the two cards make the duration infinite.
 - [Open] The points of the Class card (1 level or more) and its drop rate.
 - [Open] The team of Koga on loop 1.
 - [Open] The points of each card.
