@@ -52,8 +52,8 @@ Jess worries that a full Hades structure removes the team dynamic.
 
 ## Rooms and fights (Jess)
 
-- The number of enemies changes from room to room. One room can be an easy 8, and another can be a massive 75.
-- A fight is a choice. The player can clear a group, or the player can run from it.
+- The number of enemies changes from room to room. One room can be an easy 8, and another can be a massive 75. Talk 7 changed the second number: 75 enemies need waves.
+- Talk 7 replaced the rule that a fight is a choice. A new room locks its doors until the last wave (`130-room-cards.md`, "Fights and doors (talk 7)").
 - The Encounter AI is a later issue. It decides the specific enemies in each room.
 
 Idea: the map gives only the type of space, such as its size, cover and exits. The Encounter AI reads the space and fills it.
@@ -218,7 +218,7 @@ Jess:
 
 ### Methods on the table
 
-Jess did not select a method.
+On 2026-12-27, Jess selected room cards (`130-room-cards.md`). The methods in this section are not in use.
 
 | Method | Good for | Weak point |
 |---|---|---|
@@ -644,7 +644,6 @@ Jess dropped method B (graph grammar) on 2026-12-19. The record is in `130-scrap
 - [Open] How far from the optimal path is "near" for a wrong turn (G11)?
 - [Open] How does the switch "Must have 0 crossings" make a map planar: reroll, filter rejoins, or track faces? Which drawer draws a map when the switch is off?
 - [Open] Which layout method does the lab use next?
-- [Open] Which method replaces the chain generator in `generate`? Methods A, C and D stay on the table.
 - [Open] Must the optimal path be the only shortest route, with each bypass at least one room longer?
 - [Open] How rare is a shortcut (G8): 0 or 1 for each map, exactly 1, or a tuning value for each gym?
 - [Open] Can one map have shortcuts with keys of the two difficulty tiers (G9)?

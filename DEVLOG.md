@@ -340,3 +340,71 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): the old-name search skips `docs/issue-files/`. The new areas for old decisions can wait.
 - Broke: nothing. `node tools/check.js` passed. Jess ran `dev.html` and `tools/library.html`, and both are good.
 - Stopped at: the merge into `main`. Next is the map method of #130.
+
+## 2026-12-27 evening (Claude Code, home): #130 talk 7, room cards selected
+- Decided (Jess): room cards make the map (decision 2026-12-27-130-room-cards-are-the-map-method). New rooms lock until the last wave.
+- Decided (Jess): a run lasts many sessions. The modes are `Adventure!`, `Catch Em All` (default) and `Be the Very Best`.
+- Changed: docs only. #263 is filed, and its plan is written.
+- Broke: nothing. No check ran, because no code changed.
+- Stopped at: the approval of the #263 plan.
+
+## 2026-12-27 night (Claude Code, home): #263 card stage test page
+- Changed: built `tools/card-stage.html`, `tools/card-stage.js` and `tools/card-stage-auto.js`. The game did not change.
+- Result: Jess played three maps. The median card stage after the first map was 7.9 s, and 5,000 automatic maps had 0 stuck maps.
+- Decided (Jess): decision 2026-12-27-263-card-stage-test-rulings.
+- Broke: nothing. Finding: leader rooms give no reason to go in, and the leader is not a threat.
+- Stopped at: a design talk on grid bonuses and better cards.
+
+## 2026-12-27 late (Claude Code, home): #130 talk 8, the board and the Gym call
+- Decided (Jess): decision 2026-12-27-130-board-and-gym-call. Cards go anywhere and come back, and each side can call the Gym.
+- Changed: docs only. The new rules are in `130-board-and-gym-call.md`. #263 is closed.
+- Broke: nothing. No check ran, because no code changed.
+- Decided (Jess): the height levels and the spill rules, in the same file.
+- Stopped at: cell bonuses, then the real cards.
+
+## 2026-12-27 night (Claude Code, home): #130 talk 9, cell bonuses
+- Changed: `130-board-and-gym-call.md` has the rules of the cell bonuses. Decision 2026-12-27-130-board-and-gym-call has a corrected placement line.
+- Decided (Jess): a card goes next to any room that connects to Start, and only an `island` card goes on any empty cell. A bonus has two independent halves and fires one time.
+- Decided (Jess): Start and the height map are random, and each leader has height weights. The last empty cell becomes the Gym.
+- Broke: nothing. No code changed.
+- Stopped: at the points talk, with 4 open questions.
+
+## 2026-12-27 late night (Claude Code, home): #130 talk 10, points, cell bonuses and cards
+- Changed: new files `130-cell-bonuses.md` and `130-card-design.md`. `130-board-and-gym-call.md` points to them. CLAUDE.md says that Jess decides when the agent writes.
+- Decided (Jess): decision 2026-12-27-130-card-design-restart (four card types, Class cards, the timer and the gauge). The points rulings are in 2026-12-27-130-board-and-gym-call.
+- Broke: nothing. No code changed.
+- Stopped: at the open list of `130-card-design.md`.
+
+## 2026-12-27 (Claude Code, home): #130 talk 11, the card stage
+- Changed: `130-card-design.md` has the new rules of the timer, the card stage and the Gym call. `130-board-and-gym-call.md` points to them.
+- Decided (Jess): decision 2026-12-27-130-card-stage-turns-and-passes. Turns and passes replace the gauge, and a map has 3 card stages at most.
+- Broke: nothing. No code changed.
+- Decided (Jess): decision 2026-12-27-130-rarities-and-canon-leader-levels. New file `130-levels-and-xp.md` has the level targets and the XP estimate.
+- Decided (Jess): decision 2026-12-27-130-card-pools-by-rarity.
+- Decided (Jess): decisions 2026-12-27-130-a-run-has-one-loop and 2026-12-27-130-brock-deck-and-map.
+- Stopped: at the new Class card of Brock (Rocky Road or Sturdy).
+
+## 2026-12-28 (Claude Code, home): #130 talk 12, five leaders
+- Changed: new files for the decks and maps of Misty, Lt. Surge, Erika and Koga. `130-brock-deck.md` has the Class card of Brock. `130-card-design.md` has the base deck and the rules for card text. `130-board-and-gym-call.md` has the movement between heights.
+- Decided (Jess): the nine decision files that start with 2026-12-28-130.
+- Broke: nothing. No code changed.
+- Stopped: before Sabrina. Blaine and Giovanni follow.
+
+## 2026-12-28 (Claude Code, home): #130 talk 13, Sabrina and Blaine
+- Changed: new file `130-sabrina-deck.md` has the Class card, the board of portals, the deck and the open questions. New file `130-blaine-deck.md` has the Class card, the volcano map and the start of the deck.
+- Decided (Jess): decisions 2026-12-28-130-sabrina-card-and-warp-map, 2026-12-28-130-sabrina-deck-and-portal-board and 2026-12-28-130-blaine-card-and-volcano-map.
+- Broke: nothing. No code changed.
+- Stopped: at the lava questions of Blaine. His deck has 26 of 40 cards.
+
+## 2026-12-28 (Claude Code, home): #130 talk 14, the decks of Blaine, Giovanni and Brock
+- Changed: `130-blaine-deck.md` and the new `130-giovanni-deck.md` hold full decks of 40 cards. `130-brock-deck.md` has a new deck that replaces the first draft. No game code changed.
+- Decided: decisions 2026-12-28-130-blaine-deck-lava-and-laboratory, 2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout and 2026-12-28-130-brock-wall-and-caretaker-deck. The TM card of Blaine is Overheat.
+- Broke: nothing.
+- Stopped at: all 8 leaders have a first deck. A pool for the centers of leader rooms is next.
+
+## 2026-12-28 (Claude Code, home): #130 talk 15, the first card collection of the player
+- Changed: new file `130-player-deck.md` has the baseline, the theme cards and the region cards of Kanto. No game code changed.
+- Decided (Jess): decisions 2026-12-28-130-starting-collection-of-the-player and 2026-12-28-130-gym-distance-and-islands-from-move. The second one comes from a paper test of a card stage against Brock. Decision 2026-12-28-130-energy-from-cleared-rooms adds energy, and 2026-12-28-130-map-flow-timer-level-and-patience replaces the points. Decision 2026-12-28-130-energy-of-extra-plays-chains-and-cancels completes the energy rules.
+- Broke: nothing.
+- Decided (Jess): decision 2026-12-28-130-exploration-done-no-prototype. #130 is closed. Filed #264 (build), #265 (tuning), #266 (later regions) and #267 (terminology).
+- Stopped at: the merge of `feature/130-maps` into main. The slice opening of #264 is next.

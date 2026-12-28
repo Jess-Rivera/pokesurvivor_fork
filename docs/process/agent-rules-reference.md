@@ -57,8 +57,9 @@ blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev to
 - guard-git.js is the git and gh allowlist below.
 - The STE docs (rules.js isSteDoc: docs/issue-files, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
   the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with
-  tools/ste-lint-grammar.py (medium model) and reports the hard findings and British spellings on the edited lines only.
-  ste-lint-commit.js blocks a git commit whose message has a hard STE finding. Both fail open without Python or spaCy.
+  tools/ste-lint.py (.ste/drafts: ste-lint-grammar.py) and reports the hard findings and British spellings on the edited
+  lines only. ste-lint-commit.js runs ste-lint-grammar.py (medium model) on the message and the changed doc lines. It
+  blocks a commit whose message has a hard finding, and blocks once for each doc finding. Both fail open without Python.
   Decision 2026-12-06-ste-linters-hooks-and-chat-work-mode.
 
 ## Manual catch-up briefing (only when tools/catchup.js cannot run)

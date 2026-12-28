@@ -1,21 +1,22 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-27, #262 complete (Claude Code, home). Branch: chore/262-repo-restructure.
+Last updated: 2026-12-28, #130 talk 15 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-#262 (repo restructure) is complete, and its end-goal test passed. Jess merges the branch into `main`. Then #130 is next: Jess picks the map method, and a new branch opens from `main`.
+#130 is closed. Its design talks made the map-card system, and Jess wants no prototype first. The rules are in `docs/issue-files/issue-130/`: read `130-card-design.md`, then `130-board-and-gym-call.md`.
+Next is the slice opening of #264 (the build). First ask Jess: one spec for all the rules, or the ECS work. Its done-condition is open.
 
 ## Done this session
-- `docs/issue-files/` replaces the old issue folder. A plan check report is now `<plan>-check.md`.
-- GDD, GLOSSARY and BALANCE are split into `docs/specs/`. The indexes are `glossary.md` and `balance.md`.
-- `node tools/decisions-index.js` writes `DECISIONS.md`. Run it after each new decision file.
-- The JS files in `tools/` have kebab names. The Move Review launcher is `tools/move-review.cmd`.
+- The player starts with 45 cards, and the collection is permanent (`130-player-deck.md`).
+- Energy is the only cost of a card. Cleared rooms give the player energy and take energy from the leader.
+- The timer raises the level of the map. Patience compares the energy that the player spent, and it moves only the leader.
+- The Gym has a minimum distance from Start, and Move a room can make an island.
+- Brock and Misty have a first table of energy, difficulty and signature tags.
+- New issues: #264 build, #265 tuning of the leader decks, #266 later regions, #267 terminology.
 
 ## Owed by Jess
-- A solo run from `dev.html` on an existing save (feel test of cloud steps 3 to 6).
-- The new text under "Forgot your password?" on the login screen: "A forgotten password cannot be recovered. Create a new account instead." The old text named Google.
-- An issue for the terminology of room cards.
+- The merge of `feature/130-maps` into main.
 
 ## Watch
 - `git rm` is on the list of commands that only Jess runs.
@@ -25,7 +26,7 @@ Last updated: 2026-12-27, #262 complete (Claude Code, home). Branch: chore/262-r
 
 ## Open owner decisions
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
-- #130: the map method. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
+- #264 and #265: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the eight `130-<leader>-deck.md` files, `130-player-deck.md` and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 
