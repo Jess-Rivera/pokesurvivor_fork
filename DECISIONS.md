@@ -352,6 +352,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #130 the Class card Misty is an all-out offensive, and only room cards cannot change move speed (Jess)](docs/decisions/2026-12-28-130-class-card-misty.md)
 - [2026-12-28, #130 Erika has a charm and drain Class card, rooms that grow with each clear, and a 7 x 6 board with one hill (Jess)](docs/decisions/2026-12-28-130-erika-card-deck-and-map.md)
 - [2026-12-28, #130 Giovanni turns each kill into Silver Tipped stacks, floods a 6 x 6 board with Rocket Hideouts, and searches for his cards (Jess)](docs/decisions/2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout.md)
+- [2026-12-28, #130 the Gym is more than half of the larger board side away from Start, and a card can make a room an island (Jess)](docs/decisions/2026-12-28-130-gym-distance-and-islands-from-move.md)
 - [2026-12-28, #130 Koga has a poison Class card with 1 damage attacks, Hidden rooms, and an 8 x 7 board with broken heights (Jess)](docs/decisions/2026-12-28-130-koga-card-deck-and-map.md)
 - [2026-12-28, #130 Lt. Surge has a paralysis Class card, a double lock on the Gym, Response cards and a flat 6 x 6 board (Jess)](docs/decisions/2026-12-28-130-lt-surge-card-deck-and-map.md)
 - [2026-12-28, #130 the map of Misty is 5 x 7 from +1 to -2, and height multiplies every number on a card (Jess)](docs/decisions/2026-12-28-130-misty-map-and-height-multiplies-numbers.md)

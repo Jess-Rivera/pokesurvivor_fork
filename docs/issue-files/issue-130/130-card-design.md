@@ -82,7 +82,7 @@ The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so 
 - Each side can call the Gym in each card stage.
 - The game puts the Gym on a legal open cell if one of these conditions is true:
   1. Card stage 3 ends, and no side called the Gym.
-  2. Only one legal cell remains.
+  2. Only one legal cell remains. A cell that is too near to Start is not legal for the Gym (`130-board-and-gym-call.md`, "The Gym call").
 - The player can call the Gym in card stage 1. The price is a weak team on the next map, so the call needs no extra rule.
 - The Gym ends as soon as a side has no Pokemon that can fight (talk 12). For example, an attack makes the last Pokemon of the leader faint. The player wins, because the thorns of that Pokemon come after the attack.
 
@@ -314,6 +314,8 @@ First cards (Idea):
 
 - [Open] Three card stages, or all cards at the start of the map (Jess asked in talk 13). The agent proposed to keep three and to test the pace in a prototype that has fights. Jess did not rule on it.
 - [Open] The burn time of the timer.
+- [Open] The shape of the footprint on each card. Turn a room has no effect on a shape that is the same on each side, for example a Plus.
+- [Open] The change in level for one card stage. In a paper test against Brock, two full hands changed the level by less than 0.2.
 - [Open] The steps of the cost multiplier for extra plays.
 - [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.

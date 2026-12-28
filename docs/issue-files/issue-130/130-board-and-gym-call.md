@@ -51,6 +51,8 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - A room card that has the `island` tag MAY go on any empty cell. Only some rooms have the tag.
 - An island is a room that does not connect to Start. A side MUST NOT put a card next to an island, unless the cell is also next to a room that connects to Start.
 - When the map grows to an island, the island becomes a normal room.
+- Move a room MAY disconnect a room from Start. Then that room is an island (talk 15).
+- No card can disconnect the Gym, or the room that the player is in, from Start (talk 15). The rule applies to each card that moves a room, destroys a room or returns a room to the hand.
 - A claim means only that the card of the side is on the cell.
 - Exception (Jess, talk 13): on the map of Sabrina, rooms cannot touch, and portals link the cells. A room goes on a cell that is linked to a room (`130-sabrina-deck.md`).
 - The player MUST NOT cross an empty cell.
@@ -80,7 +82,10 @@ Why the steady rise is necessary (Idea): the two sides mostly cancel each other 
 - The Gym is not a card. The player and the leader can each call it in each card stage, in place of a card.
 - The side that calls the Gym selects its cell.
 - The Gym MUST be next to a room that connects to Start.
-- The game puts the Gym on a legal open cell after card stage 3, or when only one legal cell remains (`130-card-design.md`, "The Gym").
+- The distance from Start to the Gym MUST be more than half of the larger side of the board (talk 15). The distance is in grid steps, with no diagonals. The table "Minimum distance of the Gym" gives the numbers.
+- On the map of Sabrina, the distance is in portal jumps (talk 15).
+- No card can move the Gym (talk 15).
+- The game puts the Gym on a legal open cell after card stage 3, or when only one legal cell remains (`130-card-design.md`, "The Gym"). A cell that is too near to Start is not legal for the Gym.
 - The Gym shows on the board at once. The other side gets one more card. Then the card stage ends and the levels lock.
 - The lock applies to the level of the leader and to the level of the player.
 - After the lock, escalation raises only the wild level.
@@ -93,6 +98,19 @@ Why the steady rise is necessary (Idea): the two sides mostly cancel each other 
 |---|---|
 | Player | The leader at a level that the player can beat |
 | Leader | A level that is high enough to beat the player, at a time when the player has few resources |
+
+### Minimum distance of the Gym
+
+| Board | Larger side | The Gym is at this number of steps or more |
+|---|---|---|
+| Brock, 5 x 5 | 5 | 3 |
+| Lt. Surge and Giovanni, 6 x 6 | 6 | 4 |
+| Misty, 5 x 7, and Erika, 7 x 6 | 7 | 4 |
+| Koga, 8 x 7 | 8 | 5 |
+| Blaine, 9 x 9 | 9 | 5 |
+| Sabrina, 10 x 10 | 10 | 6 portal jumps |
+
+Idea: the game shades the cells that are too near to Start from the start of the map.
 
 ### The gauntlet (Idea)
 
