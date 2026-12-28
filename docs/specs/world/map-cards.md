@@ -143,12 +143,12 @@ Each map has a Patience score. The game compares it with all the energy that the
 
 A link is a corridor between two rooms that are next to each other. A diagonal link crosses the shared corner of the two cells.
 
-- A room has 4 links at most. `[Proposed]` The limit also applies to Start and to the Gym.
+- A room has 4 links at most. The limit also applies to Start and to the Gym.
 - The game makes the links when a side places the room. The new room links to each neighbor that has a free link.
 - Two corridors MUST NOT cross. A diagonal link that exists blocks the other diagonal link at the same corner.
 - If the new room can link to more than 4 neighbors, the game rolls up to 3 random sets of links. The owner turns through the sets and selects one before the placement.
-- `[Proposed]` The sets of a cell stay the same until the board changes. Each set has a link to a room that connects to Start, unless the card has the `island` tag.
-- `[Proposed]` When a card moves a room, the room loses its links. Then it gets new links as a new room does.
+- The sets of a cell stay the same until the board changes. Each set has a link to a room that connects to Start, unless the card has the `island` tag.
+- When a card moves a room, the room loses its links. Then it gets new links as a new room does.
 
 Example: C has two links to other rooms before this order starts.
 
@@ -187,7 +187,7 @@ First enemy counts:
 - Respawn has two states: Respawn N and Respawn Infinite.
 - The default of each room is Respawn 0. A card or a cell bonus can give a different value.
 - Respawn N lets a room respawn N times. Each more source adds to N.
-- `[Proposed]` Respawn Infinite wins over each N.
+- Respawn Infinite wins over each N.
 - Only leader cards and cell bonuses MAY give Respawn.
 - The room gets its enemies again when the player leaves it.
 - Each respawn adds 1 enemy level in that room.
@@ -459,7 +459,7 @@ First energy costs `[Proposed]`:
 - The game puts the Gym on a legal cell in two cases:
   1. The timer of fight stage 3 ends, and no side called the Gym.
   2. Only one legal cell remains. The game checks the number of legal cells after each placement.
-- `[Proposed]` A placement that lowers the number of legal cells from 2 or more to 0 is illegal.
+- A placement that lowers the number of legal cells from 2 or more to 0 is illegal.
 - `[Proposed]` When the game places the Gym, the levels lock at once, and no side gets one more card.
 - No card can move the Gym.
 - The Gym ends as soon as a side has no Pokemon that can fight.
@@ -477,20 +477,21 @@ A cell is legal for the Gym when the three rules are true:
 | Misty | 5 x 7 | 3 |
 | Lt. Surge, Giovanni | 6 x 6 | 3 |
 | Erika | 7 x 6 | 3 |
-| Koga | 8 x 7 | 4 |
-| Blaine | 9 x 9 | 4 |
-| Sabrina | 10 x 10 | 5 portal jumps |
+| Koga | 8 x 7 | 3 |
+| Blaine | 9 x 9 | 3 |
+| Sabrina | 10 x 10 | 3 portal jumps |
 
-- The ban distance is the largest whole number that is not more than half of the larger side of the board.
-- `[Proposed]` Start MUST NOT be on a cell that bans the full board. An example is the center cell of the map of Brock.
+- The ban distance is 2 on a 5 x 5 board and 3 on each larger board.
+- Start MUST NOT be on a cell that bans the full board. An example is the center cell of the map of Brock.
 
 ### Empty rooms
 
 The Gym does not have to be next to a room. If it is not, the game fills the path between the map and the Gym with empty rooms.
 
 - An empty room has no fight, no reward and no effect. It costs only the time of the walk.
-- It is not a blank room. A blank room has a fight.
-- `[Proposed]` The path is the shortest one. If two paths are equal, the result is random.
+- An empty room is not a blank room. A blank room has a fight.
+- Empty rooms also connect the Gym on the map of Sabrina. `[Proposed]` There, the path uses the portals.
+- The path is the shortest one. If two paths are equal, the result is random.
 
 ## 10. Leader decks
 
@@ -564,7 +565,6 @@ Questions about one leader deck are in the file of that deck.
 
 - `[Open]` How the weights of each leader change the noise field.
 - `[Open]` How a count changes with the height. For example, 3 Elites x 1.1 is not a whole number.
-- `[Open]` On the map of Sabrina: do empty rooms also connect the Gym there? Her deck file puts the Gym directly next to a room.
 - `[Open]` The size of the board in loop 2 and after it. Jess: later.
 - `[Open]` A leash distance for the enemies that chase the player.
 - `[Open]` More cell bonuses, and how a curseboon rolls: separate rolls, or tiers of equal strength.

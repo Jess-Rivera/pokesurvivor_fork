@@ -24,7 +24,7 @@ The agent gave the facts about the source games from memory.
 - A portal works only if the two linked cells have rooms.
 - A side can place a room only on a cell that is linked to a room on the board. Thus "next to a room" means "linked to a room" on this map.
 - A room cannot touch another room, also not at a corner.
-- The Gym ignores the rules of the map. It goes directly next to a room, unless Planned Encounter is on the board.
+- The Gym ignores the rules of the map. Empty rooms can connect it to the map (`docs/specs/world/map-cards.md`, "Empty rooms"). Planned Encounter sets a different cell.
 - A card that moves a room can move it only to a legal cell. The room MUST stay linked.
 - Sabrina knows all links. The player knows only the links that show.
 - The rooms have very few wild Pokemon. 70% are Psychic and 30% are locals.
