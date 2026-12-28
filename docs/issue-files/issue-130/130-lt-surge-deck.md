@@ -105,7 +105,7 @@ The player can see each Voltorb. The danger is a careless step, not a surprise.
 ### Thunderbolt (Jess)
 
 > **Thunderbolt** (Response, Unique)
-> Cancel a card that is not a Class card. The owner of that card still pays the points to play it.
+> Cancel a card that is not a Class card. The owner of that card still pays the energy to play it.
 > The owner of that card skips their next turn. This skip does not count as a Pass.
 
 - The skip removes the turn only. The side can still respond.
@@ -117,6 +117,6 @@ The player can see each Voltorb. The danger is a careless step, not a surprise.
 - [Open] The damage, the range and the number of Voltorbs for Minefield.
 - [Open] The effect of the jump of Electric Terrain on paralysis: a jump can paralyze a Pokemon, or it cannot.
 - [Open] The good effect of the adjacency of Minefield and Electric Terrain.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
+- [Open] The energy cost of the Class card and its drop rate.
 - [Open] The team of Lt. Surge on loop 1.
-- [Open] The points of each card.
+- [Open] The energy cost of each card.

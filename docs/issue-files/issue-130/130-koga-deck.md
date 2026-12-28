@@ -66,7 +66,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`). Each
 
 > ***Hidden***: This room is played face down. Its text is revealed when the player enters it.
 
-- The player sees the owner of a Hidden room. The change of the level shows the points of the card, so a large change is a clue (Idea).
+- The player sees the owner of a Hidden room. If the player can see the energy of the leader, a large cost is a clue (Idea).
 - If the player plays a Hidden card, the leader has no information about the card for its decisions (Jess).
 
 | Card | Type | Rarity | Copies |
@@ -120,6 +120,6 @@ The attacks of a copy from Double Team have the same damage as the attacks of th
 ## Open
 
 - [Open] The good effect of the adjacency of Smokescreen, Festering Air and Toxic Spikes.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
+- [Open] The energy cost of the Class card and its drop rate.
 - [Open] The team of Koga on loop 1.
-- [Open] The points of each card.
+- [Open] The energy cost of each card.

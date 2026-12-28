@@ -128,8 +128,8 @@ The text of the card:
 
 - [Open] The HP of Geodude at the Gym. The thorns need a leader that has about the same HP as one starter. The rule from talk 7 in `130-room-cards.md` removes the survivor multipliers on HP. The agent thinks that this change includes the x16 of Brock (`hpMult` in `js/data/gyms.js`).
 - [Open] An enemy at 1 HP that does not attack. If the player has the card, such an enemy can stay alive with no end.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
-- [Open] The points of each card.
+- [Open] The energy cost of the Class card and its drop rate.
+- [Open] The energy cost of each card.
 - [Open] The drops of an Elite in a leader room. In the current game, each Elite drops a berry, and three berries work against the grind.
 - [Open] The difference between an Elite and a Strong Elite.
 - [Open] The drop rate of Rock Tomb.

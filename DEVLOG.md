@@ -404,6 +404,6 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 
 ## 2026-12-28 (Claude Code, home): #130 talk 15, the first card collection of the player
 - Changed: new file `130-player-deck.md` has the baseline, the theme cards and the region cards of Kanto. No game code changed.
-- Decided (Jess): decisions 2026-12-28-130-starting-collection-of-the-player and 2026-12-28-130-gym-distance-and-islands-from-move. The second one comes from a paper test of a card stage against Brock. Decision 2026-12-28-130-energy-from-cleared-rooms adds energy, and 2026-12-28-130-map-flow-timer-level-and-patience replaces the points.
+- Decided (Jess): decisions 2026-12-28-130-starting-collection-of-the-player and 2026-12-28-130-gym-distance-and-islands-from-move. The second one comes from a paper test of a card stage against Brock. Decision 2026-12-28-130-energy-from-cleared-rooms adds energy, and 2026-12-28-130-map-flow-timer-level-and-patience replaces the points. Decision 2026-12-28-130-energy-of-extra-plays-chains-and-cancels completes the energy rules.
 - Broke: nothing.
 - Stopped at: the signature tags of the leader cards and the pool for the centers of leader rooms are next.

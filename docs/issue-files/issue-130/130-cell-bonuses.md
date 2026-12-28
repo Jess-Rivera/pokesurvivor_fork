@@ -37,7 +37,7 @@ A row does not make a pair.
 | {type} bonus for the Pokemon of the player | Jess | An environmental hazard | Jess |
 | Small heal on the first entry (very rare) | Jess | An elite joins the room | Idea |
 | Silver costs are 10% lower | Jess | The adjacency effects of the card are 50% stronger | Idea |
-| The card costs half of its points | Idea | The leader draws 1 extra card in the next card stage | Idea |
+| The card costs half of its energy | Idea | The leader draws 1 extra card in the next card stage | Idea |
 
 ## `onClear`
 
@@ -46,9 +46,9 @@ A row does not make a pair.
 | Boon | Source | Curse | Source |
 |---|---|---|---|
 | 20% more PokeCoins | Jess | Silver costs are 10% higher | Idea |
-| Small heal | Jess | +50 points | Idea |
-| Large heal | Idea | +100 points (1 level) | Idea |
-| Large chest | Idea | The next card of the player costs double points | Idea |
+| Small heal | Jess | The leader gets 1 more energy in the next card stage | Jess |
+| Large heal | Idea | The leader gets 2 more energy in the next card stage | Jess |
+| Large chest | Idea | The next card of the player costs double energy | Idea |
 | The player draws 1 extra card in the next card stage | Idea | The leader draws 1 extra card in the next card stage | Idea |
 | A copy of the card goes in the hand of the player | Idea | A room next to this room respawns one time | Idea |
 | A random card from the discard pile of the leader goes to its Buried pile | Idea | The leader plays a free extra card in the next card stage | Idea |
@@ -56,5 +56,4 @@ A row does not make a pair.
 ## Open
 
 - [Open] More entries. Jess wants many more in each list.
-- [Open] A replacement for the four entries that use points: the card at half cost, the two heals and the large chest. Points went away in talk 15.
 - [Open] Do the boon and the curse roll separately, or in tiers of equal strength? Separate rolls give 49 pairs from these lists, but some pairs are not balanced. An example is a small heal with a free extra card for the leader.

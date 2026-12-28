@@ -135,6 +135,6 @@ The definition of "grounded" is in `130-lt-surge-deck.md`.
 - [Open] The cell that Overgrowth selects when it spreads. A random cell and a choice of the owner are the two options.
 - [Open] The good effect of the adjacency of Grassy Terrain.
 - [Open] A sleep chance of 10% in a fight that has many hits. A playtest MUST show it.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
+- [Open] The energy cost of the Class card and its drop rate.
 - [Open] The team of Erika on loop 1, and the genders of the team.
-- [Open] The points of each card.
+- [Open] The energy cost of each card.

@@ -193,7 +193,7 @@ The offers are the same on the two cards. The opponent can only choose an offer 
 > If the Gym replaces that room, the Gym keeps this effect.
 
 > **Skill Swap** (Action, Rare)
-> Look at your opponent's hand. You may play a card from it for 0 points, as if it were your own.
+> Look at your opponent's hand. You may play a card from it for 0 energy, as if it were your own.
 > You cannot play a Class card this way.
 > That card then goes to its owner's discard pile.
 
@@ -209,5 +209,5 @@ The agent added the early choice of the Gym to Calm Mind. It also added the look
 - [Open] The name of the Consumable tag. "Tag" already means a word on a card, for example `extra-play`.
 - [Open] The number of wild Pokemon in a normal room of this map. Astral Projection has 3.
 - [Open] The rules of each puzzle.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
-- [Open] The points of each card.
+- [Open] The energy cost of the Class card and its drop rate.
+- [Open] The energy cost of each card.

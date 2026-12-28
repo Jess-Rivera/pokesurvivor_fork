@@ -98,22 +98,15 @@ First energy costs (Idea):
 ### Extra plays (Jess)
 
 - A turn has one card. A card that has the `extra-play` tag lets the side play more than one card on the turn.
-- Each extra card on the turn has a higher cost multiplier than the one before it. The multiplier resets at the start of each turn.
+- Each extra card costs its normal energy (talk 15). The older cost multiplier went away, because energy already limits the plays.
 - The rarity of a room card sets if it has the tag (see "Rarities (Jess)"). Some other cards MAY have it.
-
-The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so on (Idea):
-
-| Cards on one turn | Cards of 10 points (old cost) | Cards of 30 points (old cost) |
-|---|---|---|
-| 1 | 10 | 30 |
-| 2 | 30 | 90 |
-| 3 | 60 | 180 |
 
 ### Cost of a card (Jess, talk 15)
 
 - Energy is the only cost of a card. Points went away.
 - The energy that the player spends also moves the level of the leader (`130-board-and-gym-call.md`, "Patience").
 - The energy that the leader spends does not move a level.
+- The owner of a canceled card loses the energy of that card.
 
 ### The Gym (Jess)
 
@@ -175,7 +168,7 @@ The first half of a leader deck is the same base for each leader, except Sabrina
 ### Responses and priority (Jess)
 
 - The model is the priority system of Magic: The Gathering. A side MAY respond to a response.
-- From the second response in a chain, each response costs more than the one before it.
+- From the second response in a chain, each response costs 1 more energy than the one before it (talk 15). Thus the second response costs 1 more, and the third one costs 2 more.
 - A Response card needs the `self-respond` tag to respond to a play of its own side.
 - Response cards that roll their effect from a pool have three kinds: cancel, redirect and protect. A designed card can have a different effect (talk 13).
 
@@ -351,11 +344,8 @@ First cards (Idea):
 - [Open] Three card stages, or all cards at the start of the map (Jess asked in talk 13). The agent proposed to keep three and to test the pace in a prototype that has fights. Jess did not rule on it.
 - [Open] The burn time of the timer.
 - [Open] The energy cost of each card, the difficulty ratings and the threshold of a hard room.
-- [Open] The energy cost of an extra play and of a second response in a chain. The old rules used points.
-- [Open] The energy of a canceled card: the side loses it or keeps it.
 - [Open] The shape of the footprint on each card. Turn a room has no effect on a shape that is the same on each side, for example a Plus.
 - [Open] The change in level for one card stage. In a paper test against Brock, two full hands changed the level by less than 0.2.
-- [Open] The steps of the cost multiplier for extra plays.
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The energy cost of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - Each of the 8 leaders has a first deck, in its `130-<leader>-deck.md` file. The starting collection of the player is in `130-player-deck.md`.

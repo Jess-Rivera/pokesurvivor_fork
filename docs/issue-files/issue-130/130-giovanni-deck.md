@@ -85,7 +85,7 @@ The deck has 13 Rooms, 19 Actions, 7 Responses and 1 Class card. Each card that 
 
 > **Rocket Hideout** (Room, Common, *Team Rocket*)
 > This is a blank room.
-> When you place it, you may place a second copy on another legal cell. The second copy costs 0 points and does not make another copy.
+> When you place it, you may place a second copy on another legal cell. The second copy costs 0 energy and does not make another copy.
 
 - Idea: the second copy can go next to the first one.
 - The game places the Gym when only one legal cell remains. Thus a full board can force the Gym.
@@ -156,5 +156,5 @@ The agent read Money Buys Happiness as follows (Idea):
 
 - [Open] The list of species for Team Rocket Pokemon, with a check of the sources.
 - [Open] The number of wild Pokemon in a room.
-- [Open] The points of the Class card (1 level or more) and its drop rate.
-- [Open] The points of each card.
+- [Open] The energy cost of the Class card and its drop rate.
+- [Open] The energy cost of each card.

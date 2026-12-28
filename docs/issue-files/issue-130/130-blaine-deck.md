@@ -181,5 +181,5 @@ These parts of Burning Knowledge are from the agent (Idea):
 
 ## Open
 
-- [Open] The points of the Class card (1 level or more) and its drop rate.
-- [Open] The points of each card.
+- [Open] The energy cost of the Class card and its drop rate.
+- [Open] The energy cost of each card.

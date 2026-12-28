@@ -351,6 +351,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #130 the Class card Brock has thorns, each leader card has the name of its leader, and card text is literal (Jess)](docs/decisions/2026-12-28-130-class-card-brock-and-literal-card-text.md)
 - [2026-12-28, #130 the Class card Misty is an all-out offensive, and only room cards cannot change move speed (Jess)](docs/decisions/2026-12-28-130-class-card-misty.md)
 - [2026-12-28, #130 each side plays cards with energy that cleared rooms change, and only the cards of the player move the level (Jess)](docs/decisions/2026-12-28-130-energy-from-cleared-rooms.md)
+- [2026-12-28, #130 an extra play has no cost multiplier, each later response in a chain costs 1 more energy, and a canceled card loses its energy (Jess)](docs/decisions/2026-12-28-130-energy-of-extra-plays-chains-and-cancels.md)
 - [2026-12-28, #130 Erika has a charm and drain Class card, rooms that grow with each clear, and a 7 x 6 board with one hill (Jess)](docs/decisions/2026-12-28-130-erika-card-deck-and-map.md)
 - [2026-12-28, #130 Giovanni turns each kill into Silver Tipped stacks, floods a 6 x 6 board with Rocket Hideouts, and searches for his cards (Jess)](docs/decisions/2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout.md)
 - [2026-12-28, #130 the Gym is more than half of the larger board side away from Start, and a card can make a room an island (Jess)](docs/decisions/2026-12-28-130-gym-distance-and-islands-from-move.md)

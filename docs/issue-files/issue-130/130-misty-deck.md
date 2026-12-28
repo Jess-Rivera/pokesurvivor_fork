@@ -104,5 +104,5 @@ The effects are from Jess, except the effect of Water Pulse. The agent proposed 
 - [Open] The center pool for a leader. The rare pool has chests and buildings, but the center of a leader has only bad effects.
 - [Open] The value of N for the Silver and the PokeCoin.
 - [Open] The small good effect of Confuse Ray and of Rain. For Confuse Ray, the confused wild Pokemon may be sufficient (Idea).
-- [Open] The points of the Class card (1 level or more) and its drop rate.
+- [Open] The energy cost of the Class card and its drop rate.
 - [Open] The 10% for the wild Pokemon. It may be too small to see. A playtest MUST show it.
