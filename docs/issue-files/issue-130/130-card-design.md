@@ -1,4 +1,4 @@
-# 130: Card design (talks 10 to 13)
+# 130: Card design (talks 10 to 14)
 
 Design talks between Jess and the AI agent on 2026-12-27 and 2026-12-28 (Claude Code). Talk 10 started the card design again from zero. Talk 11 replaced the gauge with turns and passes. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
 
@@ -296,7 +296,7 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika`, `Koga`, `Sabrina` and `Blaine` are rulings from Jess. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika`, `Koga`, `Sabrina`, `Blaine` and `Giovanni` are rulings from Jess.
 
 | Leader | Effect |
 |---|---|
@@ -307,7 +307,7 @@ First cards (Idea):
 | Koga | Poison attacks always poison, all attacks deal 1 damage, Self-Destruct, and Teleport in place of the dodge. (The full text is in `130-koga-deck.md`.) |
 | Sabrina | Face-up decks and hands, a bury in place of a discard, and a save at 1 HP for the active Psychic Pokemon. (The full text is in `130-sabrina-deck.md`.) |
 | Blaine | The Fire type for your Pokemon, a constant Burn on your active Pokemon, a heal from its Fire damage, and Burns that stack. (The full text is in `130-blaine-deck.md`.) |
-| Giovanni | You may bury a card from your hand to cancel a play that is not a Class card. All your Response cards are dead. |
+| Giovanni | Damage stacks for each kill, random Silver and PokeCoin, a swap only after a kill, and a penalty for missing badges. (The full text is in `130-giovanni-deck.md`.) |
 
 ## Open
 
@@ -318,5 +318,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. Giovanni has no deck.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. The deck of Giovanni is in `130-giovanni-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

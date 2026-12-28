@@ -4,17 +4,17 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-28, #130 talk 14 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 14 of #130 completed the first pass of Blaine. Read `130-card-design.md` first, then `130-blaine-deck.md` as an example of a deck (both in `docs/issue-files/issue-130/`).
-Continue with Giovanni, the last leader: who he is, his Class card, his map and his deck. The base deck of Brock follows.
+Talk 14 of #130 completed the first pass of Blaine and Giovanni. Thus each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
+Continue with the base deck of Brock (`130-brock-deck.md`) and a pool for the centers of leader rooms. The points of each rarity follow.
 Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session
 - The deck of Blaine has 40 cards. It fills rooms with lava, asks trivia and gives rooms Respawn.
-- Laboratory is a Unique room card, the first one of a leader. It changes one type into another type in one cell, and it can affect the Gym.
+- Laboratory is a Unique room card, the first one of a leader. It changes one type into another type in one cell.
+- Giovanni has a 6 x 6 board and a deck of 40 cards. Each kill on his map gives him stacks of damage (Silver Tipped).
 
 ## Owed by Jess
 - An issue for the terminology of room cards.
-- The name of the TM card of Blaine (the agent proposed Overheat).
 
 ## Watch
 - `git rm` is on the list of commands that only Jess runs.
@@ -24,7 +24,7 @@ Jess usually writes the first version of a card, and the agent checks its litera
 
 ## Open owner decisions
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
-- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the seven `130-<leader>-deck.md` files and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
+- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the eight `130-<leader>-deck.md` files and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 

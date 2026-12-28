@@ -175,12 +175,11 @@ These parts of Burning Knowledge are from the agent (Idea):
 > Until the map is completed, this applies while your active Pokemon is your only Pokemon that has not fainted.
 > Its attacks deal 20% of their damage as extra Fire damage.
 
-- The name is from the agent (Idea). The first name from Jess was Burndown, but it is not the name of a TM.
+- Jess agreed to the name. The first name was Burndown, but it is not the name of a TM.
 - An attack that is not a Fire attack stays that way. Thus its extra Fire damage does not heal through the Class card.
 - If Blaine has only one Pokemon on loop 1, the card applies during the full Gym.
 
 ## Open
 
-- [Open] The name of the TM card: Overheat, or a different Fire TM (Fire Blast, Flare Blitz).
 - [Open] The points of the Class card (1 level or more) and its drop rate.
 - [Open] The points of each card.
