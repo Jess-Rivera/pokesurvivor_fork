@@ -18,6 +18,11 @@ is read-only (no Edit, Write or Bash), harness-runner (runs checks only) and pla
 ## Keep docs lean
 DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/entry, STATE.md under 3 KB. Archive past ~40 KB.
 
+## Two games, one repo
+The new game (ECS, #268) lives in `pokehades/`; the old game (js/, css/, dev.html) is frozen: a reference that gets a fix
+only if it stops running. `pokehades/` imports nothing from the old game; copy what a slice needs. Structure:
+docs/specs/engine/ecs-architecture.md. Decision 2026-12-28-268-pokehades-folder-and-freeze.
+
 ## Efficient repository exploration
 After startup, search for the task's feature or identifier and open only the matches, their direct callers and the
 relevant test. Skip assets/, pokeapi-master/, _delete_/, node_modules/, archives and generated bulk data
@@ -47,7 +52,7 @@ doc, issue and plan it touched. Open decisions are asked plainly, together, with
 
 ## Edit boundary and workflow
 Dividing line: "does this change what the game does when you run it?"
-- YES (game code, js/data/*.js, dev.html, build config, assets): prose plan in chat, wait for Jess's OK or edits, then
+- YES (game code, everything in pokehades/ except its tests, js/data/*.js, dev.html, build config, assets): prose plan in chat, wait for Jess's OK or edits, then
   build, run the harness and headless tests, and write to the repo. A plan approves only its own scope. Jess
   feel-tests each change, so applied changes are not called untested.
   - The plan holds NO CODE (no snippet, line or diff): files, locations, what changes, numbers, decisions, risks.
@@ -102,7 +107,7 @@ by file name alone. Full text.
 ## Where current rules live
 Combat: docs/specs/moves/combat-rules.md. Per move: docs/specs/moves/move-intent.md. Move data shape: docs/specs/moves/move-axis-schema.md. Move runtime:
 docs/specs/moves/combat-architecture.md. Progression: docs/specs/progression/boss-rework.md. Leader AI: docs/specs/gyms/leader-ai.md.
-Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: docs/specs/glossary.md. Tuning: docs/specs/balance.md. The rest: full text.
+New game structure: docs/specs/engine/ecs-architecture.md. Tests: docs/process/test-first.md. Modules and build: docs/process/onboarding.md. Terms: docs/specs/glossary.md. Tuning: docs/specs/balance.md. The rest: full text.
 
 ## Which document wins
 A decision's `Canonical:` spec beats the log; MOVE-INTENT beats COMBAT-RULES for its move; COMBAT-RULES beats the other
@@ -116,7 +121,7 @@ combat docs; subsystem specs beat the summary specs; archives are history; CLAUD
 - Use G.UI.ask, never confirm/alert/prompt.
 - Combat-stat formulas and their constants (HP_SCALAR, SPEED_MEDIAN) live in G.Stats, never per entity.
 
-## Debugging order
+## Debugging order (old game)
 Load order first ("module undefined": the dev.html `<script>` list and NEED in js/main.js), then the MAINTENANCE flag
 in js/main.js (`?dev` bypasses it). Debug on dev.html, not the built index.html (it does not expose G).
 

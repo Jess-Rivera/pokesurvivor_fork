@@ -6,6 +6,8 @@
 - **Status home:** STATE.md.
 - **Last reconciled:** not yet
 
+The new game (`pokehades/`) builds this boundary from the start: docs/specs/engine/ecs-architecture.md, "The sim and the render". That spec wins for the new game.
+
 Status: DIRECTION, not a committed refactor slice. Converge toward this as you touch files; do not stop feature work to do it in one pass.
 Opened 2026-10-22 (Amazon Quick, work machine), from a Go-vs-JS conversation that resolved into an architecture question.
 

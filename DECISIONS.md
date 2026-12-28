@@ -299,6 +299,11 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 ## engine
 
+- [2026-12-28, #268 the new game uses bitECS 0.4.0, strict TypeScript, Vite, PixiJS and Preact (Jess)](docs/decisions/2026-12-28-268-ecs-stack.md) (#256)
+- [2026-12-28, #268 the new game gets the minimum tests that show function and intent, with Vitest and no mutation files (Jess)](docs/decisions/2026-12-28-268-minimum-tests.md) (#110, #120, #215)
+- [2026-12-28, #268 the new game lives in pokehades/, the old game is frozen, and the rewrite absorbs 17 issues (Jess)](docs/decisions/2026-12-28-268-pokehades-folder-and-freeze.md) (#111, #187, #188, #189, #190, #192, #193, #194, #195, #197, #198, #200, #201, #202, #203, #204, #219, #256)
+- [2026-12-28, #268 the sim runs without the render, and the player, a script and the AI send the same commands (Jess)](docs/decisions/2026-12-28-268-sim-runs-without-render.md) (#187, #200)
+- [2026-12-28, #268 twelve systems in a fixed order at 60 steps a second, and lethal trades faint both units (Jess)](docs/decisions/2026-12-28-268-system-order-and-60-steps.md)
 - [2026-12-26, #216 the shipped build runs from a host, not from file:// (Jess)](docs/decisions/2026-12-26-216-hosted-build-only.md) (#130)
 - [2026-12-19, #130 room graph: drop the graph grammar and the Kiberon editor, the method for generate is open again (Jess)](docs/decisions/2026-12-19-130-drop-graph-grammar.md)
 - [2026-12-11, #130 room graph: N includes Start and Gym, a crossing is a minimap mark only, a graph grammar with our own engine replaces the chain generator (Jess)](docs/decisions/2026-12-11-130-room-graph-grammar.md) (superseded in part)

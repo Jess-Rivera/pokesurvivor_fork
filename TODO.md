@@ -10,8 +10,8 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
-The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #268 the ECS rewrite (parent). Its body has the order. The rules are written (map cards and manual aim). Next is the talk about the ECS choices (STATE.md has the list). Then one playable room that has manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
+The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). Jess's order:
+0. #268 the ECS rewrite (parent). Its body has the order. The rules and the ECS choices are written (docs/specs/engine/ecs-architecture.md). Next is the slice opening of one playable room in `pokehades/` that has manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
    The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
@@ -21,18 +21,18 @@ The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open
    - Then, on that branch: #245 start screen, #246 starter choice, #247, #248, #237,
      #234, #230, #221 (umbrella #105), #179, #180
    - Other: #260 the keys in the two-step menus (ready). #253 dead chip CSS (ready). #252 the teal text and the Cards Taken tooltips of the pause detail
-     (ready, its tooltip text is open). #220 pixelfx (lab first), #219 renames, #95 (smoke check only), #214,
+     (ready, its tooltip text is open). #220 pixelfx (lab first), #95 (smoke check only), #214,
      #110.
-   - Triage: #183 #184 #185 #203 #215 #220 #231 #251 #259.
+   - Triage: #183 #184 #185 #215 #220 #231 #251 #259.
    - Later: #158, #210, #249 and #261 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
    - Run 3's Silver pile feeds #131. #174 needs a slice opening.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
 2. #126 UI work, the umbrella tracker (children #105 #156 #158 #179 #180 #230 #237 #245 to #248). Then #127 Main Menu v3.0.
-   - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
+   - #129 architecture review: the ECS rewrite absorbed run 1, and #191, #196 and #199 stay open for the copy to the new game. Run 2 is
      Leader AI.
-   - Triage #203 (the HUD cooldown ring, possibly a bug). #266 regions and map selection (blocked by #264). Parked: #111, then #122.
+   - #266 regions and map selection (blocked by #264). #111 (gyms 3 to 8, built in the new game) waits for #268, then #122.
 3. Later evolution branch:
    - #177 Luxury Ball (1.5x friendship gains)
    - #178 Rage Fist and Psyshield Bash imports, then the Annihilape and Wyrdeer flags

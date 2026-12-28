@@ -119,7 +119,7 @@ The "Facts" and "Open" sections below describe the repo before these steps.
 
 ## Candidate: the `src/` layout for the ECS branch
 
-Source: Jess's research, 2026-12-26 ("Project Architecture & Migration Specification"). The layout is a candidate, not a rule. It applies only if the room card method wins #130, because only that method brings the ECS rewrite. The stack in the source is Vite, TypeScript, bitECS 0.4, PixiJS, and Preact with `@preact/signals`.
+Source: Jess's research, 2026-12-26 ("Project Architecture & Migration Specification"). The layout is a candidate, not a rule. On 2026-12-28 Jess selected the stack, the folder `pokehades/`, and separate `sim/` and `render/` folders. Where they differ, `docs/specs/engine/ecs-architecture.md` wins over this section. The stack in the source is Vite, TypeScript, bitECS 0.4, PixiJS, and Preact with `@preact/signals`.
 
 ```text
 src/

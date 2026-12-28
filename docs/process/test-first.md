@@ -2,6 +2,34 @@
 
 Adapted from the ideas in mattpocock/skills (tdd). Applies to sim and data logic: combat, moves, stats, gyms, items, shops, saves. UI and feel changes are NOT test-first: use the headless smokes (`node tools/run-smokes.js`; tests tagged for file:// run there, the rest on the runner's in-memory origin) plus Jess's feel test.
 
+## The new game (`pokehades/`)
+
+Decision 2026-12-28-268-minimum-tests. The new game gets the minimum number of tests that show function and intent.
+
+| Kind | What it shows | Number |
+|---|---|---|
+| Type check and import rules | The code fits together, and the sim does not use the render | No test files |
+| System test | A rule that Jess made works, for example "increased" adds and "more" multiplies | One small file for each system that has such a rule |
+| Room test, without a browser | The fight does what Jess wants (the list below) | About 5 in total |
+| Browser test | The game starts and draws a room | One, and a few for key screens later |
+| Feel test | The game plays well | Jess, for each change |
+
+The room tests show these results:
+- The same seed and the same commands give the same fight two times. The test compares two new runs, not a saved run.
+- Lethal hits in the same step faint both units.
+- A dodge protects from the step of the button press.
+- A child attack waits for the next step.
+- Many random fights give no broken numbers, no entities that stay after their end, and no shot that follows an ID that bitECS used again.
+
+Rules:
+- A new test needs a rule that Jess made, or a bug that a feel test did not find.
+- "Relations, not values" and the retune test (step 3 of "The cycle") still apply.
+- New code gets no mutation files. Step 4 of "The cycle" applies only to the old game.
+- Vitest runs the tests. A system test sits next to its file as `name.test.ts`. A room test or a browser test goes in `pokehades/test/`.
+- The old tests stay with the old game. When the normal check covers `pokehades/`, the old tests leave it. Run them only for a fix to the old game.
+
+The sections below describe the old game, unless a rule above names them.
+
 ## Where tests live
 - Harnesses: docs/proposals/*-harness.js (node; tools/check.js finds them by name and fails on a nonzero exit or any FAIL line).
 - Mutation checks: docs/proposals/*-mutate.js (manual, `node docs/proposals/<area>-mutate.js`; check.js does not run them).
