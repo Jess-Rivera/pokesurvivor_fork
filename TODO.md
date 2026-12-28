@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #264 the map-card system (parent of the build, the result of #130): agree on the slice opening first. #267 is the terminology pass. #265 tunes the leader decks and waits for #264.
+0. #268 the ECS rewrite (parent). First is the spec `docs/specs/world/map-cards.md` on `docs/268-map-card-spec` (STATE.md has the plan), together with #267 (terminology). Then #175 manual aim, the ECS core and #264 the map-card system. #265 and #266 wait for #264.
    The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second

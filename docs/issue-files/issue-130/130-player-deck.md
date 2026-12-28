@@ -104,6 +104,7 @@ The three cards are Legendary and have the `extra-play` tag. A starter inspires 
 
 ## Open
 
+- [Open] The effect of rain on Tail Flame. The text does not name rain, so rain does not end the card now.
 - [Open] The rarity of Lost Pokemon and of Rescue.
 - [Open] The Silver room and the Training room: 1% and 2%, or a fixed reward that the player can see.
 - [Open] The place of a Lost Pokemon card or a Rescue card after it gives a Pokemon: the deck, or out of the deck.
