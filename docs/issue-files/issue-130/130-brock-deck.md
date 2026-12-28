@@ -124,6 +124,28 @@ The text of the card:
 - Thorns can make a Pokemon faint, because thorns are not an attack. Burn and poison can also make a Pokemon faint.
 - The card replaces the two older candidates, Rocky Road and Sturdy.
 
+## Energy, difficulty and signature tags (Idea, talk 15)
+
+Jess: the numbers of the table can change later (#265). A room is hard at a difficulty of 3 or more. A small bad effect from an adjacency cell adds 1.
+
+| Card | Energy | Difficulty | Signature |
+|---|---|---|---|
+| Blank room | 1 | 0 | No |
+| Scry 1, Draw 1 | 1 | None | No |
+| Move a room, Turn a room | 2 | None | No |
+| 1 Strong Elite Geodude | 2 | 2 | No |
+| 3 Elite Geodudes | 2 | 3 (hard) | No |
+| Mine | 3 | 1 | No |
+| RockSlide | 3 | 2 | Yes |
+| 1 Strong Elite Onix | 3 | 3 (hard) | No |
+| Nurse Joy's Spare Bedroom | 3 | 0, and it does not count as a clear | Yes |
+| Rock Tomb | 6 | None | Yes |
+| Brock | 8 | None | Yes |
+
+- The average card costs 2.2 energy. A full hand costs about 11, and Brock has 10 energy in card stage 1.
+- Mine has no signature tag, because one attack removes all the stacks. A player attacks all the time.
+- Rock Tomb keeps its effect for the player (Jess). It is Unique, and its drop rate is the control.
+
 ## Open
 
 - [Open] The HP of Geodude at the Gym. The thorns need a leader that has about the same HP as one starter. The rule from talk 7 in `130-room-cards.md` removes the survivor multipliers on HP. The agent thinks that this change includes the x16 of Brock (`hpMult` in `js/data/gyms.js`).

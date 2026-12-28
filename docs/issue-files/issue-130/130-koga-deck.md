@@ -66,7 +66,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`). Each
 
 > ***Hidden***: This room is played face down. Its text is revealed when the player enters it.
 
-- The player sees the owner of a Hidden room. If the player can see the energy of the leader, a large cost is a clue (Idea).
+- The player sees the owner of a Hidden room. The player sees the energy of the leader, so a large cost is a clue (Idea).
 - If the player plays a Hidden card, the leader has no information about the card for its decisions (Jess).
 
 | Card | Type | Rarity | Copies |

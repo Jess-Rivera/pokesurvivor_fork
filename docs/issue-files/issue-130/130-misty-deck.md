@@ -99,6 +99,29 @@ The effects are from Jess, except the effect of Water Pulse. The agent proposed 
 - Water Pulse does not change the Gym cell, because the Gym cell is immune.
 - Confuse Ray also applies to the wild Pokemon that the Water attacks of the player hit.
 
+## Energy, difficulty and signature tags (Idea, talk 15)
+
+Jess: the numbers of the table can change later (#265). A room is hard at a difficulty of 3 or more. A small bad effect from an adjacency cell adds 1.
+
+| Card | Energy | Difficulty | Signature |
+|---|---|---|---|
+| Blank room | 1 | 0 | No |
+| Scry 1, Draw 1 | 1 | None | No |
+| Move a room, Turn a room | 2 | None | No |
+| 3 Elite Staryus | 2 | 3 (hard) | No |
+| Battering Waves | 3 | 2, on each adjacency cell | No |
+| Undertow | 3 | 2, or 3 (hard) on a sealed cell | No |
+| Confuse Ray | 3 | 1, on each adjacency cell | Yes |
+| 1 Strong Elite Starmie | 3 | 3 (hard) | No |
+| Your next room has all 8 adjacency cells | 3 | None | No |
+| Rain | 5 | 1, on the center and on each adjacency cell | Yes |
+| Water Pulse | 6 | None | Yes |
+| Misty | 8 | None | Yes |
+
+- The average card costs 2.6 energy. A full hand costs about 13, so Misty cannot play each card.
+- The same debuff counts one time only in a room.
+- The debuffs can also make a room of the player hard. Then the player gets the bonus energy.
+
 ## Open
 
 - [Open] The center pool for a leader. The rare pool has chests and buildings, but the center of a leader has only bad effects.

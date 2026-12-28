@@ -76,6 +76,7 @@ Each side pays energy to play a card. The energy of each side at the start of a 
 
 - Each room counts as cleared, unless its card says a different thing. The cards of PokeCenter, Shop and PokeBox say that they do not count.
 - A room that has Respawn gives no extra energy when the player clears it again.
+- The player always sees the energy of the leader. The number changes during the fight stage, each time that the player clears a room.
 - A room is hard when its difficulty is above a threshold. Each modifier or card that makes a room harder needs a difficulty rating.
 
 An example that has no banked energy. The player clears the start room, and then 4 normal rooms in each fight stage:

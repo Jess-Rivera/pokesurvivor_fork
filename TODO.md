@@ -11,8 +11,8 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 on feature/130-maps (`130-card-design.md`): all 8 leaders have a first deck, and the player has a starting collection (`130-player-deck.md`). Next are the signature tags of the leader cards and a pool for the centers of leader rooms. The energy costs, the Patience of each leader, and more cell bonuses follow. Room cards are the map method of
-   #130, and they need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
+0. #264 the map-card system (parent of the build, the result of #130): agree on the slice opening first. #267 is the terminology pass. #265 tunes the leader decks and waits for #264.
+   The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
      grilling answers O1 to O13 of docs/issue-files/issue-254/254-grilling-findings.md.
@@ -32,7 +32,7 @@ The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open
 2. #126 UI work, the umbrella tracker (children #105 #156 #158 #179 #180 #230 #237 #245 to #248). Then #127 Main Menu v3.0.
    - #129 architecture review: run 1 (combat loop) filed #187 to #204, in the order of its run comment. Run 2 is
      Leader AI.
-   - Triage #203 (a possible HUD cooldown bug). #130 regions and map selection. Parked: #111, then #122.
+   - Triage #203 (the HUD cooldown ring, possibly a bug). #266 regions and map selection (blocked by #264). Parked: #111, then #122.
 3. Later evolution branch:
    - #177 Luxury Ball (1.5x friendship gains)
    - #178 Rage Fist and Psyshield Bash imports, then the Annihilape and Wyrdeer flags
