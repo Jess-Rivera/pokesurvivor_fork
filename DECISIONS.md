@@ -351,6 +351,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 ## docs
 
+- [2026-12-27, The STE grammar linter runs at the commit, and each write gets the simple linter (Jess)](docs/decisions/2026-12-27-ste-grammar-lint-moves-to-the-commit.md) (#229)
 - [2026-12-26, #262 repo restructure: kebab names, docs by kind and area, a generated DECISIONS index, a self-contained UI library (Jess)](docs/decisions/2026-12-26-262-repo-restructure-rules.md)
 - [2026-12-06, STE gets two linters, three hooks and a chat work mode that Jess starts and stops (Jess)](docs/decisions/2026-12-06-ste-linters-hooks-and-chat-work-mode.md) (#229)
 - [2026-12-05, An _Avoid_ word must not name the term above it, and its other meanings stay correct (Jess)](docs/decisions/2026-12-05-avoid-words-name-only-their-term.md) (#223)

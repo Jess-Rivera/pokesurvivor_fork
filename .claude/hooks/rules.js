@@ -9,10 +9,11 @@ const isGameCode = (rel) =>
   /^css\/.*\.css$/.test(rel);
 
 // Development text that the asd-ste100 skill covers (its Modes table). Game text is never STE.
+const isSteDraft = (rel) => /^\.ste\/drafts\/.*\.md$/.test(rel);
 const isSteDoc = (rel) =>
   /^docs\/issue-files\/.*\.md$/.test(rel) ||
   /^docs\/decisions\/[^/]+\.md$/.test(rel) ||
-  /^\.ste\/drafts\/.*\.md$/.test(rel) ||
+  isSteDraft(rel) ||
   ['DEVLOG.md', 'STATE.md', 'TODO.md'].includes(rel);
 
 const RULES = [
@@ -79,8 +80,8 @@ const RULES = [
     matches: isSteDoc,
     text:
       '[rule:ste] This file is STE text (asd-ste100 skill, Modes table). Write it in STE from the start. After each ' +
-      'write, a hook lints the edited lines (medium model) and lists hard findings to fix. Before Jess reads a build ' +
-      'plan or a plan check, run python tools/ste-lint-grammar.py --accurate --hard-only on it once.',
+      'write, a hook lints the edited lines and lists hard findings to fix. The commit hook adds the grammar findings. ' +
+      'Before Jess reads a build plan or a plan check, run python tools/ste-lint-grammar.py --accurate --hard-only on it once.',
   },
 ];
 
@@ -88,4 +89,4 @@ function matchRules(rel) {
   return RULES.filter((rule) => rule.matches(rel));
 }
 
-module.exports = { RULES, matchRules, isSteDoc };
+module.exports = { RULES, matchRules, isSteDoc, isSteDraft };

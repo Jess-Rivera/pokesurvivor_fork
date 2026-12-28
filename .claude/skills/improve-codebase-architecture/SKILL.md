@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan one area of the game code for deepening opportunities (shallow modules, leaky seams, code hard to test through its interface), write them up as a Markdown report with Mermaid before/after diagrams, then grill through the candidate Jess picks until it becomes an issue. Run only when Jess asks for an architecture review or names #129.
+description: "Scan one area of the game code for deepening opportunities (shallow modules, leaky seams, code hard to test through its interface), write them up as a Markdown report with Mermaid before/after diagrams, then grill through the candidate Jess picks until it becomes an issue. Run only when Jess asks for an architecture review or names #129."
 disable-model-invocation: true
 ---
 

@@ -114,17 +114,18 @@ function skillWasLoaded(transcriptPath, skillName) {
   return false;
 }
 
-// Runs tools/ste-lint-grammar.py --json on a file, or on stdin text when filePath is null. Returns its findings
-// array, or null when Python, spaCy or the linter fails (the hooks then fail open).
+// The two STE linters. The simple one takes about 0.2 seconds. The grammar one loads spaCy, which takes about 4.
+const STE_LINTERS = { simple: 'ste-lint.py', grammar: 'ste-lint-grammar.py' };
 const STE_LINT_TIMEOUT_MS = 60000;
-function runSteLint(input, filePath, stdinText) {
+
+// Runs one of STE_LINTERS with --json on the files. Returns its findings array (each names its file as it was passed
+// here), or null when Python or the linter fails (the hooks then fail open).
+function runSteLint(input, linter, filePaths) {
   const { spawnSync } = require('child_process');
   const root = projectDir(input);
-  const args = [path.join(root, 'tools', 'ste-lint-grammar.py'), '--json'];
-  if (filePath) args.push(path.resolve(root, filePath));
+  const args = [path.join(root, 'tools', linter), '--json', ...filePaths];
   const result = spawnSync('python', args, {
     cwd: root,
-    input: stdinText || '',
     encoding: 'utf8',
     timeout: STE_LINT_TIMEOUT_MS,
     env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
@@ -135,6 +136,16 @@ function runSteLint(input, filePath, stdinText) {
     return null;
   }
 }
+
+const HARD_LEVEL = 'advisory-free';
+// British spelling is advisory in the linter because older docs hold it, but an edit MUST change it in the lines it
+// writes (decision 2026-12-05-ste-scope-passive-and-spelling), so the hooks list it with the hard findings.
+const REPORTED_ADVISORY_RULES = new Set(['british-spelling']);
+const isHardFinding = (finding) => finding.level === HARD_LEVEL;
+const isReportedDocFinding = (finding) => isHardFinding(finding) || REPORTED_ADVISORY_RULES.has(finding.rule);
+
+// ranges: 1-based inclusive [first, last] line pairs, or null for the whole file.
+const isInRanges = (line, ranges) => !ranges || ranges.some(([first, last]) => line >= first && line <= last);
 
 // Drops heredoc bodies from a shell command, so words inside a commit message or a script never look like commands.
 // Only up to each heredoc's end marker: whatever follows the <<MARKER on its opening line, and every command after the
@@ -167,7 +178,11 @@ module.exports = {
   cutWithNote,
   blockWith,
   skillWasLoaded,
+  STE_LINTERS,
   runSteLint,
+  isHardFinding,
+  isReportedDocFinding,
+  isInRanges,
   stripHeredocs,
   stripQuotes,
   commandSegments,
