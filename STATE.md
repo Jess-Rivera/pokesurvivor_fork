@@ -5,7 +5,7 @@ Last updated: 2026-12-28, #130 talk 15 (Claude Code, home). Branch: feature/130-
 
 ## START HERE
 Talk 15 of #130 made the starting collection of the player (`130-player-deck.md`). Each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
-Continue with the signature tags of the leader cards or a pool for the centers of leader rooms. Then set the points of each rarity. The number of wild Pokemon in a room is also open, and it sets the strength of many cards.
+Continue with the signature tags of the leader cards or a pool for the centers of leader rooms. Then set how the points of the player cards change the level of the map. Each side now pays energy for its cards. The number of wild Pokemon in a room is also open, and it sets the strength of many cards.
 Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session

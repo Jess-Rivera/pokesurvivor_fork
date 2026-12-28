@@ -25,7 +25,7 @@ flowchart LR
 
 - A map has 3 card stages at most.
 - The timer burns the full time that the player is in the map. It also burns while the player walks between rooms.
-- When the timer is empty, the next card stage starts. After the levels lock, it raises the wild level (`130-board-and-gym-call.md`, "The Gym call"). It gives no energy and no cards.
+- When the timer is empty, the next card stage starts. After the levels lock, it raises the wild level (`130-board-and-gym-call.md`, "The Gym call"). The timer itself gives no energy and no cards. Cleared rooms change the energy (see "Energy (Jess, talk 15)").
 
 This timer replaces the older ruling "A timer MUST NOT be a pressure" in `130-room-cards.md`.
 
@@ -50,12 +50,45 @@ A side does one of these things on its turn:
 | Choice | Result |
 |---|---|
 | Play a card | The turn goes to the other side. An `extra-play` card can add to the turn. |
-| Pass | The other side gets one more card. Then the card stage ends. |
+| Pass | The turns of this side end. It can then play only Response cards. The other side continues until it passes too. Then the card stage ends (talk 15). |
 | Call the Gym | The caller puts the Gym on a cell. The other side gets one more card. Then the card stage ends and the levels lock. |
 
 - If a side has no cards, the result is the same as for a pass.
 - A pass takes the place of the turn. On one turn, a side cannot play a card and then pass.
-- A side that passed MAY respond to the last card of the other side.
+- A side that passed MAY respond to each card of the other side.
+
+### Energy (Jess, talk 15)
+
+Each side pays energy to play a card. The energy of each side at the start of a card stage is the sum of its rows:
+
+| Part | Player | Leader |
+|---|---|---|
+| Base | 3 | 10 |
+| Number of the card stage | + 1, 2 or 3 | + 1, 2 or 3 |
+| Each room that the player cleared since the last card stage | + 1 | - 1 |
+| Each hard room among those rooms | + 1 more | No change |
+| Energy that the side did not use in the last card stage | + all of it | + all of it |
+
+- Each room counts as cleared, unless its card says a different thing. The cards of PokeCenter, Shop and PokeBox say that they do not count.
+- A room that has Respawn gives no extra energy when the player clears it again.
+- A room is hard when its difficulty is above a threshold. Each modifier or card that makes a room harder needs a difficulty rating.
+
+An example that has 4 normal rooms cleared before each of the stages 2 and 3, and no banked energy:
+
+| Card stage | Player | Leader |
+|---|---|---|
+| 1 | 4 | 11 |
+| 2 | 9 | 8 |
+| 3 | 10 | 9 |
+
+First energy costs (Idea):
+
+| Common | Uncommon | Rare | Legendary | Unique | Class |
+|---|---|---|---|---|---|
+| 1 | 2 | 3 | 5 | 6 | 8 |
+
+- Idea: the timer lets an average player clear 3 or 4 rooms for each card stage, because the two sides are about equal there.
+- Idea: Nurse Joy's Spare Bedroom also says that it does not count, because it has a PokeCenter.
 
 ### Extra plays (Jess)
 
@@ -73,8 +106,10 @@ The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so 
 
 ### Points (Jess)
 
-- Points are the only cost of a card. Player cards raise the level, and leader cards lower it (`130-board-and-gym-call.md`, "Points: the rope").
-- A canceled card still pays its points. The rule applies to the two sides.
+- A card has two costs: energy and points. The energy limits what a side can play now. The points of the player cards raise the level.
+- The cards of the leader do not move the level (talk 15). The reason: a stronger deck made its own leader weaker.
+- Each leader card still has points, for the player who gets a copy of it (Idea).
+- A canceled card of the player still pays its points.
 - A common card has the lowest points. The low points are the reason to play it.
 
 ### The Gym (Jess)
@@ -96,7 +131,6 @@ Ideas for the Gym:
 | Format | Why it is not in use |
 |---|---|
 | A shared gauge, as in the Digimon card game | The last play of the leader is almost free, because no side can use the overspend |
-| Energy for each side, with more energy for each cleared room | A side can pass early and waste the energy of the other side. Points already give each card a cost. |
 | The timer sets the number of cards in the hand | Jess said no |
 
 ## Card types (Jess)
@@ -314,10 +348,14 @@ First cards (Idea):
 
 - [Open] Three card stages, or all cards at the start of the map (Jess asked in talk 13). The agent proposed to keep three and to test the pace in a prototype that has fights. Jess did not rule on it.
 - [Open] The burn time of the timer.
+- [Open] The energy cost of each card, the difficulty ratings and the threshold of a hard room.
+- [Open] How the points of the player cards change the level of the map.
+- [Open] The cost of an extra play and of a second response in a chain: energy, points or the two. The old rules used points only.
+- [Open] The energy of a canceled card: the side loses it or keeps it.
 - [Open] The shape of the footprint on each card. Turn a room has no effect on a shape that is the same on each side, for example a Plus.
 - [Open] The change in level for one card stage. In a paper test against Brock, two full hands changed the level by less than 0.2.
 - [Open] The steps of the cost multiplier for extra plays.
-- [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
+- [Open] The points of a Class card that the player plays. A Class card of the leader does not move the level (talk 15).
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.

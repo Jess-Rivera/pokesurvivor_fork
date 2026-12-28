@@ -64,18 +64,19 @@ The number of Response cards sets how frequently the game stops the player (Idea
 
 ## Points: the rope (Jess)
 
+Talk 15 changed this section. Only the cards of the player move the level, and each side pays energy for its cards (`130-card-design.md`, "Energy (Jess, talk 15)").
+
 - Each card MUST have a point cost. Action cards and Response cards have one too.
 - The points move the level of the monsters and of the leader. The current placeholder is 100 points for 1 level.
 - The level also rises by a constant amount at each card stage (the steady rise). The amount MUST match the number of levels that an average player gets in one card stage cycle.
-- The cards of the leader MUST have a negative point cost. Thus the two sides share one rope.
 - After the lock, the points move only the wild level. The lock applies only to the player and the leader.
 
 | Side | A strong card | The price |
 |---|---|---|
 | Player | Helps the player | The monsters and the leader get stronger |
-| Leader | Hurts the player | The monsters and the leader get weaker |
+| Leader | Hurts the player | Energy only (talk 15) |
 
-Why the steady rise is necessary (Idea): the two sides mostly cancel each other on the rope. But the player gets XP during the full map. Without the rise, a player who waits always wins.
+Why the steady rise is necessary (Idea): the player gets XP during the full map. Without the rise, a player who waits always wins.
 
 ## The Gym call (Jess)
 

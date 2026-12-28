@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #130 on feature/130-maps (`130-card-design.md`): all 8 leaders have a first deck, and the player has a starting collection (`130-player-deck.md`). Next are the signature tags of the leader cards and a pool for the centers of leader rooms. The points of each rarity, and more cell bonuses follow. Room cards are the map method of
+0. #130 on feature/130-maps (`130-card-design.md`): all 8 leaders have a first deck, and the player has a starting collection (`130-player-deck.md`). Next are the signature tags of the leader cards and a pool for the centers of leader rooms. How the points of the player cards change the level, the energy costs, and more cell bonuses follow. Room cards are the map method of
    #130, and they need a full ECS rewrite. (issue to file) The room card terminology pass. The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
