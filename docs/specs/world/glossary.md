@@ -79,3 +79,70 @@ Rule: docs/issue-files/issue-130/130-brock-deck.md "Rock Tomb (Jess)"
 A boon and a curse that come together. The player sees the word in the game.
 
 Rule: docs/specs/world/map-cards.md section 6
+
+**Class**:
+A type of Map Card. It gives a strong Curseboon that changes the game until the player beats the leader.
+
+Rule: docs/specs/world/map-cards.md section 8
+
+**Unique**:
+The highest rarity of a Map Card. A deck has one copy of a Unique card at most.
+
+Rule: docs/specs/world/map-cards.md section 8
+
+**Start**:
+The room where the map starts. It has a fight.
+
+_Avoid_: start room
+
+Rule: docs/specs/world/map-cards.md section 1
+
+**Center**:
+The middle cell of the footprint of a room card, and the effect on that cell.
+
+_Avoid_: main effect
+
+Rule: docs/specs/world/map-cards.md section 8
+
+**Deck**:
+The 40 to 60 Map Cards that a side brings to a map.
+
+Rule: docs/specs/world/map-cards.md section 8
+
+**Draw pile**:
+The cards of the deck that a side did not draw yet.
+
+_Avoid_: draw deck
+
+Rule: docs/specs/world/map-cards.md section 8
+
+**Link**:
+A corridor between two rooms that are next to each other. A room has 4 links at most.
+
+Rule: docs/specs/world/map-cards.md section 4
+
+**Portal**:
+The connection between two cells on the map of Sabrina.
+
+_Avoid_: warp
+
+Rule: docs/specs/world/map-cards.md section 4
+
+**Map level**:
+The level that the timer raises until the Level Lock.
+
+_Avoid_: timer level
+
+Rule: docs/specs/world/map-cards.md section 3
+
+**Bonus cell / cell bonus**:
+A cell of the board that has a bonus / the bonus on that cell.
+
+Rule: docs/specs/world/map-cards.md section 6
+
+**Pokebox Terminal**:
+The building that lets the player bring a Pokemon from the Pokebox into the run.
+
+_Avoid_: PokeBox (for the building)
+
+Rule: docs/specs/world/map-cards.md section 4

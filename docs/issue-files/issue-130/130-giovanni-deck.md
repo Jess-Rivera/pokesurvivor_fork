@@ -103,7 +103,7 @@ The deck has 13 Rooms, 19 Actions, 7 Responses and 1 Class card. Each card that 
 
 > **Team Rocket's Payroll** (Response, Rare, *Team Rocket*)
 > Play this card when your opponent plays a card.
-> You may search your draw deck for a card that has the *Team Rocket* tag. Put it into your hand. Then shuffle your draw deck.
+> You may search your draw pile for a card that has the *Team Rocket* tag. Put it into your hand. Then shuffle your draw pile.
 > That card is not discarded from your hand at the end of this Card Phase.
 
 - The job of the card is to find the Class card early.

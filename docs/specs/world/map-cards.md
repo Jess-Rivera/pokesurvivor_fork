@@ -13,7 +13,7 @@
 - `[Open]` is a question that has no answer. The section "Open questions" lists them.
 - Each number is a placeholder for tuning, except the level targets.
 - In this spec and on the text of a card, "card" always means a Map Card. The upgrade that the player picks at a level-up is a Level-Up Choice.
-- Jess did not choose all the terms yet (#267).
+- Jess approved the terms (#267). They are in docs/specs/world/glossary.md.
 
 ## 1. Map flow
 

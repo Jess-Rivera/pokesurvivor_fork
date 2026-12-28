@@ -19,14 +19,14 @@ The agent gave the facts about the source games from memory.
 ## The map (Jess)
 
 - The board is 10 x 10. Each height is 0.
-- When the game makes the map, each cell gets 3 or 4 links to other cells. A link is a portal and goes in the two directions. A link uses one of the links of each of its two cells.
-- The links of a cell show (the linked cells glow) when a room is on the cell.
+- When the game makes the map, each cell gets 3 or 4 portals to other cells. A portal works in the two directions. It counts as one of the portals of each of its two cells.
+- The portals of a cell show (the linked cells glow) when a room is on the cell.
 - A portal works only if the two linked cells have rooms.
 - A side can place a room only on a cell that is linked to a room on the board. Thus "next to a room" means "linked to a room" on this map.
 - A room cannot touch another room, also not at a corner.
 - The Gym ignores the rules of the map. Empty rooms can connect it to the map (`docs/specs/world/map-cards.md`, "Empty rooms"). Planned Encounter sets a different cell.
 - A card that moves a room can move it only to a legal cell. The room MUST stay linked.
-- Sabrina knows all links. The player knows only the links that show.
+- Sabrina knows all portals. The player knows only the portals that show.
 - The rooms have very few wild Pokemon. 70% are Psychic and 30% are locals.
 
 Idea: two linked cells do not touch each other, because they could not have rooms at the same time.
@@ -38,7 +38,7 @@ Pokemon for the two groups (Idea):
 | Psychic | Abra, Drowzee, Slowpoke, Exeggcute | Kadabra, Hypno, Mr. Mime, Jynx |
 | Locals | Pidgey, Meowth, Growlithe, Vulpix | Mankey, Machop, Hitmonlee, Hitmonchan |
 
-Results of a simulation of 1,500 random maps (10 x 10, 3 or 4 links):
+Results of a simulation of 1,500 random maps (10 x 10, 3 or 4 portals):
 
 | Measure | Result |
 |---|---|
@@ -129,19 +129,19 @@ For each discard card, the opponent chooses the cards.
 > Until this room connects to Start, only Astral Projection and Planned Encounter can be placed on its linked cells.
 > This room has 3 wild Pokemon.
 > The next line applies when this room is placed and at least 3 Astral Projections are on the board.
-> You may search your draw deck for Planned Encounter and put it into your hand. Then shuffle your draw deck.
+> You may search your draw pile for Planned Encounter and put it into your hand. Then shuffle your draw pile.
 
 > **Planned Encounter** (Room, Legendary)
 > This card cannot be discarded from your hand.
 > This room must be linked to Astral Projection or to a room that connects to Start.
 > The Gym can only be placed in this room. It replaces this room.
 > The next two lines apply when the Gym is placed and this room does not connect to Start.
-> Each room except Start gains 1 link to a random Astral Projection that connects to this room.
-> If no other room connects to Start, Start gains the link too.
+> Each room except Start gains 1 portal to a random Astral Projection that connects to this room.
+> If no other room connects to Start, Start gains the portal too.
 
 > **Trick Room** (Room, Legendary)
 > In this room, the cooldown of each move is 10 seconds minus its normal cooldown, and at least 0.5 seconds.
-> When this room is placed, you may search your draw deck for Planned Encounter and put it into your hand. Then shuffle your draw deck.
+> When this room is placed, you may search your draw pile for Planned Encounter and put it into your hand. Then shuffle your draw pile.
 
 - Sabrina plays the map backwards. She makes a branch that the player cannot get to, and she sets the cell of the Gym there.
 - Idea: Astral Projection obeys the rule that rooms cannot touch.
@@ -157,7 +157,7 @@ For each discard card, the opponent chooses the cards.
 > **Accept Defeat** (Response, Rare)
 > Play this card when your opponent plays an Action or Response card.
 > Your opponent may choose one *offer*. The offer replaces the play of that card.
-> If your opponent chooses nothing, you may search your draw deck for a card and put it into your hand. Then shuffle your draw deck.
+> If your opponent chooses nothing, you may search your draw pile for a card and put it into your hand. Then shuffle your draw pile.
 
 > **Bring Back** (Action, Rare) *Consumable*
 > When your last Pokemon would faint, choose one of your Pokemon. It is revived at full HP with no statuses, and the Gym does not end.

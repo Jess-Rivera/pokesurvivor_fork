@@ -1,8 +1,8 @@
-# 267: Map-card words that need a choice
+# 267: Map-card terms
 
-The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This list has the words that Jess must choose. No row ranks an option.
+Jess approved each term in this file on 2026-12-28. The definitions are in `docs/specs/world/glossary.md`, and the TR Shop is in `docs/specs/items/glossary.md`.
 
-## Terms that Jess chose (2026-12-28)
+## Terms that Jess chose
 
 | Term | Meaning |
 |---|---|
@@ -19,11 +19,13 @@ The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This 
 | Entombed | A Pokemon that Rock Tomb removes from the Gym |
 | Stat Stage | One step of a stat change |
 | Evolution Stage | One step of an evolution line |
+| Class | A card type |
+| Unique | A rarity |
 | Curseboon | A boon and a curse together. The player sees the word in the game. |
 
 Rule from Jess: a term is specific. Thus a word that has more than one meaning gets a second word, for example "Level Lock", "sealed cell" and "Stat Stage".
 
-## One word that has more than one meaning
+## Words that keep more than one meaning
 
 | Word | Meaning in the map-card system | Other meanings |
 |---|---|---|
@@ -34,9 +36,9 @@ Rule from Jess: a term is specific. Thus a word that has more than one meaning g
 | Level | Map level, wild level, leader level, player level | The out-of-run level of a copy |
 | Loop | A run has one loop in the new game | A run continues to the next loop in the current game |
 
-## One concept that has more than one word
+## One word for each concept
 
-| Concept | Words in the talks | Word in the spec |
+| Concept | Words in the talks | Approved word |
 |---|---|---|
 | The room where the map starts | Start, start room | Start |
 | The middle cell of a room card and its effect | Center, main effect | Center |
@@ -49,7 +51,7 @@ Rule from Jess: a term is specific. Thus a word that has more than one meaning g
 | The building that swaps a Pokemon | PokeBox, Pokebox, Pokebox Terminal | Pokebox Terminal |
 | The shop building | Shop, TR Shop | TR Shop |
 
-## Names that are not final
+## Names that wait for the tuning
 
 | Name | What it is |
 |---|---|

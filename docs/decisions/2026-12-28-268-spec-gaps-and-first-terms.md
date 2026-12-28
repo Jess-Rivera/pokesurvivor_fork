@@ -16,6 +16,7 @@ canonical: "docs/specs/world/map-cards.md"
 - A term is specific: Level Lock is not the same as the doors that lock or the cards Lock One and Lock Two. "Blank room" is now "base room".
 - The parts of a map are the Card Phase and the Fight Phase. "Stage" is only for a Stat Stage or an Evolution Stage.
 - "Sealed" is only for a -2 cell. A Pokemon that Rock Tomb removes is Entombed.
-- Curseboon is the final word, and the player sees it.
+- Curseboon is the final word, and the player sees it. Class and Unique are also final.
+- Jess approved the other words of the spec. The list is in docs/specs/world/glossary.md.
 
 Canonical: docs/specs/world/map-cards.md.

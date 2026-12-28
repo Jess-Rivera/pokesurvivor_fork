@@ -130,7 +130,7 @@ The deck has 19 Rooms, 20 Actions and 1 Class card. It has no Response card.
 > In this room, Fire attacks ignore resistances to Fire.
 > Adjacency: a roll from the pool (1 to 2%).
 
-- Burning Knowledge has no adjacency effect. The lava is a part of its main effect.
+- Burning Knowledge has no adjacency effect. The lava is a part of its center effect.
 - Boiler is only for the rooms on the way. It does not affect the Gym.
 - Boiler applies to the two sides. Lapras and Dewgong take double damage in it, because only the weakness of their Ice type counts.
 
