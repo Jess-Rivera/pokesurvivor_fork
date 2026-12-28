@@ -48,7 +48,7 @@ Jess set the size of 30, and the 2 copies of Lost Pokemon and of Rescue. The oth
 
 | Card | Type | Rarity | Copies | Draft text |
 |---|---|---|---|---|
-| Blank room | Room | Common | 4 | No text. It has a normal fight. |
+| Base room | Room | Common | 4 | No text. It has a normal fight. |
 | Silver room | Room | Common | 3 | Wild Pokemon in this room drop 1% increased Silver. |
 | Berry room | Room | Common | 3 | When this room is cleared, 1 random berry appears in it. |
 | Training room | Room | Uncommon | 2 | Wild Pokemon in this room give 2% increased XP. |

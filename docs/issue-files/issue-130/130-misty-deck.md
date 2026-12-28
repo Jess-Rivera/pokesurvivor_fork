@@ -62,7 +62,7 @@ The text of the card:
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Staryus | Room | Uncommon | 3 |
@@ -105,7 +105,7 @@ Jess: the numbers of the table can change later (#265). A room is hard at a diff
 
 | Card | Energy | Difficulty | Signature |
 |---|---|---|---|
-| Blank room | 1 | 0 | No |
+| Base room | 1 | 0 | No |
 | Scry 1, Draw 1 | 1 | None | No |
 | Move a room, Turn a room | 2 | None | No |
 | 3 Elite Staryus | 2 | 3 (hard) | No |

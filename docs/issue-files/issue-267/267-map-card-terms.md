@@ -9,16 +9,19 @@ The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This 
 | Map Card | A Room, Action, Response or Class card. The text of a card can use only "card". |
 | Level-Up Choice | The upgrade that the player picks at a level-up. The format of level-ups may change. |
 | Patience | The score that the game compares with the energy that the player spent. The name is final. |
+| Base room | The Common room card that has a normal fight and no text. The talks call it "blank room". |
+| Empty room | A room that the game adds on the path to the Gym. It has no fight. |
+| Level Lock | The leader level and the player level stop after the Gym call |
+| Door Lock | The doors of a room close until its last wave. The agent made this name from the pattern of Level Lock. |
+
+Rule from Jess: a term is specific. Thus a word that has more than one meaning gets a second word, for example "Level Lock", "sealed cell", "card stage" and "stat stage".
 
 ## One word that has more than one meaning
 
 | Word | Meaning in the map-card system | Other meanings |
 |---|---|---|
 | Board | The grid of cells | The UI library board, and the PokeSwarm board. The player sees neither one. |
-| Stage | Card stage, fight stage | A stat stage (docs/specs/moves/glossary.md), and an evolution stage |
-| Lock | The levels lock after the Gym call | The doors lock, the swap lock, and the cards Lock One and Lock Two |
 | Class | A card type | A trainer class in the source games, and a class in code |
-| Sealed | A -2 cell | A Pokemon that Rock Tomb seals |
 | Unique | A rarity | The usual meaning, "the only one" |
 | Response | A card type | Each play that answers another play |
 | Level | Map level, wild level, leader level, player level | The out-of-run level of a copy |
@@ -34,7 +37,7 @@ The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This 
 | The cards that a side did not draw yet | Draw pile, draw deck, deck | Draw pile |
 | The connection between two cells of Sabrina | Portal, warp, link | Portal |
 | The level of the map | Level of the map, map level, timer level | Map level |
-| The rise of the wild level after the lock | Escalation, "the wild level rises" | "The wild level rises" |
+| The rise of the wild level after the Level Lock | Escalation, "the wild level rises" | "The wild level rises" |
 | A cell that has a bonus | Bonus cell, cell bonus | Bonus cell for the cell, and cell bonus for the bonus |
 | The building that swaps a Pokemon | PokeBox, Pokebox, Pokebox Terminal | Pokebox Terminal |
 | The shop building | Shop, TR Shop | TR Shop |
@@ -45,5 +48,4 @@ The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This 
 |---|---|
 | Difficulty rating | The number that makes a room hard. Jess: the term is for rooms only. |
 | Curseboon | A boon and a curse together |
-| Empty room | A room that the game adds on the path to the Gym. It is near the name "blank room", which has a fight. |
 | Strong Elite | A card name. Its difference from an Elite is open (#265). |

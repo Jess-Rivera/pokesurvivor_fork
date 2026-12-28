@@ -13,5 +13,6 @@ canonical: "docs/specs/world/map-cards.md"
 - A Move Trainer room does not count as a cleared room.
 - Negative XP and the lost level stay in the game.
 - Terms: Map Card, and Level-Up Choice for the upgrade at a level-up. The name Patience is final.
+- A term is specific: Level Lock is not the same as the doors that lock or the cards Lock One and Lock Two. "Blank room" is now "base room".
 
 Canonical: docs/specs/world/map-cards.md.

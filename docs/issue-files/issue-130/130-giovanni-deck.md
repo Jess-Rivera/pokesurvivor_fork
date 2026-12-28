@@ -60,7 +60,7 @@ Pokemon for the three groups (Idea):
 
 ## The deck (Jess)
 
-Rocket Hideout replaces the blank room of the base (`130-card-design.md`).
+Rocket Hideout replaces the base room of the base (`130-card-design.md`).
 
 | Card | Type | Rarity | Copies | *Team Rocket* tag |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ The deck has 13 Rooms, 19 Actions, 7 Responses and 1 Class card. Each card that 
 ### Rocket Hideout (Jess)
 
 > **Rocket Hideout** (Room, Common, *Team Rocket*)
-> This is a blank room.
+> This is a base room.
 > When you place it, you may place a second copy on another legal cell. The second copy costs 0 energy and does not make another copy.
 
 - Idea: the second copy can go next to the first one.

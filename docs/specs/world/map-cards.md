@@ -25,7 +25,7 @@ flowchart LR
   B --> D{Was it fight stage 3?}
   D -- no --> A
   D -- yes --> F[The game places the Gym]
-  G -- yes --> L[Levels lock]
+  G -- yes --> L[Level Lock]
   F --> L
   L --> H[Go to the Gym while the wild level rises]
 ```
@@ -34,7 +34,7 @@ flowchart LR
 2. A map has 3 card stages at most. A fight stage follows each one.
 3. In a card stage, the two sides play cards. In a fight stage, the player explores rooms and clears them.
 4. A side can call the Gym in each card stage. If no side does, the game places the Gym at the end of fight stage 3.
-5. When the Gym is on the board and the card stage ends, the levels lock. No more card stages follow.
+5. When the Gym is on the board and the card stage ends, the Level Lock starts. The leader level and the player level do not change after it. No more card stages follow.
 6. The player goes to the Gym and fights the leader.
 
 A run has one loop. It ends after the last boss of the region.
@@ -46,7 +46,7 @@ A run has one loop. It ends after the last boss of the region.
 - When the timer is empty, the fight stage ends and the next card stage starts.
 - A walk uphill can burn the timer faster (section 5).
 - The timer itself gives no energy and no cards.
-- After the levels lock, the timer continues. Each time it is empty, the wild level rises by 1 and the timer starts again.
+- After the Level Lock, the timer continues. Each time it is empty, the wild level rises by 1 and the timer starts again.
 
 `[Proposed]` rules for the edge cases:
 
@@ -60,7 +60,7 @@ A run has one loop. It ends after the last boss of the region.
 
 ## 3. Levels
 
-| Level | Before the lock | After the lock |
+| Level | Before the Level Lock | After the Level Lock |
 |---|---|---|
 | Map level | Starts at the base level of the map. The timer raises it. | Has no more use |
 | Wild level | The map level | Rises by 1 each time the timer is empty |
@@ -70,7 +70,7 @@ A run has one loop. It ends after the last boss of the region.
 - The map level gets to the target level of the leader at the end of fight stage 3.
 - The game pays the banked XP when the player beats the Gym.
 - All the Pokemon of a leader have one level, as the team of the player does.
-- A bad lock gets no special help. It is part of the game.
+- A bad Level Lock gets no special help. It is part of the game.
 
 | Gym | Leader | Base level | Target level |
 |---|---|---|---|
@@ -165,9 +165,9 @@ C  D
 
 ### Rooms and doors
 
-- When the player goes into a room that the player did not clear before, all its doors MUST lock. They MUST open after the last wave.
+- When the player goes into a room that the player did not clear before, the Door Lock MUST start: all doors of the room close. They MUST open after the last wave.
 - A room is cleared when its last enemy faints.
-- A safe room is a room that has a building: a Move Trainer, a TR Shop, a PokeCenter or a Pokebox Terminal. It has no fight, and its doors do not lock.
+- A safe room is a room that has a building: a Move Trainer, a TR Shop, a PokeCenter or a Pokebox Terminal. It has no fight and no Door Lock.
 - A PokeCenter heals one time only, unless its card says a different thing.
 - A Pokebox Terminal works one time only. A deck MUST NOT have more than one Pokebox Terminal card.
 - An early room has about 8 to 10 enemies. Some rooms are larger than the screen, but not many screens large.
@@ -191,7 +191,7 @@ First enemy counts:
 - Only leader cards and cell bonuses MAY give Respawn.
 - The room gets its enemies again when the player leaves it.
 - Each respawn adds 1 enemy level in that room.
-- A respawned room MUST NOT lock its doors. The player MAY walk across it and not clear it.
+- A respawned room MUST NOT have a Door Lock. The player MAY walk across it and not clear it.
 - The enemies of a respawned room chase the player out of the room and through doors.
 - The last kill counts as a clear, inside or outside the room.
 
@@ -208,10 +208,10 @@ First enemy counts:
 | +1 | x1.1 | The footprint and 1 spill cell |
 | 0 | x1 | The footprint |
 | -1 | x0.8 | The footprint without 1 random adjacency cell |
-| -2 | x0.6 | Sealed: only the cell of the card |
+| -2 | x0.6 | Sealed cell: only the cell of the card |
 
 - If an effect has no number, the height changes only its reach.
-- A -2 cell is sealed. No adjacency effect goes in or out, unless the text of a card says a different thing.
+- A -2 cell is a sealed cell. No adjacency effect goes in or out, unless the text of a card says a different thing.
 - The player MUST see each random result before the placement. `[Proposed]` The game rolls these results when it makes the map.
 
 ### Spill
@@ -405,7 +405,7 @@ First energy costs `[Proposed]`:
 
 | Rarity | Function | Pool |
 |---|---|---|
-| Common | Helps on this map | Blank, Silver, berries |
+| Common | Helps on this map | Base room, Silver, berries |
 | Uncommon | Adds variety | XP, PokeCoin, item drops, a small chest, buildings |
 | Rare | The room does something | A large chest, an Elite, small patches that boost a type, buildings that have a modifier |
 | Legendary | The rules of the room change | Field effects, evolution changes, card drops |
@@ -455,12 +455,12 @@ First energy costs `[Proposed]`:
 
 - The Gym is not a card. Each side can call it on its turn, in each card stage, in place of a card.
 - The side that calls the Gym selects its cell. The Gym shows on the board at once.
-- The other side gets one more card. Then the card stage ends and the levels lock.
+- The other side gets one more card. Then the card stage ends and the Level Lock starts.
 - The game puts the Gym on a legal cell in two cases:
   1. The timer of fight stage 3 ends, and no side called the Gym.
   2. Only one legal cell remains. The game checks the number of legal cells after each placement.
 - A placement that lowers the number of legal cells from 2 or more to 0 is illegal.
-- `[Proposed]` When the game places the Gym, the levels lock at once, and no side gets one more card.
+- `[Proposed]` When the game places the Gym, the Level Lock starts at once, and no side gets one more card.
 - No card can move the Gym.
 - The Gym ends as soon as a side has no Pokemon that can fight.
 - An early call has no extra rule. The price for the player is a weak team on the next map.
@@ -489,18 +489,18 @@ A cell is legal for the Gym when the three rules are true:
 The Gym does not have to be next to a room. If it is not, the game fills the path between the map and the Gym with empty rooms.
 
 - An empty room has no fight, no reward and no effect. It costs only the time of the walk.
-- An empty room is not a blank room. A blank room has a fight.
+- An empty room is not a base room. A base room has a fight.
 - Empty rooms also connect the Gym on the map of Sabrina. `[Proposed]` There, the path uses the portals.
 - The path is the shortest one. If two paths are equal, the result is random.
 
 ## 10. Leader decks
 
 - The first half of a leader deck is the same base for each leader. The second half is custom.
-- Sabrina does not use the base. Giovanni has Rocket Hideout in place of the blank room. Brock has more copies of two base cards.
+- Sabrina does not use the base. Giovanni has Rocket Hideout in place of the base room. Brock has more copies of two base cards.
 
 | Card of the base | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elites of the Pokemon of the leader | Room | Uncommon | 3 |

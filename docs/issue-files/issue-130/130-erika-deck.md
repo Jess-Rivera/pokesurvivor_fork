@@ -61,7 +61,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`).
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Glooms | Room | Uncommon | 3 |
