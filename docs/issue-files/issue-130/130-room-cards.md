@@ -486,8 +486,8 @@ ECS rules from Jess:
 - Stage multipliers MUST become timed modifiers. The move to a manual attack and aim system comes before the ECS rewrite or with it (#175).
 - A system MUST compute derived stats (for example Atk) at each read. A system MUST NOT keep them in a component. The current getters (for example `get atk()`) work this way.
 - Development MUST use a Vite dev server. Jess uses Vite in other projects.
-- The shipped build MUST still boot on `file://` (#216).
-- `[Proposed]` Jess leans to bitECS for the ECS library.
+- The shipped build MUST run from a host, not from `file://` (decision `2026-12-26-216-hosted-build-only`).
+- The ECS library is bitECS 0.4.0 (decision `2026-12-28-268-ecs-stack`). The spec for the ECS is `docs/specs/engine/ecs-architecture.md`.
 
 Facts from the talk (Idea). None of these items ranks an option.
 
@@ -511,7 +511,7 @@ Facts from the talk (Idea). None of these items ranks an option.
 
 ### ECS libraries (Idea)
 
-GitHub figures on 2026-12-26. The library choice is `[Open]`. Jess decides it. None of these rows ranks an option.
+GitHub figures on 2026-12-26. Jess selected bitECS on 2026-12-28. None of these rows ranks an option.
 
 | Option | GitHub stars | Last push | License | Status | Component storage | Relations |
 |---|---|---|---|---|---|---|
@@ -560,7 +560,7 @@ Facts from the talk. None of these items ranks an option.
 | Entry | Vite uses an HTML file as its entry. `dev.html` becomes that entry. |
 | Imports | `import` statements replace the `<script>` list of `dev.html` and the `NEED` list in `js/main.js`. |
 | Console | The `G` namespace on `dev.html` is the debug path. Modules must put the parts that Jess reads on `window.G`. |
-| Default build | `vite build` writes `<script type="module">` and chunk files that have hashes. A browser blocks module scripts on `file://`. Thus the default output fails #216. |
+| Default build | `vite build` writes `<script type="module">` and chunk files that have hashes. A browser blocks module scripts on `file://`. The build runs from a host, so the default output works (decision `2026-12-26-216-hosted-build-only`). |
 | Build fixes | `vite-plugin-singlefile` puts all JS and CSS into one `index.html`. An IIFE output with `inlineDynamicImports` gives one classic script, as `js/app.min.js` is now. |
 | `tools/build.js` | It writes `index.html`, `js/app.min.js` and `version.json`. A Vite build replaces it or runs inside it. |
 | Other files | `sw.js` may list file names to cache. ONBOARDING.md section 3 says that the game has no build step. The `format` script lists globs for the current files. |
@@ -637,11 +637,8 @@ Games that use a similar pattern:
 - [Open] "+10% Common monster spawn" needs a spawn tier. `js/systems/spawner.js` has no Common, Uncommon or Rare tier now.
 - [Open] Does a lava puddle still burn a Pokemon that is not a Fire type? In `js/world/world.js`, lava burns in the volcano biome.
 - [Open] Does the "Card Stage" prompt of a safe room work one time only? The agent proposes yes.
-- [Open] ECS: which library, or an own ECS? Jess leans to bitECS (see "ECS libraries").
-- [Open] Vite: which build gives a single file that boots on `file://`: `vite-plugin-singlefile` or an IIFE output?
+- Closed 2026-12-28: the ECS library is bitECS 0.4.0, the language is TypeScript, and the build runs from a host. The minimum tests are in `docs/process/test-first.md`.
 - [Open] Vite: do Preact, the hooks, htm and signals move to npm or stay in `js/vendor/`?
-- [Open] Vite: plain JS with `// @ts-check`, or TypeScript?
-- [Open] The rule that limits the test count.
 - [Open] Do Spawn Level points also raise the leader's set level?
 - [Open] Does the Spawn Level total carry to the next map?
 - [Open] Does a removed card add its Spawn Level points? Does the gym card have points?
