@@ -1,14 +1,15 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-28, #130 talk 14 (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-28, #130 talk 15 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 14 of #130 completed the first pass of Blaine and Giovanni, and made a new deck for Brock. Thus each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
-Continue with a pool for the centers of leader rooms, then the points of each rarity. The number of wild Pokemon in a room is also open, and it sets the strength of many cards.
+Talk 15 of #130 made the starting collection of the player (`130-player-deck.md`). Each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
+Continue with the signature tags of the leader cards or a pool for the centers of leader rooms. Then set the points of each rarity. The number of wild Pokemon in a room is also open, and it sets the strength of many cards.
 Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session
+- The player starts with 45 cards: a baseline of 30, 12 theme cards and 3 region cards. The collection is permanent.
 - The deck of Blaine has 40 cards. It fills rooms with lava, asks trivia and gives rooms Respawn.
 - Laboratory is a Unique room card, the first one of a leader. It changes one type into another type in one cell.
 - Giovanni has a 6 x 6 board and a deck of 40 cards. Each kill on his map gives him stacks of damage (Silver Tipped).
@@ -25,7 +26,7 @@ Jess usually writes the first version of a card, and the agent checks its litera
 
 ## Open owner decisions
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
-- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the eight `130-<leader>-deck.md` files and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
+- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the eight `130-<leader>-deck.md` files, `130-player-deck.md` and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 

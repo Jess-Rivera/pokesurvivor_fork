@@ -358,6 +358,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #130 card text uses increased and reduced (they add) and more and less (each multiplies) (Jess)](docs/decisions/2026-12-28-130-reduced-and-less-on-cards.md)
 - [2026-12-28, #130 the Class card Sabrina shows decks and hands and saves a Psychic Pokemon at 1 HP, and her map uses warps (Jess)](docs/decisions/2026-12-28-130-sabrina-card-and-warp-map.md)
 - [2026-12-28, #130 Sabrina attacks the hand, offers a skip of her map, and plays on a 10 x 10 board of linked portals (Jess)](docs/decisions/2026-12-28-130-sabrina-deck-and-portal-board.md)
+- [2026-12-28, #130 the player starts with a permanent collection of 45 cards: a baseline of 30, 12 theme cards and 3 region cards (Jess)](docs/decisions/2026-12-28-130-starting-collection-of-the-player.md)
 - [2026-12-28, #130 a walk uphill burns the timer faster, and the timer raises the wild level after the lock (Jess)](docs/decisions/2026-12-28-130-uphill-time-and-timer-after-lock.md)
 - [2026-12-27, #130 a run has one loop and then ends (Jess)](docs/decisions/2026-12-27-130-a-run-has-one-loop.md)
 - [2026-12-27, #130 cards go next to any room on a board and come back, and each side can call the Gym, which locks the levels (Jess)](docs/decisions/2026-12-27-130-board-and-gym-call.md)

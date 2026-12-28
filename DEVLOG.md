@@ -401,3 +401,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided: decisions 2026-12-28-130-blaine-deck-lava-and-laboratory, 2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout and 2026-12-28-130-brock-wall-and-caretaker-deck. The TM card of Blaine is Overheat.
 - Broke: nothing.
 - Stopped at: all 8 leaders have a first deck. A pool for the centers of leader rooms is next.
+
+## 2026-12-28 (Claude Code, home): #130 talk 15, the first card collection of the player
+- Changed: new file `130-player-deck.md` has the baseline, the theme cards and the region cards of Kanto. No game code changed.
+- Decided (Jess): decision 2026-12-28-130-starting-collection-of-the-player.
+- Broke: nothing.
+- Stopped at: the signature tags of the leader cards and the pool for the centers of leader rooms are next.

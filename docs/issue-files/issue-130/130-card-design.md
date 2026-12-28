@@ -319,5 +319,6 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The deck of Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. The deck of Giovanni is in `130-giovanni-deck.md`.
+- Each of the 8 leaders has a first deck, in its `130-<leader>-deck.md` file. The starting collection of the player is in `130-player-deck.md`.
+- [Open] The leader cards that get the signature tag. Only a tagged card can drop as a permanent card (talk 15).
 - [Open] The rarity of the Lost and Rescue room cards.
