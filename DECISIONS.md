@@ -12,6 +12,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 ## moves
 
+- [2026-12-28, #175 each move fires at the cursor from its own button, auto-aim and bonds go away, and manual aim is a part of the ECS build (Jess)](docs/decisions/2026-12-28-175-manual-aim-rules.md) (#268)
 - [2026-11-29, #141 Part D rulings: crit stages, Dragon Cheer, Taunt, Mimic, Rollout (Jess)](docs/decisions/2026-11-29-141-part-d-rulings.md)
 - [2026-11-27, #141 round R: rulings for the 8 evolution moves; a batch joins the pools when signed off (Jess)](docs/decisions/2026-11-27-141-round-r-rulings-for-the-evolution-moves.md) (#175)
 - [2026-11-21, ball centring keeps the wobble's lean; the tilt frames centre only up and down (Jess)](docs/decisions/2026-11-21-ball-centring-keeps-wobble-lean.md)

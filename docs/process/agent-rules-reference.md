@@ -36,6 +36,7 @@ An ID cited outside the file that defines it carries that file's name: `<file na
 - Move data shape (axes, fields, enums, file roles, validator rules): docs/specs/moves/move-axis-schema.md.
 - Move runtime (invariants, data flow, executors, move-path specifics): docs/specs/moves/combat-architecture.md.
 - Test-first practice (say "tdd") and the rule every check follows (relations, not values): docs/process/test-first.md.
+- Attack controls (manual aim, buttons, firing styles; for the ECS rewrite, not built yet, #175): docs/specs/moves/attack-controls.md.
 - Leader AI (how a Player-entity leader sees, remembers and is authored): docs/specs/gyms/leader-ai.md.
 - Per-move intended behavior: docs/specs/moves/move-intent.md. Validation scenarios: tools/move-data/move-intent-scenarios.json.
 - Run progression (level curve, gyms, elites, Elite Four, escalation, badges, region completion and loops): docs/specs/progression/boss-rework.md. Gym rosters: docs/specs/gyms/gym-rosters.md. Boss authoring template: docs/specs/gyms/boss-authoring.md.
