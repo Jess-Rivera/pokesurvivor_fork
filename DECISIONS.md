@@ -346,6 +346,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 - [2026-12-28, #130 each leader deck has the same base of 19 cards, Misty uses on/off effects, and the Gym cell is immune (Jess)](docs/decisions/2026-12-28-130-base-deck-and-misty-deck.md)
 - [2026-12-28, #130 the Class card Blaine burns its own active Pokemon and heals from Fire damage, and his map is a 9 x 9 crater (Jess)](docs/decisions/2026-12-28-130-blaine-card-and-volcano-map.md)
+- [2026-12-28, #130 Blaine fills rooms with lava, asks trivia, and changes one type into another with the first Unique room (Jess)](docs/decisions/2026-12-28-130-blaine-deck-lava-and-laboratory.md)
 - [2026-12-28, #130 the Class card Brock has thorns, each leader card has the name of its leader, and card text is literal (Jess)](docs/decisions/2026-12-28-130-class-card-brock-and-literal-card-text.md)
 - [2026-12-28, #130 the Class card Misty is an all-out offensive, and only room cards cannot change move speed (Jess)](docs/decisions/2026-12-28-130-class-card-misty.md)
 - [2026-12-28, #130 Erika has a charm and drain Class card, rooms that grow with each clear, and a 7 x 6 board with one hill (Jess)](docs/decisions/2026-12-28-130-erika-card-deck-and-map.md)

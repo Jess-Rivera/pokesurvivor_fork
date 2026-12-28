@@ -1,20 +1,20 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-28, #130 talk 13 (Claude Code, home). Branch: feature/130-maps.
+Last updated: 2026-12-28, #130 talk 14 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 13 of #130 completed the first pass of Sabrina and started Blaine. Read `130-blaine-deck.md` first, then `130-card-design.md` (both in `docs/issue-files/issue-130/`).
-Continue with the four lava questions in the "Open" list of `130-blaine-deck.md`. Then design the other 14 cards of the deck, which include the Unique TM card. Giovanni follows.
+Talk 14 of #130 completed the first pass of Blaine. Read `130-card-design.md` first, then `130-blaine-deck.md` as an example of a deck (both in `docs/issue-files/issue-130/`).
+Continue with Giovanni, the last leader: who he is, his Class card, his map and his deck. The base deck of Brock follows.
 Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session
-- Sabrina has a 10 x 10 board of linked portals, Puzzle rooms, and a deck that attacks the hand. Two cards offer the player a skip of her map.
-- Blaine has his Class card (a constant Burn and a heal from Fire damage) and a 9 x 9 volcano map. His deck has 26 of 40 cards.
-- A side draws up to 5 cards. A designed Response card can have an effect that is not in the pool.
+- The deck of Blaine has 40 cards. It fills rooms with lava, asks trivia and gives rooms Respawn.
+- Laboratory is a Unique room card, the first one of a leader. It changes one type into another type in one cell, and it can affect the Gym.
 
 ## Owed by Jess
 - An issue for the terminology of room cards.
+- The name of the TM card of Blaine (the agent proposed Overheat).
 
 ## Watch
 - `git rm` is on the list of commands that only Jess runs.

@@ -318,5 +318,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`, and it is not complete.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. Giovanni has no deck.
 - [Open] The rarity of the Lost and Rescue room cards.

@@ -395,3 +395,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): decisions 2026-12-28-130-sabrina-card-and-warp-map, 2026-12-28-130-sabrina-deck-and-portal-board and 2026-12-28-130-blaine-card-and-volcano-map.
 - Broke: nothing. No code changed.
 - Stopped: at the lava questions of Blaine. His deck has 26 of 40 cards.
+
+## 2026-12-28 (Claude Code, home): #130 talk 14, the deck of Blaine
+- Changed: `130-blaine-deck.md` holds the full deck of 40 cards. No game code changed.
+- Decided: decision 2026-12-28-130-blaine-deck-lava-and-laboratory (lava, the trivia room, Respawn 7, and Laboratory as the first Unique room).
+- Broke: nothing.
+- Stopped at: the name of the TM card is open (Overheat is an idea). Giovanni is next.
