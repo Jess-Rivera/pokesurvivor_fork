@@ -57,7 +57,7 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
 - The position of Start on the board MUST be random for each map.
-- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8.
+- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7.
 
 ## Points: the rope (Jess)
 
@@ -113,8 +113,9 @@ The board has two separate layers: height and cell bonuses. Height does not chan
 | -1 | x0.8 | The footprint without 1 random adjacency cell |
 | -2 (lowest) | x0.6 | Sealed: only the cell of the card |
 
-- The height map MUST be random. It comes from a noise field, and each leader has weights that change the field. For example, Brock likes hills. Misty has a flat, continuous slope from one side to the other side, as a beach has.
+- The height map MUST be random. It comes from a noise field, and each leader has weights that change the field. For example, Brock likes hills. Misty has a flat, continuous slope from one side to the other side, from +1 to -2 (`130-misty-deck.md`).
 - The multiplier applies to the main effect and to each adjacency effect of the card. The height of the cell where an effect lands does not matter.
+- The multiplier applies to every number on the card (Jess, talk 12). For example, the 10% of Undertow is 11% at +1 and 8% at -1. If an effect has no number, the height changes only its reach.
 - A -2 cell is sealed. No adjacency effect and no spill goes in or out.
 - The player MUST see each random result before the placement. Idea: the map sets each random result when the game makes the map. Thus the player cannot get a new result with the mouse.
 
@@ -182,5 +183,6 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 - [Open] More cell bonuses, and how a curseboon rolls (`130-cell-bonuses.md`).
 - [Open] How the weights of each leader change the noise field (its own talk).
 - [Open] The minimum size of a deck.
+- [Open] How a count changes with the height. For example, 3 Elites x 1.1 is not a whole number.
 - [Open] The real cards of the three types, most of all leader cards that are a threat.
 - [Open] How the leader selects the time of its call.

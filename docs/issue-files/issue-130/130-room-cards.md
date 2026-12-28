@@ -400,7 +400,7 @@ The player's damage has no multiplier now (DMG_SCALAR is 1.0).
 ### Open (talk 7)
 
 - [Open] The length of one turn in seconds, and if attacks and status use the same turn.
-- [Open] The exact swap delay. The first test value from the agent is 1 s.
+- [Open] The exact swap delay. Jess (talk 12): the delay is very short, but it is not zero. The first test value from the agent is 1 s.
 - [Open] The number of waves, and the number of enemies in each wave.
 - [Open] The list of level-up card effects, and the size of the damage bonuses.
 

@@ -1,6 +1,6 @@
-# 130: Card design (talks 10 and 11)
+# 130: Card design (talks 10 to 12)
 
-Design talk between Jess and the AI agent on 2026-12-27 (Claude Code). Talk 10 started the card design again from zero. Talk 11 replaced the gauge with turns and passes. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
+Design talks between Jess and the AI agent on 2026-12-27 and 2026-12-28 (Claude Code). Talk 10 started the card design again from zero. Talk 11 replaced the gauge with turns and passes. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
@@ -84,6 +84,7 @@ The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so 
   1. Card stage 3 ends, and no side called the Gym.
   2. Only one legal cell remains.
 - The player can call the Gym in card stage 1. The price is a weak team on the next map, so the call needs no extra rule.
+- The Gym ends as soon as a side has no Pokemon that can fight (talk 12). For example, an attack makes the last Pokemon of the leader faint. The player wins, because the thorns of that Pokemon come after the attack.
 
 Ideas for the Gym:
 
@@ -111,6 +112,26 @@ Ideas for the Gym:
 - At the end of the card stage, each side discards its hand, unless a card says a different thing.
 - A deck has 40 cards at least and 60 cards at most.
 
+### The base of a leader deck (Jess, talk 12)
+
+The first half of a leader deck is the same base for each leader. The second half is custom for the leader.
+
+| Card | Type | Rarity | Copies |
+|---|---|---|---|
+| Blank room | Room | Common | 6 |
+| Scry 1 | Action | Common | 2 |
+| Draw 1 | Action | Common | 2 |
+| 3 Elites of the Pokemon of the leader | Room | Uncommon | 3 |
+| Move a room | Action | Uncommon | 3 |
+| Turn a room | Action | Uncommon | 3 |
+| **Total** | | | **19** |
+
+### Card text (Jess, talk 12)
+
+- The text of a card MUST be as literal and as specific as possible. A card does only the things that its text says.
+- The text MUST NOT imply a rule, and a reader MUST NOT have to infer one. The text of the card or the definition of a keyword gives each rule.
+- "Your Pokemon" means only the Pokemon that you own. No side owns the wild Pokemon.
+
 ### Responses and priority (Jess)
 
 - The model is the priority system of Magic: The Gathering. A side MAY respond to a response.
@@ -130,6 +151,8 @@ Idea: the plays of a chain resolve from the last one to the first one, after the
 - A harder room gives better rewards. The rule applies to each room.
 - A setup effect can prepare a card or a fight. For example, the next room on the cell gets a stronger center, or the enemies in the room start at less HP.
 - When a room moves, or when it leaves the board, its adjacency effects go with it.
+- When the player clears a room, its adjacency effects stay on the board (talk 12).
+- The Gym cell is immune to adjacency effects, unless the text of a card says a different thing. Such a card is probably Unique or Legendary (talk 12).
 - Common room cards may be only a blank room: no bonus and no footprint. The reason is that the first drafts (5% and 20%) were much too strong, and Jess had about 1% in mind.
 - Later pass: if a cell has several setup effects, they merge into one very large boon.
 
@@ -177,7 +200,7 @@ First points for each rarity (Idea). The total is the center plus 4 adjacency ce
 | Unique | One custom rule | No pool |
 
 - A new Pokemon comes only from a Lost or a Rescue room card. The player cannot catch a wild Pokemon in a normal room.
-- The percentages apply to payouts, for example XP, Silver, PokeCoin and item drops. They MUST NOT apply to move speed or dodge.
+- The percentages apply to payouts, for example XP, Silver, PokeCoin and item drops. A room card MUST NOT change move speed or dodge. This limit is only for room cards (Jess, talk 12).
 - A room MAY change the combat, but the change MUST be large and easy to see. A field effect is the main example.
 - Evolution changes: each wild Pokemon in the room evolves one stage if it can, or the inverse. The effect does not apply to the team of the player.
 
@@ -266,12 +289,15 @@ First cards (Idea):
 | Ruin Maniac | Your played cards stay in your hand. You do not discard, and you have no discard pile. The second time that you play a card on this map, it goes to the Buried pile after it resolves. If an effect makes you discard a card, the card goes to the Buried pile. You have no maximum hand size. |
 | Questionable Nurse | At the end of the card stage, you may spend HP from one Pokemon to revive another Pokemon at the same HP |
 
-### Leader signatures (Idea that Jess liked)
+### Leader signatures
+
+- Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
+- The effects of `Brock` and `Misty` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
-| Brock | Your rooms cannot be moved, destroyed or returned to the hand. You cannot turn your footprints. (Jess wants a new Class card, see `130-brock-deck.md`.) |
-| Misty | Your adjacency effects also go to the next cell out. Your centers are 0.6x. |
+| Brock | Your Pokemon have *thorns: 1.0x*. Attacks by your Pokemon cannot reduce a Pokemon's HP below 1. (The full text is in `130-brock-deck.md`.) |
+| Misty | Faster moves for your Pokemon and for the wild Pokemon, more damage to your Pokemon, and a slow for each Pokemon that is not Water. (The full text is in `130-misty-deck.md`.) |
 | Lt. Surge | The other side cannot respond to your first Response each stage. If you play no Response, you discard a random card before your next turn. |
 | Erika | Your rooms start at 0.5x. They grow by 0.25x for each stage in which nobody clears them. |
 | Koga | Your rooms are face down for the other side until someone goes in. You cannot play cancels. |
@@ -287,5 +313,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty starts in `130-misty-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.
