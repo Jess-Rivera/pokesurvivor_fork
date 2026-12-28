@@ -14,5 +14,8 @@ canonical: "docs/specs/world/map-cards.md"
 - Negative XP and the lost level stay in the game.
 - Terms: Map Card, and Level-Up Choice for the upgrade at a level-up. The name Patience is final.
 - A term is specific: Level Lock is not the same as the doors that lock or the cards Lock One and Lock Two. "Blank room" is now "base room".
+- The parts of a map are the Card Phase and the Fight Phase. "Stage" is only for a Stat Stage or an Evolution Stage.
+- "Sealed" is only for a -2 cell. A Pokemon that Rock Tomb removes is Entombed.
+- Curseboon is the final word, and the player sees it.
 
 Canonical: docs/specs/world/map-cards.md.

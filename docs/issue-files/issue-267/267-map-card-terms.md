@@ -13,8 +13,15 @@ The spec `docs/specs/world/map-cards.md` uses the words of the #130 talks. This 
 | Empty room | A room that the game adds on the path to the Gym. It has no fight. |
 | Level Lock | The leader level and the player level stop after the Gym call |
 | Door Lock | The doors of a room close until its last wave. The agent made this name from the pattern of Level Lock. |
+| Card Phase | The part of a map in which the two sides play cards. The talks call it "card stage". |
+| Fight Phase | The part of a map in which the player explores and clears rooms. The talks call it "fight stage". |
+| Sealed cell | A -2 cell |
+| Entombed | A Pokemon that Rock Tomb removes from the Gym |
+| Stat Stage | One step of a stat change |
+| Evolution Stage | One step of an evolution line |
+| Curseboon | A boon and a curse together. The player sees the word in the game. |
 
-Rule from Jess: a term is specific. Thus a word that has more than one meaning gets a second word, for example "Level Lock", "sealed cell", "card stage" and "stat stage".
+Rule from Jess: a term is specific. Thus a word that has more than one meaning gets a second word, for example "Level Lock", "sealed cell" and "Stat Stage".
 
 ## One word that has more than one meaning
 
@@ -33,7 +40,7 @@ Rule from Jess: a term is specific. Thus a word that has more than one meaning g
 |---|---|---|
 | The room where the map starts | Start, start room | Start |
 | The middle cell of a room card and its effect | Center, main effect | Center |
-| The part of a map that has fights | Fight stage, action part | Fight stage |
+| The part of a map that has fights | Fight Phase, action part | Fight Phase |
 | The cards that a side did not draw yet | Draw pile, draw deck, deck | Draw pile |
 | The connection between two cells of Sabrina | Portal, warp, link | Portal |
 | The level of the map | Level of the map, map level, timer level | Map level |
@@ -47,5 +54,4 @@ Rule from Jess: a term is specific. Thus a word that has more than one meaning g
 | Name | What it is |
 |---|---|
 | Difficulty rating | The number that makes a room hard. Jess: the term is for rooms only. |
-| Curseboon | A boon and a curse together |
 | Strong Elite | A card name. Its difference from an Elite is open (#265). |

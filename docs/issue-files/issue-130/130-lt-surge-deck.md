@@ -82,7 +82,7 @@ This is the first leader deck that has Response cards. The cancels protect the l
 - The cards have no adjacency effects. The lock is the only effect of the card.
 - The room has a normal fight, and it has no roll for the center (Idea).
 - If one of the two locks leaves the board, the other lock has no effect.
-- Lt. Surge sees about 15 of his 40 cards in three card stages. Thus he draws a Lock One and a Lock Two in about 58% of the maps, before Scry and Draw.
+- Lt. Surge sees about 15 of his 40 cards in three Card Phases. Thus he draws a Lock One and a Lock Two in about 58% of the maps, before Scry and Draw.
 
 ### Minefield (Idea that Jess accepted)
 
@@ -109,7 +109,7 @@ The player can see each Voltorb. The danger is a careless step, not a surprise.
 > The owner of that card skips their next turn. This skip does not count as a Pass.
 
 - The skip removes the turn only. The side can still respond.
-- If the canceled card is the last card of a card stage, the skipped turn is in the next card stage.
+- If the canceled card is the last card of a Card Phase, the skipped turn is in the next Card Phase.
 - The skip gives Lt. Surge two turns in a row. That is sufficient for the two locks.
 
 ## Open

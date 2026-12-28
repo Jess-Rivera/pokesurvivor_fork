@@ -57,7 +57,7 @@ Effects of the rules (Idea):
 > The top card of each deck is face up.
 > Each hand is face up.
 > If a card effect would make a side discard a card, that card is buried instead.
-> The next line applies if a card effect buried a card of your opponent during a card stage.
+> The next line applies if a card effect buried a card of your opponent during a Card Phase.
 > Your opponent chooses one of their Pokemon. It cannot be the active Pokemon until the map is completed.
 > The next two lines apply when an attack would reduce the HP of your active Psychic Pokemon from more than 10 to below 1.
 > The attack instead reduces it to 1 HP.
@@ -68,8 +68,8 @@ Effects of the rules (Idea):
 - The lock can apply to the last Pokemon that can fight. The result is the same as for Rock Tomb (`130-brock-deck.md`): that side loses.
 - On loop 1, Sabrina has one Pokemon. Thus the save at 1 HP has no effect for her. Jess intends this result.
 - A heal above 10 HP makes the save ready again.
-- The discard at the end of a card stage and the discard of a played card are game rules. They are not card effects.
-- Idea: the text gives one lock for each card stage, for any number of buried cards.
+- The discard at the end of a Card Phase and the discard of a played card are game rules. They are not card effects.
+- Idea: the text gives one lock for each Card Phase, for any number of buried cards.
 
 ## The deck (Jess)
 

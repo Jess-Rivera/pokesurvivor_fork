@@ -72,7 +72,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`).
 | Regrow | Room | Rare | 3 |
 | 1 Strong Elite Victreebel | Room | Rare | 2 |
 | Fertilize | Action | Rare | 2 |
-| In this stage, no card can move, destroy or return your rooms | Response | Rare | 2 |
+| In this Card Phase, no card can move, destroy or return your rooms | Response | Rare | 2 |
 | Grassy Terrain | Room | Legendary | 3 |
 | Erika | Class | Unique | 1 |
 | Mega Drain | Action | Unique | 1 |
@@ -125,7 +125,7 @@ The definition of "grounded" is in `130-lt-surge-deck.md`.
 > **Mega Drain** (Action, Unique)
 > Choose a room, or the Gym cell. You can choose the Gym cell before it is on the board.
 > In that room, when your active Pokemon deals damage with an attack, it heals HP equal to 50% of that damage. This card cannot heal more than once every 10 seconds.
-> This card is not discarded from your hand at the end of a card stage.
+> This card is not discarded from your hand at the end of a Card Phase.
 
 - The time limit is on the card, not on each Pokemon. Thus a swap does not give a second heal.
 - When Erika calls the Gym, only the player gets one more card. Thus she can choose the Gym cell before it is on the board.

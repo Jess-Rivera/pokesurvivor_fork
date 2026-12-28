@@ -19,10 +19,10 @@
 
 ```mermaid
 flowchart LR
-  S[Fight in Start] --> A[Card stage 1, 2 or 3]
+  S[Fight in Start] --> A[Card Phase 1, 2 or 3]
   A --> G{Gym on the board?}
-  G -- no --> B[Fight stage: the timer raises the map level]
-  B --> D{Was it fight stage 3?}
+  G -- no --> B[Fight Phase: the timer raises the map level]
+  B --> D{Was it Fight Phase 3?}
   D -- no --> A
   D -- yes --> F[The game places the Gym]
   G -- yes --> L[Level Lock]
@@ -31,10 +31,10 @@ flowchart LR
 ```
 
 1. The map starts with a fight in Start.
-2. A map has 3 card stages at most. A fight stage follows each one.
-3. In a card stage, the two sides play cards. In a fight stage, the player explores rooms and clears them.
-4. A side can call the Gym in each card stage. If no side does, the game places the Gym at the end of fight stage 3.
-5. When the Gym is on the board and the card stage ends, the Level Lock starts. The leader level and the player level do not change after it. No more card stages follow.
+2. A map has 3 Card Phases at most. A Fight Phase follows each one.
+3. In a Card Phase, the two sides play cards. In a Fight Phase, the player explores rooms and clears them.
+4. A side can call the Gym in each Card Phase. If no side does, the game places the Gym at the end of Fight Phase 3.
+5. When the Gym is on the board and the Card Phase ends, the Level Lock starts. The leader level and the player level do not change after it. No more Card Phases follow.
 6. The player goes to the Gym and fights the leader.
 
 A run has one loop. It ends after the last boss of the region.
@@ -43,7 +43,7 @@ A run has one loop. It ends after the last boss of the region.
 
 - The timer burns the full time that the player is in the map. It also burns while the player walks between rooms.
 - The timer raises the map level while it burns.
-- When the timer is empty, the fight stage ends and the next card stage starts.
+- When the timer is empty, the Fight Phase ends and the next Card Phase starts.
 - A walk uphill can burn the timer faster (section 5).
 - The timer itself gives no energy and no cards.
 - After the Level Lock, the timer continues. Each time it is empty, the wild level rises by 1 and the timer starts again.
@@ -53,8 +53,8 @@ A run has one loop. It ends after the last boss of the region.
 | Case | Rule |
 |---|---|
 | The player is in the first fight in Start | The timer does not burn |
-| The timer ends during a fight | The fight ends first, then the card stage starts |
-| The player cleared each room before the timer ends | The player can start the card stage early |
+| The timer ends during a fight | The fight ends first, then the Card Phase starts |
+| The player cleared each room before the timer ends | The player can start the Card Phase early |
 | A shop, a Level-Up Choice or a menu is open | The timer stops |
 | The team is slow, for example a poison team | The burn time is long enough for a slow team |
 
@@ -67,7 +67,7 @@ A run has one loop. It ends after the last boss of the region.
 | Leader level | The map level, changed by Patience | Does not change |
 | Player level | Only the XP that the player earns | Does not change. The game banks the XP. |
 
-- The map level gets to the target level of the leader at the end of fight stage 3.
+- The map level gets to the target level of the leader at the end of Fight Phase 3.
 - The game pays the banked XP when the player beats the Gym.
 - All the Pokemon of a leader have one level, as the team of the player does.
 - A bad Level Lock gets no special help. It is part of the game.
@@ -103,10 +103,10 @@ Each map has a Patience score. The game compares it with all the energy that the
 | In the band | The map level |
 | Above the band | Higher than the map level |
 
-- Patience grows with each card stage. If it did not, an early Gym call would always give a weak leader.
+- Patience grows with each Card Phase. If it did not, an early Gym call would always give a weak leader.
 - The wild level ignores Patience.
 - The energy that the leader spends does not change a level.
-- `[Proposed]` First numbers for Brock: Patience is about 5, 14 and 24 in card stages 1, 2 and 3. The band is 4 energy to each side. Outside the band, each 4 energy change the leader by 1 level.
+- `[Proposed]` First numbers for Brock: Patience is about 5, 14 and 24 in Card Phases 1, 2 and 3. The band is 4 energy to each side. Outside the band, each 4 energy change the leader by 1 level.
 
 ## 4. The board
 
@@ -272,21 +272,21 @@ Jess accepted the lists as a first pass. `(P)` marks an entry that is `[Proposed
 | {type} bonus for the Pokemon of the player | An environmental hazard |
 | Small heal on the first entry (very rare) | An Elite joins the room (P) |
 | Silver costs are 10% lower | The adjacency effects of the card are 50% stronger (P) |
-| The card costs half of its energy (P) | The leader draws 1 extra card in the next card stage (P) |
+| The card costs half of its energy (P) | The leader draws 1 extra card in the next Card Phase (P) |
 
 | Boon (`onClear`) | Curse (`onClear`) |
 |---|---|
 | 20% more PokeCoins | Silver costs are 10% higher (P) |
-| Small heal | The leader gets 1 more energy in the next card stage |
-| Large heal (P) | The leader gets 2 more energy in the next card stage |
+| Small heal | The leader gets 1 more energy in the next Card Phase |
+| Large heal (P) | The leader gets 2 more energy in the next Card Phase |
 | Large chest (P) | The next card of the player costs double energy (P) |
-| The player draws 1 extra card in the next card stage (P) | The leader draws 1 extra card in the next card stage (P) |
+| The player draws 1 extra card in the next Card Phase (P) | The leader draws 1 extra card in the next Card Phase (P) |
 | A copy of the card goes in the hand of the player (P) | A room next to this room respawns one time (P) |
-| A random card from the discard pile of the leader goes to its Buried pile (P) | The leader plays a free extra card in the next card stage (P) |
+| A random card from the discard pile of the leader goes to its Buried pile (P) | The leader plays a free extra card in the next Card Phase (P) |
 
-## 7. The card stage
+## 7. The Card Phase
 
-- Each side draws up to 5 cards at the start of a card stage. A card that stayed in the hand counts. A side draws no more cards, unless a card says so.
+- Each side draws up to 5 cards at the start of a Card Phase. A card that stayed in the hand counts. A side draws no more cards, unless a card says so.
 - The player has the first turn. Then the turns alternate.
 - A side does one of these things on its turn:
 
@@ -298,30 +298,30 @@ Jess accepted the lists as a first pass. `(P)` marks an entry that is `[Proposed
 
 - If a side has no cards, the result is the same as for a pass.
 - A pass takes the place of the turn. On one turn, a side cannot play a card and then pass.
-- After one side passes, the other side continues until it passes too. Then the card stage ends.
-- At the end of the card stage, each side discards its hand, unless a card says a different thing.
+- After one side passes, the other side continues until it passes too. Then the Card Phase ends.
+- At the end of the Card Phase, each side discards its hand, unless a card says a different thing.
 
 ### Energy
 
-Energy is the only cost of a card. The energy of a side at the start of a card stage is the sum of its rows:
+Energy is the only cost of a card. The energy of a side at the start of a Card Phase is the sum of its rows:
 
 | Part | Player | Leader |
 |---|---|---|
 | Base | 3 | 10 |
-| Number of the card stage | +1, +2 or +3 | +1, +2 or +3 |
-| Each room that the player cleared since the last card stage | +1 | -1 |
+| Number of the Card Phase | +1, +2 or +3 | +1, +2 or +3 |
+| Each room that the player cleared since the last Card Phase | +1 | -1 |
 | Each hard room among those rooms | +1 more | No change |
-| Energy that the side did not use in the last card stage | All of it | All of it |
+| Energy that the side did not use in the last Card Phase | All of it | All of it |
 
 - Each room counts as cleared, unless its card says a different thing. The cards of PokeCenter, TR Shop, Pokebox Terminal and Move Trainer say that they do not count.
-- After the last card stage of a map, the unused energy is lost. It does not go to the next map.
+- After the last Card Phase of a map, the unused energy is lost. It does not go to the next map.
 - A respawned room gives no energy when the player clears it again.
 - A room is hard when its difficulty is above a threshold. Each modifier or card that makes a room harder needs a difficulty rating.
 - The player always sees the energy of the leader. The number changes each time that the player clears a room.
 
-An example that has no unused energy. The player clears Start, and then 4 normal rooms in each fight stage:
+An example that has no unused energy. The player clears Start, and then 4 normal rooms in each Fight Phase:
 
-| Card stage | Player | Leader |
+| Card Phase | Player | Leader |
 |---|---|---|
 | 1 | 5 | 10 |
 | 2 | 9 | 8 |
@@ -415,7 +415,7 @@ First energy costs `[Proposed]`:
 - The percentages apply to payouts, for example XP, Silver, PokeCoin and item drops.
 - A room card MUST NOT change move speed or dodge. The limit is only for room cards.
 - A room MAY change the combat, but the change MUST be large and easy to see.
-- Evolution changes: each wild Pokemon in the room evolves one stage if it can, or the inverse. The team of the player does not change.
+- Evolution changes: each wild Pokemon in the room evolves one Evolution Stage if it can, or the inverse. The team of the player does not change.
 - A new Pokemon comes only from a Lost Pokemon or a Rescue room card.
 
 ### Action and Response cards
@@ -449,15 +449,15 @@ First energy costs `[Proposed]`:
 | {Type} trainer | The super effective attacks of your {type} Pokemon are 20% more effective. All Pokemon on your team get the weaknesses of {type}. Pokemon that already are {type} take 20% more damage from the attacks that they are weak against. |
 | Psychic | You can see the hand of the leader. Your maximum hand size is halved. |
 | Ruin Maniac | Your played cards stay in your hand. You do not discard, and you have no discard pile. The second time that you play a card on this map, it goes to the Buried pile after it resolves. If an effect makes you discard a card, the card goes to the Buried pile. You have no maximum hand size. |
-| Questionable Nurse | At the end of the card stage, you may spend HP from one Pokemon to revive another Pokemon at the same HP. |
+| Questionable Nurse | At the end of the Card Phase, you may spend HP from one Pokemon to revive another Pokemon at the same HP. |
 
 ## 9. The Gym
 
-- The Gym is not a card. Each side can call it on its turn, in each card stage, in place of a card.
+- The Gym is not a card. Each side can call it on its turn, in each Card Phase, in place of a card.
 - The side that calls the Gym selects its cell. The Gym shows on the board at once.
-- The other side gets one more card. Then the card stage ends and the Level Lock starts.
+- The other side gets one more card. Then the Card Phase ends and the Level Lock starts.
 - The game puts the Gym on a legal cell in two cases:
-  1. The timer of fight stage 3 ends, and no side called the Gym.
+  1. The timer of Fight Phase 3 ends, and no side called the Gym.
   2. Only one legal cell remains. The game checks the number of legal cells after each placement.
 - A placement that lowers the number of legal cells from 2 or more to 0 is illegal.
 - `[Proposed]` When the game places the Gym, the Level Lock starts at once, and no side gets one more card.

@@ -96,15 +96,15 @@ This deck replaces the first draft from talks 11 and 12. It is the shared base (
 
 ## Rock Tomb (Jess)
 
-- The card seals the active Pokemon of the other side. The Pokemon goes to the bench.
-- Until the Gym fight ends, the owner cannot swap to the sealed Pokemon and cannot touch its items.
-- If the card seals the last Pokemon that can fight, the run ends.
+- The active Pokemon of the other side becomes *Entombed*. The Pokemon goes to the bench.
+- Until the Gym fight ends, the owner cannot swap to the Entombed Pokemon and cannot touch its items.
+- If the card entombs the last Pokemon that can fight, the run ends.
 - The card can drop from Brock. The copy of the player does the same thing to the team of a leader.
-- If the copy of the player seals the only Pokemon of a leader, the player wins the Gym at once.
+- If the copy of the player entombs the only Pokemon of a leader, the player wins the Gym at once.
 
 Ideas for Rock Tomb:
 
-- The card stage uses the Pokemon that is active when the timer ends. Thus the player can put a weak Pokemon there first.
+- The Card Phase uses the Pokemon that is active when the timer ends. Thus the player can put a weak Pokemon there first.
 - The game warns the player who has only one Pokemon that can fight.
 
 ## The Class card: `Brock` (Jess, talk 12)
@@ -142,7 +142,7 @@ Jess: the numbers of the table can change later (#265). A room is hard at a diff
 | Rock Tomb | 6 | None | Yes |
 | Brock | 8 | None | Yes |
 
-- The average card costs 2.2 energy. A full hand costs about 11, and Brock has 10 energy in card stage 1.
+- The average card costs 2.2 energy. A full hand costs about 11, and Brock has 10 energy in Card Phase 1.
 - Mine has no signature tag, because one attack removes all the stacks. A player attacks all the time.
 - Rock Tomb keeps its effect for the player (Jess). It is Unique, and its drop rate is the control.
 
