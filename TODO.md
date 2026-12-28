@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). #256 PixiJS: deferred, it starts before #8. Jess's order:
-0. #268 the ECS rewrite (parent). First is the spec `docs/specs/world/map-cards.md` on `docs/268-map-card-spec` (STATE.md has the plan), together with #267 (terminology). Then #175 manual aim, the ECS core and #264 the map-card system. #265 and #266 wait for #264.
+0. #268 the ECS rewrite (parent). Its body has the order. The rules are written (map cards and manual aim). Next is the talk about the ECS choices (STATE.md has the list). Then one playable room that has manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
    The UI slices wait:
    - #255 the Profile tab returns in the cloud phase (deferred).
    - #254 missions rework: its own branch later (decision 2026-12-08-254-missions-rework-own-branch). A second
@@ -25,7 +25,7 @@ The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open
      #110.
    - Triage: #183 #184 #185 #203 #215 #220 #231 #251 #259.
    - Later: #158, #210, #249 and #261 (deferred), #211, #212 (it removes the touch layout editor), #207, #208.
-   - Run 3's Silver pile feeds #131. #174 and #175 need slice openings.
+   - Run 3's Silver pile feeds #131. #174 needs a slice opening.
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).

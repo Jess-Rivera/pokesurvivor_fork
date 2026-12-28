@@ -9,7 +9,7 @@ canonical: "docs/specs/moves/attack-controls.md"
 
 - The four moves are on left click and right click, and on Shift and each click. Each attack goes to the cursor, and auto-aim is gone.
 - A move fires when its button is down and it is ready. The four firing styles are on press, while held, on release and wind-up.
-- A heavy move shows its area while the click is down. Its wind-up starts after the cooldown, and no other move works during that time.
+- A heavy move shows its area while the click is down. Its wind-up starts after the cooldown, and no other move works during that time. The move fires only if the player holds the click for the full wind-up.
 - A dodge or a swap cancels an attack. The move stays ready if it did not fire yet.
 - Bonds between moves go away.
 - Manual aim is not a slice before the ECS. The order is: aim rules, ECS choices, one playable room, the moves in batches, then map cards (#264).

@@ -39,7 +39,7 @@ Each move has one firing style:
 | On press | The move fires each time it is ready | Nothing | Most moves, for example Water Gun |
 | While held | The move continues to fire, up to a maximum time | The move stops | Continuous moves, for example Flamethrower |
 | On release | The game shows the range and the landing area | The move fires if it is ready | Moves that land on a spot, for example Rock Slide |
-| Wind-up | The game shows the area. The wind-up starts when the cooldown is over. | `[Open]` | Heavy moves |
+| Wind-up | The game shows the area. The wind-up starts when the cooldown is over. The move fires at the end of the wind-up. | The wind-up stops, and the move stays ready | Heavy moves |
 
 - A move fires when its button is down and the move is ready. A move that affects only its user follows the same rule, for example Swords Dance.
 - If the player releases an "on release" move before it is ready, nothing fires.
@@ -56,14 +56,14 @@ Each move has one firing style:
 
 ## Cancel
 
-A dodge or a swap cancels an attack:
+A dodge or a swap cancels an attack. During a wind-up, the release of the click also cancels it.
 
 | Time of the cancel | Result |
 |---|---|
 | Before the move fires: the aim or the wind-up | The attack does not happen. The move stays ready. |
 | After the move starts to fire | The part that fired stays. The move goes on its full cooldown. |
 
-- A dodge is the way to stop a held aim without a shot.
+- For an "on release" move, a dodge is the way to stop the aim without a shot.
 
 ## Bonds
 
@@ -75,6 +75,5 @@ A dodge or a swap cancels an attack:
 
 ## Open
 
-- `[Open]` The release of the click during a wind-up: the attack continues, or it stops.
 - `[Open]` The firing style, the wind-up and the curve of each move. Jess and the agent review them when each batch of moves goes to the ECS.
 - `[Open]` The badge reward "Bond" (docs/specs/progression/boss-rework.md section 3g) needs a different reward.
