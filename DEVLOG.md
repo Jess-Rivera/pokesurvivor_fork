@@ -420,7 +420,7 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Changed: wrote `docs/specs/engine/ecs-architecture.md`. `test-first.md`, CLAUDE.md and the talk file of #130 now agree with it. The body of #268 is new.
 - Decided: five decision files. The stack, a sim that runs without the render, 12 systems at 60 steps, the folder `pokehades/` with a frozen old game, and the minimum tests.
 - Found: in a test, bitECS 0.4.0 used the ID of a removed entity again immediately, and the new entity kept the old values. The tsconfig in the research file of Jess checks nothing for array reads, because `strict` is off.
-- The rewrite absorbed 17 issues. #191, #196 and #199 stay open for the copy to the new game, and #111 waits for #268.
+- The rewrite absorbed 21 issues, and 12 UI slices move to the new game. #191, #196 and #199 stay open for the copy to the new game, and #111 waits for #268.
 - Known test problems of the old game: 30 calls of `G.DB.commit` in `js/` still pass an argument that does nothing. `run-review/run-review-look`, `move-shop/tr-shop-look` and `level-up/library-screen` can fail in a group run and pass alone.
 - No `js/` or `tools/` change, so check.js did not run.
 - Stopped at: the slice opening of the playable room, step 3 of #268.

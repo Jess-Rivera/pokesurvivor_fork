@@ -1,7 +1,7 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-28, end of talk 17 (Claude Code, home). Branch: docs/268-ecs-choices, ready to merge into main.
+Last updated: 2026-12-28, end of talk 17 (Claude Code, home). Branch: main. `docs/268-ecs-choices` is merged.
 
 ## START HERE
 #268, the ECS rewrite. Steps 1 (the rules) and 2 (the ECS choices) are complete. Step 3 is next: the slice opening of one small playable room in `pokehades/`.
@@ -12,7 +12,7 @@ Last updated: 2026-12-28, end of talk 17 (Claude Code, home). Branch: docs/268-e
 
 ## Done this session
 - The stack, the sim and render split, the system order, the folder, the freeze of the old game and the test rules: five `2026-12-28-268-*` decisions.
-- The rewrite absorbed 17 issues. The body of #268 holds the requirement of each one.
+- The rewrite absorbed 21 issues, and 12 UI slices move to the new game. The body of #268 holds the lists.
 
 ## Watch
 - DEVLOG.md is over 40 KB. Rotate it soon.
@@ -21,8 +21,7 @@ Last updated: 2026-12-28, end of talk 17 (Claude Code, home). Branch: docs/268-e
 - The old game is frozen. Its known test problems are in DEVLOG.md.
 
 ## Open owner decisions
-- The old game is frozen. Do the open UI slices (#245 to #248, #257 and the others in TODO.md) move to the new game?
-- #14, #44, #46 and #48: close them as absorbed or not. The body of #268 holds their requirements.
+- #247, #248 and #253 only remove code from the old game, which is frozen. Close them or not.
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
 - #264 and #265: "Open questions" in `map-cards.md`, and the "Open" lists of the deck files. #175: the reward that replaces the "Bond" of a badge. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
