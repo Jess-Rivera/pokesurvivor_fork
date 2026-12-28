@@ -381,4 +381,5 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Broke: nothing. No code changed.
 - Decided (Jess): decision 2026-12-27-130-rarities-and-canon-leader-levels. New file `130-levels-and-xp.md` has the level targets and the XP estimate.
 - Decided (Jess): decision 2026-12-27-130-card-pools-by-rarity.
-- Stopped: at the deck of the leader, with Brock first.
+- Decided (Jess): decisions 2026-12-27-130-a-run-has-one-loop and 2026-12-27-130-brock-deck-and-map.
+- Stopped: at the new Class card of Brock (Rocky Road or Sturdy).

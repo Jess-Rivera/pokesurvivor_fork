@@ -109,7 +109,7 @@ Ideas for the Gym:
 
 - Each card goes to the discard pile, unless something says a different thing.
 - At the end of the card stage, each side discards its hand, unless a card says a different thing.
-- A deck has about 60 cards.
+- A deck has 40 cards at least and 60 cards at most.
 
 ### Responses and priority (Jess)
 
@@ -176,6 +176,7 @@ First points for each rarity (Idea). The total is the center plus 4 adjacency ce
 | Legendary | The rules of the room change | Field effects, evolution changes, card drops |
 | Unique | One custom rule | No pool |
 
+- A new Pokemon comes only from a Lost or a Rescue room card. The player cannot catch a wild Pokemon in a normal room.
 - The percentages apply to payouts, for example XP, Silver, PokeCoin and item drops. They MUST NOT apply to move speed or dodge.
 - A room MAY change the combat, but the change MUST be large and easy to see. A field effect is the main example.
 - Evolution changes: each wild Pokemon in the room evolves one stage if it can, or the inverse. The effect does not apply to the team of the player.
@@ -197,7 +198,6 @@ More legendary rooms (Idea):
 - The wild Pokemon are the same species as the team of the player.
 - All waves come at the same time, and the payout doubles.
 - The room has one species only, and the chance of a shiny is much higher.
-- No Pokemon can faint in the room. The player can only catch the wild Pokemon.
 
 ## Action cards (Jess)
 
@@ -270,7 +270,7 @@ First cards (Idea):
 
 | Leader | Effect |
 |---|---|
-| Brock | Your rooms cannot be moved, destroyed or returned to the hand. You cannot turn your footprints. |
+| Brock | Your rooms cannot be moved, destroyed or returned to the hand. You cannot turn your footprints. (Jess wants a new Class card, see `130-brock-deck.md`.) |
 | Misty | Your adjacency effects also go to the next cell out. Your centers are 0.6x. |
 | Lt. Surge | The other side cannot respond to your first Response each stage. If you play no Response, you discard a random card before your next turn. |
 | Erika | Your rooms start at 0.5x. They grow by 0.25x for each stage in which nobody clears them. |
@@ -287,5 +287,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] Where the deck of the leader comes from, and the cards in it. The deck of Brock is the proposed first deck.
-- [Open] The number of cards in a deck: a set size or a minimum.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`.
+- [Open] The rarity of the Lost and Rescue room cards.

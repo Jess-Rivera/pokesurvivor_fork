@@ -7,6 +7,13 @@ Design talk between Jess and the AI agent on 2026-12-27 (Claude Code). This file
 
 Each number in this file is a placeholder, except the level targets.
 
+## Loops (Jess)
+
+- A run has one loop. It ends after the last boss of the region. The design covers one loop at a time.
+- The reason: levels without an end make the points and the card stage lose their meaning.
+
+Idea: a loop is a difficulty that the player selects before the run. If the player wins on loop N, the next loop opens. The levels are the same on each loop, but each leader brings N Pokemon and a stronger deck.
+
 ## The level targets (Jess)
 
 - The curve targets the level that each leader has in the source game.
@@ -52,7 +59,7 @@ This estimate uses half of the mainline rate and 10 rooms for each map:
 
 - The estimate assumes that the base XP of the wild Pokemon grows from 55 on map 1 to 165 on map 8. The growth is a guess.
 - The late rooms are too empty at this rate. Idea: a lower XP rate on the late maps keeps the rooms full.
-- Idea: the map of Sabrina has few enemies, but they are dangerous. It pays items, chests, catches and cards in place of XP.
+- Idea: the map of Sabrina has few enemies, but they are dangerous. It pays items, chests and cards in place of XP.
 
 ## Room size and enemy counts
 
