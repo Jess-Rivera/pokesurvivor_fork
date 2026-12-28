@@ -296,7 +296,7 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika`, `Koga` and `Sabrina` are rulings from Jess. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty`, `Lt. Surge`, `Erika`, `Koga`, `Sabrina` and `Blaine` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
@@ -306,16 +306,17 @@ First cards (Idea):
 | Erika | A chance of sleep for each Grass attack, less damage for each side, and a heal for each attack that the card makes weaker. (The full text is in `130-erika-deck.md`.) |
 | Koga | Poison attacks always poison, all attacks deal 1 damage, Self-Destruct, and Teleport in place of the dodge. (The full text is in `130-koga-deck.md`.) |
 | Sabrina | Face-up decks and hands, a bury in place of a discard, and a save at 1 HP for the active Psychic Pokemon. (The full text is in `130-sabrina-deck.md`.) |
-| Blaine | Your destroy cards cost half. After each stage, one of your own rooms burns down at random. |
+| Blaine | The Fire type for your Pokemon, a constant Burn on your active Pokemon, a heal from its Fire damage, and Burns that stack. (The full text is in `130-blaine-deck.md`.) |
 | Giovanni | You may bury a card from your hand to cancel a play that is not a Class card. All your Response cards are dead. |
 
 ## Open
 
+- [Open] Three card stages, or all cards at the start of the map (Jess asked in talk 13). The agent proposed to keep three and to test the pace in a prototype that has fights. Jess did not rule on it.
 - [Open] The burn time of the timer.
 - [Open] The steps of the cost multiplier for extra plays.
 - [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`, and it is not complete.
 - [Open] The rarity of the Lost and Rescue room cards.

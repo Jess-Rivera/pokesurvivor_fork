@@ -4,12 +4,13 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-28, #130 talk 13 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 13 of #130 completed the first pass of Sabrina. Six leaders have a file in `docs/issue-files/issue-130/`: `130-<leader>-deck.md`. Read `130-card-design.md` and `130-sabrina-deck.md` first.
-The next step is Blaine, and Giovanni follows. The order for each leader: who the leader is in the source games, the Class card, the map, the deck, the Unique TM card. Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
-The current idea for the card of Blaine: destroy cards cost half, and one of his own rooms burns after each stage.
+Talk 13 of #130 completed the first pass of Sabrina and started Blaine. Read `130-blaine-deck.md` first, then `130-card-design.md` (both in `docs/issue-files/issue-130/`).
+Continue with the four lava questions in the "Open" list of `130-blaine-deck.md`. Then design the other 14 cards of the deck, which include the Unique TM card. Giovanni follows.
+Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session
 - Sabrina has a 10 x 10 board of linked portals, Puzzle rooms, and a deck that attacks the hand. Two cards offer the player a skip of her map.
+- Blaine has his Class card (a constant Burn and a heal from Fire damage) and a 9 x 9 volcano map. His deck has 26 of 40 cards.
 - A side draws up to 5 cards. A designed Response card can have an effect that is not in the pool.
 
 ## Owed by Jess
@@ -23,7 +24,7 @@ The current idea for the card of Blaine: destroy cards cost half, and one of his
 
 ## Open owner decisions
 - #262: give old decisions the new areas `world` and `progression` or not (Jess: this can wait).
-- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the six `130-<leader>-deck.md` files and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
+- #130: the "Open" lists in `130-card-design.md`, `130-cell-bonuses.md`, `130-board-and-gym-call.md`, `130-levels-and-xp.md`, the seven `130-<leader>-deck.md` files and `130-room-cards.md`. #252: the Cards Taken tooltip text. #220: live or bake. #163: the type-to-material map and the shop price. #158: the pin and close icons. #237: the tooltip text, and numbers or names.
 - The words for "last Elite Four beaten".
 - No detail here: #174, #164, #165, #131, #49, #107, #86, #99, #93, #60 and #156.
 

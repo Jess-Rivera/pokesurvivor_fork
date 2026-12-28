@@ -390,8 +390,8 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Broke: nothing. No code changed.
 - Stopped: before Sabrina. Blaine and Giovanni follow.
 
-## 2026-12-28 (Claude Code, home): #130 talk 13, Sabrina
-- Changed: new file `130-sabrina-deck.md` has the Class card, the board of portals, the deck and the open questions.
-- Decided (Jess): decisions 2026-12-28-130-sabrina-card-and-warp-map and 2026-12-28-130-sabrina-deck-and-portal-board.
+## 2026-12-28 (Claude Code, home): #130 talk 13, Sabrina and Blaine
+- Changed: new file `130-sabrina-deck.md` has the Class card, the board of portals, the deck and the open questions. New file `130-blaine-deck.md` has the Class card, the volcano map and the start of the deck.
+- Decided (Jess): decisions 2026-12-28-130-sabrina-card-and-warp-map, 2026-12-28-130-sabrina-deck-and-portal-board and 2026-12-28-130-blaine-card-and-volcano-map.
 - Broke: nothing. No code changed.
-- Stopped: before Blaine. Giovanni follows.
+- Stopped: at the lava questions of Blaine. His deck has 26 of 40 cards.
