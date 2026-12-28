@@ -389,3 +389,9 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Decided (Jess): the nine decision files that start with 2026-12-28-130.
 - Broke: nothing. No code changed.
 - Stopped: before Sabrina. Blaine and Giovanni follow.
+
+## 2026-12-28 (Claude Code, home): #130 talk 13, Sabrina (first part)
+- Changed: new file `130-sabrina-deck.md` has the Class card, the map rules and the open questions.
+- Decided (Jess): decision 2026-12-28-130-sabrina-card-and-warp-map.
+- Broke: nothing. No code changed.
+- Stopped: at the open questions of the card and the warps. The deck is not designed.
