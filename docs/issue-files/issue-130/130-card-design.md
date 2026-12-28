@@ -295,14 +295,14 @@ First cards (Idea):
 ### Leader signatures
 
 - Jess (talk 12): the signature Class card of each of the eight leaders has the name of the leader. The card is who the leader is.
-- The effects of `Brock`, `Misty` and `Lt. Surge` are rulings from Jess. The other effects in the table are ideas that Jess liked.
+- The effects of `Brock`, `Misty`, `Lt. Surge` and `Erika` are rulings from Jess. The other effects in the table are ideas that Jess liked.
 
 | Leader | Effect |
 |---|---|
 | Brock | Your Pokemon have *thorns: 1.0x*. Attacks by your Pokemon cannot reduce a Pokemon's HP below 1. (The full text is in `130-brock-deck.md`.) |
 | Misty | Faster moves for your Pokemon and for the wild Pokemon, more damage to your Pokemon, and a slow for each Pokemon that is not Water. (The full text is in `130-misty-deck.md`.) |
 | Lt. Surge | A 25% chance to paralyze for each Electric attack, more damage for your Electric Pokemon, and slower Pokemon. (The full text is in `130-lt-surge-deck.md`.) |
-| Erika | Your rooms start at 0.5x. They grow by 0.25x for each stage in which nobody clears them. |
+| Erika | A chance of sleep for each Grass attack, less damage for each side, and a heal for each attack that the card makes weaker. (The full text is in `130-erika-deck.md`.) |
 | Koga | Your rooms are face down for the other side until someone goes in. You cannot play cancels. |
 | Sabrina | At the start of each card stage, the two sides swap hands |
 | Blaine | Your destroy cards cost half. After each stage, one of your own rooms burns down at random. |
@@ -316,5 +316,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, and the deck of Lt. Surge is in `130-lt-surge-deck.md`.
+- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, and the deck of Erika is in `130-erika-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

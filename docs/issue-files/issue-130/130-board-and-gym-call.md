@@ -57,7 +57,7 @@ The number of Response cards sets how frequently the game stops the player (Idea
 - Rare or special room cards MAY go to the Buried pile. Idea: the buildings are the first candidates, because a PokeCenter that comes back is a repeated heal.
 - Only an extremely rare card MAY replace a room that is on the board.
 - The position of Start on the board MUST be random for each map.
-- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, and the board of Lt. Surge is 6 x 6.
+- The board has an edge, and it grows from gym to gym. Idea: about 5 x 5 at gym 1 and about 9 x 9 at gym 8. Jess (talk 12): the board of Misty is 5 x 7, the board of Lt. Surge is 6 x 6, and the board of Erika is 7 x 6.
 
 ## Points: the rope (Jess)
 
@@ -179,7 +179,7 @@ These rules stay: the footprints, the locked doors during a fight, the safe room
 ## Open
 
 - [Open, later] The size of the board in loop 2 and after it. Jess wants to complete the design of loop 1 first.
-- [Open] The gym at which the board first has a +2 cell. Idea: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
+- The board first has a +2 cell at gym 4, on the map of Erika (Jess, talk 12). The older idea was: not at gym 1, because one card on a peak changes a large part of a 5 x 5 board.
 - [Open] More cell bonuses, and how a curseboon rolls (`130-cell-bonuses.md`).
 - [Open] How the weights of each leader change the noise field (its own talk).
 - [Open] The minimum size of a deck.
