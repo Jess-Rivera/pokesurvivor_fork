@@ -1,5 +1,7 @@
 # 130: Cell bonuses, first pass (talk 10)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins.
+
 Design talk between Jess and the AI agent on 2026-12-27 (Claude Code). This file holds the list of cell bonuses for the room card method. If it disagrees with "Cell bonuses" in `130-board-and-gym-call.md`, this file wins. It is not a spec, and no code uses it.
 
 - **Jess**: the entry comes from Jess.

@@ -1,5 +1,7 @@
 # 130: Room cards (talk 6)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins. These sections still hold rulings that the spec does not own: "Fights and doors (talk 7)", "Runs, saves and modes (talk 7)" and "ECS direction (Jess)".
+
 Design talk between Jess and the AI agent on 2026-12-26 (Amazon Quick). The talk has five parts: the card stage, the board, the room cards, the modifier tags and the ECS direction. This file is a record of ideas. It is not a spec, and it changes no rule. Talks 1 to 5 are in `130-game-direction-and-maps.md`.
 
 - **Jess**: Jess said it or agreed to it.

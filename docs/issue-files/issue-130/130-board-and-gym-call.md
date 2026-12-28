@@ -1,5 +1,7 @@
 # 130: The board and the Gym call (talk 8)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins.
+
 Design talk between Jess and the AI agent on 2026-12-27 (Claude Code), after the card stage test (#263). This file holds the newest rules of the room card method. If it disagrees with `130-room-cards.md`, this file wins. It is not a spec, and no code uses it.
 
 Three newer files replace parts of this file (talks 10 and 11):

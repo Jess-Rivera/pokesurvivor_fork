@@ -1,5 +1,7 @@
 # 130: The starting collection of the player (talk 15)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins. This file still holds the list and the text of each card of the player.
+
 Design talk between Jess and the AI agent on 2026-12-28 (Claude Code). The rules of the cards are in `130-card-design.md`. This file is not a spec, and no code uses it.
 
 - **Jess**: Jess said it or agreed to it.

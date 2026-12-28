@@ -1,5 +1,7 @@
 # 130: Scrapped ideas
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins.
+
 A record of the map ideas that Jess dropped. Each section gives the date, the reason, and the facts at that date. This file is history. It changes no rule. The current docs MUST NOT cite it as a source for a rule.
 
 - **Jess**: Jess said it or agreed to it.

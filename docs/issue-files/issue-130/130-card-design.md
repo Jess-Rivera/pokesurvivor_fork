@@ -1,5 +1,7 @@
 # 130: Card design (talks 10 to 14)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins. This file still holds the lists of card ideas.
+
 Design talks between Jess and the AI agent on 2026-12-27 and 2026-12-28 (Claude Code). Talk 10 started the card design again from zero. Talk 11 replaced the gauge with turns and passes. Thus an older card rule applies only if this file repeats it. If this file disagrees with `130-board-and-gym-call.md` or `130-room-cards.md` about cards or the card stage, this file wins. It is not a spec, and no code uses it.
 
 - **Jess**: Jess said it or agreed to it.

@@ -11,6 +11,7 @@ This glossary names the game's own language so design talk, specs and code use o
 | docs/specs/moves/glossary.md | Damage, stats, the move schema and the combat entities |
 | docs/specs/progression/glossary.md | Runs, loops, copies, upgrades, friendship and fatigue |
 | docs/specs/ui/glossary.md | The UI library pieces and panels |
+| docs/specs/world/glossary.md | The map-card system |
 
 To find a term, search `docs/specs/**/glossary.md` for `**<term>`.
 
