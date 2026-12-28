@@ -14,7 +14,7 @@ Each number in this file is a placeholder.
 - The ground is flat. Most cells are 0. The map has short lines of -2 cells (trenches) and a few +1 cells (posts).
 - The height drops at once along the side of a trench. Each end of a trench has a -1 cell.
 - The player can jump into a trench along its side. A climb over the side burns the timer at 1.5x, and a walk out at an end burns it at 1x (`130-board-and-gym-call.md`, "Movement between heights").
-- A trench is sealed. Thus the adjacency effects of Minefield and Electric Terrain do not go into it.
+- Each trench cell is a sealed cell. Thus the adjacency effects of Minefield and Electric Terrain do not go into it.
 
 | Owner of the room | Electric | Locals |
 |---|---|---|
@@ -50,7 +50,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`).
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Voltorbs | Room | Uncommon | 3 |
@@ -82,7 +82,7 @@ This is the first leader deck that has Response cards. The cancels protect the l
 - The cards have no adjacency effects. The lock is the only effect of the card.
 - The room has a normal fight, and it has no roll for the center (Idea).
 - If one of the two locks leaves the board, the other lock has no effect.
-- Lt. Surge sees about 15 of his 40 cards in three card stages. Thus he draws a Lock One and a Lock Two in about 58% of the maps, before Scry and Draw.
+- Lt. Surge sees about 15 of his 40 cards in three Card Phases. Thus he draws a Lock One and a Lock Two in about 58% of the maps, before Scry and Draw.
 
 ### Minefield (Idea that Jess accepted)
 
@@ -109,7 +109,7 @@ The player can see each Voltorb. The danger is a careless step, not a surprise.
 > The owner of that card skips their next turn. This skip does not count as a Pass.
 
 - The skip removes the turn only. The side can still respond.
-- If the canceled card is the last card of a card stage, the skipped turn is in the next card stage.
+- If the canceled card is the last card of a Card Phase, the skipped turn is in the next Card Phase.
 - The skip gives Lt. Surge two turns in a row. That is sufficient for the two locks.
 
 ## Open

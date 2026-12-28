@@ -1,5 +1,7 @@
 # 130: Game direction and maps
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins.
+
 Design talks between Jess and the AI agents: talk 1 on 2026-12-09 (Claude Code), talk 2 on 2026-12-10 (Amazon Quick) and talk 3 on 2026-12-11 (Amazon Quick). This file is a record of ideas. It is not a spec, and it changes no rule.
 
 - **Jess**: Jess said it or agreed to it.

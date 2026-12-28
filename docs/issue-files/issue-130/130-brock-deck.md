@@ -33,11 +33,11 @@ Brock is the wall and the caretaker. He is gym 1, so his deck stays simple.
 
 ## The deck (Jess, talk 14)
 
-This deck replaces the first draft from talks 11 and 12. It is the shared base (`130-card-design.md`), and it has more blank rooms and more rooms of 3 Elites.
+This deck replaces the first draft from talks 11 and 12. It is the shared base (`130-card-design.md`), and it has more base rooms and more rooms of 3 Elites.
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 10 |
+| Base room | Room | Common | 10 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Geodudes | Room | Uncommon | 5 |
@@ -52,7 +52,7 @@ This deck replaces the first draft from talks 11 and 12. It is the shared base (
 | Brock | Class | Unique | 1 |
 | **Total** | | | **40** |
 
-- A blank room of Brock is not empty. It has a full fight at the 70% and 30% split.
+- A base room of Brock is not empty. It has a full fight at the 70% and 30% split.
 - The deck has no Response card, no Legendary card and no card that searches the deck.
 - Only 11 of the 40 cards have a special rule. Thus the player sees about 4 of them on a map.
 - Brock draws his Class card on about 38% of the maps. The estimate uses 15 cards for each map.
@@ -96,15 +96,15 @@ This deck replaces the first draft from talks 11 and 12. It is the shared base (
 
 ## Rock Tomb (Jess)
 
-- The card seals the active Pokemon of the other side. The Pokemon goes to the bench.
-- Until the Gym fight ends, the owner cannot swap to the sealed Pokemon and cannot touch its items.
-- If the card seals the last Pokemon that can fight, the run ends.
+- The active Pokemon of the other side becomes *Entombed*. The Pokemon goes to the bench.
+- Until the Gym fight ends, the owner cannot swap to the Entombed Pokemon and cannot touch its items.
+- If the card entombs the last Pokemon that can fight, the run ends.
 - The card can drop from Brock. The copy of the player does the same thing to the team of a leader.
-- If the copy of the player seals the only Pokemon of a leader, the player wins the Gym at once.
+- If the copy of the player entombs the only Pokemon of a leader, the player wins the Gym at once.
 
 Ideas for Rock Tomb:
 
-- The card stage uses the Pokemon that is active when the timer ends. Thus the player can put a weak Pokemon there first.
+- The Card Phase uses the Pokemon that is active when the timer ends. Thus the player can put a weak Pokemon there first.
 - The game warns the player who has only one Pokemon that can fight.
 
 ## The Class card: `Brock` (Jess, talk 12)
@@ -130,7 +130,7 @@ Jess: the numbers of the table can change later (#265). A room is hard at a diff
 
 | Card | Energy | Difficulty | Signature |
 |---|---|---|---|
-| Blank room | 1 | 0 | No |
+| Base room | 1 | 0 | No |
 | Scry 1, Draw 1 | 1 | None | No |
 | Move a room, Turn a room | 2 | None | No |
 | 1 Strong Elite Geodude | 2 | 2 | No |
@@ -142,7 +142,7 @@ Jess: the numbers of the table can change later (#265). A room is hard at a diff
 | Rock Tomb | 6 | None | Yes |
 | Brock | 8 | None | Yes |
 
-- The average card costs 2.2 energy. A full hand costs about 11, and Brock has 10 energy in card stage 1.
+- The average card costs 2.2 energy. A full hand costs about 11, and Brock has 10 energy in Card Phase 1.
 - Mine has no signature tag, because one attack removes all the stacks. A player attacks all the time.
 - Rock Tomb keeps its effect for the player (Jess). It is Unique, and its drop rate is the control.
 

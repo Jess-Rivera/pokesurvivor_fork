@@ -60,7 +60,7 @@ Pokemon for the three groups (Idea):
 
 ## The deck (Jess)
 
-Rocket Hideout replaces the blank room of the base (`130-card-design.md`).
+Rocket Hideout replaces the base room of the base (`130-card-design.md`).
 
 | Card | Type | Rarity | Copies | *Team Rocket* tag |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ The deck has 13 Rooms, 19 Actions, 7 Responses and 1 Class card. Each card that 
 ### Rocket Hideout (Jess)
 
 > **Rocket Hideout** (Room, Common, *Team Rocket*)
-> This is a blank room.
+> This is a base room.
 > When you place it, you may place a second copy on another legal cell. The second copy costs 0 energy and does not make another copy.
 
 - Idea: the second copy can go next to the first one.
@@ -103,11 +103,11 @@ The deck has 13 Rooms, 19 Actions, 7 Responses and 1 Class card. Each card that 
 
 > **Team Rocket's Payroll** (Response, Rare, *Team Rocket*)
 > Play this card when your opponent plays a card.
-> You may search your draw deck for a card that has the *Team Rocket* tag. Put it into your hand. Then shuffle your draw deck.
-> That card is not discarded from your hand at the end of this card stage.
+> You may search your draw pile for a card that has the *Team Rocket* tag. Put it into your hand. Then shuffle your draw pile.
+> That card is not discarded from your hand at the end of this Card Phase.
 
 - The job of the card is to find the Class card early.
-- The chance that Giovanni drew the Class card or a Payroll is 58% after card stage 1. It is 85% after stage 2 and 95% after stage 3. The estimate uses 5 new cards per stage.
+- The chance that Giovanni drew the Class card or a Payroll is 58% after Card Phase 1. It is 85% after Card Phase 2 and 95% after Card Phase 3. The estimate uses 5 new cards for each Card Phase.
 
 ### Bad Batch (Jess)
 

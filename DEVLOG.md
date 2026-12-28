@@ -406,5 +406,12 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Changed: new file `130-player-deck.md` has the baseline, the theme cards and the region cards of Kanto. No game code changed.
 - Decided (Jess): decisions 2026-12-28-130-starting-collection-of-the-player and 2026-12-28-130-gym-distance-and-islands-from-move. The second one comes from a paper test of a card stage against Brock. Decision 2026-12-28-130-energy-from-cleared-rooms adds energy, and 2026-12-28-130-map-flow-timer-level-and-patience replaces the points. Decision 2026-12-28-130-energy-of-extra-plays-chains-and-cancels completes the energy rules.
 - Broke: nothing.
-- Decided (Jess): decision 2026-12-28-130-exploration-done-no-prototype. #130 is closed. Filed #264 (build), #265 (tuning), #266 (later regions) and #267 (terminology).
-- Stopped at: the merge of `feature/130-maps` into main. The slice opening of #264 is next.
+- Decided (Jess): decision 2026-12-28-130-exploration-done-no-prototype. #130 is closed. Filed #264 (build), #265 (tuning), #266 (later regions) and #267 (terminology). #268 (ECS rewrite) is the parent of #175 and #264.
+- Stopped at: a new branch, `docs/268-map-card-spec`. The spec `docs/specs/world/map-cards.md` is next.
+
+## 2026-12-28 talk 16 (Claude Code, home): #268 map-card spec, #267 terms, #175 aim rules
+- Changed: wrote `docs/specs/world/map-cards.md`, `docs/specs/world/glossary.md` and `docs/specs/moves/attack-controls.md`. The talk files of #130 point to the spec. #267 is closed. The bodies of #264, #268 and #175 are new.
+- Decided: three decision files. Rooms link in 8 directions with 4 links at most, and the Gym has a ban distance of 2 or 3. The terms are final. Manual aim is a part of the ECS build.
+- Found: in a simulation, 74% of the maps of Koga had no cell for the Gym next to a room after 8 rooms. Thus empty rooms connect the Gym.
+- No `js/` or `tools/` change, so check.js did not run.
+- Stopped at: the ECS choices, step 2 of #268.

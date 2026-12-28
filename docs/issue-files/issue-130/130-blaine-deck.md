@@ -85,7 +85,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`).
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Rapidash | Room | Uncommon | 3 |
@@ -130,7 +130,7 @@ The deck has 19 Rooms, 20 Actions and 1 Class card. It has no Response card.
 > In this room, Fire attacks ignore resistances to Fire.
 > Adjacency: a roll from the pool (1 to 2%).
 
-- Burning Knowledge has no adjacency effect. The lava is a part of its main effect.
+- Burning Knowledge has no adjacency effect. The lava is a part of its center effect.
 - Boiler is only for the rooms on the way. It does not affect the Gym.
 - Boiler applies to the two sides. Lapras and Dewgong take double damage in it, because only the weakness of their Ice type counts.
 
@@ -145,13 +145,13 @@ These parts of Burning Knowledge are from the agent (Idea):
 > Choose a room on the board. It gains Respawn 7. If it already has Respawn, add 7.
 
 > **Eruption** (Action, Legendary)
-> Choose a room on the board that is not the Gym or Start. Destroy it. Put a new blank room on its cell.
+> Choose a room on the board that is not the Gym or Start. Destroy it. Put a new base room on its cell.
 > The new room is not cleared.
 
 - Each respawn adds 1 enemy level in the room (`130-room-cards.md`, "Respawn"). Thus the last fight of one card is 7 levels higher.
 - A respawned room does not lock its doors. Thus the player can walk across it and not clear it.
 - Idea: on Burning Knowledge, each clear asks a new question.
-- Before the lock, the respawns also give XP to the player.
+- Before the Level Lock, the respawns also give XP to the player.
 - Eruption also removes the lava of the old room.
 
 ### Laboratory (Jess)

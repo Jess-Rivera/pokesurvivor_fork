@@ -1,5 +1,7 @@
 # 130: The starting collection of the player (talk 15)
 
+> **History (2026-12-28).** The rules of the map-card system are in `docs/specs/world/map-cards.md`. If this file disagrees with the spec, the spec wins. This file still holds the list and the text of each card of the player.
+
 Design talk between Jess and the AI agent on 2026-12-28 (Claude Code). The rules of the cards are in `130-card-design.md`. This file is not a spec, and no code uses it.
 
 - **Jess**: Jess said it or agreed to it.
@@ -46,7 +48,7 @@ Jess set the size of 30, and the 2 copies of Lost Pokemon and of Rescue. The oth
 
 | Card | Type | Rarity | Copies | Draft text |
 |---|---|---|---|---|
-| Blank room | Room | Common | 4 | No text. It has a normal fight. |
+| Base room | Room | Common | 4 | No text. It has a normal fight. |
 | Silver room | Room | Common | 3 | Wild Pokemon in this room drop 1% increased Silver. |
 | Berry room | Room | Common | 3 | When this room is cleared, 1 random berry appears in it. |
 | Training room | Room | Uncommon | 2 | Wild Pokemon in this room give 2% increased XP. |
@@ -104,6 +106,7 @@ The three cards are Legendary and have the `extra-play` tag. A starter inspires 
 
 ## Open
 
+- [Open] The effect of rain on Tail Flame. The text does not name rain, so rain does not end the card now.
 - [Open] The rarity of Lost Pokemon and of Rescue.
 - [Open] The Silver room and the Training room: 1% and 2%, or a fixed reward that the player can see.
 - [Open] The place of a Lost Pokemon card or a Rescue card after it gives a Pokemon: the deck, or out of the deck.

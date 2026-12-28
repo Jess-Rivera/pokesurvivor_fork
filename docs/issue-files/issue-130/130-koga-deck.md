@@ -62,7 +62,7 @@ The text of the card:
 
 ## The deck (Jess)
 
-The first six rows are the base of each leader deck (`130-card-design.md`). Each room card in the deck has the Hidden keyword, also the blank rooms.
+The first six rows are the base of each leader deck (`130-card-design.md`). Each room card in the deck has the Hidden keyword, also the base rooms.
 
 > ***Hidden***: This room is played face down. Its text is revealed when the player enters it.
 
@@ -71,7 +71,7 @@ The first six rows are the base of each leader deck (`130-card-design.md`). Each
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
-| Blank room | Room | Common | 6 |
+| Base room | Room | Common | 6 |
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Koffings | Room | Uncommon | 3 |

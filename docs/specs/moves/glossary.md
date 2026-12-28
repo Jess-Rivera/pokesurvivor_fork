@@ -50,7 +50,7 @@ A group of slotted moves that fire and take hits together (a bonded group). Unde
 
 Rule: docs/specs/moves/combat-rules.md "Swap rule"
 
-**Stage**:
+**Stat Stage** (also "stage" in the combat docs):
 One step of a stat change from a move, straight from the mainline data (Swords Dance is +2, Leaf Storm is -2).
 
 Rule: docs/specs/moves/combat-rules.md "Stat stages"
