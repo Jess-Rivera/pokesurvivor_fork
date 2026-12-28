@@ -61,16 +61,15 @@ A side does one of these things on its turn:
 
 - A turn has one card. A card that has the `extra-play` tag lets the side play more than one card on the turn.
 - Each extra card on the turn has a higher cost multiplier than the one before it. The multiplier resets at the start of each turn.
-- Each room card has the tag. Some other cards MAY have it.
+- The rarity of a room card sets if it has the tag (see "Rarities (Jess)"). Some other cards MAY have it.
 
 The steps of the multiplier have no ruling. This example uses x1, x2, x3 and so on (Idea):
 
-| Rooms on one turn | Rooms of 5 points | Rooms of 20 points |
+| Cards on one turn | Cards of 10 points | Cards of 30 points |
 |---|---|---|
-| 1 | 5 | 20 |
-| 2 | 15 | 60 |
-| 3 | 30 | 120 |
-| 5 | 75 | 300 (3 levels) |
+| 1 | 10 | 30 |
+| 2 | 30 | 90 |
+| 3 | 60 | 180 |
 
 ### Points (Jess)
 
@@ -136,6 +135,36 @@ Idea: the plays of a chain resolve from the last one to the first one, after the
 
 Idea: the bad effects of a leader center make the room harder, not poorer. Thus a cut of XP or of currency does not fit there.
 
+### Rarities (Jess)
+
+| Rarity | `extra-play` | Adjacency | Center modifier | Adjacency modifier | Source of the modifiers |
+|---|---|---|---|---|---|
+| Common | Never | No | 0 to 1%, neutral, or none | None | Not given |
+| Uncommon | Almost never | No | 1 to 2% | None | A roll from a pool |
+| Rare | About 50% of the cards | Yes | 2 to 3% | 1 to 2% | A roll from a pool |
+| Legendary | Always | Yes | 3 to 4% | 2 to 3% | A roll from a pool that also has special modifiers |
+| Unique | Always | Yes | 4 to 5% | 3 to 4% | A custom design, no roll |
+
+- A deck MUST NOT have more than one copy of a Unique card.
+- A footprint is a shape that fits in the 3x3 grid of the card. Its size does not grow with the rarity.
+- A modifier applies only in its room. Jess dropped the idea that a clear copies the modifiers of the room to the run.
+- Rooms are not the only source of bonuses. Cell bonuses and items give bonuses too.
+
+Ideas for the modifiers:
+
+- Bonuses to the same stat add together. They do not multiply.
+- "Neutral" means that the effect does not help one side more than the other side.
+
+First points for each rarity (Idea). The total is the center plus 4 adjacency cells, at the middle of each range:
+
+| Rarity | Total of the modifiers | Points |
+|---|---|---|
+| Common | 0.5% | 5 |
+| Uncommon | 1.5% | 10 |
+| Rare | 8.5% | 30 |
+| Legendary | 13.5% | 50 |
+| Unique | 18.5% | 75 |
+
 ## Action cards (Jess)
 
 | Kind | Examples |
@@ -195,6 +224,7 @@ More examples (Idea):
 - [Open] The steps of the cost multiplier for extra plays.
 - [Open] The direction of the points of a Class card. First version from Jess: the player raises the level of the map, and the leader lowers it. Jess also said "maybe vice versa".
 - [Open] Is the blank room the only common card, or do common Action and Response cards exist?
-- [Open] The uncommon and rare cards of each type, with their costs. Rooms are the proposed first type.
-- [Open] The meaning of each rarity. Idea: a common is blank, and an uncommon has one clear effect. A rare has a strong center and a footprint to build around. An ultra rare changes how the player plays the map.
+- [Open] The pools of modifiers for uncommon, rare and legendary rooms.
+- [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
+- [Open] Do Action, Response and Class cards use the same rarities?
 - [Open] The number of cards in a deck: a set size or a minimum.

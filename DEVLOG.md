@@ -379,4 +379,5 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Changed: `130-card-design.md` has the new rules of the timer, the card stage and the Gym call. `130-board-and-gym-call.md` points to them.
 - Decided (Jess): decision 2026-12-27-130-card-stage-turns-and-passes. Turns and passes replace the gauge, and a map has 3 card stages at most.
 - Broke: nothing. No code changed.
-- Stopped: at the meaning of each rarity, before the uncommon and rare cards.
+- Decided (Jess): decision 2026-12-27-130-rarities-and-canon-leader-levels. New file `130-levels-and-xp.md` has the level targets and the XP estimate.
+- Stopped: at the pools of modifiers for uncommon, rare and legendary rooms.

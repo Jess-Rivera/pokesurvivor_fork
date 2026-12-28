@@ -2,12 +2,13 @@
 
 Design talk between Jess and the AI agent on 2026-12-27 (Claude Code), after the card stage test (#263). This file holds the newest rules of the room card method. If it disagrees with `130-room-cards.md`, this file wins. It is not a spec, and no code uses it.
 
-Two newer files replace parts of this file (talks 10 and 11):
+Three newer files replace parts of this file (talks 10 and 11):
 
 | File | What it replaces here |
 |---|---|
 | `130-card-design.md` | The card stage, the extra cards, the card types, the hand and discard rules, and the time of the lock |
 | `130-cell-bonuses.md` | The kinds of cell bonuses and their lists |
+| `130-levels-and-xp.md` | It adds the level targets of the leaders and the XP of each map |
 
 - **Jess**: Jess said it or agreed to it.
 - **Idea**: the agent proposed it. Jess did not rule on it.
