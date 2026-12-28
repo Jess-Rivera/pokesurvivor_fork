@@ -4,14 +4,15 @@ Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
 Last updated: 2026-12-28, #130 talk 14 (Claude Code, home). Branch: feature/130-maps.
 
 ## START HERE
-Talk 14 of #130 completed the first pass of Blaine and Giovanni. Thus each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
-Continue with the base deck of Brock (`130-brock-deck.md`) and a pool for the centers of leader rooms. The points of each rarity follow.
+Talk 14 of #130 completed the first pass of Blaine and Giovanni, and made a new deck for Brock. Thus each of the 8 leaders has a map, a Class card and a deck. Read `130-card-design.md` first (in `docs/issue-files/issue-130/`).
+Continue with a pool for the centers of leader rooms, then the points of each rarity. The number of wild Pokemon in a room is also open, and it sets the strength of many cards.
 Jess usually writes the first version of a card, and the agent checks its literal text and its numbers.
 
 ## Done this session
 - The deck of Blaine has 40 cards. It fills rooms with lava, asks trivia and gives rooms Respawn.
 - Laboratory is a Unique room card, the first one of a leader. It changes one type into another type in one cell.
 - Giovanni has a 6 x 6 board and a deck of 40 cards. Each kill on his map gives him stacks of damage (Silver Tipped).
+- Brock is the wall and the caretaker. His new deck of 40 cards uses the shared base and three custom rooms.
 
 ## Owed by Jess
 - An issue for the terminology of room cards.

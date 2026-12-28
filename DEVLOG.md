@@ -396,8 +396,8 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Broke: nothing. No code changed.
 - Stopped: at the lava questions of Blaine. His deck has 26 of 40 cards.
 
-## 2026-12-28 (Claude Code, home): #130 talk 14, the decks of Blaine and Giovanni
-- Changed: `130-blaine-deck.md` and the new `130-giovanni-deck.md` hold full decks of 40 cards. No game code changed.
-- Decided: decisions 2026-12-28-130-blaine-deck-lava-and-laboratory and 2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout. The TM card of Blaine is Overheat.
+## 2026-12-28 (Claude Code, home): #130 talk 14, the decks of Blaine, Giovanni and Brock
+- Changed: `130-blaine-deck.md` and the new `130-giovanni-deck.md` hold full decks of 40 cards. `130-brock-deck.md` has a new deck that replaces the first draft. No game code changed.
+- Decided: decisions 2026-12-28-130-blaine-deck-lava-and-laboratory, 2026-12-28-130-giovanni-silver-tipped-and-rocket-hideout and 2026-12-28-130-brock-wall-and-caretaker-deck. The TM card of Blaine is Overheat.
 - Broke: nothing.
-- Stopped at: all 8 leaders have a first deck. The base deck of Brock is next.
+- Stopped at: all 8 leaders have a first deck. A pool for the centers of leader rooms is next.

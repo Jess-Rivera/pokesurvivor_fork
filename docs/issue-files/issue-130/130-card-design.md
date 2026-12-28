@@ -132,6 +132,7 @@ The first half of a leader deck is the same base for each leader, except Sabrina
 - The text MUST NOT imply a rule, and a reader MUST NOT have to infer one. The text of the card or the definition of a keyword gives each rule.
 - Card text is short: one rule for each line, and no sentence that has many clauses.
 - Card text uses four words for percents, as Path of Exile does. "Increased" and "reduced" percents add into one sum. Each "more" and each "less" percent multiplies the result on its own. The order is in `130-room-cards.md`, "ECS direction".
+- An attack is a move that deals damage directly. Status moves, thorns, Burn, poison, lava and weather are not attacks (Jess, talk 14).
 - "Your Pokemon" means only the Pokemon that you own. No side owns the wild Pokemon.
 
 ### Responses and priority (Jess)
@@ -318,5 +319,5 @@ First cards (Idea):
 - [Open] What a rare or legendary room gives to its neighbors: only the payout, or the patches and the field effects too. Jess: this belongs to the design of each card.
 - [Open] The points of a building. A PokeCenter has no fight, so it is a heal that uses almost no time.
 - [Open] The points of each rarity. The table in "Rarities (Jess)" is an idea.
-- [Open] The decks of the other leaders. The first draft for Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. The deck of Giovanni is in `130-giovanni-deck.md`.
+- [Open] The decks of the other leaders. The deck of Brock is in `130-brock-deck.md`. The deck of Misty is in `130-misty-deck.md`, the deck of Lt. Surge is in `130-lt-surge-deck.md`, the deck of Erika is in `130-erika-deck.md`, and the deck of Koga is in `130-koga-deck.md`. The deck of Sabrina is in `130-sabrina-deck.md`. The deck of Blaine is in `130-blaine-deck.md`. The deck of Giovanni is in `130-giovanni-deck.md`.
 - [Open] The rarity of the Lost and Rescue room cards.

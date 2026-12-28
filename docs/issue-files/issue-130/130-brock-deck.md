@@ -1,4 +1,4 @@
-# 130: The map and the deck of Brock, loop 1 (talks 11 and 12)
+# 130: The map and the deck of Brock, loop 1 (talks 11, 12 and 14)
 
 Design talks between Jess and the AI agent on 2026-12-27 and 2026-12-28 (Claude Code). This file holds the first leader deck of the room card method. It is not a spec, and no code uses it.
 
@@ -27,7 +27,13 @@ Pokemon for the two groups (Idea):
 | Rock and Ground | Geodude, Sandshrew, Diglett | Cubone, Rhyhorn, Onix, Omanyte, Kabuto, Aerodactyl |
 | Locals | Pidgey, Rattata, Caterpie, Weedle, Nidoran | Mankey, Pikachu |
 
-## The deck (Jess)
+## Who Brock is (Jess, talk 14)
+
+Brock is the wall and the caretaker. He is gym 1, so his deck stays simple.
+
+## The deck (Jess, talk 14)
+
+This deck replaces the first draft from talks 11 and 12. It is the shared base (`130-card-design.md`), and it has more blank rooms and more rooms of 3 Elites.
 
 | Card | Type | Rarity | Copies |
 |---|---|---|---|
@@ -35,19 +41,58 @@ Pokemon for the two groups (Idea):
 | Scry 1 | Action | Common | 2 |
 | Draw 1 | Action | Common | 2 |
 | 3 Elite Geodudes | Room | Uncommon | 5 |
-| 1 Strong Elite Geodude | Room | Uncommon | 3 |
+| 1 Strong Elite Geodude | Room | Uncommon | 2 |
 | Move a room | Action | Uncommon | 3 |
-| The wild Pokemon start with Defense Curl | Room | Rare | 3 |
+| Turn a room | Action | Uncommon | 3 |
 | 1 Strong Elite Onix | Room | Rare | 2 |
-| Your next room is 1.5x | Action | Rare | 2 |
-| No berries | Room | Rare | 4 |
-| Sandstorm | Room | Legendary | 2 |
+| Nurse Joy's Spare Bedroom | Room | Rare | 3 |
+| RockSlide | Room | Rare | 3 |
+| Mine | Room | Rare | 3 |
+| Rock Tomb (the TM card) | Action | Unique | 1 |
 | Brock | Class | Unique | 1 |
-| Rock Tomb | Action | Unique | 1 |
 | **Total** | | | **40** |
 
 - A blank room of Brock is not empty. It has a full fight at the 70% and 30% split.
-- The deck has no Response cards.
+- The deck has no Response card, no Legendary card and no card that searches the deck.
+- Only 11 of the 40 cards have a special rule. Thus the player sees about 4 of them on a map.
+- Brock draws his Class card on about 38% of the maps. The estimate uses 15 cards for each map.
+
+### Nurse Joy's Spare Bedroom (Jess)
+
+> **Nurse Joy's Spare Bedroom** (Room, Rare)
+> This room has no wild Pokemon. It has a PokeCenter that can be used any number of times.
+> When this PokeCenter heals HP, each of the owner's Pokemon gains that much max HP until the map is completed.
+> Adjacency: a roll from the pool (1 to 2%).
+
+- The card is an exception to the rule that a leader center has only bad effects.
+- Thorns return each HP that Geodude loses. Thus each HP that the player heals here costs 1 more HP at the Gym, if the Class card is in play.
+- Example: each starter has 100 HP, and Geodude has 100 HP. If the player heals 200 HP, Geodude has 300 HP. A win by attacks then costs all the HP of the team.
+- Idea: the PokeCenter shows the HP of Geodude.
+
+### RockSlide (Jess)
+
+> **RockSlide** (Room, Rare)
+> Every wild Pokemon in this room is from the Geodude line, and starts with Defense Curl.
+> Your first kill starts a chain. The chain ends when 2 seconds pass without a kill. Your next kill starts a new chain.
+> When a chain ends, 1 new Geodude spawns for each wild Pokemon still in this room that you attacked during the chain.
+> Each wild Pokemon can cause only 1 new Geodude. The new Geodudes cannot cause any.
+> Adjacency: a roll from the pool (1 to 2%).
+
+- The new Geodudes pay XP and Silver.
+- The limit of 1 for each wild Pokemon is from the agent. It stops an endless farm. A room of 6 Geodudes has 11 kills at most.
+
+### Mine (Jess)
+
+> **Mine** (Room, Rare)
+> Each Pokemon that faints in this room grants each of the owner's Pokemon 1 stack of *Gem Encrusted*.
+> Adjacency: a roll from the pool (1 to 2%).
+
+> ***Gem Encrusted***: This Pokemon has 0.5% increased Defense and Special Defense per stack.
+> While it has 1 or more stacks, each hit it takes gives its next attack 5% increased damage.
+> When it attacks, it loses all its stacks. All stacks end when the map is completed.
+
+- An attack is a move that deals damage directly (`130-card-design.md`, "Card text"). Thus Defense Curl and thorns do not remove the stacks.
+- Idea: the Leader AI must know how to wait. If it attacks at once, it loses the stacks.
 
 ## Rock Tomb (Jess)
 
@@ -81,13 +126,11 @@ The text of the card:
 
 ## Open
 
-- [Open] The first half of the deck. The base deck in `130-card-design.md` probably replaces it (Jess). We come back to this item later. Brock now has 10 blank rooms, 5 rooms of 3 Elites and no "Turn a room" card.
 - [Open] The HP of Geodude at the Gym. The thorns need a leader that has about the same HP as one starter. The rule from talk 7 in `130-room-cards.md` removes the survivor multipliers on HP. The agent thinks that this change includes the x16 of Brock (`hpMult` in `js/data/gyms.js`).
 - [Open] An enemy at 1 HP that does not attack. If the player has the card, such an enemy can stay alive with no end.
 - [Open] The points of the Class card (1 level or more) and its drop rate.
-- [Open] A literal text for each other card in the deck. For example, "Your next room is 1.5x" does not give the value that changes.
 - [Open] The points of each card.
-- [Open] The adjacency effects of the rare and legendary rooms.
 - [Open] The drops of an Elite in a leader room. In the current game, each Elite drops a berry, and three berries work against the grind.
 - [Open] The difference between an Elite and a Strong Elite.
 - [Open] The drop rate of Rock Tomb.
+- [Open] The numbers of Gem Encrusted. 10 kills give only 5% more defense, and the first attack removes it.
