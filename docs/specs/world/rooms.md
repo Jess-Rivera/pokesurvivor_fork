@@ -66,6 +66,9 @@ The dash is also the dodge. The numbers of the two moves are open until the feel
 - A jump keeps the speed that the unit had when it left the ground. Thus a jump out of mud is short.
 - More speed makes a jump longer. This is intended, also when a fast Pokemon crosses a gap that is made for a dash.
 - One gravity applies to each unit in the air, also during a dash.
+- A jump and an early dash can climb 2 levels from the ground of the unit. The tight timing is intended. The two orders work: the jump first, or the dash first.
+- If a jump is high enough for an edge, the unit MAY touch the cliff for a few frames, as if it climbs the edge. The help to pass the edge starts 0.3 levels below it. With more help, the jump looks like it gets a push up.
+- A unit in the air can cross a wall that is lower than its feet. No unit can stand on a wall: the wall carries it to a side. A thin wall carries it forward.
 - A dash multiplies the velocity of the unit. The multiplier decays quickly to 1. The first test values are 4x at the start, and about two thirds of the boost gone after 0.15 seconds.
 - `[Proposed]` The unit cannot steer for the first 0.25 seconds of a dash. The next dash can start 0.2 seconds after that, until the charges exist.
 - In the air, the dash also multiplies the vertical speed. Early in a jump, the unit goes higher and further. At the top of a jump, the dash is flat. On the way down, the unit lands sooner.
@@ -107,7 +110,7 @@ Each copy of a Pokemon has its own weight, from 80% to 120% of the weight of its
 - A unit MUST get its full speed at once, and it MUST stop at once. A diagonal is not faster.
 - The walk speed is 7.7 tiles for each second.
 - The feet of a unit are 0.75 x 0.5 tiles. Thus a unit fits through a gap of one tile. The bulk of the median Pokemon sprite is 15 px wide.
-- A unit slides along a wall. A wall also stops a unit that is in the air.
+- A unit that walks slides along a wall. A wall stops it at each height.
 - On stairs, a unit walks at 80% of its speed. The levels that it climbs count as distance.
 - The sides of stairs MUST stop a unit from the two directions.
 - The camera trails behind the player. It closes about two thirds of the distance in 0.2 seconds, and it stops at the edge of the room.
@@ -181,7 +184,6 @@ The left side shows the room from above. The right side shows it from the side.
 ## Open questions
 
 - `[Open]` The charges and the cooldown of the dash. More walk speed makes the dash longer, because the dash is a multiplier (#184).
-- `[Open]` Whether a jump and an early dash can reach level 2 from level 0.
 - `[Open]` Whether a dash protects the unit as the old dodge did, with a smaller body.
 - `[Open]` How the player sees the height in real art, because the grass is the same on each level. Ideas: a shadow below a cliff, and lighter high ground.
 - `[Open]` How the player sees a Pokemon behind a plateau. Now the pill is always on top. It is a separate slice.

@@ -90,3 +90,30 @@ test('a very fast dash does not go through a thin wall', () => {
   for (let step = 0; step < 30; step++) stepWorld(world, [{ unit, direction: EAST, dash: step === 0 }]);
   expect(Position.x[unit]).toBeLessThan(30);
 });
+
+test('a jump and a dash that get over a cliff do not stop at its edge', () => {
+  const { world, unit } = spawn({ x: 11, y: 4, z: 0 });
+  let slowest = Infinity;
+  for (let step = 0; step < 15; step++) {
+    const before = Position.x[unit];
+    stepWorld(world, [{ unit, direction: EAST, jump: step === 0, dash: step === 0 }]);
+    slowest = Math.min(slowest, Position.x[unit] - before);
+  }
+  expect(Position.z[unit]).toBeGreaterThanOrEqual(2);
+  expect(slowest).toBeGreaterThan(WALK_SPEED / 60);
+});
+
+test('a jump and a dash go over a wall, and nothing can stand on it', () => {
+  const over = spawn({ x: 28, y: 11.5, z: 0 });
+  for (let step = 0; step < 60; step++) {
+    stepWorld(over.world, [{ unit: over.unit, direction: EAST, jump: step === 0, dash: step === 0 }]);
+  }
+  expect(Position.x[over.unit]).toBeGreaterThan(31);
+
+  const onTop = spawn({ x: 30.4, y: 11.5, z: 3 });
+  InAir[onTop.unit] = true;
+  for (let step = 0; step < 60; step++) stepWorld(onTop.world, [{ unit: onTop.unit, direction: STILL }]);
+  expect(InAir[onTop.unit]).toBe(false);
+  expect(Position.z[onTop.unit]).toBe(0);
+  expect(Position.x[onTop.unit]).toBeLessThan(30);
+});

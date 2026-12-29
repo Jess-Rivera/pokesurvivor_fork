@@ -12,16 +12,18 @@ import {
   VerticalSpeed,
   WalkSpeed,
 } from '../components/body.ts';
-import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet } from '../room/feet.ts';
+import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet, topAt } from '../room/feet.ts';
 import type { Position as Place } from '../room/line-of-fire.ts';
 import type { RoomGrid } from '../room/room-grid.ts';
 import type { GameWorld } from '../world.ts';
+import { wayOffWall } from '../room/wall-top.ts';
 import { dashMultiplier, fadeDash, verticalDashMultiplier } from './dash.ts';
 
 const STAIRS_PACE = 0.8; // the part of the walk speed that is left on stairs
 const INERTIA_SECONDS = 0.2; // a run of this length builds about two thirds of the full inertia
 const GRAVITY = 64; // in levels for each second, each second. A fall of two levels takes a quarter of a second.
 
+const LEDGE_HELP = 0.3; // in levels. A jump that gets over an edge goes past it this much early. With more, it looks like a push up.
 const MAX_TILES_PER_MOVE = 0.9; // one tile or more could go through a thin wall
 
 export function moveBodies(world: GameWorld, seconds: number): void {
@@ -84,31 +86,38 @@ function paceAt(grid: RoomGrid, place: Place): { x: number; y: number } {
 }
 
 // A jump and a fall are the same movement: inertia carries the body, and gravity changes its vertical speed. While the
-// feet are on an edge that the middle is not on, the body slides at one height.
+// feet are on an edge that the middle is not on, or on a wall, the body slides at one height.
 function moveInAir(grid: RoomGrid, body: EntityId, seconds: number): void {
   const start = placeOf(body);
   const isRising = VerticalSpeed[body] > 0; // the ground that a jump leaves is not an edge
-  const edge = isRising ? [] : tilesUnderFeet(start).filter((tile) => heightAt(grid, tile, start) >= start.z);
-  const away = directionAway(middleTile(start), edge);
+  const edge = isRising ? [] : tilesUnderFeet(start).filter((tile) => topAt(grid, tile, start) >= start.z);
+  const middle = middleTile(start);
+  if (edge.length > 0 && grid.walls[middle.row][middle.column]) turnOffWall(grid, body, start);
+  const away = directionAway(middle, edge);
+  // Without this, old inertia can carry a unit back onto the edge that it slides off, again and again.
+  if (!IsJumping[body] && Inertia.x[body] * away.x < 0) Inertia.x[body] = 0;
+  if (!IsJumping[body] && Inertia.y[body] * away.y < 0) Inertia.y[body] = 0;
   const dash = dashMultiplier(body);
   const speedX = speedAtEdge(body, away.x, Inertia.x[body] * dash);
   const speedY = speedAtEdge(body, away.y, Inertia.y[body] * dash);
-  const end = moveFeet(grid, start, speedX * seconds, speedY * seconds);
+  const end = moveFeet(grid, start, speedX * seconds, speedY * seconds, clearHeight(body));
 
   if (edge.length === 0) {
     const speedBefore = VerticalSpeed[body];
     VerticalSpeed[body] -= GRAVITY * seconds;
     end.z += ((speedBefore + VerticalSpeed[body]) / 2) * verticalDashMultiplier(body) * seconds;
-    // The feet can land on an edge that the middle is not on.
-    const highest = Math.max(...tilesUnderFeet(end).map((tile) => heightAt(grid, tile, end)));
-    if (end.z <= highest) {
-      end.z = highest;
-      VerticalSpeed[body] = 0;
-    }
+  }
+  // The feet can land on an edge that the middle is not on. If the edge is the side of stairs, they also go up with it.
+  const highest = Math.max(...tilesUnderFeet(end).map((tile) => topAt(grid, tile, end)));
+  if (end.z <= highest && VerticalSpeed[body] <= 0) {
+    end.z = highest;
+    VerticalSpeed[body] = 0;
   }
 
-  const ground = heightAt(grid, middleTile(end), end);
-  if (ground >= end.z) {
+  const landing = middleTile(end);
+  const ground = heightAt(grid, landing, end);
+  const canLand = VerticalSpeed[body] <= 0 || isOnStairs(grid, end); // a jump up the stairs can meet them on the way up
+  if (canLand && ground >= end.z && !grid.walls[landing.row][landing.column]) {
     end.z = ground;
     InAir[body] = false;
     IsJumping[body] = false;
@@ -116,10 +125,25 @@ function moveInAir(grid: RoomGrid, body: EntityId, seconds: number): void {
   setPlace(body, end);
 }
 
+// How high an edge can be when the body goes over it.
+function clearHeight(body: EntityId): number {
+  const { z } = placeOf(body);
+  if (VerticalSpeed[body] <= 0) return z;
+  const topOfJump = z + VerticalSpeed[body] ** 2 / (2 * GRAVITY);
+  return Math.min(z + LEDGE_HELP, topOfJump);
+}
+
+// Nothing can stand on a wall. It carries the body to a side, and the body keeps that direction when it falls.
+function turnOffWall(grid: RoomGrid, body: EntityId, place: Place): void {
+  const way = wayOffWall(grid, place, { x: Inertia.x[body], y: Inertia.y[body] });
+  if (way.x !== 0) Inertia.x[body] = way.x * Math.max(WalkSpeed[body], Inertia.x[body] * way.x);
+  if (way.y !== 0) Inertia.y[body] = way.y * Math.max(WalkSpeed[body], Inertia.y[body] * way.y);
+}
+
 // On one axis. The feet slide off an edge, but a jump toward the edge goes on until the body is on top.
 function speedAtEdge(body: EntityId, away: number, carried: number): number {
-  const isTowardEdge = carried * away < 0;
-  if (away === 0 || (IsJumping[body] && isTowardEdge)) return carried;
+  const isJumpTowardEdge = carried * away < 0; // a fall has no inertia toward the edge
+  if (away === 0 || isJumpTowardEdge) return carried;
   return away * Math.max(WalkSpeed[body], carried * away); // a dash is faster than the slide
 }
 

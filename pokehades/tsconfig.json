@@ -22,5 +22,5 @@
     // Check our code, not the code inside the libraries
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "test"]
 }

@@ -12,6 +12,7 @@ canonical: "docs/specs/world/rooms.md, Movement between levels, Jump and dash, S
 - A step of 1 level beside a cliff of 2 levels is a second way up, as an alternative to the stairs.
 - The jump is free, and the unit cannot steer in it. The dash is also the dodge, and it costs a charge.
 - A dash multiplies the velocity of the unit, and the multiplier decays quickly. Gravity always applies in the air.
+- A jump and an early dash climb 2 levels from the ground of the unit, also over a wall. A unit that lands on a wall slides to a side.
 - Wild Pokemon can jump, but they cannot dash. Thus an island that needs a jump and a dash is a reward for skill.
 - The ground has speed modifiers. A river is low ground that is slow, and a skilled player crosses it with a jump and a dash.
 - More speed makes a jump longer. Jess intends this.

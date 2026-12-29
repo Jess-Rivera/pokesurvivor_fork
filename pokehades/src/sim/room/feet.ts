@@ -29,10 +29,28 @@ export function heightAt(grid: RoomGrid, { row, column }: Tile, place: Position)
   return groundHeight(grid, row, column, Math.min(Math.max(place.y, row), row + 1));
 }
 
-// It moves along x, then along y. So a wall that stops one of the two leaves the other, and the unit slides along it.
-export function moveFeet(grid: RoomGrid, place: Position, changeX: number, changeY: number): Position {
+/** The height that feet can land on: the top of the wall in a tile, or its ground. */
+export function topAt(grid: RoomGrid, tile: Tile, place: Position): number {
+  const wall = grid.walls[tile.row][tile.column];
+  const ground = heightAt(grid, tile, place);
+  return wall ? Math.max(wall.to + 1, ground) : ground; // a wall on levels 0 and 1 ends where level 2 starts
+}
+
+/**
+ * It moves along x, then along y. So a wall that stops one of the two leaves the other, and the unit slides along it.
+ * `clearHeight` is for a unit in the air: it can go over each top that is not higher. A unit on the ground has none, and
+ * all walls stop it.
+ */
+export function moveFeet(
+  grid: RoomGrid,
+  place: Position,
+  changeX: number,
+  changeY: number,
+  clearHeight?: number
+): Position {
   const middle = middleTile(place);
-  const isOnGround = place.z <= heightAt(grid, middle, place);
+  const isStopped = (from: Position, tile: Tile) =>
+    clearHeight === undefined ? isBlocked(grid, from, tile) : topAt(grid, tile, from) > clearHeight;
   const rows = tilesAcross(place.y, FEET.depth);
   const x = moveUntilBlocked(
     place.x,
@@ -40,8 +58,8 @@ export function moveFeet(grid: RoomGrid, place: Position, changeX: number, chang
     FEET.width,
     (column) =>
       // The side of stairs stops the unit from the two directions. A unit in the air can go over it.
-      (isOnGround && grid.stairs[middle.row][column] !== grid.stairs[middle.row][middle.column]) ||
-      rows.some((row) => isBlocked(grid, place, { row, column }))
+      (clearHeight === undefined && grid.stairs[middle.row][column] !== grid.stairs[middle.row][middle.column]) ||
+      rows.some((row) => isStopped(place, { row, column }))
   );
 
   const moved = { ...place, x };
@@ -51,7 +69,7 @@ export function moveFeet(grid: RoomGrid, place: Position, changeX: number, chang
     changeY,
     FEET.depth,
     // The unit is already in its own row, so only a different row can stop it.
-    (row) => row !== middle.row && columns.some((column) => isBlocked(grid, moved, { row, column }))
+    (row) => row !== middle.row && columns.some((column) => isStopped(moved, { row, column }))
   );
   return { ...moved, y };
 }
@@ -88,7 +106,7 @@ function moveUntilBlocked(from: number, change: number, size: number, isTileBloc
   return isTileBlocked(tile) ? Math.min(from, tile + 1 + size / 2) : to;
 }
 
-// Lower ground does not block, because a unit can fall from each edge. A wall blocks at each height, also in the air.
+// For a unit on the ground. Lower ground does not block, because a unit can fall from each edge.
 function isBlocked(grid: RoomGrid, place: Position, tile: Tile): boolean {
   if (grid.walls[tile.row][tile.column]) return true;
   return heightAt(grid, tile, place) > place.z && !isTopOfStairs(grid, place, tile);
