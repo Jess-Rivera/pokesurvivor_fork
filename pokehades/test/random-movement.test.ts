@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { FIRST_ROOM } from '../src/data/rooms/first-room.ts';
 import { LARGE_ROOM } from '../src/data/rooms/large-room.ts';
-import { InAir, Position } from '../src/sim/components/body.ts';
+import { InAir, Position } from '../src/components/body.ts';
 import { heightAt, middleTile, tilesUnderFeet } from '../src/sim/room/feet.ts';
 import { buildRoom } from '../src/sim/room/room-grid.ts';
 import { STEP_SECONDS } from '../src/data/step-rate.ts';

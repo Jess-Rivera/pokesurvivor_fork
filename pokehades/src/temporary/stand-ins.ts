@@ -5,8 +5,8 @@ import type { Container } from 'pixi.js';
 import type { RoomGrid } from '../data/rooms/room-types.ts';
 import { heightAt, middleTile } from '../sim/room/feet.ts';
 import { addWall } from '../sim/room/room-grid.ts';
-import { addPill } from './draw-pill.ts';
-import { TILE_SIZE } from './draw-room.ts';
+import { addPill } from '../render/draw-pill.ts';
+import { TILE_SIZE } from '../render/draw-room.ts';
 
 const TREE = { left: 20, top: 40, height: 3 }; // the height is in levels
 const COLUMN = { left: 41, top: 45, height: 4 };

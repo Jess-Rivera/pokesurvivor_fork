@@ -1,6 +1,6 @@
 // The dash, which is also the dodge. It multiplies the speed of the unit, and the multiplier fades quickly back to 1.
 import type { EntityId } from 'bitecs';
-import { DashBoost, Facing, InAir, Inertia, Velocity, WalkSpeed } from '../components/body.ts';
+import { DashBoost, Facing, InAir, Inertia, Velocity, WalkSpeed } from '../../components/body.ts';
 import { DASH } from '../../data/movement.ts';
 
 // The boost only fades, so its size tells how long ago the dash started.

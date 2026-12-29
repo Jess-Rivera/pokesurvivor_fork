@@ -58,7 +58,6 @@ Imports go one way only (decision `2026-12-29-269-one-way-import-matrix`). An im
 - All live state MUST be in `components/` or on the world. A system file MUST NOT keep state. Only one world runs at a time.
 - A constant of the game goes in `data/`. A number that only the drawing uses, for example a color, stays in `render/`.
 - `tools/import-rules.json` holds the matrix for the check, `tools/check-imports.js`. `tools/import-violations.json` lists the violations from before the matrix, and the list only gets shorter.
-- The files move to `components/`, `core/` and `temporary/` in the next batches of #269.
 - A new folder starts only when a file needs it.
 - The matrix comes from the research of Jess (`docs/issue-files/issue-262/repo-restructure-human-research.txt`, section 3), with `sim/` and `render/` in place of `engine/`.
 

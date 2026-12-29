@@ -6,8 +6,8 @@ import type { Position } from '../data/position.ts';
 import type { RoomGrid } from '../data/rooms/room-types.ts';
 import { SHOT_HEIGHT } from '../data/shots.ts';
 import { findShotBlock } from '../sim/room/line-of-fire.ts';
-import { addPill, toRoomPixels } from './draw-pill.ts';
-import { ON_TOP, TILE_SIZE } from './draw-room.ts';
+import { addPill, toRoomPixels } from '../render/draw-pill.ts';
+import { ON_TOP, TILE_SIZE } from '../render/draw-room.ts';
 
 const CLEAR_COLOR = '#7dff6a';
 const BLOCKED_COLOR = '#ff4d4d';

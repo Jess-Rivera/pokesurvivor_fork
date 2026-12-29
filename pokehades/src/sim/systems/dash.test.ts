@@ -1,6 +1,6 @@
 // The rules of the dash: it multiplies the speed of the unit for a short time, on the ground and in the air.
 import { expect, test } from 'vitest';
-import { InAir, Position } from '../components/body.ts';
+import { InAir, Position } from '../../components/body.ts';
 import { buildRoom } from '../room/room-grid.ts';
 import type { RoomPlan } from '../../data/rooms/room-types.ts';
 import { stepWorld } from '../step.ts';

@@ -1,7 +1,7 @@
 // Turns the commands into velocity. The player, a script and the AI all send the same commands.
 import type { EntityId } from 'bitecs';
-import { Facing, InAir, Velocity, WalkSpeed } from '../components/body.ts';
-import type { GameWorld } from '../world.ts';
+import { Facing, InAir, Velocity, WalkSpeed } from '../../components/body.ts';
+import type { GameWorld } from '../../components/game-world.ts';
 import { isDashLocked, startDash } from './dash.ts';
 import { startJump } from './move-bodies.ts';
 

@@ -1,6 +1,6 @@
 // The rules of walking: walls, cliffs, stairs and falls.
 import { expect, test } from 'vitest';
-import { InAir, Position } from '../components/body.ts';
+import { InAir, Position } from '../../components/body.ts';
 import { FEET } from '../../data/movement.ts';
 import { buildRoom } from '../room/room-grid.ts';
 import type { RoomPlan } from '../../data/rooms/room-types.ts';

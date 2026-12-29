@@ -1,8 +1,11 @@
 // TEMPORARY: the [ and ] keys change the walk speed, and a label shows it. Delete this file when Jess picks a speed.
+import { WalkSpeed } from '../components/body.ts';
+
 const SPEED_CHANGE = 0.5; // in tiles for each second
 const SPEED_LIMITS = { min: 1, max: 20 };
 
-export function addSpeedKeys(startSpeed: number, onChange: (speed: number) => void): void {
+/** Gives a function that tells the chosen speed, for the next room that opens. */
+export function addSpeedKeys(startSpeed: number, currentPlayer: () => number): () => number {
   let speed = startSpeed;
 
   const label = document.createElement('div');
@@ -15,7 +18,8 @@ export function addSpeedKeys(startSpeed: number, onChange: (speed: number) => vo
     if (event.code !== 'BracketLeft' && event.code !== 'BracketRight') return;
     const change = event.code === 'BracketRight' ? SPEED_CHANGE : -SPEED_CHANGE;
     speed = Math.min(Math.max(speed + change, SPEED_LIMITS.min), SPEED_LIMITS.max);
-    onChange(speed);
+    WalkSpeed[currentPlayer()] = speed;
     showSpeed();
   });
+  return () => speed;
 }

@@ -1,7 +1,4 @@
 [
-  "render/temporary-shot-tester.ts -> sim/room/line-of-fire.ts",
-  "render/temporary-stand-ins.ts -> sim/room/feet.ts",
-  "render/temporary-stand-ins.ts -> sim/room/room-grid.ts",
   "sim/systems/move-bodies.ts -> sim/systems/dash.ts",
   "sim/systems/read-commands.ts -> sim/systems/dash.ts",
   "sim/systems/read-commands.ts -> sim/systems/move-bodies.ts"

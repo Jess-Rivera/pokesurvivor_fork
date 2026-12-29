@@ -18,7 +18,7 @@ Last updated: 2026-12-29, end of talk 21 (Claude Code, home). Branch: feature/26
 - One time on each machine, after the pull: `npm install`, then `npm --prefix pokehades install`.
 
 ## Watch
-- Temporary code: `render/temporary-shot-tester.ts`, `render/temporary-speed-keys.ts`, `render/temporary-stand-ins.ts`, and the R key in `main.ts`.
+- Temporary code: the folder `temporary/`, and the R key in `main.ts`.
 - The component arrays are shared by all bitECS worlds. Thus only one world can run at a time.
 - The root has TypeScript 6 only for ESLint, because its parser does not support TypeScript 7.
 - The Gentle Forest art is only on the home machine. Never commit it.

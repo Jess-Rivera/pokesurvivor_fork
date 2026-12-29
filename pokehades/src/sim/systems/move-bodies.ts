@@ -11,12 +11,12 @@ import {
   Velocity,
   VerticalSpeed,
   WalkSpeed,
-} from '../components/body.ts';
+} from '../../components/body.ts';
 import { GRAVITY, INERTIA_SECONDS, LEDGE_HELP, STAIRS_PACE } from '../../data/movement.ts';
 import type { Position as Place } from '../../data/position.ts';
 import type { RoomGrid } from '../../data/rooms/room-types.ts';
 import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet, topAt } from '../room/feet.ts';
-import type { GameWorld } from '../world.ts';
+import type { GameWorld } from '../../components/game-world.ts';
 import { wayOffWall } from '../room/wall-top.ts';
 import { dashMultiplier, fadeDash, verticalDashMultiplier } from './dash.ts';
 
