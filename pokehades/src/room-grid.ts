@@ -7,7 +7,7 @@ export type WallLevels = { from: number; to: number };
 // before the column.
 export type RoomGrid = {
   ground: number[][]; // the z-level of the ground
-  stairs: boolean[][]; // true is a tile that climbs one level, from its own ground up to the tile above it on the map
+  stairs: boolean[][]; // true is a tile that climbs from its own ground to the ground of the tile above it on the map
   walls: (WallLevels | null)[][]; // null is a tile that has no wall
 };
 
@@ -47,7 +47,7 @@ export function addHighGround(grid: RoomGrid, highGround: HighGround): void {
   fillArea(grid.ground, highGround, highGround.level);
 }
 
-/** Makes a rectangle of stairs. Put it on the low ground, against the front of a cliff that is one level higher. */
+/** Makes a rectangle of stairs. Put it on the low ground, against the front of a cliff. */
 export function addStairs(grid: RoomGrid, area: TileArea): void {
   fillArea(grid.stairs, area, true);
 }

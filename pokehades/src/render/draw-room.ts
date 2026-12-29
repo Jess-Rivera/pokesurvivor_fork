@@ -7,10 +7,12 @@ import type { RoomGrid } from '../room-grid.ts';
 // In art pixels. The room is drawn at this size, and room-zoom.ts makes it larger on the screen.
 const TILE_SIZE = 16;
 
-// The two colors of the checkerboard for levels 0, 1 and 2. Higher is lighter.
+// The two colors of the checkerboard for levels 0 to 4. Higher is lighter.
 const GROUND_COLORS = [
   ['#2f6f5e', '#377d6a'],
+  ['#3d7f6b', '#458c76'],
   ['#4a9078', '#529b82'],
+  ['#5ba184', '#64ac8e'],
   ['#6cb18f', '#76bc99'],
 ];
 const CLIFF_COLOR = '#1d4238';
@@ -31,7 +33,7 @@ function drawGround(grid: RoomGrid): Graphics {
   grid.ground.forEach((levels, row) => {
     levels.forEach((level, column) => {
       if (grid.stairs[row][column]) {
-        drawStairs(layer, row, column, level);
+        drawStairs(layer, row, column, level, grid.ground[row - 1][column]);
         return;
       }
       // Row plus column is even, then odd, from one tile to the next. That makes the checkerboard.
@@ -46,10 +48,10 @@ function drawGround(grid: RoomGrid): Graphics {
   return layer;
 }
 
-// Stairs cover two tiles on the screen: their own tile, and the front of the cliff that they climb.
-function drawStairs(layer: Graphics, row: number, column: number, level: number): void {
-  const top = (row - level - 1) * TILE_SIZE;
-  const stepCount = (2 * TILE_SIZE) / STEP_HEIGHT;
+// On the screen, stairs cover their own tile and the front of the cliff that they climb.
+function drawStairs(layer: Graphics, row: number, column: number, fromLevel: number, toLevel: number): void {
+  const top = (row - toLevel) * TILE_SIZE;
+  const stepCount = ((toLevel - fromLevel + 1) * TILE_SIZE) / STEP_HEIGHT;
   for (let step = 0; step < stepCount; step++) {
     layer.rect(column * TILE_SIZE, top + step * STEP_HEIGHT, TILE_SIZE, STEP_HEIGHT).fill(STEP_COLORS[step % 2]);
   }
