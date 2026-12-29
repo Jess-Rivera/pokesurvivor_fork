@@ -69,6 +69,14 @@ export function addStairs(grid: RoomGrid, area: TileArea): void {
   fillArea(grid.stairs, area, true);
 }
 
+/** The height of the ground in a tile. Stairs are a slope: low at the front of the tile, high at the back. */
+export function groundHeight(grid: RoomGrid, row: number, column: number, y: number): number {
+  const low = grid.ground[row][column];
+  if (!grid.stairs[row][column]) return low;
+  const high = grid.ground[row - 1][column];
+  return low + (high - low) * (row + 1 - y);
+}
+
 // The area must be inside the room.
 function fillArea<Value>(layer: Value[][], area: TileArea, value: Value): void {
   for (let row = area.top; row < area.top + area.height; row++) {

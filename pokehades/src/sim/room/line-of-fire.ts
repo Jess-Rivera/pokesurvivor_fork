@@ -1,4 +1,5 @@
 // The path of a straight shot: a straight line through the height of the room, which a cliff or a wall can stop.
+import { groundHeight } from './room-grid.ts';
 import type { RoomGrid } from './room-grid.ts';
 
 // A place in a room. All three are in tiles: x from the left, y from the top of the map, z up from the base ground.
@@ -56,14 +57,6 @@ function findBlockInTile(grid: RoomGrid, start: Position, end: Position): number
   const aboveGroundAtStart = start.z - groundHeight(grid, row, column, start.y);
   const aboveGroundAtEnd = end.z - groundHeight(grid, row, column, end.y);
   return findEntry(aboveGroundAtStart, aboveGroundAtEnd, -Infinity, -Infinity);
-}
-
-// Stairs are a slope: low at the front of the tile, high at the back.
-function groundHeight(grid: RoomGrid, row: number, column: number, y: number): number {
-  const low = grid.ground[row][column];
-  if (!grid.stairs[row][column]) return low;
-  const high = grid.ground[row - 1][column];
-  return low + (high - low) * (row + 1 - y);
 }
 
 // Where a piece goes into something solid, as a share of the piece. It gets the distance above the solid part and the

@@ -1,54 +1,97 @@
-// Moves each body, and stops its feet at walls, cliffs and stairs.
-//
-// It moves along x, then along y. So a wall that stops one of the two leaves the other, and the body slides along it.
+// Moves each body: it walks on the ground and on stairs, and it falls from the edge of a cliff.
 import { query } from 'bitecs';
-import { Position, Velocity } from '../components/body.ts';
+import type { EntityId } from 'bitecs';
+import { FallSpeed, InAir, Inertia, Position, Velocity, WalkSpeed } from '../components/body.ts';
+import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet } from '../room/feet.ts';
+import type { Position as Place } from '../room/line-of-fire.ts';
 import type { RoomGrid } from '../room/room-grid.ts';
 import type { GameWorld } from '../world.ts';
 
-// The part of a body that touches the room, in tiles. The width is 12 art pixels, so it fits through a gap of one tile.
-export const FEET = { width: 0.75, depth: 0.5 };
+const STAIRS_PACE = 0.8; // the part of the walk speed that is left on stairs
+const INERTIA_SECONDS = 0.2; // a run of this length builds about two thirds of the full inertia
+const GRAVITY = 64; // in levels for each second, each second. A fall of two levels takes a quarter of a second.
 
 // A body must move less than one tile in a step, or it could jump over a thin wall.
 export function moveBodies(world: GameWorld, seconds: number): void {
-  const { grid } = world;
-  for (const body of query(world, [Position, Velocity])) {
-    const z = Position.z[body];
-
-    const rows = tilesUnder(Position.y[body], FEET.depth);
-    Position.x[body] = moveUntilBlocked(Position.x[body], Velocity.x[body] * seconds, FEET.width, (column) =>
-      rows.some((row) => isBlocked(grid, row, column, z))
-    );
-
-    const columns = tilesUnder(Position.x[body], FEET.width);
-    Position.y[body] = moveUntilBlocked(Position.y[body], Velocity.y[body] * seconds, FEET.depth, (row) =>
-      columns.some((column) => isBlocked(grid, row, column, z))
-    );
+  for (const body of query(world, [Position, Velocity, Inertia, WalkSpeed, InAir, FallSpeed])) {
+    if (InAir[body]) fall(world.grid, body, seconds);
+    else walk(world.grid, body, seconds);
   }
 }
 
-// The rows or the columns that the feet are on. Feet that only touch the border of a tile are not on it.
-function tilesUnder(middle: number, size: number): number[] {
-  const tiles: number[] = [];
-  for (let tile = Math.floor(middle - size / 2); tile < middle + size / 2; tile++) tiles.push(tile);
-  return tiles;
-}
+function walk(grid: RoomGrid, body: EntityId, seconds: number): void {
+  const start = placeOf(body);
+  const pace = paceAt(grid, start);
+  const moved = moveFeet(grid, start, Velocity.x[body] * pace.x * seconds, Velocity.y[body] * pace.y * seconds);
+  const end = moveOffStairsSide(grid, moved, WalkSpeed[body] * seconds);
 
-/** The new middle of the feet on one axis. If the tile in front is blocked, the feet stop at its border. */
-function moveUntilBlocked(from: number, change: number, size: number, isTileBlocked: (tile: number) => boolean) {
-  if (change === 0) return from;
-  const to = from + change;
-  if (change > 0) {
-    const tile = Math.ceil(to + size / 2) - 1;
-    return isTileBlocked(tile) ? tile - size / 2 : to;
+  // From the real movement, so a unit that pushes against a wall builds none.
+  const part = 1 - Math.exp(-seconds / INERTIA_SECONDS);
+  Inertia.x[body] += ((end.x - start.x) / seconds - Inertia.x[body]) * part;
+  Inertia.y[body] += ((end.y - start.y) / seconds - Inertia.y[body]) * part;
+
+  const ground = heightAt(grid, middleTile(end), end);
+  if (isOnStairs(grid, start) || isOnStairs(grid, end)) {
+    end.z = ground;
+  } else if (ground < end.z) {
+    InAir[body] = true; // the middle is past the edge
+    FallSpeed[body] = 0;
   }
-  const tile = Math.floor(to - size / 2);
-  return isTileBlocked(tile) ? tile + 1 + size / 2 : to;
+  setPlace(body, end);
 }
 
-// For now a body stays on its level: each change of level blocks it, and so do stairs.
-function isBlocked(grid: RoomGrid, row: number, column: number, z: number): boolean {
-  if (grid.stairs[row][column] || grid.ground[row][column] !== z) return true;
-  const wall = grid.walls[row][column];
-  return wall !== null && wall.from <= z && z <= wall.to;
+// On stairs, the walk speed covers the way up too: two levels up in one tile is three tiles of stairs.
+function paceAt(grid: RoomGrid, place: Place): { x: number; y: number } {
+  if (!isOnStairs(grid, place)) return { x: 1, y: 1 };
+  const { row, column } = middleTile(place);
+  const levels = grid.ground[row - 1][column] - grid.ground[row][column];
+  return { x: STAIRS_PACE, y: STAIRS_PACE / (1 + levels) };
+}
+
+// First the feet slide off the edge at one height. Then the body falls, and its inertia carries it.
+function fall(grid: RoomGrid, body: EntityId, seconds: number): void {
+  const start = placeOf(body);
+  const edge = tilesUnderFeet(start).filter((tile) => heightAt(grid, tile, start) >= start.z);
+  const away = directionAway(middleTile(start), edge);
+  const speedX = away.x === 0 ? Inertia.x[body] : away.x * WalkSpeed[body];
+  const speedY = away.y === 0 ? Inertia.y[body] : away.y * WalkSpeed[body];
+  const end = moveFeet(grid, start, speedX * seconds, speedY * seconds);
+
+  if (edge.length === 0) {
+    FallSpeed[body] += GRAVITY * seconds;
+    // The feet can land on an edge while the middle is past it. Then they slide off that edge too.
+    const highest = Math.max(...tilesUnderFeet(end).map((tile) => heightAt(grid, tile, end)));
+    end.z = Math.max(end.z - FallSpeed[body] * seconds, highest);
+    if (end.z === highest) FallSpeed[body] = 0;
+  }
+
+  const ground = heightAt(grid, middleTile(end), end);
+  if (ground >= end.z) {
+    end.z = ground;
+    InAir[body] = false;
+  }
+  setPlace(body, end);
+}
+
+// From the edge to the middle of the feet. An edge beside the middle counts before one at a corner.
+function directionAway(middle: { row: number; column: number }, edge: { row: number; column: number }[]) {
+  const beside = edge.find((tile) => tile.row === middle.row);
+  const inFront = edge.find((tile) => tile.column === middle.column);
+  const corner = beside || inFront ? undefined : edge[0];
+  const tileX = beside ?? corner;
+  const tileY = inFront ?? corner;
+  return {
+    x: tileX ? Math.sign(middle.column - tileX.column) : 0,
+    y: tileY ? Math.sign(middle.row - tileY.row) : 0,
+  };
+}
+
+function placeOf(body: EntityId): Place {
+  return { x: Position.x[body], y: Position.y[body], z: Position.z[body] };
+}
+
+function setPlace(body: EntityId, place: Place): void {
+  Position.x[body] = place.x;
+  Position.y[body] = place.y;
+  Position.z[body] = place.z;
 }
