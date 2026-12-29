@@ -166,6 +166,10 @@ function commandSegments(command) {
     .map((segment) => segment.trim());
 }
 
+// git at command position (after any VAR=value prefixes and global options such as -C dir), then commit.
+const GIT_COMMIT_SEGMENT =
+  /^(?:[A-Za-z_]\w*=\S*\s+)*git(?:\.exe)?\s+(?:(?:-C|-c)\s+\S+\s+|--?[\w-]+(?:=\S+)?\s+)*commit\b/;
+
 module.exports = {
   HOOK_DIR,
   LOG_FILE,
@@ -173,6 +177,7 @@ module.exports = {
   projectDir,
   relativePath,
   logEvent,
+  stateDir,
   firstTimeThisSession,
   addContext,
   cutWithNote,
@@ -186,4 +191,5 @@ module.exports = {
   stripHeredocs,
   stripQuotes,
   commandSegments,
+  GIT_COMMIT_SEGMENT,
 };

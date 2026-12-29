@@ -26,6 +26,13 @@ In `pokehades/`, write small batches (one idea, a few short files) and stop afte
 short list of changes, not an explanation of the code. Jess reads JS well, adapts existing code, rarely writes new code
 from nothing, and has not written TypeScript: comments say why, never what plain JS does. Decision
 2026-12-28-269-map-first-in-small-batches.
+Imports go one way: the matrix in tools/import-rules.json (decision 2026-12-29-269-one-way-import-matrix). Each batch
+summary says, in one line for each new piece of behavior, which folder it is in and why.
+
+## Rulings and exceptions
+- An exception to a rule that Jess made is its own question, alone. Never a line in a plan or a summary.
+- Before you say that something was not agreed, search docs/decisions/, the specs and the issue files for it.
+- At session end, list each thing that Jess agreed to beside the decision file or the issue that holds it. If one has no file, say so.
 
 ## Efficient repository exploration
 After startup, search for the task's feature or identifier and open only the matches, their direct callers and the
@@ -69,7 +76,7 @@ Dividing line: "does this change what the game does when you run it?"
 
 ## Project hooks
 .claude/hooks enforce: coding-principles loaded before the first game-code or tools edit, asd-ste100 loaded before the
-first edit of an STE doc, STE lint on each STE doc write and commit message, no em-dashes, no whole-file reads of heavy
+first edit of an STE doc, the import matrix of `pokehades/`, STE lint on each STE doc write and commit message, no em-dashes, no whole-file reads of heavy
 files, decision front matter, the git allowlist. A build plan or plan check also gets one
 `python tools/ste-lint-grammar.py --accurate --hard-only` run before Jess reads it (not a hook). Full text.
 

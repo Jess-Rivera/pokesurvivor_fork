@@ -23,7 +23,11 @@ docs/specs/engine/ecs-architecture.md):
 - Modules: normal imports and exports. No `G`, no dev.html or NEED entry.
 - Reuse: search `pokehades/` for a helper. Never import from the old game: copy only what the slice needs, and the copy
   is then the correct version.
-- Layers: rules in `sim/`, drawing in `render/`. The sim never imports the render, the page, the audio or the saves.
+- Layers: one-way imports. The matrix is tools/import-rules.json (ecs-architecture.md, "The import matrix"), and a hook
+  blocks a break. It cannot see behavior in the wrong folder, so ask of each piece: does it make something happen
+  (`sim/`), show something (`render/`), or define something (`data/`)? A unit never gets its own copy of a rule, also
+  in a test helper: it uses the same components and systems as the player.
+- Game constants live in `data/`, not in the system that reads them. Drawing-only numbers stay in `render/`.
 - One home for the stat formulas still holds. It is not `G.Stats`; the stats slice picks it.
 - Tests: Vitest, few (docs/process/test-first.md, "The new game"). No harness and no mutation files.
 - Types: no `any` to hide an error, and only the syntax that Node runs directly (so no `enum`).

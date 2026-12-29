@@ -19,4 +19,5 @@ docs/decisions/ for a ruling. docs/devlog-archive.md is search only.
    for anything agreed that has none).
 2. Append a DEVLOG.md entry (about 6 lines: changed, decided, broke, stopped). A new ruling is a docs/decisions/ file
    plus a run of `node tools/decisions-index.js`, which writes DECISIONS.md (after a Quick session, Jess runs it).
-3. Commit and remind Jess to push. If STATE.md looks stale after a pull, suspect the other tool skipped this.
+3. Give Jess the list of agreements and where each one is recorded (CLAUDE.md "Rulings and exceptions").
+4. Commit and remind Jess to push. If STATE.md looks stale after a pull, suspect the other tool skipped this.

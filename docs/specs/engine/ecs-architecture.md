@@ -32,31 +32,45 @@ Each rule is `[Approved]`, unless its line has a different tag. The old game kee
 - Code in `pokehades/` MUST NOT import a file from the old game. A slice copies each file that it needs. After the copy, the version in `pokehades/` is the correct one.
 - `pokehades/` gets only the sprites and the sounds that the new game uses.
 - File names use lowercase kebab-case, for example `main-menu.tsx`.
-- The sim and the render MUST have separate folders, `sim/` and `render/`.
-- `main.ts` is the only file directly in `src/`. Each other file MUST live in one of these folders:
+- `main.ts` is the only file directly in `src/`. Each other file MUST live in a folder of the matrix.
 
-| Folder in `src/` | Holds | Starts |
-|---|---|---|
-| `sim/room/` | The room grid and the rules that read it | Now |
-| `sim/components/`, `sim/systems/` | The ECS data and the ECS systems | With movement |
-| `data/` | Plain data, for example `data/rooms/` | Now |
-| `input/` | The code that reads the keyboard and the mouse | Now |
-| `render/` | The PixiJS drawing and the camera | Now |
-| `ui/` | The Preact screens and the HUD | With the first screen |
+### The import matrix
 
-- A file in `data/` MAY import a type from `sim/`. It MUST NOT import code that runs.
+Imports go one way only (decision `2026-12-29-269-one-way-import-matrix`). An import that the matrix does not list is forbidden, also the import of a type.
+
+| Folder in `src/` | Owns | May import | Starts |
+|---|---|---|---|
+| `data/` | Definitions: species, moves, room plans, game constants, shared types | Nothing | Now |
+| `core/` | Helpers that know nothing about Pokemon: the step clock, seeded random, math | `data/` | Now |
+| `components/` | The live values of each entity, and the type of the world. No logic. | `data/`, only types | Now |
+| `sim/` | Everything that happens: systems, spawns, room rules, AI, cards | `data/`, `core/`, `components/`, `bitecs` | Now |
+| `render/` | The PixiJS drawing and the camera | `data/`, `core/`, `components/`, `bitecs`, `pixi.js` | Now |
+| `input/` | The code that reads the keyboard and the mouse | `data/` | Now |
+| `state/` | Signals for the UI, and the queue of the UI choices | `data/`, `@preact/signals` | With the first screen |
+| `ui/` | The Preact screens and the HUD | `data/`, `state/`, `preact` | With the first screen |
+| `temporary/` | Test helpers that Jess removes later | Everything | Now |
+| `main.ts` | The connections between the folders. No game logic. | Everything | Now |
+
+- A file MAY import its own folder. A unit test MAY import everything.
+- Only `main.ts` and `temporary/` MAY import `temporary/`.
+- Only `sim/step.ts` MAY import `sim/systems/`. Thus a system never imports a different system. Systems share components.
+- Only `sim/` and `temporary/` MAY write to a component. `render/` reads components.
+- All live state MUST be in `components/` or on the world. A system file MUST NOT keep state. Only one world runs at a time.
+- A constant of the game goes in `data/`. A number that only the drawing uses, for example a color, stays in `render/`.
+- `tools/import-rules.json` holds the matrix for the check, `tools/check-imports.js`. `tools/import-violations.json` lists the violations from before the matrix, and the list only gets shorter.
+- The files move to `components/`, `core/` and `temporary/` in the next batches of #269.
 - A new folder starts only when a file needs it.
-- This layout replaces the candidate in `docs/issue-files/issue-262/folder-structure.md` (Jess, 2026-12-28).
+- The matrix comes from the research of Jess (`docs/issue-files/issue-262/repo-restructure-human-research.txt`, section 3), with `sim/` and `render/` in place of `engine/`.
 
 ## The sim and the render
 
 The sim runs without a browser. A script can run a full room in Node.
 
-1. The player, a script and the Leader AI MUST send the same commands to the sim, for example move, aim, cast and swap.
+1. The player, a script and the AI MUST use the same commands, for example move, aim, cast and swap. The AI decides in the sim. Only the input of the player or of a script comes from outside. The same systems then act on all units.
 2. The sim MUST NOT use PixiJS, Preact, the page, the audio or the saves. ESLint enforces the rule.
 3. The sim MUST use time steps of one constant length.
 4. The sim MUST use seeded random numbers. On one build, the same seed and the same commands give the same fight.
-5. The sim MUST report events, for example "hit" and "fainted". The render, the audio and the run records read the events. They MUST NOT decide a result.
+5. The sim MUST report events, for example "hit" and "fainted", and plain data for the UI. `main.ts` gives them to the folders that need them. The render, the audio and the run records read the events. They MUST NOT decide a result.
 
 A click in the UI sends a command. The UI MUST NOT change sim data directly.
 

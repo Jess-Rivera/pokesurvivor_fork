@@ -31,7 +31,9 @@ const RULES = [
     text:
       '[rule:new-game] The new game (docs/specs/engine/ecs-architecture.md). A prose plan with NO code must already be approved ' +
       'by Jess for exactly this batch. Baby steps: one idea and a few short files, then stop and go through them with Jess. ' +
-      'Strict TypeScript, no `any`, no import from the old game; the sim never touches the render, the page or the saves. ' +
+      'Strict TypeScript, no `any`, no import from the old game. One-way imports: tools/import-rules.json. Something that ' +
+      'happens goes in sim/, something shown in render/, a definition in data/, live values in components/. ' +
+      'The summary names the folder of each new piece of behavior and why. ' +
       'Then npm run format and node tools/check.js.',
   },
   {

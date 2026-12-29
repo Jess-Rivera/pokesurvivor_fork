@@ -58,6 +58,11 @@ blocked until the skill has been loaded. Log: .claude/hooks/hook-log.txt (dev to
 - catchup-trigger.js runs tools/catchup.js when a prompt starts with "catch me up" or "catch up". When the prompt
   starts with "catchup is fresh" (or "catchup-latest.md is fresh"), it hands over catchup-latest.md and runs nothing.
 - guard-git.js is the git and gh allowlist below.
+- import-guard.js keeps the import matrix of pokehades/ (tools/import-rules.json). It blocks an edit that adds a
+  violation, and a commit while tools/check-imports.js fails. It also blocks edits and commits of the matrix, the known
+  violations, the check, itself and .claude/settings.json, until Jess writes "unlock import rules" in a message. The
+  unlock ends with the next message. --prune (a shorter list of known violations) needs no unlock. Amazon Quick has no
+  hooks, so there npm run check finds a violation.
 - The STE docs (rules.js isSteDoc: docs/issue-files, docs/decisions, .ste/drafts, DEVLOG, STATE, TODO) have their own gate:
   the first edit is blocked until the asd-ste100 skill has been loaded. ste-lint-after-write.js lints each write with
   tools/ste-lint.py (.ste/drafts: ste-lint-grammar.py) and reports the hard findings and British spellings on the edited

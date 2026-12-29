@@ -1,0 +1,52 @@
+{
+  "about": "Which folder of pokehades/src may import what. Anything that is not listed is forbidden, also an import of a type. A file may always import its own folder. ':types' allows only types. '*' is everything. Read by tools/check-imports.js. Changes need Jess (decision 2026-12-29-269-one-way-import-matrix).",
+  "folders": {
+    "data": {
+      "owns": "definitions: species, moves, room plans, game constants, shared types",
+      "mayImport": []
+    },
+    "core": {
+      "owns": "helpers that know nothing about Pokemon: step clock, seeded random, math",
+      "mayImport": ["data"]
+    },
+    "components": {
+      "owns": "the live values of each entity, and the type of the world. No logic.",
+      "mayImport": ["data:types"]
+    },
+    "sim": {
+      "owns": "everything that happens: systems, spawning, room rules, AI, cards",
+      "mayImport": ["data", "core", "components", "bitecs"]
+    },
+    "render": {
+      "owns": "drawing and the camera. It reads components and never writes them.",
+      "mayImport": ["data", "core", "components", "bitecs", "pixi.js"]
+    },
+    "input": {
+      "owns": "raw keys and mouse",
+      "mayImport": ["data"]
+    },
+    "state": {
+      "owns": "signals for the UI, and the queue of UI choices",
+      "mayImport": ["data", "@preact/signals"]
+    },
+    "ui": {
+      "owns": "the HUD and the menus",
+      "mayImport": ["data", "state", "preact"]
+    },
+    "temporary": {
+      "owns": "test helpers that Jess deletes later",
+      "mayImport": ["*"]
+    }
+  },
+  "files": {
+    "main.ts": {
+      "owns": "connects the folders. No game logic.",
+      "mayImport": ["*"]
+    }
+  },
+  "onlyImportedBy": {
+    "sim/systems": ["sim/step.ts"],
+    "temporary": ["main.ts", "temporary"]
+  },
+  "mayWriteComponents": ["sim", "temporary"]
+}

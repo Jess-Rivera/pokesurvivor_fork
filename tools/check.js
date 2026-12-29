@@ -1,4 +1,4 @@
-// tools/check.js: checks the new game (pokehades/): types, format, lint and tests.
+// tools/check.js: checks the new game (pokehades/): types, imports, format, lint and tests.
 // Usage: npm run check                      (or node tools/check.js, from anywhere)
 //        node tools/check.js --tools        also the tools we still use (CURRENT_TOOLS), the project hooks and the
 //                                           docs/decisions/ front matter
@@ -22,6 +22,7 @@ const CURRENT_TOOLS = [
   'tools/card-stage-auto.js',
   'tools/card-stage.js',
   'tools/catchup.js',
+  'tools/check-imports.js',
   'tools/check.js',
   'tools/decision-frontmatter.js',
   'tools/decisions-index.js',
@@ -85,6 +86,15 @@ function checkTypes() {
   const result = runNode([tsc, '--noEmit', '--pretty', 'false'], path.join(root, 'pokehades'));
   if (result.status !== 0) fail('types', 'pokehades\n' + (result.stdout + result.stderr).trim());
   return files.length;
+}
+
+// Which folder may import what: tools/import-rules.json.
+function checkImports() {
+  if (!installedBin('imports', '', 'typescript', 'package.json')) return;
+  const { added, remaining, gone } = require('./check-imports.js').checkAll();
+  for (const problem of added) fail('imports', problem + '  (the matrix is tools/import-rules.json)');
+  if (gone.length) fail('imports', 'a known violation is gone: run node tools/check-imports.js --prune');
+  if (remaining.length) console.log('imports: ' + remaining.length + ' known violation(s) left to fix');
 }
 
 function checkTests() {
@@ -154,6 +164,7 @@ function checkDecisions() {
 }
 
 const typeScriptFiles = checkTypes();
+checkImports();
 checkFormat();
 checkLint();
 checkTests();

@@ -23,13 +23,11 @@ const {
   isReportedDocFinding,
   isInRanges,
   commandSegments,
+  GIT_COMMIT_SEGMENT,
 } = require('./lib');
 const { isSteDoc } = require('./rules');
 
 const MAX_LISTED_DOC_FINDINGS = 25;
-// git at command position (after any VAR=value prefixes and global options such as -C dir), then commit.
-const GIT_COMMIT_SEGMENT =
-  /^(?:[A-Za-z_]\w*=\S*\s+)*git(?:\.exe)?\s+(?:(?:-C|-c)\s+\S+\s+|--?[\w-]+(?:=\S+)?\s+)*commit\b/;
 // A command that stages files itself: the index does not hold them yet when this hook runs.
 const GIT_STAGING_SEGMENT = /^git(?:\.exe)?\s+(?:-C\s+\S+\s+)?(?:(?:add|mv)\b|commit\b.*\s(?:--all\b|-[a-z]*a))/;
 // A heredoc body ("$(cat <<'EOF' ... EOF)") or a -m / --message value in double or single quotes.

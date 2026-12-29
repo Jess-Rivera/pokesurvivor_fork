@@ -303,6 +303,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 - [2026-12-29, #268 the new game becomes a desktop app, and the wrapper is open (Jess)](docs/decisions/2026-12-29-268-desktop-app-wrapper-open.md) (#216)
 - [2026-12-29, #269 a free jump climbs one level, the dash is the dodge, and the ground has speed modifiers (Jess)](docs/decisions/2026-12-29-269-jump-dash-and-ground-speed.md) (#184)
+- [2026-12-29, #269 imports go one way, each folder has a row in a matrix, and a check enforces it (Jess)](docs/decisions/2026-12-29-269-one-way-import-matrix.md) (#268, #262)
 - [2026-12-28, #268 the new game uses bitECS 0.4.0, strict TypeScript, Vite, PixiJS and Preact (Jess)](docs/decisions/2026-12-28-268-ecs-stack.md) (#256)
 - [2026-12-28, #268 the new game gets the minimum tests that show function and intent, with Vitest and no mutation files (Jess)](docs/decisions/2026-12-28-268-minimum-tests.md) (#110, #120, #215)
 - [2026-12-28, #268 the new game lives in pokehades/, the old game is frozen, and the rewrite absorbs 17 issues (Jess)](docs/decisions/2026-12-28-268-pokehades-folder-and-freeze.md) (#14, #44, #46, #48, #111, #187, #188, #189, #190, #192, #193, #194, #195, #197, #198, #200, #201, #202, #203, #204, #219, #256)
