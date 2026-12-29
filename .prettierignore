@@ -19,7 +19,8 @@ js/data/status-anims.js
 tools/kanto-batch1-data.js
 js/data/lang-en.js
 package-lock.json
-index.html
+/index.html
+pokehades/dist/
 *.md
 js/vendor/
 js/data/growth-curves.js

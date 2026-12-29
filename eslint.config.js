@@ -30,6 +30,7 @@ module.exports = [
       'js/data/pokedex.js',
       'js/data/sprites-meta.js',
       'index.html',
+      'pokehades/dist/', // build output (vite build), git-ignored
       'js/app.min.js', // build output (tools/build.js), git-ignored
       'js/vendor/', // third-party builds (Preact, htm, Signals), kept byte for byte
       'tools/vendor/', // third-party build (Cytoscape) for tools/map-graph.html, kept byte for byte

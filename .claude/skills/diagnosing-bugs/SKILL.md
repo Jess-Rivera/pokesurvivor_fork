@@ -26,7 +26,7 @@ Check CLAUDE.md "Debugging order" before anything else: a script missing or miso
 
 ### Ways to construct one, in roughly this order
 
-1. **The harness that owns the area.** A scenario in docs/proposals/move-intent-harness.js, the gym-leader harness, or another harness that `node tools/check.js` runs. Add a failing scenario for the symptom.
+1. **The harness that owns the area.** A scenario in docs/proposals/move-intent-harness.js, the gym-leader harness, or another harness that `node tools/check.js --old-game` runs. Add a failing scenario for the symptom.
 2. **Headless browser script** that loads `dev.html?dev` and asserts on DOM, console or game state. Click `#tap-start` first or the first keypress opens Login. Load over **file://** as well as http: Jess runs from disk and some failures only appear there.
 3. **Node sim loop**, if the simulation can run without the browser (see docs/specs/engine/sim-present-boundary.md).
 4. **Replay a captured save or state.** Save the localStorage snapshot that shows the bug and load it in isolation.

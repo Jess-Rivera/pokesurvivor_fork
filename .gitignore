@@ -10,6 +10,7 @@ __pycache__/
 /index.html
 /js/app.min.js
 /version.json
+pokehades/dist/
 
 # Logs
 *-debug.log

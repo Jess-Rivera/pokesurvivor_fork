@@ -1,12 +1,15 @@
-// tools/check.js: syntax-check every game JS file, then run every offline harness.
-// Usage: node tools/check.js          (from the repo root or anywhere)
-//        node tools/check.js -v       (also print every passing step)
+// tools/check.js: the normal check. Syntax of the tools, types of the new game (pokehades/), decision front matter,
+// lint and format. The frozen old game has its own checks in check-old-game.js, and they run only with --old-game.
+// Usage: node tools/check.js             (from the repo root or anywhere)
+//        node tools/check.js --old-game  (also check the old game: only for a fix to it)
+//        node tools/check.js -v          (also print every passing step)
 // Exit code 1 if anything fails. Output is one line per failure and a one-line summary.
 const fs = require('fs'),
   path = require('path'),
   cp = require('child_process');
 const root = path.resolve(__dirname, '..');
 const VERBOSE = process.argv.includes('-v') || process.argv.includes('--verbose');
+const OLD_GAME = process.argv.includes('--old-game');
 const info = (...a) => VERBOSE && console.log(...a); // passing steps: shown only with -v
 const SKIP = new Set([
   'node_modules',
@@ -32,12 +35,11 @@ function walk(dir, test, out = []) {
 }
 const rel = (p) => path.relative(root, p).replace(/\\/g, '/');
 
-// 1. Syntax check (node --check): game code, tools, the service worker.
+// 1. Syntax check (node --check): the tools, and the old game's code and service worker with --old-game.
 const files = [
-  ...walk(path.join(root, 'js'), (n) => n.endsWith('.js')),
   ...walk(path.join(root, 'tools'), (n) => n.endsWith('.js') && n !== 'check.js'),
-  path.join(root, 'sw.js'),
-].filter((f) => fs.existsSync(f));
+  ...(OLD_GAME ? [...walk(path.join(root, 'js'), (n) => n.endsWith('.js')), path.join(root, 'sw.js')] : []),
+];
 let bad = 0;
 for (const f of files) {
   const r = cp.spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' });
@@ -48,144 +50,49 @@ for (const f of files) {
 }
 info('syntax: ' + (files.length - bad) + '/' + files.length + ' files OK');
 
-// 2. Harnesses: every *harness*.js under docs/ (exit code 0 and no line containing FAIL).
-const harnesses = walk(path.join(root, 'docs'), (n) => /harness.*\.js$/.test(n));
-let hbad = 0;
-for (const h of harnesses) {
-  const t0 = Date.now();
-  const r = cp.spawnSync(process.execPath, [h], { cwd: root, encoding: 'utf8', timeout: 60000 });
-  const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');
-  const failLine = out.find((l) => /\bFAIL\b/.test(l) || /Error/.test(l));
-  const ok = r.status === 0 && !failLine;
-  if (!ok) {
-    hbad++;
-    console.log(
-      'HARNESS FAIL ' + rel(h) + '\n   ' + (failLine || out[out.length - 1] || 'exit ' + r.status).slice(0, 200)
-    );
-  } else
-    info(
-      'ok  ' +
-        rel(h) +
-        '  (' +
-        ((Date.now() - t0) / 1000).toFixed(1) +
-        's)  ' +
-        (out[out.length - 1] || '').slice(0, 60)
-    );
-}
-info('harnesses: ' + (harnesses.length - hbad) + '/' + harnesses.length + ' passed');
-// 2b. Invariant I1 guard: the new combat files (js/systems/move-*.js) must never mention the legacy move `kind`, comments included.
-let kbad = 0;
-const moveFiles = walk(path.join(root, 'js', 'systems'), (n) => /^move-.*\.js$/.test(n));
-for (const f of moveFiles) {
-  const hit = fs
-    .readFileSync(f, 'utf8')
-    .split('\n')
-    .findIndex((l) => /\bkind\b/i.test(l));
-  if (hit >= 0) {
-    kbad++;
-    console.log('I1 GUARD FAIL ' + rel(f) + ':' + (hit + 1) + '  the word "kind" is not allowed in new combat files');
+// 2. The new game: TypeScript reads every file in pokehades/ (Vite does not check types).
+let typeErrors = 0;
+const newGameDir = path.join(root, 'pokehades');
+const typeScriptFiles = fs.existsSync(newGameDir) ? walk(newGameDir, (n) => /\.tsx?$/.test(n)) : [];
+if (typeScriptFiles.length) {
+  const tscBin = path.join(newGameDir, 'node_modules', 'typescript', 'bin', 'tsc');
+  if (!fs.existsSync(tscBin)) {
+    typeErrors = 1;
+    console.log('TYPE CHECK FAIL TypeScript is not installed: run npm install in pokehades/');
+  } else {
+    const r = cp.spawnSync(process.execPath, [tscBin, '--noEmit', '--pretty', 'false'], {
+      cwd: newGameDir,
+      encoding: 'utf8',
+    });
+    const errorLines = ((r.stdout || '') + (r.stderr || '')).split(/\r?\n/).filter((line) => /error/i.test(line));
+    if (r.status !== 0) {
+      typeErrors = errorLines.length || 1;
+      console.log('TYPE CHECK FAIL pokehades\n   ' + errorLines.slice(0, 8).join('\n   '));
+    }
   }
 }
-info('I1 guard: ' + (kbad ? kbad + ' file(s) mention kind' : 'ok (' + moveFiles.length + ' move-*.js file(s))'));
-// 2c. Legacy move guard (slice 7a, final in 7b-2b): no legacy move-table read (G.Moves.BY_ID, G.Kinds, a move's kind) in any game file (tools/kind-guard.js).
-const KG = require('./kind-guard.js').run(root);
-for (const h of KG.bad)
-  console.log('7A GUARD FAIL ' + h.file + ':' + h.line + '  ' + h.rule + ' (read the resolved def or G.MoveInfo)');
-info(
-  '7a guard: ' +
-    (KG.bad.length
-      ? KG.bad.length + ' legacy read(s)'
-      : 'ok (' +
-        KG.files +
-        ' file(s)' +
-        (KG.tagged.length ? '; ' + KG.tagged.length + ' stray legacy-7b tag(s)' : '') +
-        ')')
-);
-kbad += KG.bad.length;
-// 2d. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js).
+info('type check: ' + (typeErrors ? typeErrors + ' error(s)' : 'ok (' + typeScriptFiles.length + ' file(s))'));
+// 3. Decision front matter guard: every docs/decisions/*.md carries the five front matter fields (tools/decision-frontmatter.js).
+let frontMatterFailures = 0;
 const decisionFrontMatter = require('./decision-frontmatter.js');
 const decisionsDir = path.join(root, 'docs', 'decisions');
 const decisionFiles = fs.readdirSync(decisionsDir).filter((name) => name.endsWith('.md'));
 for (const name of decisionFiles) {
   const problemList = decisionFrontMatter.problems(fs.readFileSync(path.join(decisionsDir, name), 'utf8'), name);
   if (problemList.length) {
-    kbad++;
+    frontMatterFailures++;
     console.log('DECISION FRONT MATTER FAIL docs/decisions/' + name + '  ' + problemList.join('; '));
   }
 }
 info('decision front matter: ' + decisionFiles.length + ' file(s) checked');
 // The generated index: a warning only, since Amazon Quick cannot run the script (#262). A file with bad front matter
 // already failed above, and the index cannot be built from it.
-if (!kbad && !require('./decisions-index.js').isCurrent())
+if (!frontMatterFailures && !require('./decisions-index.js').isCurrent())
   console.log('WARNING DECISIONS.md is out of date: run node tools/decisions-index.js');
-// 2e. Behavior layer guard (#186): js/ui/lib/behavior/ holds no looks (no six-digit hex colour,
-// no G.Tokens read) and no markup (no html tagged template); and the moved code's
-// old homes only pass it on (no direction reader or nearest-item step in the window kit, no jitter rule in the HUD
-// kit, no keydown listener in ui.js's ask).
-const behaviorDir = path.join(root, 'js', 'ui', 'lib', 'behavior');
-const BEHAVIOR_BANS = [
-  [/#[0-9a-f]{6}\b/i, 'a six-digit hex colour'],
-  [/G\.Tokens\b/, 'a G.Tokens read'],
-  [/\bhtml`/, 'an html tagged template'],
-];
-for (const name of fs.existsSync(behaviorDir) ? fs.readdirSync(behaviorDir) : []) {
-  const lines = fs.readFileSync(path.join(behaviorDir, name), 'utf8').split('\n');
-  for (const [pattern, what] of BEHAVIOR_BANS) {
-    const hit = lines.findIndex((line) => pattern.test(line));
-    if (hit < 0) continue;
-    kbad++;
-    console.log('BEHAVIOR GUARD FAIL js/ui/lib/behavior/' + name + ':' + (hit + 1) + '  ' + what + ' (looks stay out)');
-  }
-}
-const askSource = fs.readFileSync(path.join(root, 'js', 'ui', 'ui.js'), 'utf8');
-const askBody = askSource.slice(askSource.indexOf('function ask('), askSource.indexOf('function toast('));
-for (const [file, pattern, what] of [
-  ['js/ui/menu-window-kit.js', /function (directionOf|stepFocus)\b/, 'the direction reader or nearest-item step'],
-  ['js/ui/hud-kit.js', /MOUSE_JITTER_PX/, 'the jitter rule'],
-]) {
-  if (!pattern.test(fs.readFileSync(path.join(root, file), 'utf8'))) continue;
-  kbad++;
-  console.log('BEHAVIOR GUARD FAIL ' + file + '  still defines ' + what + ' (G.Lib keeps it now)');
-}
-if (/addEventListener\('keydown'/.test(askBody)) {
-  kbad++;
-  console.log("BEHAVIOR GUARD FAIL js/ui/ui.js  ask adds its own keydown listener (G.Lib.Dialog's job)");
-}
-info('behavior guard: ok unless listed above');
-// 3. Generated data: the move file must match its source JSON (no hand edits), every move must pass the grammar;
-// the gym contact mask must match its PNG, and docs/specs/items/items.md must match the item and drop data.
-let mbad = 0;
-for (const [name, args, show] of [
-  ['export-moves.js', ['--check'], /current/],
-  ['move-import.js', ['--check'], /current/],
-  ['validate-moves.js', [], /^moves:/],
-  ['validate-moves.js', ['--resolved'], /^resolved moves:/],
-  ['export-learnsets.js', ['--check'], /current/],
-  ['gym-contact.js', ['--check'], /current/],
-  ['species-names.js', [], /current/],
-  ['items-report.js', ['--check'], /current/],
-  ['evolvable-data.js', ['--check'], /current/],
-  ['growth-data.js', ['--check'], /current/],
-  ['stage-one-data.js', ['--check'], /current/],
-  ['species-traits.js', ['--check'], /current/],
-  ['status-anims.js', ['--check'], /current/],
-]) {
-  const r = cp.spawnSync(process.execPath, [path.join(__dirname, name), ...args], { encoding: 'utf8' });
-  const out = ((r.stdout || '') + (r.stderr || '')).trim().split('\n');
-  if (r.status !== 0) {
-    mbad++;
-    console.log(
-      'MOVE DATA FAIL tools/' +
-        name +
-        '\n   ' +
-        out
-          .filter((l) => /INVALID|FAIL|STALE|Error|out of date/.test(l))
-          .slice(0, 8)
-          .join('\n   ')
-    );
-  } else info('ok  tools/' + name + '  ' + (out.find((l) => show.test(l)) || ''));
-}
-info('move data: ' + (mbad ? mbad + ' step(s) failed' : 'ok'));
+// The frozen old game: only with --old-game.
+const oldGame = OLD_GAME
+  ? require('./check-old-game.js').run({ root, walk, rel, info })
+  : { harnesses: 0, harnessFailures: 0, guardFailures: 0, dataFailures: 0 };
 const FORMAT_GLOBS = require('../package.json')
   .scripts['format:check'].match(/"[^"]+"|\S+/g)
   .slice(2)
@@ -231,15 +138,18 @@ try {
 } catch (e) {
   console.log('format: skipped (npm install to enable)');
 }
-const failed = bad || hbad || mbad || kbad || lintErrors || formatDrift;
+const guardFailures = frontMatterFailures + oldGame.guardFailures;
+const failed =
+  bad || typeErrors || oldGame.harnessFailures || oldGame.dataFailures || guardFailures || lintErrors || formatDrift;
 console.log(
   failed
     ? 'check: FAILED (' +
         [
           bad && bad + ' syntax',
-          hbad && hbad + ' harness',
-          mbad && mbad + ' data',
-          kbad && kbad + ' guard',
+          typeErrors && typeErrors + ' type error(s)',
+          oldGame.harnessFailures && oldGame.harnessFailures + ' harness',
+          oldGame.dataFailures && oldGame.dataFailures + ' data',
+          guardFailures && guardFailures + ' guard',
           lintErrors && lintErrors + ' lint error(s)',
           formatDrift && formatDrift + ' unformatted file(s)',
         ]
@@ -248,9 +158,8 @@ console.log(
         ')'
     : 'check: all passed (' +
         files.length +
-        ' files, ' +
-        harnesses.length +
-        ' harnesses' +
+        ' files' +
+        (OLD_GAME ? ', ' + oldGame.harnesses + ' old-game harnesses' : ', old game not checked') +
         (lintLine ? '; ' + lintLine.replace(/ \(errors fail.*/, '') : '') +
         ')'
 );

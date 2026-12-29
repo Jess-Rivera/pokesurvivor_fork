@@ -8,6 +8,13 @@ const isGameCode = (rel) =>
   rel === 'dev.html' ||
   /^css\/.*\.css$/.test(rel);
 
+// The new game (pokehades/), apart from its tests and the lock file that npm writes.
+const isNewGame = (rel) =>
+  /^pokehades\//.test(rel) &&
+  !/^pokehades\/test\//.test(rel) &&
+  !/\.test\.tsx?$/.test(rel) &&
+  rel !== 'pokehades/package-lock.json';
+
 // Development text that the asd-ste100 skill covers (its Modes table). Game text is never STE.
 const isSteDraft = (rel) => /^\.ste\/drafts\/.*\.md$/.test(rel);
 const isSteDoc = (rel) =>
@@ -18,14 +25,24 @@ const isSteDoc = (rel) =>
 
 const RULES = [
   {
+    id: 'new-game',
+    gate: true,
+    matches: isNewGame,
+    text:
+      '[rule:new-game] The new game (docs/specs/engine/ecs-architecture.md). A prose plan with NO code must already be approved ' +
+      'by Jess for exactly this batch. Baby steps: one idea and a few short files, then stop and go through them with Jess. ' +
+      'Strict TypeScript, no `any`, no import from the old game; the sim never touches the render, the page or the saves. ' +
+      'Then npm run format and node tools/check.js.',
+  },
+  {
     id: 'game-code',
     gate: true,
     matches: isGameCode,
     text:
-      '[rule:game-code] Game-code edit boundary (CLAUDE.md "Edit boundary and workflow"): this changes what the game does, so ' +
+      '[rule:game-code] The old game is frozen: edit it only if it does not run. Game-code edit boundary (CLAUDE.md "Edit boundary and workflow"): this changes what the game does, so ' +
       'a prose plan with NO code must already be approved by Jess for exactly this scope; if it was not, stop and give the plan. ' +
       'The plan and the code both follow the coding-principles skill. After editing: run the relevant harness, npm run format, ' +
-      'then node tools/check.js. Jess feel-tests each change. Save loads must null-check and default every new field.',
+      'then node tools/check.js --old-game. Jess feel-tests each change. Save loads must null-check and default every new field.',
   },
   {
     id: 'data',

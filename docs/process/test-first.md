@@ -26,12 +26,12 @@ Rules:
 - "Relations, not values" and the retune test (step 3 of "The cycle") still apply.
 - New code gets no mutation files. Step 4 of "The cycle" applies only to the old game.
 - Vitest runs the tests. A system test sits next to its file as `name.test.ts`. A room test or a browser test goes in `pokehades/test/`.
-- The old tests stay with the old game. When the normal check covers `pokehades/`, the old tests leave it. Run them only for a fix to the old game.
+- The old tests stay with the old game. The normal check does not run them. For a fix to the old game, run `node tools/check.js --old-game`.
 
 The sections below describe the old game, unless a rule above names them.
 
 ## Where tests live
-- Harnesses: docs/proposals/*-harness.js (node; tools/check.js finds them by name and fails on a nonzero exit or any FAIL line).
+- Harnesses: docs/proposals/*-harness.js (node; `tools/check.js --old-game` finds them by name and fails on a nonzero exit or any FAIL line).
 - Mutation checks: docs/proposals/*-mutate.js (manual, `node docs/proposals/<area>-mutate.js`; check.js does not run them).
   Every one runs through tools/mutate-runner.js (#55): a script lists its mutations and calls the runner, which runs them in parallel at low priority (half the cores; `--full` for every core but two, `--workers N`), runs each harness to the end (a caught line says how many checks broke; `-v` lists them all), and reports STALE patterns without stopping. `node tools/mutate-compare.js <script>` checks that the parallel verdicts match one worker's.
 - Harness and mutate files never ship, so they are free-edit like tools/. The game-code change they cover still needs the prose plan and Jess's OK (CLAUDE.md "Edit boundary and workflow").

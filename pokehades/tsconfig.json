@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    // How strict to be
+    "strict": true,
+
+    // What the code can use: modern JavaScript, and the browser page
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+
+    // How files find each other: the way Vite does it
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+
+    // Lets Node run our files directly, so a script can run the sim with no build step
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+
+    // Only check types. Vite makes the JavaScript.
+    "noEmit": true,
+
+    // Check our code, not the code inside the libraries
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
