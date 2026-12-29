@@ -29,6 +29,7 @@ Each rule is `[Approved]`, unless its line has a different tag. The current game
 - A move that lands on a spot lands exactly at the cursor. If the cursor is out of range, the move lands at its maximum range.
 - Each dash move has a toggle: it stops at the cursor, up to its maximum, or it always goes the full distance.
 - Some shots still curve to an enemy. The data of the move sets it.
+- If an object is between the player and the cursor, the game MUST show a small red dot on the object. The dot is at the place where the shot stops. A wall, a cliff and a tree are examples (decision `2026-12-28-175-red-dot-shows-where-a-shot-stops`). The line test is in docs/specs/world/rooms.md.
 
 ## Firing styles
 
@@ -44,7 +45,7 @@ Each move has one firing style:
 - A move fires when its button is down and the move is ready. A move that affects only its user follows the same rule, for example Swords Dance.
 - If the player releases an "on release" move before it is ready, nothing fires.
 - During a wind-up, the aim follows the cursor with a lag.
-- The game shows an area only for the last two styles. For the other moves, the player sees only the cursor.
+- The game shows an area only for the last two styles. For the other moves, the player sees only the cursor and the red dot.
 
 ## Timing and movement
 
@@ -75,5 +76,6 @@ A dodge or a swap cancels an attack. During a wind-up, the release of the click 
 
 ## Open
 
+- `[Open]` Which of the four moves the red dot shows, because no move is "selected". For example, a lobbed move goes above a wall that stops a straight shot.
 - `[Open]` The firing style, the wind-up and the curve of each move. Jess and the agent review them when each batch of moves goes to the ECS.
 - `[Open]` The badge reward "Bond" (docs/specs/progression/boss-rework.md section 3g) needs a different reward.

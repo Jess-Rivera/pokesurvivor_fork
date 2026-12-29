@@ -32,6 +32,7 @@ Each rule is `[Approved]`, unless its line or its section has a different tag. E
 
 - A room is a stack of floor layers. In a layer, each tile has a terrain and a ground level.
 - The ground layer covers the full room. Its base level is z = 0.
+- One z-level is 16 art pixels, the height of one tile.
 - An upper layer has only the tiles of a bridge or a different high floor. Thus a unit can walk above and below a bridge.
 - A unit stands on the highest floor that is at its feet or below its feet.
 - Walls are a separate layer. The ground stays below a wall.
@@ -88,6 +89,7 @@ The left side shows the room from above. The right side shows it from the side.
 
 ## Open questions
 
-- `[Open]` The height of one z-level in art pixels, and the height from which a shot starts.
+- `[Open]` The height from which a shot starts. The test value is half a tile above the feet.
+- `[Open]` The width of a shot. The line test has no width now.
 - `[Open]` The minimum space below a bridge.
 - `[Open]` The name "Fight Phase". Jess thinks about "Action Phase", but an Action is also a type of Map Card.
