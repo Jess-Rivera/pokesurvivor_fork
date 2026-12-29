@@ -5,8 +5,8 @@ import type { Container, PointData } from 'pixi.js';
 import { findShotBlock, SHOT_HEIGHT } from '../sim/room/line-of-fire.ts';
 import type { Position } from '../sim/room/line-of-fire.ts';
 import type { RoomGrid } from '../sim/room/room-grid.ts';
-import { drawPill, toRoomPixels } from './draw-pill.ts';
-import { TILE_SIZE } from './draw-room.ts';
+import { addPill, toRoomPixels } from './draw-pill.ts';
+import { ON_TOP, TILE_SIZE } from './draw-room.ts';
 
 const CLEAR_COLOR = '#7dff6a';
 const BLOCKED_COLOR = '#ff4d4d';
@@ -18,10 +18,10 @@ export function addShotTester(room: Container, grid: RoomGrid, targetStart: Posi
   let target = targetStart;
   let isDragged = false;
 
-  const line = new Graphics();
-  const pill = drawPill(TARGET_COLOR);
-  pill.position.copyFrom(toRoomPixels(target));
-  room.addChild(pill, line);
+  const line = new Graphics({ zIndex: ON_TOP.shotLine });
+  room.addChild(line);
+  const pill = addPill(room, TARGET_COLOR);
+  pill.show(target, target.z);
 
   room.eventMode = 'static';
   room.on('pointerdown', (event) => {
@@ -32,7 +32,7 @@ export function addShotTester(room: Container, grid: RoomGrid, targetStart: Posi
     const place = findGroundUnder(grid, room.toLocal(event.global));
     if (!place) return;
     target = place;
-    pill.position.copyFrom(toRoomPixels(target));
+    pill.show(target, target.z);
   });
   const drop = () => (isDragged = false);
   room.on('pointerup', drop);

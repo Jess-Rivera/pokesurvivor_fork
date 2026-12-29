@@ -168,3 +168,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-28
 - Decided (Jess): decision 2026-12-28-269-movement-feel.
 - Broke: nothing. A first version of the fall carried the walk speed, so a tap at an edge threw the pill far. Inertia corrects it.
 - Stopped at: the choice of the next step. The dodge over an edge is an open item in `rooms.md`.
+
+## 2026-12-29 (Claude Code, home), talk 21: jump, dash and depth order (#269)
+- Changed: a jump and a dash that share one gravity, jumps across walls, and a room that is one list sorted by depth. Temporary stand-ins (tree, boulder, column, large unit, crowd) test the order.
+- Decided (Jess): decisions 2026-12-29-269-jump-dash-and-ground-speed, 2026-12-29-175-move-slot-style-and-keys and 2026-12-29-268-desktop-app-wrapper-open. #270 filed.
+- Broke and corrected: random jumps found two places where a unit never landed. `test/random-movement.test.ts` now covers them.
+- Measured: 1000 moving pills keep 60 frames per second. The jump first and the dash first each have a window of 0 to 3 frames to get to level 2.
+- Stopped at: the feel test of the depth order. Jess asked about z first, then y. The agent showed that a plateau then covers a unit in front of it.

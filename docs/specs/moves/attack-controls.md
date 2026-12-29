@@ -66,6 +66,7 @@ Each move has one firing style:
 - A short gap separates each two attacks. The first test value is 0.2 s.
 - If the player taps a button a short time before the move is ready, the move still fires. The first test value is 0.15 s.
 - The player moves at full speed during an attack, unless the move says a different thing.
+- The player and wild Pokemon can fire straight shots in the air. The line test is in docs/specs/world/rooms.md.
 - The player cannot use another move while a "while held" move fires.
 - The player cannot use another move while the click of an "on release" move or a wind-up move is down.
 

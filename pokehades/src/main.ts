@@ -4,15 +4,15 @@ import { FIRST_ROOM } from './data/rooms/first-room.ts';
 import { LARGE_ROOM } from './data/rooms/large-room.ts';
 import { heldDirection, takeDashPress, takeJumpPress } from './input/movement-keys.ts';
 import { Camera } from './render/camera.ts';
-import { drawPill, drawShadow, toRoomPixels, toSharpPixels } from './render/draw-pill.ts';
+import { addPill, toRoomPixels } from './render/draw-pill.ts';
 import { drawRoom, TILE_SIZE } from './render/draw-room.ts';
 import { addShotTester } from './render/temporary-shot-tester.ts';
+import { addStandIns } from './render/temporary-stand-ins.ts';
 import { addSpeedKeys } from './render/temporary-speed-keys.ts';
 import { Position, WalkSpeed } from './sim/components/body.ts';
-import { heightAt, middleTile } from './sim/room/feet.ts';
+import { heightAt, middleTile, topAt } from './sim/room/feet.ts';
 import type { Position as Place } from './sim/room/line-of-fire.ts';
 import { buildRoom } from './sim/room/room-grid.ts';
-import type { RoomPlan } from './sim/room/room-grid.ts';
 import { StepClock } from './sim/step-clock.ts';
 import { stepWorld } from './sim/step.ts';
 import { makeWorld, spawnUnit } from './sim/world.ts';
@@ -34,8 +34,8 @@ window.addEventListener('resize', () => camera.fitWindow());
 
 // TEMPORARY: two test rooms, each with a start for the player and a target to shoot at. The R key switches between them.
 const TEST_ROOMS = [
-  { plan: FIRST_ROOM, start: { x: 22.5, y: 23.6, z: 0 }, target: { x: 24.5, y: 18.6, z: 2 } },
-  { plan: LARGE_ROOM, start: { x: 34.5, y: 41.6, z: 0 }, target: { x: 36.5, y: 36.6, z: 2 } },
+  { plan: FIRST_ROOM, start: { x: 22.5, y: 23.6, z: 0 }, target: { x: 24.5, y: 18.6, z: 2 }, hasStandIns: false },
+  { plan: LARGE_ROOM, start: { x: 34.5, y: 41.6, z: 0 }, target: { x: 36.5, y: 36.6, z: 2 }, hasStandIns: true },
 ];
 let walkSpeed = START_SPEED;
 let shownRoom = 0;
@@ -53,16 +53,15 @@ addSpeedKeys(START_SPEED, (speed) => {
 
 app.ticker.add((ticker) => current.showFrame(ticker.deltaMS / 1000));
 
-function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; target: Place }) {
+function openRoom({ plan, start, target, hasStandIns }: (typeof TEST_ROOMS)[number]) {
   const grid = buildRoom(plan);
   const world = makeWorld(grid);
   const player = spawnUnit(world, start, walkSpeed, JUMP_HEIGHT);
 
   const room = drawRoom(grid);
   const drawShotTo = addShotTester(room, grid, target);
-  const pill = drawPill(PLAYER_COLOR);
-  const shadow = drawShadow();
-  room.addChild(shadow, pill);
+  const pill = addPill(room, PLAYER_COLOR);
+  const moveCrowd = hasStandIns ? addStandIns(room, grid) : undefined;
   camera.showRoom(room, { width: plan.width * TILE_SIZE, height: plan.height * TILE_SIZE });
   camera.lookAt(toRoomPixels(start));
 
@@ -75,12 +74,12 @@ function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; targe
     });
     // The screen draws at a different rate than the steps, so show a place between the last two steps.
     const shown = placeBetween(before, placeOf(player), share);
-    pill.position.copyFrom(toSharpPixels(shown));
     // The camera follows the ground, or it would go up and down with each jump.
     const ground = { ...shown, z: heightAt(grid, middleTile(shown), shown) };
-    shadow.position.copyFrom(toSharpPixels(ground));
+    pill.show(shown, topAt(grid, middleTile(shown), shown)); // the shadow also falls on walls
     camera.follow(toRoomPixels(ground), seconds);
     drawShotTo(shown);
+    moveCrowd?.(seconds);
   };
   return { player, showFrame };
 }

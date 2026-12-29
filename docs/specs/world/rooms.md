@@ -123,11 +123,22 @@ Each copy of a Pokemon has its own weight, from 80% to 120% of the weight of its
 - Thus a tap at an edge of two levels lands 0.5 tiles out, and a long run lands about 2 tiles out.
 - A fall of two levels takes 0.25 seconds.
 
+## What covers what
+
+`[Proposed]` The full section. It is built, and it waits for the feel test of Jess.
+
+- The room is one list that is sorted by depth, from the back to the front. The depth is the position down the map, not the height.
+- Each row of tiles is one item. A unit is one item, at the exact position of its feet.
+- An object has one strip for each row of its base. If not, the ground of its second row covers it.
+- A unit that is covered shows as a ghost, which is a faint copy.
+- If two things share the same position, the height decides. Bridges need this rule, and they come later.
+
 ## The line test for shots
 
 - A straight shot is a straight line through the height of the room, from the attacker to the target.
 - If the line touches the corner of a cliff, the cliff stops the shot. The rule is the same for a shot up and a shot down.
 - A lobbed move MUST go above cliffs in the two directions.
+- The player and wild Pokemon can fire a straight shot in the air. The shot starts from the height of the unit at that moment. Thus a shot at the top of a jump can reach a target on high ground.
 
 The left side shows the room from above. The right side shows it from the side.
 
@@ -186,7 +197,7 @@ The left side shows the room from above. The right side shows it from the side.
 - `[Open]` The charges and the cooldown of the dash. More walk speed makes the dash longer, because the dash is a multiplier (#184).
 - `[Open]` Whether a dash protects the unit as the old dodge did, with a smaller body.
 - `[Open]` How the player sees the height in real art, because the grass is the same on each level. Ideas: a shadow below a cliff, and lighter high ground.
-- `[Open]` How the player sees a Pokemon behind a plateau. Now the pill is always on top. It is a separate slice.
+- `[Open]` Whether a ghost shows through other units, or only through terrain and objects. The agent recommends the second.
 - `[Open]` The width of the feet of a large Pokemon.
 - `[Open]` The height from which a shot starts. The test value is half a tile above the feet.
 - `[Open]` The width of a shot. The line test has no width now.
