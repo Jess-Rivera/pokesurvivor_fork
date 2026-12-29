@@ -10,8 +10,8 @@ then reads catchup-latest.md and does not read this file for the briefing. The b
 with issue titles, the owner decisions, the triage list, the drift and the sync commands.
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
-The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open). Jess's order:
-0. #268 the ECS rewrite (parent). Its body has the order. The rules and the ECS choices are written (docs/specs/engine/ecs-architecture.md). Now: #269 the first playable room in `pokehades/`, in small steps. Step 2, the ground, is next. Then manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
+The 2026-12-07 library audit filed 12 issues under #126 (#245, #246 and #249 still open). Jess's order:
+0. #268 the ECS rewrite (parent). Its body has the order. The rules and the ECS choices are written (docs/specs/engine/ecs-architecture.md). Now: #269 the first playable room in `pokehades/`, in small steps. Steps 1 to 4 are complete. Step 5, the tileset art, or step 6, Charmander, is next. Then manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
    The UI slices move to the new game, each with its screen: #245 #246 #221 (umbrella #105) #257 #230 #179 #180 #234 #237 #252 #260. The body of #268 has the list.
    Other UI items:
    - #255 the Profile tab returns in the cloud phase (deferred).
@@ -25,7 +25,7 @@ The 2026-12-07 library audit filed 12 issues under #126 (#245 to #249 still open
 1. #172: Character Upgrades, the account-wide list (Magnet, Card Reroll, Veto, PokeCoin %, Silver %, pockets).
    - Then #150, the start move picker. It needs a learnset rebake with levels and egg-move unlock data.
    - Split out: #164 (97b sidegrades), #165 (Mints, Capsules, Bottle Caps), #169 (leaders with upgrades).
-2. #126 UI work, the umbrella tracker (children #105 #156 #158 #179 #180 #230 #237 #245 to #248). Then #127 Main Menu v3.0.
+2. #126 UI work, the umbrella tracker (children #105 #156 #158 #179 #180 #230 #237 #245 #246). Then #127 Main Menu v3.0.
    - #129 architecture review: the ECS rewrite absorbed run 1, and #191, #196 and #199 stay open for the copy to the new game. Run 2 is
      Leader AI.
    - #266 regions and map selection (blocked by #264). #111 (gyms 3 to 8, built in the new game) waits for #268, then #122.

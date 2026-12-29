@@ -377,6 +377,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #268 rooms link in 8 directions with 4 links at most, and the Gym goes outside a square ban around Start (Jess)](docs/decisions/2026-12-28-268-links-diagonals-and-gym-ban.md) (#264, #267)
 - [2026-12-28, #268 Respawn is N or Infinite, unused energy ends with the map, and the terms are Map Card and Level-Up Choice (Jess)](docs/decisions/2026-12-28-268-spec-gaps-and-first-terms.md) (#264, #267)
 - [2026-12-28, #269 a cell is 80 x 80 tiles, and a room has floor layers, walls with z-levels, and a z for each thing that moves (Jess)](docs/decisions/2026-12-28-269-room-tiles-layers-and-z.md) (#264)
+- [2026-12-28, #269 a tile stays 16 px, and Gentle Forest is the first tileset (Jess)](docs/decisions/2026-12-28-269-tiles-stay-16-px-gentle-forest.md)
 - [2026-12-27, #130 a run has one loop and then ends (Jess)](docs/decisions/2026-12-27-130-a-run-has-one-loop.md)
 - [2026-12-27, #130 cards go next to any room on a board and come back, and each side can call the Gym, which locks the levels (Jess)](docs/decisions/2026-12-27-130-board-and-gym-call.md)
 - [2026-12-27, #130 the first deck of Brock, the wild Pokemon of his map, and decks of 40 to 60 cards (Jess)](docs/decisions/2026-12-27-130-brock-deck-and-map.md)

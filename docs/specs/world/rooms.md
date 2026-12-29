@@ -87,8 +87,32 @@ The left side shows the room from above. The right side shows it from the side.
 | 1440p | 3x |
 | 4K | 5x |
 
+## The tileset art
+
+- The art MUST have true 16 px tiles, so its pixels match the pixels of a Pokemon.
+- The first tileset is Gentle Forest, in `assets/tileset/_not-shipped/`. Git ignores the folder.
+- The art MUST NOT go into the public repo. The license of Mana Seed does not permit a copy for other people. The game needs its own copy of the sheet, in a folder that git also ignores.
+- The license also does not permit an AI tool to change the art. The code can place the tiles.
+- The free pack has no Tiled files, so the code needs its own rules for the neighbors of a tile.
+- The pack has no cliff piece for a wall that is 1 tile wide. A plateau needs 2 tiles or more.
+
+## How the game makes a room
+
+`[Proposed]` The full section. Nothing here exists yet.
+
+1. A function in the game makes the room from a seed, the biome, the card and the links. There is no file to import.
+2. A noise field gives a height to each tile. The function rounds it to z-levels, and low ground can become a liquid.
+3. The function removes the areas that are too thin. Then it adds the stairs and the openings for the links.
+4. It tests that the player can walk between all openings. If not, it tries the next seed.
+5. The result is a `RoomPlan` or a `RoomGrid`, as for the two test rooms. The render selects the image of each tile from its neighbors.
+6. Wave Function Collapse can come later, to arrange the terrain after step 2.
+
 ## Open questions
 
+- `[Open]` The design pass for heights: can a unit walk on a step of one level without stairs? Does a cliff have 2 levels or more? A cliff of one level is lower than most Pokemon.
+- `[Open]` How the player sees the height in real art, because the grass is the same on each level. Ideas: a shadow below a cliff, and lighter high ground.
+- `[Open]` How the player sees a Pokemon behind a plateau.
+- `[Open]` How the camera follows a Pokemon. Jess decides it when Charmander walks.
 - `[Open]` The height from which a shot starts. The test value is half a tile above the feet.
 - `[Open]` The width of a shot. The line test has no width now.
 - `[Open]` The minimum space below a bridge.
