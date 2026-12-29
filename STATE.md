@@ -1,22 +1,25 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-28, end of talk 19 (Claude Code, home). Branch: feature/269-first-playable-room.
+Last updated: 2026-12-28, end of talk 20 (Claude Code, home). Branch: feature/269-first-playable-room.
 
 ## START HERE
-#269, the first playable room in `pokehades/`. Steps 1 to 4 are complete. The rules are in `docs/specs/world/rooms.md`.
-- Movement is next, with the pill bodies of the shot tester. The tileset and all other art wait until the movement feels good (Jess, 2026-12-28).
+#269, the first playable room in `pokehades/`. The map steps 1 to 4 and the movement of a pill are complete. The rules are in `docs/specs/world/rooms.md`.
+- The pill walks, climbs stairs and falls from edges, and Jess likes the feel. The ECS, Vitest and the lint of TypeScript are in place.
+- Ask Jess what is next: the dodge, a unit behind a plateau, or a Charmander sprite. Art waited only for the movement (decision `2026-12-28-269-movement-feel`).
 - The files in `src/` follow the folder table in `docs/specs/engine/ecs-architecture.md`, "Folder".
-- Movement starts the ECS. Then ESLint must read TypeScript, and the project needs Vitest, for a test of the line of a shot.
+- The line of a shot has no test yet.
 - Work in small batches (decision `2026-12-28-269-map-first-in-small-batches`). Stop after each batch for the review of Jess.
-- In `npm run dev`: WASD or the arrow keys move the camera, R switches the room, and the two markers show if a shot is clear.
+- In `npm run dev`: WASD or the arrow keys walk, `[` and `]` change the speed, R switches the room, and the yellow pill is a target to drag.
 
 ## Commands (from the root)
 - `npm run dev`, `npm run check` and `npm run format`.
-- One time on each machine, after the pull: `npm --prefix pokehades install`.
+- One time on each machine, after the pull: `npm install`, then `npm --prefix pokehades install`.
 
 ## Watch
-- Temporary code: `render/temporary-shot-tester.ts`, and the R key in `main.ts`.
+- Temporary code: `render/temporary-shot-tester.ts`, `render/temporary-speed-keys.ts`, and the R key in `main.ts`.
+- The component arrays are shared by all bitECS worlds. Thus only one world can run at a time.
+- The root has TypeScript 6 only for ESLint, because its parser does not support TypeScript 7.
 - The Gentle Forest art is only on the home machine. Never commit it.
 - Vite permits one dev server for each project. If Jess runs one, use it for a browser test.
 - `git rm` is on the list of commands that only Jess runs.

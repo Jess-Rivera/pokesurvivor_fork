@@ -306,6 +306,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #268 the sim runs without the render, and the player, a script and the AI send the same commands (Jess)](docs/decisions/2026-12-28-268-sim-runs-without-render.md) (#187, #200)
 - [2026-12-28, #268 twelve systems in a fixed order at 60 steps a second, and lethal trades faint both units (Jess)](docs/decisions/2026-12-28-268-system-order-and-60-steps.md)
 - [2026-12-28, #269 the map comes first, in flat colors, and the agent writes small batches that Jess reviews (Jess)](docs/decisions/2026-12-28-269-map-first-in-small-batches.md) (#268)
+- [2026-12-28, #269 movement is instant, falls carry inertia, and movement comes before art (Jess)](docs/decisions/2026-12-28-269-movement-feel.md) (#175)
 - [2026-12-28, #269 the zoom is a whole number that comes from the monitor, not from the window (Jess)](docs/decisions/2026-12-28-269-whole-number-zoom-from-the-monitor.md)
 - [2026-12-26, #216 the shipped build runs from a host, not from file:// (Jess)](docs/decisions/2026-12-26-216-hosted-build-only.md) (#130)
 - [2026-12-19, #130 room graph: drop the graph grammar and the Kiberon editor, the method for generate is open again (Jess)](docs/decisions/2026-12-19-130-drop-graph-grammar.md)

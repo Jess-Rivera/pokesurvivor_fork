@@ -11,7 +11,7 @@ with issue titles, the owner decisions, the triage list, the drift and the sync 
 
 ## Next (Jess 2026-12-01, updated 2026-12-28)
 The 2026-12-07 library audit filed 12 issues under #126 (#245, #246 and #249 still open). Jess's order:
-0. #268 the ECS rewrite (parent). Its body has the order. The rules and the ECS choices are written (docs/specs/engine/ecs-architecture.md). Now: #269 the first playable room in `pokehades/`, in small steps. Steps 1 to 4 are complete. Movement with the pill bodies is next. The tileset and all other art wait until the movement feels good. Then manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
+0. #268 the ECS rewrite (parent). Its body has the order. The rules and the ECS choices are written (docs/specs/engine/ecs-architecture.md). Now: #269 the first playable room in `pokehades/`, in small steps. Steps 1 to 4 are complete. The movement of a pill is complete. Next: the dodge, a unit behind a plateau, or a Charmander sprite (ask Jess). Then manual aim (#175), the moves in batches, and #264 the map-card system. #265 and #266 wait for #264.
    The UI slices move to the new game, each with its screen: #245 #246 #221 (umbrella #105) #257 #230 #179 #180 #234 #237 #252 #260. The body of #268 has the list.
    Other UI items:
    - #255 the Profile tab returns in the cloud phase (deferred).

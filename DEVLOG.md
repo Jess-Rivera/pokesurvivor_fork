@@ -161,3 +161,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-28
 - Found: the art pack `ERW - Grass Land 2.0` has 32 px tiles. A cliff of one level is lower than a Pokemon, so the test plateaus are on levels 2 and 4.
 - Checks: `npm run check` passed. Scripts of the session measured whole pixels, the four corners, 60 frames per second, and 5544 positions of the line test. No test file exists yet, because Vitest is not installed.
 - Stopped at: the choice of the next step. The agent recommends step 6 (Charmander) before step 5 (the art).
+
+## 2026-12-28 (Claude Code, home), talk 20: folders and movement (#269)
+- Changed: `src/` in `pokehades/` has the folders `sim/`, `data/`, `input/` and `render/`. A pill walks, climbs stairs and falls, and the camera trails behind it. bitECS and Vitest are in. `npm run check` also runs ESLint and the tests.
+- Measured: a 9 second recording of Sworn (instant start and stop, a camera that trails) and the widths of 966 walk sprites (median bulk 15 px).
+- Decided (Jess): decision 2026-12-28-269-movement-feel.
+- Broke: nothing. A first version of the fall carried the walk speed, so a tap at an edge threw the pill far. Inertia corrects it.
+- Stopped at: the choice of the next step. The dodge over an edge is an open item in `rooms.md`.

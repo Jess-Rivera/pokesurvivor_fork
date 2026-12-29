@@ -1,7 +1,7 @@
 # Rooms: tiles, heights and the view of a room
 
 - **Role:** The spec for the inside of a room in the new game (`pokehades/`): its size, its layers, its heights and its zoom.
-- **Owns:** The size of a cell in tiles, the layers, the walls, the terrain and the ground levels. It also owns the z of each thing, the line test for shots, and the zoom.
+- **Owns:** The size of a cell in tiles, the layers, the walls, the terrain and the ground levels. It also owns the z of each thing, the line test for shots, walking, falling, the camera and the zoom.
 - **Does not own:** The board, the links and the height of a cell: docs/specs/world/map-cards.md. Aim: docs/specs/moves/attack-controls.md. The sim and the render: docs/specs/engine/ecs-architecture.md.
 - **Source:** The talk between Jess and the AI agent on 2026-12-28 (#269).
 
@@ -48,6 +48,24 @@ Each rule is `[Approved]`, unless its line or its section has a different tag. E
 - To go up, a unit MUST use a ramp or stairs.
 - A unit MAY drop from each cliff edge.
 - High ground MUST NOT give a damage bonus.
+
+## Walking
+
+- A unit MUST get its full speed at once, and it MUST stop at once. A diagonal is not faster.
+- The walk speed is 7.7 tiles for each second.
+- The feet of a unit are 0.75 x 0.5 tiles. Thus a unit fits through a gap of one tile. The bulk of the median Pokemon sprite is 15 px wide.
+- A unit slides along a wall. A wall also stops a unit that is in the air.
+- On stairs, a unit walks at 80% of its speed. The levels that it climbs count as distance.
+- The sides of stairs MUST stop a unit from the two directions.
+- The camera trails behind the player. It closes about two thirds of the distance in 0.2 seconds, and it stops at the edge of the room.
+
+## Falling
+
+- A unit MUST fall when its middle is past an edge. First its feet slide off the edge, then it falls.
+- A unit MUST NOT steer until it lands.
+- A fall carries the inertia of the unit. Inertia follows the real movement slowly: a run of 0.2 seconds gives about two thirds of it.
+- Thus a tap at an edge of two levels lands 0.5 tiles out, and a long run lands about 2 tiles out.
+- A fall of two levels takes 0.25 seconds.
 
 ## The line test for shots
 
@@ -111,8 +129,9 @@ The left side shows the room from above. The right side shows it from the side.
 
 - `[Open]` The design pass for heights: can a unit walk on a step of one level without stairs? Does a cliff have 2 levels or more? A cliff of one level is lower than most Pokemon.
 - `[Open]` How the player sees the height in real art, because the grass is the same on each level. Ideas: a shadow below a cliff, and lighter high ground.
-- `[Open]` How the player sees a Pokemon behind a plateau.
-- `[Open]` How the camera follows a Pokemon. Jess decides it when Charmander walks.
+- `[Open]` How the player sees a Pokemon behind a plateau. Now the pill is always on top. It is a separate slice.
+- `[Open]` A dodge that crosses an edge: how far does it carry the unit? The agent recommends that the dodge completes its normal distance in the air. Then the unit falls at the walk speed.
+- `[Open]` The width of the feet of a large Pokemon.
 - `[Open]` The height from which a shot starts. The test value is half a tile above the feet.
 - `[Open]` The width of a shot. The line test has no width now.
 - `[Open]` The minimum space below a bridge.
