@@ -31,6 +31,7 @@ summary says, in one line for each new piece of behavior, which folder it is in 
 
 ## Rulings and exceptions
 - An exception to a rule that Jess made is its own question, alone. Never a line in a plan or a summary.
+- Text that you write in a spec gets `[Proposed]`, also a new wording of an approved rule, until Jess approves that text.
 - Before you say that something was not agreed, search docs/decisions/, the specs and the issue files for it.
 - At session end, list each thing that Jess agreed to beside the decision file or the issue that holds it. If one has no file, say so.
 

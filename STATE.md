@@ -1,17 +1,18 @@
 # STATE, current handoff (read this right after CONTEXT.md)
 
 Keep under 3 KB. Rewrite each session (not append). History goes to DEVLOG.md.
-Last updated: 2026-12-29, end of talk 21 (Claude Code, home). Branch: feature/269-first-playable-room.
+Last updated: 2026-12-29, end of talk 22 (Claude Code, home). Branch: feature/269-first-playable-room.
 
 ## START HERE
-#269, the first playable room in `pokehades/`. The rules are in `docs/specs/world/rooms.md`.
-- The jump and the dash are complete, and Jess likes the feel. A jump can cross walls.
-- The depth order is built, but Jess did not approve it yet. First ask for the feel test: large room, `?crowd=200` for a crowd.
-- Ask Jess: does a ghost show only behind terrain and objects? Is "y first, then z for the same position" correct for bridges?
-- Then ask what is next: the speeds of the ground (river, mud, grass), or a Charmander sprite.
-- Before manual aim (#175): the desktop window test (#270).
-- Small batches (decision `2026-12-28-269-map-first-in-small-batches`). Stop after each batch for the review of Jess.
-- In `npm run dev`: WASD walks, Space jumps, Left Shift dashes, `[` and `]` change the speed, R switches the room.
+**Next session: the update of `CLAUDE.md`, a talk with Jess first.** Facts for the talk:
+- Much of the file is about the old, frozen game (Spanish text, debugging order, `G.*`, harnesses).
+- The architecture of the new game is not in it. The session start reads only CONTEXT.md and this file. Thus a session can build without the engine spec, and the fake crowd broke that spec.
+- Talk 22 added "Rulings and exceptions" and the import lines. Jess did not review them in full.
+
+Then #269, the plan `docs/issue-files/issue-269/269-batch-3-plan.md`:
+- Jess did not approve the build of 3a yet. Ask first.
+- Read `docs/specs/engine/ecs-architecture.md` in full before each plan or edit in `pokehades/`. Jess approved each rule.
+- After batch 3: the depth rule and the ghost style. Jess did not approve the depth order.
 
 ## Commands (from the root)
 - `npm run dev`, `npm run check` and `npm run format`.
@@ -19,7 +20,9 @@ Last updated: 2026-12-29, end of talk 21 (Claude Code, home). Branch: feature/26
 
 ## Watch
 - Temporary code: the folder `temporary/`, and the R key in `main.ts`.
-- The component arrays are shared by all bitECS worlds. Thus only one world can run at a time.
+- A change to the import matrix or its guard needs the words "unlock import rules" from Jess. The guard is `.claude/hooks/import-guard.js`.
+- In `npm run dev`: WASD, Space, Left Shift, `[` and `]` for the speed, R for the room, `?crowd=200` for a crowd.
+- All bitECS worlds share the component arrays, so only one world runs at a time.
 - The root has TypeScript 6 only for ESLint, because its parser does not support TypeScript 7.
 - The Gentle Forest art is only on the home machine. Never commit it.
 - Vite permits one dev server for each project. If Jess runs one, use it for a browser test.

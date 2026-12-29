@@ -302,6 +302,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 ## engine
 
 - [2026-12-29, #268 the new game becomes a desktop app, and the wrapper is open (Jess)](docs/decisions/2026-12-29-268-desktop-app-wrapper-open.md) (#216)
+- [2026-12-29, #269 a unit has one brain made of components, numbers are in typed arrays, and each spec rule has a tag (Jess)](docs/decisions/2026-12-29-269-brains-typed-arrays-and-rule-tags.md) (#268)
 - [2026-12-29, #269 a free jump climbs one level, the dash is the dodge, and the ground has speed modifiers (Jess)](docs/decisions/2026-12-29-269-jump-dash-and-ground-speed.md) (#184)
 - [2026-12-29, #269 imports go one way, each folder has a row in a matrix, and a check enforces it (Jess)](docs/decisions/2026-12-29-269-one-way-import-matrix.md) (#268, #262)
 - [2026-12-28, #268 the new game uses bitECS 0.4.0, strict TypeScript, Vite, PixiJS and Preact (Jess)](docs/decisions/2026-12-28-268-ecs-stack.md) (#256)

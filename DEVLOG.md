@@ -175,3 +175,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-28
 - Broke and corrected: random jumps found two places where a unit never landed. `test/random-movement.test.ts` now covers them.
 - Measured: 1000 moving pills keep 60 frames per second. The jump first and the dash first each have a window of 0 to 3 frames to get to level 2.
 - Stopped at: the feel test of the depth order. Jess asked about z first, then y. The agent showed that a plateau then covers a unit in front of it.
+
+## 2026-12-29 (Claude Code, home), talk 22: one-way imports and the engine spec (#269)
+- Changed: each folder of `pokehades/src` has a row in an import matrix. A check, an edit hook and a commit hook enforce it. The definitions are in `data/`, the live values in `components/`, and the test helpers in `temporary/`.
+- Decided (Jess): decisions 2026-12-29-269-one-way-import-matrix and 2026-12-29-269-brains-typed-arrays-and-rule-tags.
+- Found: Jess and the agent agreed on one-way imports on 2026-12-28, but no file recorded it. The agent then wrote an exception into the spec. The fake crowd also had its own movement code in `render/`.
+- Checks: `npm run check` passed, 30 cases tested the guard, and 60,000 random steps gave the same positions before and after the moves. 3 known import violations remain.
+- Stopped at: the talk about `CLAUDE.md`. The build of batch 3a waits for the approval of Jess.
