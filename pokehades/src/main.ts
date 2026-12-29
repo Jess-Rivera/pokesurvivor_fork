@@ -1,8 +1,8 @@
 // The start of the game: makes the canvas, then draws a room in the middle of the window.
 import { Application } from 'pixi.js';
+import { makeFirstRoom } from './first-room.ts';
 import { drawRoom } from './render/draw-room.ts';
 import { monitorZoom, showRoom } from './render/room-zoom.ts';
-import { makeRoomGrid } from './room-grid.ts';
 
 const app = new Application();
 
@@ -11,7 +11,7 @@ const app = new Application();
 await app.init({ background: '#14161c', autoDensity: true });
 document.body.appendChild(app.canvas);
 
-const room = drawRoom(makeRoomGrid(48, 27));
+const room = drawRoom(makeFirstRoom());
 app.stage.addChild(room);
 
 const updateView = () => showRoom(app, room, monitorZoom());
