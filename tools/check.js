@@ -1,6 +1,8 @@
 // tools/check.js: checks the new game (pokehades/): types and format.
 // Usage: npm run check                      (or node tools/check.js, from anywhere)
-//        node tools/check.js --tools        also the tools: syntax, lint, format, and the docs/decisions/ front matter
+//        node tools/check.js --tools        also the tools we still use (CURRENT_TOOLS), the project hooks and the
+//                                           docs/decisions/ front matter
+//        node tools/check.js --alltools     --tools, and every script left from the old game in tools/
 //        node tools/check.js --old-game     also the frozen old game (only for a fix to it): its code, tests and data
 //        node tools/check.js -v             also print every passing step
 // Exit code 1 if anything fails. Output is one line per failure and a one-line summary.
@@ -9,9 +11,21 @@ const fs = require('fs'),
   cp = require('child_process');
 const root = path.resolve(__dirname, '..');
 const VERBOSE = process.argv.includes('-v') || process.argv.includes('--verbose');
+const ALL_TOOLS = process.argv.includes('--alltools');
 const groups = ['pokehades'];
-if (process.argv.includes('--tools')) groups.push('tools');
+if (ALL_TOOLS || process.argv.includes('--tools')) groups.push('tools');
+if (ALL_TOOLS) groups.push('old tools');
 if (process.argv.includes('--old-game')) groups.push('old game');
+
+// The scripts that the new game's work still uses. Add a new one here; the rest of tools/ belongs to the old game.
+const CURRENT_TOOLS = [
+  'tools/card-stage-auto.js',
+  'tools/card-stage.js',
+  'tools/catchup.js',
+  'tools/check.js',
+  'tools/decision-frontmatter.js',
+  'tools/decisions-index.js',
+];
 
 const info = (...parts) => VERBOSE && console.log(...parts); // passing steps: shown only with -v
 const rel = (file) => path.relative(root, file).replace(/\\/g, '/');
@@ -42,7 +56,8 @@ function walk(dir, test, out = []) {
 function groupOf(relPath) {
   if (relPath.startsWith('pokehades/')) return 'pokehades';
   if (/^(js|css|tools\/smokes)\/|^(dev\.html|sw\.js)$/.test(relPath)) return 'old game';
-  return 'tools';
+  if (CURRENT_TOOLS.includes(relPath) || /^\.claude\/hooks\/|^eslint\.config\.js$/.test(relPath)) return 'tools';
+  return 'old tools';
 }
 
 const runNode = (args, cwd = root) =>
@@ -80,13 +95,16 @@ function checkFormat() {
     .slice(2)
     .map((glob) => glob.replace(/"/g, ''))
     .filter((glob) => groups.includes(groupOf(glob)));
-  const result = runNode([prettier, '--list-different', ...globs]);
+  // The tools/*.js glob counts as old tools, so the current ones are named one by one.
+  const currentTools = groups.includes('tools') ? CURRENT_TOOLS : [];
+  const result = runNode([prettier, '--list-different', ...globs, ...currentTools]);
   if (result.status !== 0) fail('format', 'run npm run format\n' + (result.stdout + result.stderr).trim());
 }
 
 function checkSyntax() {
   const files = [
     ...walk(path.join(root, 'tools'), (name) => name.endsWith('.js')),
+    ...walk(path.join(root, '.claude', 'hooks'), (name) => name.endsWith('.js')),
     ...walk(path.join(root, 'js'), (name) => name.endsWith('.js')),
     path.join(root, 'sw.js'),
   ].filter((file) => groups.includes(groupOf(rel(file))));
