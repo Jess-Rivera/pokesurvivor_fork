@@ -61,6 +61,7 @@ function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; targe
   const pill = drawPill(PLAYER_COLOR);
   room.addChild(pill);
   camera.showRoom(room, { width: plan.width * TILE_SIZE, height: plan.height * TILE_SIZE });
+  camera.lookAt(toRoomPixels(start));
 
   const clock = new StepClock();
   let before = start;
@@ -72,7 +73,7 @@ function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; targe
     // The screen draws at a different rate than the steps, so show a place between the last two steps.
     const shown = placeBetween(before, placeOf(player), share);
     pill.position.copyFrom(toSharpPixels(shown));
-    camera.lookAt(toRoomPixels(shown));
+    camera.follow(toRoomPixels(shown), seconds);
     drawShotTo(shown);
   };
   return { player, showFrame };

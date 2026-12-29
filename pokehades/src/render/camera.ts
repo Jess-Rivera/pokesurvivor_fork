@@ -5,6 +5,9 @@
 import type { Application, Container, PointData, Size } from 'pixi.js';
 import { monitorZoom } from './room-zoom.ts';
 
+// The camera closes about two thirds of its distance to the player in this time. A smaller number follows more tightly.
+const FOLLOW_SECONDS = 0.2;
+
 export class Camera {
   private readonly app: Application;
   private room: Container | null = null;
@@ -30,21 +33,38 @@ export class Camera {
     this.lookAt(this.center);
   }
 
+  /** Moves a part of the way to this place, in art pixels. Call it in each frame. So the camera trails behind a runner. */
+  follow(place: PointData, frameSeconds: number): void {
+    const target = this.keepViewInRoom(place);
+    // Not a fixed part for each frame, or the camera would be faster on a screen that draws more frames.
+    const part = 1 - Math.exp(-frameSeconds / FOLLOW_SECONDS);
+    this.lookAt({
+      x: this.center.x + (target.x - this.center.x) * part,
+      y: this.center.y + (target.y - this.center.y) * part,
+    });
+  }
+
   /** Puts this place in the middle of the window, in art pixels. Near the edge of the room, it goes as far as it can. */
   lookAt(center: PointData): void {
     if (!this.room) return;
     const zoom = monitorZoom();
     const { width, height } = this.app.canvas;
-    this.center = {
-      x: keepInRoom(center.x, this.roomSize.width, width / zoom),
-      y: keepInRoom(center.y, this.roomSize.height, height / zoom),
-    };
+    this.center = this.keepViewInRoom(center);
 
     // Whole monitor pixels, or the art shimmers while it scrolls.
     const left = Math.round(width / 2) - Math.round(this.center.x * zoom);
     const top = Math.round(height / 2) - Math.round(this.center.y * zoom);
     this.room.scale.set(zoom / window.devicePixelRatio);
     this.room.position.set(left / window.devicePixelRatio, top / window.devicePixelRatio);
+  }
+
+  private keepViewInRoom(center: PointData): PointData {
+    const zoom = monitorZoom();
+    const { width, height } = this.app.canvas;
+    return {
+      x: keepInRoom(center.x, this.roomSize.width, width / zoom),
+      y: keepInRoom(center.y, this.roomSize.height, height / zoom),
+    };
   }
 }
 
