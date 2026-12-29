@@ -5,7 +5,8 @@ import { LARGE_ROOM } from '../src/data/rooms/large-room.ts';
 import { InAir, Position } from '../src/sim/components/body.ts';
 import { heightAt, middleTile, tilesUnderFeet } from '../src/sim/room/feet.ts';
 import { buildRoom } from '../src/sim/room/room-grid.ts';
-import { STEP_SECONDS, stepWorld } from '../src/sim/step.ts';
+import { STEP_SECONDS } from '../src/data/step-rate.ts';
+import { stepWorld } from '../src/sim/step.ts';
 import { makeWorld, spawnUnit } from '../src/sim/world.ts';
 
 const RUNS = 40; // for each room and each speed

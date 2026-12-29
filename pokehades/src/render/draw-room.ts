@@ -5,7 +5,7 @@
 // The room is one list that PixiJS sorts by zIndex, from the back to the front. Each row of tiles is one picture in the
 // list, and its zIndex is the number of the row. A unit uses the front of its feet. So a cliff covers a unit behind it.
 import { Container, Graphics } from 'pixi.js';
-import type { RoomGrid } from '../sim/room/room-grid.ts';
+import type { RoomGrid } from '../data/rooms/room-types.ts';
 
 // In art pixels. The room is drawn at this size, and room-zoom.ts makes it larger on the screen.
 export const TILE_SIZE = 16;

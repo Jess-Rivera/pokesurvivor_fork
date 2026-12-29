@@ -1,17 +1,12 @@
 // The dash, which is also the dodge. It multiplies the speed of the unit, and the multiplier fades quickly back to 1.
 import type { EntityId } from 'bitecs';
 import { DashBoost, Facing, InAir, Inertia, Velocity, WalkSpeed } from '../components/body.ts';
-
-const START_BOOST = 3; // added to 1, so a dash starts at 4 times the speed
-const FADE_SECONDS = 0.15; // about two thirds of the boost is gone after this time
-const RISE_SHARE = 0.25; // the part of the boost that the vertical speed gets. With all of it, a jump climbs four levels.
-const LOCK_SECONDS = 0.25; // the unit cannot steer in this time
-const WAIT_SECONDS = 0.2; // from the end of the lock to the next dash. Charges replace this later.
+import { DASH } from '../../data/movement.ts';
 
 // The boost only fades, so its size tells how long ago the dash started.
-const boostAfter = (seconds: number) => START_BOOST * Math.exp(-seconds / FADE_SECONDS);
-const BOOST_AT_UNLOCK = boostAfter(LOCK_SECONDS);
-const BOOST_AT_READY = boostAfter(LOCK_SECONDS + WAIT_SECONDS);
+const boostAfter = (seconds: number) => DASH.startBoost * Math.exp(-seconds / DASH.fadeSeconds);
+const BOOST_AT_UNLOCK = boostAfter(DASH.lockSeconds);
+const BOOST_AT_READY = boostAfter(DASH.lockSeconds + DASH.waitSeconds);
 
 /** The unit dashes in the direction that it moves in. If it stands still, it uses its walk speed where it faces. */
 export function startDash(unit: EntityId): void {
@@ -23,7 +18,7 @@ export function startDash(unit: EntityId): void {
     Inertia.x[unit] = Velocity.x[unit];
     Inertia.y[unit] = Velocity.y[unit];
   }
-  DashBoost[unit] = START_BOOST;
+  DashBoost[unit] = DASH.startBoost;
 }
 
 export function isDashLocked(unit: EntityId): boolean {
@@ -35,9 +30,9 @@ export function dashMultiplier(unit: EntityId): number {
 }
 
 export function verticalDashMultiplier(unit: EntityId): number {
-  return 1 + DashBoost[unit] * RISE_SHARE;
+  return 1 + DashBoost[unit] * DASH.riseShare;
 }
 
 export function fadeDash(unit: EntityId, seconds: number): void {
-  DashBoost[unit] *= Math.exp(-seconds / FADE_SECONDS);
+  DashBoost[unit] *= Math.exp(-seconds / DASH.fadeSeconds);
 }

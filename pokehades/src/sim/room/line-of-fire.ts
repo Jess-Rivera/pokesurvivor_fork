@@ -1,12 +1,7 @@
 // The path of a straight shot: a straight line through the height of the room, which a cliff or a wall can stop.
+import type { Position } from '../../data/position.ts';
+import type { RoomGrid } from '../../data/rooms/room-types.ts';
 import { groundHeight } from './room-grid.ts';
-import type { RoomGrid } from './room-grid.ts';
-
-// A place in a room. All three are in tiles: x from the left, y from the top of the map, z up from the base ground.
-export type Position = { x: number; y: number; z: number };
-
-// How high above the feet a shot starts and lands. A placeholder: Jess did not pick the number yet.
-export const SHOT_HEIGHT = 0.5;
 
 /** The place where the ground or a wall stops the shot, or null if the shot gets to its end. */
 export function findShotBlock(grid: RoomGrid, start: Position, end: Position): Position | null {

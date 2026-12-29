@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { InAir, Position } from '../components/body.ts';
 import { buildRoom } from '../room/room-grid.ts';
-import type { RoomPlan } from '../room/room-grid.ts';
+import type { RoomPlan } from '../../data/rooms/room-types.ts';
 import { stepWorld } from '../step.ts';
 import { makeWorld, spawnUnit } from '../world.ts';
 

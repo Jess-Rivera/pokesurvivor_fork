@@ -1,10 +1,11 @@
 // The rules of walking: walls, cliffs, stairs and falls.
 import { expect, test } from 'vitest';
 import { InAir, Position } from '../components/body.ts';
-import { FEET } from '../room/feet.ts';
+import { FEET } from '../../data/movement.ts';
 import { buildRoom } from '../room/room-grid.ts';
-import type { RoomPlan } from '../room/room-grid.ts';
-import { STEP_SECONDS, stepWorld } from '../step.ts';
+import type { RoomPlan } from '../../data/rooms/room-types.ts';
+import { STEP_SECONDS } from '../../data/step-rate.ts';
+import { stepWorld } from '../step.ts';
 import { makeWorld, spawnUnit } from '../world.ts';
 
 const WALK_SPEED = 6;

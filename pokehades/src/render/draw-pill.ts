@@ -1,7 +1,7 @@
 // The body of a unit until there is art: a pill about as large as a Charmander.
 import { Graphics } from 'pixi.js';
 import type { Container, PointData } from 'pixi.js';
-import type { Position } from '../sim/room/line-of-fire.ts';
+import type { Position } from '../data/position.ts';
 import { ON_TOP, TILE_SIZE } from './draw-room.ts';
 import { monitorZoom } from './room-zoom.ts';
 

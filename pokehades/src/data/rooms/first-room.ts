@@ -1,5 +1,5 @@
 // The first room. It fits on the screen.
-import type { RoomPlan } from '../../sim/room/room-grid.ts';
+import type { RoomPlan } from './room-types.ts';
 
 export const FIRST_ROOM: RoomPlan = {
   width: 48,

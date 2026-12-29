@@ -1,10 +1,5 @@
 [
-  "data/rooms/first-room.ts -> sim/room/room-grid.ts",
-  "data/rooms/large-room.ts -> sim/room/room-grid.ts",
-  "render/draw-pill.ts -> sim/room/line-of-fire.ts",
-  "render/draw-room.ts -> sim/room/room-grid.ts",
   "render/temporary-shot-tester.ts -> sim/room/line-of-fire.ts",
-  "render/temporary-shot-tester.ts -> sim/room/room-grid.ts",
   "render/temporary-stand-ins.ts -> sim/room/feet.ts",
   "render/temporary-stand-ins.ts -> sim/room/room-grid.ts",
   "sim/systems/move-bodies.ts -> sim/systems/dash.ts",

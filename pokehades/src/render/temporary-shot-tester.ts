@@ -2,9 +2,10 @@
 // Delete this file when real shots exist.
 import { Graphics } from 'pixi.js';
 import type { Container, PointData } from 'pixi.js';
-import { findShotBlock, SHOT_HEIGHT } from '../sim/room/line-of-fire.ts';
-import type { Position } from '../sim/room/line-of-fire.ts';
-import type { RoomGrid } from '../sim/room/room-grid.ts';
+import type { Position } from '../data/position.ts';
+import type { RoomGrid } from '../data/rooms/room-types.ts';
+import { SHOT_HEIGHT } from '../data/shots.ts';
+import { findShotBlock } from '../sim/room/line-of-fire.ts';
 import { addPill, toRoomPixels } from './draw-pill.ts';
 import { ON_TOP, TILE_SIZE } from './draw-room.ts';
 

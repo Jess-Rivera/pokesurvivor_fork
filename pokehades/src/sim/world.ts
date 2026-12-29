@@ -1,6 +1,8 @@
 // The world of the sim: the room and all entities in it. This file is the only one that adds an entity.
 import { addComponents, addEntity, createWorld } from 'bitecs';
 import type { EntityId } from 'bitecs';
+import type { Position as Place } from '../data/position.ts';
+import type { RoomGrid } from '../data/rooms/room-types.ts';
 import {
   DashBoost,
   Facing,
@@ -13,8 +15,6 @@ import {
   VerticalSpeed,
   WalkSpeed,
 } from './components/body.ts';
-import type { Position as Place } from './room/line-of-fire.ts';
-import type { RoomGrid } from './room/room-grid.ts';
 
 export type GameWorld = { grid: RoomGrid };
 

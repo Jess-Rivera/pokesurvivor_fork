@@ -1,10 +1,8 @@
 // Where the feet of a unit can go in a room. It moves them until a wall, a cliff or the side of stairs stops them.
-import type { Position } from './line-of-fire.ts';
+import { FEET } from '../../data/movement.ts';
+import type { Position } from '../../data/position.ts';
+import type { RoomGrid } from '../../data/rooms/room-types.ts';
 import { groundHeight } from './room-grid.ts';
-import type { RoomGrid } from './room-grid.ts';
-
-// The part of a body that touches the room, in tiles. The width is 12 art pixels, so it fits through a gap of one tile.
-export const FEET = { width: 0.75, depth: 0.5 };
 
 export type Tile = { row: number; column: number };
 

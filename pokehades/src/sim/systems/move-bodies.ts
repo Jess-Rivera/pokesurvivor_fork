@@ -12,18 +12,14 @@ import {
   VerticalSpeed,
   WalkSpeed,
 } from '../components/body.ts';
+import { GRAVITY, INERTIA_SECONDS, LEDGE_HELP, STAIRS_PACE } from '../../data/movement.ts';
+import type { Position as Place } from '../../data/position.ts';
+import type { RoomGrid } from '../../data/rooms/room-types.ts';
 import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet, topAt } from '../room/feet.ts';
-import type { Position as Place } from '../room/line-of-fire.ts';
-import type { RoomGrid } from '../room/room-grid.ts';
 import type { GameWorld } from '../world.ts';
 import { wayOffWall } from '../room/wall-top.ts';
 import { dashMultiplier, fadeDash, verticalDashMultiplier } from './dash.ts';
 
-const STAIRS_PACE = 0.8; // the part of the walk speed that is left on stairs
-const INERTIA_SECONDS = 0.2; // a run of this length builds about two thirds of the full inertia
-const GRAVITY = 64; // in levels for each second, each second. A fall of two levels takes a quarter of a second.
-
-const LEDGE_HELP = 0.3; // in levels. A jump that gets over an edge goes past it this much early. With more, it looks like a push up.
 const MAX_TILES_PER_MOVE = 0.9; // one tile or more could go through a thin wall
 
 export function moveBodies(world: GameWorld, seconds: number): void {

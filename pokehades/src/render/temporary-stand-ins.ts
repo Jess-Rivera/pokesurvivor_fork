@@ -2,9 +2,9 @@
 // objects exist. The address http://localhost:5173/?crowd=200 also adds a crowd that walks around.
 import { Graphics } from 'pixi.js';
 import type { Container } from 'pixi.js';
+import type { RoomGrid } from '../data/rooms/room-types.ts';
 import { heightAt, middleTile } from '../sim/room/feet.ts';
 import { addWall } from '../sim/room/room-grid.ts';
-import type { RoomGrid } from '../sim/room/room-grid.ts';
 import { addPill } from './draw-pill.ts';
 import { TILE_SIZE } from './draw-room.ts';
 

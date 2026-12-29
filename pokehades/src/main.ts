@@ -2,6 +2,8 @@
 import { Application } from 'pixi.js';
 import { FIRST_ROOM } from './data/rooms/first-room.ts';
 import { LARGE_ROOM } from './data/rooms/large-room.ts';
+import { JUMP_HEIGHT, WALK_SPEED } from './data/movement.ts';
+import type { Position as Place } from './data/position.ts';
 import { heldDirection, takeDashPress, takeJumpPress } from './input/movement-keys.ts';
 import { Camera } from './render/camera.ts';
 import { addPill, toRoomPixels } from './render/draw-pill.ts';
@@ -11,15 +13,12 @@ import { addStandIns } from './render/temporary-stand-ins.ts';
 import { addSpeedKeys } from './render/temporary-speed-keys.ts';
 import { Position, WalkSpeed } from './sim/components/body.ts';
 import { heightAt, middleTile, topAt } from './sim/room/feet.ts';
-import type { Position as Place } from './sim/room/line-of-fire.ts';
 import { buildRoom } from './sim/room/room-grid.ts';
 import { StepClock } from './sim/step-clock.ts';
 import { stepWorld } from './sim/step.ts';
 import { makeWorld, spawnUnit } from './sim/world.ts';
 
 const PLAYER_COLOR = '#ff9a3c';
-const START_SPEED = 7.7; // in tiles for each second, picked by Jess in the first walk test
-const JUMP_HEIGHT = 1.5; // in levels
 
 const app = new Application();
 
@@ -37,7 +36,7 @@ const TEST_ROOMS = [
   { plan: FIRST_ROOM, start: { x: 22.5, y: 23.6, z: 0 }, target: { x: 24.5, y: 18.6, z: 2 }, hasStandIns: false },
   { plan: LARGE_ROOM, start: { x: 34.5, y: 41.6, z: 0 }, target: { x: 36.5, y: 36.6, z: 2 }, hasStandIns: true },
 ];
-let walkSpeed = START_SPEED;
+let walkSpeed = WALK_SPEED;
 let shownRoom = 0;
 let current = openRoom(TEST_ROOMS[shownRoom]);
 
@@ -46,7 +45,7 @@ window.addEventListener('keydown', (event) => {
   shownRoom = (shownRoom + 1) % TEST_ROOMS.length;
   current = openRoom(TEST_ROOMS[shownRoom]);
 });
-addSpeedKeys(START_SPEED, (speed) => {
+addSpeedKeys(WALK_SPEED, (speed) => {
   walkSpeed = speed;
   WalkSpeed[current.player] = speed;
 });

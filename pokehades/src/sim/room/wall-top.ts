@@ -1,7 +1,8 @@
 // The way off the top of a wall, for a unit that lands there.
+import { WALL_FORWARD_BONUS } from '../../data/movement.ts';
+import type { Position } from '../../data/position.ts';
+import type { RoomGrid } from '../../data/rooms/room-types.ts';
 import { middleTile, topAt } from './feet.ts';
-import type { Position } from './line-of-fire.ts';
-import type { RoomGrid } from './room-grid.ts';
 
 const SIDES = [
   { x: 1, y: 0 },
@@ -9,7 +10,6 @@ const SIDES = [
   { x: 0, y: 1 },
   { x: 0, y: -1 },
 ];
-const FORWARD_BONUS = 2.5; // in tiles. So a jump goes on over a wall of two tiles, and does not turn back.
 
 /** The side that the unit slides to: the nearest one, but it prefers the direction that the unit moves in. */
 export function wayOffWall(
@@ -22,7 +22,7 @@ export function wayOffWall(
   let bestScore = Infinity;
   for (const side of SIDES) {
     const forward = (side.x * moving.x + side.y * moving.y) / speed;
-    const score = distanceToSide(grid, place, side) - FORWARD_BONUS * forward;
+    const score = distanceToSide(grid, place, side) - WALL_FORWARD_BONUS * forward;
     if (score < bestScore) {
       best = side;
       bestScore = score;

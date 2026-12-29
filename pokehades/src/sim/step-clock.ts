@@ -1,5 +1,5 @@
 // Turns the frames of the screen, which have different lengths, into steps of one length.
-import { STEP_SECONDS } from './step.ts';
+import { STEP_SECONDS } from '../data/step-rate.ts';
 
 // A slow computer gets no more than this in one frame. After that the game runs slower, and it does not jump ahead.
 const MAX_STEPS_PER_FRAME = 5;
