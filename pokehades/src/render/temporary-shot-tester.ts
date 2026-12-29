@@ -1,7 +1,7 @@
 // TEMPORARY: two markers to drag, and the straight shot between them. Green gets there, red is stopped.
 // Delete this file when real shots exist.
 import { Graphics } from 'pixi.js';
-import type { Application, Container, PointData } from 'pixi.js';
+import type { Container, PointData } from 'pixi.js';
 import { findShotBlock, SHOT_HEIGHT } from '../line-of-fire.ts';
 import type { Position } from '../line-of-fire.ts';
 import type { RoomGrid } from '../room-grid.ts';
@@ -12,12 +12,8 @@ const BLOCKED_COLOR = '#ff4d4d';
 const MARKER_COLORS = ['#ff9a3c', '#ffe14d'];
 const GRAB_DISTANCE = 24; // in art pixels
 
-export function addShotTester(app: Application, room: Container, grid: RoomGrid): void {
-  // The feet of the two markers: where Charmander and Pikachu stand in the test picture.
-  const markers: Position[] = [
-    { x: 22.5, y: 23.6, z: 0 },
-    { x: 24.5, y: 18.6, z: 2 },
-  ];
+/** The markers are the places of their feet. */
+export function addShotTester(room: Container, grid: RoomGrid, markers: Position[]): void {
   let dragged = -1;
 
   const drawing = new Graphics();
@@ -25,13 +21,12 @@ export function addShotTester(app: Application, room: Container, grid: RoomGrid)
   const redraw = () => drawTester(drawing, grid, markers);
   redraw();
 
-  app.stage.eventMode = 'static';
-  app.stage.hitArea = app.screen;
-  app.stage.on('pointerdown', (event) => {
+  room.eventMode = 'static';
+  room.on('pointerdown', (event) => {
     const pointer = room.toLocal(event.global);
     dragged = markers.findIndex((marker) => distance(toScreen(marker), pointer) < GRAB_DISTANCE);
   });
-  app.stage.on('pointermove', (event) => {
+  room.on('globalpointermove', (event) => {
     if (dragged === -1) return;
     const place = findGroundUnder(grid, room.toLocal(event.global));
     if (!place) return;
@@ -39,8 +34,8 @@ export function addShotTester(app: Application, room: Container, grid: RoomGrid)
     redraw();
   });
   const drop = () => (dragged = -1);
-  app.stage.on('pointerup', drop);
-  app.stage.on('pointerupoutside', drop);
+  room.on('pointerup', drop);
+  room.on('pointerupoutside', drop);
 }
 
 function drawTester(drawing: Graphics, grid: RoomGrid, markers: Position[]): void {

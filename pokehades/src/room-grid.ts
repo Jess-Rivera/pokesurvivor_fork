@@ -17,8 +17,25 @@ export type TileArea = { left: number; top: number; width: number; height: numbe
 export type Wall = TileArea & { levels: WallLevels };
 export type HighGround = TileArea & { level: number };
 
+// All that a room needs, as plain data. buildRoom makes the grid from it.
+export type RoomPlan = {
+  width: number; // in tiles, with the ring of walls
+  height: number;
+  walls: Wall[];
+  highGround: HighGround[]; // low to high, because a later one replaces the level of an earlier one
+  stairs: TileArea[];
+};
+
 const BASE_GROUND_LEVEL = 0;
 const ALL_LEVELS: WallLevels = { from: -Infinity, to: Infinity };
+
+export function buildRoom(plan: RoomPlan): RoomGrid {
+  const grid = makeRoomGrid(plan.width, plan.height);
+  for (const wall of plan.walls) addWall(grid, wall);
+  for (const highGround of plan.highGround) addHighGround(grid, highGround);
+  for (const stairs of plan.stairs) addStairs(grid, stairs);
+  return grid;
+}
 
 /** Makes a flat room with a ring of walls, one tile thick. The width and the height are in tiles, with the ring. */
 export function makeRoomGrid(width: number, height: number): RoomGrid {

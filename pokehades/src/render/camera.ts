@@ -1,0 +1,59 @@
+// The camera: which part of the room the window shows. The part of the room at its center is in the middle of the window.
+//
+// PixiJS measures in page pixels. With Windows display scaling at 150%, one page pixel is 1.5 monitor pixels. So the
+// math here is in monitor pixels, and it divides by devicePixelRatio when it gives a number to PixiJS.
+import type { Application, Container, PointData, Size } from 'pixi.js';
+import { monitorZoom } from './room-zoom.ts';
+
+export class Camera {
+  private readonly app: Application;
+  private room: Container | null = null;
+  private roomSize: Size = { width: 0, height: 0 }; // in art pixels
+  private center: PointData = { x: 0, y: 0 }; // in art pixels
+
+  constructor(app: Application) {
+    this.app = app;
+  }
+
+  /** Shows a room instead of the one before it, from its middle. */
+  showRoom(room: Container, roomSize: Size): void {
+    if (this.room) this.app.stage.removeChild(this.room);
+    this.app.stage.addChild(room);
+    this.room = room;
+    this.roomSize = roomSize;
+    this.lookAt({ x: roomSize.width / 2, y: roomSize.height / 2 });
+  }
+
+  /** Makes the canvas as large as the window. Call it when the window changes. */
+  fitWindow(): void {
+    this.app.renderer.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
+    this.lookAt(this.center);
+  }
+
+  moveBy(x: number, y: number): void {
+    this.lookAt({ x: this.center.x + x, y: this.center.y + y });
+  }
+
+  private lookAt(center: PointData): void {
+    if (!this.room) return;
+    const zoom = monitorZoom();
+    const { width, height } = this.app.canvas;
+    this.center = {
+      x: keepInRoom(center.x, this.roomSize.width, width / zoom),
+      y: keepInRoom(center.y, this.roomSize.height, height / zoom),
+    };
+
+    // Whole monitor pixels, or the art shimmers while it scrolls.
+    const left = Math.round(width / 2 - this.center.x * zoom);
+    const top = Math.round(height / 2 - this.center.y * zoom);
+    this.room.scale.set(zoom / window.devicePixelRatio);
+    this.room.position.set(left / window.devicePixelRatio, top / window.devicePixelRatio);
+  }
+}
+
+// Stops the center before the window shows the outside of the room. A room that is smaller than the window stays in the
+// middle.
+function keepInRoom(center: number, roomLength: number, windowLength: number): number {
+  if (roomLength <= windowLength) return roomLength / 2;
+  return Math.min(Math.max(center, windowLength / 2), roomLength - windowLength / 2);
+}
