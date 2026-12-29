@@ -17,6 +17,17 @@ wherever this file differs.
 2. KISS (a reader follows it in 30 seconds). 3. YAGNI (only this slice). 4. DRY (once the pattern is real).
 Unsure: pick fewer moving parts and say why in the plan.
 
+## In the new game (`pokehades/`)
+Every principle here applies. Where an example below names an old-game part, use this instead (the owning spec is
+docs/specs/engine/ecs-architecture.md):
+- Modules: normal imports and exports. No `G`, no dev.html or NEED entry.
+- Reuse: search `pokehades/` for a helper. Never import from the old game: copy only what the slice needs, and the copy
+  is then the correct version.
+- Layers: rules in `sim/`, drawing in `render/`. The sim never imports the render, the page, the audio or the saves.
+- One home for the stat formulas still holds. It is not `G.Stats`; the stats slice picks it.
+- Tests: Vitest, few (docs/process/test-first.md, "The new game"). No harness and no mutation files.
+- Types: no `any` to hide an error, and only the syntax that Node runs directly (so no `enum`).
+
 ## YAGNI
 - One use case gets code for one use case. No setting, parameter or flag nothing reads yet; a parameter only ever
   passed its default goes. No registry or generic layer without two real users today. Cheap flexibility (a lookup
