@@ -2,7 +2,7 @@
 
 - **Role:** The one spec for the rules of the map-card system. The build is #264, a part of #268 (the ECS rewrite). No code uses these rules yet.
 - **Owns:** The map flow, the timer, the levels, the board, heights and cell bonuses. It also owns cards, energy, Patience, the Gym call, and the collection of the player.
-- **Does not own:** The cards and the map of each leader (see "Leader decks"). Combat rules: docs/specs/moves/combat-rules.md. The decisions of the leader AI: docs/specs/gyms/leader-ai.md. The ECS rulings, the new fight rules, saves and game modes are in `docs/issue-files/issue-130/130-room-cards.md`. They stay there until each one gets a spec.
+- **Does not own:** The inside of a room (tiles, ground levels, walls): docs/specs/world/rooms.md. The cards and the map of each leader (see "Leader decks"). Combat rules: docs/specs/moves/combat-rules.md. The decisions of the leader AI: docs/specs/gyms/leader-ai.md. The ECS rulings, the new fight rules, saves and game modes are in `docs/issue-files/issue-130/130-room-cards.md`. They stay there until each one gets a spec.
 - **Source:** The #130 design talks and the decisions of 2026-12-27 and 2026-12-28. The talk files are history now.
 - **Last reconciled:** 2026-12-28.
 

@@ -4,6 +4,35 @@ The game's own language for this area. The index and the rules of the glossary a
 
 ## Terms
 
+**Board**:
+The grid of cells of a map. The player sees it in the Card Phase.
+
+Rule: docs/specs/world/map-cards.md section 4
+
+**Cell**:
+One square of the board. It holds one room at most.
+
+_Avoid_: tile (for a square of the board)
+
+Rule: docs/specs/world/map-cards.md section 4
+
+**Room**:
+The place in a cell where the player fights. The player sees it in the Fight Phase.
+
+Rule: docs/specs/world/rooms.md
+
+**Tile**:
+One square of 16 x 16 art pixels in a room.
+
+_Avoid_: cell (for a square of a room)
+
+Rule: docs/specs/world/rooms.md
+
+**Ground level**:
+The z of the floor on one tile of a room. It is not the height of a cell.
+
+Rule: docs/specs/world/rooms.md
+
 **Map Card**:
 A Room, Action, Response or Class card that the player or the Gym Leader plays in a Card Phase. The text of a Map Card can use only "card".
 
