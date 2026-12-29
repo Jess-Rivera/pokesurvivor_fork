@@ -4,13 +4,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --strictPort",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "devDependencies": {
     "typescript": "7.1.2",
-    "vite": "8.4.6"
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
   },
   "dependencies": {
+    "bitecs": "0.4.0",
     "pixi.js": "8.24.0"
   }
 }

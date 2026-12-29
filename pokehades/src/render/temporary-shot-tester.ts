@@ -1,69 +1,59 @@
-// TEMPORARY: two markers to drag, and the straight shot between them. Green gets there, red is stopped.
+// TEMPORARY: a target to drag, and the straight shot from the player to it. Green gets there, red is stopped.
 // Delete this file when real shots exist.
 import { Graphics } from 'pixi.js';
 import type { Container, PointData } from 'pixi.js';
 import { findShotBlock, SHOT_HEIGHT } from '../sim/room/line-of-fire.ts';
 import type { Position } from '../sim/room/line-of-fire.ts';
 import type { RoomGrid } from '../sim/room/room-grid.ts';
+import { drawPill, toRoomPixels } from './draw-pill.ts';
 import { TILE_SIZE } from './draw-room.ts';
 
 const CLEAR_COLOR = '#7dff6a';
 const BLOCKED_COLOR = '#ff4d4d';
-const MARKER_COLORS = ['#ff9a3c', '#ffe14d'];
+const TARGET_COLOR = '#ffe14d';
 const GRAB_DISTANCE = 24; // in art pixels
 
-/** The markers are the places of their feet. */
-export function addShotTester(room: Container, grid: RoomGrid, markers: Position[]): void {
-  let dragged = -1;
+/** Adds the target, and gives a function that draws the shot again. Call it in each frame with the place of the player. */
+export function addShotTester(room: Container, grid: RoomGrid, targetStart: Position): (player: Position) => void {
+  let target = targetStart;
+  let isDragged = false;
 
-  const drawing = new Graphics();
-  room.addChild(drawing);
-  const redraw = () => drawTester(drawing, grid, markers);
-  redraw();
+  const line = new Graphics();
+  const pill = drawPill(TARGET_COLOR);
+  pill.position.copyFrom(toRoomPixels(target));
+  room.addChild(pill, line);
 
   room.eventMode = 'static';
   room.on('pointerdown', (event) => {
-    const pointer = room.toLocal(event.global);
-    dragged = markers.findIndex((marker) => distance(toScreen(marker), pointer) < GRAB_DISTANCE);
+    isDragged = distance(toRoomPixels(target), room.toLocal(event.global)) < GRAB_DISTANCE;
   });
   room.on('globalpointermove', (event) => {
-    if (dragged === -1) return;
+    if (!isDragged) return;
     const place = findGroundUnder(grid, room.toLocal(event.global));
     if (!place) return;
-    markers[dragged] = place;
-    redraw();
+    target = place;
+    pill.position.copyFrom(toRoomPixels(target));
   });
-  const drop = () => (dragged = -1);
+  const drop = () => (isDragged = false);
   room.on('pointerup', drop);
   room.on('pointerupoutside', drop);
+
+  return (player) => drawShot(line, grid, player, target);
 }
 
-function drawTester(drawing: Graphics, grid: RoomGrid, markers: Position[]): void {
-  const [start, end] = markers.map((feet) => ({ ...feet, z: feet.z + SHOT_HEIGHT }));
+function drawShot(line: Graphics, grid: RoomGrid, player: Position, target: Position): void {
+  const [start, end] = [player, target].map((feet) => ({ ...feet, z: feet.z + SHOT_HEIGHT }));
   const block = findShotBlock(grid, start, end);
-  const from = toScreen(start);
-  const to = toScreen(end);
+  const from = toRoomPixels(start);
+  const to = toRoomPixels(end);
 
-  drawing.clear();
-  drawing.moveTo(from.x, from.y).lineTo(to.x, to.y);
-  drawing.stroke({ width: 2, color: block ? BLOCKED_COLOR : CLEAR_COLOR });
+  line.clear();
+  line.moveTo(from.x, from.y).lineTo(to.x, to.y);
+  line.stroke({ width: 2, color: block ? BLOCKED_COLOR : CLEAR_COLOR });
   if (block) {
-    const stop = toScreen(block);
-    drawing.circle(stop.x, stop.y, 4).fill(BLOCKED_COLOR).stroke({ width: 1, color: '#ffffff' });
+    const stop = toRoomPixels(block);
+    line.circle(stop.x, stop.y, 4).fill(BLOCKED_COLOR).stroke({ width: 1, color: '#ffffff' });
   }
-  markers.forEach((feet, index) => {
-    const { x, y } = toScreen(feet);
-    // About as large as a Charmander, with the feet at the bottom.
-    drawing
-      .roundRect(x - 7, y - 20, 14, 20, 5)
-      .fill(MARKER_COLORS[index])
-      .stroke({ width: 1, color: '#000000' });
-  });
-}
-
-// From a place in the room to art pixels in the drawing. Height moves it up the screen.
-function toScreen(position: Position): PointData {
-  return { x: position.x * TILE_SIZE, y: (position.y - position.z) * TILE_SIZE };
 }
 
 // The open ground that the player sees at a point. High ground covers what is behind it, so the highest level wins.

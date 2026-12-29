@@ -15,9 +15,9 @@ export class Camera {
     this.app = app;
   }
 
-  /** Shows a room instead of the one before it, from its middle. */
+  /** Shows a room from its middle, and destroys the drawing of the room before it. */
   showRoom(room: Container, roomSize: Size): void {
-    if (this.room) this.app.stage.removeChild(this.room);
+    this.room?.destroy({ children: true });
     this.app.stage.addChild(room);
     this.room = room;
     this.roomSize = roomSize;
@@ -30,11 +30,8 @@ export class Camera {
     this.lookAt(this.center);
   }
 
-  moveBy(x: number, y: number): void {
-    this.lookAt({ x: this.center.x + x, y: this.center.y + y });
-  }
-
-  private lookAt(center: PointData): void {
+  /** Puts this place in the middle of the window, in art pixels. Near the edge of the room, it goes as far as it can. */
+  lookAt(center: PointData): void {
     if (!this.room) return;
     const zoom = monitorZoom();
     const { width, height } = this.app.canvas;
@@ -44,8 +41,8 @@ export class Camera {
     };
 
     // Whole monitor pixels, or the art shimmers while it scrolls.
-    const left = Math.round(width / 2 - this.center.x * zoom);
-    const top = Math.round(height / 2 - this.center.y * zoom);
+    const left = Math.round(width / 2) - Math.round(this.center.x * zoom);
+    const top = Math.round(height / 2) - Math.round(this.center.y * zoom);
     this.room.scale.set(zoom / window.devicePixelRatio);
     this.room.position.set(left / window.devicePixelRatio, top / window.devicePixelRatio);
   }

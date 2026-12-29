@@ -1,4 +1,4 @@
-// tools/check.js: checks the new game (pokehades/): types and format.
+// tools/check.js: checks the new game (pokehades/): types, format, lint and tests.
 // Usage: npm run check                      (or node tools/check.js, from anywhere)
 //        node tools/check.js --tools        also the tools we still use (CURRENT_TOOLS), the project hooks and the
 //                                           docs/decisions/ front matter
@@ -87,6 +87,13 @@ function checkTypes() {
   return files.length;
 }
 
+function checkTests() {
+  const vitest = installedBin('tests', 'pokehades', 'vitest', 'vitest.mjs');
+  if (!vitest) return;
+  const result = runNode([vitest, 'run', '--reporter=dot'], path.join(root, 'pokehades'));
+  if (result.status !== 0) fail('tests', 'pokehades\n' + (result.stdout + result.stderr).trim());
+}
+
 function checkFormat() {
   const prettier = installedBin('format', '', 'prettier', 'bin', 'prettier.cjs');
   if (!prettier) return;
@@ -119,7 +126,7 @@ function checkSyntax() {
 function checkLint() {
   const eslint = installedBin('lint', '', 'eslint', 'bin', 'eslint.js');
   if (!eslint) return;
-  const result = runNode([eslint, '-f', 'json', '.']);
+  const result = runNode([eslint, '-f', 'json', groups.length > 1 ? '.' : 'pokehades']);
   let warnings = 0;
   for (const file of JSON.parse(result.stdout)) {
     if (!groups.includes(groupOf(rel(file.filePath)))) continue;
@@ -148,10 +155,11 @@ function checkDecisions() {
 
 const typeScriptFiles = checkTypes();
 checkFormat();
+checkLint();
+checkTests();
 const summary = ['pokehades: ' + typeScriptFiles + ' TypeScript file(s)'];
 if (groups.length > 1) {
   summary.push('syntax: ' + checkSyntax() + ' file(s) in ' + groups.slice(1).join(' and '));
-  checkLint();
 }
 if (groups.includes('tools')) checkDecisions();
 if (groups.includes('old game')) {

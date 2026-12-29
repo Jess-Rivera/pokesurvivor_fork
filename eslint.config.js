@@ -3,6 +3,7 @@
 const js = require('@eslint/js');
 const globals = require('globals');
 const prettier = require('eslint-config-prettier');
+const typescriptParser = require('@typescript-eslint/parser');
 
 // A short list of Airbnb's bug-catching rules, on top of eslint:recommended.
 const rules = {
@@ -78,6 +79,30 @@ module.exports = [
     // The smokes carry page code that runs inside the headless browser.
     files: ['tools/smokes/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser, G: 'writable' } },
+  },
+  {
+    // The new game. TypeScript itself finds undefined names and wrong types.
+    files: ['pokehades/**/*.{ts,tsx}'],
+    languageOptions: { parser: typescriptParser, sourceType: 'module' },
+    rules: { ...rules, 'no-undef': 'off' },
+  },
+  {
+    // The sim must run without a browser (docs/specs/engine/ecs-architecture.md, "The sim and the render").
+    files: ['pokehades/src/sim/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['pixi.js', 'preact', 'preact/*', '@preact/*', '**/render/**', '**/input/**', '**/ui/**'],
+              message: 'The sim must not use the render, the input or the UI.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': ['error', 'window', 'document', 'localStorage', 'navigator', 'requestAnimationFrame'],
+    },
   },
   prettier,
 ];
