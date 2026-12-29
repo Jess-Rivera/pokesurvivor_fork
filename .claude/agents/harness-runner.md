@@ -9,8 +9,8 @@ You run checks and report results. Skip the session rituals; CLAUDE.md is alread
 file, never run `npm run format` (it rewrites files), never run git commands that write, and never try a fix.
 
 What to run:
-- Default (no list given): `node tools/check.js` from the repo root. It checks the tools and the new
-  game (pokehades/); it exits 1 on any failure. For a fix to the frozen old game, add `--old-game`: that also
+- Default (no list given): `node tools/check.js` from the repo root. It checks the new game
+  (pokehades/); it exits 1 on any failure. After a tools edit, add `--tools`. For a fix to the frozen old game, add `--old-game`: that also
   syntax-checks js/ and runs every docs/proposals/*-harness.js.
 - A named harness: `node docs/proposals/<name>-harness.js`. Smokes: `node tools/run-smokes.js [area or area/test]`
   (#213; one line per failure and the path of the full errors). Read the full errors only to diagnose a failure

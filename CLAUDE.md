@@ -57,7 +57,7 @@ Dividing line: "does this change what the game does when you run it?"
   feel-tests each change, so applied changes are not called untested.
   - The plan holds NO CODE (no snippet, line or diff): files, locations, what changes, numbers, decisions, risks.
   - Exception: `js/data/changelog.js` is free-edit; check it still parses afterwards.
-- NO (no plan to review): Markdown docs and tools/ (never ships). After a tools edit run `node tools/check.js` and any
+- NO (no plan to review): Markdown docs and tools/ (never ships). After a tools edit run `node tools/check.js --tools` and any
   smoke it touches.
 - "No plan" and "free-edit" mean only that Jess does not review a plan first. Jess still decides WHEN anything is
   written. In a talk (design, brainstorm, questions), an answer or a ruling is not a request to write: keep it in chat,

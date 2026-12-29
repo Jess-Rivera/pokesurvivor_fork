@@ -79,7 +79,7 @@ const RULES = [
     gate: true,
     matches: (rel) => /^tools\/[^/]+\.js$/.test(rel),
     text:
-      '[rule:tools] tools/ scripts never ship in the game, so edit directly with no proposal. Then run node tools/check.js, ' +
+      '[rule:tools] tools/ scripts never ship in the game, so edit directly with no proposal. Then run node tools/check.js --tools, ' +
       'npm run format, and any smoke the change touches.',
   },
   {

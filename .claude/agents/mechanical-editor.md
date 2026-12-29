@@ -17,7 +17,7 @@ While editing:
 - Never run git commands that write (commit, push, checkout and so on). The lead session commits.
 
 When done:
-- For code or tools edits, run `node tools/check.js`, then `npm run format`, plus any harness the task names. Skip both
+- For code or tools edits, run `node tools/check.js` (add `--tools` for a tools edit), then `npm run format`, plus any harness the task names. Skip both
   for docs-only edits.
 - Report briefly: files changed, one line per change, check and harness results with any failure output, and every
   question you stopped on.

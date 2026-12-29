@@ -172,8 +172,8 @@ directly in English, with no `lang-en.js` entry.
 - `game.js` the main flow and game loop (`G.Game` / `G.Flow`).
 - `sw.js` the PWA service worker.
 - `tools/` the generators and build scripts (build.js, export-data.js,
-  make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (syntax of the tools, types of `pokehades/`,
-  lint, format; with `--old-game` also js/, every `*harness*.js` under docs/ and the move-data steps). Move tools: `export-moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
+  make_seo_pages.py, fetch_*.py, make_font.py). Checks: `check.js` (types and format of `pokehades/`; with `--tools`
+  also the tools and the decision files; with `--old-game` also js/, every `*harness*.js` under docs/ and the move-data steps). Move tools: `export-moves.js` (source JSON to moves-generated.js; `--check` guards hand edits),
   `validate-moves.js` (grammar and validator rules; `--resolved` checks the resolver output), `move-parity.js` (new vs legacy cd and power),
   `move-report.js` (the per-move report; `--report` writes docs/reference/move-report.md),
   `export-learnsets.js` (bakes pokeapi-master learnsets into js/data/learnsets.js, run by check.js with --check), `kind-guard.js` (the legacy move guard, run by `check.js --old-game`). Smokes: `run-smokes.js` (headless browser tests in tools/smokes/<area>/, shared steps in tools/smokes/lib/; `node tools/run-smokes.js [area or area/test]`).
