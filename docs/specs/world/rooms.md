@@ -45,9 +45,61 @@ Each rule is `[Approved]`, unless its line or its section has a different tag. E
 ## Movement between levels
 
 - Each thing that moves has a z. If its z is above the floor, it is in the air.
-- To go up, a unit MUST use a ramp or stairs.
+- A transition piece is a ramp, stairs or a bank. A unit that walks can go up only on a transition piece.
+- A jump can climb one level. It MUST NOT climb two levels.
+- Thus a hill of one level that has no transition piece is an area that needs a jump.
+- A tile of level 1 beside a cliff of level 2 is a step. Two jumps are then a second way up, as an alternative to the stairs.
 - A unit MAY drop from each cliff edge.
 - High ground MUST NOT give a damage bonus.
+
+## Jump and dash
+
+The dash is also the dodge. The numbers of the two moves are open until the feel test.
+
+| Rule | Jump | Dash |
+|---|---|---|
+| Cost | Free | A charge |
+| Direction | The unit cannot steer until it lands | The direction that the unit moves in |
+| Who can do it | The player and wild Pokemon | The player. Wild Pokemon cannot. |
+
+- The first test value of the jump height is 1.5 levels. The unit is then in the air for 0.43 seconds.
+- A jump keeps the speed that the unit had when it left the ground. Thus a jump out of mud is short.
+- More speed makes a jump longer. This is intended, also when a fast Pokemon crosses a gap that is made for a dash.
+- One gravity applies to each unit in the air, also during a dash.
+- A dash multiplies the velocity of the unit. The multiplier decays quickly to 1.
+- In the air, the dash also multiplies the vertical speed. Early in a jump, the unit goes higher and further. At the top of a jump, the dash is flat. On the way down, the unit lands sooner.
+- `[Proposed]` The multiplier of the vertical speed is weaker, or an early dash climbs four levels.
+- `[Proposed]` If the unit does not move, the dash uses its walk speed in the last direction.
+- The way that a player must take through a room MUST NOT need a jump or a dash. They open only shortcuts and extra areas.
+- A room MAY have an island: high ground that only a jump and a dash together can reach. Its gap MUST be wider than a jump alone and wider than a dash alone.
+- Lobbed attacks, flying enemies and the timer are the answers to a player who stays on an island.
+- `[Proposed]` A wild Pokemon waits for a short time before it jumps.
+
+## Speed of the ground
+
+- Each terrain has a speed modifier in the terrain table. Examples are tall grass, mud, sand and water. The first test values are 0.5x and 0.7x.
+- A river is ground of level -1 or -2 that has a speed modifier. A player can cross it slowly, or jump and dash across it.
+- A river bank is a transition piece. Where a river has no bank, the unit needs a jump to leave the river.
+- The modifier slows a dash on the ground. It MUST NOT slow a unit in the air.
+- `[Proposed]` Water types ignore the modifier of water. Flying types ignore the river.
+
+## Weight tiers
+
+Each copy of a Pokemon has its own weight, from 80% to 120% of the weight of its species. The species weights go from 0.1 kg to 999.9 kg, so the game uses five tiers and not the weight itself.
+
+`[Proposed]` The limits, and the effects:
+
+| Tier | Weight | Part of the 1025 species | Example |
+|---|---|---|---|
+| Ultra Light | Below 5 kg | 15% | Gastly, Pidgey |
+| Light | 5 kg to below 20 kg | 27% | Charmander, Pikachu |
+| Medium | 20 kg to below 80 kg | 35% | Geodude |
+| Heavy | 80 kg to below 200 kg | 14% | Charizard, Machamp |
+| Ultra Heavy | 200 kg and more | 9% | Snorlax, Onix |
+
+- A lighter tier jumps higher and further. The height stays between 1.2 and 1.8 levels, so each tier can climb one level and no tier can climb two.
+- A heavy landing hits or pushes the enemies near it.
+- The first jump is the same for all units. The tiers come after the feel test of that jump.
 
 ## Walking
 
@@ -127,10 +179,11 @@ The left side shows the room from above. The right side shows it from the side.
 
 ## Open questions
 
-- `[Open]` The design pass for heights: can a unit walk on a step of one level without stairs? Does a cliff have 2 levels or more? A cliff of one level is lower than most Pokemon.
+- `[Open]` The charges and the cooldown of the dash. More walk speed makes the dash longer, because the dash is a multiplier (#184).
+- `[Open]` Whether a jump and an early dash can reach level 2 from level 0.
+- `[Open]` Whether a dash protects the unit as the old dodge did, with a smaller body.
 - `[Open]` How the player sees the height in real art, because the grass is the same on each level. Ideas: a shadow below a cliff, and lighter high ground.
 - `[Open]` How the player sees a Pokemon behind a plateau. Now the pill is always on top. It is a separate slice.
-- `[Open]` A dodge that crosses an edge: how far does it carry the unit? The agent recommends that the dodge completes its normal distance in the air. Then the unit falls at the walk speed.
 - `[Open]` The width of the feet of a large Pokemon.
 - `[Open]` The height from which a shot starts. The test value is half a tile above the feet.
 - `[Open]` The width of a shot. The line test has no width now.

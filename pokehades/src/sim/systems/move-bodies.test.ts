@@ -8,6 +8,7 @@ import { STEP_SECONDS, stepWorld } from '../step.ts';
 import { makeWorld, spawnUnit } from '../world.ts';
 
 const WALK_SPEED = 6;
+const JUMP_HEIGHT = 1.5;
 const START = { x: 5.5, y: 5.5, z: 0 };
 
 // Column 8 is a wall with a gap of one tile, in row 5. Row 8 has a plateau that has stairs in front of it.
@@ -25,7 +26,7 @@ const PLAN: RoomPlan = {
 /** Walks in one direction for a time, and gives the place where the unit is at the end. */
 function walk(direction: { x: number; y: number }, seconds: number, start = START) {
   const world = makeWorld(buildRoom(PLAN));
-  const unit = spawnUnit(world, start, WALK_SPEED);
+  const unit = spawnUnit(world, start, WALK_SPEED, JUMP_HEIGHT);
   for (let step = 0; step < Math.round(seconds / STEP_SECONDS); step++) stepWorld(world, [{ unit, direction }]);
   return { x: Position.x[unit], y: Position.y[unit], z: Position.z[unit] };
 }
@@ -88,7 +89,7 @@ test('a unit falls from a cliff only when its middle is past the edge', () => {
 
 test('a unit cannot steer while it falls', () => {
   const world = makeWorld(buildRoom(PLAN));
-  const unit = spawnUnit(world, { x: 10, y: 9.95, z: 2 }, WALK_SPEED);
+  const unit = spawnUnit(world, { x: 10, y: 9.95, z: 2 }, WALK_SPEED, JUMP_HEIGHT);
   stepWorld(world, [{ unit, direction: { x: 0, y: 1 } }]);
   while (InAir[unit]) stepWorld(world, [{ unit, direction: { x: 1, y: 0 } }]);
   expect(Position.z[unit]).toBe(0);
@@ -98,10 +99,77 @@ test('a unit cannot steer while it falls', () => {
 test('a run carries a unit further from a cliff than a tap', () => {
   const fallDistance = (startY: number) => {
     const world = makeWorld(buildRoom(PLAN));
-    const unit = spawnUnit(world, { x: 10, y: startY, z: 2 }, WALK_SPEED);
+    const unit = spawnUnit(world, { x: 10, y: startY, z: 2 }, WALK_SPEED, JUMP_HEIGHT);
     while (!InAir[unit]) stepWorld(world, [{ unit, direction: { x: 0, y: 1 } }]);
     while (InAir[unit]) stepWorld(world, []);
     return Position.y[unit] - 10;
   };
   expect(fallDistance(8.3)).toBeGreaterThan(2 * fallDistance(9.95));
+});
+
+// A hill of one level, with a cliff of two levels on its right side.
+const HILL_PLAN: RoomPlan = {
+  width: 14,
+  height: 14,
+  walls: [],
+  highGround: [
+    { left: 4, top: 6, width: 3, height: 3, level: 1 },
+    { left: 7, top: 6, width: 3, height: 3, level: 2 },
+  ],
+  stairs: [],
+};
+const EAST = { x: 1, y: 0 };
+const WEST = { x: -1, y: 0 };
+
+function spawnBesideHill(x: number, walkSpeed = WALK_SPEED) {
+  const world = makeWorld(buildRoom(HILL_PLAN));
+  return { world, unit: spawnUnit(world, { x, y: 7.5, z: 0 }, walkSpeed, JUMP_HEIGHT) };
+}
+
+/** Jumps one time, and gives the place where the unit lands. In the air, it tries to walk in the second direction. */
+function jumpOnce(startX: number, direction: { x: number; y: number }, inAir = direction, walkSpeed = WALK_SPEED) {
+  const { world, unit } = spawnBesideHill(startX, walkSpeed);
+  stepWorld(world, [{ unit, direction, jump: true }]);
+  expect(InAir[unit]).toBe(true);
+  while (InAir[unit]) stepWorld(world, [{ unit, direction: inAir }]);
+  return { x: Position.x[unit], y: Position.y[unit], z: Position.z[unit] };
+}
+
+test('a jump climbs one level, and a walk does not', () => {
+  expect(jumpOnce(2.5, EAST).z).toBe(1);
+
+  const { world, unit } = spawnBesideHill(2.5);
+  for (let step = 0; step < 60; step++) stepWorld(world, [{ unit, direction: EAST }]);
+  expect(Position.z[unit]).toBe(0);
+});
+
+test('a jump cannot climb two levels, but two jumps on a step can', () => {
+  const jumpFor = (x: number, direction: { x: number; y: number }) => {
+    const { world, unit } = spawnBesideHill(x);
+    let highestGround = 0;
+    for (let step = 0; step < 120; step++) {
+      stepWorld(world, [{ unit, direction, jump: true }]);
+      if (!InAir[unit]) highestGround = Math.max(highestGround, Position.z[unit]);
+    }
+    return highestGround;
+  };
+  expect(jumpFor(12, WEST)).toBe(0);
+  expect(jumpFor(2.5, EAST)).toBe(2);
+});
+
+test('a jump that catches an edge with its feet goes up onto it', () => {
+  const end = jumpOnce(1.75, EAST);
+  expect(end.z).toBe(1);
+  expect(end.x).toBeCloseTo(4, 0);
+});
+
+test('a unit cannot steer in a jump', () => {
+  const end = jumpOnce(12, { x: 0, y: 1 }, EAST);
+  expect(end.x).toBe(12);
+  expect(end.y).toBeGreaterThan(7.5 + 1);
+});
+
+test('more speed makes a jump longer', () => {
+  const south = { x: 0, y: 1 };
+  expect(jumpOnce(12, south, south, 9).y).toBeGreaterThan(jumpOnce(12, south).y);
 });

@@ -12,7 +12,8 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 ## moves
 
-- [2026-12-28, #175 each move fires at the cursor from its own button, auto-aim and bonds go away, and manual aim is a part of the ECS build (Jess)](docs/decisions/2026-12-28-175-manual-aim-rules.md) (#268)
+- [2026-12-29, #175 the wheel selects one of two pairs of moves, and a setting gives each move its own button (Jess)](docs/decisions/2026-12-29-175-move-slot-style-and-keys.md) (#269)
+- [2026-12-28, #175 each move fires at the cursor from its own button, auto-aim and bonds go away, and manual aim is a part of the ECS build (Jess)](docs/decisions/2026-12-28-175-manual-aim-rules.md) (#268, superseded in part)
 - [2026-12-28, #175 a small red dot shows the place where an object stops the shot (Jess)](docs/decisions/2026-12-28-175-red-dot-shows-where-a-shot-stops.md) (#269)
 - [2026-11-29, #141 Part D rulings: crit stages, Dragon Cheer, Taunt, Mimic, Rollout (Jess)](docs/decisions/2026-11-29-141-part-d-rulings.md)
 - [2026-11-27, #141 round R: rulings for the 8 evolution moves; a batch joins the pools when signed off (Jess)](docs/decisions/2026-11-27-141-round-r-rulings-for-the-evolution-moves.md) (#175)
@@ -300,6 +301,8 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 
 ## engine
 
+- [2026-12-29, #268 the new game becomes a desktop app, and the wrapper is open (Jess)](docs/decisions/2026-12-29-268-desktop-app-wrapper-open.md) (#216)
+- [2026-12-29, #269 a free jump climbs one level, the dash is the dodge, and the ground has speed modifiers (Jess)](docs/decisions/2026-12-29-269-jump-dash-and-ground-speed.md) (#184)
 - [2026-12-28, #268 the new game uses bitECS 0.4.0, strict TypeScript, Vite, PixiJS and Preact (Jess)](docs/decisions/2026-12-28-268-ecs-stack.md) (#256)
 - [2026-12-28, #268 the new game gets the minimum tests that show function and intent, with Vitest and no mutation files (Jess)](docs/decisions/2026-12-28-268-minimum-tests.md) (#110, #120, #215)
 - [2026-12-28, #268 the new game lives in pokehades/, the old game is frozen, and the rewrite absorbs 17 issues (Jess)](docs/decisions/2026-12-28-268-pokehades-folder-and-freeze.md) (#14, #44, #46, #48, #111, #187, #188, #189, #190, #192, #193, #194, #195, #197, #198, #200, #201, #202, #203, #204, #219, #256)
@@ -308,7 +311,7 @@ Q and QA numbers in the 2026-10-28 entries are history, not identifiers.
 - [2026-12-28, #269 the map comes first, in flat colors, and the agent writes small batches that Jess reviews (Jess)](docs/decisions/2026-12-28-269-map-first-in-small-batches.md) (#268)
 - [2026-12-28, #269 movement is instant, falls carry inertia, and movement comes before art (Jess)](docs/decisions/2026-12-28-269-movement-feel.md) (#175)
 - [2026-12-28, #269 the zoom is a whole number that comes from the monitor, not from the window (Jess)](docs/decisions/2026-12-28-269-whole-number-zoom-from-the-monitor.md)
-- [2026-12-26, #216 the shipped build runs from a host, not from file:// (Jess)](docs/decisions/2026-12-26-216-hosted-build-only.md) (#130)
+- [2026-12-26, #216 the shipped build runs from a host, not from file:// (Jess)](docs/decisions/2026-12-26-216-hosted-build-only.md) (#130, superseded in part)
 - [2026-12-19, #130 room graph: drop the graph grammar and the Kiberon editor, the method for generate is open again (Jess)](docs/decisions/2026-12-19-130-drop-graph-grammar.md)
 - [2026-12-11, #130 room graph: N includes Start and Gym, a crossing is a minimap mark only, a graph grammar with our own engine replaces the chain generator (Jess)](docs/decisions/2026-12-11-130-room-graph-grammar.md) (superseded in part)
 - [2026-12-04, #209 smoke timing is judged on the home machine; a full-run timeout on the work laptop is not a known failure (Jess)](docs/decisions/2026-12-04-209-smoke-timing-on-the-home-machine.md) (#213)

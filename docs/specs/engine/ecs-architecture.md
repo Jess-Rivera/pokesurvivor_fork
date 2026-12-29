@@ -13,7 +13,7 @@ Each rule is `[Approved]`, unless its line has a different tag. The old game kee
 |---|---|
 | ECS library | bitECS 0.4.0 from npm, with a pinned version |
 | Language | TypeScript with `strict: true` |
-| Build and dev server | Vite. The shipped build runs from a host (decision `2026-12-26-216-hosted-build-only`). |
+| Build and dev server | Vite. The shipped game is a desktop app, and its wrapper is open (decision `2026-12-29-268-desktop-app-wrapper-open`). |
 | Render of the room | PixiJS, from the first playable room |
 | HUD and menus | Preact |
 | Tests | Vitest |

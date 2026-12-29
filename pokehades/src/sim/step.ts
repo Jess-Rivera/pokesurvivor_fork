@@ -7,6 +7,6 @@ import type { GameWorld } from './world.ts';
 export const STEP_SECONDS = 1 / 60;
 
 export function stepWorld(world: GameWorld, commands: MoveCommand[]): void {
-  readCommands(commands);
+  readCommands(world, commands);
   moveBodies(world, STEP_SECONDS);
 }

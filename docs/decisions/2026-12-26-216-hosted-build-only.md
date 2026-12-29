@@ -13,4 +13,6 @@ canonical: "this file."
 - The ruling replaces the `file://` line in "ECS rules from Jess" of `docs/issue-files/issue-130/130-room-cards.md`. #216 closes, and #248 no longer waits on #216.
 - `[Legacy behavior]` README line 156 and decision `2026-11-10-hud-on-preact-and-pngs-as-design-basis` give `file://` as the reason for `.js` metadata and for vendored Preact. Both describe the current code until the ECS branch.
 
+Superseded in part: for the new game, 2026-12-29-268-desktop-app-wrapper-open replaces the host.
+
 Canonical: this file.

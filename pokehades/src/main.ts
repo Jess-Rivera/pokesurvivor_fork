@@ -2,13 +2,14 @@
 import { Application } from 'pixi.js';
 import { FIRST_ROOM } from './data/rooms/first-room.ts';
 import { LARGE_ROOM } from './data/rooms/large-room.ts';
-import { heldDirection } from './input/movement-keys.ts';
+import { heldDirection, takeJumpPress } from './input/movement-keys.ts';
 import { Camera } from './render/camera.ts';
-import { drawPill, toRoomPixels, toSharpPixels } from './render/draw-pill.ts';
+import { drawPill, drawShadow, toRoomPixels, toSharpPixels } from './render/draw-pill.ts';
 import { drawRoom, TILE_SIZE } from './render/draw-room.ts';
 import { addShotTester } from './render/temporary-shot-tester.ts';
 import { addSpeedKeys } from './render/temporary-speed-keys.ts';
 import { Position, WalkSpeed } from './sim/components/body.ts';
+import { heightAt, middleTile } from './sim/room/feet.ts';
 import type { Position as Place } from './sim/room/line-of-fire.ts';
 import { buildRoom } from './sim/room/room-grid.ts';
 import type { RoomPlan } from './sim/room/room-grid.ts';
@@ -18,6 +19,7 @@ import { makeWorld, spawnUnit } from './sim/world.ts';
 
 const PLAYER_COLOR = '#ff9a3c';
 const START_SPEED = 7.7; // in tiles for each second, picked by Jess in the first walk test
+const JUMP_HEIGHT = 1.5; // in levels
 
 const app = new Application();
 
@@ -54,12 +56,13 @@ app.ticker.add((ticker) => current.showFrame(ticker.deltaMS / 1000));
 function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; target: Place }) {
   const grid = buildRoom(plan);
   const world = makeWorld(grid);
-  const player = spawnUnit(world, start, walkSpeed);
+  const player = spawnUnit(world, start, walkSpeed, JUMP_HEIGHT);
 
   const room = drawRoom(grid);
   const drawShotTo = addShotTester(room, grid, target);
   const pill = drawPill(PLAYER_COLOR);
-  room.addChild(pill);
+  const shadow = drawShadow();
+  room.addChild(shadow, pill);
   camera.showRoom(room, { width: plan.width * TILE_SIZE, height: plan.height * TILE_SIZE });
   camera.lookAt(toRoomPixels(start));
 
@@ -68,12 +71,15 @@ function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; targe
   const showFrame = (seconds: number) => {
     const share = clock.advance(seconds, () => {
       before = placeOf(player);
-      stepWorld(world, [{ unit: player, direction: heldDirection() }]);
+      stepWorld(world, [{ unit: player, direction: heldDirection(), jump: takeJumpPress() }]);
     });
     // The screen draws at a different rate than the steps, so show a place between the last two steps.
     const shown = placeBetween(before, placeOf(player), share);
     pill.position.copyFrom(toSharpPixels(shown));
-    camera.follow(toRoomPixels(shown), seconds);
+    // The camera follows the ground, or it would go up and down with each jump.
+    const ground = { ...shown, z: heightAt(grid, middleTile(shown), shown) };
+    shadow.position.copyFrom(toSharpPixels(ground));
+    camera.follow(toRoomPixels(ground), seconds);
     drawShotTo(shown);
   };
   return { player, showFrame };

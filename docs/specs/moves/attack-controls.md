@@ -3,24 +3,38 @@
 - **Role:** The spec for manual aim and for the input of the four move slots in the ECS rewrite (#268, #175). No code uses these rules yet.
 - **Owns:** The attack buttons, the aim, the firing styles, wind-ups, and the cancel of an attack.
 - **Does not own:** Damage, statuses and stats: docs/specs/moves/combat-rules.md. The shape of each move: docs/specs/moves/move-intent.md. The decisions of the leader AI: docs/specs/gyms/leader-ai.md.
-- **Source:** Design talk between Jess and the AI agent on 2026-12-28 (decision `2026-12-28-175-manual-aim-rules`).
+- **Source:** Design talk between Jess and the AI agent on 2026-12-28 (decision `2026-12-28-175-manual-aim-rules`) and on 2026-12-29 (decision `2026-12-29-175-move-slot-style-and-keys`).
 
 Each rule is `[Approved]`, unless its line has a different tag. The current game keeps its old rules until the rewrite replaces them.
 
 ## Buttons
 
-| Move slot | Default button |
+A Move Slot is a button. A move is what the button fires. A Pokemon has Moves 1 to 4, in an order that the player sets.
+
+The setting "Move Slot Style" has two values, Wheel-Pair (the default) and Individual:
+
+| Button | Default | Wheel-Pair | Individual |
+|---|---|---|---|
+| Wheel up | Wheel up | Selects Pair I (Moves 1 and 2) | Nothing |
+| Wheel down | Wheel down | Selects Pair II (Moves 3 and 4) | Nothing |
+| Move Slot 1 | Left click | Fires Move 1 or Move 3 | Fires Move 1 |
+| Move Slot 2 | Right click | Fires Move 2 or Move 4 | Fires Move 2 |
+| Move Slot 3 | Mouse4 (side button) | Disabled | Fires Move 3 |
+| Move Slot 4 | Mouse5 (side button) | Disabled | Fires Move 4 |
+
+| Action | Default |
 |---|---|
-| 1 | Left click |
-| 2 | Right click |
-| 3 | Left Shift and left click |
-| 4 | Left Shift and right click |
+| Walk | WASD or the arrow keys |
+| Jump | Space |
+| Dash, which is also the dodge | Left Shift |
+| Shake off | E |
+| Swap the team | 1 to 6 |
 
 - The player can change each button.
-- While the player holds Shift, a click fires only the Shift move.
-- The press of the click selects the move. If the player releases Shift before the click, the move does not change.
-- Shake off is on E. The keys 1 to 6 swap the team.
-- No move is "selected" now. Thus the keys for the next attack and the previous attack go away in a fight.
+- The wheel MUST NOT cycle. Wheel up is always Pair I, and wheel down is always Pair II.
+- In Wheel-Pair, the HUD lights the active pair, and a small I or II is beside the crosshair. Individual shows neither.
+- The press of the click selects the move. If the player turns the wheel while a move fires, the move continues. The new pair applies from the next click.
+- The player MUST be able to put each move in each position. The order of the moves is the same in the two styles.
 
 ## Aim
 
@@ -76,6 +90,6 @@ A dodge or a swap cancels an attack. During a wind-up, the release of the click 
 
 ## Open
 
-- `[Open]` Which of the four moves the red dot shows, because no move is "selected". For example, a lobbed move goes above a wall that stops a straight shot.
+- `[Open]` Which move the red dot shows: one of the two moves of the active pair, or one of four in Individual. For example, a lobbed move goes above a wall that stops a straight shot.
 - `[Open]` The firing style, the wind-up and the curve of each move. Jess and the agent review them when each batch of moves goes to the ECS.
 - `[Open]` The badge reward "Bond" (docs/specs/progression/boss-rework.md section 3g) needs a different reward.

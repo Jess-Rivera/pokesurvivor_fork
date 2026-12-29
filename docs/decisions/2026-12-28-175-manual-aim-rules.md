@@ -15,4 +15,6 @@ canonical: "docs/specs/moves/attack-controls.md"
 - Manual aim is not a slice before the ECS. The order is: aim rules, ECS choices, one playable room, the moves in batches, then map cards (#264).
 - The reason: the review of each move against the current swarm and the auto-fire is work that the rewrite removes.
 
+Superseded in part: 2026-12-29-175-move-slot-style-and-keys replaces the buttons of the four moves.
+
 Canonical: docs/specs/moves/attack-controls.md.

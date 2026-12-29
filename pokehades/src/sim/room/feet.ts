@@ -32,14 +32,15 @@ export function heightAt(grid: RoomGrid, { row, column }: Tile, place: Position)
 // It moves along x, then along y. So a wall that stops one of the two leaves the other, and the unit slides along it.
 export function moveFeet(grid: RoomGrid, place: Position, changeX: number, changeY: number): Position {
   const middle = middleTile(place);
+  const isOnGround = place.z <= heightAt(grid, middle, place);
   const rows = tilesAcross(place.y, FEET.depth);
   const x = moveUntilBlocked(
     place.x,
     changeX,
     FEET.width,
     (column) =>
-      // The side of stairs stops the unit from the two directions.
-      grid.stairs[middle.row][column] !== grid.stairs[middle.row][middle.column] ||
+      // The side of stairs stops the unit from the two directions. A unit in the air can go over it.
+      (isOnGround && grid.stairs[middle.row][column] !== grid.stairs[middle.row][middle.column]) ||
       rows.some((row) => isBlocked(grid, place, { row, column }))
   );
 

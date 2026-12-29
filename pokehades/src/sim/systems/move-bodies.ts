@@ -1,7 +1,16 @@
-// Moves each body: it walks on the ground and on stairs, and it falls from the edge of a cliff.
+// Moves each body: it walks on the ground and on stairs, it jumps, and it falls from the edge of a cliff.
 import { query } from 'bitecs';
 import type { EntityId } from 'bitecs';
-import { FallSpeed, InAir, Inertia, Position, Velocity, WalkSpeed } from '../components/body.ts';
+import {
+  InAir,
+  Inertia,
+  IsJumping,
+  JumpHeight,
+  Position,
+  Velocity,
+  VerticalSpeed,
+  WalkSpeed,
+} from '../components/body.ts';
 import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnderFeet } from '../room/feet.ts';
 import type { Position as Place } from '../room/line-of-fire.ts';
 import type { RoomGrid } from '../room/room-grid.ts';
@@ -13,10 +22,20 @@ const GRAVITY = 64; // in levels for each second, each second. A fall of two lev
 
 // A body must move less than one tile in a step, or it could jump over a thin wall.
 export function moveBodies(world: GameWorld, seconds: number): void {
-  for (const body of query(world, [Position, Velocity, Inertia, WalkSpeed, InAir, FallSpeed])) {
-    if (InAir[body]) fall(world.grid, body, seconds);
+  for (const body of query(world, [Position, Velocity, Inertia, WalkSpeed, InAir, VerticalSpeed])) {
+    if (InAir[body]) moveInAir(world.grid, body, seconds);
     else walk(world.grid, body, seconds);
   }
+}
+
+/** The unit leaves the ground with the speed that it walks at now. The speed up is just enough to get to its jump height. */
+export function startJump(grid: RoomGrid, body: EntityId): void {
+  const pace = paceAt(grid, placeOf(body));
+  Inertia.x[body] = Velocity.x[body] * pace.x;
+  Inertia.y[body] = Velocity.y[body] * pace.y;
+  VerticalSpeed[body] = Math.sqrt(2 * GRAVITY * JumpHeight[body]);
+  InAir[body] = true;
+  IsJumping[body] = true;
 }
 
 function walk(grid: RoomGrid, body: EntityId, seconds: number): void {
@@ -35,7 +54,7 @@ function walk(grid: RoomGrid, body: EntityId, seconds: number): void {
     end.z = ground;
   } else if (ground < end.z) {
     InAir[body] = true; // the middle is past the edge
-    FallSpeed[body] = 0;
+    VerticalSpeed[body] = 0;
   }
   setPlace(body, end);
 }
@@ -48,29 +67,43 @@ function paceAt(grid: RoomGrid, place: Place): { x: number; y: number } {
   return { x: STAIRS_PACE, y: STAIRS_PACE / (1 + levels) };
 }
 
-// First the feet slide off the edge at one height. Then the body falls, and its inertia carries it.
-function fall(grid: RoomGrid, body: EntityId, seconds: number): void {
+// A jump and a fall are the same movement: inertia carries the body, and gravity changes its vertical speed. While the
+// feet are on an edge that the middle is not on, the body slides at one height.
+function moveInAir(grid: RoomGrid, body: EntityId, seconds: number): void {
   const start = placeOf(body);
-  const edge = tilesUnderFeet(start).filter((tile) => heightAt(grid, tile, start) >= start.z);
+  const isRising = VerticalSpeed[body] > 0; // the ground that a jump leaves is not an edge
+  const edge = isRising ? [] : tilesUnderFeet(start).filter((tile) => heightAt(grid, tile, start) >= start.z);
   const away = directionAway(middleTile(start), edge);
-  const speedX = away.x === 0 ? Inertia.x[body] : away.x * WalkSpeed[body];
-  const speedY = away.y === 0 ? Inertia.y[body] : away.y * WalkSpeed[body];
+  const speedX = speedAtEdge(body, away.x, Inertia.x[body]);
+  const speedY = speedAtEdge(body, away.y, Inertia.y[body]);
   const end = moveFeet(grid, start, speedX * seconds, speedY * seconds);
 
   if (edge.length === 0) {
-    FallSpeed[body] += GRAVITY * seconds;
-    // The feet can land on an edge while the middle is past it. Then they slide off that edge too.
+    const speedBefore = VerticalSpeed[body];
+    VerticalSpeed[body] -= GRAVITY * seconds;
+    end.z += ((speedBefore + VerticalSpeed[body]) / 2) * seconds;
+    // The feet can land on an edge that the middle is not on.
     const highest = Math.max(...tilesUnderFeet(end).map((tile) => heightAt(grid, tile, end)));
-    end.z = Math.max(end.z - FallSpeed[body] * seconds, highest);
-    if (end.z === highest) FallSpeed[body] = 0;
+    if (end.z <= highest) {
+      end.z = highest;
+      VerticalSpeed[body] = 0;
+    }
   }
 
   const ground = heightAt(grid, middleTile(end), end);
   if (ground >= end.z) {
     end.z = ground;
     InAir[body] = false;
+    IsJumping[body] = false;
   }
   setPlace(body, end);
+}
+
+// On one axis. The feet slide off an edge, but a jump toward the edge goes on until the body is on top.
+function speedAtEdge(body: EntityId, away: number, carried: number): number {
+  const isTowardEdge = carried * away < 0;
+  if (away === 0 || (IsJumping[body] && isTowardEdge)) return carried;
+  return away * WalkSpeed[body];
 }
 
 // From the edge to the middle of the feet. An edge beside the middle counts before one at a corner.

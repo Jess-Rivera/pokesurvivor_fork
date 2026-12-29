@@ -15,6 +15,8 @@ export const LARGE_ROOM: RoomPlan = {
     { left: 26, top: 58, width: 2, height: 2, levels: { from: 0, to: 1 } },
   ],
   highGround: [
+    { left: 39, top: 39, width: 3, height: 3, level: 1 }, // a hill that has no stairs, so it needs a jump
+    { left: 36, top: 38, width: 2, height: 2, level: 1 }, // a step to the plateau in the middle
     { left: 8, top: 10, width: 16, height: 9, level: 2 },
     { left: 38, top: 8, width: 18, height: 12, level: 2 },
     { left: 46, top: 8, width: 10, height: 6, level: 4 },
