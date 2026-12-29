@@ -23,6 +23,7 @@ export const LARGE_ROOM: RoomPlan = {
     { left: 24, top: 28, width: 14, height: 10, level: 2 },
     { left: 6, top: 44, width: 14, height: 10, level: 2 },
     { left: 6, top: 44, width: 6, height: 5, level: 4 },
+    { left: 25, top: 50, width: 3, height: 3, level: 2 }, // an island: only a jump and a dash together get there
     { left: 44, top: 42, width: 12, height: 12, level: 2 },
   ],
   stairs: [

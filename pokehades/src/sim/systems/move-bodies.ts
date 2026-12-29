@@ -2,6 +2,7 @@
 import { query } from 'bitecs';
 import type { EntityId } from 'bitecs';
 import {
+  DashBoost,
   InAir,
   Inertia,
   IsJumping,
@@ -15,17 +16,28 @@ import { heightAt, isOnStairs, middleTile, moveFeet, moveOffStairsSide, tilesUnd
 import type { Position as Place } from '../room/line-of-fire.ts';
 import type { RoomGrid } from '../room/room-grid.ts';
 import type { GameWorld } from '../world.ts';
+import { dashMultiplier, fadeDash, verticalDashMultiplier } from './dash.ts';
 
 const STAIRS_PACE = 0.8; // the part of the walk speed that is left on stairs
 const INERTIA_SECONDS = 0.2; // a run of this length builds about two thirds of the full inertia
 const GRAVITY = 64; // in levels for each second, each second. A fall of two levels takes a quarter of a second.
 
-// A body must move less than one tile in a step, or it could jump over a thin wall.
+const MAX_TILES_PER_MOVE = 0.9; // one tile or more could go through a thin wall
+
 export function moveBodies(world: GameWorld, seconds: number): void {
-  for (const body of query(world, [Position, Velocity, Inertia, WalkSpeed, InAir, VerticalSpeed])) {
-    if (InAir[body]) moveInAir(world.grid, body, seconds);
-    else walk(world.grid, body, seconds);
+  for (const body of query(world, [Position, Velocity, Inertia, WalkSpeed, InAir, VerticalSpeed, DashBoost])) {
+    // A fast dash moves in a few short parts.
+    const parts = Math.ceil((fastestSpeed(body) * seconds) / MAX_TILES_PER_MOVE);
+    for (let part = 0; part < parts; part++) {
+      if (InAir[body]) moveInAir(world.grid, body, seconds / parts);
+      else walk(world.grid, body, seconds / parts);
+    }
+    fadeDash(body, seconds);
   }
+}
+
+function fastestSpeed(body: EntityId): number {
+  return Math.max(WalkSpeed[body], Math.hypot(Inertia.x[body], Inertia.y[body])) * dashMultiplier(body);
 }
 
 /** The unit leaves the ground with the speed that it walks at now. The speed up is just enough to get to its jump height. */
@@ -41,13 +53,17 @@ export function startJump(grid: RoomGrid, body: EntityId): void {
 function walk(grid: RoomGrid, body: EntityId, seconds: number): void {
   const start = placeOf(body);
   const pace = paceAt(grid, start);
-  const moved = moveFeet(grid, start, Velocity.x[body] * pace.x * seconds, Velocity.y[body] * pace.y * seconds);
+  const dash = dashMultiplier(body);
+  const changeX = Velocity.x[body] * pace.x * dash * seconds;
+  const changeY = Velocity.y[body] * pace.y * dash * seconds;
+  const moved = moveFeet(grid, start, changeX, changeY);
   const end = moveOffStairsSide(grid, moved, WalkSpeed[body] * seconds);
 
-  // From the real movement, so a unit that pushes against a wall builds none.
+  // From the real movement, so a unit that pushes against a wall builds none. Without the dash, because the dash
+  // multiplies the inertia again in the air.
   const part = 1 - Math.exp(-seconds / INERTIA_SECONDS);
-  Inertia.x[body] += ((end.x - start.x) / seconds - Inertia.x[body]) * part;
-  Inertia.y[body] += ((end.y - start.y) / seconds - Inertia.y[body]) * part;
+  Inertia.x[body] += ((end.x - start.x) / seconds / dash - Inertia.x[body]) * part;
+  Inertia.y[body] += ((end.y - start.y) / seconds / dash - Inertia.y[body]) * part;
 
   const ground = heightAt(grid, middleTile(end), end);
   if (isOnStairs(grid, start) || isOnStairs(grid, end)) {
@@ -74,14 +90,15 @@ function moveInAir(grid: RoomGrid, body: EntityId, seconds: number): void {
   const isRising = VerticalSpeed[body] > 0; // the ground that a jump leaves is not an edge
   const edge = isRising ? [] : tilesUnderFeet(start).filter((tile) => heightAt(grid, tile, start) >= start.z);
   const away = directionAway(middleTile(start), edge);
-  const speedX = speedAtEdge(body, away.x, Inertia.x[body]);
-  const speedY = speedAtEdge(body, away.y, Inertia.y[body]);
+  const dash = dashMultiplier(body);
+  const speedX = speedAtEdge(body, away.x, Inertia.x[body] * dash);
+  const speedY = speedAtEdge(body, away.y, Inertia.y[body] * dash);
   const end = moveFeet(grid, start, speedX * seconds, speedY * seconds);
 
   if (edge.length === 0) {
     const speedBefore = VerticalSpeed[body];
     VerticalSpeed[body] -= GRAVITY * seconds;
-    end.z += ((speedBefore + VerticalSpeed[body]) / 2) * seconds;
+    end.z += ((speedBefore + VerticalSpeed[body]) / 2) * verticalDashMultiplier(body) * seconds;
     // The feet can land on an edge that the middle is not on.
     const highest = Math.max(...tilesUnderFeet(end).map((tile) => heightAt(grid, tile, end)));
     if (end.z <= highest) {
@@ -103,7 +120,7 @@ function moveInAir(grid: RoomGrid, body: EntityId, seconds: number): void {
 function speedAtEdge(body: EntityId, away: number, carried: number): number {
   const isTowardEdge = carried * away < 0;
   if (away === 0 || (IsJumping[body] && isTowardEdge)) return carried;
-  return away * WalkSpeed[body];
+  return away * Math.max(WalkSpeed[body], carried * away); // a dash is faster than the slide
 }
 
 // From the edge to the middle of the feet. An edge beside the middle counts before one at a corner.

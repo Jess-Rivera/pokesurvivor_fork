@@ -1,4 +1,4 @@
-// The keys that move the player: WASD or the arrow keys to walk, and Space to jump.
+// The keys that move the player: WASD or the arrow keys to walk, Space to jump and Left Shift to dash.
 
 // By place on the keyboard, not by letter. So the keys are in the same place on each keyboard layout.
 const DIRECTIONS: Record<string, { x: number; y: number }> = {
@@ -13,14 +13,15 @@ const DIRECTIONS: Record<string, { x: number; y: number }> = {
 };
 
 const JUMP_KEY = 'Space';
+const DASH_KEY = 'ShiftLeft';
 
 const heldKeys = new Set<string>();
-let isJumpPressed = false;
+const newPresses = new Set<string>();
 window.addEventListener('keydown', (event) => {
   if (event.code in DIRECTIONS) heldKeys.add(event.code);
-  if (event.code !== JUMP_KEY) return;
+  if (event.code !== JUMP_KEY && event.code !== DASH_KEY) return;
   event.preventDefault(); // Space scrolls a page
-  if (!event.repeat) isJumpPressed = true;
+  if (!event.repeat) newPresses.add(event.code);
 });
 window.addEventListener('keyup', (event) => heldKeys.delete(event.code));
 // The page gets no keyup while a different window has the focus, so a held key would stay held.
@@ -38,9 +39,6 @@ export function heldDirection(): { x: number; y: number } {
   return length === 0 ? { x: 0, y: 0 } : { x: x / length, y: y / length };
 }
 
-/** True one time for each press of the jump key. Ask in each step, so a press in the air does not wait for the ground. */
-export function takeJumpPress(): boolean {
-  const wasPressed = isJumpPressed;
-  isJumpPressed = false;
-  return wasPressed;
-}
+// Each is true one time for each press. Ask in each step, or an old press waits and acts too late.
+export const takeJumpPress = () => newPresses.delete(JUMP_KEY);
+export const takeDashPress = () => newPresses.delete(DASH_KEY);

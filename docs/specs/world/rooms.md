@@ -66,9 +66,10 @@ The dash is also the dodge. The numbers of the two moves are open until the feel
 - A jump keeps the speed that the unit had when it left the ground. Thus a jump out of mud is short.
 - More speed makes a jump longer. This is intended, also when a fast Pokemon crosses a gap that is made for a dash.
 - One gravity applies to each unit in the air, also during a dash.
-- A dash multiplies the velocity of the unit. The multiplier decays quickly to 1.
+- A dash multiplies the velocity of the unit. The multiplier decays quickly to 1. The first test values are 4x at the start, and about two thirds of the boost gone after 0.15 seconds.
+- `[Proposed]` The unit cannot steer for the first 0.25 seconds of a dash. The next dash can start 0.2 seconds after that, until the charges exist.
 - In the air, the dash also multiplies the vertical speed. Early in a jump, the unit goes higher and further. At the top of a jump, the dash is flat. On the way down, the unit lands sooner.
-- `[Proposed]` The multiplier of the vertical speed is weaker, or an early dash climbs four levels.
+- `[Proposed]` The vertical speed gets a quarter of the boost, or an early dash climbs four levels. With a quarter, a jump and an early dash get to about 2.2 levels.
 - `[Proposed]` If the unit does not move, the dash uses its walk speed in the last direction.
 - The way that a player must take through a room MUST NOT need a jump or a dash. They open only shortcuts and extra areas.
 - A room MAY have an island: high ground that only a jump and a dash together can reach. Its gap MUST be wider than a jump alone and wider than a dash alone.

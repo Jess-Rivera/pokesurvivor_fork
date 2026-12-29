@@ -2,7 +2,7 @@
 import { Application } from 'pixi.js';
 import { FIRST_ROOM } from './data/rooms/first-room.ts';
 import { LARGE_ROOM } from './data/rooms/large-room.ts';
-import { heldDirection, takeJumpPress } from './input/movement-keys.ts';
+import { heldDirection, takeDashPress, takeJumpPress } from './input/movement-keys.ts';
 import { Camera } from './render/camera.ts';
 import { drawPill, drawShadow, toRoomPixels, toSharpPixels } from './render/draw-pill.ts';
 import { drawRoom, TILE_SIZE } from './render/draw-room.ts';
@@ -71,7 +71,7 @@ function openRoom({ plan, start, target }: { plan: RoomPlan; start: Place; targe
   const showFrame = (seconds: number) => {
     const share = clock.advance(seconds, () => {
       before = placeOf(player);
-      stepWorld(world, [{ unit: player, direction: heldDirection(), jump: takeJumpPress() }]);
+      stepWorld(world, [{ unit: player, direction: heldDirection(), jump: takeJumpPress(), dash: takeDashPress() }]);
     });
     // The screen draws at a different rate than the steps, so show a place between the last two steps.
     const shown = placeBetween(before, placeOf(player), share);

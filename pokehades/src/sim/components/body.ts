@@ -14,6 +14,9 @@ export const Velocity = { x: [] as number[], y: [] as number[] };
  */
 export const Inertia = { x: [] as number[], y: [] as number[] };
 
+/** The last direction that the unit wanted to go in. Its length is 1. A dash from a stand goes there. */
+export const Facing = { x: [] as number[], y: [] as number[] };
+
 /** How fast the unit walks, in tiles for each second. */
 export const WalkSpeed: number[] = [];
 
@@ -28,3 +31,6 @@ export const IsJumping: boolean[] = [];
 
 /** In levels for each second. More than 0 is up. */
 export const VerticalSpeed: number[] = [];
+
+/** What a dash adds to the speed: 3 is 4 times the speed, and 0 is no dash. It fades quickly. */
+export const DashBoost: number[] = [];
