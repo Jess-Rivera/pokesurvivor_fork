@@ -182,3 +182,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-28
 - Found: Jess and the agent agreed on one-way imports on 2026-12-28, but no file recorded it. The agent then wrote an exception into the spec. The fake crowd also had its own movement code in `render/`.
 - Checks: `npm run check` passed, 30 cases tested the guard, and 60,000 random steps gave the same positions before and after the moves. 3 known import violations remain.
 - Stopped at: the talk about `CLAUDE.md`. The build of batch 3a waits for the approval of Jess.
+
+## 2026-12-29 (Claude Code, home), talk 23: the setup of the AI agents (#272)
+- Changed: a new `CLAUDE.md` and `STATE.md`, a startup hook and a `wrap-up` skill. `CONTEXT.md` and `TODO.md` are gone, and `docs/old-game/` has the copies. The settings remove the attribution lines from commits.
+- Corrected: the commit linter reads only the message of the commit, not each text block of the script.
+- Decided (Jess): decision 2026-12-29-272-agent-setup-for-the-new-game. The open decisions moved to comments on their issues.
+- Broke: `tools/catchup.js` still reads `TODO.md`. The agent also changed the protected `.claude/settings.json` before Jess unlocked it. Jess kept the changes.
+- Stopped at: how to mark the old and new specs and decisions, and the drafts of the scoped rules (#272).

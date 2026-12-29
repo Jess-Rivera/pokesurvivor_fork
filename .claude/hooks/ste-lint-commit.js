@@ -30,17 +30,37 @@ const { isSteDoc } = require('./rules');
 const MAX_LISTED_DOC_FINDINGS = 25;
 // A command that stages files itself: the index does not hold them yet when this hook runs.
 const GIT_STAGING_SEGMENT = /^git(?:\.exe)?\s+(?:-C\s+\S+\s+)?(?:(?:add|mv)\b|commit\b.*\s(?:--all\b|-[a-z]*a))/;
-// A heredoc body ("$(cat <<'EOF' ... EOF)") or a -m / --message value in double or single quotes.
-const HEREDOC_BODY = /<<-?\s*(['"]?)(\w+)\1[^\n]*\n([\s\S]*?)\n[ \t]*\2[ \t]*\r?(?=\n|$|\))/g;
+// A heredoc: its body, and the rest of its opening line. The end marker can close a "$(cat <<'EOF' ... EOF)".
+const HEREDOC = /<<-?\s*(['"]?)(\w+)\1([^\n]*)\n([\s\S]*?)\n[ \t]*\2[ \t]*\r?(?=\n|$|\))/g;
+// A -m / --message value in double or single quotes.
 const MESSAGE_FLAG = /(?:^|\s)(?:-m|--message)(?:\s+|=)(?:"((?:[^"\\]|\\.)*)"|'([^']*)')/g;
+// Stands for a heredoc body while the command is split. A shell command cannot hold the NUL character.
+const BODY_PLACEHOLDER = /\0(\d+)\0/g;
+// One command of a script: everything up to a separator (&& || ; | or a line break) that is outside quotes.
+const COMMAND_WITH_QUOTES = /(?:"(?:[^"\\]|\\[\s\S])*"|'[^']*'|\\[\s\S]|[^"'\\;|&\n]|(?<!&)&(?!&))+/g;
 
+// The message of each git commit in the command. A heredoc of a different command (a file that the script writes) is
+// not part of it.
 function commitMessage(command) {
-  const heredocs = [...command.matchAll(HEREDOC_BODY)].map((match) => match[3]);
-  if (heredocs.length) return heredocs.join('\n\n');
-  const flags = [...command.matchAll(MESSAGE_FLAG)].map((match) =>
-    match[1] !== undefined ? match[1].replace(/\\(["\\$`])/g, '$1') : match[2]
-  );
-  return flags.join('\n\n');
+  const bodies = [];
+  const withoutBodies = command.replace(HEREDOC, (match, quote, marker, restOfLine, body) => {
+    bodies.push(body);
+    return `\0${bodies.length - 1}\0${restOfLine}\n`;
+  });
+  const bodiesIn = (text) => [...text.matchAll(BODY_PLACEHOLDER)].map((match) => bodies[Number(match[1])]);
+
+  const commits = (withoutBodies.match(COMMAND_WITH_QUOTES) || [])
+    .map((part) => part.trim())
+    .filter((part) => GIT_COMMIT_SEGMENT.test(part));
+  const messages = commits.flatMap((commit) => {
+    const flagValues = [...commit.matchAll(MESSAGE_FLAG)].map((match) =>
+      match[1] !== undefined ? match[1].replace(/\\(["\\$`])/g, '$1') : match[2]
+    );
+    if (!flagValues.length) return bodiesIn(commit);
+    return flagValues.flatMap((value) => (bodiesIn(value).length ? bodiesIn(value) : [value]));
+  });
+  // No message found, for example one that comes through a pipe: check every heredoc and do not miss it.
+  return (messages.length ? messages : bodies).join('\n\n');
 }
 
 function gitLines(root, args) {

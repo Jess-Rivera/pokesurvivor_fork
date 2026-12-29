@@ -6,7 +6,8 @@ Project board (project 2); the board wins for "what's next".
 ## Where things go
 - Agreed work becomes an issue (clear title, one type + one area + one status label, a concrete done-condition).
 - A ruling becomes a docs/decisions/ file; a tuned number goes in docs/specs/balance.md. Issues link to docs, never copy them.
-- TODO.md is only the next-session handoff: a few lines pointing at issue numbers, rewritten at session end.
+- STATE.md is only the next-session handoff (last, next, temporary warnings), rewritten at session end. The order of the
+  work is on the parent issue (#268 now).
 
 ## Board and labels
 - One Status field, six columns: Triage, Accepted, In Progress, Blocked, Needs Playtest, Shipped. Views "Bugs"
