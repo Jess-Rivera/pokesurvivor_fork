@@ -13,6 +13,7 @@ canonical: "docs/specs/engine/ecs-architecture.md, Folder"
 - #191, #196 and #199 stay open for the copy to the new game. #111 stays open, and its gyms 3 to 8 go directly into the new game.
 - The rewrite also absorbs #14, #44, #46 and #48, and they close now.
 - The UI slices move to the new game: #105, #179, #180, #221, #230, #234, #237, #245, #246, #252, #257 and #260. Each one occurs when the new game gets its screen or panel.
+- #247, #248 and #253 close, because they only remove code from the old game.
 - Not chosen: a new repo. The specs, the issues and the old code are here, and the next slices copy much from them. Git can split the folder into its own repo later.
 
 Canonical: docs/specs/engine/ecs-architecture.md, "Folder".

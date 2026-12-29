@@ -22,6 +22,10 @@ DECISIONS ~10 lines/entry (one file each in docs/decisions/), DEVLOG ~6 lines/en
 The new game (ECS, #268) lives in `pokehades/`; the old game (js/, css/, dev.html) is frozen: a reference that gets a fix
 only if it stops running. `pokehades/` imports nothing from the old game; copy what a slice needs. Structure:
 docs/specs/engine/ecs-architecture.md. Decision 2026-12-28-268-pokehades-folder-and-freeze.
+In `pokehades/`, write small batches (one idea, a few short files) and stop after each for Jess's review. Chat gets a
+short list of changes, not an explanation of the code. Jess reads JS well, adapts existing code, rarely writes new code
+from nothing, and has not written TypeScript: comments say why, never what plain JS does. Decision
+2026-12-28-269-map-first-in-small-batches.
 
 ## Efficient repository exploration
 After startup, search for the task's feature or identifier and open only the matches, their direct callers and the

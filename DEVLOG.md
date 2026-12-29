@@ -424,3 +424,10 @@ Older entries were rotated to docs/devlog-archive.md (latest rotation 2026-12-19
 - Known test problems of the old game: 30 calls of `G.DB.commit` in `js/` still pass an argument that does nothing. `run-review/run-review-look`, `move-shop/tr-shop-look` and `level-up/library-screen` can fail in a group run and pass alone.
 - No `js/` or `tools/` change, so check.js did not run.
 - Stopped at: the slice opening of the playable room, step 3 of #268.
+
+## 2026-12-28 talk 18 (Claude Code, home): #269 the first step of pokehades
+- Changed: `pokehades/` has a page, the TypeScript config and `src/main.ts`, which fills the window with a PixiJS canvas. `npm run check` now covers only `pokehades/`, and the options `--tools`, `--alltools` and `--old-game` add the rest.
+- Decided: decision 2026-12-28-269-map-first-in-small-batches. #14, #44, #46 and #48 closed as absorbed, and #247, #248 and #253 closed as not necessary. 12 UI slices wait for the new game.
+- Broke: a test of the agent left a dev server on port 5173, and the agent first said that it was not the cause. npm removed the `--port` option from the command.
+- Checks: all modes of check.js passed, with the 72 old-game harnesses. Jess did the review of the first batch.
+- Stopped at: the plan for step 2, the checkerboard floor.
