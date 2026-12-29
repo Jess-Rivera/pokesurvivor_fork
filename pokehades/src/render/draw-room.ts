@@ -5,7 +5,7 @@ import { Container, Graphics } from 'pixi.js';
 import type { RoomGrid } from '../room-grid.ts';
 
 // In art pixels. The room is drawn at this size, and room-zoom.ts makes it larger on the screen.
-const TILE_SIZE = 16;
+export const TILE_SIZE = 16;
 
 // The two colors of the checkerboard for levels 0 to 4. Higher is lighter.
 const GROUND_COLORS = [

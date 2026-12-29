@@ -3,6 +3,7 @@ import { Application } from 'pixi.js';
 import { makeFirstRoom } from './first-room.ts';
 import { drawRoom } from './render/draw-room.ts';
 import { monitorZoom, showRoom } from './render/room-zoom.ts';
+import { addShotTester } from './render/temporary-shot-tester.ts';
 
 const app = new Application();
 
@@ -11,9 +12,12 @@ const app = new Application();
 await app.init({ background: '#14161c', autoDensity: true });
 document.body.appendChild(app.canvas);
 
-const room = drawRoom(makeFirstRoom());
+const grid = makeFirstRoom();
+const room = drawRoom(grid);
 app.stage.addChild(room);
 
 const updateView = () => showRoom(app, room, monitorZoom());
 updateView();
 window.addEventListener('resize', updateView);
+
+addShotTester(app, room, grid);
