@@ -1,6 +1,6 @@
 # ECS architecture: the sim, the render and the system order of the new game
 
-- **Role:** The spec for the structure of the new game in `pokehades/` (#268). No code uses these rules yet.
+- **Role:** The spec for the structure of the new game in `pokehades/` (#268). The code follows the folder rules now. The ECS starts with movement.
 - **Owns:** The stack, the folder, the split between the sim and the render, the system order, the step rate, and the entity rules.
 - **Does not own:** Aim and input: docs/specs/moves/attack-controls.md. Damage and stats: docs/specs/moves/combat-rules.md. Map cards: docs/specs/world/map-cards.md. Tests: docs/process/test-first.md.
 - **Source:** Design talk between Jess and the AI agent on 2026-12-28 (the five `2026-12-28-268-*` decisions about the ECS choices).
@@ -33,7 +33,20 @@ Each rule is `[Approved]`, unless its line has a different tag. The old game kee
 - `pokehades/` gets only the sprites and the sounds that the new game uses.
 - File names use lowercase kebab-case, for example `main-menu.tsx`.
 - The sim and the render MUST have separate folders, `sim/` and `render/`.
-- `[Open]` The other folders in `src/`. The candidate layout is in `docs/issue-files/issue-262/folder-structure.md`.
+- `main.ts` is the only file directly in `src/`. Each other file MUST live in one of these folders:
+
+| Folder in `src/` | Holds | Starts |
+|---|---|---|
+| `sim/room/` | The room grid and the rules that read it | Now |
+| `sim/components/`, `sim/systems/` | The ECS data and the ECS systems | With movement |
+| `data/` | Plain data, for example `data/rooms/` | Now |
+| `input/` | The code that reads the keyboard and the mouse | Now |
+| `render/` | The PixiJS drawing and the camera | Now |
+| `ui/` | The Preact screens and the HUD | With the first screen |
+
+- A file in `data/` MAY import a type from `sim/`. It MUST NOT import code that runs.
+- A new folder starts only when a file needs it.
+- This layout replaces the candidate in `docs/issue-files/issue-262/folder-structure.md` (Jess, 2026-12-28).
 
 ## The sim and the render
 

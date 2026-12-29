@@ -1,5 +1,5 @@
 // A test room of the largest size that fits in a cell, to scroll around in.
-import type { RoomPlan } from './room-grid.ts';
+import type { RoomPlan } from '../../sim/room/room-grid.ts';
 
 export const LARGE_ROOM: RoomPlan = {
   width: 64,

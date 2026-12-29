@@ -2,7 +2,7 @@
 //
 // High ground and walls move up the screen, one tile for each level. The gap that this leaves below is their front.
 import { Container, Graphics } from 'pixi.js';
-import type { RoomGrid } from '../room-grid.ts';
+import type { RoomGrid } from '../sim/room/room-grid.ts';
 
 // In art pixels. The room is drawn at this size, and room-zoom.ts makes it larger on the screen.
 export const TILE_SIZE = 16;

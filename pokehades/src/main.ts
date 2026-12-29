@@ -1,14 +1,14 @@
 // The start of the game: makes the canvas, then shows a room that the camera can move across.
 import { Application } from 'pixi.js';
-import { FIRST_ROOM } from './first-room.ts';
-import { LARGE_ROOM } from './large-room.ts';
-import type { Position } from './line-of-fire.ts';
-import { heldDirection } from './movement-keys.ts';
+import { FIRST_ROOM } from './data/rooms/first-room.ts';
+import { LARGE_ROOM } from './data/rooms/large-room.ts';
+import { heldDirection } from './input/movement-keys.ts';
 import { Camera } from './render/camera.ts';
 import { drawRoom, TILE_SIZE } from './render/draw-room.ts';
 import { addShotTester } from './render/temporary-shot-tester.ts';
-import { buildRoom } from './room-grid.ts';
-import type { RoomPlan } from './room-grid.ts';
+import type { Position } from './sim/room/line-of-fire.ts';
+import { buildRoom } from './sim/room/room-grid.ts';
+import type { RoomPlan } from './sim/room/room-grid.ts';
 
 const CAMERA_SPEED = 20 * TILE_SIZE; // in art pixels for each second
 
